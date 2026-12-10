@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="1040" height="340">
+  <rect x="0.5" y="0.5" width="1039" height="339" rx="16" fill="#F7F6F2" stroke="#E3E1DA"/>
+  <clipPath id="card"><rect x="0.5" y="0.5" width="1039" height="339" rx="16"/></clipPath>
+  <g clip-path="url(#card)" fill="none" stroke="#E8E6DE" stroke-width="1.2">
+    <circle cx="1040" cy="340" r="64"/>
+    <circle cx="1040" cy="340" r="96"/>
+    <circle cx="1040" cy="340" r="128" stroke-dasharray="2 6" stroke-linecap="round"/>
+  </g>
+  <!-- Eyebrow -->
+  <rect x="56" y="48" width="8" height="8" fill="#1F5FC9"/>
+  <text x="74" y="56.5" font-family="ui-monospace,'SFMono-Regular',Consolas,monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#6B6F76">DEEPSEEK HARNESS · PLUGIN · v0.1.0</text>
+  <!-- Icon + Title -->
+  <rect x="56" y="82" width="54" height="54" rx="12" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1.2"/>
+  <g transform="translate(63,89) scale(0.625)" fill="none" stroke="#1F5FC9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 10h22l12 12v32a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#FFFFFF"/>
+    <path d="M38 10v12h12"/>
+    <path d="M21 32h16M21 41h11"/>
+    <path d="M40 44l11-11 5 5-11 11-6 1z" fill="#3A7BE0" stroke="none"/>
+  </g>
+  <text x="128" y="123" font-family="system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="42" font-weight="700" letter-spacing="-0.8" fill="#15181E">dsh-agent-md</text>
+  <!-- Subtitle -->
+  <text x="56" y="172" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#2B2F36">设置 → 通用中的原生 AGENTS.md 指令编辑器</text>
+  <text x="56" y="201" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#5A606B">直连全局与工作区注入指令 · 100% 官方 DSH 原生组件 · 实时预览与 64 KB 预算保护</text>
+  <!-- Feature chips -->
+  <rect x="56" y="226" width="134" height="28" rx="7" fill="#FFFFFF" stroke="#DFDDD5"/>
+  <text x="123" y="244" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#1F5FC9">settings.general</text>
+  <rect x="200" y="226" width="132" height="28" rx="7" fill="#FFFFFF" stroke="#DFDDD5"/>
+  <text x="266" y="244" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2B2F36">全局 + 工作区</text>
+  <rect x="342" y="226" width="132" height="28" rx="7" fill="#FFFFFF" stroke="#DFDDD5"/>
+  <text x="408" y="244" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2B2F36">原生 UI 原语</text>
+  <rect x="484" y="226" width="114" height="28" rx="7" fill="#FFFFFF" stroke="#DFDDD5"/>
+  <text x="541" y="244" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2B2F36">原子安全写入</text>
+  <!-- Footer line -->
+  <text x="56" y="294" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#7D838D">~/.dsh/AGENTS.md  ·  ~/.agents/AGENTS.md  ·  &lt;workspace&gt;/AGENTS.md | CLAUDE.md | *.local.md</text>
+  <!-- Right schematic card -->
+  <rect x="650" y="42" width="342" height="256" rx="14" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1.2"/>
+  <rect x="668" y="58" width="136" height="22" rx="6" fill="#EFF5FF" stroke="#BFD5FA"/>
+  <text x="736" y="73" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="600" fill="#1F5FC9">~/.dsh/AGENTS.md</text>
+  <rect x="896" y="58" width="78" height="22" rx="6" fill="#EDF9F1" stroke="#BBE7C9"/>
+  <text x="935" y="73" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#16794B">1.5 / 64 KB</text>
+  <line x1="650" y1="92" x2="992" y2="92" stroke="#ECEAE2"/>
+  <!-- Split mini preview -->
+  <rect x="668" y="106" width="146" height="136" rx="8" fill="#FAF9F6" stroke="#E5E3DB"/>
+  <text x="679" y="126" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="600" fill="#1F5FC9"># AGENTS.md</text>
+  <rect x="679" y="138" width="116" height="6" rx="3" fill="#4B5563" opacity="0.6"/>
+  <rect x="679" y="152" width="98" height="6" rx="3" fill="#6B7280" opacity="0.45"/>
+  <text x="679" y="176" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="600" fill="#1F5FC9">## Rules</text>
+  <rect x="679" y="188" width="122" height="6" rx="3" fill="#4B5563" opacity="0.55"/>
+  <rect x="679" y="202" width="88" height="6" rx="3" fill="#6B7280" opacity="0.45"/>
+  <rect x="679" y="216" width="106" height="6" rx="3" fill="#1F5FC9" opacity="0.35"/>
+  <rect x="826" y="106" width="148" height="136" rx="8" fill="#FFFFFF" stroke="#E5E3DB"/>
+  <text x="838" y="126" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#15181E">实时预览</text>
+  <circle cx="841" cy="142" r="2.2" fill="#1F5FC9"/>
+  <rect x="850" y="139" width="108" height="6" rx="3" fill="#374151" opacity="0.6"/>
+  <circle cx="841" cy="156" r="2.2" fill="#1F5FC9"/>
+  <rect x="850" y="153" width="94" height="6" rx="3" fill="#6B7280" opacity="0.45"/>
+  <text x="838" y="180" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600" fill="#2B2F36">Rules</text>
+  <rect x="838" y="190" width="118" height="6" rx="3" fill="#4B5563" opacity="0.5"/>
+  <rect x="838" y="204" width="98" height="6" rx="3" fill="#6B7280" opacity="0.4"/>
+  <rect x="838" y="218" width="86" height="14" rx="4" fill="#EFF5FF"/>
+  <text x="845" y="228.5" font-family="ui-monospace,Consolas,monospace" font-size="8.5" fill="#1F5FC9">MarkdownText</text>
+  <!-- Bottom bar -->
+  <circle cx="674" cy="270" r="4" fill="#16A34A"/>
+  <text x="686" y="274" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5A606B">Ctrl+S 原子保存</text>
+  <rect x="916" y="258" width="58" height="24" rx="7" fill="#1F5FC9"/>
+  <text x="945" y="274" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">保存</text>
+</svg>
