@@ -5,15 +5,14 @@
     "detail": "docs/DETAIL.md"
   },
   "row": {
-    "title": "Instrucciones del agente (AGENTS.md)",
-    "description": "Edita los archivos de instrucciones globales y de espacio de trabajo inyectados en las conversaciones (~/.dsh/AGENTS.md, ~/.agents/AGENTS.md y AGENTS.md / CLAUDE.md del proyecto)",
+    "title": "Instrucciones del agente",
+    "description": "Edita los archivos de instrucciones globales y de espacio de trabajo inyectados en las conversaciones",
     "editButton": "Editar instrucciones",
     "globalNotCreated": "{path} (no creado)",
     "workspaceCount": "+{count} archivos de instrucciones de workspace"
   },
   "modal": {
-    "title": "Editar instrucciones del agente",
-    "description": "Los cambios se guardan de forma atómica en disco y se aplican en nuevas sesiones y reconciliaciones. Pulsa Ctrl/Cmd + S para guardar."
+    "title": "Editar instrucciones del agente"
   },
   "targets": {
     "selectLabel": "Seleccionar archivo de instrucciones",

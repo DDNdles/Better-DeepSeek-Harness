@@ -5,15 +5,14 @@
     "detail": "docs/DETAIL.md"
   },
   "row": {
-    "title": "Instructions d'agent (AGENTS.md)",
-    "description": "Modifiez les instructions globales et d'espace de travail injectées dans les conversations (~/.dsh/AGENTS.md, ~/.agents/AGENTS.md et AGENTS.md / CLAUDE.md du projet)",
+    "title": "Instructions d'agent",
+    "description": "Modifiez les instructions globales et d'espace de travail injectées dans les conversations",
     "editButton": "Modifier les instructions",
     "globalNotCreated": "{path} (non créé)",
     "workspaceCount": "+{count} fichiers d'instructions de projet"
   },
   "modal": {
-    "title": "Modifier les instructions d'agent",
-    "description": "Les modifications sont écrites de manière atomique sur disque et s'appliquent aux nouvelles sessions. Utilisez Ctrl/Cmd + S pour enregistrer."
+    "title": "Modifier les instructions d'agent"
   },
   "targets": {
     "selectLabel": "Sélectionner un fichier d'instructions",

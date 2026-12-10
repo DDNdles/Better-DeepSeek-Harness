@@ -5,15 +5,14 @@
     "detail": "docs/DETAIL.md"
   },
   "row": {
-    "title": "Agent instructions (AGENTS.md)",
-    "description": "Edit global and workspace instruction files injected into conversations (~/.dsh/AGENTS.md, ~/.agents/AGENTS.md, and project AGENTS.md / CLAUDE.md)",
+    "title": "Agent instructions",
+    "description": "Edit global and workspace instruction files injected into conversations",
     "editButton": "Edit instructions",
     "globalNotCreated": "{path} (not created)",
     "workspaceCount": "+{count} workspace instruction files"
   },
   "modal": {
-    "title": "Edit Agent Instructions",
-    "description": "Changes are written atomically to disk and take effect in new sessions and subsequent reconciliations. Press Ctrl/Cmd + S to save."
+    "title": "Edit Agent Instructions"
   },
   "targets": {
     "selectLabel": "Select instruction file",

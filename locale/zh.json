@@ -5,15 +5,14 @@
     "detail": "docs/DETAIL.zh.md"
   },
   "row": {
-    "title": "Agent 指令 (AGENTS.md)",
-    "description": "编辑注入到对话上下文的全局与工作区指令文件（~/.dsh/AGENTS.md、~/.agents/AGENTS.md 及各项目 AGENTS.md / CLAUDE.md）",
+    "title": "Agent 指令",
+    "description": "编辑注入到对话上下文的全局与工作区指令文件",
     "editButton": "编辑指令",
     "globalNotCreated": "{path}（未创建）",
     "workspaceCount": "另有 {count} 个工作区指令文件"
   },
   "modal": {
-    "title": "编辑 Agent 指令",
-    "description": "修改将原子写入磁盘，新会话及后续文件变更同步时自动生效。支持 Ctrl/Cmd + S 快速保存。"
+    "title": "编辑 Agent 指令"
   },
   "targets": {
     "selectLabel": "选择指令文件",

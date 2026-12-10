@@ -51,7 +51,7 @@
 | **目标与预算引擎** | `src/core/targets.ts` + `budget.ts` + `templates.ts` | 完整对齐 `@deepseek-ai/dsh-agent-instructions` 的目标标识、候选项优先级（`AGENTS.md` / `CLAUDE.md` / `*.local.md`）、`trimmedInstructionDigest` 去重规则、64 KB 单链字节预算评估与双语模板 |
 | **安全宿主服务** | `src/host/service.ts` | 基于 `@deepseek-ai/dsh-home-paths` 与宿主 `workspaces` 注册表发现全局及项目指令文件；提供白名单目标校验、1 MB 源文件上限保护、SHA-256 乐观并发冲突检测与临时文件原子落盘 |
 | **Typert RPC 通道** | `src/host/rpc.ts` + `src/client/rpc.ts` | 暴露 `dshAgentMd` 远程服务（`overview` / `read` / `save` / `delete`），所有写操作强制 `owner + answer` 权限校验，同时兼容 Web 与 Desktop 客户端 |
-| **通用设置原生界面** | `src/client/index.tsx` + `AgentMdSettingsRow.tsx` | 挂载至原生 `settings.general.item` 槽位；采用官方 `Modal`、`Menu`、`Pill`、`SegmentedControl`、`MarkdownText`、`PathLabel`、`Tag`、`Button`、`Tooltip`、`Toast`、`RiskConfirmation` 构建完整编辑器 |
+| **通用设置原生界面** | `src/client/index.tsx` + `AgentMdSettingsRow.tsx` | 挂载至原生 `settings.general.item` 槽位；采用官方 `Modal`、`Menu`、`Pill`、`SegmentedControl`、`MarkdownText`、`PathLabel`、`Tag`、`Button`、`Toast`、`RiskConfirmation` 构建完整编辑器 |
 
 <img alt="02" src=".github/assets/route-02.svg" width="100%" />
 
@@ -67,7 +67,7 @@
 
 ### 安装插件
 
-可从 [Releases](https://github.com/DDNdles/dsh-agent-md/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.0`：
+可从 [Releases](https://github.com/DDNdles/dsh-agent-md/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.1`：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-agent-md.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.1.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,12 +89,12 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-agent-md-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-agent-md-0.1.1.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
 安装重启后即刻自动生效：
-1. 打开 **设置 → 通用**，即可看到 **Agent 指令 (AGENTS.md)** 原生设置行，行内实时显示 `~/.dsh/AGENTS.md` 状态、体积以及已配置的工作区指令文件数量。
+1. 打开 **设置 → 通用**，找到 **Agent 指令** 设置项。此处会显示已配置的工作区指令文件数量。
 2. 点击 **编辑指令** 弹出原生编辑器：通过顶部下拉菜单切换主全局（`~/.dsh/AGENTS.md`）、共享全局（`~/.agents/AGENTS.md`）或任意已注册工作区的 `AGENTS.md` / `CLAUDE.md` / `AGENTS.local.md` / `CLAUDE.local.md`，支持 `Ctrl/Cmd + S` 快捷保存。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
@@ -103,7 +103,7 @@ node scripts/verify-profile.mjs --profile desktop
 
 | 界面 / 能力 | 位置 | 特性说明 |
 | --- | --- | --- |
-| **通用设置摘要行** | 设置 → 通用（`settings.general.item`） | 严格复用官方 General Settings 视觉节奏，展示 `~/.dsh/AGENTS.md` 存在状态、体积与工作区指令计数，一键打开编辑器 |
+| **通用设置摘要行** | 设置 → 通用（`settings.general.item`） | 展示工作区指令计数，点击右侧按钮打开编辑器 |
 | **全局与工作区切换** | 原生 `Menu` + `Pill` 候选条 | 按 DSH 注入优先级列出 `~/.dsh/AGENTS.md`、`~/.agents/AGENTS.md` 及全部已注册工作区；工作区内一键切换 4 类候选文件并标示存在绿点 |
 | **编辑 / 分栏 / 预览三视图** | 原生 `SegmentedControl` + `MarkdownText` | 支持纯编辑、左右实时分栏与纯预览；预览直接调用 DSH 原生 `MarkdownText`，排版与对话气泡一致 |
 | **64 KB 预算与去重感知** | 底部状态栏 + `Tag` 徽章 | 按 UTF-8 实时统计字节数与行数，对照 DSH 单链 64 KB 上限在 80% / 100% 时自动预警；当两份文件 trim 后内容一致时自动标示去重来源 |

@@ -5,15 +5,14 @@
     "detail": "docs/DETAIL.md"
   },
   "row": {
-    "title": "Agent-Anweisungen (AGENTS.md)",
-    "description": "Globale und projektbezogene Anweisungsdateien bearbeiten, die in Gespräche injiziert werden (~/.dsh/AGENTS.md, ~/.agents/AGENTS.md sowie Workspace AGENTS.md / CLAUDE.md)",
+    "title": "Agent-Anweisungen",
+    "description": "Globale und projektbezogene Anweisungsdateien bearbeiten, die in Gespräche injiziert werden",
     "editButton": "Anweisungen bearbeiten",
     "globalNotCreated": "{path} (nicht erstellt)",
     "workspaceCount": "+{count} Workspace-Anweisungsdateien"
   },
   "modal": {
-    "title": "Agent-Anweisungen bearbeiten",
-    "description": "Änderungen werden atomar gespeichert und gelten für neue Sitzungen sowie nachfolgende Synchronisierungen. Strg/Cmd + S speichert."
+    "title": "Agent-Anweisungen bearbeiten"
   },
   "targets": {
     "selectLabel": "Anweisungsdatei auswählen",

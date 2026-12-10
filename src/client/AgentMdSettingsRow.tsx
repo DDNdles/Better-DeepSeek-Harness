@@ -21,7 +21,6 @@ import {
   SegmentedControl,
   Tag,
   Toast,
-  Tooltip,
   writeClipboard,
   type MenuEntry,
   type SegmentedControlOption,
@@ -35,7 +34,6 @@ import {
   type DeleteDocumentResult,
   type InstructionDocument,
   type InstructionOverview,
-  type InstructionTargetSummary,
   type SaveDocumentResult,
   type WorkspaceCandidateName,
 } from '../core/types.js';
@@ -86,7 +84,6 @@ function activeLocaleCode(ctx: any): string {
 
 export function AgentMdSettingsRow({ ctx, t }: { ctx: any; t: Translator }) {
   const [overview, setOverview] = useState<InstructionOverview | null>(null);
-  const [overviewLoading, setOverviewLoading] = useState(true);
   const [overviewError, setOverviewError] = useState('');
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -124,8 +121,6 @@ export function AgentMdSettingsRow({ ctx, t }: { ctx: any; t: Translator }) {
       } catch (cause) {
         if (signal?.aborted) return;
         setOverviewError(cause instanceof Error ? cause.message : t('errors.loadOverview'));
-      } finally {
-        if (!signal?.aborted) setOverviewLoading(false);
       }
     },
     [ctx, t],
@@ -323,11 +318,6 @@ export function AgentMdSettingsRow({ ctx, t }: { ctx: any; t: Translator }) {
     });
   }, []);
 
-  const primaryGlobal = useMemo<InstructionTargetSummary | undefined>(
-    () => overview?.targets.find((item) => item.id === GLOBAL_DSH_TARGET_ID),
-    [overview],
-  );
-
   const activeWorkspace = useMemo(() => {
     if (!overview || !doc?.target.workspaceId) return undefined;
     return overview.workspaces.find((ws) => ws.id === doc.target.workspaceId);
@@ -418,36 +408,24 @@ export function AgentMdSettingsRow({ ctx, t }: { ctx: any; t: Translator }) {
     return `${doc.target.workspaceTitle ?? doc.target.workspaceId} · ${doc.target.fileName}`;
   }, [doc, t]);
 
-  const rowSummaryTag = useMemo(() => {
-    if (overviewLoading) return <Tag tone="quiet">{t('status.loading')}</Tag>;
-    if (!overview) return null;
-    if (primaryGlobal?.exists) {
-      return (
-        <Tag tone={overview.budget.globalOverBudget ? 'danger' : 'outline'}>
-          {primaryGlobal.displayPath} · {formatByteSize(primaryGlobal.bytes)}
-        </Tag>
-      );
-    }
-    return <Tag tone="quiet">{t('row.globalNotCreated', { path: `${overview.dshHomeDisplay}/AGENTS.md` })}</Tag>;
-  }, [overview, overviewLoading, primaryGlobal, t]);
+  const workspaceCount = overview?.existingWorkspaceCount ?? 0;
 
   return (
     <>
-      <div className="dam-row" data-testid="dsh-agent-md-general-row">
+      <div className="dsh-agent-md-row" data-testid="dsh-agent-md-general-row">
         <div className="dam-row-text">
           <div className="dam-row-title-line">
             <span className="dam-row-title">{t('row.title')}</span>
           </div>
           <p className="dam-row-desc">{t('row.description')}</p>
-          <div className="dam-row-meta">
-            {rowSummaryTag}
-            {overview && overview.existingWorkspaceCount > 0 ? (
-              <Tag tone="quiet">
-                {t('row.workspaceCount', { count: overview.existingWorkspaceCount })}
-              </Tag>
-            ) : null}
-            {overviewError ? <Tag tone="danger">{overviewError}</Tag> : null}
-          </div>
+          {workspaceCount > 0 || overviewError ? (
+            <div className="dam-row-meta">
+              {workspaceCount > 0 ? (
+                <Tag tone="quiet">{t('row.workspaceCount', { count: workspaceCount })}</Tag>
+              ) : null}
+              {overviewError ? <Tag tone="danger">{overviewError}</Tag> : null}
+            </div>
+          ) : null}
         </div>
 
         <div className="dam-row-actions">
@@ -466,7 +444,6 @@ export function AgentMdSettingsRow({ ctx, t }: { ctx: any; t: Translator }) {
         open={modalOpen}
         onClose={requestCloseModal}
         title={t('modal.title')}
-        description={t('modal.description')}
         closeLabel={t('actions.close')}
         className="dam-modal"
         contentClassName="dam-modal-content"
@@ -525,7 +502,7 @@ export function AgentMdSettingsRow({ ctx, t }: { ctx: any; t: Translator }) {
           </div>
         }
       >
-        <div className="dam-toolbar">
+        <div className="dsh-agent-md-toolbar">
           <div className="dam-toolbar-left">
             <Menu
               open={targetMenuOpen}
@@ -570,53 +547,46 @@ export function AgentMdSettingsRow({ ctx, t }: { ctx: any; t: Translator }) {
           </div>
 
           <div className="dam-toolbar-right">
-            <Tooltip label={t('actions.insertTemplate')} side="top" portal>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t('actions.insertTemplate')}
+              icon={<IconSparkleRegular size={14} />}
+              disabled={docLoading || saving || !doc}
+              onClick={handleInsertTemplate}
+            >
+              {t('actions.template')}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t('actions.copyPath')}
+              icon={<IconCopyOutlineRegular size={14} />}
+              disabled={!doc}
+              onClick={() => void handleCopyPath()}
+            />
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t('actions.reload')}
+              icon={<IconRefreshOutlineRegular size={14} />}
+              disabled={docLoading || saving || !doc}
+              onClick={() => {
+                if (doc) void loadDocument(doc.target.id);
+              }}
+            />
+            {doc?.target.exists ? (
               <Button
                 variant="ghost"
                 size="sm"
-                icon={<IconSparkleRegular size={14} />}
-                disabled={docLoading || saving || !doc}
-                onClick={handleInsertTemplate}
-              >
-                {t('actions.template')}
-              </Button>
-            </Tooltip>
-            <Tooltip label={t('actions.copyPath')} side="top" portal>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label={t('actions.copyPath')}
-                icon={<IconCopyOutlineRegular size={14} />}
-                disabled={!doc}
-                onClick={() => void handleCopyPath()}
-              />
-            </Tooltip>
-            <Tooltip label={t('actions.reload')} side="top" portal>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label={t('actions.reload')}
-                icon={<IconRefreshOutlineRegular size={14} />}
-                disabled={docLoading || saving || !doc}
+                aria-label={t('actions.delete')}
+                icon={<IconTrashOutlineRegular size={14} />}
+                disabled={docLoading || saving}
                 onClick={() => {
-                  if (doc) void loadDocument(doc.target.id);
+                  setDeleteAcknowledged(false);
+                  setConfirmDeleteOpen(true);
                 }}
               />
-            </Tooltip>
-            {doc?.target.exists ? (
-              <Tooltip label={t('actions.delete')} side="top" portal>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  aria-label={t('actions.delete')}
-                  icon={<IconTrashOutlineRegular size={14} />}
-                  disabled={docLoading || saving}
-                  onClick={() => {
-                    setDeleteAcknowledged(false);
-                    setConfirmDeleteOpen(true);
-                  }}
-                />
-              </Tooltip>
             ) : null}
           </div>
         </div>

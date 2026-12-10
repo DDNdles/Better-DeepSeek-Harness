@@ -5,15 +5,14 @@
     "detail": "docs/DETAIL.md"
   },
   "row": {
-    "title": "Agent 指示 (AGENTS.md)",
-    "description": "会話コンテキストに注入されるグローバルおよびワークスペース指示ファイル（~/.dsh/AGENTS.md、~/.agents/AGENTS.md、各プロジェクトの AGENTS.md / CLAUDE.md）を編集します",
+    "title": "Agent 指示",
+    "description": "会話コンテキストに注入されるグローバルおよびワークスペース指示ファイルを編集します",
     "editButton": "指示を編集",
     "globalNotCreated": "{path}（未作成）",
     "workspaceCount": "他に {count} 件のワークスペース指示ファイル"
   },
   "modal": {
-    "title": "Agent 指示を編集",
-    "description": "変更はディスクへアトミックに書き込まれ、新しいセッションや次回同期から自動で反映されます。Ctrl/Cmd + S で保存できます。"
+    "title": "Agent 指示を編集"
   },
   "targets": {
     "selectLabel": "指示ファイルを選択",

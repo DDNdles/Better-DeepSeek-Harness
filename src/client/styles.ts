@@ -6,21 +6,22 @@
  * and `--dsw-radius-*` tokens so light and dark themes match native DSH seamlessly.
  */
 export const AGENT_MD_CSS = `
-/* Official General Settings row rhythm (matches DeveloperToolsRow & ShortcutsRow) */
-.dam-row {
+/* Full-width row with the same inline edges as the surrounding General settings. */
+.dsh-agent-md-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
+  width: 100%;
   min-height: 60px;
   padding: 16px 0;
   border-bottom: 0.5px solid var(--dsw-alias-border-l2);
   box-sizing: border-box;
 }
 
-.dam-row *,
-.dam-row *::before,
-.dam-row *::after,
+.dsh-agent-md-row *,
+.dsh-agent-md-row *::before,
+.dsh-agent-md-row *::after,
 .dam-modal *,
 .dam-modal *::before,
 .dam-modal *::after {
@@ -33,7 +34,7 @@ export const AGENT_MD_CSS = `
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding-right: 24px;
+  padding-inline-end: 16px;
 }
 
 .dam-row-title-line {
@@ -87,7 +88,7 @@ export const AGENT_MD_CSS = `
   overflow: hidden;
 }
 
-.dam-toolbar {
+.dsh-agent-md-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -401,10 +402,6 @@ export const AGENT_MD_CSS = `
 }
 
 @media (max-width: 720px) {
-  .dam-row-text {
-    padding-right: 8px;
-  }
-
   .dam-workspace.is-split {
     grid-template-columns: 1fr;
   }
