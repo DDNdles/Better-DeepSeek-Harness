@@ -37,7 +37,7 @@
 面向 **DeepSeek Harness (DSH)** 的**原生 `AGENTS.md` / `CLAUDE.md` 注入指令编辑器插件**。无需切出客户端手改隐藏目录文件，直接在原生「设置 → 通用」中即可查看、创建、编辑与预览注入到 DSH 会话上下文的全局与工作区指令文件（`~/.dsh/AGENTS.md`、`~/.agents/AGENTS.md` 及各项目 `AGENTS.md` / `CLAUDE.md` / `AGENTS.local.md` / `CLAUDE.local.md`），内置 DSH 64 KB 字节预算监测、去重状态提示、外部修改冲突保护与原子写入。
 
 <p align="center">
-  <img alt="Agent 指令编辑器界面预览" src="docs/preview.zh.svg" width="100%" />
+  <img alt="Agent 指令设置入口、分栏编辑器及指令文件下拉菜单" src="docs/preview.zh.svg" width="100%" />
 </p>
 
 > **设计边界与说明**：插件坚持零自定义会话事件与最小侵入原则——设置项直接注册至官方 `settings.general.item` 槽位（不额外新增左侧导航页），前端界面 100% 复用 `@deepseek-ai/dsh-client-ui-primitives` 原生组件与 `--dsw-alias-*` 主题令牌；宿主严格按白名单目标 ID 读写并强制所有者权限校验，不接受任意路径传入。完整归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
@@ -67,7 +67,7 @@
 
 ### 安装插件
 
-可从 [Releases](https://github.com/DDNdles/dsh-agent-md/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.1`：
+可从 [Releases](https://github.com/DDNdles/dsh-agent-md/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.2`：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-agent-md.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.2.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +89,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-agent-md-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-agent-md-0.1.2.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

@@ -162,7 +162,7 @@ export const AGENT_MD_CSS = `
 }
 
 .dam-target-menu [role='menuitem'] {
-  align-items: flex-start;
+  align-items: center;
   padding-block: 7px;
 }
 

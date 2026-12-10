@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-md",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Native General Settings editor for injected AGENTS.md / CLAUDE.md instructions in DeepSeek Harness",
   "icon": "./icon.svg",
