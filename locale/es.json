@@ -7,35 +7,51 @@
   "settings": {
     "nav": "Estilo de salida",
     "title": "Estilo de salida",
-    "subtitle": "Elige el rol, el tono y el formato de las respuestas. Los cambios se aplican desde el siguiente mensaje sin romper la caché del prompt.",
     "saved": "Guardado: se aplica desde el siguiente mensaje",
     "cards": {
-      "title": "Tarjetas",
-      "desc": "El modelo emite bloques Insight / Learn / Suggest que se muestran como tarjetas",
-      "inactive": "Solo afecta a Explicativo, Aprendizaje y Sugerencia"
+      "title": "Tarjetas"
     },
     "subagents": {
-      "title": "Aplicar a subagentes",
-      "desc": "Desactivado por defecto, como en Claude Code: los subagentes no heredan el estilo"
+      "title": "Aplicar a subagentes"
     },
     "appendix": {
       "title": "Instrucciones adicionales",
-      "desc": "Se añaden tras el prompt del estilo y se aplican en todos los estilos",
       "placeholder": "p. ej. Responde siempre en español"
     },
     "preview": {
       "title": "Vista previa de la inyección",
-      "desc": "El texto completo que se escribe ahora en el prompt de sistema",
       "empty": "Predeterminado no inyecta nada"
     }
   },
   "style": {
-    "default": { "label": "Predeterminado", "desc": "Sin instrucciones de estilo adicionales" },
-    "concise": { "label": "Conciso", "desc": "El resultado primero, con las mínimas palabras" },
-    "explanatory": { "label": "Explicativo", "desc": "Explica decisiones y patrones del código con tarjetas Insight" },
-    "learning": { "label": "Aprendizaje", "desc": "Deja TODO(human) en decisiones clave, con tarjetas Learn" },
-    "proactive": { "label": "Proactivo", "desc": "Implementa de inmediato con supuestos razonables; confirma acciones arriesgadas" },
-    "suggest": { "label": "Sugerencia", "desc": "En tareas grandes propone primero flujo, dependencias y enfoque; los cambios pequeños y la charla se ejecutan directamente" }
+    "default": {
+      "label": "Predeterminado",
+      "desc": "Sin instrucciones de estilo adicionales"
+    },
+    "concise": {
+      "label": "Conciso",
+      "desc": "El resultado primero, con las mínimas palabras"
+    },
+    "explanatory": {
+      "label": "Explicativo",
+      "desc": "Explica decisiones y patrones del código con tarjetas Insight"
+    },
+    "learning": {
+      "label": "Aprendizaje",
+      "desc": "Deja TODO(human) en decisiones clave, con tarjetas Learn"
+    },
+    "proactive": {
+      "label": "Proactivo",
+      "desc": "Implementa de inmediato con supuestos razonables; confirma acciones arriesgadas"
+    },
+    "suggest": {
+      "label": "Sugerencia",
+      "desc": "En tareas grandes propone primero flujo, dependencias y enfoque; los cambios pequeños y la charla se ejecutan directamente"
+    }
   },
-  "card": { "insight": "Insight", "learn": "Learn by Doing", "suggest": "Propuesta" }
+  "card": {
+    "insight": "Insight",
+    "learn": "Learn by Doing",
+    "suggest": "Propuesta"
+  }
 }

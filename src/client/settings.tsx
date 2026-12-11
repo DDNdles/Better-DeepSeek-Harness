@@ -55,13 +55,10 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
     timer.current = setTimeout(() => save({ customAppendix: value }), 600);
   };
 
-  const cardsApply = settings.style === 'explanatory' || settings.style === 'learning' || settings.style === 'suggest';
-
   return (
     <div className="dos-settings">
       <div>
         <h2 className="dos-settings-title">{t('settings.title')}</h2>
-        <p className="dos-settings-sub">{t('settings.subtitle')}</p>
       </div>
 
       <div className="dos-style-grid" role="radiogroup" aria-label={t('settings.title')}>
@@ -88,9 +85,6 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
         <div className="dos-row">
           <div className="dos-row-text">
             <span className="dos-row-title">{t('settings.cards.title')}</span>
-            <span className="dos-row-desc">
-              {t(cardsApply ? 'settings.cards.desc' : 'settings.cards.inactive')}
-            </span>
           </div>
           <Switch
             label={t('settings.cards.title')}
@@ -102,7 +96,6 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
         <div className="dos-row">
           <div className="dos-row-text">
             <span className="dos-row-title">{t('settings.subagents.title')}</span>
-            <span className="dos-row-desc">{t('settings.subagents.desc')}</span>
           </div>
           <Switch
             label={t('settings.subagents.title')}
@@ -116,7 +109,6 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
       <div>
         <div className="dos-row-text" style={{ marginBottom: 8 }}>
           <span className="dos-row-title">{t('settings.appendix.title')}</span>
-          <span className="dos-row-desc">{t('settings.appendix.desc')}</span>
         </div>
         <textarea
           className="dos-textarea"
@@ -131,7 +123,6 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
       <div>
         <div className="dos-row-text" style={{ marginBottom: 8 }}>
           <span className="dos-row-title">{t('settings.preview.title')}</span>
-          <span className="dos-row-desc">{t('settings.preview.desc')}</span>
         </div>
         <pre className="dos-preview">{preview || t('settings.preview.empty')}</pre>
       </div>

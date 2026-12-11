@@ -7,35 +7,47 @@
   "settings": {
     "nav": "Output Style",
     "title": "Output Style",
-    "subtitle": "Choose the role, tone and format of model replies. Changes apply from the next message without breaking prompt caching.",
     "saved": "Saved - applies from the next message",
     "cards": {
-      "title": "Card rendering",
-      "desc": "Ask the model for structured Insight / Learn / Suggest blocks and render them as cards",
-      "inactive": "Only affects Explanatory, Learning and Suggest"
+      "title": "Card rendering"
     },
     "subagents": {
-      "title": "Apply to subagents",
-      "desc": "Off by default, matching Claude Code: subagents do not inherit the style"
+      "title": "Apply to subagents"
     },
     "appendix": {
       "title": "Additional instructions",
-      "desc": "Appended after the style prompt; applies in every style",
       "placeholder": "e.g. Always answer in English; keep code comments short"
     },
     "preview": {
       "title": "Injection preview",
-      "desc": "The full text currently written into the system prompt",
       "empty": "Default injects nothing"
     }
   },
   "style": {
-    "default": { "label": "Default", "desc": "No extra style instructions" },
-    "concise": { "label": "Concise", "desc": "Result first, fewest words" },
-    "explanatory": { "label": "Explanatory", "desc": "Explains choices and codebase patterns with Insight cards" },
-    "learning": { "label": "Learning", "desc": "Leaves TODO(human) for key decisions, with Learn cards" },
-    "proactive": { "label": "Proactive", "desc": "Implements right away with reasonable assumptions; still confirms risky actions" },
-    "suggest": { "label": "Suggest", "desc": "For substantial tasks, proposes the best workflow, dependencies and approach before executing; small edits and chat run directly" }
+    "default": {
+      "label": "Default",
+      "desc": "No extra style instructions"
+    },
+    "concise": {
+      "label": "Concise",
+      "desc": "Result first, fewest words"
+    },
+    "explanatory": {
+      "label": "Explanatory",
+      "desc": "Explains choices and codebase patterns with Insight cards"
+    },
+    "learning": {
+      "label": "Learning",
+      "desc": "Leaves TODO(human) for key decisions, with Learn cards"
+    },
+    "proactive": {
+      "label": "Proactive",
+      "desc": "Implements right away with reasonable assumptions; still confirms risky actions"
+    },
+    "suggest": {
+      "label": "Suggest",
+      "desc": "For substantial tasks, proposes the best workflow, dependencies and approach before executing; small edits and chat run directly"
+    }
   },
   "card": {
     "insight": "Insight",

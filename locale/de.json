@@ -7,35 +7,51 @@
   "settings": {
     "nav": "Ausgabestil",
     "title": "Ausgabestil",
-    "subtitle": "Wähle Rolle, Ton und Format der Modellantworten. Änderungen gelten ab der nächsten Nachricht, ohne den Prompt-Cache zu brechen.",
     "saved": "Gespeichert – gilt ab der nächsten Nachricht",
     "cards": {
-      "title": "Kartenanzeige",
-      "desc": "Das Modell gibt strukturierte Insight- / Learn- / Suggest-Blöcke aus, die als Karten angezeigt werden",
-      "inactive": "Wirkt nur bei Erklärend, Lernen und Vorschlag"
+      "title": "Kartenanzeige"
     },
     "subagents": {
-      "title": "Auf Subagenten anwenden",
-      "desc": "Standardmäßig aus, wie in Claude Code: Subagenten erben den Stil nicht"
+      "title": "Auf Subagenten anwenden"
     },
     "appendix": {
       "title": "Zusätzliche Anweisungen",
-      "desc": "Wird nach dem Stilprompt angehängt und gilt in jedem Stil",
       "placeholder": "z. B. Antworte immer auf Deutsch"
     },
     "preview": {
       "title": "Vorschau der Einfügung",
-      "desc": "Der vollständige Text, der aktuell in den Systemprompt geschrieben wird",
       "empty": "Standard fügt nichts ein"
     }
   },
   "style": {
-    "default": { "label": "Standard", "desc": "Keine zusätzlichen Stilanweisungen" },
-    "concise": { "label": "Knapp", "desc": "Ergebnis zuerst, so wenige Worte wie möglich" },
-    "explanatory": { "label": "Erklärend", "desc": "Erklärt Entscheidungen und Muster der Codebasis mit Insight-Karten" },
-    "learning": { "label": "Lernen", "desc": "Lässt TODO(human) für zentrale Entscheidungen, mit Learn-Karten" },
-    "proactive": { "label": "Proaktiv", "desc": "Setzt sofort mit sinnvollen Annahmen um; riskante Aktionen werden bestätigt" },
-    "suggest": { "label": "Vorschlag", "desc": "Schlägt bei größeren Aufgaben zuerst Workflow, Abhängigkeiten und Umsetzung vor; kleine Änderungen und Chat laufen direkt" }
+    "default": {
+      "label": "Standard",
+      "desc": "Keine zusätzlichen Stilanweisungen"
+    },
+    "concise": {
+      "label": "Knapp",
+      "desc": "Ergebnis zuerst, so wenige Worte wie möglich"
+    },
+    "explanatory": {
+      "label": "Erklärend",
+      "desc": "Erklärt Entscheidungen und Muster der Codebasis mit Insight-Karten"
+    },
+    "learning": {
+      "label": "Lernen",
+      "desc": "Lässt TODO(human) für zentrale Entscheidungen, mit Learn-Karten"
+    },
+    "proactive": {
+      "label": "Proaktiv",
+      "desc": "Setzt sofort mit sinnvollen Annahmen um; riskante Aktionen werden bestätigt"
+    },
+    "suggest": {
+      "label": "Vorschlag",
+      "desc": "Schlägt bei größeren Aufgaben zuerst Workflow, Abhängigkeiten und Umsetzung vor; kleine Änderungen und Chat laufen direkt"
+    }
   },
-  "card": { "insight": "Insight", "learn": "Learn by Doing", "suggest": "Vorschlag" }
+  "card": {
+    "insight": "Insight",
+    "learn": "Learn by Doing",
+    "suggest": "Vorschlag"
+  }
 }

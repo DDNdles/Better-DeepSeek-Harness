@@ -41,7 +41,6 @@ export const OUTPUT_STYLE_CSS = `
 
 .dos-settings { display: grid; gap: 20px; max-width: 760px; }
 .dos-settings-title { font-size: 16px; font-weight: 600; margin: 0; }
-.dos-settings-sub { margin: 4px 0 0; color: var(--dsw-alias-text-secondary, #6b6f76); font-size: 13px; }
 .dos-style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .dos-style-option {
   text-align: left; cursor: pointer; padding: 12px; border-radius: 10px;
@@ -60,7 +59,6 @@ export const OUTPUT_STYLE_CSS = `
 .dos-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--dsw-alias-border-default, #e3e1da); }
 .dos-row-text { display: grid; gap: 2px; }
 .dos-row-title { font-weight: 500; }
-.dos-row-desc { font-size: 12px; color: var(--dsw-alias-text-secondary, #6b6f76); }
 .dos-textarea {
   width: 100%; min-height: 96px; box-sizing: border-box; resize: vertical; padding: 8px 10px;
   border-radius: 8px; border: 1px solid var(--dsw-alias-border-default, #e3e1da);
