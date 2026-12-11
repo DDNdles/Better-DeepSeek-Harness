@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "输出风格",
+    "description": "仿 Claude 输出风格（默认 / 简洁 / 讲解 / 学习 / 主动）并新增「建议」模式，注入 DSH 系统提示，讲解与学习模式以精美卡片呈现",
+    "detail": "docs/DETAIL.zh.md"
+  },
+  "settings": {
+    "nav": "输出风格",
+    "title": "输出风格",
+    "subtitle": "选择模型回答的角色、语气与格式。切换后从下一条消息起生效，不破坏提示缓存。",
+    "saved": "已保存，下一条消息起生效",
+    "cards": {
+      "title": "卡片渲染",
+      "desc": "让模型输出 Insight / Learn / Suggest 结构化块，并在对话中渲染为卡片",
+      "inactive": "仅对讲解、学习、建议模式生效"
+    },
+    "subagents": {
+      "title": "应用到子代理",
+      "desc": "默认与 Claude Code 一致，子代理不继承输出风格"
+    },
+    "appendix": {
+      "title": "附加指令",
+      "desc": "追加在风格提示之后，任何风格下都生效",
+      "placeholder": "例如：始终用中文回答；代码注释使用英文"
+    },
+    "preview": {
+      "title": "注入预览",
+      "desc": "当前将写入系统提示的完整文本",
+      "empty": "默认风格不注入任何内容"
+    }
+  },
+  "style": {
+    "default": { "label": "默认", "desc": "不附加任何风格指令" },
+    "concise": { "label": "简洁", "desc": "首句给结论，尽量少字" },
+    "explanatory": { "label": "讲解", "desc": "边做边解释实现选择与代码库模式，附 Insight 卡片" },
+    "learning": { "label": "学习", "desc": "关键设计留 TODO(human) 请你动手，附 Learn 卡片" },
+    "proactive": { "label": "主动", "desc": "立即实施、合理假设；危险操作仍会确认" },
+    "suggest": { "label": "建议", "desc": "较大任务先给最佳工作流、依赖与实现方案，确认后再执行；小改与闲聊直接处理" }
+  },
+  "card": {
+    "insight": "Insight",
+    "learn": "Learn by Doing",
+    "suggest": "方案建议"
+  }
+}
