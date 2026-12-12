@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Actifs en tête",
+    "description": "Place automatiquement en haut de la barre latérale gauche les projets contenant des discussions actives ainsi que ces discussions",
+    "detail": "docs/DETAIL.md"
+  }
+}

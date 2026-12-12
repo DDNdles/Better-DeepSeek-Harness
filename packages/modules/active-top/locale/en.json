@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Active Top",
+    "description": "Automatically float projects with active conversations and active conversations themselves to the top of the left sidebar",
+    "detail": "docs/DETAIL.md"
+  }
+}

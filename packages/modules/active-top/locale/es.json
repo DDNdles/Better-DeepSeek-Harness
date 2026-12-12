@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Activos primero",
+    "description": "Coloca automáticamente en la parte superior de la barra lateral los proyectos con conversaciones activas y los propios chats activos",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ativos no topo",
+    "description": "Move automaticamente para o topo da barra lateral esquerda os projetos com conversas ativas e as próprias conversas ativas",
+    "detail": "docs/DETAIL.md"
+  }
+}
