@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-active-top"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-active-top?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-active-top/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-active-top?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -67,7 +69,17 @@ An **automatic active-project and active-conversation floating plugin** for **De
 
 ### Install
 
-Download the latest `dsh-active-top-0.1.3.tgz` from [Releases](https://github.com/DDNdles/dsh-active-top/releases) or pack from source:
+Published on npm as [`@ddnoodles/dsh-active-top`](https://www.npmjs.com/package/@ddnoodles/dsh-active-top). Install directly from npm:
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-active-top
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-active-top
+```
+
+Download the latest `ddnoodles-dsh-active-top-0.1.4.tgz` from [Releases](https://github.com/DDNdles/dsh-active-top/releases) or pack from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-active-top.git
@@ -79,7 +91,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-active-top-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-active-top-0.1.4.tgz
 ```
 
 **Option 2: Desktop client**
@@ -87,7 +99,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-active-top-0.1.3.tgz
 Install the `.tgz` via **Settings → Plugins → Install from file**, or run the bundled CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-active-top-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-active-top-0.1.4.tgz"
 ```
 
 Once enabled, auto-floating works immediately out of the box with **zero settings pages or extra configuration**: clicking an idle chat never shuffles your sidebar; only chats that start working (running spinner, active subagents, or awaiting input) float to the top, manually pinned chats stay first, collapsed active projects auto-expand once, and drags pause auto-sorting.
