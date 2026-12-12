@@ -10,6 +10,8 @@
   <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/dont-compact-bench"><img alt="Benchmarks" src="https://img.shields.io/badge/benchmarks-dont--compact--bench-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-autocompact"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-autocompact?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-autocompact/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-autocompact?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -108,6 +110,16 @@
 
 ### 构建与安装
 
+已发布至 npm（[`@ddnoodles/dsh-autocompact`](https://www.npmjs.com/package/@ddnoodles/dsh-autocompact)），推荐直接一键安装：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-autocompact
+
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add @ddnoodles/dsh-autocompact
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-autocompact.git
 cd dsh-autocompact
@@ -119,13 +131,13 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Desktop 客户端安装**
 
 ```powershell
-dsh plugin --profile desktop add "file:$env:USERPROFILE\.dsh\plugin-cache\dsh-autocompact-0.5.0.tgz"
+dsh plugin --profile desktop add "file:$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-autocompact-0.5.1.tgz"
 ```
 
 **CLI / Web Profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-autocompact-0.5.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-autocompact-0.5.1.tgz
 ```
 
 重启客户端即开即用，启停直接通过 DSH 原生插件管理控制。

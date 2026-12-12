@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/dont-compact-bench"><img alt="Benchmarks" src="https://img.shields.io/badge/benchmarks-dont--compact--bench-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-autocompact"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-autocompact?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-autocompact/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-autocompact?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -106,6 +108,16 @@ Das komplette Benchmark-Harness, alle getesteten Algorithmen, Reproduktionsskrip
 
 ### Build & Installation
 
+Direkt über npm installieren ([`@ddnoodles/dsh-autocompact`](https://www.npmjs.com/package/@ddnoodles/dsh-autocompact)):
+
+```bash
+# CLI / Web-Profil
+dsh plugin --profile web add @ddnoodles/dsh-autocompact
+
+# Desktop-Profil (nach dem Beenden von Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-autocompact
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-autocompact.git
 cd dsh-autocompact
@@ -117,13 +129,13 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Desktop-Client**
 
 ```powershell
-dsh plugin --profile desktop add "file:$env:USERPROFILE\.dsh\plugin-cache\dsh-autocompact-0.5.0.tgz"
+dsh plugin --profile desktop add "file:$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-autocompact-0.5.1.tgz"
 ```
 
 **CLI / Web-Profil**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-autocompact-0.5.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-autocompact-0.5.1.tgz
 ```
 
 Nach dem Neustart sofort einsatzbereit; Aktivierung und Deaktivierung erfolgen über den nativen DSH-Plugin-Manager.
