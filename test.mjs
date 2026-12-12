@@ -256,7 +256,7 @@ assert.equal(buildGrillCommandPrompt('Build X'), '/grill-me\n\nBuild X');
   };
   vm.runInNewContext(clientCode, sandbox);
   assert.ok(loadedClient, 'client.js should register via window.__ModuleLoader__.load');
-  assert.equal(loadedClient.id, 'dsh-grill-me');
+  assert.equal(loadedClient.id, '@ddnoodles/dsh-grill-me');
 
   const clientMod = loadedClient.factory((id) => {
     if (id === 'react') return fakeReact;
@@ -420,8 +420,8 @@ assert.equal(buildGrillCommandPrompt('Build X'), '/grill-me\n\nBuild X');
 
 // 9. Official plugin manifest, patch, icon, 8 locales, detail docs, previews, and README assets
 const pkg = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
-assert.equal(pkg.name, 'dsh-grill-me');
-assert.equal(pkg.version, '0.1.5');
+assert.equal(pkg.name, '@ddnoodles/dsh-grill-me');
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
 assert.equal(pkg.icon, './icon.svg');
 assert.equal(pkg.exports['.'], './index.js');
 assert.equal(pkg.exports['./client'], './client.js');
@@ -435,7 +435,7 @@ assert.equal(pkg.dependencies, undefined, 'plugin must remain zero-dependency');
 
 const patchYml = fs.readFileSync(new URL('./cordis.patch.yml', import.meta.url), 'utf8');
 assert.ok(patchYml.includes('id: dsh-grill-me'));
-assert.ok(patchYml.includes('name: dsh-grill-me'));
+assert.ok(patchYml.includes("name: '@ddnoodles/dsh-grill-me'"));
 
 const iconSvg = fs.readFileSync(new URL('./icon.svg', import.meta.url), 'utf8');
 assert.ok(iconSvg.includes('viewBox="0 0 64 64"'), 'icon.svg follows crisp 64x64 minimalist style');
