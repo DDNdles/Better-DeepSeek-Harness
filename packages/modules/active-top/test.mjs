@@ -25,7 +25,7 @@ function loadClientModule() {
     if (hadWindow) globalThis.window = prevWindow;
     else delete globalThis.window;
   }
-  assert.ok(loaded && loaded.id === 'dsh-active-top', 'client.js must register id dsh-active-top');
+  assert.ok(loaded && loaded.id === '@ddnoodles/dsh-active-top', 'client.js must register id dsh-active-top');
   return loaded.factory((id) => {
     throw new Error(`Unexpected require(${id})`);
   });
@@ -671,7 +671,7 @@ test('apply() works under strict Cordis Proxy that throws on un-injected service
 
 test('manifest, 8 locale json files, icon.svg, cordis.patch.yml, and docs exist and are valid', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
-  assert.equal(pkg.name, 'dsh-active-top');
+  assert.equal(pkg.name, '@ddnoodles/dsh-active-top');
   assert.equal(pkg.main, './index.js');
   assert.equal(pkg.exports['./client'], './client.js');
   assert.equal(pkg.icon, './icon.svg');
