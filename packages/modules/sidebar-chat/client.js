@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-sidebar-chat',
+  id: '@ddnoodles/dsh-sidebar-chat',
   factory(require) {
     const React = require('react');
     const h = React.createElement;

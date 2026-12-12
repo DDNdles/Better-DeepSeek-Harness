@@ -1,7 +1,9 @@
 {
-  "name": "dsh-sidebar-chat",
-  "version": "0.1.3",
-  "private": true,
+  "name": "@ddnoodles/dsh-sidebar-chat",
+  "version": "0.1.4",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Open any conversation or subagent in a right-sidebar tab without taking over the main conversation",
   "icon": "./icon.svg",
   "type": "module",

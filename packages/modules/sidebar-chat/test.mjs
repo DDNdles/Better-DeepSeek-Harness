@@ -35,7 +35,7 @@ sandbox.globalThis = sandbox;
 
 vm.runInNewContext(clientCode, sandbox);
 assert.ok(loadedModule, 'client.js should register via window.__ModuleLoader__.load');
-assert.equal(loadedModule.id, 'dsh-sidebar-chat');
+assert.equal(loadedModule.id, '@ddnoodles/dsh-sidebar-chat');
 
 const mod = loadedModule.factory((id) => {
   if (id === 'react') return fakeReact;
@@ -423,8 +423,8 @@ assert.equal(sandbox.__DSH_READONLY_CHAT__, undefined);
 
 // 6. Official plugin manifest, icon, locale, and detail assets
 const pkg = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
-assert.equal(pkg.name, 'dsh-sidebar-chat');
-assert.equal(pkg.version, '0.1.3');
+assert.equal(pkg.name, '@ddnoodles/dsh-sidebar-chat');
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
 assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-workspace'), 'injects ui-workspace');
 assert.equal(pkg.icon, './icon.svg');
 assert.equal(pkg.exports['./icon'], './icon.svg');
