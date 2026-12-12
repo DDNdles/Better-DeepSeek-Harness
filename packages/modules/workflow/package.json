@@ -1,7 +1,9 @@
 {
-  "name": "dsh-workflow",
-  "version": "0.1.6",
-  "private": true,
+  "name": "@ddnoodles/dsh-workflow",
+  "version": "0.1.7",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Typed, durable multi-agent dynamic workflows for DeepSeek Harness",
   "icon": "./icon.svg",
   "type": "module",
@@ -61,8 +63,6 @@
     "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0"
   },
   "dependencies": {
-    "@zcode/dynamic-workflow": "file:vendor/zcode/dynamic-workflow",
-    "@zcode/dynamic-workflow-runtime": "file:vendor/zcode/dynamic-workflow-runtime",
     "fast-glob": "3.3.3",
     "lucide-react": "0.468.0",
     "typescript": "5.9.3",
@@ -78,6 +78,8 @@
     "@types/node": "24.10.1",
     "@types/react": "18.3.27",
     "@types/react-dom": "18.3.7",
+    "@zcode/dynamic-workflow": "file:vendor/zcode/dynamic-workflow",
+    "@zcode/dynamic-workflow-runtime": "file:vendor/zcode/dynamic-workflow-runtime",
     "esbuild": "0.27.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
