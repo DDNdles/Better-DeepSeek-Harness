@@ -62,7 +62,7 @@ function loadClientPlugin(extraGlobals = {}) {
   sandbox.globalThis = sandbox;
   vm.runInNewContext(clientSource, sandbox, { filename: 'client.js' });
   assert.ok(loaded, 'client.js must call window.__ModuleLoader__.load');
-  assert.equal(loaded.id, 'dsh-office-annotate');
+  assert.equal(loaded.id, '@ddnoodles/dsh-office-annotate');
   const mod = loaded.factory((id) => {
     if (id === 'react') return fakeReact;
     if (id === 'react-dom') return fakeReactDOM;
@@ -80,7 +80,7 @@ test('host shim index.js exports apply() and name', async () => {
 
 test('manifest, cordis patch, icon, and all 8 locale files are valid', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
-  assert.equal(pkg.name, 'dsh-office-annotate');
+  assert.equal(pkg.name, '@ddnoodles/dsh-office-annotate');
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml');
   assert.equal(pkg.dsh?.client?.platform, 'web');
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-sidebar-documentpreview'));
@@ -88,7 +88,7 @@ test('manifest, cordis patch, icon, and all 8 locale files are valid', () => {
 
   const patch = fs.readFileSync(path.join(__dirname, 'cordis.patch.yml'), 'utf8');
   assert.match(patch, /id:\s*dsh-office-annotate/);
-  assert.match(patch, /name:\s*dsh-office-annotate/);
+  assert.match(patch, /name:\s*['"]?@ddnoodles\/dsh-office-annotate['"]?/);
 
   const icon = fs.readFileSync(path.join(__dirname, 'icon.svg'), 'utf8');
   assert.match(icon, /<svg\b/);
