@@ -1,10 +1,21 @@
 {
   "name": "better-deepseek-harness",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "publishConfig": {
     "access": "public"
   },
   "description": "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent",
+    "coding-agent",
+    "plugin-suite",
+    "cordis",
+    "developer-tools",
+    "llm-tools"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",

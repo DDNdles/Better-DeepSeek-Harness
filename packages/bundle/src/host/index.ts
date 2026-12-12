@@ -6,6 +6,7 @@ import { resolveDshHome } from '@deepseek-ai/dsh-home-paths';
 import { MODULE_BY_ID, type ModuleId } from '@bdsh/shared';
 import { BundleControlService } from './control-service.js';
 import { BundleControlRpcService } from './rpc.js';
+import { registerAutoUpdater } from './auto-updater.js';
 
 export const name = 'better-deepseek-harness';
 export const inject = ['typertGateway'] as const;
@@ -84,6 +85,7 @@ export function apply(ctx: any, config: Partial<BundleConfig> = {}): void {
   ctx.plugin(BdshRuntimeService, control);
   ctx.plugin(BundleControlRpcService, control);
   control.start();
+  registerAutoUpdater(ctx, { dataDir });
 
   ctx.logger?.info?.(
     `[better-deepseek-harness] active (dataDir=${dataDir}, loaderManaged=${String(control.isLoaderManaged)})`,

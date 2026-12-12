@@ -2,8 +2,10 @@ name: Sync Upstream Modules
 
 on:
   schedule:
-    # Check all 21 upstream dsh-* repos every 6 hours (UTC)
-    - cron: '0 */6 * * *'
+    # Check all 21 upstream dsh-* repos every hour (UTC)
+    - cron: '17 * * * *'
+  repository_dispatch:
+    types: [upstream-plugin-updated]
   workflow_dispatch:
     inputs:
       modules:
@@ -51,7 +53,7 @@ jobs:
         id: check
         shell: bash
         env:
-          INPUT_MODULES: ${{ inputs.modules || '' }}
+          INPUT_MODULES: ${{ inputs.modules || github.event.client_payload.module || '' }}
         run: |
           ARGS=(--check --summary-file .tmp-install/check-summary.json)
           if [ -n "$INPUT_MODULES" ]; then
@@ -100,7 +102,7 @@ jobs:
         if: steps.check.outputs.pending != '0' && inputs.dry_run != true
         shell: bash
         env:
-          INPUT_MODULES: ${{ inputs.modules || '' }}
+          INPUT_MODULES: ${{ inputs.modules || github.event.client_payload.module || '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -152,6 +154,7 @@ jobs:
 
           if [ "$SKIP_RELEASE" != "true" ]; then
             NEW_VERSION=$(node scripts/bump-version.mjs patch --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).newVersion")
+            pnpm run build
             pnpm run pack:dsh
             git add package.json packages/bundle/package.json README.md packages/bundle/README.md .github/i18n/
             git commit -m "chore(release): v${NEW_VERSION}"
@@ -180,6 +183,15 @@ jobs:
             echo "pushed_main=false" >> "$GITHUB_OUTPUT"
             echo "Fast-forward push to main failed (concurrent commit on main); falling back to PR."
           fi
+
+      - name: Attest package provenance
+        if: >-
+          steps.promote.outputs.pushed_main == 'true' &&
+          inputs.skip_release != true &&
+          steps.promote.outputs.tag != ''
+        uses: actions/attest@v4
+        with:
+          subject-path: .tmp-install/pack/*.tgz
 
       - name: Publish to npm
         if: >-
