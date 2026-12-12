@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Anschlussfragen",
+    "description": "Zeigt nach jeder abgeschlossenen Antwort 3 vom aktiven Sitzungsmodell generierte Anschlussfragen vertikal unter der Aktionsleiste an; ein Klick füllt den Eingabeentwurf ohne automatisches Senden, Umschalt-Klick hängt an",
+    "detail": "docs/DETAIL.md"
+  },
+  "bar": {
+    "ariaLabel": "Vorgeschlagene Anschlussfragen zu dieser Antwort",
+    "loading": "Anschlussfragen werden erstellt …"
+  }
+}

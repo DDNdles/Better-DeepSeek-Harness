@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Suggestions de relance",
+    "description": "Affiche verticalement 3 suggestions contextuelles générées par le modèle actif sous la barre d’actions après chaque réponse terminée ; un clic remplit le brouillon sans envoi automatique, Maj+clic l’ajoute à la fin",
+    "detail": "docs/DETAIL.md"
+  },
+  "bar": {
+    "ariaLabel": "Suggestions de relance pour cette réponse",
+    "loading": "Génération des suggestions…"
+  }
+}
