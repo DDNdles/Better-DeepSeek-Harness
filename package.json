@@ -1,7 +1,9 @@
 {
-  "name": "dsh-clean",
-  "version": "0.1.4",
-  "private": true,
+  "name": "@ddnoodles/dsh-clean",
+  "version": "0.1.5",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Storage usage analyzer and safe disk cleaner for DeepSeek Harness",
   "icon": "./icon.svg",
   "type": "module",
