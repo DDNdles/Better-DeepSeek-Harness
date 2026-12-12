@@ -29,7 +29,7 @@ describe('dsh-share packed host module activation', () => {
       expect(tarRes.status).toBe(0);
       const pkgDir = path.join(unpackDir, 'package');
       const pkgJson = JSON.parse(await fs.readFile(path.join(pkgDir, 'package.json'), 'utf8'));
-      expect(pkgJson.name).toBe('dsh-share');
+      expect(pkgJson.name).toBe('@ddnoodles/dsh-share');
       expect(pkgJson.main).toBe('./dist/host/index.js');
       for (const required of [
         'dist/host/index.js',
