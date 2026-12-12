@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Grill Me",
+    "description": "Traz a entrevista interativa de design /grill-me do Antigravity para o DSH como skill nativa e comando /grill-me",
+    "detail": "docs/DETAIL.md"
+  }
+}

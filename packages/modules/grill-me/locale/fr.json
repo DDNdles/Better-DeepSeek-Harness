@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Grill Me",
+    "description": "Intègre l'entretien de conception interactif /grill-me d'Antigravity dans DSH en tant que skill native et commande /grill-me",
+    "detail": "docs/DETAIL.md"
+  }
+}
