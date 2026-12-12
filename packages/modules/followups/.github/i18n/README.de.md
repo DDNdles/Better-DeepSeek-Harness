@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/parser.ts"><img alt="Follow-ups 3 vertical" src="https://img.shields.io/badge/followups-3_vertical-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-followups"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-followups?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-followups/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-followups?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -57,7 +59,17 @@ Ein **Anschlussfragen-Plugin** für **DeepSeek Harness (DSH)**. Nach jeder abges
 
 ## Installation & Nutzung
 
-Lade `dsh-followups-0.1.7.tgz` aus [Releases](https://github.com/DDNdles/dsh-followups/releases) herunter oder baue das Paket aus den Quellen:
+Direkt über npm installieren ([`@ddnoodles/dsh-followups`](https://www.npmjs.com/package/@ddnoodles/dsh-followups)):
+
+```bash
+# CLI / Web-Profil
+dsh plugin --profile web add @ddnoodles/dsh-followups
+
+# Desktop-Profil (nach dem Beenden von Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-followups
+```
+
+Lade `ddnoodles-dsh-followups-0.1.8.tgz` aus [Releases](https://github.com/DDNdles/dsh-followups/releases) herunter oder baue das Paket aus den Quellen:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -65,14 +77,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.7.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-followups-0.1.8.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Desktop-Client:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.7.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-followups-0.1.8.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
