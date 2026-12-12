@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-grill-me',
+  id: '@ddnoodles/dsh-grill-me',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
