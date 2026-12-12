@@ -75,7 +75,7 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 | 路径 | 内容 |
 | --- | --- |
 | [`src/host`](src/host) | 回合状态、工具限制、模型交接、RPC 与本地设置 |
-| [`src/client`](src/client) | 原生模型菜单项、模型与推理强度子菜单 |
+| [`src/client`](src/client) | 模型与推理强度子菜单，复用 DSH 原生菜单项、分组、搜索框和开关 |
 | [`tests`](tests) | 状态机、持久化和打包客户端测试 |
 | [`docs`](docs) | 双语界面示意 |
 

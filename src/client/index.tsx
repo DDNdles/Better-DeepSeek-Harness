@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   IconCheckOutlineRegular, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular,
-  Input, MenuGroup, MenuItemButton, Switch, rankByName,
+  Input, MenuGroup, MenuItemButton, Switch, observeStickyMenuGroups, rankByName,
 } from '@deepseek-ai/dsh-client-ui-primitives';
 import deMeta from '../../locale/de.json' with { type: 'json' };
 import enMeta from '../../locale/en.json' with { type: 'json' };
@@ -99,9 +99,12 @@ function Value({ label, value }: { label: string; value: string }) {
 }
 
 function Choice({ label, selected, choose }: { label: string; selected: boolean; choose: () => void }) {
-  return <button type="button" role="menuitemradio" aria-checked={selected} className="dsho-choice" onClick={choose}>
-    <span>{label}</span>{selected && <IconCheckOutlineRegular size={14} aria-hidden="true" />}
-  </button>;
+  return <MenuItemButton current={selected} onSelect={choose}>
+    <span className="dsho-menu-copy">
+      <span className="dsho-model-name" title={label}>{label}</span>
+      {selected && <IconCheckOutlineRegular size={14} aria-hidden="true" />}
+    </span>
+  </MenuItemButton>;
 }
 
 function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
@@ -118,9 +121,17 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [loadCatalog, setLoadCatalog] = useState(false);
   const seat = useRef<HTMLDivElement>(null);
+  const modelOptions = useRef<HTMLDivElement>(null);
   const returnTo = useRef('');
   const initial = useRef(true);
   const writing = useRef(false);
+  const filtered = useMemo(() => (catalog?.groups ?? []).map(group => ({
+    ...group, models: rankByName(group.models, query.trim()),
+  })).filter(group => group.models.length), [catalog, query]);
+
+  useEffect(() => {
+    if (pane.kind === 'model' && modelOptions.current) return observeStickyMenuGroups(modelOptions.current);
+  }, [filtered, pane.kind]);
 
   useEffect(() => {
     const abort = new AbortController();
@@ -149,10 +160,10 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
       pane.kind === 'root' ? '.dsho-entry button'
         : pane.kind === 'settings' && returnTo.current
           ? `[data-dsho-row="${returnTo.current}"] button:not(:disabled)`
-          : '[role="searchbox"], [role="menuitemradio"][aria-checked="true"]',
+          : '[role="searchbox"], .dsho-options [role="menuitem"][aria-current]',
     ) ?? seat.current?.querySelector<HTMLElement>('.dsho-back button');
     target?.focus({ preventScroll: true });
-    if (target?.getAttribute('role') === 'menuitemradio') target.scrollIntoView({ block: 'nearest' });
+    if (target?.closest('.dsho-options')) target.scrollIntoView({ block: 'nearest' });
   }, [pane]);
 
   async function update(endpoint: 'toggle' | 'save', fields: { pair?: Pair; enabled?: boolean }) {
@@ -219,14 +230,14 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
       else if (buttons.length) {
         const step = event.key === 'ArrowUp' ? -1 : 1;
         const next = active === -1
-          ? (step > 0 ? buttons.find(button => button.getAttribute('role') === 'menuitemradio') ?? buttons[0] : buttons.at(-1))
+          ? (step > 0 ? buttons.find(button => button.closest('.dsho-options')) ?? buttons[0] : buttons.at(-1))
           : buttons[(active + step + buttons.length) % buttons.length];
         next?.focus();
       }
     } else if (event.key === 'Enter' && search) {
       event.preventDefault();
       event.stopPropagation();
-      event.currentTarget.querySelector<HTMLButtonElement>('.dsho-pane [role="menuitemradio"]')?.click();
+      event.currentTarget.querySelector<HTMLButtonElement>('.dsho-options [role="menuitem"]')?.click();
     }
   }
 
@@ -237,9 +248,6 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
   const role = 'role' in pane ? pane.role : undefined;
   const selected = role ? draft[role] : undefined;
   const efforts = modelFor(selected)?.reasoning?.efforts ?? [];
-  const filtered = pane.kind === 'model' ? (catalog?.groups ?? []).map(group => ({
-    ...group, models: rankByName(group.models, query.trim()),
-  })).filter(group => group.models.length) : [];
   const title = role ? `${t(role)}${pane.kind === 'effort' ? ` · ${t('effort')}` : ''}` : t('title');
 
   return <div ref={seat} className="dsho-seat" onKeyDown={onKeys}>
@@ -287,11 +295,9 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
             </div>}
           </div>;
         })}
-        <div className="dsho-save">
-          <MenuItemButton disabled={disabled || !draft.planner || !draft.executor || !dirty} onSelect={() => {
-            if (draft.planner && draft.executor) void update('save', { pair: { planner: draft.planner, executor: draft.executor } });
-          }}>{t('save')}</MenuItemButton>
-        </div>
+        <MenuItemButton separatorBefore disabled={disabled || !draft.planner || !draft.executor || !dirty} onSelect={() => {
+          if (draft.planner && draft.executor) void update('save', { pair: { planner: draft.planner, executor: draft.executor } });
+        }}>{t('save')}</MenuItemButton>
         {saved && !dirty && <small role="status">{t('saved')}</small>}
         {snapshot && !snapshot.pair && !saved && <small>{t('notSaved')}</small>}
         {draft.planner && sameRoute(draft.planner, draft.executor) && <small>{t('same')}</small>}
@@ -310,7 +316,7 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
         {(catalog?.groups.reduce((count, group) => count + group.models.length, 0) ?? 0) > 4 &&
           <Input role="searchbox" aria-label={t('search')} placeholder={t('search')} value={query}
             onChange={event => setQuery(event.target.value)} />}
-        <div className="dsho-options scrollable">
+        <div ref={modelOptions} className="dsho-options scrollable">
           {filtered.map(group => <MenuGroup key={group.id} label={group.name}>
             {group.models.map(model => {
               const chosen = selected?.provider === group.id && selected.model === model.id;

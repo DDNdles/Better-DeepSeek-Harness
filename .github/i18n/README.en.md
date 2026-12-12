@@ -79,4 +79,4 @@ npm run verify
 npm pack
 ```
 
-The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) adds the native model-menu entry and drill-down pickers. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).
+The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) builds the drill-down pickers from DSH's native menu rows, groups, search input, and switch. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).
