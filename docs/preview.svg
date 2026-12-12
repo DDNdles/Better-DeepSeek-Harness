@@ -30,4 +30,8 @@
     <text x="312" y="201" font-weight="650">Context</text><text x="312" y="214">Read the settings for the active session.</text>
     <text x="312" y="233" font-weight="650">Task</text><text x="312" y="246">Choose a sensible default for missing settings.</text>
   </g>
+  <g data-version-badge="true">
+    <rect x="580" y="284" width="50" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#D5DFF8" stroke-width="0.8" />
+    <text x="605" y="293.2" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="#3A7BE0">v0.1.6</text>
+  </g>
 </svg>

@@ -22,13 +22,23 @@ An **output style plugin for DeepSeek Harness (DSH)**. It recreates the five Cla
 
 ## Install
 
+Published on npm as [`@ddnoodles/dsh-output-style`](https://www.npmjs.com/package/@ddnoodles/dsh-output-style). Install directly from npm:
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-output-style
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-output-style
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-output-style.git
 cd dsh-output-style
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-output-style-0.1.6.tgz
 ```
 
 Desktop: **Settings → Plugins → Install from file**. Then open **Settings → Output Style**.
