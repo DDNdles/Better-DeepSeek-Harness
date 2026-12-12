@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Style de sortie",
+    "description": "Styles de sortie façon Claude (Par défaut, Concis, Explicatif, Apprentissage, Proactif) et un mode Suggestion qui planifie d'abord, injectés dans le prompt système de DSH avec des cartes Insight / Learn",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "nav": "Style de sortie",
+    "title": "Style de sortie",
+    "saved": "Enregistré – appliqué dès le message suivant",
+    "cards": {
+      "title": "Cartes"
+    },
+    "subagents": {
+      "title": "Appliquer aux sous-agents"
+    },
+    "appendix": {
+      "title": "Instructions supplémentaires",
+      "placeholder": "ex. Réponds toujours en français"
+    },
+    "preview": {
+      "title": "Aperçu de l'injection",
+      "empty": "Par défaut, rien n'est injecté",
+      "copy": "Copier",
+      "copied": "Copié"
+    }
+  },
+  "style": {
+    "default": {
+      "label": "Par défaut",
+      "desc": "Aucune instruction de style supplémentaire"
+    },
+    "concise": {
+      "label": "Concis",
+      "desc": "Le résultat d'abord, en un minimum de mots"
+    },
+    "explanatory": {
+      "label": "Explicatif",
+      "desc": "Explique les choix et les motifs du code avec des cartes Insight"
+    },
+    "learning": {
+      "label": "Apprentissage",
+      "desc": "Laisse un TODO(human) pour les décisions clés, avec des cartes Learn"
+    },
+    "proactive": {
+      "label": "Proactif",
+      "desc": "Implémente immédiatement avec des hypothèses raisonnables ; confirme les actions risquées"
+    },
+    "suggest": {
+      "label": "Suggestion",
+      "desc": "Pour les tâches importantes, propose d'abord workflow, dépendances et approche ; petites modifications et discussion exécutées directement"
+    }
+  },
+  "card": {
+    "insight": "Insight",
+    "learn": "Learn by Doing",
+    "suggest": "Proposition"
+  }
+}

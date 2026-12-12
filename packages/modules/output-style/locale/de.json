@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Ausgabestil",
+    "description": "Ausgabestile im Stil von Claude (Standard, Knapp, Erklärend, Lernen, Proaktiv) plus ein planungsorientierter Vorschlagsmodus, eingefügt in den DSH-Systemprompt, mit Insight- / Learn-Karten",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "nav": "Ausgabestil",
+    "title": "Ausgabestil",
+    "saved": "Gespeichert – gilt ab der nächsten Nachricht",
+    "cards": {
+      "title": "Kartenanzeige"
+    },
+    "subagents": {
+      "title": "Auf Subagenten anwenden"
+    },
+    "appendix": {
+      "title": "Zusätzliche Anweisungen",
+      "placeholder": "z. B. Antworte immer auf Deutsch"
+    },
+    "preview": {
+      "title": "Vorschau der Einfügung",
+      "empty": "Standard fügt nichts ein",
+      "copy": "Kopieren",
+      "copied": "Kopiert"
+    }
+  },
+  "style": {
+    "default": {
+      "label": "Standard",
+      "desc": "Keine zusätzlichen Stilanweisungen"
+    },
+    "concise": {
+      "label": "Knapp",
+      "desc": "Ergebnis zuerst, so wenige Worte wie möglich"
+    },
+    "explanatory": {
+      "label": "Erklärend",
+      "desc": "Erklärt Entscheidungen und Muster der Codebasis mit Insight-Karten"
+    },
+    "learning": {
+      "label": "Lernen",
+      "desc": "Lässt TODO(human) für zentrale Entscheidungen, mit Learn-Karten"
+    },
+    "proactive": {
+      "label": "Proaktiv",
+      "desc": "Setzt sofort mit sinnvollen Annahmen um; riskante Aktionen werden bestätigt"
+    },
+    "suggest": {
+      "label": "Vorschlag",
+      "desc": "Schlägt bei größeren Aufgaben zuerst Workflow, Abhängigkeiten und Umsetzung vor; kleine Änderungen und Chat laufen direkt"
+    }
+  },
+  "card": {
+    "insight": "Insight",
+    "learn": "Learn by Doing",
+    "suggest": "Vorschlag"
+  }
+}

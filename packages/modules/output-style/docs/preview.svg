@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="640" height="300" rx="14" fill="#F5F6FC"/>
+  <rect x="18" y="18" width="250" height="264" rx="12" fill="#fff" stroke="#E4E8F5"/>
+  <text x="34" y="42" font-size="12.5" font-weight="600" fill="#0F172A">Settings · Output Style</text>
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient>
+  </defs>
+  <rect x="29" y="55" width="226" height="137" rx="14" fill="#f5f5f5" stroke="#dedede"/>
+  <g font-size="9.5" fill="#171717">
+    <rect x="35" y="61" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="41" y="84" font-weight="600">Default</text><text x="41" y="100" font-size="8" fill="#5f5f5f">No extra prompt</text>
+    <rect x="108" y="61" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="114" y="84" font-weight="600">Concise</text><text x="114" y="100" font-size="8" fill="#5f5f5f">Result first</text>
+    <rect x="181" y="61" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="187" y="84" font-weight="600">Explanatory</text><text x="187" y="100" font-size="8" fill="#5f5f5f">Insight cards</text>
+    <rect x="35" y="127" width="68" height="59" rx="9" fill="url(#glass)" stroke="#ccc"/><text x="41" y="150" font-weight="600">Learning</text><text x="41" y="166" font-size="8" fill="#5f5f5f">TODO(human)</text>
+    <rect x="108" y="127" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="114" y="150" font-weight="600">Proactive</text><text x="114" y="166" font-size="8" fill="#5f5f5f">Act now</text>
+    <rect x="181" y="127" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="187" y="150" font-weight="600">Suggest</text><text x="187" y="166" font-size="8" fill="#5f5f5f">Plan first</text>
+  </g>
+  <line x1="30" y1="204" x2="254" y2="204" stroke="#EEF2F7"/>
+  <text x="30" y="224" font-size="10.5" fill="#1E293B">Card rendering</text><rect x="226" y="214" width="26" height="14" rx="7" fill="#3A7BE0"/><circle cx="245" cy="221" r="5" fill="#fff"/>
+  <text x="30" y="250" font-size="10.5" fill="#1E293B">Apply to subagents</text><rect x="226" y="240" width="26" height="14" rx="7" fill="#CBD5E1"/><circle cx="233" cy="247" r="5" fill="#fff"/>
+  <rect x="282" y="18" width="340" height="264" rx="12" fill="#fff" stroke="#D5DFF8" stroke-width="1.4"/>
+  <rect x="298" y="34" width="200" height="7" rx="3.5" fill="#CBD5E1"/><rect x="298" y="48" width="260" height="7" rx="3.5" fill="#E2E8F0"/>
+  <rect x="298" y="68" width="308" height="84" rx="10" fill="#f6f6f6" stroke="#dedede"/>
+  <text x="312" y="86" font-size="8.5" font-weight="650" letter-spacing=".8" fill="#626262">INSIGHT</text><path d="M362 83H592" stroke="#dedede"/>
+  <text x="312" y="104" font-size="11" font-weight="650" fill="#171717">The style does not rewrite requests</text>
+  <circle cx="315" cy="119" r="1.5" fill="#626262"/><text x="324" y="122" font-size="9" fill="#292929">Use a dedicated system prompt section.</text>
+  <circle cx="315" cy="134" r="1.5" fill="#626262"/><text x="324" y="137" font-size="9" fill="#292929">Preserve existing requests and tool approvals.</text>
+  <rect x="298" y="164" width="308" height="102" rx="10" fill="#f6f6f6" stroke="#dedede"/>
+  <text x="312" y="182" font-size="8.5" font-weight="650" letter-spacing=".8" fill="#626262">LEARN BY DOING</text><path d="M410 179H592" stroke="#dedede"/>
+  <g font-size="9" fill="#292929">
+    <text x="312" y="201" font-weight="650">Context</text><text x="312" y="214">Read the settings for the active session.</text>
+    <text x="312" y="233" font-weight="650">Task</text><text x="312" y="246">Choose a sensible default for missing settings.</text>
+  </g>
+</svg>

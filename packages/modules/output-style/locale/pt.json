@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Estilo de saída",
+    "description": "Estilos de saída no estilo Claude (Padrão, Conciso, Explicativo, Aprendizado, Proativo) e um modo Sugestão que planeja primeiro, injetados no prompt de sistema do DSH com cartões Insight / Learn",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "nav": "Estilo de saída",
+    "title": "Estilo de saída",
+    "saved": "Salvo – vale a partir da próxima mensagem",
+    "cards": {
+      "title": "Cartões"
+    },
+    "subagents": {
+      "title": "Aplicar a subagentes"
+    },
+    "appendix": {
+      "title": "Instruções adicionais",
+      "placeholder": "ex.: Responda sempre em português"
+    },
+    "preview": {
+      "title": "Prévia da injeção",
+      "empty": "Padrão não injeta nada",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    }
+  },
+  "style": {
+    "default": {
+      "label": "Padrão",
+      "desc": "Sem instruções de estilo adicionais"
+    },
+    "concise": {
+      "label": "Conciso",
+      "desc": "Resultado primeiro, com o mínimo de palavras"
+    },
+    "explanatory": {
+      "label": "Explicativo",
+      "desc": "Explica escolhas e padrões do código com cartões Insight"
+    },
+    "learning": {
+      "label": "Aprendizado",
+      "desc": "Deixa TODO(human) em decisões-chave, com cartões Learn"
+    },
+    "proactive": {
+      "label": "Proativo",
+      "desc": "Implementa na hora com suposições razoáveis; confirma ações arriscadas"
+    },
+    "suggest": {
+      "label": "Sugestão",
+      "desc": "Em tarefas grandes, propõe primeiro fluxo, dependências e abordagem; pequenas edições e conversa rodam direto"
+    }
+  },
+  "card": {
+    "insight": "Insight",
+    "learn": "Learn by Doing",
+    "suggest": "Proposta"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "出力スタイル",
+    "description": "Claude 風の出力スタイル（デフォルト / 簡潔 / 解説 / 学習 / 積極）と計画優先の提案モードを DSH のシステムプロンプトに注入し、Insight / Learn カードで表示します",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "nav": "出力スタイル",
+    "title": "出力スタイル",
+    "saved": "保存しました。次のメッセージから反映されます",
+    "cards": {
+      "title": "カード表示"
+    },
+    "subagents": {
+      "title": "サブエージェントにも適用"
+    },
+    "appendix": {
+      "title": "追加の指示",
+      "placeholder": "例：常に日本語で回答する"
+    },
+    "preview": {
+      "title": "注入プレビュー",
+      "empty": "デフォルトでは何も注入しません",
+      "copy": "コピー",
+      "copied": "コピー済み"
+    }
+  },
+  "style": {
+    "default": {
+      "label": "デフォルト",
+      "desc": "追加のスタイル指示なし"
+    },
+    "concise": {
+      "label": "簡潔",
+      "desc": "結論を先に、最小限の言葉で"
+    },
+    "explanatory": {
+      "label": "解説",
+      "desc": "実装の選択とコードベースのパターンを Insight カードで解説"
+    },
+    "learning": {
+      "label": "学習",
+      "desc": "重要な設計を TODO(human) として残し、Learn カードで依頼"
+    },
+    "proactive": {
+      "label": "積極",
+      "desc": "妥当な仮定ですぐ実装。危険な操作は確認します"
+    },
+    "suggest": {
+      "label": "提案",
+      "desc": "大きなタスクは最適なワークフロー・依存関係・実装方針を先に提案し、承認後に実行。小さな修正や雑談はそのまま対応"
+    }
+  },
+  "card": {
+    "insight": "Insight",
+    "learn": "Learn by Doing",
+    "suggest": "提案"
+  }
+}
