@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/search.ts"><img alt="ZCode Parity" src="https://img.shields.io/badge/search-ZCode_parity-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-toolsearch"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-toolsearch?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-toolsearch/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-toolsearch?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -54,13 +56,23 @@
 
 ## Installation et utilisation
 
+Installez directement depuis npm ([`@ddnoodles/dsh-toolsearch`](https://www.npmjs.com/package/@ddnoodles/dsh-toolsearch)) :
+
+```bash
+# Profil CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-toolsearch
+
+# Profil Desktop (après avoir fermé Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-toolsearch
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-toolsearch.git
 cd dsh-toolsearch
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-toolsearch-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-toolsearch-0.1.7.tgz
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
