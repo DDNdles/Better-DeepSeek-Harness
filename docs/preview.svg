@@ -41,4 +41,8 @@
 <path d="M580 112H594Q600 112 600 118V214Q600 220 594 220H574" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-dasharray="3 3"/>
 <path d="M579 216L574 220L579 224" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
+  <g data-version-badge="true">
+    <rect x="580" y="284" width="50" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#D5DFF8" stroke-width="0.8" />
+    <text x="605" y="293.2" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="#3A7BE0">v0.1.8</text>
+  </g>
 </svg>
