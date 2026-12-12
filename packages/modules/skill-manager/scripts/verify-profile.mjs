@@ -73,7 +73,7 @@ if (contextMode) {
   if (!bundles.includes('dsh-skill-manager')) fail(`Profile ${profileName} does not select the dsh-skill-manager bundle.`);
   if (!fs.existsSync(installedManifestPath)) fail(`Installed package not found: ${installedManifestPath}`);
   const installed = readJson(installedManifestPath);
-  if (installed.name !== 'dsh-skill-manager') fail(`Installed package is ${installed.name}, expected dsh-skill-manager.`);
+  if (installed.name !== '@ddnoodles/dsh-skill-manager') fail(`Installed package is ${installed.name}, expected @ddnoodles/dsh-skill-manager.`);
   for (const relative of ['dist/host/index.js', 'dist/client.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.zh.md']) {
     if (!fs.existsSync(path.join(installedDir, relative))) fail(`Installed package is missing ${relative}.`);
   }
