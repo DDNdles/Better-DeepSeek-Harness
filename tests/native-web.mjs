@@ -58,7 +58,8 @@ try {
   await screenshot('native-planner-picker.png');
   await search.press('Enter');
   await settings.getByRole('menuitem', { name: /^执行模型 选择模型/ }).click();
-  await menu.getByRole('menuitem', { name: 'fixture-executor', exact: true }).click();
+  const longName = 'fixture-executor-with-an-extraordinarily-long-display-name · routing group';
+  await menu.getByRole('menuitem', { name: longName, exact: true }).click();
   await settings.getByRole('menuitem', { name: /^规划模型 · 推理强度/ }).click();
   await menu.getByRole('menuitem', { name: 'High', exact: true }).click();
   await settings.getByRole('menuitem', { name: /^执行模型 · 推理强度/ }).click();
@@ -67,7 +68,34 @@ try {
   await settings.getByText('已保存模型组合。').waitFor();
   await settings.getByRole('switch', { name: '在此会话中启用' }).click();
   await settings.getByRole('switch', { name: '在此会话中启用', checked: true }).waitFor();
+  const checkLayout = async narrow => {
+    const bounds = await settings.evaluate(pane => {
+      const row = pane.querySelector('[data-dsho-row="model-executor"]');
+      const range = document.createRange();
+      range.selectNodeContents(row.querySelector('.dsho-menu-status'));
+      const lines = Array.from(range.getClientRects());
+      range.selectNodeContents(row.querySelector('.dsho-value-label'));
+      const labelLines = range.getClientRects().length;
+      const surface = pane.closest('[data-menu-material]');
+      const card = surface.getBoundingClientRect();
+      return {
+        paneWidth: pane.clientWidth, paneScrollWidth: pane.scrollWidth, menuWidth: surface.clientWidth,
+        menuScrollWidth: surface.scrollWidth, lineCount: lines.length, fitsViewport: card.left >= 0 && card.right <= innerWidth,
+        fitsCard: lines.every(line => line.left >= card.left && line.right <= card.right), labelLines,
+      };
+    });
+    assert(bounds.paneScrollWidth <= bounds.paneWidth && bounds.menuScrollWidth <= bounds.menuWidth, JSON.stringify(bounds));
+    assert(bounds.fitsViewport && bounds.fitsCard, JSON.stringify(bounds));
+    assert.equal(bounds.labelLines, 1, JSON.stringify(bounds));
+    if (narrow) assert(bounds.lineCount > 1, JSON.stringify(bounds));
+    else assert.equal(bounds.lineCount, 1, JSON.stringify(bounds));
+  };
+  await checkLayout(false);
   await screenshot('native-model-pair.png');
+  await page.setViewportSize({ width: 430, height: 740 });
+  await checkLayout(true);
+  await screenshot('native-model-pair-narrow.png');
+  await page.setViewportSize({ width: 1280, height: 820 });
   await settings.getByRole('menuitem', { name: '返回', exact: true }).click();
   assert(await entry.evaluate(button => button === document.activeElement));
   await entry.press('Escape');

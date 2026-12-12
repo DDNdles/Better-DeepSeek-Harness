@@ -91,7 +91,7 @@ export function OrchestratorIcon() {
 
 function Value({ label, value }: { label: string; value: string }) {
   return <span className="dsho-menu-copy">
-    <span>{label}</span><span className="dsho-menu-status" title={value}>{value}</span>
+    <span className="dsho-value-label">{label}</span><span className="dsho-menu-status" title={value}>{value}</span>
     <IconChevronRightOutlineRegular size={14} aria-hidden="true" />
   </span>;
 }
@@ -99,7 +99,7 @@ function Value({ label, value }: { label: string; value: string }) {
 function Choice({ label, selected, choose }: { label: string; selected: boolean; choose: () => void }) {
   return <MenuItemButton current={selected} onSelect={choose}>
     <span className="dsho-menu-copy">
-      <span className="dsho-model-name" title={label}>{label}</span>
+      <span title={label}>{label}</span>
       {selected && <IconCheckOutlineRegular size={14} aria-hidden="true" />}
     </span>
   </MenuItemButton>;

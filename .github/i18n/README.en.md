@@ -60,6 +60,7 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 ## Composer
 
 - The mode is **off by default** and toggled per conversation. The right side of the menu item shows the conversation's orchestration status.
+- The submenu sizes to its contents and wraps long model names in narrow windows. Long option lists scroll vertically only.
 - The pair is saved locally; conversation toggles reset when the Host restarts. Edits apply to the next fresh turn.
 - The same route with the same reasoning setting runs as one model. Different reasoning settings can still produce a hand-off on the same model.
 

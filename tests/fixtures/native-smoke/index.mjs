@@ -14,7 +14,8 @@ class Fixture extends LlmAdapter {
   }
 
   async resolveModel(provider, id) {
-    return { provider, id, name: id, context: { contextWindow: 128000 }, defaultMaxTokens: 4096,
+    const name = id === 'fixture-executor' ? 'fixture-executor-with-an-extraordinarily-long-display-name · routing group' : id;
+    return { provider, id, name, context: { contextWindow: 128000 }, defaultMaxTokens: 4096,
       reasoning: { efforts: [{ id: 'low', name: 'Low' }, { id: 'high', name: 'High' }] } };
   }
 
