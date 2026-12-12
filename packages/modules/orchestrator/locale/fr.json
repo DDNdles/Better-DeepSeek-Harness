@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Orchestrateur de modèles",
+    "description": "Orchestration bimodèle dans un même tour pour DeepSeek Harness : choisissez un modèle planificateur et un modèle exécuteur avec leur niveau de raisonnement, planifiez en lecture seule et passez le relais sur place depuis la zone de saisie",
+    "detail": "docs/DETAIL.md"
+  }
+}

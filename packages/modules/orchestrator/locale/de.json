@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Modell-Orchestrierung",
+    "description": "Duale Modell-Orchestrierung innerhalb eines Turns für DeepSeek Harness: separate Planer- und Ausführer-Modelle mit eigener Reasoning-Stufe, schreibgeschützte Planung, nahtlose Übergabe und begrenzter Rücksprung direkt aus dem Eingabefeld",
+    "detail": "docs/DETAIL.md"
+  }
+}

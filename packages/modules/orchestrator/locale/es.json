@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Orquestador de modelos",
+    "description": "Orquestación dual de modelos en el mismo turno para DeepSeek Harness: configura modelos independientes de planificación y ejecución con su nivel de razonamiento, planifica en solo lectura y traspasa el trabajo sin cambiar de conversación",
+    "detail": "docs/DETAIL.md"
+  }
+}
