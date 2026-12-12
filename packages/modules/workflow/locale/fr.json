@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "title": "Workflows dynamiques",
+    "description": "Orchestrez des workflows multi-agents depuis le chat avec /workflow, revue préalable, chronologie en direct, réglage de la concurrence et des modèles, et inspection des sous-agents",
+    "detail": "docs/DETAIL.md"
+  },
+  "command": {
+    "label": "Workflow",
+    "description": "Concevoir et lancer un workflow dynamique"
+  },
+  "panel": "Workflows",
+  "title": "Centre de workflows",
+  "subtitle": "Exécutions, définitions enregistrées et validation",
+  "views": "Vues de workflow",
+  "loading": "Chargement…",
+  "refresh": "Actualiser",
+  "session": {
+    "select": "Conversation",
+    "none": "Choisir une conversation",
+    "noneTitle": "Sélectionner une conversation",
+    "noneBody": "L'historique des workflows et les définitions enregistrées sont liés à une conversation."
+  },
+  "view": {
+    "runs": "Exécutions",
+    "saved": "Enregistrés",
+    "settings": "Paramètres",
+    "timeline": "Chronologie",
+    "actors": "Acteurs",
+    "steps": "Étapes",
+    "events": "Événements",
+    "artifacts": "Artefacts",
+    "source": "Source"
+  },
+  "status": {
+    "running": "En cours",
+    "waiting": "En attente",
+    "pending": "En file",
+    "completed": "Terminé",
+    "stopped": "Arrêté",
+    "errored": "En erreur"
+  },
+  "a11y": {
+    "runStatus": "Statut de l'exécution : {status}"
+  },
+  "runs": {
+    "empty": "Aucune exécution de workflow",
+    "emptyHint": "Créez-en un depuis une conversation avec /workflow.",
+    "select": "Choisir une exécution",
+    "selectHint": "Sélectionnez une exécution de workflow pour inspecter sa chronologie et son activité."
+  },
+  "approval": {
+    "title": "Examiner le workflow",
+    "pending": "Validation requise",
+    "description": "Examinez ce workflow avant son démarrage.",
+    "feedback": "Commentaire",
+    "allow": "Autoriser une fois",
+    "allowSession": "Toujours autoriser dans cette session",
+    "allowSessionHint": "Toujours autoriser ce workflow dans cette session ; aucune nouvelle confirmation jusqu'à la fin de la session.",
+    "deny": "Refuser",
+    "refine": "Affiner",
+    "refinePrompt": "Que faut-il modifier ?",
+    "refinePlaceholder": "Décrivez la modification et refusez cette version…",
+    "sendRefine": "Envoyer la demande de modification",
+    "phases": "{count} phases",
+    "agents": "{count} agents",
+    "defaultConcurrency": "Parallélisme par défaut",
+    "defaultModel": "Modèle de session",
+    "noStations": "Ce script ne comporte ni phases ni étapes d'agents ; examinez le code source ci-dessous.",
+    "operation": {
+      "create": "Créer",
+      "amend": "Modifier",
+      "fill": "Compléter le trou",
+      "save": "Enregistrer",
+      "resume": "Reprendre",
+      "eval": "Évaluer",
+      "retune": "Réajuster"
+    },
+    "adjust": {
+      "model": "Modèle de sous-agent",
+      "permission": "Permission du sous-agent",
+      "concurrency": "Parallélisme",
+      "decrease": "Réduire le parallélisme",
+      "increase": "Augmenter le parallélisme",
+      "apply": "Appliquer l'ajustement",
+      "applied": "Ajustement préparé ; il prendra effet après « Autoriser une fois » sur la carte d'approbation native."
+    },
+    "nativeHint": "Utilisez la carte d'approbation native dans le chat pour autoriser ou refuser.",
+    "save": {
+      "path": "Enregistrer sous",
+      "overwrite": "Un fichier existe déjà à cet emplacement et sera écrasé.",
+      "hidesGlobal": "Ce workflow de projet masque le workflow global du même nom.",
+      "hiddenByProject": "Un workflow de projet portant ce nom existe déjà et masque cet enregistrement global."
+    }
+  },
+  "run": {
+    "title": "Exécution de workflow",
+    "stop": "Arrêter l'exécution",
+    "stopDisabled": "Cette exécution ne peut plus être arrêtée",
+    "resume": "Reprendre",
+    "save": "Enregistrer",
+    "inspector": "Vues d'inspection",
+    "configure": "Configurer l'exécution et les sous-agents",
+    "sandbox": "Sandbox : {mode}",
+    "parallelism": "Parallélisme",
+    "tokens": "jetons",
+    "tools": "appels d'outil",
+    "nodes": "étapes",
+    "created": "Créé",
+    "views": "Vues d'exécution",
+    "usage": "{tokens} jetons · {steps}/{observed} étapes terminées",
+    "result": "Résultat",
+    "resultTitle": "Résultat",
+    "resultHint": "L'exécution s'est terminée sans résultat sérialisé.",
+    "resultCompletedHint": "Cette instance est terminée ; son résultat est envoyé à la conversation sous forme de message d'arrière-plan.",
+    "resultStopped": "Exécution arrêtée",
+    "resultErrored": "Exécution en erreur",
+    "noResult": "Aucun résultat.",
+    "noError": "L'exécution a échoué sans message.",
+    "noScript": "Le script source est indisponible pour cette exécution.",
+    "loading": "Chargement des détails de l'exécution…",
+    "sessionClosed": "La conversation {session} est fermée ; ouvrez-la pour inspecter cette exécution.",
+    "openConversation": "Ouvrir la conversation",
+    "waitingHoles": "{count} trou(s) en attente",
+    "waitingQuestions": "{count} question(s)",
+    "savedAs": "Enregistré · {name}",
+    "concurrency": "Concurrence max. {cap}",
+    "possiblyInterrupted": "Possiblement interrompue",
+    "viewHorizontal": "Vue graphe",
+    "viewSpine": "Vue liste",
+    "resumedFrom": "Ajusté depuis l’exécution",
+    "supersededBy": "Remplacée par",
+    "summary": {
+      "subagentModel": "Sous-agent {model}",
+      "agents": "{count} sous-agents",
+      "steps": "{settled}/{observed} étapes",
+      "tokens": "{tokens} jetons",
+      "artifacts": "{count} artefacts"
+    },
+    "section": {
+      "timeline": "Aperçu",
+      "actors": "Acteurs",
+      "steps": "Étapes",
+      "events": "Événements",
+      "artifacts": "Artefacts",
+      "source": "Source"
+    },
+    "stopReason": {
+      "user": "Arrêté par l'utilisateur",
+      "model": "Arrêté par le modèle",
+      "provider": "Arrêté par le fournisseur",
+      "interrupted": "Interrompu à l'arrêt de l'hôte",
+      "superseded": "Remplacé par une exécution plus récente"
+    },
+    "reasoningEffort": "Intensité de raisonnement"
+  },
+  "timeline": {
+    "workflow": "Workflow",
+    "station": "Phase",
+    "rounds": "{count} tours",
+    "fillHead": "Trou complété {name}",
+    "foldedStation": "Aller à {name}",
+    "ledgeLabel": "Aller à {count} phase(s) masquée(s)",
+    "waitingFor": "en attente {duration}",
+    "empty": "Cette exécution n'a pas de graphe de phases.",
+    "unavailable": "Cette exécution n'a pas de graphe de phases.",
+    "hole": {
+      "waiting": "en attente de code",
+      "open": "trou",
+      "filled": "complété"
+    }
+  },
+  "spine": {
+    "tasks": "{count} tâches",
+    "tools": "{count} appels d'outil"
+  },
+  "roster": {
+    "more": "{count} de plus",
+    "failed": "{count} en échec",
+    "unlisted": "{count} non listés ({settled} terminées)"
+  },
+  "card": {
+    "kind": {
+      "running": "Workflow en cours",
+      "pending": "Workflow en attente",
+      "completed": "Workflow terminé",
+      "stopped": "Workflow arrêté",
+      "errored": "Workflow en échec",
+      "superseded": "Workflow remplacé"
+    },
+    "phases": "{count} phases",
+    "agents": "{count} sous-agents"
+  },
+  "common": {
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "back": "Retour",
+    "expand": "Développer",
+    "collapse": "Réduire"
+  },
+  "source": {
+    "title": "Source du workflow",
+    "show": "Afficher la source",
+    "hide": "Masquer la source",
+    "unavailable": "La source du workflow est indisponible."
+  },
+  "actors": {
+    "title": "Acteurs",
+    "transcript": "Transcription",
+    "open": "Ouvrir la session",
+    "empty": "Aucun acteur n'a encore été exécuté."
+  },
+  "steps": {
+    "title": "Étapes et résultats",
+    "empty": "Aucune étape terminée.",
+    "unphased": "Hors phase",
+    "openArtifact": "Ouvrir l'artefact"
+  },
+  "events": {
+    "title": "Événements d'exécution",
+    "empty": "Aucun événement enregistré.",
+    "unknown": "événement"
+  },
+  "questions": {
+    "title": "Questions",
+    "answer": "Répondre à l'acteur",
+    "send": "Envoyer la réponse",
+    "sending": "Envoi…",
+    "empty": "Aucune question en attente.",
+    "anonymous": "Sous-agent",
+    "waited": "en attente {value}",
+    "noBody": "Le contenu de la question est indisponible.",
+    "placeholder": "Saisissez la réponse…",
+    "unavailable": "Cette question n'est plus modifiable car l'hôte a redémarré ; l'historique est en lecture seule.",
+    "readonly": "Lecture seule : l'hôte a redémarré, cette question ne peut pas recevoir de réponse."
+  },
+  "holes": {
+    "title": "Trous du workflow",
+    "name": "Trou",
+    "body": "Implémentation",
+    "fill": "Compléter le trou",
+    "filling": "Envoi…",
+    "empty": "Aucun trou en attente.",
+    "waited": "en attente {value}",
+    "line": "ligne {line}",
+    "placeholder": "Écrivez le corps TypeScript de ce trou…",
+    "waitingHint": "Compléter ce trou reprend l'exécution à partir d'ici.",
+    "filled": "Complété par {by}",
+    "state": {
+      "waiting": "en attente",
+      "open": "ouvert",
+      "filled": "complété"
+    }
+  },
+  "artifacts": {
+    "title": "Artefacts",
+    "open": "Ouvrir l'image",
+    "download": "Télécharger l'artefact",
+    "empty": "Aucune donnée d'artefact pour l'instant.",
+    "renderFailed": "Cet artefact ne peut pas être affiché ; sa spécification est invalide ou incomplète.",
+    "unavailable": "Le contenu de l'artefact est indisponible.",
+    "primary": "Principal",
+    "version": "Version",
+    "items": "{count} éléments",
+    "reportTruncated": "Seules les premières lignes du rapport sont affichées.",
+    "otherColumn": "Autre",
+    "kind": {
+      "file": "Fichier",
+      "markdown": "Document",
+      "chart": "Graphique",
+      "table": "Tableau",
+      "metrics": "Métriques",
+      "board": "Tableau de bord"
+    }
+  },
+  "saved": {
+    "title": "Workflows enregistrés",
+    "new": "Nouveau workflow",
+    "edit": "Modifier le workflow",
+    "update": "Mettre à jour le workflow",
+    "name": "Nom",
+    "scope": "Portée",
+    "description": "Description",
+    "whenToUse": "Quand l'utiliser",
+    "argsDeclaration": "Définitions des arguments",
+    "addArg": "Ajouter un argument",
+    "removeArg": "Supprimer l'argument {name}",
+    "argName": "Nom",
+    "argType": "Type",
+    "argDefault": "Défaut",
+    "argDescription": "Description",
+    "argUnnamed": "sans_nom",
+    "argEmptyName": "Le nom est requis",
+    "argDuplicateName": "Nom en double",
+    "argInvalidDefault": "La valeur par défaut ne correspond pas au type",
+    "script": "Workflow TypeScript",
+    "save": "Enregistrer le workflow",
+    "overwrite": "Écraser l'existant",
+    "run": "Exécuter le workflow enregistré",
+    "delete": "Supprimer",
+    "cancel": "Annuler",
+    "deleteConfirmTitle": "Supprimer ce workflow enregistré ?",
+    "deleteConfirmBody": "Le fichier {path} sera supprimé. Cette action est irréversible.",
+    "shadowed": "remplacé par le projet",
+    "shadowedHint": "Une définition de projet du même nom masque la définition globale.",
+    "invalidCount": "{count} fichier(s) illisible(s)",
+    "invalidReason": "Le fichier n'a pas pu être analysé.",
+    "group": {
+      "project": "Projet",
+      "global": "Global"
+    },
+    "groupOther": "Autres portées",
+    "empty": "Aucun workflow enregistré trouvé.",
+    "select": "Sélectionner un workflow enregistré",
+    "selectHint": "Choisissez une définition à inspecter, modifier ou exécuter.",
+    "arguments": "Arguments",
+    "argRequired": "Requis",
+    "argInvalidNumber": "Entrez un nombre",
+    "argInvalidJson": "JSON invalide",
+    "noArgs": "Ce workflow ne déclare aucun argument.",
+    "history": "Historique d'exécution",
+    "historyEmpty": "Aucune exécution de ce script exact pour l'instant.",
+    "path": "Chemin"
+  },
+  "chat": {
+    "active": "Workflows actifs",
+    "progress": "{settled}/{observed} étapes",
+    "lastEvent": "Dernier événement",
+    "questions": "{count} questions",
+    "holes": "{count} trous",
+    "openRun": "Ouvrir les détails de l'exécution"
+  },
+  "tab": {
+    "unavailableTitle": "Aucune conversation",
+    "unavailable": "Ouvrez un workflow depuis le centre de workflows ou une carte de conversation.",
+    "pickRun": "Choisissez une exécution depuis le centre de workflows."
+  },
+  "transcript": {
+    "title": "Transcription",
+    "loading": "Chargement de la transcription…",
+    "empty": "Aucun événement de transcription pour le moment.",
+    "error": "Impossible de charger la transcription.",
+    "user": "Utilisateur",
+    "assistant": "Assistant",
+    "tool": "Outil",
+    "result": "Résultat",
+    "toolError": "Erreur d'outil",
+    "turn": "Tour",
+    "noContent": "(aucun texte)"
+  },
+  "settings": {
+    "nav": "Workflows dynamiques",
+    "title": "Paramètres des workflows",
+    "subtitle": "Contrôle le déclenchement, la confirmation et l'héritage sandbox/modèle de la session principale",
+    "saved": "Enregistré",
+    "apply": "Appliquer",
+    "resetInherit": "Suivre la session principale",
+    "trigger": {
+      "title": "Mode de déclenchement",
+      "description": "Détermine quand les outils de workflow sont actifs dans les conversations",
+      "alwaysOn": {
+        "label": "Modèle et commande",
+        "desc": "Le modèle et /workflow peuvent déclencher des workflows"
+      },
+      "onDemand": {
+        "label": "Commande uniquement",
+        "desc": "Les outils restent inactifs jusqu'à l'exécution de /workflow"
+      },
+      "disabled": {
+        "label": "Jamais déclencher",
+        "desc": "Désactive /workflow et tous les outils de workflow"
+      }
+    },
+    "approval": {
+      "title": "Workflow de confirmation",
+      "description": "Exiger une validation avant de lancer ou modifier un workflow",
+      "ask": {
+        "label": "Demander avant lancement",
+        "desc": "Afficher la carte de confirmation du workflow avant l'exécution"
+      },
+      "alwaysAllow": {
+        "label": "Toujours autoriser",
+        "desc": "Ignorer les demandes de confirmation et lancer directement"
+      }
+    },
+    "permission": {
+      "title": "Permission sandbox par défaut",
+      "description": "Par défaut, les sous-agents partagent le sandbox et le répertoire du projet principal",
+      "inherit": {
+        "label": "Suivre la session principale",
+        "desc": "Toujours refléter le mode sandbox actif de la session"
+      },
+      "read-only": {
+        "label": "Lecture seule",
+        "desc": "Limiter les sous-agents à la lecture dans l'espace de travail"
+      },
+      "workspace-write": {
+        "label": "Écriture dans l'espace de travail",
+        "desc": "Autoriser la modification des fichiers du projet"
+      },
+      "danger-full-access": {
+        "label": "Accès complet",
+        "desc": "Autoriser un accès sandbox complet lorsque permis"
+      }
+    },
+    "model": {
+      "title": "Modèle de sous-agent par défaut",
+      "description": "Suivre le modèle de la session principale, laisser le modèle principal choisir ou fixer un modèle",
+      "inherit": "Suivre le modèle de la conversation principale",
+      "auto": "Choix libre par le modèle principal",
+      "autoDesc": "Laisser le modèle principal choisir les modèles selon la tâche",
+      "searchPlaceholder": "Rechercher des modèles…",
+      "searchClear": "Effacer la recherche",
+      "searchEmpty": "Aucun modèle correspondant"
+    },
+    "modelPrefs": {
+      "title": "Préférences et notes des modèles",
+      "subtitle": "Indiquez au modèle principal quels modèles privilégier selon la tâche ; il peut aussi les mettre à jour depuis le chat",
+      "guideTitle": "Règles globales de choix",
+      "guideDesc": "Appliquées automatiquement lorsque le choix libre par le modèle principal est activé",
+      "guidePlaceholder": "Ex. : Recherche : magpie/deepseek-v4.1-flash ; Frontend : claude-opus-5.5",
+      "notesTitle": "Descriptions par modèle",
+      "notesDesc": "Ajoutez des notes sur les points forts, la vitesse ou le coût de chaque modèle",
+      "notePlaceholder": "Ajouter une note d’usage ou de point fort…",
+      "save": "Enregistrer",
+      "clear": "Effacer",
+      "remove": "Supprimer la note",
+      "browseModels": "Parcourir tous les modèles",
+      "hideModels": "Masquer les modèles",
+      "annotatedCount": "{count} annotés",
+      "noModels": "Aucun modèle configuré disponible",
+      "emptyNotes": "Aucune note par modèle. Dépliez la liste ci-dessous ou demandez au modèle principal d’en enregistrer"
+    }
+  },
+  "errors": {
+    "title": "Échec de la requête",
+    "default": "La requête de workflow a échoué.",
+    "remote": "L'hôte de workflow a refusé la requête.",
+    "loading": "Impossible de charger les données du workflow.",
+    "action": "L'action a échoué.",
+    "sessionClosedTitle": "Conversation fermée",
+    "sessionClosedBody": "Cette exécution appartient à une conversation fermée. Ouvrez-la pour la charger ; son historique est conservé.",
+    "openSession": "Ouvrir la conversation"
+  }
+}

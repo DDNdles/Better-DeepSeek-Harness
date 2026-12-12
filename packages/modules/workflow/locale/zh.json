@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "title": "动态工作流",
+    "description": "在对话中用 /workflow 编排多智能体协作流程，支持启动前确认、实时阶段时间线、并发与模型调节，以及子智能体会话查看",
+    "detail": "docs/DETAIL.zh.md"
+  },
+  "command": {
+    "label": "工作流",
+    "description": "设计并启动动态工作流"
+  },
+  "panel": "工作流",
+  "title": "工作流中心",
+  "subtitle": "运行、已保存定义与审阅",
+  "views": "工作流视图",
+  "loading": "加载中…",
+  "refresh": "刷新",
+  "session": {
+    "select": "会话",
+    "none": "选择会话",
+    "noneTitle": "选择一个会话",
+    "noneBody": "工作流历史与已保存定义按会话隔离。"
+  },
+  "view": {
+    "runs": "运行",
+    "saved": "已保存",
+    "settings": "设置",
+    "timeline": "时间线",
+    "actors": "演员",
+    "steps": "步骤",
+    "events": "事件",
+    "artifacts": "产物",
+    "source": "源码"
+  },
+  "status": {
+    "running": "运行中",
+    "waiting": "等待中",
+    "pending": "排队中",
+    "completed": "已完成",
+    "stopped": "已停止",
+    "errored": "出错"
+  },
+  "a11y": {
+    "runStatus": "运行状态：{status}"
+  },
+  "runs": {
+    "empty": "没有工作流运行",
+    "emptyHint": "在会话中用 /workflow 创建一个。",
+    "select": "选择一个运行",
+    "selectHint": "选择一次工作流运行以查看时间线与活动。"
+  },
+  "approval": {
+    "title": "审阅工作流",
+    "pending": "等待审阅",
+    "description": "工作流启动前请先审阅。",
+    "feedback": "反馈",
+    "allow": "仅本次允许",
+    "allowSession": "本会话内始终允许",
+    "allowSessionHint": "本会话内始终允许此工作流，不再重复询问，直到会话结束。",
+    "deny": "拒绝",
+    "refine": "提出修改",
+    "refinePrompt": "需要修改什么？",
+    "refinePlaceholder": "描述修改意见并拒绝这一版…",
+    "sendRefine": "发送修改意见",
+    "phases": "{count} 个阶段",
+    "agents": "{count} 个代理",
+    "defaultConcurrency": "默认并发",
+    "defaultModel": "会话默认",
+    "noStations": "该脚本没有阶段或代理步骤，请审阅下方源码。",
+    "operation": {
+      "create": "创建",
+      "amend": "修订",
+      "fill": "补全留白",
+      "save": "保存",
+      "resume": "恢复",
+      "eval": "求值",
+      "retune": "调整并发"
+    },
+    "adjust": {
+      "model": "子代理模型",
+      "permission": "子代理权限",
+      "concurrency": "并发数",
+      "decrease": "减少并发",
+      "increase": "增加并发",
+      "apply": "应用调整",
+      "applied": "调整已暂存；在原生审批卡点「允许一次」后生效。"
+    },
+    "nativeHint": "允许或拒绝请使用聊天里的原生审批卡。",
+    "save": {
+      "path": "保存到",
+      "overwrite": "该路径已有文件，保存会覆盖它。",
+      "hidesGlobal": "这次保存的项目工作流会遮蔽同名的全局工作流。",
+      "hiddenByProject": "项目里已有同名工作流，它会遮蔽这次保存的全局工作流。"
+    }
+  },
+  "run": {
+    "title": "工作流运行",
+    "stop": "停止运行",
+    "stopDisabled": "此运行已结束，无法停止",
+    "resume": "恢复",
+    "save": "保存",
+    "inspector": "源码与调试视图",
+    "configure": "配置运行与子代理权限/模型",
+    "sandbox": "沙箱：{mode}",
+    "parallelism": "并发数",
+    "tokens": "tokens",
+    "tools": "次工具调用",
+    "nodes": "步",
+    "created": "创建时间",
+    "views": "运行视图",
+    "usage": "{tokens} tokens · 已结算 {steps}/{observed} 步",
+    "result": "结果",
+    "resultTitle": "结果",
+    "resultHint": "运行已完成，但没有可序列化的结果。",
+    "resultCompletedHint": "本实例已完成，结果以后台结果消息的形式投递到会话里。",
+    "resultStopped": "运行已停止",
+    "resultErrored": "运行出错",
+    "noResult": "没有结果。",
+    "noError": "运行失败，但没有错误消息。",
+    "noScript": "此运行没有可用的脚本源码。",
+    "loading": "正在加载运行详情…",
+    "sessionClosed": "会话 {session} 尚未打开；打开该会话后即可查看此运行。",
+    "openConversation": "打开会话",
+    "waitingHoles": "{count} 处留白待补全",
+    "waitingQuestions": "{count} 个提问待回复",
+    "savedAs": "已保存 · {name}",
+    "concurrency": "最大并发数 {cap}",
+    "possiblyInterrupted": "可能已中断",
+    "viewHorizontal": "横向时间线",
+    "viewSpine": "阶段清单",
+    "resumedFrom": "调整自运行",
+    "supersededBy": "已被替代",
+    "summary": {
+      "subagentModel": "子代理 {model}",
+      "agents": "{count} 个子代理",
+      "steps": "{settled}/{observed} 步",
+      "tokens": "{tokens} tokens",
+      "artifacts": "{count} 个产物"
+    },
+    "section": {
+      "timeline": "概览",
+      "actors": "参与者",
+      "steps": "步骤",
+      "events": "事件",
+      "artifacts": "产物",
+      "source": "源码"
+    },
+    "stopReason": {
+      "user": "用户停止",
+      "model": "模型停止",
+      "provider": "提供商停止",
+      "interrupted": "宿主停止时被中断",
+      "superseded": "已被更新的运行替代"
+    },
+    "reasoningEffort": "思考强度"
+  },
+  "timeline": {
+    "workflow": "工作流",
+    "station": "阶段",
+    "rounds": "{count} 轮",
+    "fillHead": "补全留白 {name}",
+    "foldedStation": "跳到 {name}",
+    "ledgeLabel": "查看隐藏的 {count} 个阶段",
+    "waitingFor": "已等待 {duration}",
+    "empty": "该运行没有阶段图。",
+    "unavailable": "该运行没有阶段图。",
+    "hole": {
+      "waiting": "等待补全",
+      "open": "留白",
+      "filled": "已补全"
+    }
+  },
+  "spine": {
+    "tasks": "{count} 个任务",
+    "tools": "{count} 次调用"
+  },
+  "roster": {
+    "more": "还有 {count} 个",
+    "failed": "{count} 失败",
+    "unlisted": "还有 {count} 个未列出（已结算 {settled}）"
+  },
+  "card": {
+    "kind": {
+      "running": "工作流运行中",
+      "pending": "工作流排队中",
+      "completed": "工作流已完成",
+      "stopped": "工作流已停止",
+      "errored": "工作流已失败",
+      "superseded": "工作流已被替代"
+    },
+    "phases": "{count} 个阶段",
+    "agents": "{count} 个子代理"
+  },
+  "common": {
+    "retry": "重试",
+    "cancel": "取消",
+    "close": "关闭",
+    "back": "返回",
+    "expand": "展开",
+    "collapse": "收起"
+  },
+  "source": {
+    "title": "工作流源码",
+    "show": "显示源码",
+    "hide": "隐藏源码",
+    "unavailable": "工作流源码不可用。"
+  },
+  "actors": {
+    "title": "演员",
+    "transcript": "转录",
+    "open": "打开会话",
+    "empty": "还没有演员运行。"
+  },
+  "steps": {
+    "title": "步骤与结果",
+    "empty": "还没有完成的步骤。",
+    "unphased": "未分阶段",
+    "openArtifact": "打开产物"
+  },
+  "events": {
+    "title": "运行事件",
+    "empty": "没有记录事件。",
+    "unknown": "事件"
+  },
+  "questions": {
+    "title": "提问",
+    "answer": "回答该演员",
+    "send": "发送回答",
+    "sending": "发送中…",
+    "empty": "没有待答问题。",
+    "anonymous": "子代理",
+    "waited": "已等待 {value}",
+    "noBody": "问题正文不可用。",
+    "placeholder": "输入回答…",
+    "unavailable": "宿主已重启，该问题无法再回答；运行历史为只读。",
+    "readonly": "只读：宿主已重启，此问题无法回答。"
+  },
+  "holes": {
+    "title": "工作流留白",
+    "name": "留白",
+    "body": "实现",
+    "fill": "补全留白",
+    "filling": "补全中…",
+    "empty": "没有等待中的留白。",
+    "waited": "已等待 {value}",
+    "line": "第 {line} 行",
+    "placeholder": "填写该留白的 TypeScript 实现…",
+    "waitingHint": "补全后运行会从该留白继续。",
+    "filled": "由 {by} 补全",
+    "state": {
+      "waiting": "等待中",
+      "open": "未补全",
+      "filled": "已补全"
+    }
+  },
+  "artifacts": {
+    "title": "产物",
+    "open": "打开图片",
+    "download": "下载产物",
+    "empty": "还没有产物数据。",
+    "renderFailed": "无法渲染该产物：spec 格式不完整或损坏。",
+    "unavailable": "产物内容不可用。",
+    "primary": "主交付物",
+    "version": "版本",
+    "items": "{count} 条",
+    "reportTruncated": "仅显示前若干条 report 数据。",
+    "otherColumn": "其他",
+    "kind": {
+      "file": "文件",
+      "markdown": "文档",
+      "chart": "图表",
+      "table": "表格",
+      "metrics": "指标",
+      "board": "看板"
+    }
+  },
+  "saved": {
+    "title": "已保存工作流",
+    "new": "新建工作流",
+    "edit": "编辑工作流",
+    "update": "更新工作流",
+    "name": "名称",
+    "scope": "范围",
+    "description": "描述",
+    "whenToUse": "使用时机",
+    "argsDeclaration": "参数声明",
+    "addArg": "添加参数",
+    "removeArg": "删除参数 {name}",
+    "argName": "名称",
+    "argType": "类型",
+    "argDefault": "默认值",
+    "argDescription": "说明",
+    "argUnnamed": "未命名",
+    "argEmptyName": "名称不能为空",
+    "argDuplicateName": "名称重复",
+    "argInvalidDefault": "默认值与类型不符",
+    "script": "TypeScript 工作流",
+    "save": "保存工作流",
+    "overwrite": "覆盖已有定义",
+    "run": "运行已保存工作流",
+    "delete": "删除",
+    "cancel": "取消",
+    "deleteConfirmTitle": "删除这个已保存工作流？",
+    "deleteConfirmBody": "{path} 将被删除，此操作不可撤销。",
+    "shadowed": "被项目定义覆盖",
+    "shadowedHint": "同名的项目定义会覆盖全局定义。",
+    "invalidCount": "{count} 个文件无法读取",
+    "invalidReason": "文件无法解析。",
+    "group": {
+      "project": "项目",
+      "global": "全局"
+    },
+    "groupOther": "其他范围",
+    "empty": "没有已保存的工作流。",
+    "select": "选择一个已保存工作流",
+    "selectHint": "选择一个定义以查看、编辑或运行。",
+    "arguments": "参数",
+    "argRequired": "必填",
+    "argInvalidNumber": "请输入数字",
+    "argInvalidJson": "JSON 格式错误",
+    "noArgs": "该工作流没有声明参数。",
+    "history": "运行历史",
+    "historyEmpty": "还没有该脚本的运行记录。",
+    "path": "路径"
+  },
+  "chat": {
+    "active": "活动工作流",
+    "progress": "{settled}/{observed} 步",
+    "lastEvent": "最近事件",
+    "questions": "{count} 个问题",
+    "holes": "{count} 处留白",
+    "openRun": "打开运行详情"
+  },
+  "tab": {
+    "unavailableTitle": "没有会话",
+    "unavailable": "请从会话中的工作流卡片打开一个工作流。",
+    "pickRun": "请从会话中的工作流卡片选择一个运行。"
+  },
+  "transcript": {
+    "title": "转录",
+    "loading": "正在加载转录…",
+    "empty": "还没有转录事件。",
+    "error": "转录加载失败。",
+    "user": "用户",
+    "assistant": "助手",
+    "tool": "工具",
+    "result": "结果",
+    "toolError": "工具错误",
+    "turn": "轮次",
+    "noContent": "（无文本）"
+  },
+  "settings": {
+    "nav": "动态工作流",
+    "title": "工作流设置",
+    "subtitle": "控制工作流触发方式、确认审批流，以及与主会话一致的沙箱与模型策略",
+    "saved": "已保存",
+    "apply": "应用",
+    "resetInherit": "跟随主会话",
+    "trigger": {
+      "title": "触发方式",
+      "description": "控制在会话中何时启用工作流工具",
+      "alwaysOn": {
+        "label": "模型可自动触发",
+        "desc": "模型本身与 /workflow 命令均可触发工作流"
+      },
+      "onDemand": {
+        "label": "必须命令触发",
+        "desc": "在会话中先输入 /workflow 命令后才激活工作流工具"
+      },
+      "disabled": {
+        "label": "永不触发",
+        "desc": "禁用 /workflow 命令及全部工作流工具"
+      }
+    },
+    "approval": {
+      "title": "确认工作流",
+      "description": "控制启动或修订工作流前的同意流程",
+      "ask": {
+        "label": "启动前询问确认",
+        "desc": "每次执行前在聊天中展示工作流确认卡片"
+      },
+      "alwaysAllow": {
+        "label": "不询问",
+        "desc": "跳过确认提示，直接同意并启动工作流"
+      }
+    },
+    "permission": {
+      "title": "默认子代理沙箱权限",
+      "description": "默认情况下工作流与子代理与主会话保持同一项目目录和沙箱权限",
+      "inherit": {
+        "label": "跟随主会话",
+        "desc": "始终与当前主会话的沙箱和权限模式一致"
+      },
+      "read-only": {
+        "label": "只读",
+        "desc": "限制子代理仅可在项目工作区内只读访问"
+      },
+      "workspace-write": {
+        "label": "工作区读写",
+        "desc": "允许子代理在当前项目目录内读写文件"
+      },
+      "danger-full-access": {
+        "label": "完全权限",
+        "desc": "允许子代理使用完全访问沙箱权限"
+      }
+    },
+    "model": {
+      "title": "默认子代理模型",
+      "description": "默认跟随主会话模型，也可交由主会话模型自选，或指定固定模型",
+      "inherit": "跟随主会话模型",
+      "auto": "主会话模型自选",
+      "autoDesc": "允许主会话模型按子任务自主挑选可用模型",
+      "searchPlaceholder": "搜索模型…",
+      "searchClear": "清除搜索",
+      "searchEmpty": "没有匹配的模型"
+    },
+    "modelPrefs": {
+      "title": "模型偏好与描述",
+      "subtitle": "告诉主会话模型各类任务优先选什么模型；也可以直接在对话里让主会话模型帮你记录或修改",
+      "guideTitle": "全局选型偏好",
+      "guideDesc": "开启「主会话模型自选」后，主会话模型编排工作流时会优先遵循这里的规则",
+      "guidePlaceholder": "例如：调研一般用 magpie/deepseek-v4.1-flash；前端一般用 claude-opus-5.5",
+      "notesTitle": "单模型描述",
+      "notesDesc": "为单个模型补充擅长场景、速度或成本说明，主会话模型会结合这些备注自主选型",
+      "notePlaceholder": "输入适用场景或特长备注…",
+      "save": "保存",
+      "clear": "清空",
+      "remove": "清除备注",
+      "browseModels": "浏览全部可用模型",
+      "hideModels": "收起全部模型",
+      "annotatedCount": "已备注 {count} 个",
+      "noModels": "暂无可用的模型列表",
+      "emptyNotes": "还没有单模型备注，可展开下方列表添加，或在对话中直接让主会话模型记录"
+    }
+  },
+  "errors": {
+    "title": "请求失败",
+    "default": "工作流请求失败。",
+    "remote": "工作流宿主拒绝了请求。",
+    "loading": "无法加载工作流数据。",
+    "action": "操作失败。",
+    "sessionClosedTitle": "会话未打开",
+    "sessionClosedBody": "这个运行属于一个尚未打开的会话。打开该会话即可加载；运行历史不会丢失。",
+    "openSession": "打开会话"
+  }
+}

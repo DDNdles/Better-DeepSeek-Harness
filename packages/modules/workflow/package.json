@@ -1,0 +1,108 @@
+{
+  "name": "dsh-workflow",
+  "version": "0.1.6",
+  "private": true,
+  "description": "Typed, durable multi-agent dynamic workflows for DeepSeek Harness",
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "./dist/host/index.js",
+  "exports": {
+    ".": "./dist/host/index.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "skills",
+    "vendor/zcode/dynamic-workflow/package.json",
+    "vendor/zcode/dynamic-workflow/dist",
+    "vendor/zcode/dynamic-workflow-runtime/package.json",
+    "vendor/zcode/dynamic-workflow-runtime/dist",
+    "vendor/zcode/presentation",
+    "vendor/zcode/LICENSE",
+    "vendor/zcode/SOURCE.json",
+    "vendor/zcode/UPSTREAM_NOTICE.md",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "workspaces": [
+    "vendor/zcode/dynamic-workflow",
+    "vendor/zcode/dynamic-workflow-runtime"
+  ],
+  "scripts": {
+    "vendor": "node scripts/vendor-zcode.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "test:upstream": "node scripts/test-upstream.mjs",
+    "check:parity": "node scripts/check-parity.mjs",
+    "verify:install": "node scripts/install-profile.mjs",
+    "verify": "npm run build && npm run typecheck && npm run typecheck:tests && npm test && npm run check:parity"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-subagent": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0"
+  },
+  "dependencies": {
+    "@zcode/dynamic-workflow": "file:vendor/zcode/dynamic-workflow",
+    "@zcode/dynamic-workflow-runtime": "file:vendor/zcode/dynamic-workflow-runtime",
+    "fast-glob": "3.3.3",
+    "lucide-react": "0.468.0",
+    "typescript": "5.9.3",
+    "yaml": "^2.8.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-api-gateway": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-typert-registry": "0.2.2-rc.1",
+    "@types/node": "24.10.1",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "esbuild": "0.27.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "vitest": "4.0.18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DDNdles/dsh-workflow.git"
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "title": "Dynamic workflows",
+    "description": "Orchestrate multi-agent workflows from chat with /workflow, pre-run review, live phase timelines, concurrency and model controls, and subagent inspection",
+    "detail": "docs/DETAIL.md"
+  },
+  "command": {
+    "label": "Workflow",
+    "description": "Design and launch a typed workflow"
+  },
+  "panel": "Workflows",
+  "title": "Workflow center",
+  "subtitle": "Runs, saved definitions and review",
+  "views": "Workflow views",
+  "loading": "Loading…",
+  "refresh": "Refresh",
+  "session": {
+    "select": "Conversation",
+    "none": "Choose a conversation",
+    "noneTitle": "Select a conversation",
+    "noneBody": "Workflow history and saved definitions are scoped to a conversation."
+  },
+  "view": {
+    "runs": "Runs",
+    "saved": "Saved",
+    "settings": "Settings",
+    "timeline": "Timeline",
+    "actors": "Actors",
+    "steps": "Steps",
+    "events": "Events",
+    "artifacts": "Artifacts",
+    "source": "Source"
+  },
+  "status": {
+    "running": "Running",
+    "waiting": "Waiting",
+    "pending": "Pending",
+    "completed": "Completed",
+    "stopped": "Stopped",
+    "errored": "Errored"
+  },
+  "a11y": {
+    "runStatus": "Run status: {status}"
+  },
+  "runs": {
+    "empty": "No workflow runs",
+    "emptyHint": "Create one from a conversation with /workflow.",
+    "select": "Choose a run",
+    "selectHint": "Select a workflow run to inspect its timeline and activity."
+  },
+  "approval": {
+    "title": "Review workflow",
+    "pending": "Needs review",
+    "description": "Review this workflow before it starts.",
+    "feedback": "Feedback",
+    "allow": "Allow once",
+    "allowSession": "Always allow in this session",
+    "allowSessionHint": "Always allow this workflow in this session; you will not be asked again until the session ends.",
+    "deny": "Decline",
+    "refine": "Refine",
+    "refinePrompt": "What should change?",
+    "refinePlaceholder": "Describe the change and decline this version…",
+    "sendRefine": "Send change request",
+    "phases": "{count} phases",
+    "agents": "{count} agents",
+    "defaultConcurrency": "Default parallelism",
+    "defaultModel": "Session default",
+    "noStations": "This script has no phases or agent steps; review the source below.",
+    "operation": {
+      "create": "Create",
+      "amend": "Amend",
+      "fill": "Fill hole",
+      "save": "Save",
+      "resume": "Resume",
+      "eval": "Evaluate",
+      "retune": "Retune"
+    },
+    "adjust": {
+      "model": "Subagent model",
+      "permission": "Subagent permission",
+      "concurrency": "Parallelism",
+      "decrease": "Decrease parallelism",
+      "increase": "Increase parallelism",
+      "apply": "Apply adjustment",
+      "applied": "Adjustment staged; it applies after Allow once on the native approval card."
+    },
+    "nativeHint": "Use the native approval card in chat to allow or reject.",
+    "save": {
+      "path": "Save to",
+      "overwrite": "A file already exists at this path and will be overwritten.",
+      "hidesGlobal": "This project workflow hides the same-named global workflow.",
+      "hiddenByProject": "A project workflow with this name already exists and hides this global save."
+    }
+  },
+  "run": {
+    "title": "Workflow run",
+    "stop": "Stop run",
+    "stopDisabled": "This run can no longer be stopped",
+    "resume": "Resume",
+    "save": "Save",
+    "inspector": "Inspector views",
+    "configure": "Configure run & subagents",
+    "sandbox": "Sandbox: {mode}",
+    "parallelism": "Parallelism",
+    "tokens": "tokens",
+    "tools": "tool calls",
+    "nodes": "steps",
+    "created": "Created",
+    "views": "Run views",
+    "usage": "{tokens} tokens · {steps}/{observed} steps settled",
+    "result": "Result",
+    "resultTitle": "Result",
+    "resultHint": "The run completed without a serialized result.",
+    "resultCompletedHint": "This instance completed; its result is delivered to the conversation as a background message.",
+    "resultStopped": "Run stopped",
+    "resultErrored": "Run errored",
+    "noResult": "No result.",
+    "noError": "The run failed without a message.",
+    "noScript": "Source script is unavailable for this run.",
+    "loading": "Loading run details…",
+    "sessionClosed": "Conversation {session} is closed; open it to inspect this run.",
+    "openConversation": "Open conversation",
+    "waitingHoles": "{count} hole(s) waiting",
+    "waitingQuestions": "{count} question(s)",
+    "savedAs": "Saved · {name}",
+    "concurrency": "Max concurrency {cap}",
+    "possiblyInterrupted": "Possibly interrupted",
+    "viewHorizontal": "Graph view",
+    "viewSpine": "List view",
+    "resumedFrom": "Adjusted from run",
+    "supersededBy": "Superseded by",
+    "summary": {
+      "subagentModel": "Subagent {model}",
+      "agents": "{count} subagents",
+      "steps": "{settled}/{observed} steps",
+      "tokens": "{tokens} tokens",
+      "artifacts": "{count} artifacts"
+    },
+    "section": {
+      "timeline": "Overview",
+      "actors": "Actors",
+      "steps": "Steps",
+      "events": "Events",
+      "artifacts": "Artifacts",
+      "source": "Source"
+    },
+    "stopReason": {
+      "user": "Stopped by the user",
+      "model": "Stopped by the model",
+      "provider": "Stopped by the provider",
+      "interrupted": "Interrupted when the host stopped",
+      "superseded": "Superseded by a newer run"
+    },
+    "reasoningEffort": "Reasoning effort"
+  },
+  "timeline": {
+    "workflow": "Workflow",
+    "station": "Phase",
+    "rounds": "{count} rounds",
+    "fillHead": "Filled hole {name}",
+    "foldedStation": "Go to {name}",
+    "ledgeLabel": "Jump to {count} hidden phase(s)",
+    "waitingFor": "waiting {duration}",
+    "empty": "This run has no phase graph.",
+    "unavailable": "This run has no phase graph.",
+    "hole": {
+      "waiting": "waiting for fill",
+      "open": "hole",
+      "filled": "filled"
+    }
+  },
+  "spine": {
+    "tasks": "{count} tasks",
+    "tools": "{count} tool calls"
+  },
+  "roster": {
+    "more": "{count} more",
+    "failed": "{count} failed",
+    "unlisted": "{count} unlisted ({settled} settled)"
+  },
+  "card": {
+    "kind": {
+      "running": "Workflow running",
+      "pending": "Workflow pending",
+      "completed": "Workflow completed",
+      "stopped": "Workflow stopped",
+      "errored": "Workflow failed",
+      "superseded": "Workflow superseded"
+    },
+    "phases": "{count} phases",
+    "agents": "{count} subagents"
+  },
+  "common": {
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  },
+  "source": {
+    "title": "Workflow source",
+    "show": "Show source",
+    "hide": "Hide source",
+    "unavailable": "Workflow source is unavailable."
+  },
+  "actors": {
+    "title": "Actors",
+    "transcript": "Transcript",
+    "open": "Open session",
+    "empty": "No actors have run yet."
+  },
+  "steps": {
+    "title": "Steps and results",
+    "empty": "No steps have completed.",
+    "unphased": "Unphased",
+    "openArtifact": "Open artifact"
+  },
+  "events": {
+    "title": "Run events",
+    "empty": "No events recorded.",
+    "unknown": "event"
+  },
+  "questions": {
+    "title": "Questions",
+    "answer": "Answer the actor",
+    "send": "Send answer",
+    "sending": "Sending…",
+    "empty": "No pending questions.",
+    "anonymous": "Subagent",
+    "waited": "waiting {value}",
+    "noBody": "The question body is unavailable.",
+    "placeholder": "Type the answer…",
+    "unavailable": "This question is no longer answerable because the host restarted; the run history is read-only.",
+    "readonly": "Read-only: the host restarted, so this question cannot be answered."
+  },
+  "holes": {
+    "title": "Workflow holes",
+    "name": "Hole",
+    "body": "Implementation",
+    "fill": "Fill hole",
+    "filling": "Filling…",
+    "empty": "No holes are waiting.",
+    "waited": "waiting {value}",
+    "line": "line {line}",
+    "placeholder": "Write the TypeScript body for this hole…",
+    "waitingHint": "Filling resumes the run from this hole.",
+    "filled": "Filled by {by}",
+    "state": {
+      "waiting": "waiting",
+      "open": "open",
+      "filled": "filled"
+    }
+  },
+  "artifacts": {
+    "title": "Artifacts",
+    "open": "Open image",
+    "download": "Download artifact",
+    "empty": "No artifact data yet.",
+    "renderFailed": "This artifact cannot be rendered; the spec is malformed or incomplete.",
+    "unavailable": "Artifact content is unavailable.",
+    "primary": "Primary",
+    "version": "Version",
+    "items": "{count} items",
+    "reportTruncated": "Only the first report rows are shown.",
+    "otherColumn": "Other",
+    "kind": {
+      "file": "File",
+      "markdown": "Document",
+      "chart": "Chart",
+      "table": "Table",
+      "metrics": "Metrics",
+      "board": "Board"
+    }
+  },
+  "saved": {
+    "title": "Saved workflows",
+    "new": "New workflow",
+    "edit": "Edit workflow",
+    "update": "Update workflow",
+    "name": "Name",
+    "scope": "Scope",
+    "description": "Description",
+    "whenToUse": "When to use",
+    "argsDeclaration": "Argument definitions",
+    "addArg": "Add argument",
+    "removeArg": "Remove argument {name}",
+    "argName": "Name",
+    "argType": "Type",
+    "argDefault": "Default",
+    "argDescription": "Description",
+    "argUnnamed": "unnamed",
+    "argEmptyName": "Name is required",
+    "argDuplicateName": "Duplicate name",
+    "argInvalidDefault": "Default does not match the type",
+    "script": "TypeScript workflow",
+    "save": "Save workflow",
+    "overwrite": "Overwrite existing",
+    "run": "Run saved workflow",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "deleteConfirmTitle": "Delete this saved workflow?",
+    "deleteConfirmBody": "The file at {path} will be removed. This cannot be undone.",
+    "shadowed": "overridden by project",
+    "shadowedHint": "A project definition with the same name shadows the global one.",
+    "invalidCount": "{count} file(s) could not be read",
+    "invalidReason": "The file could not be parsed.",
+    "group": {
+      "project": "Project",
+      "global": "Global"
+    },
+    "groupOther": "Other scopes",
+    "empty": "No saved workflows found.",
+    "select": "Select a saved workflow",
+    "selectHint": "Choose a definition to inspect, edit, or run it.",
+    "arguments": "Arguments",
+    "argRequired": "Required",
+    "argInvalidNumber": "Enter a number",
+    "argInvalidJson": "Invalid JSON",
+    "noArgs": "This workflow declares no arguments.",
+    "history": "Run history",
+    "historyEmpty": "No runs of this exact script yet.",
+    "path": "Path"
+  },
+  "chat": {
+    "active": "Active workflows",
+    "progress": "{settled}/{observed} steps",
+    "lastEvent": "Last event",
+    "questions": "{count} questions",
+    "holes": "{count} holes",
+    "openRun": "Open run details"
+  },
+  "tab": {
+    "unavailableTitle": "No conversation",
+    "unavailable": "Open a workflow from a conversation card.",
+    "pickRun": "Open a run from a conversation card."
+  },
+  "transcript": {
+    "title": "Transcript",
+    "loading": "Loading transcript…",
+    "empty": "No transcript events yet.",
+    "error": "The transcript could not be loaded.",
+    "user": "User",
+    "assistant": "Assistant",
+    "tool": "Tool",
+    "result": "Result",
+    "toolError": "Tool error",
+    "turn": "Turn",
+    "noContent": "(no text)"
+  },
+  "settings": {
+    "nav": "Dynamic workflows",
+    "title": "Workflow Settings",
+    "subtitle": "Control how workflows trigger, request confirmation, and inherit main session sandbox & models",
+    "saved": "Saved",
+    "apply": "Apply",
+    "resetInherit": "Inherit main session",
+    "trigger": {
+      "title": "Trigger mode",
+      "description": "Control when workflow tools are active in conversations",
+      "alwaysOn": {
+        "label": "Auto & command",
+        "desc": "Both the model and /workflow can trigger workflows"
+      },
+      "onDemand": {
+        "label": "Command only",
+        "desc": "Workflow tools remain inactive until you run /workflow in the conversation"
+      },
+      "disabled": {
+        "label": "Never trigger",
+        "desc": "Disable /workflow and all workflow tools"
+      }
+    },
+    "approval": {
+      "title": "Confirmation workflow",
+      "description": "Require review before running or modifying a workflow",
+      "ask": {
+        "label": "Ask before launch",
+        "desc": "Show the workflow confirmation card before executing"
+      },
+      "alwaysAllow": {
+        "label": "Always allow",
+        "desc": "Skip confirmation prompts and launch workflows directly"
+      }
+    },
+    "permission": {
+      "title": "Default subagent sandbox permission",
+      "description": "By default, subagents share the main session sandbox and project directory",
+      "inherit": {
+        "label": "Follow main session",
+        "desc": "Always mirror the active conversation sandbox mode"
+      },
+      "read-only": {
+        "label": "Read-only",
+        "desc": "Restrict subagents to read-only workspace access"
+      },
+      "workspace-write": {
+        "label": "Workspace write",
+        "desc": "Allow subagents to edit files inside the project directory"
+      },
+      "danger-full-access": {
+        "label": "Full access",
+        "desc": "Allow full sandbox access when permitted by the host"
+      }
+    },
+    "model": {
+      "title": "Default subagent model",
+      "description": "Follow the main conversation model, let the main session model choose, or pin a specific model",
+      "inherit": "Follow main conversation model",
+      "auto": "Main session model auto-select",
+      "autoDesc": "Let the main session model choose models per task",
+      "searchPlaceholder": "Search models…",
+      "searchClear": "Clear search",
+      "searchEmpty": "No matching models"
+    },
+    "modelPrefs": {
+      "title": "Model preferences & notes",
+      "subtitle": "Guide how the main session model picks subagent models; you can also ask the main session to update these directly in chat",
+      "guideTitle": "Routing preferences",
+      "guideDesc": "Followed automatically when main session auto-select is enabled",
+      "guidePlaceholder": "e.g. Research: magpie/deepseek-v4.1-flash; Frontend: claude-opus-5.5",
+      "notesTitle": "Per-model descriptions",
+      "notesDesc": "Add custom strengths, speed, or cost notes to individual models for main session selection",
+      "notePlaceholder": "Add usage note or strengths…",
+      "save": "Save",
+      "clear": "Clear",
+      "remove": "Remove note",
+      "browseModels": "Browse all available models",
+      "hideModels": "Hide all models",
+      "annotatedCount": "{count} noted",
+      "noModels": "No configured models available yet",
+      "emptyNotes": "No per-model notes yet. Expand the model list below or ask the main session model to save them"
+    }
+  },
+  "errors": {
+    "title": "Request failed",
+    "default": "Workflow request failed.",
+    "remote": "The workflow host rejected the request.",
+    "loading": "The workflow data could not be loaded.",
+    "action": "The action failed.",
+    "sessionClosedTitle": "Conversation not open",
+    "sessionClosedBody": "This run belongs to a conversation that is not open. Open it to load the run; its history is kept.",
+    "openSession": "Open conversation"
+  }
+}
