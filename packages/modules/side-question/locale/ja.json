@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "サイド質問",
+    "description": "dsh-sidebar-chat 必須。テキストを選択して Ctrl+E を押すと、右サイドバーにネイティブ会話を開き引用チップを自動挿入します（親会話全体は送信しません）",
+    "detail": "docs/DETAIL.md"
+  },
+  "pill": {
+    "quote": "引用",
+    "sideQuestion": "サイド質問"
+  },
+  "tab": {
+    "title": "サイド質問"
+  },
+  "shortcut": {
+    "label": "サイド質問を開く",
+    "noSession": "アクティブな会話がありません"
+  }
+}

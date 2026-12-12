@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Seitenfrage",
+    "description": "Erfordert dsh-sidebar-chat. Text markieren und Strg+E drücken, um eine native Seitenleisten-Unterhaltung mit Zitat-Chip und begrenztem lokalem Kontext zu öffnen",
+    "detail": "docs/DETAIL.md"
+  },
+  "pill": {
+    "quote": "Zitieren",
+    "sideQuestion": "Seitenfrage"
+  },
+  "tab": {
+    "title": "Seitenfrage"
+  },
+  "shortcut": {
+    "label": "Seitenfrage öffnen",
+    "noSession": "Keine aktive Unterhaltung verfügbar"
+  }
+}
