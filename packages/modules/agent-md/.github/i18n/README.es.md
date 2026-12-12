@@ -24,11 +24,21 @@ Un **editor nativo de `AGENTS.md` / `CLAUDE.md`** para **DeepSeek Harness (DSH)*
 
 ## Instalación
 
+Instala directamente desde npm ([`@ddnoodles/dsh-agent-md`](https://www.npmjs.com/package/@ddnoodles/dsh-agent-md)):
+
+```bash
+# Perfil CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-agent-md
+
+# Perfil Desktop (tras cerrar Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-agent-md
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-agent-md.git
 cd dsh-agent-md
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-agent-md-0.1.3.tgz
 ```

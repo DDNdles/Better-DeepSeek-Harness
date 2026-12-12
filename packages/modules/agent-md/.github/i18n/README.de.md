@@ -24,11 +24,21 @@ Ein **nativer `AGENTS.md` / `CLAUDE.md`-Anweisungseditor** für **DeepSeek Harne
 
 ## Installation
 
+Direkt über npm installieren ([`@ddnoodles/dsh-agent-md`](https://www.npmjs.com/package/@ddnoodles/dsh-agent-md)):
+
+```bash
+# CLI / Web-Profil
+dsh plugin --profile web add @ddnoodles/dsh-agent-md
+
+# Desktop-Profil (nach dem Beenden von Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-agent-md
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-agent-md.git
 cd dsh-agent-md
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-agent-md-0.1.3.tgz
 ```

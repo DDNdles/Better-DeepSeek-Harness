@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/client/AgentMdSettingsRow.tsx"><img alt="Native DSH Primitives" src="https://img.shields.io/badge/ui-DSH_primitives-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-agent-md"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-agent-md?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-agent-md/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-agent-md?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -67,6 +69,16 @@ A **native `AGENTS.md` / `CLAUDE.md` instruction editor plugin** for **DeepSeek 
 
 ### Build & Install
 
+Published on npm as [`@ddnoodles/dsh-agent-md`](https://www.npmjs.com/package/@ddnoodles/dsh-agent-md). Install directly from npm:
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-agent-md
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-agent-md
+```
+
 Download a release tarball from [Releases](https://github.com/DDNdles/dsh-agent-md/releases) or build `0.1.0` from source:
 
 ```bash
@@ -80,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-agent-md-0.1.3.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +101,7 @@ node scripts/verify-profile.mjs --profile web
 Install the `.tgz` from **Settings → Plugins → Install from file**, or via the bundled CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-agent-md-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-agent-md-0.1.3.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

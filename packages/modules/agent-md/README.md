@@ -10,6 +10,8 @@
   <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="src/client/AgentMdSettingsRow.tsx"><img alt="Native DSH Primitives" src="https://img.shields.io/badge/ui-DSH_primitives-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-agent-md"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-agent-md?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-agent-md/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-agent-md?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -67,6 +69,16 @@
 
 ### 安装插件
 
+已发布至 npm（[`@ddnoodles/dsh-agent-md`](https://www.npmjs.com/package/@ddnoodles/dsh-agent-md)），推荐直接一键安装：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-agent-md
+
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add @ddnoodles/dsh-agent-md
+```
+
 可从 [Releases](https://github.com/DDNdles/dsh-agent-md/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.2`：
 
 ```bash
@@ -80,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-agent-md-0.1.2.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-agent-md-0.1.3.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +101,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-agent-md-0.1.2.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-agent-md-0.1.3.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
