@@ -77,7 +77,7 @@ if (contextMode) {
   if (!bundles.includes('dsh-agent-md')) fail(`Profile ${profileName} does not select the dsh-agent-md bundle.`);
   if (!fs.existsSync(installedManifestPath)) fail(`Installed package not found: ${installedManifestPath}`);
   const installed = readJson(installedManifestPath);
-  if (installed.name !== 'dsh-agent-md') fail(`Installed package is ${installed.name}, expected dsh-agent-md.`);
+  if (installed.name !== '@ddnoodles/dsh-agent-md') fail(`Installed package is ${installed.name}, expected @ddnoodles/dsh-agent-md.`);
   for (const relative of ['dist/host/index.js', 'dist/client.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.zh.md']) {
     if (!fs.existsSync(path.join(installedDir, relative))) fail(`Installed package is missing ${relative}.`);
   }
