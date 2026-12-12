@@ -8,6 +8,8 @@
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-share"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-share?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-share/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-share?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -33,13 +35,23 @@ Plugin para **DeepSeek Harness (DSH)** para **importação nativa de logs de ses
 
 ## Instalação
 
+Instale diretamente pelo npm ([`@ddnoodles/dsh-share`](https://www.npmjs.com/package/@ddnoodles/dsh-share)):
+
+```bash
+# Perfil CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-share
+
+# Perfil Desktop (após fechar o Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-share
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-share.git
 cd dsh-share
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-share-0.1.5.tgz
 ```
 
 Consulte a documentação completa em [English README](README.en.md) ou [中文 README](../../README.md).

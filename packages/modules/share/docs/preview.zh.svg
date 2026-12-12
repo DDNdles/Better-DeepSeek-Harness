@@ -81,4 +81,8 @@
   <rect x="428" y="232" width="180" height="36" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
   <text x="440" y="254" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#94A3B8">直接继续对话，与自建会话一致…</text>
   <circle cx="592" cy="250" r="9" fill="#2563EB"/>
+  <g data-version-badge="true">
+    <rect x="580" y="284" width="50" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#D5DFF8" stroke-width="0.8" />
+    <text x="605" y="293.2" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="#3A7BE0">v0.1.5</text>
+  </g>
 </svg>

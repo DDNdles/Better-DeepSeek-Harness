@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/slicer.ts"><img alt="Session V4 Native" src="https://img.shields.io/badge/format-Session_V4_native-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-share"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-share?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-share/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-share?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -67,7 +69,17 @@
 
 ### Installation
 
-Download `dsh-share-0.1.4.tgz` from [Releases](https://github.com/DDNdles/dsh-share/releases) or build from source:
+Published on npm as [`@ddnoodles/dsh-share`](https://www.npmjs.com/package/@ddnoodles/dsh-share). Install directly from npm:
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-share
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-share
+```
+
+Download `ddnoodles-dsh-share-0.1.5.tgz` from [Releases](https://github.com/DDNdles/dsh-share/releases) or build from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-share.git
@@ -80,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web profile:**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-share-0.1.5.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +101,7 @@ node scripts/verify-profile.mjs --profile web
 Install via **Settings → Plugins → Install from file**, or using the bundled CLI while Desktop is closed:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-share-0.1.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-share-0.1.5.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
