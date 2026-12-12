@@ -161,10 +161,53 @@ export function apply(ctx: any): void {
     );
   }
 
-  // Initial sync with Host control service (falls back to default active modules if RPC unavailable)
+  // Initial sync + lightweight watch so toggles made in DSH's native Plugins page
+  // immediately reconcile client modules without requiring a manual page reload.
+  let lastActiveSignature = '';
+  const syncFromHost = async (signal?: AbortSignal) => {
+    try {
+      const status = await fetchControlStatus(ctx, signal);
+      const signature = status.modules
+        .filter((item) => item.status === 'active' && item.enabled)
+        .map((item) => item.id)
+        .sort()
+        .join(',');
+      if (signature !== lastActiveSignature) {
+        lastActiveSignature = signature;
+        await reconcileClientModules(status);
+      }
+    } catch {
+      if (lastActiveSignature === '') {
+        lastActiveSignature = '__fallback__';
+        await reconcileClientModules(undefined);
+      }
+    }
+  };
+
   const controller = new AbortController();
-  ctx.effect(() => () => controller.abort());
-  fetchControlStatus(ctx, controller.signal)
-    .then((status) => reconcileClientModules(status))
-    .catch(() => reconcileClientModules(undefined));
+  ctx.effect(() => {
+    const onFocus = () => {
+      if (!disposed) void syncFromHost(controller.signal);
+    };
+    const timer =
+      typeof setInterval === 'function'
+        ? setInterval(() => {
+            if (disposed) return;
+            if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+            void syncFromHost(controller.signal);
+          }, 3000)
+        : undefined;
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('focus', onFocus);
+    }
+    return () => {
+      controller.abort();
+      if (timer !== undefined) clearInterval(timer);
+      if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
+        window.removeEventListener('focus', onFocus);
+      }
+    };
+  }, 'better-deepseek-harness: host status sync');
+
+  void syncFromHost(controller.signal);
 }

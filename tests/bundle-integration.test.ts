@@ -173,6 +173,51 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(await call('dshOutputStyle', 'settings')).toMatchObject({ style: 'default' });
     }));
 
+  it('mounts 21 subpath Cordis components in loader-managed mode and reacts to native disposal', () =>
+    withHost(async (ctx, home) => {
+      const loaderEntries = [
+        { id: 'better-deepseek-harness', options: { id: 'better-deepseek-harness', name: 'better-deepseek-harness' } },
+        ...ACTIVE_MODULES.map(({ id }) => ({
+          id: `bdsh-${id}`,
+          options: { id: `bdsh-${id}`, name: `better-deepseek-harness/${id}` },
+        })),
+      ];
+      ctx.reflect.provide('loader' as never, { entries: () => loaderEntries } as never);
+      const { control } = await startHost(ctx, home);
+
+      // Before any subpath components are mounted, all modules wait as disabled in DSH Plugins
+      const initial = await control('status');
+      expect(initial.modules.every((item) => item.status === 'disabled')).toBe(true);
+
+      // Mount all 21 built subpath component modules just like DSH Cordis Loader does
+      const fibers = new Map<string, { dispose: () => unknown }>();
+      for (const { id } of ACTIVE_MODULES) {
+        const mod = await import(pathToFileURL(path.join(dist, 'host/modules', `${id}.js`)).href);
+        const fiber = ctx.plugin(mod);
+        fibers.set(id, fiber);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 60));
+
+      const afterAttach = await control('status');
+      expect(afterAttach.modules.filter((item) => item.status === 'active').length).toBe(21);
+      expect(ctx.get('dshWorkflow' as never)).toBeUndefined();
+
+      // Disposing a native component in DSH Plugins disables it and cascades to dependents
+      await fibers.get('sidebar-chat')!.dispose();
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      const afterDispose = await control('status');
+      expect(afterDispose.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('disabled');
+      expect(afterDispose.modules.find((item) => item.id === 'side-question')?.status).toBe('dependency-disabled');
+
+      // Re-mounting restores both sidebar-chat and side-question
+      const sidebarMod = await import(pathToFileURL(path.join(dist, 'host/modules/sidebar-chat.js')).href);
+      ctx.plugin(sidebarMod);
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      const afterRestore = await control('status');
+      expect(afterRestore.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('active');
+      expect(afterRestore.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
+    }));
+
   it('registers only a lazy client factory, then mounts 19 modules in dependency order', async () => {
     const code = await fs.readFile(path.join(dist, 'client.js'), 'utf8');
     const load = vi.fn();

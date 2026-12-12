@@ -109,6 +109,22 @@ assert.deepEqual([...pkg.dsh.client.inject].sort(), [...injections].sort(), 'Inc
 assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'Runtime dependencies must be bundled');
 const patch = parse(read(path.join(bundle, pkg.dsh.bundle.patch)));
 assert(patch.some((row) => row.id === 'ui-settings-models' && row.disabled === true), 'Duplicate Models page');
-assert(patch.some((row) => row.insert?.some(({ id, name }) => id === pkg.name && name === pkg.name)), 'Missing bundle patch');
+const inserted = patch.flatMap((row) => (Array.isArray(row.insert) ? row.insert : []));
+assert(inserted.some(({ id, name }) => id === pkg.name && name === pkg.name), 'Missing root bundle patch');
+for (const { id } of MODULE_CATALOG) {
+  const expectedName = `${pkg.name}/${id}`;
+  assert(
+    inserted.some((row) => row.id === `bdsh-${id}` && row.name === expectedName),
+    `Missing component entry in cordis.patch.yml for ${id}`,
+  );
+  assert.equal(pkg.exports[`./${id}`], `./dist/host/modules/${id}.js`, `Missing subpath export for ./${id}`);
+  assert.equal(pkg.exports[`./${id}/icon`], `./dist/meta/${id}/icon.svg`, `Missing icon export for ./${id}/icon`);
+  assert.equal(
+    pkg.exports[`./${id}/locale/*.json`],
+    `./dist/meta/${id}/locale/*.json`,
+    `Missing locale export for ./${id}/locale/*.json`,
+  );
+}
+assert.equal(inserted.length, MODULE_CATALOG.length + 1, 'Expected 1 core entry + 21 module component entries');
 
-console.log(`[check-conflicts] PASS: ${hosts.length} hosts, ${clients.length} clients, ${services.length} RPC namespaces including control, ${sections.length} settings sections, ${injections.size} injections.`);
+console.log(`[check-conflicts] PASS: ${hosts.length} hosts, ${clients.length} clients, ${inserted.length} patch components (1 core + ${MODULE_CATALOG.length} modules), ${services.length} RPC namespaces including control, ${sections.length} settings sections, ${injections.size} injections.`);

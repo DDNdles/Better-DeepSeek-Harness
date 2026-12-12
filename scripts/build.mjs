@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { MODULE_CATALOG } from '../packages/shared/src/catalog.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE_DIR = path.join(ROOT, 'packages', 'bundle');
@@ -192,6 +193,52 @@ await fs.cp(
 const workflowSkills = path.join(BUNDLE_DIR, 'skills/dynamic-workflows');
 await fs.rm(workflowSkills, { recursive: true, force: true });
 await fs.cp(path.join(WORKFLOW_DIR, 'skills/dynamic-workflows'), workflowSkills, { recursive: true });
+
+// Emit 21 lightweight subpath Cordis component entries + their native icons & meta locales
+const hostModulesDir = path.join(DIST_DIR, 'host/modules');
+const metaRootDir = path.join(DIST_DIR, 'meta');
+await fs.mkdir(hostModulesDir, { recursive: true });
+await fs.mkdir(metaRootDir, { recursive: true });
+
+for (const { id } of MODULE_CATALOG) {
+  const entrySource = [
+    `import { createSubmodulePlugin } from '../index.js';`,
+    `const plugin = createSubmodulePlugin(${JSON.stringify(id)});`,
+    `export const name = plugin.name;`,
+    `export const inject = plugin.inject;`,
+    `export const apply = plugin.apply;`,
+    `export default plugin;`,
+    '',
+  ].join('\n');
+  await fs.writeFile(path.join(hostModulesDir, `${id}.js`), entrySource, 'utf8');
+
+  const srcModuleDir = path.join(MODULES_DIR, id);
+  const dstMetaDir = path.join(metaRootDir, id);
+  const dstLocaleDir = path.join(dstMetaDir, 'locale');
+  await fs.mkdir(dstLocaleDir, { recursive: true });
+  await fs.copyFile(path.join(srcModuleDir, 'icon.svg'), path.join(dstMetaDir, 'icon.svg'));
+
+  const srcLocaleDir = path.join(srcModuleDir, 'locale');
+  const enRaw = JSON.parse(await fs.readFile(path.join(srcLocaleDir, 'en.json'), 'utf8'));
+  const fallbackTitle = typeof enRaw?.meta?.title === 'string' && enRaw.meta.title.trim() ? enRaw.meta.title.trim() : id;
+  const fallbackDesc = typeof enRaw?.meta?.description === 'string' && enRaw.meta.description.trim() ? enRaw.meta.description.trim() : fallbackTitle;
+
+  const localeEntries = await fs.readdir(srcLocaleDir);
+  for (const fileName of localeEntries) {
+    if (!fileName.endsWith('.json')) continue;
+    const raw = JSON.parse(await fs.readFile(path.join(srcLocaleDir, fileName), 'utf8'));
+    const title = typeof raw?.meta?.title === 'string' && raw.meta.title.trim() ? raw.meta.title.trim() : fallbackTitle;
+    const description =
+      typeof raw?.meta?.description === 'string' && raw.meta.description.trim()
+        ? raw.meta.description.trim()
+        : fallbackDesc;
+    await fs.writeFile(
+      path.join(dstLocaleDir, fileName),
+      `${JSON.stringify({ meta: { title, description } }, null, 2)}\n`,
+      'utf8',
+    );
+  }
+}
 
 const clientBuild = await build({
   entryPoints: [path.join(BUNDLE_DIR, 'src/client/index.tsx')],

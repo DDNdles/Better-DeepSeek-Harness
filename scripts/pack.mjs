@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { MODULE_CATALOG } from '../packages/shared/src/catalog.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE_DIR = path.join(ROOT, 'packages', 'bundle');
@@ -52,6 +53,12 @@ const requiredFiles = [
   'package/dist/host/workflow.js',
   'package/dist/host/skills/grill-me/SKILL.md',
   ...['SKILL.md', 'examples.md', 'patterns.md'].map((file) => `package/skills/dynamic-workflows/${file}`),
+  ...MODULE_CATALOG.flatMap(({ id }) => [
+    `package/dist/host/modules/${id}.js`,
+    `package/dist/meta/${id}/icon.svg`,
+    `package/dist/meta/${id}/locale/en.json`,
+    `package/dist/meta/${id}/locale/zh.json`,
+  ]),
   'package/dist/client.js',
   ...['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'].map((locale) => `package/locale/${locale}.json`),
   'package/README.md',

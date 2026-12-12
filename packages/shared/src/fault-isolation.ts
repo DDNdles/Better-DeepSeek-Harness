@@ -48,12 +48,22 @@ export function detectLegacyPluginConflicts(
   } catch {
     loader = undefined;
   }
-  const entries = loader?.entries;
-  if (entries && typeof entries[Symbol.iterator] === 'function') {
-    for (const entry of entries) {
+  const rawEntries = typeof loader?.entries === 'function' ? loader.entries() : loader?.entries;
+  if (rawEntries && typeof rawEntries[Symbol.iterator] === 'function') {
+    for (const entry of rawEntries) {
       if (!entry || entry.disabled) continue;
-      const pkgName = typeof entry.name === 'string' ? entry.name : '';
-      const rowId = typeof entry.id === 'string' ? entry.id : '';
+      const pkgName =
+        typeof entry.options?.name === 'string'
+          ? entry.options.name
+          : typeof entry.name === 'string'
+            ? entry.name
+            : '';
+      const rowId =
+        typeof entry.options?.id === 'string'
+          ? entry.options.id
+          : typeof entry.id === 'string'
+            ? entry.id
+            : '';
       if (target.has(pkgName)) conflicts.add(pkgName);
       if (target.has(rowId)) conflicts.add(rowId);
     }

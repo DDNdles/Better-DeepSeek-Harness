@@ -1,7 +1,9 @@
 import os from 'node:os';
 import path from 'node:path';
+import { Service } from '@deepseek-ai/cordis';
 import Schema from '@deepseek-ai/schemastery';
 import { resolveDshHome } from '@deepseek-ai/dsh-home-paths';
+import { MODULE_BY_ID, type ModuleId } from '@bdsh/shared';
 import { BundleControlService } from './control-service.js';
 import { BundleControlRpcService } from './rpc.js';
 
@@ -19,6 +21,37 @@ export const Config: Schema<BundleConfig> = Schema.object({
   dataDir: Schema.string().default(''),
   disabledModules: Schema.array(Schema.string()).default([]),
 });
+
+class BdshRuntimeService extends Service {
+  constructor(
+    ctx: any,
+    public readonly control: BundleControlService,
+  ) {
+    super(ctx, 'bdshRuntime');
+  }
+}
+
+export function createSubmodulePlugin(id: ModuleId) {
+  if (!(id in MODULE_BY_ID)) {
+    throw new Error(`[better-deepseek-harness] unknown submodule id: ${id}`);
+  }
+  return {
+    name: `better-deepseek-harness/${id}`,
+    inject: ['bdshRuntime'] as const,
+    apply(subCtx: any): void {
+      const runtime = subCtx.bdshRuntime as BdshRuntimeService | undefined;
+      const control = runtime?.control;
+      if (!control) return;
+      void control.attachLoaderModule(id, subCtx);
+      subCtx.effect(
+        () => () => {
+          void control.detachLoaderModule(id, subCtx);
+        },
+        `better-deepseek-harness/${id}: lifecycle`,
+      );
+    },
+  };
+}
 
 function resolveEffectiveDshHome(config: Partial<BundleConfig>): string {
   const explicit = typeof config?.dshHome === 'string' ? config.dshHome.trim() : '';
@@ -48,8 +81,11 @@ export function apply(ctx: any, config: Partial<BundleConfig> = {}): void {
   });
 
   ctx.effect(() => () => control.dispose(), 'better-deepseek-harness: control lifecycle');
+  ctx.plugin(BdshRuntimeService, control);
   ctx.plugin(BundleControlRpcService, control);
   control.start();
 
-  ctx.logger?.info?.(`[better-deepseek-harness] active (dataDir=${dataDir})`);
+  ctx.logger?.info?.(
+    `[better-deepseek-harness] active (dataDir=${dataDir}, loaderManaged=${String(control.isLoaderManaged)})`,
+  );
 }
