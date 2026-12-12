@@ -116,5 +116,33 @@
         "desc": "Storage usage analyzer and safe disk cleaner"
       }
     }
+  },
+  "feedback": {
+    "button": "Feedback",
+    "modalTitle": "Better DSH Feedback",
+    "close": "Close",
+    "bridgeLabel": "Better DSH Plugin Feedback",
+    "showOptions": "Module & diagnostics ▾",
+    "hideOptions": "Hide options ▴",
+    "typeLabel": "Feedback type",
+    "types": {
+      "bug": "Bug Report",
+      "enhancement": "Feature Request",
+      "question": "Question"
+    },
+    "moduleLabel": "Module",
+    "moduleAll": "General / Whole Suite",
+    "titlePlaceholder": "Short title (optional, auto-filled from first line)",
+    "detailsLabel": "Feedback details",
+    "detailsPlaceholder": "Describe the bug, steps to reproduce, or feature suggestion...",
+    "includeDiagnostics": "Include Better DSH version & module health (no chats or private paths)",
+    "submitToGitHub": "Open Better DSH GitHub Issue ↗",
+    "prefillHint": "Opens a pre-filled GitHub Issue in your browser—review and click Submit.",
+    "opened": "Opened pre-filled GitHub Issue in your browser",
+    "openedTruncated": "Opened GitHub Issue (truncated for URL length—copy full Markdown if needed)",
+    "popupBlocked": "Popup blocked; copied feedback Markdown to clipboard instead",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied feedback Markdown to clipboard",
+    "copyFailed": "Could not copy to clipboard"
   }
 }

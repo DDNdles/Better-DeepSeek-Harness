@@ -9,14 +9,23 @@ import {
   type ModuleStatusSnapshot,
   type ModuleToggleMap,
 } from '@bdsh/shared';
+import pkg from '../../package.json' with { type: 'json' };
 import { WIRED_HOST_MODULES, type HostModuleRegistration } from './registry.js';
 import { BundleSettingsStore } from './store.js';
+
+export interface BundleDiagnostics {
+  readonly version: string;
+  readonly platform: string;
+  readonly arch: string;
+  readonly nodeVersion: string;
+}
 
 export interface ControlStatusPayload {
   readonly modules: readonly ModuleStatusSnapshot[];
   readonly enabledMap: ModuleToggleMap;
   readonly legacyConflicts: readonly string[];
   readonly loaderManaged?: boolean;
+  readonly diagnostics?: BundleDiagnostics;
 }
 
 const SUBMODULE_PREFIX = 'better-deepseek-harness/';
@@ -223,6 +232,12 @@ export class BundleControlService {
       enabledMap: toggles,
       legacyConflicts: Array.from(this.legacyConflicts),
       loaderManaged: this.loaderManagedMode,
+      diagnostics: {
+        version: typeof pkg.version === 'string' ? pkg.version : '0.0.0',
+        platform: process.platform,
+        arch: process.arch,
+        nodeVersion: process.version,
+      },
     };
   }
 

@@ -1,9 +1,18 @@
 import type { ModuleId, ModuleStatusSnapshot, ModuleToggleMap } from '@bdsh/shared';
 
+export interface BundleDiagnostics {
+  readonly version: string;
+  readonly platform: string;
+  readonly arch: string;
+  readonly nodeVersion: string;
+}
+
 export interface ControlStatusResponse {
   readonly modules: readonly ModuleStatusSnapshot[];
   readonly enabledMap: ModuleToggleMap;
   readonly legacyConflicts: readonly string[];
+  readonly loaderManaged?: boolean;
+  readonly diagnostics?: BundleDiagnostics;
 }
 
 export async function callControlRpc<T = unknown>(

@@ -116,5 +116,33 @@
         "desc": "ディスク使用量を分析し、安全に空き容量を確保"
       }
     }
+  },
+  "feedback": {
+    "button": "フィードバック",
+    "modalTitle": "Better DSH フィードバック",
+    "close": "閉じる",
+    "bridgeLabel": "Better DSH プラグインフィードバック",
+    "showOptions": "モジュール・診断 ▾",
+    "hideOptions": "オプションを隠す ▴",
+    "typeLabel": "種類",
+    "types": {
+      "bug": "バグ報告",
+      "enhancement": "機能リクエスト",
+      "question": "質問"
+    },
+    "moduleLabel": "対象モジュール",
+    "moduleAll": "全体 / 共通",
+    "titlePlaceholder": "タイトル（任意・空欄時は1行目から自動生成）",
+    "detailsLabel": "詳細",
+    "detailsPlaceholder": "問題の内容、再現手順、または機能提案を入力してください...",
+    "includeDiagnostics": "Better DSH バージョンとモジュール状態を添付（会話やパスは含みません）",
+    "submitToGitHub": "Better DSH GitHub Issue を開く ↗",
+    "prefillHint": "入力済みの GitHub Issue ページをブラウザで開きます。確認して Submit を押してください。",
+    "opened": "入力済みの GitHub Issue ページをブラウザで開きました",
+    "openedTruncated": "GitHub Issue を開きました（長いため一部省略・完全版は Markdown コピー可能）",
+    "popupBlocked": "ポップアップがブロックされたため Markdown をクリップボードにコピーしました",
+    "copyMarkdown": "Markdown をコピー",
+    "copied": "Markdown をクリップボードにコピーしました",
+    "copyFailed": "コピーに失敗しました"
   }
 }

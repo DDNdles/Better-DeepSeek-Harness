@@ -116,5 +116,33 @@
         "desc": "Speicherbelegung analysieren und sicher Platz freigeben"
       }
     }
+  },
+  "feedback": {
+    "button": "Feedback",
+    "modalTitle": "Better DSH Feedback",
+    "close": "Schließen",
+    "bridgeLabel": "Better DSH Plugin-Feedback",
+    "showOptions": "Modul & Diagnose ▾",
+    "hideOptions": "Optionen ausblenden ▴",
+    "typeLabel": "Feedback-Typ",
+    "types": {
+      "bug": "Fehlerbericht",
+      "enhancement": "Funktionswunsch",
+      "question": "Frage"
+    },
+    "moduleLabel": "Modul",
+    "moduleAll": "Allgemein / Gesamtes Paket",
+    "titlePlaceholder": "Kurzer Titel (optional, sonst aus erster Zeile)",
+    "detailsLabel": "Details",
+    "detailsPlaceholder": "Fehler, Reproduktionsschritte oder Vorschlag beschreiben...",
+    "includeDiagnostics": "Better DSH Version & Modulstatus anhängen (keine Chats oder Pfade)",
+    "submitToGitHub": "Better DSH GitHub Issue öffnen ↗",
+    "prefillHint": "Öffnet ein vorausgefülltes GitHub Issue im Browser – prüfen und absenden.",
+    "opened": "Vorausgefülltes GitHub Issue im Browser geöffnet",
+    "openedTruncated": "GitHub Issue geöffnet (gekürzt wegen URL-Limit – Markdown bei Bedarf kopieren)",
+    "popupBlocked": "Popup blockiert; Feedback-Markdown wurde in die Zwischenablage kopiert",
+    "copyMarkdown": "Markdown kopieren",
+    "copied": "Feedback-Markdown in die Zwischenablage kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen"
   }
 }

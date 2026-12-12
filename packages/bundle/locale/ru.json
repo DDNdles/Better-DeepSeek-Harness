@@ -116,5 +116,33 @@
         "desc": "Анализ использования диска и безопасное освобождение места"
       }
     }
+  },
+  "feedback": {
+    "button": "Отзыв",
+    "modalTitle": "Отзыв о Better DSH",
+    "close": "Закрыть",
+    "bridgeLabel": "Отзыв о плагине Better DSH",
+    "showOptions": "Модуль и диагностика ▾",
+    "hideOptions": "Скрыть опции ▴",
+    "typeLabel": "Тип",
+    "types": {
+      "bug": "Ошибка (Bug)",
+      "enhancement": "Предложение",
+      "question": "Вопрос"
+    },
+    "moduleLabel": "Модуль",
+    "moduleAll": "Общее / Весь набор",
+    "titlePlaceholder": "Краткий заголовок (необязательно, берётся из первой строки)",
+    "detailsLabel": "Подробности",
+    "detailsPlaceholder": "Опишите проблему, шаги воспроизведения или предложение...",
+    "includeDiagnostics": "Приложить версию и статус модулей Better DSH (без чатов и путей)",
+    "submitToGitHub": "Открыть GitHub Issue Better DSH ↗",
+    "prefillHint": "Откроет предзаполненный GitHub Issue в браузере — проверьте и нажмите Submit.",
+    "opened": "Предзаполненный GitHub Issue открыт в браузере",
+    "openedTruncated": "GitHub Issue открыт (обрезано по длине URL — можно скопировать полный Markdown)",
+    "popupBlocked": "Всплывающее окно заблокировано; Markdown скопирован в буфер обмена",
+    "copyMarkdown": "Копировать Markdown",
+    "copied": "Markdown скопирован в буфер обмена",
+    "copyFailed": "Не удалось скопировать"
   }
 }

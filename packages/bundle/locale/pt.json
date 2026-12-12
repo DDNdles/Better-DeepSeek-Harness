@@ -116,5 +116,33 @@
         "desc": "Analise o uso do disco e libere espaço com segurança"
       }
     }
+  },
+  "feedback": {
+    "button": "Feedback",
+    "modalTitle": "Feedback do Better DSH",
+    "close": "Fechar",
+    "bridgeLabel": "Feedback do plugin Better DSH",
+    "showOptions": "Módulo e diagnóstico ▾",
+    "hideOptions": "Ocultar opções ▴",
+    "typeLabel": "Tipo",
+    "types": {
+      "bug": "Relatar bug",
+      "enhancement": "Sugestão",
+      "question": "Pergunta"
+    },
+    "moduleLabel": "Módulo",
+    "moduleAll": "Geral / Pacote completo",
+    "titlePlaceholder": "Título curto (opcional, preenchido pela primeira linha)",
+    "detailsLabel": "Detalhes",
+    "detailsPlaceholder": "Descreva o problema, passos para reproduzir ou sua sugestão...",
+    "includeDiagnostics": "Incluir versão e status dos módulos Better DSH (sem conversas ou caminhos)",
+    "submitToGitHub": "Abrir GitHub Issue do Better DSH ↗",
+    "prefillHint": "Abre um GitHub Issue preenchido no navegador — revise e clique em Submit.",
+    "opened": "GitHub Issue preenchido aberto no navegador",
+    "openedTruncated": "GitHub Issue aberto (truncado pelo limite da URL — copie o Markdown completo se precisar)",
+    "popupBlocked": "Pop-up bloqueado; o Markdown foi copiado para a área de transferência",
+    "copyMarkdown": "Copiar Markdown",
+    "copied": "Markdown copiado para a área de transferência",
+    "copyFailed": "Falha ao copiar"
   }
 }

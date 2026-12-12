@@ -116,5 +116,33 @@
         "desc": "Analysez l’espace occupé et libérez de la place en toute sécurité"
       }
     }
+  },
+  "feedback": {
+    "button": "Commentaires",
+    "modalTitle": "Commentaires Better DSH",
+    "close": "Fermer",
+    "bridgeLabel": "Commentaires du plugin Better DSH",
+    "showOptions": "Module et diagnostic ▾",
+    "hideOptions": "Masquer les options ▴",
+    "typeLabel": "Type",
+    "types": {
+      "bug": "Signalement de bug",
+      "enhancement": "Suggestion",
+      "question": "Question"
+    },
+    "moduleLabel": "Module",
+    "moduleAll": "Général / Suite complète",
+    "titlePlaceholder": "Titre court (optionnel, repris de la première ligne)",
+    "detailsLabel": "Détails",
+    "detailsPlaceholder": "Décrivez le bug, les étapes de reproduction ou votre suggestion...",
+    "includeDiagnostics": "Inclure la version et l’état des modules Better DSH (sans chats ni chemins)",
+    "submitToGitHub": "Ouvrir un GitHub Issue Better DSH ↗",
+    "prefillHint": "Ouvre un GitHub Issue prérempli dans le navigateur — vérifiez puis cliquez sur Submit.",
+    "opened": "GitHub Issue prérempli ouvert dans le navigateur",
+    "openedTruncated": "GitHub Issue ouvert (tronqué pour la longueur d’URL — copiez le Markdown complet si besoin)",
+    "popupBlocked": "Popup bloquée ; le Markdown a été copié dans le presse-papiers",
+    "copyMarkdown": "Copier le Markdown",
+    "copied": "Markdown copié dans le presse-papiers",
+    "copyFailed": "Échec de la copie"
   }
 }

@@ -23,6 +23,7 @@ import {
   toggleModuleRpc,
   type ControlStatusResponse,
 } from './rpc.js';
+import { FeedbackModal } from './FeedbackModal.js';
 
 type Translator = (key: string, params?: Record<string, unknown>) => string;
 
@@ -64,6 +65,7 @@ export function ControlCenterSection({ ctx, t, onStatusUpdated }: ControlCenterP
   const [category, setCategory] = useState<'all' | ModuleCategory>('all');
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; error?: boolean } | null>(null);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -165,6 +167,13 @@ export function ControlCenterSection({ ctx, t, onStatusUpdated }: ControlCenterP
           <Button
             variant="outline"
             size="sm"
+            onClick={() => setFeedbackOpen(true)}
+          >
+            {t('feedback.button')}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
             disabled={busyId !== null}
             onClick={() => void handleReset()}
           >
@@ -239,6 +248,13 @@ export function ControlCenterSection({ ctx, t, onStatusUpdated }: ControlCenterP
           </span>
         )}
       </div>
+
+      <FeedbackModal
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        t={t}
+        status={data}
+      />
     </div>
   );
 }

@@ -78,12 +78,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.4.2.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.4.3.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.2.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.3.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -91,7 +91,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.2.t
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.2.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.3.tgz"
 ```
 
 安装重启后打开 **设置 → Better DSH** 即可按 5 大领域分组查看全部模块健康状态、搜索过滤并即时开关已接入模块。

@@ -116,5 +116,33 @@
         "desc": "本地磁盘占用分析与安全清理工具"
       }
     }
+  },
+  "feedback": {
+    "button": "反馈",
+    "modalTitle": "Better DSH 反馈",
+    "close": "关闭",
+    "bridgeLabel": "Better DSH 插件反馈",
+    "showOptions": "选模块 / 诊断 ▾",
+    "hideOptions": "收起选项 ▴",
+    "typeLabel": "反馈类型",
+    "types": {
+      "bug": "Bug 反馈",
+      "enhancement": "功能建议",
+      "question": "使用咨询"
+    },
+    "moduleLabel": "涉及模块",
+    "moduleAll": "全部 / 套件通用",
+    "titlePlaceholder": "简短标题（可选，留空自动提取首行）",
+    "detailsLabel": "反馈详情",
+    "detailsPlaceholder": "请描述遇到的问题、复现步骤或功能建议...",
+    "includeDiagnostics": "附带 Better DSH 版本与模块运行状态（不含对话或私密路径）",
+    "submitToGitHub": "提交到 Better DSH GitHub Issue ↗",
+    "prefillHint": "将在浏览器打开预填好的 GitHub Issue 页面，确认后点击 Submit 即可。",
+    "opened": "已在浏览器打开预填好的 GitHub Issue 页面",
+    "openedTruncated": "已打开 GitHub Issue（内容较长已截断，可点击复制完整 Markdown）",
+    "popupBlocked": "浏览器拦截了新窗口，已自动复制反馈 Markdown 到剪贴板",
+    "copyMarkdown": "复制 Markdown",
+    "copied": "已复制反馈 Markdown 到剪贴板",
+    "copyFailed": "复制失败，请手动复制内容"
   }
 }
