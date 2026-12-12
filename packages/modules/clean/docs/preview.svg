@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" rx="14" fill="#F3F4F6" />
+  <!-- Left DSH conversation window with top-right menu -->
+  <rect x="20" y="20" width="248" height="260" rx="14" fill="#FFFFFF" stroke="#E5E7EB" />
+  <path d="M20 34C20 26.268 26.268 20 34 20H254C261.732 20 268 26.268 268 34V52H20V34Z" fill="#FAFAFA" />
+  <line x1="20" y1="52" x2="268" y2="52" stroke="#ECEEF2" />
+  <rect x="34" y="32" width="90" height="8" rx="4" fill="#D1D5DB" />
+  <!-- Top-right ... overflow button + rightbar icon -->
+  <rect x="214" y="26" width="22" height="20" rx="6" fill="#ECEEF2" stroke="#171717" stroke-width="1" />
+  <circle cx="221" cy="36" r="1.15" fill="#111827" />
+  <circle cx="225" cy="36" r="1.15" fill="#111827" />
+  <circle cx="229" cy="36" r="1.15" fill="#111827" />
+  <rect x="240" y="26" width="18" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB" />
+  <line x1="251" y1="30" x2="251" y2="42" stroke="#9CA3AF" stroke-width="1.2" />
+
+  <!-- Top-right dropdown menu card -->
+  <rect x="74" y="58" width="182" height="148" rx="12" fill="#FFFFFF" stroke="#E5E7EB" />
+  <rect x="86" y="70" width="108" height="7" rx="3.5" fill="#D1D5DB" />
+  <rect x="86" y="88" width="124" height="7" rx="3.5" fill="#D1D5DB" />
+  <line x1="84" y1="106" x2="246" y2="106" stroke="#F1F5F9" />
+  <rect x="86" y="116" width="92" height="7" rx="3.5" fill="#D1D5DB" />
+  <line x1="84" y1="134" x2="246" y2="134" stroke="#F1F5F9" />
+  <!-- Highlighted Storage Manager entry -->
+  <rect x="82" y="142" width="166" height="28" rx="8" fill="#F3F4F6" />
+  <rect x="92" y="151" width="11" height="10" rx="2" stroke="#171717" stroke-width="1.3" />
+  <text x="110" y="160" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="500" fill="#111827">Storage Manager</text>
+  <text x="234" y="160" font-family="system-ui,sans-serif" font-size="11" fill="#6B7280">↗</text>
+  <rect x="86" y="182" width="64" height="7" rx="3.5" fill="#D1D5DB" />
+
+  <!-- Left chat composer hint -->
+  <rect x="34" y="226" width="220" height="40" rx="12" fill="#FAFAFA" stroke="#E5E7EB" />
+  <text x="48" y="250" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#6B7280">/clean</text>
+  <circle cx="236" cy="246" r="9" fill="#171717" />
+
+  <!-- Connecting arrow -->
+  <path d="M258 156H286" stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="3.5 3" />
+  <path d="M282 151.5L287.5 156L282 160.5" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Right Storage Manager modal (DSH native white card style) -->
+  <rect x="292" y="16" width="328" height="268" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+  <text x="310" y="38" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="500" fill="#111827">Storage Manager</text>
+  <rect x="520" y="24" width="66" height="20" rx="6" fill="#FFFFFF" stroke="#D1D5DB" />
+  <text x="553" y="37.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="#111827">Recalculate</text>
+  <text x="601" y="38.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#6B7280">×</text>
+
+  <!-- Card 1: DSH Summary Card -->
+  <rect x="308" y="52" width="296" height="68" rx="12" fill="#FFFFFF" stroke="#E5E7EB" />
+  <text x="320" y="70" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="#111827">DeepSeek Harness Total Usage</text>
+  <text x="320" y="81" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" fill="#9CA3AF">39,525 files</text>
+  <text x="592" y="76" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600" fill="#111827">2.67 GB</text>
+  <line x1="320" y1="88" x2="592" y2="88" stroke="#F1F5F9" />
+  <text x="320" y="107" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" fill="#6B7280">742.1 MB safely reclaimable</text>
+  <rect x="514" y="94" width="78" height="20" rx="6" fill="#171717" />
+  <text x="553" y="107.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" font-weight="500" fill="#FFFFFF">Safe Clean All</text>
+
+  <!-- Card 2: Drive breakdown card -->
+  <rect x="308" y="128" width="296" height="76" rx="12" fill="#FFFFFF" stroke="#E5E7EB" />
+  <text x="320" y="144" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="500" fill="#111827">C:\  ·  ~/.dsh</text>
+  <rect x="320" y="151" width="272" height="7" rx="3.5" fill="#F3F4F6" />
+  <rect x="320" y="151" width="84" height="7" rx="3.5" fill="#3B82F6" />
+  <rect x="405" y="151" width="66" height="7" fill="#22C55E" />
+  <rect x="472" y="151" width="46" height="7" fill="#8B5CF6" />
+  <rect x="519" y="151" width="32" height="7" fill="#F97316" />
+  <rect x="552" y="151" width="20" height="7" fill="#06B6D4" />
+  <rect x="573" y="151" width="19" height="7" rx="3" fill="#EC4899" />
+
+  <circle cx="324" cy="173" r="3" fill="#3B82F6" />
+  <text x="332" y="176" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" fill="#374151">Caches</text>
+  <text x="444" y="176" text-anchor="end" font-family="system-ui,sans-serif" font-size="9.5" font-weight="500" fill="#6B7280">708 MB</text>
+
+  <circle cx="468" cy="173" r="3" fill="#22C55E" />
+  <text x="476" y="176" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" fill="#374151">Sessions</text>
+  <text x="592" y="176" text-anchor="end" font-family="system-ui,sans-serif" font-size="9.5" font-weight="500" fill="#6B7280">512 MB</text>
+
+  <circle cx="324" cy="191" r="3" fill="#8B5CF6" />
+  <text x="332" y="194" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" fill="#374151">Runtimes</text>
+  <text x="444" y="194" text-anchor="end" font-family="system-ui,sans-serif" font-size="9.5" font-weight="500" fill="#6B7280">256 MB</text>
+
+  <circle cx="468" cy="191" r="3" fill="#EC4899" />
+  <text x="476" y="194" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" fill="#374151">Plugin Cache</text>
+  <text x="592" y="194" text-anchor="end" font-family="system-ui,sans-serif" font-size="9.5" font-weight="500" fill="#6B7280">36.4 MB</text>
+
+  <!-- Card 3: Unified Category Rows Card -->
+  <rect x="308" y="212" width="296" height="62" rx="12" fill="#FFFFFF" stroke="#E5E7EB" />
+  <rect x="318" y="219" width="18" height="18" rx="5" fill="#F3F4F6" />
+  <text x="344" y="227" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="500" fill="#111827">Caches &amp; Pending Updates</text>
+  <text x="344" y="237" font-family="system-ui,sans-serif" font-size="8.5" fill="#9CA3AF">708 MB · 708 MB cleanable</text>
+  <rect x="542" y="219" width="40" height="17" rx="5" fill="#FFFFFF" stroke="#D1D5DB" />
+  <text x="562" y="230.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="#111827">Clean</text>
+  <text x="592" y="231" font-family="system-ui,sans-serif" font-size="11" fill="#9CA3AF">›</text>
+
+  <line x1="308" y1="243" x2="604" y2="243" stroke="#F1F5F9" />
+
+  <rect x="318" y="250" width="18" height="18" rx="5" fill="#F3F4F6" />
+  <text x="344" y="258" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="500" fill="#111827">Plugin Tarball Cache · Protected</text>
+  <text x="344" y="268" font-family="system-ui,sans-serif" font-size="8.5" fill="#9CA3AF">36.4 MB · 33.5 MB orphan</text>
+  <rect x="542" y="250" width="40" height="17" rx="5" fill="#FFFFFF" stroke="#D1D5DB" />
+  <text x="562" y="261.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="#111827">Clean</text>
+  <text x="592" y="262" font-family="system-ui,sans-serif" font-size="11" fill="#9CA3AF">›</text>
+</svg>
