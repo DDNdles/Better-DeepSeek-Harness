@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Turn Rail",
+    "description": "Side timeline with equal-height day pills, automatic expansion around the active prompt, and Markdown previews on hover",
+    "detail": "docs/DETAIL.md"
+  }
+}
