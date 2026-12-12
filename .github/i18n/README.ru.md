@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/skill-manager.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/policy.ts"><img alt="Per-Workspace Skills" src="https://img.shields.io/badge/skills-per--workspace-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-skill-manager?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-skill-manager/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-skill-manager?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -57,7 +59,17 @@
 
 ## Установка и использование
 
-Скачайте `dsh-skill-manager-0.1.0.tgz` из [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) или соберите из исходников:
+Установите напрямую из npm ([`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager)):
+
+```bash
+# Профиль CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-skill-manager
+
+# Профиль Desktop (после закрытия Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
+```
+
+Скачайте `ddnoodles-dsh-skill-manager-0.3.4.tgz` из [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) или соберите из исходников:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -65,7 +77,7 @@ cd dsh-skill-manager
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-skill-manager-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.4.tgz
 ```
 
 В Desktop-клиенте выберите `.tgz` в **Настройки → Плагины → Установить из файла** или используйте встроенный CLI с `--profile desktop`.
