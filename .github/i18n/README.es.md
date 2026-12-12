@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/driver/dsh.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/host/service.ts"><img alt="SQLite WAL" src="https://img.shields.io/badge/sqlite-WAL-3A7BE0?style=flat-square&labelColor=24292F&logo=sqlite&logoColor=white" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-workflow"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-workflow?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-workflow/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-workflow?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -65,9 +67,19 @@
 | Node.js | `>= 24.0.0` | Usa `node:sqlite` integrado y ESM nativo |
 | [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) (recomendado) | `>= 0.1.0` | Abre cualquier subagente en una pestaña nativa de solo lectura en la barra lateral derecha |
 
+Instala directamente desde npm ([`@ddnoodles/dsh-workflow`](https://www.npmjs.com/package/@ddnoodles/dsh-workflow)):
+
+```bash
+# Perfil CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-workflow
+
+# Perfil Desktop (tras cerrar Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-workflow
+```
+
 ### Instalar el complemento
 
-Descarga `dsh-workflow-0.1.6.tgz` desde [Releases](https://github.com/DDNdles/dsh-workflow/releases) o compílalo desde el código fuente:
+Descarga `ddnoodles-dsh-workflow-0.1.7.tgz` desde [Releases](https://github.com/DDNdles/dsh-workflow/releases) o compílalo desde el código fuente:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-workflow.git
@@ -80,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Opción 1: Perfil CLI / Web**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-workflow-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-workflow-0.1.7.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +101,7 @@ node scripts/verify-profile.mjs --profile web
 Instala el `.tgz` en **Ajustes → Complementos → Instalar desde archivo** o mediante la CLI incluida en Desktop y reinicia:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-workflow-0.1.6.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-workflow-0.1.7.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
