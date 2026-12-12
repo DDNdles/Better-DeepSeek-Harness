@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-office-annotate/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -41,12 +43,22 @@ Um plugin de **anota鑾借尗o visual por regi鑼玱 e pedidos de altera鑾借�
 
 ## Instala鑾借尗o e uso
 
+Instale diretamente pelo npm ([`@ddnoodles/dsh-office-annotate`](https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate)):
+
+```bash
+# Perfil CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-office-annotate
+
+# Perfil Desktop (após fechar o Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-office-annotate
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
 cd dsh-office-annotate
 npm test
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.2.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.3.tgz
 ```
 
 Abra um arquivo Office ou PDF na barra lateral direita, clique em **Pedir altera鑾界帿es** (`Ctrl+Shift+X` / `閳?閳?X`), arraste uma ou mais 璋﹔eas (`Enter` para salvar, `Ctrl+Enter` para enviar na hora) e escolha **No campo** ou **Enviar (N)**. Licen鑾絘: [MIT](../../LICENSE).
