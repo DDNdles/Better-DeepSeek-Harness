@@ -9,7 +9,8 @@ class Fixture extends LlmAdapter {
   counts = new Map();
 
   async listModels(provider) {
-    return Promise.all(['fixture-base', 'fixture-planner', 'fixture-executor'].map(id => this.resolveModel(provider, id)));
+    return Promise.all(['fixture-base', 'fixture-planner', 'fixture-executor', 'fixture-extra-a', 'fixture-extra-b']
+      .map(id => this.resolveModel(provider, id)));
   }
 
   async resolveModel(provider, id) {

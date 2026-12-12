@@ -1,5 +1,8 @@
-import { useEffect, useId, useState } from 'react';
-import { Button, IconChevronRightOutlineRegular, MenuItemButton, Modal, Switch } from '@deepseek-ai/dsh-client-ui-primitives';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  IconCheckOutlineRegular, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular,
+  Input, MenuGroup, MenuItemButton, Switch, rankByName,
+} from '@deepseek-ai/dsh-client-ui-primitives';
 import deMeta from '../../locale/de.json' with { type: 'json' };
 import enMeta from '../../locale/en.json' with { type: 'json' };
 import esMeta from '../../locale/es.json' with { type: 'json' };
@@ -24,12 +27,12 @@ function flattenDictionary(value: Record<string, unknown>, prefix = ''): Record<
 
 const en = {
   title: 'Orchestrator',
-  description: 'One conversation, two roles. Plan read-only, then hand off to the execution model.',
   planner: 'Planner', executor: 'Executor', model: 'Select a model', effort: 'Reasoning',
+  search: 'Search models', noMatch: 'No matching models.',
   defaultEffort: 'Provider default', missing: 'Unavailable', unavailable: 'Some providers could not load.',
   loading: 'Loading models…', empty: 'No models found. Add a provider in DSH Models first.',
-  retry: 'Retry', save: 'Save model pair', saved: 'Model pair saved.', close: 'Close',
-  enable: 'Enable in this conversation', nextTurn: 'Changes take effect on the next new turn.',
+  retry: 'Retry', save: 'Save model pair', saved: 'Model pair saved.', back: 'Back',
+  enable: 'Enable in this conversation',
   notSaved: 'Save both models before enabling this mode.',
   same: 'Identical models and reasoning settings run as one model.',
   plan: 'Planning', execute: 'Executing', replan: 'Replanning', single: 'Single model',
@@ -37,12 +40,12 @@ const en = {
 };
 const zh: typeof en = {
   title: '模型编排',
-  description: '一个会话，两种角色。规划模型只读调研，再交给执行模型落实。',
   planner: '规划模型', executor: '执行模型', model: '选择模型', effort: '推理强度',
+  search: '搜索模型', noMatch: '没有匹配的模型。',
   defaultEffort: '提供方默认', missing: '不可用', unavailable: '部分提供方的模型未能加载。',
   loading: '正在加载模型…', empty: '没有找到模型，请先到 DSH「模型」中配置提供方。',
-  retry: '重试', save: '保存模型组合', saved: '已保存模型组合。', close: '关闭',
-  enable: '在此会话中启用', nextTurn: '更改从下一个新回合开始生效。',
+  retry: '重试', save: '保存模型组合', saved: '已保存模型组合。', back: '返回',
+  enable: '在此会话中启用',
   notSaved: '请先保存两个模型，再启用编排。',
   same: '模型和推理强度完全相同时，将按单模型运行。',
   plan: '规划中', execute: '执行中', replan: '重新规划中', single: '单模型',
@@ -61,11 +64,9 @@ interface Props {
   t: Translate;
   sessionId: string;
 }
-interface DialogSeat {
-  open: (sessionId: string) => void;
-  register: (sessionId: string, open: () => void) => () => void;
-}
-const blank: Snapshot = { pair: null, enabled: false, phase: null };
+type Role = keyof Pair;
+type Pane = { kind: 'root' | 'settings' } | { kind: 'model' | 'effort'; role: Role };
+const roles = ['planner', 'executor'] as const;
 
 function unwrap<T>(response: Wire<T>): T {
   if (!response.ok) throw new Error(response.error.message);
@@ -90,82 +91,74 @@ export function OrchestratorIcon() {
   </svg>;
 }
 
-const modelKey = (route: Route) => JSON.stringify([route.provider, route.model]);
-
-function RoleField({ label, route, catalog, change, t, disabled }: {
-  label: string; route: Route | null; catalog: Catalog; change: (value: Route | null) => void;
-  t: Translate; disabled: boolean;
-}) {
-  const selectId = useId();
-  const group = catalog.groups.find(option => option.id === route?.provider);
-  const model = group?.models.find(option => option.id === route?.model);
-  const efforts = model?.reasoning?.efforts ?? [];
-  const selectedEffort = route?.reasoningEffort ?? '';
-  const missingEffort = !!selectedEffort && !efforts.some(effort => effort.id === selectedEffort);
-  return <div className="dsho-role">
-    <label htmlFor={selectId}>{label}</label>
-    <select id={selectId} value={route ? modelKey(route) : ''} disabled={disabled}
-      onChange={event => {
-        for (const provider of catalog.groups) {
-          const match = provider.models.find(entry => modelKey({ provider: provider.id, model: entry.id }) === event.target.value);
-          if (match) return change({ provider: provider.id, model: match.id });
-        }
-        change(null);
-      }}>
-      <option value="">{t('model')}</option>
-      {route && !model && <option value={modelKey(route)} disabled>{route.model} · {t('missing')}</option>}
-      {catalog.groups.map(provider => <optgroup key={provider.id} label={provider.name}>
-        {provider.models.map(entry => <option key={entry.id} value={modelKey({ provider: provider.id, model: entry.id })}>
-          {entry.name}
-        </option>)}
-      </optgroup>)}
-    </select>
-    {route && (efforts.length > 0 || missingEffort) && <label className="dsho-effort">
-      <span>{t('effort')}</span>
-      <select aria-label={`${label} · ${t('effort')}`} value={selectedEffort} disabled={disabled} onChange={event => change({
-        provider: route.provider, model: route.model,
-        ...(event.target.value ? { reasoningEffort: event.target.value } : {}),
-      })}>
-        <option value="">{t('defaultEffort')}</option>
-        {missingEffort && <option value={selectedEffort} disabled>{selectedEffort} · {t('missing')}</option>}
-        {efforts.map(effort => <option key={effort.id} value={effort.id}>{effort.name}</option>)}
-      </select>
-    </label>}
-  </div>;
+function Value({ label, value }: { label: string; value: string }) {
+  return <span className="dsho-menu-copy">
+    <span>{label}</span><span className="dsho-menu-status" title={value}>{value}</span>
+    <IconChevronRightOutlineRegular size={14} aria-hidden="true" />
+  </span>;
 }
 
-function Panel({ ctx, t, sessionId }: Props) {
-  const [snapshot, setSnapshot] = useState(blank);
-  const [planner, setPlanner] = useState<Route | null>(null);
-  const [executor, setExecutor] = useState<Route | null>(null);
+function Choice({ label, selected, choose }: { label: string; selected: boolean; choose: () => void }) {
+  return <button type="button" role="menuitemradio" aria-checked={selected} className="dsho-choice" onClick={choose}>
+    <span>{label}</span>{selected && <IconCheckOutlineRegular size={14} aria-hidden="true" />}
+  </button>;
+}
+
+function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
+  const [pane, setPane] = useState<Pane>({ kind: 'root' });
+  const [snapshot, setSnapshot] = useState<Snapshot>();
+  const [draft, setDraft] = useState<Partial<Pair>>({});
   const [catalog, setCatalog] = useState<Catalog>();
-  const [catalogError, setCatalogError] = useState('');
+  const [query, setQuery] = useState('');
   const [error, setError] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [saved, setSaved] = useState(false);
   const [pending, setPending] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const [statusAttempt, setStatusAttempt] = useState(0);
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
+  const [loadCatalog, setLoadCatalog] = useState(false);
+  const seat = useRef<HTMLDivElement>(null);
+  const returnTo = useRef('');
+  const initial = useRef(true);
+  const writing = useRef(false);
+
   useEffect(() => {
     const abort = new AbortController();
-    setError('');
+    setLoadError('');
     void action(ctx, 'status', { sessionId }, abort.signal).then(current => {
       if (abort.signal.aborted) return;
       setSnapshot(current);
-      setPlanner(current.pair?.planner ?? null);
-      setExecutor(current.pair?.executor ?? null);
-    }).catch(error => { if (!abort.signal.aborted) setError(String(error.message ?? error)); });
+      setDraft(current.pair ?? {});
+    }).catch(error => { if (!abort.signal.aborted) setLoadError(String(error.message ?? error)); });
     return () => abort.abort();
-  }, [ctx, sessionId]);
+  }, [ctx, sessionId, statusAttempt]);
   useEffect(() => {
+    if (!loadCatalog) return;
     const abort = new AbortController();
-    setCatalogError('');
+    setError('');
     void request<Catalog>(ctx, 'session/modelCatalog', {}, abort.signal).then(models => {
       if (abort.signal.aborted) return;
       setCatalog(models);
-    }).catch(error => { if (!abort.signal.aborted) setCatalogError(String(error.message ?? error)); });
+    }).catch(error => { if (!abort.signal.aborted) setError(String(error.message ?? error)); });
     return () => abort.abort();
-  }, [ctx, attempt]);
+  }, [ctx, loadCatalog, catalogAttempt]);
+
+  useLayoutEffect(() => {
+    if (initial.current) { initial.current = false; return; }
+    const target = seat.current?.querySelector<HTMLElement>(
+      pane.kind === 'root' ? '.dsho-entry button'
+        : pane.kind === 'settings' && returnTo.current
+          ? `[data-dsho-row="${returnTo.current}"] button:not(:disabled)`
+          : '[role="searchbox"], [role="menuitemradio"][aria-checked="true"]',
+    ) ?? seat.current?.querySelector<HTMLElement>('.dsho-back button');
+    target?.focus({ preventScroll: true });
+    if (target?.getAttribute('role') === 'menuitemradio') target.scrollIntoView({ block: 'nearest' });
+  }, [pane]);
 
   async function update(endpoint: 'toggle' | 'save', fields: { pair?: Pair; enabled?: boolean }) {
+    if (writing.current || locked) return;
+    writing.current = true;
+    seat.current?.querySelector<HTMLButtonElement>('.dsho-back button')?.focus({ preventScroll: true });
     setPending(true);
     setError('');
     setSaved(false);
@@ -176,75 +169,166 @@ function Panel({ ctx, t, sessionId }: Props) {
     } catch (error) {
       setError(error instanceof Error ? error.message : String(error));
     } finally {
+      writing.current = false;
       setPending(false);
     }
   }
 
-  const dirty = !sameRoute(planner ?? undefined, snapshot.pair?.planner)
-    || !sameRoute(executor ?? undefined, snapshot.pair?.executor);
-  return <div className="dsho-panel">
-    <div className="dsho-toggle">
-      <div><strong>{t('enable')}</strong><small>{t('nextTurn')}</small></div>
-      <Switch checked={snapshot.enabled} disabled={pending || !snapshot.pair}
-        label={t('enable')} onChange={enabled => void update('toggle', { enabled })} />
+  function back() {
+    if (pane.kind === 'settings') {
+      setPane({ kind: 'root' });
+    } else if ('role' in pane) {
+      returnTo.current = `${pane.kind}-${pane.role}`;
+      setPane({ kind: 'settings' });
+    }
+  }
+
+  function drill(kind: 'model' | 'effort', role: Role) {
+    setQuery('');
+    setPane({ kind, role });
+  }
+
+  function pick(role: Role, route: Route) {
+    if (pending || locked) return;
+    setSaved(false);
+    setDraft(current => ({ ...current, [role]: route }));
+    back();
+  }
+
+  function onKeys(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowRight' && event.target instanceof HTMLButtonElement
+      && event.target.closest('.dsho-entry, [data-dsho-row]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.target.click();
+      return;
+    }
+    if (pane.kind === 'root') return;
+    const search = event.target instanceof HTMLInputElement;
+    if (event.key === 'Escape' || (!search && event.key === 'ArrowLeft') || (event.key === 'Tab' && event.shiftKey)) {
+      event.preventDefault();
+      event.stopPropagation();
+      back();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Tab') {
+      event.preventDefault();
+      event.stopPropagation();
+      const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('.dsho-pane button:not(:disabled)'));
+      const active = buttons.findIndex(button => button === event.target);
+      if (event.key === 'Tab' && active !== -1) buttons[active].click();
+      else if (buttons.length) {
+        const step = event.key === 'ArrowUp' ? -1 : 1;
+        const next = active === -1
+          ? (step > 0 ? buttons.find(button => button.getAttribute('role') === 'menuitemradio') ?? buttons[0] : buttons.at(-1))
+          : buttons[(active + step + buttons.length) % buttons.length];
+        next?.focus();
+      }
+    } else if (event.key === 'Enter' && search) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.currentTarget.querySelector<HTMLButtonElement>('.dsho-pane [role="menuitemradio"]')?.click();
+    }
+  }
+
+  const modelFor = (route?: Route) => catalog?.groups.find(group => group.id === route?.provider)
+    ?.models.find(model => model.id === route?.model);
+  const dirty = roles.some(role => !sameRoute(draft[role], snapshot?.pair?.[role]));
+  const disabled = pending || locked;
+  const role = 'role' in pane ? pane.role : undefined;
+  const selected = role ? draft[role] : undefined;
+  const efforts = modelFor(selected)?.reasoning?.efforts ?? [];
+  const filtered = pane.kind === 'model' ? (catalog?.groups ?? []).map(group => ({
+    ...group, models: rankByName(group.models, query.trim()),
+  })).filter(group => group.models.length) : [];
+  const title = role ? `${t(role)}${pane.kind === 'effort' ? ` · ${t('effort')}` : ''}` : t('title');
+
+  return <div ref={seat} className="dsho-seat" onKeyDown={onKeys}>
+    <div className="dsho-entry" hidden={pane.kind !== 'root'}>
+      <MenuItemButton disabled={locked} icon={<OrchestratorIcon />} onSelect={() => {
+        returnTo.current = '';
+        setPane({ kind: 'settings' });
+        setLoadCatalog(true);
+      }}>
+        <span className="dsho-menu-copy">
+          <span>{t('title')}</span>
+          {snapshot && <span className={snapshot.enabled || snapshot.phase ? 'dsho-menu-active' : 'dsho-menu-status'}>
+            {t(snapshot.phase ?? (snapshot.enabled ? 'on' : 'off'))}
+          </span>}
+          <IconChevronRightOutlineRegular size={14} aria-hidden="true" />
+        </span>
+      </MenuItemButton>
     </div>
-    {catalog ? <>
-      <div className="dsho-roles">
-        <RoleField label={t('planner')} route={planner} change={setPlanner} catalog={catalog} t={t} disabled={pending} />
-        <RoleField label={t('executor')} route={executor} change={setExecutor} catalog={catalog} t={t} disabled={pending} />
+    {pane.kind !== 'root' && <div className="dsho-pane" role="group" aria-label={title}>
+      <div className="dsho-back">
+        <MenuItemButton icon={<IconChevronLeftOutlineRegular />} onSelect={back}>{`${t('back')} · ${title}`}</MenuItemButton>
       </div>
-      {!catalog.groups.some(group => group.models.length) && <small>{t('empty')}</small>}
-      {!!catalog.failures.length && <small>{t('unavailable')}</small>}
-      {sameRoute(planner ?? undefined, executor ?? undefined) && <small>{t('same')}</small>}
-      <div className="dsho-actions">
-        <Button variant="primary" size="sm" disabled={pending || !planner || !executor || !dirty}
-          onClick={() => { if (planner && executor) void update('save', { pair: { planner, executor } }); }}>
-          {t('save')}
-        </Button>
+      {pane.kind === 'settings' && <>
+        <div className="dsho-toggle">
+          <span>{t('enable')}</span>
+          <Switch checked={snapshot?.enabled ?? false} disabled={disabled || !snapshot?.pair}
+            label={t('enable')} onChange={enabled => void update('toggle', { enabled })} />
+        </div>
+        {roles.map(role => {
+          const route = draft[role];
+          const model = modelFor(route);
+          const levels = model?.reasoning?.efforts ?? [];
+          const effort = route?.reasoningEffort;
+          return <div key={role}>
+            <div data-dsho-row={`model-${role}`}>
+              <MenuItemButton disabled={disabled || !snapshot || !catalog} onSelect={() => drill('model', role)}>
+                <Value label={t(role)} value={model?.name ?? route?.model ?? t('model')} />
+              </MenuItemButton>
+            </div>
+            {(levels.length > 0 || effort) && <div data-dsho-row={`effort-${role}`}>
+              <MenuItemButton disabled={disabled || !snapshot || !catalog} onSelect={() => drill('effort', role)}>
+                <Value label={`${t(role)} · ${t('effort')}`}
+                  value={effort ? levels.find(level => level.id === effort)?.name ?? `${effort} · ${t('missing')}` : t('defaultEffort')} />
+              </MenuItemButton>
+            </div>}
+          </div>;
+        })}
+        <div className="dsho-save">
+          <MenuItemButton disabled={disabled || !draft.planner || !draft.executor || !dirty} onSelect={() => {
+            if (draft.planner && draft.executor) void update('save', { pair: { planner: draft.planner, executor: draft.executor } });
+          }}>{t('save')}</MenuItemButton>
+        </div>
         {saved && !dirty && <small role="status">{t('saved')}</small>}
-        {!snapshot.pair && <small>{t('notSaved')}</small>}
-      </div>
-    </> : !catalogError && <span role="status">{t('loading')}</span>}
-    {error && <small role="alert">{error}</small>}
-    {catalogError && <div className="dsho-actions">
-      <small role="alert">{catalogError}</small>
-      <Button size="sm" variant="outline" onClick={() => setAttempt(value => value + 1)}>{t('retry')}</Button>
+        {snapshot && !snapshot.pair && !saved && <small>{t('notSaved')}</small>}
+        {draft.planner && sameRoute(draft.planner, draft.executor) && <small>{t('same')}</small>}
+        {catalog?.failures.length ? <small>{t('unavailable')}</small> : null}
+        {!catalog && !error && <small role="status">{t('loading')}</small>}
+        {loadError && <>
+          <small role="alert">{loadError}</small>
+          <MenuItemButton onSelect={() => setStatusAttempt(attempt => attempt + 1)}>{t('retry')}</MenuItemButton>
+        </>}
+        {error && <>
+          <small role="alert">{error}</small>
+          {!catalog && <MenuItemButton onSelect={() => setCatalogAttempt(attempt => attempt + 1)}>{t('retry')}</MenuItemButton>}
+        </>}
+      </>}
+      {pane.kind === 'model' && <>
+        {(catalog?.groups.reduce((count, group) => count + group.models.length, 0) ?? 0) > 4 &&
+          <Input role="searchbox" aria-label={t('search')} placeholder={t('search')} value={query}
+            onChange={event => setQuery(event.target.value)} />}
+        <div className="dsho-options scrollable">
+          {filtered.map(group => <MenuGroup key={group.id} label={group.name}>
+            {group.models.map(model => {
+              const chosen = selected?.provider === group.id && selected.model === model.id;
+              return <Choice key={model.id} label={model.name} selected={chosen}
+                choose={() => pick(pane.role, chosen ? selected : { provider: group.id, model: model.id })} />;
+            })}
+          </MenuGroup>)}
+          {filtered.length === 0 && <small role="status">{query.trim() ? t('noMatch') : t('empty')}</small>}
+        </div>
+      </>}
+      {pane.kind === 'effort' && selected && <div className="dsho-options scrollable">
+        <Choice label={t('defaultEffort')} selected={!selected.reasoningEffort}
+          choose={() => pick(pane.role, { provider: selected.provider, model: selected.model })} />
+        {efforts.map(effort => <Choice key={effort.id} label={effort.name} selected={effort.id === selected.reasoningEffort}
+          choose={() => pick(pane.role, { provider: selected.provider, model: selected.model, reasoningEffort: effort.id })} />)}
+      </div>}
     </div>}
   </div>;
-}
-
-function ModelMenuEntry({ ctx, t, sessionId, dialog, locked, dismiss }: Props & {
-  dialog: DialogSeat; locked: boolean; dismiss: () => void;
-}) {
-  const [snapshot, setSnapshot] = useState<Snapshot>();
-  useEffect(() => {
-    const abort = new AbortController();
-    void action(ctx, 'status', { sessionId }, abort.signal).then(current => {
-      if (!abort.signal.aborted) setSnapshot(current);
-    }).catch(() => undefined);
-    return () => abort.abort();
-  }, [ctx, sessionId]);
-  return <MenuItemButton disabled={locked} icon={<OrchestratorIcon />} onSelect={() => {
-    dismiss();
-    dialog.open(sessionId);
-  }}>
-    <span className="dsho-menu-copy">
-      <span>{t('title')}</span>
-      {snapshot && <span className={snapshot.enabled || snapshot.phase ? 'dsho-menu-active' : 'dsho-menu-status'}>
-        {t(snapshot.phase ?? (snapshot.enabled ? 'on' : 'off'))}
-      </span>}
-      <IconChevronRightOutlineRegular size={14} aria-hidden="true" />
-    </span>
-  </MenuItemButton>;
-}
-
-function ModelDialog({ ctx, t, sessionId, dialog }: Props & { dialog: DialogSeat }) {
-  const [open, setOpen] = useState(false);
-  useEffect(() => dialog.register(sessionId, () => setOpen(true)), [dialog, sessionId]);
-  return open ? <Modal open title={t('title')} closeLabel={t('close')} description={t('description')} className="dsho-dialog"
-    onClose={() => setOpen(false)}>
-    <Panel ctx={ctx} t={t} sessionId={sessionId} />
-  </Modal> : null;
 }
 
 export const inject = ['connection', 'locale', 'slots', 'sessions'];
@@ -274,23 +358,10 @@ export function apply(ctx: any) {
     document.head.append(sheet);
     return () => sheet.remove();
   });
-  const slot = (name: string, options: object, component: unknown) => ctx.slots.inject(name, () =>
-    ctx.slots.register({ name, id: NAME, locale: NAME, ...options }, component));
-  const dialogs = new Map<string, () => void>();
-  const dialog: DialogSeat = {
-    open: sessionId => dialogs.get(sessionId)?.(),
-    register(sessionId, open) {
-      dialogs.set(sessionId, open);
-      return () => { if (dialogs.get(sessionId) === open) dialogs.delete(sessionId); };
-    },
-  };
-  const injectSession = (sessionId: string) => ({
-    ctx, t, sessionId, dialog, available: ctx.sessions.subagentAddress(sessionId) === undefined,
-  });
-  ctx.effect(() => slot('conversation.input.model.options', { order: 30, inject: injectSession },
-    ({ available, ...props }: Parameters<typeof ModelMenuEntry>[0] & { available: boolean }) =>
-      available ? <ModelMenuEntry key={props.sessionId} {...props} /> : null));
-  ctx.effect(() => slot('conversation.input.overlay', { inject: injectSession },
-    ({ available, ...props }: Parameters<typeof ModelDialog>[0] & { available: boolean }) =>
-      available ? <ModelDialog key={props.sessionId} {...props} /> : null));
+  const name = 'conversation.input.model.options';
+  ctx.effect(() => ctx.slots.inject(name, () => ctx.slots.register({
+    name, id: NAME, locale: NAME, order: 30,
+    inject: (sessionId: string) => ({ ctx, t, sessionId, available: ctx.sessions.subagentAddress(sessionId) === undefined }),
+  }, ({ available, ...props }: Parameters<typeof ModelMenu>[0] & { available: boolean }) =>
+    available ? <ModelMenu key={props.sessionId} {...props} /> : null)));
 }

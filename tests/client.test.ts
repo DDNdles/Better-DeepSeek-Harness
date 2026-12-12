@@ -5,7 +5,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
-it('loads the packed client into the native model menu with a separate dialog seat', () => {
+it('loads the packed client into the native model menu without a separate overlay', () => {
   const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
   expect(manifest.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-settings');
   expect(manifest.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-model-selection');
@@ -20,7 +20,8 @@ it('loads the packed client into the native model menu with a separate dialog se
       __ModuleLoader__: {
         load: ({ id, factory }: { id: string; factory: (lookup: (id: string) => unknown) => { apply: typeof apply } }) => {
           expect(id).toBe('dsh-orchestrator');
-          apply = factory(moduleName => moduleName === '@deepseek-ai/dsh-client-ui-primitives'
+          apply = factory(moduleName => moduleName === 'react' ? { ...React, useLayoutEffect: React.useEffect }
+            : moduleName === '@deepseek-ai/dsh-client-ui-primitives'
             ? {
               MenuItemButton: ({ children, icon, disabled, onSelect }: any) =>
                 React.createElement('button', { role: 'menuitem', disabled, onClick: onSelect }, icon, children),
@@ -43,16 +44,13 @@ it('loads the packed client into the native model menu with a separate dialog se
       register: (config: { name: string }, Component: React.ComponentType<any>) => registrations.set(config.name, { config, Component }),
     },
   });
-  expect([...registrations.keys()]).toEqual(['conversation.input.model.options', 'conversation.input.overlay']);
+  expect([...registrations.keys()]).toEqual(['conversation.input.model.options']);
   const menu = registrations.get('conversation.input.model.options');
-  const dialog = registrations.get('conversation.input.overlay');
   const render = ({ config, Component }: typeof menu, id: string, owner = {}) =>
     renderToStaticMarkup(React.createElement(Component, { ...config.inject(id), ...owner }));
   expect(render(menu, 'root', { locked: false })).toContain('role="menuitem"');
   expect(render(menu, 'root', { locked: true })).toContain('disabled=""');
   expect(render(menu, 'child')).toBe('');
-  expect(render(dialog, 'root')).toBe('');
-  expect(render(dialog, 'child')).toBe('');
   expect(registeredLocale?.ns).toBe('dsh-orchestrator');
   for (const lang of ['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']) {
     expect(registeredLocale?.dict[lang]?.['meta.title']).toBeTruthy();

@@ -23,7 +23,7 @@
 
 面向 **DeepSeek Harness（DSH）** 的**同回合双模型编排插件**。从输入框的模型选择菜单打开「模型编排」，为规划和执行分别选择模型与推理强度。规划模型先只读查看项目；需要改动时，把计划交给执行模型继续完成。都在原会话里，不需要再开一个 Agent 或手动切模型。
 
-<p align="center"><img alt="模型选择菜单中的编排入口与双模型配置面板示意" src="docs/preview.zh.svg" width="100%" /></p>
+<p align="center"><img alt="模型选择菜单中的编排入口与下钻子菜单示意" src="docs/preview.zh.svg" width="100%" /></p>
 
 > 上图是界面示意，`Model A` / `Model B` 是占位。插件只使用 DSH 中已配置的模型，不连接 Antigravity 或 MiniMax；灵感来自「只读规划 → 同回合交接 → 卡点回退」的双模型协作模式，并非对任何厂商内部实现的复刻。
 
@@ -51,8 +51,8 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 ```
 
 1. 先在 DSH 配置至少一个可用的模型。点击输入框下方的当前模型名称，在模型选择菜单里点击 **模型编排**。
-2. 分别选 **规划模型**、**执行模型**。模型支持时可独立设置推理强度，点击 **保存模型组合**。
-3. 在同一个弹窗中打开 **在此会话中启用**，再发送一条新消息。关闭它即可让后续新回合回到原模型。
+2. 在同一张下拉卡片里，依次进入 **规划模型** 和 **执行模型** 选取模型。模型支持时可独立设置推理强度，再点击 **保存模型组合**。
+3. 在编排子菜单里打开 **在此会话中启用**，再发送一条新消息。关闭它即可让后续新回合回到原模型。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
@@ -75,7 +75,7 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 | 路径 | 内容 |
 | --- | --- |
 | [`src/host`](src/host) | 回合状态、工具限制、模型交接、RPC 与本地设置 |
-| [`src/client`](src/client) | 原生模型菜单项、模型配置弹窗 |
+| [`src/client`](src/client) | 原生模型菜单项、模型与推理强度子菜单 |
 | [`tests`](tests) | 状态机、持久化和打包客户端测试 |
 | [`docs`](docs) | 双语界面示意 |
 

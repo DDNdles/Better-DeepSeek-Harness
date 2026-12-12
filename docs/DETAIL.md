@@ -1,4 +1,4 @@
-![Illustration of the Orchestrator entry in the model menu and the model-pair dialog](preview.svg)
+![Illustration of the Orchestrator entry and its submenu inside the model menu](preview.svg)
 
 ## Highlights
 

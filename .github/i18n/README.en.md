@@ -23,7 +23,7 @@
 
 Pick a **planner model** and an **executor model** for DeepSeek Harness. The planner reads the project and hands off work to the executor when a change is needed. Both models work in the same conversation and turn; there is no manual model switch or extra agent to manage.
 
-<p align="center"><img alt="Illustration of the Orchestrator entry in the composer model menu and the model-pair dialog" src="../../docs/preview.svg" width="100%" /></p>
+<p align="center"><img alt="Illustration of the Orchestrator entry and submenu within the composer model picker" src="../../docs/preview.svg" width="100%" /></p>
 
 > The illustration uses placeholder models. The plugin uses only routes already configured in DSH and is not affiliated with or connected to Antigravity or MiniMax; it implements a local-first read-only plan → same-turn hand-off → bounded replan workflow.
 
@@ -52,8 +52,8 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 ```
 
 1. Configure a DSH provider, then click the current model below the composer and choose **Orchestrator** from the model menu.
-2. Choose both models, set each reasoning level if supported, and save.
-3. In the same dialog, turn on **Enable in this conversation** and send a new message.
+2. Open the **Planner** and **Executor** lists in the same dropdown. Pick both models, set their reasoning levels if supported, and save the pair.
+3. In the Orchestrator submenu, turn on **Enable in this conversation** and send a new message.
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
@@ -79,4 +79,4 @@ npm run verify
 npm pack
 ```
 
-The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) adds the native model-menu item and model-pair dialog. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).
+The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) adds the native model-menu entry and drill-down pickers. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).
