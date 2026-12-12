@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/hero-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/hero-en.svg" />
@@ -41,7 +41,7 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
 ```
 
 No cliente Desktop, selecione o pacote `.tgz` em **Configurações → Plugins → Instalar de arquivo** e reinicie.

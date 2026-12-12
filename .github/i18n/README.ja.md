@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/hero-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/hero-en.svg" />
@@ -41,10 +41,10 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
 ```
 
-Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** で `dsh-notify-0.1.0.tgz` を選択するか、CLI で `--profile desktop` に追加して再起動してください。
+Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** で `dsh-notify-0.1.1.tgz` を選択するか、CLI で `--profile desktop` に追加して再起動してください。
 
 ## 主な特徴
 
