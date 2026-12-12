@@ -118,12 +118,9 @@
     }
   },
   "feedback": {
-    "button": "フィードバック",
-    "modalTitle": "Better DSH フィードバック",
-    "close": "閉じる",
-    "bridgeLabel": "Better DSH プラグインフィードバック",
-    "showOptions": "モジュール・診断 ▾",
-    "hideOptions": "オプションを隠す ▴",
+    "targetLabel": "送信先",
+    "tabOfficial": "公式",
+    "tabBdsh": "Better DSH",
     "typeLabel": "種類",
     "types": {
       "bug": "バグ報告",

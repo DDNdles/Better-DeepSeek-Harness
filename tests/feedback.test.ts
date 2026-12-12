@@ -3,6 +3,7 @@ import {
   buildFeedbackDraft,
   FEEDBACK_NEW_ISSUE_BASE,
   isOfficialFeedbackDialog,
+  locateOfficialDialogParts,
   readOfficialFeedbackDraft,
 } from '../packages/bundle/src/client/feedback.js';
 import type { ControlStatusResponse } from '../packages/bundle/src/client/rpc.js';
@@ -45,7 +46,7 @@ const SAMPLE_STATUS: ControlStatusResponse = {
   legacyConflicts: [],
   loaderManaged: true,
   diagnostics: {
-    version: '0.4.3',
+    version: '0.4.4',
     platform: 'win32',
     arch: 'x64',
     nodeVersion: 'v24.0.0',
@@ -53,42 +54,66 @@ const SAMPLE_STATUS: ControlStatusResponse = {
 };
 
 function makeFakeDialog(options: {
-  ownModal?: boolean;
   chipCount: number;
   activeChipText?: string;
   textareaValue?: string;
+  portalGroupOnly?: boolean;
 }) {
   const chips = Array.from({ length: options.chipCount }, (_, idx) => ({
     textContent: idx === 0 && options.activeChipText ? options.activeChipText : `Chip ${idx + 1}`,
     pressed: idx === 0 && Boolean(options.activeChipText),
   }));
-  const group = {
+  const textarea =
+    options.textareaValue !== undefined ? { value: options.textareaValue } : null;
+
+  const content: Record<string, any> = {};
+  const body: Record<string, any> = {
+    parentElement: content,
+    style: { display: '' },
+    querySelector(sel: string) {
+      if (sel === 'textarea') return textarea;
+      if (sel === '[role="group"] button[aria-pressed="true"]') {
+        return chips.find((c) => c.pressed) ?? null;
+      }
+      return null;
+    },
+  };
+  const group: Record<string, any> = {
+    parentElement: body,
+    closest(sel: string) {
+      if (sel === '[data-bdsh-feedback-portal]' && options.portalGroupOnly) return {};
+      return null;
+    },
     querySelectorAll(sel: string) {
       if (sel === 'button[aria-pressed]') return chips;
       return [];
     },
   };
-  const textarea =
-    options.textareaValue !== undefined ? { value: options.textareaValue } : null;
-  return {
+  const footer: Record<string, any> = {
+    style: { display: '' },
+    hasAttribute: () => false,
+  };
+  const dialog: Record<string, any> = {
+    children: [content, footer],
     getAttribute(attr: string) {
       if (attr === 'role') return 'dialog';
       if (attr === 'aria-modal') return 'true';
       return null;
     },
     querySelector(sel: string) {
-      if (sel === '[data-bdsh-feedback-modal="true"]') return options.ownModal ? {} : null;
       if (sel === 'textarea') return textarea;
-      if (sel === '[role="group"]') return options.chipCount > 0 ? group : null;
-      if (sel === '[role="group"] button[aria-pressed="true"]') {
-        return chips.find((c) => c.pressed) ?? null;
-      }
       return null;
     },
-  } as unknown as HTMLElement;
+    querySelectorAll(sel: string) {
+      if (sel === '[role="group"]') return options.chipCount > 0 ? [group] : [];
+      return [];
+    },
+  };
+  content.parentElement = dialog;
+  return { dialog: dialog as unknown as HTMLElement, content, body, footer };
 }
 
-describe('GitHub Issue feedback builder & official dialog bridge', () => {
+describe('GitHub Issue feedback builder & Official/Better DSH modal switcher', () => {
   it('builds prefilled GitHub issue URL with module scope, official category, and diagnostics', () => {
     const draft = buildFeedbackDraft({
       kind: 'bug',
@@ -110,7 +135,7 @@ describe('GitHub Issue feedback builder & official dialog bridge', () => {
     const body = parsed.searchParams.get('body') ?? '';
     expect(body).toContain('`workflow` (`dsh-workflow`)');
     expect(body).toContain('产品功能与交互');
-    expect(body).toContain('`v0.4.3`');
+    expect(body).toContain('`v0.4.4`');
     expect(body).toContain('`win32/x64`');
     expect(body).toContain('`workflow` (error): Sample boot failure');
   });
@@ -143,27 +168,33 @@ describe('GitHub Issue feedback builder & official dialog bridge', () => {
     expect(draft.body.length).toBeGreaterThan(12000);
   });
 
-  it('detects official 7-chip FeedbackDialog while ignoring Better DSH own feedback modal', () => {
+  it('detects official 7-chip FeedbackDialog, resolves content/body/footer parts, and reads draft', () => {
     const official = makeFakeDialog({
       chipCount: 7,
       activeChipText: '稳定性和速度',
       textareaValue: 'Side question flickers occasionally',
     });
-    const ownModal = makeFakeDialog({
-      ownModal: true,
+    const portalOnly = makeFakeDialog({
       chipCount: 7,
+      portalGroupOnly: true,
       textareaValue: 'Self',
     });
-    const unrelatedModal = makeFakeDialog({
+    const unrelated = makeFakeDialog({
       chipCount: 2,
       textareaValue: 'Confirm delete',
     });
 
-    expect(isOfficialFeedbackDialog(official)).toBe(true);
-    expect(isOfficialFeedbackDialog(ownModal)).toBe(false);
-    expect(isOfficialFeedbackDialog(unrelatedModal)).toBe(false);
+    expect(isOfficialFeedbackDialog(official.dialog)).toBe(true);
+    expect(isOfficialFeedbackDialog(portalOnly.dialog)).toBe(false);
+    expect(isOfficialFeedbackDialog(unrelated.dialog)).toBe(false);
 
-    const extracted = readOfficialFeedbackDraft(official);
+    const parts = locateOfficialDialogParts(official.dialog);
+    expect(parts).not.toBeNull();
+    expect(parts?.content).toBe(official.content);
+    expect(parts?.body).toBe(official.body);
+    expect(parts?.footer).toBe(official.footer);
+
+    const extracted = readOfficialFeedbackDraft(parts!.body);
     expect(extracted).toEqual({
       category: '稳定性和速度',
       details: 'Side question flickers occasionally',

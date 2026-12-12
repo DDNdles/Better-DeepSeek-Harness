@@ -118,12 +118,9 @@
     }
   },
   "feedback": {
-    "button": "Commentaires",
-    "modalTitle": "Commentaires Better DSH",
-    "close": "Fermer",
-    "bridgeLabel": "Commentaires du plugin Better DSH",
-    "showOptions": "Module et diagnostic ▾",
-    "hideOptions": "Masquer les options ▴",
+    "targetLabel": "Destinataire",
+    "tabOfficial": "Officiel",
+    "tabBdsh": "Better DSH",
     "typeLabel": "Type",
     "types": {
       "bug": "Signalement de bug",

@@ -118,12 +118,9 @@
     }
   },
   "feedback": {
-    "button": "反馈",
-    "modalTitle": "Better DSH 反馈",
-    "close": "关闭",
-    "bridgeLabel": "Better DSH 插件反馈",
-    "showOptions": "选模块 / 诊断 ▾",
-    "hideOptions": "收起选项 ▴",
+    "targetLabel": "反馈目标",
+    "tabOfficial": "官方",
+    "tabBdsh": "Better DSH",
     "typeLabel": "反馈类型",
     "types": {
       "bug": "Bug 反馈",

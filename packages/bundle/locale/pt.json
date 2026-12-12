@@ -118,12 +118,9 @@
     }
   },
   "feedback": {
-    "button": "Feedback",
-    "modalTitle": "Feedback do Better DSH",
-    "close": "Fechar",
-    "bridgeLabel": "Feedback do plugin Better DSH",
-    "showOptions": "Módulo e diagnóstico ▾",
-    "hideOptions": "Ocultar opções ▴",
+    "targetLabel": "Destino do feedback",
+    "tabOfficial": "Oficial",
+    "tabBdsh": "Better DSH",
     "typeLabel": "Tipo",
     "types": {
       "bug": "Relatar bug",

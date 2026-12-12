@@ -225,6 +225,13 @@ export async function copyMarkdownToClipboard(markdown: string): Promise<boolean
   }
 }
 
+export interface OfficialDialogParts {
+  readonly dialog: HTMLElement;
+  readonly content: HTMLElement;
+  readonly body: HTMLElement;
+  readonly footer: HTMLElement | null;
+}
+
 /**
  * Identifies DSH's built-in FeedbackDialog modal (`@deepseek-ai/dsh-client-ui-message-feedback`)
  * without relying on hashed CSS module class names or a single locale string.
@@ -238,15 +245,16 @@ export function isOfficialFeedbackDialog(el: unknown): el is HTMLElement {
   if (node.getAttribute('role') !== 'dialog' || node.getAttribute('aria-modal') !== 'true') {
     return false;
   }
-  if (node.querySelector('[data-bdsh-feedback-modal="true"]') !== null) {
-    return false;
-  }
   const textarea = node.querySelector('textarea');
   if (!textarea) return false;
-  const group = node.querySelector('[role="group"]');
-  if (!group) return false;
-  const chips = group.querySelectorAll('button[aria-pressed]');
-  return chips.length >= 5;
+  const groups = node.querySelectorAll('[role="group"]');
+  for (const group of groups) {
+    if (group.closest?.('[data-bdsh-feedback-portal]')) continue;
+    if (group.querySelectorAll('button[aria-pressed]').length >= 5) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function findOfficialFeedbackDialog(root: ParentNode = document): HTMLElement | null {
@@ -259,13 +267,45 @@ export function findOfficialFeedbackDialog(root: ParentNode = document): HTMLEle
   return null;
 }
 
-export function readOfficialFeedbackDraft(dialog: HTMLElement): {
+/**
+ * Resolves the structural containers of DSH's Modal (`content`, `body`, `footer`)
+ * without depending on hashed CSS module class names.
+ */
+export function locateOfficialDialogParts(dialog: HTMLElement): OfficialDialogParts | null {
+  const groups = dialog.querySelectorAll('[role="group"]');
+  let officialGroup: Element | null = null;
+  for (const group of groups) {
+    if (group.closest?.('[data-bdsh-feedback-portal]')) continue;
+    if (group.querySelectorAll('button[aria-pressed]').length >= 5) {
+      officialGroup = group;
+      break;
+    }
+  }
+  if (!officialGroup) return null;
+
+  const body = officialGroup.parentElement;
+  const content = body?.parentElement;
+  if (!body || !content || content === dialog) return null;
+
+  const dialogChildren = Array.from(dialog.children);
+  const footerCandidate = dialogChildren.find(
+    (child) => child !== content && !child.hasAttribute('data-bdsh-feedback-portal'),
+  );
+  const footer =
+    footerCandidate && typeof (footerCandidate as HTMLElement).style !== 'undefined'
+      ? (footerCandidate as HTMLElement)
+      : null;
+
+  return { dialog, content, body, footer };
+}
+
+export function readOfficialFeedbackDraft(scope: ParentNode): {
   readonly category: string;
   readonly details: string;
 } {
-  const activeChip = dialog.querySelector('[role="group"] button[aria-pressed="true"]');
+  const activeChip = scope.querySelector('[role="group"] button[aria-pressed="true"]');
   const category = activeChip?.textContent?.trim() ?? '';
-  const textarea = dialog.querySelector('textarea') as { value?: unknown } | null;
+  const textarea = scope.querySelector('textarea') as { value?: unknown } | null;
   const details = typeof textarea?.value === 'string' ? textarea.value : '';
   return { category, details };
 }

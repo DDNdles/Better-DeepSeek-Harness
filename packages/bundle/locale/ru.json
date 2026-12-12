@@ -118,12 +118,9 @@
     }
   },
   "feedback": {
-    "button": "Отзыв",
-    "modalTitle": "Отзыв о Better DSH",
-    "close": "Закрыть",
-    "bridgeLabel": "Отзыв о плагине Better DSH",
-    "showOptions": "Модуль и диагностика ▾",
-    "hideOptions": "Скрыть опции ▴",
+    "targetLabel": "Получатель отзыва",
+    "tabOfficial": "Официальный",
+    "tabBdsh": "Better DSH",
     "typeLabel": "Тип",
     "types": {
       "bug": "Ошибка (Bug)",

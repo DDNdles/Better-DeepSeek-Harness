@@ -1,6 +1,6 @@
 {
   "name": "better-deepseek-harness",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "private": true,
   "description": "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
   "icon": "./icon.svg",
