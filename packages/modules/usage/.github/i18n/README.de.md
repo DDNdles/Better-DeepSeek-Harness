@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/dsh-parser.ts"><img alt="TokenTracker Parity" src="https://img.shields.io/badge/usage-TokenTracker_parity-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-usage"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-usage?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-usage/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-usage?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -57,13 +59,23 @@
 
 ## Installation
 
+Direkt über npm installieren ([`@ddnoodles/dsh-usage`](https://www.npmjs.com/package/@ddnoodles/dsh-usage)):
+
+```bash
+# CLI / Web-Profil
+dsh plugin --profile web add @ddnoodles/dsh-usage
+
+# Desktop-Profil (nach dem Beenden von Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-usage
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-usage.git
 cd dsh-usage
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-usage-0.1.9.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-usage-0.1.10.tgz
 ```
 
 Im Desktop-Client wählen Sie die `.tgz`-Datei unter **Einstellungen → Plugins → Aus Datei installieren**.
