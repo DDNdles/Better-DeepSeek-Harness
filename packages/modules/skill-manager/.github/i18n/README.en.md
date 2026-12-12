@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/skill-manager.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/policy.ts"><img alt="Per-Workspace Skills" src="https://img.shields.io/badge/skills-per--workspace-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-skill-manager?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-skill-manager/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-skill-manager?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -67,7 +69,17 @@ A **Skills and MCP server management plugin** for **DeepSeek Harness (DSH)**. It
 
 ### Install the Plugin
 
-Download the latest `dsh-skill-manager-0.1.0.tgz` from [Releases](https://github.com/DDNdles/dsh-skill-manager/releases), or build and pack from source:
+Published on npm as [`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager). Install directly from npm:
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-skill-manager
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
+```
+
+Download the latest `ddnoodles-dsh-skill-manager-0.3.4.tgz` from [Releases](https://github.com/DDNdles/dsh-skill-manager/releases), or build and pack from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -80,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-skill-manager-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.4.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +101,7 @@ node scripts/verify-profile.mjs --profile web
 Choose the `.tgz` package in **Settings → Plugins → Install from file**, or install via the bundled CLI while Desktop is closed and restart:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-skill-manager-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.4.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
