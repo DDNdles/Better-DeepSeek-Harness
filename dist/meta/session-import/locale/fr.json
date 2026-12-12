@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Import de sessions",
+    "description": "Scanner en lecture seule et migrateur façon ZCode pour 14 harnesses locaux de codage IA (Codex, ZCode, Qoder, WorkBuddy, Claude Code, Cursor, OpenCode, Antigravity, etc.) vers des sessions DSH natives"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ausgabestil",
+    "description": "Ausgabestile im Stil von Claude (Standard, Knapp, Erklärend, Lernen, Proaktiv) plus ein planungsorientierter Vorschlagsmodus, eingefügt in den DSH-Systemprompt, mit Insight- / Learn-Karten"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dynamic workflows",
+    "description": "Orchestrate multi-agent workflows from chat with /workflow, pre-run review, live phase timelines, concurrency and model controls, and subagent inspection"
+  }
+}

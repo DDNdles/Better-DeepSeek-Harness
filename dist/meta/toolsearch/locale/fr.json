@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Recherche d'outils",
+    "description": "Chargement différé des schémas à la demande : annonce uniquement les noms au démarrage et charge via ToolSearch / LocalToolSearch"
+  }
+}

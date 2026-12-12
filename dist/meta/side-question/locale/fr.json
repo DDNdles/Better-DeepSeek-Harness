@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Question latérale",
+    "description": "Requiert dsh-sidebar-chat. Sélectionnez du texte et appuyez sur Ctrl+E pour ouvrir une conversation native dans la barre latérale avec citation native et contexte local borné"
+  }
+}

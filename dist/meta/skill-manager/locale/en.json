@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skills & MCP Manager",
+    "description": "Adds dedicated Skills and MCP Servers pages in DeepSeek Harness Settings with global and per-workspace skill toggles, safe uninstall, and live MCP connectivity probing"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Búsqueda de herramientas",
+    "description": "Carga diferida de esquemas bajo demanda: anuncia solo los nombres al inicio y permite buscar herramientas con ToolSearch / LocalToolSearch"
+  }
+}

@@ -1,0 +1,46 @@
+- id: ui-settings-models
+  disabled: true
+- insert:
+    - name: better-deepseek-harness
+    - id: bdsh-model-hub
+      name: better-deepseek-harness/model-hub
+    - id: bdsh-orchestrator
+      name: better-deepseek-harness/orchestrator
+    - id: bdsh-workflow
+      name: better-deepseek-harness/workflow
+    - id: bdsh-autocompact
+      name: better-deepseek-harness/autocompact
+    - id: bdsh-toolsearch
+      name: better-deepseek-harness/toolsearch
+    - id: bdsh-sidebar-chat
+      name: better-deepseek-harness/sidebar-chat
+    - id: bdsh-side-question
+      name: better-deepseek-harness/side-question
+    - id: bdsh-turn-rail
+      name: better-deepseek-harness/turn-rail
+    - id: bdsh-followups
+      name: better-deepseek-harness/followups
+    - id: bdsh-output-style
+      name: better-deepseek-harness/output-style
+    - id: bdsh-grill-me
+      name: better-deepseek-harness/grill-me
+    - id: bdsh-office-annotate
+      name: better-deepseek-harness/office-annotate
+    - id: bdsh-active-top
+      name: better-deepseek-harness/active-top
+    - id: bdsh-archive-manager
+      name: better-deepseek-harness/archive-manager
+    - id: bdsh-session-import
+      name: better-deepseek-harness/session-import
+    - id: bdsh-share
+      name: better-deepseek-harness/share
+    - id: bdsh-skill-manager
+      name: better-deepseek-harness/skill-manager
+    - id: bdsh-agent-md
+      name: better-deepseek-harness/agent-md
+    - id: bdsh-notify
+      name: better-deepseek-harness/notify
+    - id: bdsh-usage
+      name: better-deepseek-harness/usage
+    - id: bdsh-clean
+      name: better-deepseek-harness/clean

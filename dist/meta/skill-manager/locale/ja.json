@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "スキル＆MCP マネージャー",
+    "description": "DeepSeek Harness の設定に「スキル」と「MCP サーバー」の 2 ページを追加。ワークスペース別のスキル ON/OFF、安全なアンインストール、MCP のリアルタイム疎通確認に対応"
+  }
+}

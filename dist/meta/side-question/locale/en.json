@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Side Question",
+    "description": "Requires dsh-sidebar-chat. Select text and click Side Question (Ctrl+E) to open a native right-sidebar conversation with a pre-filled native quote chip and bounded local context — never stuffing full parent history"
+  }
+}

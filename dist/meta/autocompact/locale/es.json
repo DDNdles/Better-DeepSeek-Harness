@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Compresión automática de contexto",
+    "description": "Plugin minimalista sin interfaz para cambios claros de tarea en una misma conversación: herramienta compact_context y revisión de nueva tarea delegando directamente al motor nativo de compresión de DSH"
+  }
+}

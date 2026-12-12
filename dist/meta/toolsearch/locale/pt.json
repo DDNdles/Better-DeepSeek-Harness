@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Busca de Ferramentas",
+    "description": "Carregamento sob demanda de esquemas de ferramentas: anuncia apenas nomes no início e carrega via ToolSearch / LocalToolSearch"
+  }
+}

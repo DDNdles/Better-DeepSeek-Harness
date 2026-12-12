@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skills & MCP Manager",
+    "description": "Fügt zwei Einstellungsseiten (Skills & MCP-Server) in DeepSeek Harness hinzu: globale und arbeitsbereichsspezifische Skill-Steuerung, sichere Deinstallation und MCP-Verbindungstests"
+  }
+}

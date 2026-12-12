@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tool-Suche",
+    "description": "Lädt Tool-Schemas erst bei Bedarf: Zu Beginn werden nur Tool-Namen angekündigt und per ToolSearch / LocalToolSearch nachgeladen"
+  }
+}

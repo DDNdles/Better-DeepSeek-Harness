@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "Better DeepSeek Harness",
+    "description": "一站式 DeepSeek Harness 插件合集，支持单模块开关与故障隔离",
+    "detail": "docs/DETAIL.zh.md"
+  },
+  "settings": {
+    "nav": "Better DSH",
+    "title": "Better DeepSeek Harness",
+    "subtitle": "统一管理已集成模块、查看运行状态并按需热启停各项能力，无需卸载整个插件包。",
+    "searchPlaceholder": "搜索模块...",
+    "reset": "恢复默认",
+    "saved": "配置已生效",
+    "allCategories": "全部",
+    "reloadHint": "已接入模块支持即时热切换，故障单模块隔离不影响主程序。",
+    "summary": "{active} 运行中 · {disabled} 已关闭 · {planned} 待接入",
+    "conflictBanner": "检测到本机已安装 {count} 个旧版独立插件，已自动跳过对应模块以避免冲突。",
+    "categories": {
+      "models-orchestration": "模型与编排",
+      "chat-sidebar": "对话与侧栏",
+      "workspace-sessions": "工作区与会话",
+      "config-notifications": "配置与通知",
+      "analytics-maintenance": "统计与清理"
+    },
+    "status": {
+      "active": "运行中",
+      "disabled": "已关闭",
+      "planned": "待接入",
+      "conflict": "旧插件冲突",
+      "dependency-disabled": "前置已关闭",
+      "error": "异常"
+    },
+    "modules": {
+      "model-hub": {
+        "name": "模型中心",
+        "desc": "重构模型设置页与 11 个本地反代适配器"
+      },
+      "orchestrator": {
+        "name": "双模型编排",
+        "desc": "规划与执行分离的双模型协同控制"
+      },
+      "workflow": {
+        "name": "动态工作流",
+        "desc": "类型化、可恢复的多 Agent 动态工作流引擎"
+      },
+      "autocompact": {
+        "name": "自动压缩",
+        "desc": "轻量 RTK 裁剪与上下文压缩插件"
+      },
+      "toolsearch": {
+        "name": "工具按需检索",
+        "desc": "延迟工具检索与按需加载 schema"
+      },
+      "sidebar-chat": {
+        "name": "右侧栏对话",
+        "desc": "原生右侧边栏会话查看器与子 Agent 跳转"
+      },
+      "side-question": {
+        "name": "划词侧问",
+        "desc": "选中文本在右侧栏发起带引用上下文的侧问"
+      },
+      "turn-rail": {
+        "name": "轮次导航轨",
+        "desc": "按天分组的长对话轮次快速跳转导航"
+      },
+      "followups": {
+        "name": "追问建议",
+        "desc": "在回复下方提供上下文相关的追问快捷建议"
+      },
+      "output-style": {
+        "name": "输出风格",
+        "desc": "六种 Claude Code 风格输出模式与卡片"
+      },
+      "grill-me": {
+        "name": "Grill Me 访谈",
+        "desc": "交互式 /grill-me 需求设计访谈技能与命令"
+      },
+      "office-annotate": {
+        "name": "文档框选批注",
+        "desc": "Office 与 PDF 预览中的区域框选修改请求"
+      },
+      "active-top": {
+        "name": "活跃会话置顶",
+        "desc": "自动将运行中的会话与项目置顶到侧边栏"
+      },
+      "archive-manager": {
+        "name": "归档管理",
+        "desc": "按项目浏览、检索与恢复已归档会话"
+      },
+      "session-import": {
+        "name": "多端会话导入",
+        "desc": "导入 Codex/Claude Code/Cursor 等多端会话"
+      },
+      "share": {
+        "name": "会话导出分享",
+        "desc": "按轮次选择导出会话记录与原生导入"
+      },
+      "skill-manager": {
+        "name": "Skill 与 MCP 管理",
+        "desc": "按工作区管理技能开关与 MCP 连通性探测"
+      },
+      "agent-md": {
+        "name": "AGENTS.md 编辑器",
+        "desc": "原生编辑全局/项目级 AGENTS.md 与 CLAUDE.md"
+      },
+      "notify": {
+        "name": "桌面任务通知",
+        "desc": "任务完成后发送轻量桌面系统提醒"
+      },
+      "usage": {
+        "name": "用量与成本统计",
+        "desc": "本地 Token 用量、实时定价与 TPS/TTFT 分析"
+      },
+      "clean": {
+        "name": "存储清理",
+        "desc": "本地磁盘占用分析与安全清理工具"
+      }
+    }
+  },
+  "feedback": {
+    "targetLabel": "反馈目标",
+    "tabOfficial": "官方",
+    "tabBdsh": "Better DSH",
+    "typeLabel": "反馈类型",
+    "types": {
+      "bug": "Bug 反馈",
+      "enhancement": "功能建议",
+      "question": "使用咨询"
+    },
+    "moduleLabel": "涉及模块",
+    "moduleAll": "全部 / 套件通用",
+    "titlePlaceholder": "简短标题（可选，留空自动提取首行）",
+    "detailsLabel": "反馈详情",
+    "detailsPlaceholder": "请描述遇到的问题、复现步骤或功能建议...",
+    "includeDiagnostics": "附带 Better DSH 版本与模块运行状态（不含对话或私密路径）",
+    "submitToGitHub": "提交到 Better DSH GitHub Issue ↗",
+    "prefillHint": "将在浏览器打开预填好的 GitHub Issue 页面，确认后点击 Submit 即可。",
+    "opened": "已在浏览器打开预填好的 GitHub Issue 页面",
+    "openedTruncated": "已打开 GitHub Issue（内容较长已截断，可点击复制完整 Markdown）",
+    "popupBlocked": "浏览器拦截了新窗口，已自动复制反馈 Markdown 到剪贴板",
+    "copyMarkdown": "复制 Markdown",
+    "copied": "已复制反馈 Markdown 到剪贴板",
+    "copyFailed": "复制失败，请手动复制内容"
+  }
+}

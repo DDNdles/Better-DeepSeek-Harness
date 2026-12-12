@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tool Search",
+    "description": "Defer full tool schemas at startup—announce names only and let the model discover and load tools on demand via ToolSearch / LocalToolSearch"
+  }
+}

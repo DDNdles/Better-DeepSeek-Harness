@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sidebar Chat",
+    "description": "Redirect DSH subagent clicks into right-sidebar native chat tabs without taking over the main conversation"
+  }
+}

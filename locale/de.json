@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "Better DeepSeek Harness",
+    "description": "DeepSeek-Harness-Erweiterungen mit einzelnen Schaltern und Fehlerisolierung",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "nav": "Better DSH",
+    "title": "Better DeepSeek Harness",
+    "subtitle": "Integrierte Module verwalten, ihren Status prüfen und Funktionen einzeln ein- oder ausschalten, ohne das Paket zu deinstallieren.",
+    "searchPlaceholder": "Module filtern …",
+    "reset": "Standardwerte wiederherstellen",
+    "saved": "Änderungen übernommen",
+    "allCategories": "Alle",
+    "reloadHint": "Änderungen an der Oberfläche aktiver Module werden sofort wirksam.",
+    "summary": "{active} aktiv · {disabled} aus · {planned} geplant",
+    "conflictBanner": "Eigenständige Plugins gefunden: {count}. Die entsprechenden Module wurden übersprungen, um doppelte Registrierungen zu vermeiden.",
+    "categories": {
+      "models-orchestration": "Modelle und Orchestrierung",
+      "chat-sidebar": "Chat und Seitenleiste",
+      "workspace-sessions": "Arbeitsbereich und Sitzungen",
+      "config-notifications": "Konfiguration und Benachrichtigungen",
+      "analytics-maintenance": "Analyse und Wartung"
+    },
+    "status": {
+      "active": "Aktiv",
+      "disabled": "Aus",
+      "planned": "Geplant",
+      "conflict": "Plugin-Konflikt",
+      "dependency-disabled": "Abhängigkeit deaktiviert",
+      "error": "Fehler"
+    },
+    "modules": {
+      "model-hub": {
+        "name": "Modellzentrale",
+        "desc": "Zentrale Modelleinstellungen und 11 Reverse-Proxy-Adapter"
+      },
+      "orchestrator": {
+        "name": "Orchestrierung",
+        "desc": "Planung und Ausführung auf zwei Modelle verteilen"
+      },
+      "workflow": {
+        "name": "Workflows",
+        "desc": "Typisierte, fortsetzbare Abläufe mit mehreren Agenten"
+      },
+      "autocompact": {
+        "name": "Automatische Komprimierung",
+        "desc": "Ausgaben mit RTK kürzen und den Kontext komprimieren"
+      },
+      "toolsearch": {
+        "name": "Werkzeugsuche",
+        "desc": "Werkzeuge bei Bedarf suchen und ihre Schemas nachladen"
+      },
+      "sidebar-chat": {
+        "name": "Seitenleistenchat",
+        "desc": "Chats und Unteragenten in der rechten Seitenleiste anzeigen"
+      },
+      "side-question": {
+        "name": "Nebenfrage",
+        "desc": "Fragen zu markiertem Text mit Zitat in der Seitenleiste stellen"
+      },
+      "turn-rail": {
+        "name": "Gesprächsnavigation",
+        "desc": "In langen Chats nach Tagen gruppierte Beiträge aufrufen"
+      },
+      "followups": {
+        "name": "Anschlussfragen",
+        "desc": "Passende Fragen unter fertigen Antworten vorschlagen"
+      },
+      "output-style": {
+        "name": "Ausgabestil",
+        "desc": "Sechs Ausgabestile und Karten nach dem Vorbild von Claude Code"
+      },
+      "grill-me": {
+        "name": "Grill Me",
+        "desc": "Anforderungen im interaktiven Interview mit /grill-me klären"
+      },
+      "office-annotate": {
+        "name": "Dokumentanmerkungen",
+        "desc": "Bereiche in der Office- und PDF-Vorschau markieren"
+      },
+      "active-top": {
+        "name": "Aktive zuerst",
+        "desc": "Aktive Gespräche und Projekte ganz oben anzeigen"
+      },
+      "archive-manager": {
+        "name": "Archivverwaltung",
+        "desc": "Archive nach Projekt durchsuchen und Sitzungen wiederherstellen"
+      },
+      "session-import": {
+        "name": "Sitzungsimport",
+        "desc": "Lokale Sitzungen und Projekte anderer Assistenten importieren"
+      },
+      "share": {
+        "name": "Sitzungen teilen",
+        "desc": "Einzelne Beiträge exportieren und native Sitzungen importieren"
+      },
+      "skill-manager": {
+        "name": "Skills und MCP",
+        "desc": "Skills pro Arbeitsbereich verwalten und MCP-Verbindungen prüfen"
+      },
+      "agent-md": {
+        "name": "AGENTS.md-Editor",
+        "desc": "Anweisungen in AGENTS.md und CLAUDE.md direkt bearbeiten"
+      },
+      "notify": {
+        "name": "Desktop-Benachrichtigungen",
+        "desc": "Nach Abschluss einer Aufgabe benachrichtigen"
+      },
+      "usage": {
+        "name": "Nutzung und Kosten",
+        "desc": "Tokenverbrauch, aktuelle Preise und TPS/TTFT auswerten"
+      },
+      "clean": {
+        "name": "Speicherbereinigung",
+        "desc": "Speicherbelegung analysieren und sicher Platz freigeben"
+      }
+    }
+  },
+  "feedback": {
+    "targetLabel": "Feedback-Ziel",
+    "tabOfficial": "Offiziell",
+    "tabBdsh": "Better DSH",
+    "typeLabel": "Feedback-Typ",
+    "types": {
+      "bug": "Fehlerbericht",
+      "enhancement": "Funktionswunsch",
+      "question": "Frage"
+    },
+    "moduleLabel": "Modul",
+    "moduleAll": "Allgemein / Gesamtes Paket",
+    "titlePlaceholder": "Kurzer Titel (optional, sonst aus erster Zeile)",
+    "detailsLabel": "Details",
+    "detailsPlaceholder": "Fehler, Reproduktionsschritte oder Vorschlag beschreiben...",
+    "includeDiagnostics": "Better DSH Version & Modulstatus anhängen (keine Chats oder Pfade)",
+    "submitToGitHub": "Better DSH GitHub Issue öffnen ↗",
+    "prefillHint": "Öffnet ein vorausgefülltes GitHub Issue im Browser – prüfen und absenden.",
+    "opened": "Vorausgefülltes GitHub Issue im Browser geöffnet",
+    "openedTruncated": "GitHub Issue geöffnet (gekürzt wegen URL-Limit – Markdown bei Bedarf kopieren)",
+    "popupBlocked": "Popup blockiert; Feedback-Markdown wurde in die Zwischenablage kopiert",
+    "copyMarkdown": "Markdown kopieren",
+    "copied": "Feedback-Markdown in die Zwischenablage kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen"
+  }
+}

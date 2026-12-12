@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gestor de almacenamiento",
+    "description": "Analiza el espacio ocupado por DeepSeek Harness por categoría y limpia cachés, paquetes antiguos y respaldos de forma segura"
+  }
+}

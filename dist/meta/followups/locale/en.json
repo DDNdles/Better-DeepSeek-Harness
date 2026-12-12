@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Follow-up Suggestions",
+    "description": "Show 3 model-generated contextual follow-up prompts stacked vertically below the message action bar after each completed reply; click to insert into the composer draft without auto-sending, or Shift-click to append"
+  }
+}
