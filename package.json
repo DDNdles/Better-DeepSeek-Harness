@@ -1,6 +1,6 @@
 {
   "name": "dsh-orchestrator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Local-first planner and executor model orchestration for DeepSeek Harness, with a native composer control and same-turn hand-offs",
   "icon": "./icon.svg",

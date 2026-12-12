@@ -58,11 +58,12 @@ function action(ctx: ClientContext, endpoint: string, payload: object, signal?: 
 }
 
 export function OrchestratorIcon() {
-  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65"
+  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="2.8" y="3" width="7" height="7" rx="2" />
-    <rect x="14.2" y="14" width="7" height="7" rx="2" />
-    <path d="M12 6.5h3a3 3 0 0 1 3 3v1.7m-2-2 2 2 2-2M12 17.5H9a3 3 0 0 1-3-3v-1.7m-2 2 2-2 2 2" />
+    <circle cx="7" cy="7" r="3.6" />
+    <rect x="13.4" y="13.4" width="7.2" height="7.2" rx="2.2" />
+    <path d="M13.5 5a5.5 5.5 0 0 1 5.5 5.5m-2-2 2 2 2-2" />
+    <path d="M10.5 19A5.5 5.5 0 0 1 5 13.5m-2 2 2-2 2 2" />
   </svg>;
 }
 

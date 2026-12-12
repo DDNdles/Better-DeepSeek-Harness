@@ -43,10 +43,10 @@
 ## 安装与使用
 
 - **运行要求：** DeepSeek Harness `0.2.2-rc.5`（Desktop / Web），源码构建需要 Node.js `≥24`。
-- 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载 `dsh-orchestrator-0.1.0.tgz`，在 DSH「设置 → 插件」添加本地包后重启，或使用 CLI：
+- 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载 `dsh-orchestrator-0.1.1.tgz`，在 DSH「设置 → 插件」添加本地包后重启，或使用 CLI：
 
 ```bash
-dsh plugin --profile desktop add ./dsh-orchestrator-0.1.0.tgz
+dsh plugin --profile desktop add ./dsh-orchestrator-0.1.1.tgz
 # Web 版本改用 --profile web。
 ```
 
