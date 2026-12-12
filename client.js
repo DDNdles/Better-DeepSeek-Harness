@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-active-top',
+  id: '@ddnoodles/dsh-active-top',
   factory() {
     const PLUGIN_ID = 'dsh-active-top';
     const STORAGE_KEY = 'dsh-active-top.settings.v2';
