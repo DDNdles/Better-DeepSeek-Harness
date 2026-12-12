@@ -9,6 +9,8 @@
   <a href="package.json"><img alt="DSH 0.2.2-rc.5" src="https://img.shields.io/badge/dsh-0.2.2--rc.5-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/host/engine.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/dsh-orchestrator/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DDNdles/dsh-orchestrator/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-orchestrator"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-orchestrator?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-orchestrator/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-orchestrator?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p><img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" /> &nbsp;<strong>DeepSeek Harness</strong></p>
 <p><strong>简体中文</strong> · <a href=".github/i18n/README.en.md">English</a></p>
@@ -42,11 +44,21 @@
 
 ## 安装与使用
 
+已发布至 npm（[`@ddnoodles/dsh-orchestrator`](https://www.npmjs.com/package/@ddnoodles/dsh-orchestrator)），推荐直接一键安装：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-orchestrator
+
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add @ddnoodles/dsh-orchestrator
+```
+
 - **运行要求：** DeepSeek Harness `0.2.2-rc.5`（Desktop / Web），源码构建需要 Node.js `≥24`。
 - 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载发布包，或从源码构建。将包添加到 DSH「设置 → 插件」后重启；使用 CLI 时，将 `x.y.z` 替换为包的版本号：
 
 ```bash
-dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
+dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.10.tgz
 # Web 版本改用 --profile web。
 ```
 
