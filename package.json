@@ -1,7 +1,9 @@
 {
-  "name": "dsh-output-style",
-  "version": "0.1.5",
-  "private": true,
+  "name": "@ddnoodles/dsh-output-style",
+  "version": "0.1.6",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Claude-style output styles (Default, Concise, Explanatory, Learning, Proactive) plus a plan-first Suggest mode, injected into the DeepSeek Harness system prompt with rich Insight / Learn / Suggest cards",
   "icon": "./icon.svg",
   "type": "module",
@@ -14,8 +16,19 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "locale", "docs", "icon.svg", "cordis.patch.yml", "README.md", "LICENSE"],
-  "engines": { "node": ">=24.0.0", "dsh": ">=0.2.2-rc.1 <0.3.0" },
+  "files": [
+    "dist",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
@@ -49,7 +62,9 @@
     "vitest": "4.0.18"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "inject": [
@@ -62,5 +77,8 @@
     }
   },
   "license": "Apache-2.0",
-  "repository": { "type": "git", "url": "https://github.com/DDNdles/dsh-output-style.git" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DDNdles/dsh-output-style.git"
+  }
 }
