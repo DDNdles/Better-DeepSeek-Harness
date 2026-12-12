@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Switch } from '@deepseek-ai/dsh-client-ui-primitives';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { CodeBlock, IconCodeOutlineRegular, Switch } from '@deepseek-ai/dsh-client-ui-primitives';
+import { renderStylePrompt } from '../core/styles.js';
 import { rpc } from './rpc.js';
+import { StylePicker } from './StylePicker.js';
 import {
   DEFAULT_SETTINGS,
   MAX_APPENDIX_CHARS,
-  OUTPUT_STYLE_IDS,
-  type OutputStyleId,
   type OutputStyleSettings,
   type OutputStyleSettingsPatch,
 } from '../core/types.js';
@@ -15,77 +15,69 @@ type Translator = (key: string, params?: Record<string, unknown>) => string;
 export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator }) {
   const [settings, setSettings] = useState<OutputStyleSettings>(DEFAULT_SETTINGS);
   const [appendix, setAppendix] = useState('');
-  const [preview, setPreview] = useState('');
   const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const appendixId = useId();
   const timer = useRef<ReturnType<typeof setTimeout>>();
-
-  const refreshPreview = (patch: OutputStyleSettingsPatch = {}) =>
-    rpc<{ text: string }>(ctx, 'preview', patch as Record<string, unknown>)
-      .then((r) => setPreview(r.text))
-      .catch(() => undefined);
+  const committed = useRef(DEFAULT_SETTINGS);
+  const saves = useRef(Promise.resolve());
+  const revision = useRef(0);
+  const preview = renderStylePrompt({ ...settings, customAppendix: appendix });
 
   useEffect(() => {
-    rpc<OutputStyleSettings>(ctx, 'settings')
+    const controller = new AbortController();
+    rpc<OutputStyleSettings>(ctx, 'settings', {}, controller.signal)
       .then((value) => {
+        if (controller.signal.aborted) return;
+        committed.current = value;
         setSettings(value);
         setAppendix(value.customAppendix);
         setLoaded(true);
-        refreshPreview();
       })
-      .catch((error) => setStatus({ text: String(error?.message ?? error), error: true }));
-    return () => clearTimeout(timer.current);
-  }, []);
+      .catch((error) => {
+        if (!controller.signal.aborted) setStatus({ text: String(error?.message ?? error), error: true });
+      });
+    return () => {
+      controller.abort();
+      clearTimeout(timer.current);
+      revision.current += 1;
+    };
+  }, [ctx]);
 
-  const save = async (patch: OutputStyleSettingsPatch) => {
+  const save = (patch: OutputStyleSettingsPatch) => {
+    const request = ++revision.current;
     setSettings((cur) => ({ ...cur, ...patch }));
-    try {
-      const next = await rpc<OutputStyleSettings>(ctx, 'updateSettings', patch as Record<string, unknown>);
-      setSettings(next);
-      setStatus({ text: t('settings.saved') });
-      refreshPreview();
-    } catch (error: any) {
-      setStatus({ text: String(error?.message ?? error), error: true });
-    }
+    setStatus(null);
+    saves.current = saves.current.then(async () => {
+      try {
+        committed.current = await rpc<OutputStyleSettings>(ctx, 'updateSettings', { ...patch });
+        if (request === revision.current) {
+          setSettings(committed.current);
+          setStatus({ text: t('settings.saved') });
+        }
+      } catch (error) {
+        if (request === revision.current) {
+          setSettings(committed.current);
+          setStatus({ text: error instanceof Error ? error.message : String(error), error: true });
+        }
+      }
+    });
   };
 
   const onAppendix = (value: string) => {
     setAppendix(value);
+    setStatus(null);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => save({ customAppendix: value }), 600);
   };
 
   return (
     <div className="dos-settings">
-      <div>
-        <h2 className="dos-settings-title">{t('settings.title')}</h2>
-      </div>
-
-      <div className="dos-style-grid" role="radiogroup" aria-label={t('settings.title')}>
-        {OUTPUT_STYLE_IDS.map((id: OutputStyleId) => (
-          <button
-            key={id}
-            type="button"
-            role="radio"
-            aria-checked={settings.style === id}
-            disabled={!loaded}
-            className={`dos-style-option${settings.style === id ? ' is-active' : ''}`}
-            onClick={() => settings.style !== id && save({ style: id })}
-          >
-            <span className="dos-style-name">
-              {t(`style.${id}.label`)}
-              {id === 'suggest' ? <span className="dos-badge">DSH</span> : null}
-            </span>
-            <span className="dos-style-desc">{t(`style.${id}.desc`)}</span>
-          </button>
-        ))}
-      </div>
+      <StylePicker value={settings.style} disabled={!loaded} t={t} onChange={(style) => save({ style })} />
 
       <div>
         <div className="dos-row">
-          <div className="dos-row-text">
-            <span className="dos-row-title">{t('settings.cards.title')}</span>
-          </div>
+          <span>{t('settings.cards.title')}</span>
           <Switch
             label={t('settings.cards.title')}
             checked={settings.cards}
@@ -94,9 +86,7 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
           />
         </div>
         <div className="dos-row">
-          <div className="dos-row-text">
-            <span className="dos-row-title">{t('settings.subagents.title')}</span>
-          </div>
+          <span>{t('settings.subagents.title')}</span>
           <Switch
             label={t('settings.subagents.title')}
             checked={settings.applyToSubagents}
@@ -106,11 +96,10 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
         </div>
       </div>
 
-      <div>
-        <div className="dos-row-text" style={{ marginBottom: 8 }}>
-          <span className="dos-row-title">{t('settings.appendix.title')}</span>
-        </div>
+      <div className="dos-field">
+        <label className="dos-field-title" htmlFor={appendixId}>{t('settings.appendix.title')}</label>
         <textarea
+          id={appendixId}
           className="dos-textarea"
           value={appendix}
           maxLength={MAX_APPENDIX_CHARS}
@@ -120,14 +109,18 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
         />
       </div>
 
-      <div>
-        <div className="dos-row-text" style={{ marginBottom: 8 }}>
-          <span className="dos-row-title">{t('settings.preview.title')}</span>
-        </div>
-        <pre className="dos-preview">{preview || t('settings.preview.empty')}</pre>
-      </div>
+      <section className="dos-field">
+        <h3 className="dos-field-title dos-preview-title">
+          <IconCodeOutlineRegular size={16} aria-hidden="true" />
+          {t('settings.preview.title')}
+        </h3>
+        {loaded && (preview
+          ? <CodeBlock className="dos-preview" code={preview} lang="markdown" lineNumbers
+              key={settings.style} copyLabel={t('settings.preview.copy')} copiedLabel={t('settings.preview.copied')} />
+          : <p className="dos-preview-empty">{t('settings.preview.empty')}</p>)}
+      </section>
 
-      {status ? <div className={`dos-status${status.error ? ' dos-error' : ''}`}>{status.text}</div> : null}
+      <div role="status" className={`dos-status${status?.error ? ' dos-error' : ''}`}>{status?.text}</div>
     </div>
   );
 }

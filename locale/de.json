@@ -20,7 +20,9 @@
     },
     "preview": {
       "title": "Vorschau der Einfügung",
-      "empty": "Standard fügt nichts ein"
+      "empty": "Standard fügt nichts ein",
+      "copy": "Kopieren",
+      "copied": "Kopiert"
     }
   },
   "style": {

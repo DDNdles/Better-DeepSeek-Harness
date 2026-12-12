@@ -20,7 +20,9 @@
     },
     "preview": {
       "title": "Vista previa de la inyección",
-      "empty": "Predeterminado no inyecta nada"
+      "empty": "Predeterminado no inyecta nada",
+      "copy": "Copiar",
+      "copied": "Copiado"
     }
   },
   "style": {

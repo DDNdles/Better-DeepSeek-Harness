@@ -20,7 +20,9 @@
     },
     "preview": {
       "title": "Injection preview",
-      "empty": "Default injects nothing"
+      "empty": "Default injects nothing",
+      "copy": "Copy",
+      "copied": "Copied"
     }
   },
   "style": {

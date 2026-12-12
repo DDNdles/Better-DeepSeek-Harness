@@ -18,6 +18,7 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
   export type IconComponent = (props: IconProps) => JSX.Element;
 
   export const IconChevronDownOutlineRegular: IconComponent;
+  export const IconCodeOutlineRegular: IconComponent;
   export const IconPlusOutlineRegular: IconComponent;
   export const IconSearchOutlineMedium: IconComponent;
   export const IconSearchOutlineRegular: IconComponent;
@@ -51,6 +52,15 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
     disabled?: boolean;
     title?: string | undefined;
     className?: string | undefined;
+  }): JSX.Element;
+
+  export function CodeBlock(props: {
+    code: string;
+    lang?: string;
+    className?: string;
+    lineNumbers?: boolean;
+    copyLabel: string;
+    copiedLabel: string;
   }): JSX.Element;
 
   export interface MenuItem {

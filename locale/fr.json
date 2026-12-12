@@ -20,7 +20,9 @@
     },
     "preview": {
       "title": "Aperçu de l'injection",
-      "empty": "Par défaut, rien n'est injecté"
+      "empty": "Par défaut, rien n'est injecté",
+      "copy": "Copier",
+      "copied": "Copié"
     }
   },
   "style": {

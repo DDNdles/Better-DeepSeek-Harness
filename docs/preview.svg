@@ -2,13 +2,17 @@
   <rect width="640" height="300" rx="14" fill="#F5F6FC"/>
   <rect x="18" y="18" width="250" height="264" rx="12" fill="#fff" stroke="#E4E8F5"/>
   <text x="34" y="42" font-size="12.5" font-weight="600" fill="#0F172A">Settings · Output Style</text>
-  <g font-size="10.5">
-    <rect x="30" y="56" width="108" height="40" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="40" y="74" font-weight="600" fill="#1E293B">Default</text><text x="40" y="88" font-size="8.5" fill="#94A3B8">No extra prompt</text>
-    <rect x="146" y="56" width="108" height="40" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="156" y="74" font-weight="600" fill="#1E293B">Concise</text><text x="156" y="88" font-size="8.5" fill="#94A3B8">Result first</text>
-    <rect x="30" y="102" width="108" height="40" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="40" y="120" font-weight="600" fill="#1E293B">Explanatory</text><text x="40" y="134" font-size="8.5" fill="#94A3B8">Insight cards</text>
-    <rect x="146" y="102" width="108" height="40" rx="8" fill="#EFF6FF" stroke="#3A7BE0" stroke-width="1.4"/><text x="156" y="120" font-weight="600" fill="#1D4ED8">Learning</text><text x="156" y="134" font-size="8.5" fill="#64748B">TODO(human)</text>
-    <rect x="30" y="148" width="108" height="40" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="40" y="166" font-weight="600" fill="#1E293B">Proactive</text><text x="40" y="180" font-size="8.5" fill="#94A3B8">Act now</text>
-    <rect x="146" y="148" width="108" height="40" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="156" y="166" font-weight="600" fill="#1E293B">Suggest</text><text x="156" y="180" font-size="8.5" fill="#94A3B8">Plan first</text>
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient>
+  </defs>
+  <rect x="29" y="55" width="226" height="137" rx="14" fill="#f5f5f5" stroke="#dedede"/>
+  <g font-size="9.5" fill="#171717">
+    <rect x="35" y="61" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="41" y="84" font-weight="600">Default</text><text x="41" y="100" font-size="8" fill="#5f5f5f">No extra prompt</text>
+    <rect x="108" y="61" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="114" y="84" font-weight="600">Concise</text><text x="114" y="100" font-size="8" fill="#5f5f5f">Result first</text>
+    <rect x="181" y="61" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="187" y="84" font-weight="600">Explanatory</text><text x="187" y="100" font-size="8" fill="#5f5f5f">Insight cards</text>
+    <rect x="35" y="127" width="68" height="59" rx="9" fill="url(#glass)" stroke="#ccc"/><text x="41" y="150" font-weight="600">Learning</text><text x="41" y="166" font-size="8" fill="#5f5f5f">TODO(human)</text>
+    <rect x="108" y="127" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="114" y="150" font-weight="600">Proactive</text><text x="114" y="166" font-size="8" fill="#5f5f5f">Act now</text>
+    <rect x="181" y="127" width="68" height="59" rx="9" fill="#fff" stroke="#ededed"/><text x="187" y="150" font-weight="600">Suggest</text><text x="187" y="166" font-size="8" fill="#5f5f5f">Plan first</text>
   </g>
   <line x1="30" y1="204" x2="254" y2="204" stroke="#EEF2F7"/>
   <text x="30" y="224" font-size="10.5" fill="#1E293B">Card rendering</text><rect x="226" y="214" width="26" height="14" rx="7" fill="#3A7BE0"/><circle cx="245" cy="221" r="5" fill="#fff"/>

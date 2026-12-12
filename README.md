@@ -68,13 +68,13 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web**：
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.3.tgz
 ```
 
 **Desktop**：**设置 → 插件 → 从文件安装** 选择 `.tgz`，或退出客户端后：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-output-style-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-output-style-0.1.3.tgz"
 ```
 
 重启后打开 **设置 → 输出风格** 即可切换。
@@ -108,7 +108,7 @@ title: section 注入而非请求拦截
 ```
 ````
 
-客户端在对话容器（`[data-conversation-scroll]`）上监听 DOM 变化，把 `language-dsh-*` 代码块隐藏并在前面插入卡片；插件卸载时恢复原代码块。设置页提供：风格选择、卡片开关、是否作用于子代理（默认关，与 Claude Code 一致）、附加指令（≤ 4000 字），以及注入文本实时预览。
+客户端在对话容器（`[data-conversation-scroll]`）上监听 DOM 变化，把 `language-dsh-*` 代码块隐藏并在前面插入卡片；插件卸载时恢复原代码块。设置侧栏显示单色棱镜 Logo。六种风格集中在一张自绘玻璃卡片内，选中透镜在支持的浏览器中折射底纹，切换时会拉伸、回弹；支持方向键和系统减少动态效果。注入预览随当前风格和附加指令更新，支持 Markdown 源码高亮、行号和复制。卡片开关和子代理设置保持原有行为。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />
 

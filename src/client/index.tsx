@@ -1,4 +1,3 @@
-import React from 'react';
 import de from '../../locale/de.json' with { type: 'json' };
 import en from '../../locale/en.json' with { type: 'json' };
 import es from '../../locale/es.json' with { type: 'json' };
@@ -9,25 +8,16 @@ import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
 import { observeCards } from './cards.js';
 import { flattenDictionary } from './locale.js';
+import { OutputStyleIcon } from './logo.js';
 import { OutputStyleSettingsSection } from './settings.js';
 import { OUTPUT_STYLE_CSS } from './styles.js';
 
 export { RemoteCallError, rpc } from './rpc.js';
+export { OutputStyleIcon } from './logo.js';
 
 const NS = 'dsh-output-style';
 const SECTION_ID = 'dsh-output-style';
 export const inject = ['connection', 'locale', 'slots'];
-
-export function OutputStyleIcon({ size }: { size?: number }) {
-  const s = size ?? 16;
-  return (
-    <svg width={s} height={s} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true" style={{ display: 'block', flexShrink: 0 }}>
-      <rect x="2" y="2.5" width="12" height="11" rx="2.5" opacity="0.4" />
-      <path d="M5 6h6M5 9h4" />
-      <path d="M11.5 9.5l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6z" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
 
 export function apply(ctx: any) {
   ctx.effect(() =>

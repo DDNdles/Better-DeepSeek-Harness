@@ -20,7 +20,9 @@
     },
     "preview": {
       "title": "Prévia da injeção",
-      "empty": "Padrão não injeta nada"
+      "empty": "Padrão não injeta nada",
+      "copy": "Copiar",
+      "copied": "Copiado"
     }
   },
   "style": {
