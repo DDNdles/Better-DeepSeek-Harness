@@ -9,7 +9,9 @@
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="packages/bundle/package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/ci.yml?branch=main&style=flat-square&labelColor=24292F&label=CI" /></a>
+  <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/sync-upstream.yml"><img alt="Upstream Sync" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/sync-upstream.yml?style=flat-square&labelColor=24292F&label=upstream%20sync" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -72,12 +74,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.1.0.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.3.0.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.3.0.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -85,7 +87,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.t
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.3.0.tgz"
 ```
 
 安装重启后打开 **设置 → Better DSH** 即可按 5 大领域分组查看全部模块健康状态、搜索过滤并即时开关已接入模块。
@@ -94,13 +96,13 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.t
 
 ## 模块清单与进度
 
-| 领域分组 | 已接入（Phase 1） | 已导入待接入（Phase 2 / 3） | 覆盖能力 |
-| --- | --- | --- | --- |
-| **模型与编排** | — | `model-hub`、`orchestrator`、`workflow`、`autocompact`、`toolsearch` | 模型中心与 11 本地反代、双模型编排、多 Agent 动态工作流、自动压缩、工具按需检索 |
-| **对话与侧栏** | `sidebar-chat`、`side-question` | `turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate` | 右侧栏对话与划词侧问、轮次导航轨、追问建议、六种输出风格、`/grill-me` 访谈、文档框选批注 |
-| **工作区与会话** | — | `active-top`、`archive-manager`、`session-import`、`share` | 活跃会话置顶、归档浏览恢复、多端会话导入、按轮次导出分享 |
-| **配置与通知** | `notify` | `skill-manager`、`agent-md` | 桌面任务完成提醒、Skill 与 MCP 管理、`AGENTS.md` 原生编辑 |
-| **统计与清理** | — | `usage`、`clean` | Token 用量与实时定价/TPS/TTFT 统计、磁盘占用分析与安全清理 |
+| 领域分组 | 已接入模块（21/21 全量完成） | 覆盖能力 |
+| --- | --- | --- |
+| **模型与编排** | `model-hub`、`orchestrator`、`workflow`（独立懒加载块）、`autocompact`、`toolsearch` | 模型中心与 11 本地反代、双模型编排、多 Agent 动态工作流（按需加载 `dist/host/workflow.js` 与内置 skill）、自动压缩、工具按需检索 |
+| **对话与侧栏** | `sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate` | 右侧栏对话与划词侧问、轮次导航轨、追问建议、六种输出风格、`/grill-me` 访谈与内置 skill、文档框选批注 |
+| **工作区与会话** | `active-top`、`archive-manager`、`session-import`、`share` | 活跃会话置顶、归档浏览恢复、多端会话导入、按轮次导出分享 |
+| **配置与通知** | `notify`、`skill-manager`、`agent-md` | 桌面任务完成提醒、Skill 与 MCP 管理、`AGENTS.md` 原生编辑 |
+| **统计与清理** | `usage`、`clean` | Token 用量与实时定价/TPS/TTFT 统计、磁盘占用分析与安全清理 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
 
@@ -111,7 +113,8 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.t
 - **Cordis 子 Fiber 故障隔离**：每个模块在独立的 `ctx.plugin(...)` 子上下文中挂载并包裹异常捕获；单个模块抛出同步/异步错误只会在总控页标记为 `Error`，不会拖垮其余模块或宿主进程。
 - **依赖级联与热启停**：模块间的显式依赖（例如 `side-question` 依赖 `sidebar-chat` 提供的 `dshSidebarChatHost`）由控制服务按拓扑顺序挂载；关闭前置模块会自动卸载下游模块并标记为「前置已关闭」，重新开启后自动恢复。
 - **旧版独立插件自动避让**：启动时安全探测本机 Cordis Loader 是否已激活同名独立 `dsh-*` 插件；若存在冲突则自动跳过对应内置模块并在总控页顶部提示，避免重复注册导致命令、工具或 RPC 冲突。
-- **自动化 CI / Release 流水线**：每次 Push / PR 触发 `.github/workflows/ci.yml`（Ubuntu + Node 24 + pnpm 缓存），自动执行构建、源码/测试类型检查、跨模块冲突门禁、Vitest 单元与真 Cordis/Typert 端到端测试、纯 JS 遗留测试及 `.tgz` 打包验证；推送 `v*` tag 自动触发 `.github/workflows/release.yml` 发布离线包与 `SHA256SUMS.txt`。
+- **自动化上游同步与发版**：`.github/workflows/sync-upstream.yml` 每 6 小时自动巡检全部 21 个独立上游仓库（也支持手动 `workflow_dispatch` 指定单个模块或本地执行 `pnpm run sync:modules`）。检测到旧仓库有新提交后，自动通过 `git subtree pull` 增量合入并运行完整 `pnpm run verify`；全绿时自动递增 patch 版本、更新文档、推送 `main` 并发布新的 GitHub Release（含 `.tgz` 与 `SHA256SUMS.txt`）；若发生合并冲突或门禁失败，则自动创建待审查 PR / Issue 提醒人工处理，绝不污染 `main`。
+- **自动化 CI / Release 流水线**：每次 Push / PR 触发 `.github/workflows/ci.yml`（Ubuntu + Node 24 + pnpm 缓存），自动执行构建、源码/测试类型检查、跨模块冲突门禁、Vitest 单元与真 Cordis/Typert 端到端测试、纯 JS 遗留测试及 `.tgz` 打包验证；手动推送 `v*` tag 仍可触发 `.github/workflows/release.yml`。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />
 
@@ -122,15 +125,16 @@ Better-DeepSeek-Harness/
 ├── .github/
 │   ├── assets/                     # 深浅双色路径轮廓 Hero 图、route-01~05 分割线与 DSH 徽标
 │   ├── i18n/                       # 7 门多语言 README（en / ja / de / es / fr / pt / ru）
-│   └── workflows/                  # ci.yml（全量 verify 门禁）与 release.yml（Tag 自动发版）
+│   └── workflows/                  # ci.yml（verify 门禁）、sync-upstream.yml（上游自动同步与发版）与 release.yml
 ├── packages/
 │   ├── shared/                     # @bdsh/shared：21 模块注册表、冲突检测、故障隔离与共享类型声明
-│   ├── modules/                    # 21 个上游 dsh-* 仓库（git subtree 完整保留提交历史）
+│   ├── modules/                    # 21 个上游 dsh-* 仓库（git subtree 完整保留提交历史，保持零改动）
 │   └── bundle/                     # better-deepseek-harness 聚合插件（Host/Client/总控页/manifest）
-├── scripts/                        # build.mjs / check-conflicts.mjs / pack.mjs / verify.mjs
-├── tests/                          # bundle-integration.test.ts（真 Cordis + Typert 网关端到端测试）
+├── scripts/                        # build / check-conflicts / pack / verify / sync-modules / bump-version
+├── tests/                          # bundle-integration.test.ts 与 upstream-sync.test.ts
+├── upstream-modules.json           # 21 个上游仓库跟踪清单（记录最新已同步 commit SHA）
 ├── pnpm-workspace.yaml             # Workspace 声明与 pnpm 11 allowBuilds 策略
-└── package.json                    # 根目录统一共享 devDependencies 与验证脚本
+└── package.json                    # 根目录统一共享 devDependencies 与验证/同步脚本
 ```
 
 <details>

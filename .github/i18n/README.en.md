@@ -9,7 +9,9 @@
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="../../packages/bundle/package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/ci.yml?branch=main&style=flat-square&labelColor=24292F&label=CI" /></a>
+  <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/sync-upstream.yml"><img alt="Upstream Sync" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/sync-upstream.yml?style=flat-square&labelColor=24292F&label=upstream%20sync" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -105,7 +107,8 @@ Open **Settings → Plugins → Install from file** and select the `.tgz` archiv
 - **Cordis Sub-Fiber Fault Isolation**: Every module mounts in its own fault-isolated Cordis sub-fiber; a crashing module reports `error` in the Control Center without affecting sibling modules or the host.
 - **Cascading Hot Toggles**: Disabling an upstream provider (e.g. `sidebar-chat`) cleanly disposes dependent fibers (e.g. `side-question` → `dependency-disabled`) and restores them when re-enabled.
 - **Legacy Conflict Avoidance**: Automatically detects standalone `dsh-*` plugins active in the same profile and skips colliding modules with a clear warning banner.
-- **Automated CI / Release**: Push/PR runs `.github/workflows/ci.yml` (`build`, `typecheck`, `typecheck:tests`, `check:conflicts`, Vitest + real Cordis/Typert integration tests, legacy JS tests, and `.tgz` verification); pushing a `v*` tag triggers `.github/workflows/release.yml` to publish `.tgz` + `SHA256SUMS.txt`.
+- **Automated Upstream Sync & Release**: `.github/workflows/sync-upstream.yml` polls all 21 standalone upstream repos every 6 hours (and supports manual `workflow_dispatch` or local `pnpm run sync:modules`). When updates are found, it runs `git subtree pull` + full `pnpm run verify`; on green checks it bumps the patch version, merges to `main`, and publishes a new GitHub Release (`.tgz` + `SHA256SUMS.txt`), while failures or conflicts open a review PR/Issue without touching `main`.
+- **Automated CI / Release**: Push/PR runs `.github/workflows/ci.yml` (`build`, `typecheck`, `typecheck:tests`, `check:conflicts`, Vitest + real Cordis/Typert integration tests, legacy JS tests, and `.tgz` verification); pushing a `v*` tag still triggers `.github/workflows/release.yml`.
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
 
@@ -116,15 +119,16 @@ Better-DeepSeek-Harness/
 ├── .github/
 │   ├── assets/                     # Dark/light path-outlined Hero SVGs, route-01..05 dividers & DSH logo
 │   ├── i18n/                       # 7 localized READMEs (en / ja / de / es / fr / pt / ru)
-│   └── workflows/                  # ci.yml (full verify gate) & release.yml (tag auto-release)
+│   └── workflows/                  # ci.yml (verify gate), sync-upstream.yml (auto sync & release) & release.yml
 ├── packages/
 │   ├── shared/                     # @bdsh/shared: 21-module catalog, conflict detector, fault isolation & shared types
-│   ├── modules/                    # 21 upstream dsh-* repos imported via git subtree with full history
+│   ├── modules/                    # 21 upstream dsh-* repos imported via git subtree with full history (untouched)
 │   └── bundle/                     # better-deepseek-harness all-in-one DSH bundle (Host/Client/Control Center)
-├── scripts/                        # build.mjs / check-conflicts.mjs / pack.mjs / verify.mjs
-├── tests/                          # bundle-integration.test.ts (real Cordis + Typert gateway integration suite)
+├── scripts/                        # build / check-conflicts / pack / verify / sync-modules / bump-version
+├── tests/                          # bundle-integration.test.ts & upstream-sync.test.ts
+├── upstream-modules.json           # Tracked upstream commit SHAs for all 21 standalone repos
 ├── pnpm-workspace.yaml             # Workspace config & pnpm 11 allowBuilds policy
-└── package.json                    # Root shared devDependencies & verification scripts
+└── package.json                    # Root shared devDependencies & verification/sync scripts
 ```
 
 <details>

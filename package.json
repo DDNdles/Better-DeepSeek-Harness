@@ -16,7 +16,10 @@
     "test:legacy": "node packages/modules/sidebar-chat/test.mjs && node packages/modules/turn-rail/test.mjs && node packages/modules/active-top/test.mjs && node packages/modules/grill-me/test.mjs && node packages/modules/office-annotate/test.mjs",
     "test": "pnpm run test:unit && pnpm run test:legacy",
     "verify": "node scripts/verify.mjs",
-    "pack:dsh": "node scripts/pack.mjs"
+    "pack:dsh": "node scripts/pack.mjs",
+    "sync:check": "node scripts/sync-modules.mjs --check",
+    "sync:modules": "node scripts/sync-modules.mjs",
+    "bump:version": "node scripts/bump-version.mjs"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.1.0",

@@ -1,0 +1,264 @@
+name: Sync Upstream Modules
+
+on:
+  schedule:
+    # Check all 21 upstream dsh-* repos every 6 hours (UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      modules:
+        description: 'Optional comma/space-separated module IDs (leave empty for all 21)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Check only without syncing, pushing, or releasing'
+        required: false
+        default: false
+        type: boolean
+      skip_release:
+        description: 'Merge into main without bumping version or publishing a GitHub Release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history for git subtree
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Fast upstream check
+        id: check
+        shell: bash
+        env:
+          INPUT_MODULES: ${{ inputs.modules || '' }}
+        run: |
+          ARGS=(--check --summary-file .tmp-install/check-summary.json)
+          if [ -n "$INPUT_MODULES" ]; then
+            ARGS+=(--modules "$INPUT_MODULES")
+          fi
+          node scripts/sync-modules.mjs "${ARGS[@]}"
+          PENDING=$(node -p "JSON.parse(require('fs').readFileSync('.tmp-install/check-summary.json','utf8')).pendingCount")
+          FAILED=$(node -p "JSON.parse(require('fs').readFileSync('.tmp-install/check-summary.json','utf8')).failedCount")
+          echo "pending=$PENDING" >> "$GITHUB_OUTPUT"
+          echo "probe_failed=$FAILED" >> "$GITHUB_OUTPUT"
+
+      - name: Exit early when nothing to sync
+        if: steps.check.outputs.pending == '0' || inputs.dry_run == true
+        shell: bash
+        run: |
+          if [ "${{ inputs.dry_run }}" == "true" ]; then
+            echo "Dry-run requested; stopping after upstream check."
+          else
+            echo "All checked upstream modules are already up to date."
+          fi
+          node -e "console.log(JSON.parse(require('fs').readFileSync('.tmp-install/check-summary.json','utf8')).markdown)"
+          if [ "${{ steps.check.outputs.probe_failed }}" != "0" ]; then
+            echo "One or more upstream repos failed to probe."
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        if: steps.check.outputs.pending != '0' && inputs.dry_run != true
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.18.0
+
+      - name: Setup Node.js pnpm cache
+        if: steps.check.outputs.pending != '0' && inputs.dry_run != true
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.check.outputs.pending != '0' && inputs.dry_run != true
+        run: pnpm install --frozen-lockfile
+
+      - name: Pull upstream updates on sync branch
+        id: pull
+        if: steps.check.outputs.pending != '0' && inputs.dry_run != true
+        shell: bash
+        env:
+          INPUT_MODULES: ${{ inputs.modules || '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          SYNC_BRANCH="sync/upstream-${GITHUB_RUN_ID}"
+          git checkout -b "$SYNC_BRANCH"
+          echo "branch=$SYNC_BRANCH" >> "$GITHUB_OUTPUT"
+
+          ARGS=(--summary-file .tmp-install/sync-summary.json)
+          if [ -n "$INPUT_MODULES" ]; then
+            ARGS+=(--modules "$INPUT_MODULES")
+          fi
+          node scripts/sync-modules.mjs "${ARGS[@]}"
+
+          UPDATED=$(node -p "JSON.parse(require('fs').readFileSync('.tmp-install/sync-summary.json','utf8')).updatedCount")
+          FAILED=$(node -p "JSON.parse(require('fs').readFileSync('.tmp-install/sync-summary.json','utf8')).failedCount")
+          echo "updated=$UPDATED" >> "$GITHUB_OUTPUT"
+          echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
+
+      - name: Run full verification gate
+        id: verify
+        if: steps.check.outputs.pending != '0' && inputs.dry_run != true && steps.pull.outputs.updated != '0'
+        shell: bash
+        run: |
+          set +e
+          pnpm run verify 2>&1 | tee .tmp-install/verify.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          if [ "$EXIT_CODE" -eq 0 ]; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Bump patch version, merge into main, and prepare release artifacts
+        id: promote
+        if: >-
+          steps.check.outputs.pending != '0' &&
+          inputs.dry_run != true &&
+          steps.pull.outputs.updated != '0' &&
+          steps.pull.outputs.failed == '0' &&
+          steps.verify.outputs.passed == 'true'
+        shell: bash
+        env:
+          SKIP_RELEASE: ${{ inputs.skip_release || false }}
+        run: |
+          set -euo pipefail
+          SYNC_BRANCH="${{ steps.pull.outputs.branch }}"
+
+          if [ "$SKIP_RELEASE" != "true" ]; then
+            NEW_VERSION=$(node scripts/bump-version.mjs patch --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).newVersion")
+            pnpm run pack:dsh
+            git add package.json packages/bundle/package.json README.md packages/bundle/README.md .github/i18n/
+            git commit -m "chore(release): v${NEW_VERSION}"
+            echo "new_version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
+            echo "tag=v${NEW_VERSION}" >> "$GITHUB_OUTPUT"
+          fi
+
+          if git push origin "HEAD:main"; then
+            echo "pushed_main=true" >> "$GITHUB_OUTPUT"
+            if [ "$SKIP_RELEASE" != "true" ]; then
+              git tag "v${NEW_VERSION}"
+              git push origin "v${NEW_VERSION}"
+              (cd .tmp-install/pack && sha256sum *.tgz > SHA256SUMS.txt)
+              NEW_VERSION="$NEW_VERSION" node - <<'EOF'
+const fs = require('node:fs');
+const summary = JSON.parse(fs.readFileSync('.tmp-install/sync-summary.json', 'utf8'));
+const body = [
+  `Automated upstream sync release for **Better-DeepSeek-Harness v${process.env.NEW_VERSION}**.`,
+  '',
+  summary.markdown,
+].join('\n');
+fs.writeFileSync('.tmp-install/release-notes.md', `${body}\n`, 'utf8');
+EOF
+            fi
+          else
+            echo "pushed_main=false" >> "$GITHUB_OUTPUT"
+            echo "Fast-forward push to main failed (concurrent commit on main); falling back to PR."
+          fi
+
+      - name: Publish GitHub Release
+        if: >-
+          steps.promote.outputs.pushed_main == 'true' &&
+          inputs.skip_release != true &&
+          steps.promote.outputs.tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.promote.outputs.tag }}
+          name: ${{ steps.promote.outputs.tag }}
+          body_path: .tmp-install/release-notes.md
+          files: |
+            .tmp-install/pack/*.tgz
+            .tmp-install/pack/SHA256SUMS.txt
+
+      - name: Open PR or Issue when sync/verify/push needs attention
+        if: >-
+          steps.check.outputs.pending != '0' &&
+          inputs.dry_run != true &&
+          steps.promote.outputs.pushed_main != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SYNC_BRANCH="${{ steps.pull.outputs.branch }}"
+          UPDATED="${{ steps.pull.outputs.updated }}"
+          FAILED="${{ steps.pull.outputs.failed }}"
+          VERIFY_PASSED="${{ steps.verify.outputs.passed }}"
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+          UPDATED="$UPDATED" \
+          FAILED="$FAILED" \
+          VERIFY_PASSED="${VERIFY_PASSED:-skipped}" \
+          node - <<'EOF'
+const fs = require('node:fs');
+const summary = JSON.parse(fs.readFileSync('.tmp-install/sync-summary.json', 'utf8'));
+const verifyLog = fs.existsSync('.tmp-install/verify.log')
+  ? fs.readFileSync('.tmp-install/verify.log', 'utf8').trim().split(/\r?\n/).slice(-80).join('\n')
+  : '';
+const parts = [
+  'Automated upstream module sync requires manual attention.',
+  '',
+  `- Workflow run: ${process.env.RUN_URL}`,
+  `- Updated modules: ${process.env.UPDATED}`,
+  `- Failed module pulls: ${process.env.FAILED}`,
+  `- Verify gate passed: ${process.env.VERIFY_PASSED}`,
+  '',
+  summary.markdown,
+];
+if (verifyLog && process.env.VERIFY_PASSED !== 'true') {
+  parts.push(
+    '',
+    '<details><summary>Last 80 lines of verify output</summary>',
+    '',
+    '```text',
+    verifyLog,
+    '```',
+    '</details>',
+  );
+}
+fs.writeFileSync('.tmp-install/attention-body.md', `${parts.join('\n')}\n`, 'utf8');
+EOF
+
+          COMMITS_AHEAD=$(git rev-list --count origin/main..HEAD || echo "0")
+          if [ "$COMMITS_AHEAD" -gt 0 ]; then
+            git push -u origin "$SYNC_BRANCH"
+            if ! gh pr create \
+              --base main \
+              --head "$SYNC_BRANCH" \
+              --title "chore(sync): upstream updates need review (run #${GITHUB_RUN_NUMBER})" \
+              --body-file .tmp-install/attention-body.md; then
+              gh issue create \
+                --title "Upstream sync failed (run #${GITHUB_RUN_NUMBER})" \
+                --body-file .tmp-install/attention-body.md
+            fi
+          else
+            gh issue create \
+              --title "Upstream sync failed before creating commits (run #${GITHUB_RUN_NUMBER})" \
+              --body-file .tmp-install/attention-body.md
+          fi
+
+          exit 1
