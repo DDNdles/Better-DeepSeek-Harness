@@ -1,5 +1,6 @@
 node_modules/
 dist/
+packages/bundle/docs/
 packages/bundle/skills/
 .tmp-install/
 *.tgz

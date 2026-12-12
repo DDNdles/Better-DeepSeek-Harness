@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Better DeepSeek Harness",
-    "description": "機能ごとの切り替えと障害の分離に対応した DeepSeek Harness プラグイン集"
+    "description": "機能ごとの切り替えと障害の分離に対応した DeepSeek Harness プラグイン集",
+    "detail": "docs/DETAIL.md"
   },
   "settings": {
     "nav": "Better DSH",
@@ -30,27 +31,90 @@
       "error": "エラー"
     },
     "modules": {
-      "model-hub": { "name": "モデルハブ", "desc": "モデル設定と 11 種類のリバースプロキシアダプターを一元管理" },
-      "orchestrator": { "name": "モデル連携", "desc": "計画と実行を 2 つのモデルで分担" },
-      "workflow": { "name": "ワークフロー", "desc": "型付きで再開可能な複数エージェントの動的ワークフロー" },
-      "autocompact": { "name": "自動圧縮", "desc": "RTK で出力を絞り込み、コンテキストを圧縮" },
-      "toolsearch": { "name": "ツール検索", "desc": "必要なときにツールを検索してスキーマを読み込む" },
-      "sidebar-chat": { "name": "サイドバーチャット", "desc": "右サイドバーに会話やサブエージェントを表示" },
-      "side-question": { "name": "サイド質問", "desc": "選択した文章を引用して右サイドバーで質問" },
-      "turn-rail": { "name": "ターンナビ", "desc": "日別にまとめたやり取りから長い会話の目的の箇所へ移動" },
-      "followups": { "name": "追加の質問", "desc": "回答の下に会話の流れに沿った質問を提案" },
-      "output-style": { "name": "出力スタイル", "desc": "Claude Code 風の 6 種類の出力スタイルとカード" },
-      "grill-me": { "name": "Grill Me", "desc": "/grill-me の対話形式のヒアリングで要件を明確化" },
-      "office-annotate": { "name": "文書への注釈", "desc": "Office や PDF のプレビューで範囲を選択して注釈を追加" },
-      "active-top": { "name": "実行中の項目を優先", "desc": "進行中の会話やプロジェクトを先頭に表示" },
-      "archive-manager": { "name": "アーカイブ管理", "desc": "プロジェクトごとにアーカイブを閲覧、検索、復元" },
-      "session-import": { "name": "セッションの取り込み", "desc": "他のツールのローカルセッションやプロジェクトを取り込む" },
-      "share": { "name": "セッション共有", "desc": "選択したターンの書き出しとネイティブ形式のセッションの取り込み" },
-      "skill-manager": { "name": "スキルと MCP の管理", "desc": "ワークスペースごとにスキルを管理し、MCP の接続を確認" },
-      "agent-md": { "name": "AGENTS.md エディター", "desc": "AGENTS.md と CLAUDE.md の指示を直接編集" },
-      "notify": { "name": "デスクトップ通知", "desc": "タスクの完了をデスクトップに通知" },
-      "usage": { "name": "使用量と費用", "desc": "トークン使用量、最新料金、TPS と TTFT を分析" },
-      "clean": { "name": "ストレージの整理", "desc": "ディスク使用量を分析し、安全に空き容量を確保" }
+      "model-hub": {
+        "name": "モデルハブ",
+        "desc": "モデル設定と 11 種類のリバースプロキシアダプターを一元管理"
+      },
+      "orchestrator": {
+        "name": "モデル連携",
+        "desc": "計画と実行を 2 つのモデルで分担"
+      },
+      "workflow": {
+        "name": "ワークフロー",
+        "desc": "型付きで再開可能な複数エージェントの動的ワークフロー"
+      },
+      "autocompact": {
+        "name": "自動圧縮",
+        "desc": "RTK で出力を絞り込み、コンテキストを圧縮"
+      },
+      "toolsearch": {
+        "name": "ツール検索",
+        "desc": "必要なときにツールを検索してスキーマを読み込む"
+      },
+      "sidebar-chat": {
+        "name": "サイドバーチャット",
+        "desc": "右サイドバーに会話やサブエージェントを表示"
+      },
+      "side-question": {
+        "name": "サイド質問",
+        "desc": "選択した文章を引用して右サイドバーで質問"
+      },
+      "turn-rail": {
+        "name": "ターンナビ",
+        "desc": "日別にまとめたやり取りから長い会話の目的の箇所へ移動"
+      },
+      "followups": {
+        "name": "追加の質問",
+        "desc": "回答の下に会話の流れに沿った質問を提案"
+      },
+      "output-style": {
+        "name": "出力スタイル",
+        "desc": "Claude Code 風の 6 種類の出力スタイルとカード"
+      },
+      "grill-me": {
+        "name": "Grill Me",
+        "desc": "/grill-me の対話形式のヒアリングで要件を明確化"
+      },
+      "office-annotate": {
+        "name": "文書への注釈",
+        "desc": "Office や PDF のプレビューで範囲を選択して注釈を追加"
+      },
+      "active-top": {
+        "name": "実行中の項目を優先",
+        "desc": "進行中の会話やプロジェクトを先頭に表示"
+      },
+      "archive-manager": {
+        "name": "アーカイブ管理",
+        "desc": "プロジェクトごとにアーカイブを閲覧、検索、復元"
+      },
+      "session-import": {
+        "name": "セッションの取り込み",
+        "desc": "他のツールのローカルセッションやプロジェクトを取り込む"
+      },
+      "share": {
+        "name": "セッション共有",
+        "desc": "選択したターンの書き出しとネイティブ形式のセッションの取り込み"
+      },
+      "skill-manager": {
+        "name": "スキルと MCP の管理",
+        "desc": "ワークスペースごとにスキルを管理し、MCP の接続を確認"
+      },
+      "agent-md": {
+        "name": "AGENTS.md エディター",
+        "desc": "AGENTS.md と CLAUDE.md の指示を直接編集"
+      },
+      "notify": {
+        "name": "デスクトップ通知",
+        "desc": "タスクの完了をデスクトップに通知"
+      },
+      "usage": {
+        "name": "使用量と費用",
+        "desc": "トークン使用量、最新料金、TPS と TTFT を分析"
+      },
+      "clean": {
+        "name": "ストレージの整理",
+        "desc": "ディスク使用量を分析し、安全に空き容量を確保"
+      }
     }
   }
 }

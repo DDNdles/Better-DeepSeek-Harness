@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Better DeepSeek Harness",
-    "description": "All-in-one DeepSeek Harness plugin suite with per-module switches and fault isolation"
+    "description": "All-in-one DeepSeek Harness plugin suite with per-module switches and fault isolation",
+    "detail": "docs/DETAIL.md"
   },
   "settings": {
     "nav": "Better DSH",
@@ -30,27 +31,90 @@
       "error": "Error"
     },
     "modules": {
-      "model-hub": { "name": "Model Hub", "desc": "Unified models settings hub & 11 reverse-proxy adapters" },
-      "orchestrator": { "name": "Orchestrator", "desc": "Dual-model planner and executor orchestration" },
-      "workflow": { "name": "Workflow", "desc": "Typed, durable multi-agent dynamic workflows" },
-      "autocompact": { "name": "Auto Compact", "desc": "Minimal RTK pruning and context compaction" },
-      "toolsearch": { "name": "Tool Search", "desc": "Deferred tool search and lazy schema loading" },
-      "sidebar-chat": { "name": "Sidebar Chat", "desc": "Native right-sidebar chat viewer & subagent redirect" },
-      "side-question": { "name": "Side Question", "desc": "Selection-driven right-sidebar side questions with quote chips" },
-      "turn-rail": { "name": "Turn Rail", "desc": "Day-grouped turn navigator rail for long conversations" },
-      "followups": { "name": "Follow-ups", "desc": "Contextual follow-up suggestions below completed replies" },
-      "output-style": { "name": "Output Style", "desc": "Six Claude-Code-style output styles and cards" },
-      "grill-me": { "name": "Grill Me", "desc": "Interactive /grill-me design-interview skill and command" },
-      "office-annotate": { "name": "Office Annotate", "desc": "Visual region selection for Office and PDF previews" },
-      "active-top": { "name": "Active Top", "desc": "Float active conversations and projects to the top" },
-      "archive-manager": { "name": "Archive Manager", "desc": "Project-based archive browsing, search, and restore" },
-      "session-import": { "name": "Session Import", "desc": "Multi-harness local session and project importer" },
-      "share": { "name": "Session Share", "desc": "Selective turn export and native session import" },
-      "skill-manager": { "name": "Skill & MCP Manager", "desc": "Per-workspace skill controls and MCP connectivity probing" },
-      "agent-md": { "name": "AGENTS.md Editor", "desc": "Native editor for AGENTS.md / CLAUDE.md instructions" },
-      "notify": { "name": "Desktop Notify", "desc": "Lightweight desktop notification when tasks complete" },
-      "usage": { "name": "Usage & Cost", "desc": "Token usage, live upstream pricing, and TPS/TTFT analytics" },
-      "clean": { "name": "Storage Cleaner", "desc": "Storage usage analyzer and safe disk cleaner" }
+      "model-hub": {
+        "name": "Model Hub",
+        "desc": "Unified models settings hub & 11 reverse-proxy adapters"
+      },
+      "orchestrator": {
+        "name": "Orchestrator",
+        "desc": "Dual-model planner and executor orchestration"
+      },
+      "workflow": {
+        "name": "Workflow",
+        "desc": "Typed, durable multi-agent dynamic workflows"
+      },
+      "autocompact": {
+        "name": "Auto Compact",
+        "desc": "Minimal RTK pruning and context compaction"
+      },
+      "toolsearch": {
+        "name": "Tool Search",
+        "desc": "Deferred tool search and lazy schema loading"
+      },
+      "sidebar-chat": {
+        "name": "Sidebar Chat",
+        "desc": "Native right-sidebar chat viewer & subagent redirect"
+      },
+      "side-question": {
+        "name": "Side Question",
+        "desc": "Selection-driven right-sidebar side questions with quote chips"
+      },
+      "turn-rail": {
+        "name": "Turn Rail",
+        "desc": "Day-grouped turn navigator rail for long conversations"
+      },
+      "followups": {
+        "name": "Follow-ups",
+        "desc": "Contextual follow-up suggestions below completed replies"
+      },
+      "output-style": {
+        "name": "Output Style",
+        "desc": "Six Claude-Code-style output styles and cards"
+      },
+      "grill-me": {
+        "name": "Grill Me",
+        "desc": "Interactive /grill-me design-interview skill and command"
+      },
+      "office-annotate": {
+        "name": "Office Annotate",
+        "desc": "Visual region selection for Office and PDF previews"
+      },
+      "active-top": {
+        "name": "Active Top",
+        "desc": "Float active conversations and projects to the top"
+      },
+      "archive-manager": {
+        "name": "Archive Manager",
+        "desc": "Project-based archive browsing, search, and restore"
+      },
+      "session-import": {
+        "name": "Session Import",
+        "desc": "Multi-harness local session and project importer"
+      },
+      "share": {
+        "name": "Session Share",
+        "desc": "Selective turn export and native session import"
+      },
+      "skill-manager": {
+        "name": "Skill & MCP Manager",
+        "desc": "Per-workspace skill controls and MCP connectivity probing"
+      },
+      "agent-md": {
+        "name": "AGENTS.md Editor",
+        "desc": "Native editor for AGENTS.md / CLAUDE.md instructions"
+      },
+      "notify": {
+        "name": "Desktop Notify",
+        "desc": "Lightweight desktop notification when tasks complete"
+      },
+      "usage": {
+        "name": "Usage & Cost",
+        "desc": "Token usage, live upstream pricing, and TPS/TTFT analytics"
+      },
+      "clean": {
+        "name": "Storage Cleaner",
+        "desc": "Storage usage analyzer and safe disk cleaner"
+      }
     }
   }
 }

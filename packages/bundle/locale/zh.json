@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Better DeepSeek Harness",
-    "description": "一站式 DeepSeek Harness 插件合集，支持单模块开关与故障隔离"
+    "description": "一站式 DeepSeek Harness 插件合集，支持单模块开关与故障隔离",
+    "detail": "docs/DETAIL.zh.md"
   },
   "settings": {
     "nav": "Better DSH",
@@ -30,27 +31,90 @@
       "error": "异常"
     },
     "modules": {
-      "model-hub": { "name": "模型中心", "desc": "重构模型设置页与 11 个本地反代适配器" },
-      "orchestrator": { "name": "双模型编排", "desc": "规划与执行分离的双模型协同控制" },
-      "workflow": { "name": "动态工作流", "desc": "类型化、可恢复的多 Agent 动态工作流引擎" },
-      "autocompact": { "name": "自动压缩", "desc": "轻量 RTK 裁剪与上下文压缩插件" },
-      "toolsearch": { "name": "工具按需检索", "desc": "延迟工具检索与按需加载 schema" },
-      "sidebar-chat": { "name": "右侧栏对话", "desc": "原生右侧边栏会话查看器与子 Agent 跳转" },
-      "side-question": { "name": "划词侧问", "desc": "选中文本在右侧栏发起带引用上下文的侧问" },
-      "turn-rail": { "name": "轮次导航轨", "desc": "按天分组的长对话轮次快速跳转导航" },
-      "followups": { "name": "追问建议", "desc": "在回复下方提供上下文相关的追问快捷建议" },
-      "output-style": { "name": "输出风格", "desc": "六种 Claude Code 风格输出模式与卡片" },
-      "grill-me": { "name": "Grill Me 访谈", "desc": "交互式 /grill-me 需求设计访谈技能与命令" },
-      "office-annotate": { "name": "文档框选批注", "desc": "Office 与 PDF 预览中的区域框选修改请求" },
-      "active-top": { "name": "活跃会话置顶", "desc": "自动将运行中的会话与项目置顶到侧边栏" },
-      "archive-manager": { "name": "归档管理", "desc": "按项目浏览、检索与恢复已归档会话" },
-      "session-import": { "name": "多端会话导入", "desc": "导入 Codex/Claude Code/Cursor 等多端会话" },
-      "share": { "name": "会话导出分享", "desc": "按轮次选择导出会话记录与原生导入" },
-      "skill-manager": { "name": "Skill 与 MCP 管理", "desc": "按工作区管理技能开关与 MCP 连通性探测" },
-      "agent-md": { "name": "AGENTS.md 编辑器", "desc": "原生编辑全局/项目级 AGENTS.md 与 CLAUDE.md" },
-      "notify": { "name": "桌面任务通知", "desc": "任务完成后发送轻量桌面系统提醒" },
-      "usage": { "name": "用量与成本统计", "desc": "本地 Token 用量、实时定价与 TPS/TTFT 分析" },
-      "clean": { "name": "存储清理", "desc": "本地磁盘占用分析与安全清理工具" }
+      "model-hub": {
+        "name": "模型中心",
+        "desc": "重构模型设置页与 11 个本地反代适配器"
+      },
+      "orchestrator": {
+        "name": "双模型编排",
+        "desc": "规划与执行分离的双模型协同控制"
+      },
+      "workflow": {
+        "name": "动态工作流",
+        "desc": "类型化、可恢复的多 Agent 动态工作流引擎"
+      },
+      "autocompact": {
+        "name": "自动压缩",
+        "desc": "轻量 RTK 裁剪与上下文压缩插件"
+      },
+      "toolsearch": {
+        "name": "工具按需检索",
+        "desc": "延迟工具检索与按需加载 schema"
+      },
+      "sidebar-chat": {
+        "name": "右侧栏对话",
+        "desc": "原生右侧边栏会话查看器与子 Agent 跳转"
+      },
+      "side-question": {
+        "name": "划词侧问",
+        "desc": "选中文本在右侧栏发起带引用上下文的侧问"
+      },
+      "turn-rail": {
+        "name": "轮次导航轨",
+        "desc": "按天分组的长对话轮次快速跳转导航"
+      },
+      "followups": {
+        "name": "追问建议",
+        "desc": "在回复下方提供上下文相关的追问快捷建议"
+      },
+      "output-style": {
+        "name": "输出风格",
+        "desc": "六种 Claude Code 风格输出模式与卡片"
+      },
+      "grill-me": {
+        "name": "Grill Me 访谈",
+        "desc": "交互式 /grill-me 需求设计访谈技能与命令"
+      },
+      "office-annotate": {
+        "name": "文档框选批注",
+        "desc": "Office 与 PDF 预览中的区域框选修改请求"
+      },
+      "active-top": {
+        "name": "活跃会话置顶",
+        "desc": "自动将运行中的会话与项目置顶到侧边栏"
+      },
+      "archive-manager": {
+        "name": "归档管理",
+        "desc": "按项目浏览、检索与恢复已归档会话"
+      },
+      "session-import": {
+        "name": "多端会话导入",
+        "desc": "导入 Codex/Claude Code/Cursor 等多端会话"
+      },
+      "share": {
+        "name": "会话导出分享",
+        "desc": "按轮次选择导出会话记录与原生导入"
+      },
+      "skill-manager": {
+        "name": "Skill 与 MCP 管理",
+        "desc": "按工作区管理技能开关与 MCP 连通性探测"
+      },
+      "agent-md": {
+        "name": "AGENTS.md 编辑器",
+        "desc": "原生编辑全局/项目级 AGENTS.md 与 CLAUDE.md"
+      },
+      "notify": {
+        "name": "桌面任务通知",
+        "desc": "任务完成后发送轻量桌面系统提醒"
+      },
+      "usage": {
+        "name": "用量与成本统计",
+        "desc": "本地 Token 用量、实时定价与 TPS/TTFT 分析"
+      },
+      "clean": {
+        "name": "存储清理",
+        "desc": "本地磁盘占用分析与安全清理工具"
+      }
     }
   }
 }

@@ -29,18 +29,22 @@
 
 **Suite tout-en-un de plugins pour DeepSeek Harness (DSH).** Regroupe 21 plugins `dsh-*` dans un monorepo `pnpm` (historique Git préservé via `git subtree`) et génère un unique paquet `.tgz` hors ligne sans dépendance d'exécution externe, doté d'interrupteurs à chaud par module, d'isolation des pannes via sous-fibers Cordis, d'évitement automatique des conflits avec les anciens plugins autonomes et d'un centre de contrôle natif (`@deepseek-ai/dsh-client-ui-primitives`).
 
+<p align="center">
+  <img alt="Aperçu du centre de contrôle Better DeepSeek Harness et de ses 21 modules" src="../../docs/preview.svg" width="100%" />
+</p>
+
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
 ## Modules et Installation
 
-- **Les 21/21 modules actifs (v0.4.1)** : `model-hub`, `orchestrator`, `workflow` (chargement différé), `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
+- **Les 21/21 modules actifs (v0.4.2)** : `model-hub`, `orchestrator`, `workflow` (chargement différé), `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
 
 ```bash
 git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.1.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.2.tgz
 ```
 
 Documentation complète : [English README](README.en.md) · [简体中文 README](../../README.md).

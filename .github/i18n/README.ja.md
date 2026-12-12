@@ -29,11 +29,15 @@
 
 **DeepSeek Harness (DSH)** 向けのオールインワンプラグインスイートです。21 個の独立した `dsh-*` プラグインを単一の `pnpm` Monorepo（`git subtree` で全コミット履歴を保持）へ統合し、**外部ランタイム依存ゼロの単一 `.tgz` オフラインパッケージ**として配布します。モジュールごとのホット切替、Cordis サブファイバー障害分離、既存の単体プラグインとの競合自動回避、および `@deepseek-ai/dsh-client-ui-primitives` ベースのコントロールセンター（設定 → Better DSH）を備えています。
 
+<p align="center">
+  <img alt="Better DeepSeek Harness コントロールセンターと 21 モジュール一覧プレビュー" src="../../docs/preview.svg" width="100%" />
+</p>
+
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
 ## アーキテクチャとモジュール
 
-- **全 21/21 モジュール統合完了（v0.4.1）**：`model-hub`、`orchestrator`、`workflow`（遅延読み込みチャンク）、`autocompact`、`toolsearch`、`sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate`、`active-top`、`archive-manager`、`session-import`、`share`、`notify`、`skill-manager`、`agent-md`、`usage`、`clean`
+- **全 21/21 モジュール統合完了（v0.4.2）**：`model-hub`、`orchestrator`、`workflow`（遅延読み込みチャンク）、`autocompact`、`toolsearch`、`sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate`、`active-top`、`archive-manager`、`session-import`、`share`、`notify`、`skill-manager`、`agent-md`、`usage`、`clean`
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -44,7 +48,7 @@ git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.1.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.2.tgz
 ```
 
 詳細は [English README](README.en.md) または [简体中文 README](../../README.md) をご覧ください。

@@ -38,6 +38,10 @@
 
 **All-in-One Plugin Suite for DeepSeek Harness (DSH).** Consolidates 21 standalone `dsh-*` plugins into a single `pnpm` monorepo (preserving full upstream commit history via `git subtree`), producing **one offline `.tgz` bundle with zero external runtime dependencies**, **per-module hot switches**, **Cordis sub-fiber fault isolation**, **automatic standalone legacy conflict avoidance**, and a native **Settings → Better DSH** Control Center.
 
+<p align="center">
+  <img alt="Better DeepSeek Harness Control Center &amp; 21-Module Suite Preview" src="../../docs/preview.svg" width="100%" />
+</p>
+
 > **Design Boundaries & Compatibility**: Strictly follows DSH's `dsh-client-modules` single-package client loading contract—compiling into one Host entry and one lazy-CJS Client factory (zero `.map` files or `sourceMappingURL`). Each module preserves its original `~/.dsh/dsh-*/` storage path, RPC namespace, and command names for lossless migration. The Control Center UI strictly reuses `@deepseek-ai/dsh-client-ui-primitives` and `--dsw-alias-*` theme tokens.
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
@@ -77,7 +81,7 @@ pnpm run verify
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.1.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.2.tgz
 ```
 
 **Option 2: Desktop client**
@@ -85,7 +89,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.1.t
 Open **Settings → Plugins → Install from file** and select the `.tgz` archive, or install via CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.2.tgz"
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

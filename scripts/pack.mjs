@@ -61,6 +61,10 @@ const requiredFiles = [
   ]),
   'package/dist/client.js',
   ...['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'].map((locale) => `package/locale/${locale}.json`),
+  'package/docs/DETAIL.md',
+  'package/docs/DETAIL.zh.md',
+  'package/docs/preview.svg',
+  'package/docs/preview.zh.svg',
   'package/README.md',
   'package/LICENSE',
 ];

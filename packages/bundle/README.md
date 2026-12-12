@@ -38,6 +38,10 @@
 
 面向 **DeepSeek Harness (DSH)** 的**一站式全家桶插件合集（All-in-One Plugin Suite）**。将 21 个独立开源的 `dsh-*` 插件收拢到单一 `pnpm` Monorepo（通过 `git subtree` 完整保留全部上游提交历史），构建输出**单个零运行时依赖的 `.tgz` 离线安装包**，支持**按模块即时热启停**、**Cordis 子 Fiber 故障隔离**、**旧版独立插件自动冲突避让**，并在 **设置 → Better DSH** 中提供原生总控管理页。
 
+<p align="center">
+  <img alt="Better DeepSeek Harness 插件总控与 21 模块能力预览" src="docs/preview.zh.svg" width="100%" />
+</p>
+
 > **设计边界与兼容性**：合集包严格遵循 DSH `dsh-client-modules` 单包客户端加载规范，将所有模块编译为单份 Host 入口与单份懒加载 Client 工厂（零 `.map` 文件与 `sourceMappingURL`）；各模块原有 `~/.dsh/dsh-*/` 持久化目录、RPC 命名空间与命令名保持完全向后兼容，从独立插件迁移零数据丢失。前端总控页严格复用官方 `@deepseek-ai/dsh-client-ui-primitives` 与 `--dsw-alias-*` 主题变量，自动适配浅色与深色模式。
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
@@ -74,12 +78,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.4.1.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.4.2.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.1.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.2.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -87,7 +91,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.1.t
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.2.tgz"
 ```
 
 安装重启后打开 **设置 → Better DSH** 即可按 5 大领域分组查看全部模块健康状态、搜索过滤并即时开关已接入模块。

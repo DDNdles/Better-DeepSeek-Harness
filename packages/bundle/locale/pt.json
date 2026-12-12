@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Better DeepSeek Harness",
-    "description": "Pacote de plugins do DeepSeek Harness com controles individuais e isolamento de falhas"
+    "description": "Pacote de plugins do DeepSeek Harness com controles individuais e isolamento de falhas",
+    "detail": "docs/DETAIL.md"
   },
   "settings": {
     "nav": "Better DSH",
@@ -30,27 +31,90 @@
       "error": "Erro"
     },
     "modules": {
-      "model-hub": { "name": "Central de modelos", "desc": "Configurações unificadas de modelos e 11 adaptadores de proxy reverso" },
-      "orchestrator": { "name": "Orquestrador", "desc": "Use um modelo para planejar e outro para executar" },
-      "workflow": { "name": "Fluxos de trabalho", "desc": "Fluxos dinâmicos, tipados e persistentes com vários agentes" },
-      "autocompact": { "name": "Compactação automática", "desc": "Reduza a saída com RTK e compacte o contexto" },
-      "toolsearch": { "name": "Busca de ferramentas", "desc": "Busque ferramentas e carregue esquemas sob demanda" },
-      "sidebar-chat": { "name": "Chat lateral", "desc": "Veja conversas e redirecione subagentes para a barra direita" },
-      "side-question": { "name": "Pergunta lateral", "desc": "Faça perguntas na barra lateral citando o trecho selecionado" },
-      "turn-rail": { "name": "Navegador de turnos", "desc": "Percorra conversas longas por turnos agrupados por dia" },
-      "followups": { "name": "Próximas perguntas", "desc": "Veja sugestões de perguntas relacionadas após cada resposta" },
-      "output-style": { "name": "Estilo de resposta", "desc": "Seis estilos de saída e cartões inspirados no Claude Code" },
-      "grill-me": { "name": "Grill Me", "desc": "Esclareça os requisitos em uma entrevista interativa com /grill-me" },
-      "office-annotate": { "name": "Anotações em documentos", "desc": "Selecione áreas na prévia de arquivos do Office e PDFs" },
-      "active-top": { "name": "Ativos no topo", "desc": "Mantenha conversas e projetos ativos no topo da lista" },
-      "archive-manager": { "name": "Sessões arquivadas", "desc": "Explore, pesquise e restaure sessões arquivadas por projeto" },
-      "session-import": { "name": "Importar sessões", "desc": "Importe sessões e projetos locais de outros assistentes" },
-      "share": { "name": "Compartilhar sessões", "desc": "Exporte turnos selecionados e importe sessões nativas" },
-      "skill-manager": { "name": "Gerenciador de habilidades e MCP", "desc": "Gerencie habilidades por espaço de trabalho e teste as conexões MCP" },
-      "agent-md": { "name": "Editor de AGENTS.md", "desc": "Edite as instruções em AGENTS.md e CLAUDE.md" },
-      "notify": { "name": "Notificações da área de trabalho", "desc": "Receba um aviso quando uma tarefa terminar" },
-      "usage": { "name": "Uso e custo", "desc": "Acompanhe o consumo de tokens, os preços atuais e as métricas TPS/TTFT" },
-      "clean": { "name": "Limpeza de armazenamento", "desc": "Analise o uso do disco e libere espaço com segurança" }
+      "model-hub": {
+        "name": "Central de modelos",
+        "desc": "Configurações unificadas de modelos e 11 adaptadores de proxy reverso"
+      },
+      "orchestrator": {
+        "name": "Orquestrador",
+        "desc": "Use um modelo para planejar e outro para executar"
+      },
+      "workflow": {
+        "name": "Fluxos de trabalho",
+        "desc": "Fluxos dinâmicos, tipados e persistentes com vários agentes"
+      },
+      "autocompact": {
+        "name": "Compactação automática",
+        "desc": "Reduza a saída com RTK e compacte o contexto"
+      },
+      "toolsearch": {
+        "name": "Busca de ferramentas",
+        "desc": "Busque ferramentas e carregue esquemas sob demanda"
+      },
+      "sidebar-chat": {
+        "name": "Chat lateral",
+        "desc": "Veja conversas e redirecione subagentes para a barra direita"
+      },
+      "side-question": {
+        "name": "Pergunta lateral",
+        "desc": "Faça perguntas na barra lateral citando o trecho selecionado"
+      },
+      "turn-rail": {
+        "name": "Navegador de turnos",
+        "desc": "Percorra conversas longas por turnos agrupados por dia"
+      },
+      "followups": {
+        "name": "Próximas perguntas",
+        "desc": "Veja sugestões de perguntas relacionadas após cada resposta"
+      },
+      "output-style": {
+        "name": "Estilo de resposta",
+        "desc": "Seis estilos de saída e cartões inspirados no Claude Code"
+      },
+      "grill-me": {
+        "name": "Grill Me",
+        "desc": "Esclareça os requisitos em uma entrevista interativa com /grill-me"
+      },
+      "office-annotate": {
+        "name": "Anotações em documentos",
+        "desc": "Selecione áreas na prévia de arquivos do Office e PDFs"
+      },
+      "active-top": {
+        "name": "Ativos no topo",
+        "desc": "Mantenha conversas e projetos ativos no topo da lista"
+      },
+      "archive-manager": {
+        "name": "Sessões arquivadas",
+        "desc": "Explore, pesquise e restaure sessões arquivadas por projeto"
+      },
+      "session-import": {
+        "name": "Importar sessões",
+        "desc": "Importe sessões e projetos locais de outros assistentes"
+      },
+      "share": {
+        "name": "Compartilhar sessões",
+        "desc": "Exporte turnos selecionados e importe sessões nativas"
+      },
+      "skill-manager": {
+        "name": "Gerenciador de habilidades e MCP",
+        "desc": "Gerencie habilidades por espaço de trabalho e teste as conexões MCP"
+      },
+      "agent-md": {
+        "name": "Editor de AGENTS.md",
+        "desc": "Edite as instruções em AGENTS.md e CLAUDE.md"
+      },
+      "notify": {
+        "name": "Notificações da área de trabalho",
+        "desc": "Receba um aviso quando uma tarefa terminar"
+      },
+      "usage": {
+        "name": "Uso e custo",
+        "desc": "Acompanhe o consumo de tokens, os preços atuais e as métricas TPS/TTFT"
+      },
+      "clean": {
+        "name": "Limpeza de armazenamento",
+        "desc": "Analise o uso do disco e libere espaço com segurança"
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "better-deepseek-harness",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "description": "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
   "icon": "./icon.svg",
@@ -80,6 +80,7 @@
   "files": [
     "dist",
     "locale",
+    "docs",
     "skills",
     "icon.svg",
     "cordis.patch.yml",
