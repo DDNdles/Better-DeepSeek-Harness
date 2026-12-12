@@ -11,6 +11,8 @@
   <a href="../../index.js"><img alt="Command /grill-me" src="https://img.shields.io/badge/command-%2Fgrill--me-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../skills/grill-me/SKILL.md"><img alt="Skill grill-me" src="https://img.shields.io/badge/skill-grill--me-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-grill-me"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-grill-me?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-grill-me/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-grill-me?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -66,9 +68,19 @@
 | Node.js | `>= 20.0.0` | Чистый Node ESM-модуль, без этапа сборки |
 | DSH `/plan` · [`dsh-workflow`](https://github.com/DDNdles/dsh-workflow) (опционально) | — | Сначала снимите все неясности через `/grill-me`, затем переходите к `/plan` или `/workflow` |
 
+Установите напрямую из npm ([`@ddnoodles/dsh-grill-me`](https://www.npmjs.com/package/@ddnoodles/dsh-grill-me)):
+
+```bash
+# Профиль CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-grill-me
+
+# Профиль Desktop (после закрытия Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-grill-me
+```
+
 ### Установка плагина
 
-Скачайте `dsh-grill-me-0.1.5.tgz` из [Releases](https://github.com/DDNdles/dsh-grill-me/releases) или соберите архив из исходников:
+Скачайте `ddnoodles-dsh-grill-me-0.1.6.tgz` из [Releases](https://github.com/DDNdles/dsh-grill-me/releases) или соберите архив из исходников:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-grill-me.git
@@ -80,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Вариант 1: Профиль CLI / Web**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-grill-me-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-grill-me-0.1.6.tgz
 ```
 
 **Вариант 2: Desktop-клиент**
@@ -88,7 +100,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-grill-me-0.1.5.tgz
 Установите `.tgz` через **Настройки → Плагины → Установить из файла** или через встроенный CLI и перезапустите DeepSeek Harness:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-grill-me-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-grill-me-0.1.6.tgz"
 ```
 
 После перезапуска:
