@@ -56,6 +56,8 @@ dsh plugin --profile web add better-deepseek-harness
 dsh plugin --profile desktop add better-deepseek-harness
 ```
 
+> **GitHub からインストールする場合**: `main` ブランチはモノレポのソースルート（`dsh.bundle` なし）のため、デフォルト URL をそのまま指定すると `not-bundle` エラーになります。GitHub 経由でインストールする場合は CI 自動更新のビルド済み `dist` ブランチ（`github:DDNdles/Better-DeepSeek-Harness#dist`）を指定してください。通常は上記の npm パッケージ `better-deepseek-harness` を推奨します。
+
 またはソースからビルドして `.tgz` をインストールします：
 
 ```bash

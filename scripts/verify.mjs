@@ -11,6 +11,7 @@ const steps = [
   ['check:conflicts', 'pnpm', ['run', 'check:conflicts']],
   ['test', 'pnpm', ['run', 'test']],
   ['pack:dsh', 'pnpm', ['run', 'pack:dsh']],
+  ['publish:dist (dry-run)', 'node', ['scripts/publish-dist-branch.mjs', '--dry-run']],
 ];
 
 for (const [label, cmd, args] of steps) {

@@ -84,6 +84,7 @@ describe('upstream-modules.json & release helpers', () => {
       const content = fs.readFileSync(mdPath, 'utf8');
       expect(content).toContain('dsh plugin --profile web add better-deepseek-harness');
       expect(content).toContain('dsh plugin --profile desktop add better-deepseek-harness');
+      expect(content).toContain('DDNdles/Better-DeepSeek-Harness#dist');
     }
   });
 });

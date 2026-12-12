@@ -221,6 +221,13 @@ jobs:
             exit 1
           fi
 
+      - name: Publish prebuilt dist branch
+        if: >-
+          steps.promote.outputs.pushed_main == 'true' &&
+          inputs.skip_release != true &&
+          steps.promote.outputs.tag != ''
+        run: node scripts/publish-dist-branch.mjs --push
+
       - name: Publish GitHub Release
         if: >-
           steps.promote.outputs.pushed_main == 'true' &&

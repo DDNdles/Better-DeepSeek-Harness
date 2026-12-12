@@ -52,6 +52,8 @@ dsh plugin --profile web add better-deepseek-harness
 dsh plugin --profile desktop add better-deepseek-harness
 ```
 
+> **Instalación desde GitHub**: La rama `main` es la raíz del monorepo fuente (sin `dsh.bundle`), por lo que instalar la URL por defecto en DSH falla con `not-bundle`. Si prefieres instalar desde GitHub, usa la rama precompilada `dist` mantenida por CI (`github:DDNdles/Better-DeepSeek-Harness#dist`). Se recomienda el paquete npm `better-deepseek-harness` para instalaciones más ligeras y actualizaciones automáticas.
+
 O compila e instala el archivo `.tgz` desde el código fuente:
 
 ```bash

@@ -80,6 +80,8 @@ dsh plugin --profile web add better-deepseek-harness
 dsh plugin --profile desktop add better-deepseek-harness
 ```
 
+> **从 GitHub 安装提示**：`main` 分支是源码 Monorepo 根目录（不含 `dsh.bundle`），直接在 DSH 中填写仓库默认地址会报「缺少组合包」（`not-bundle`）。如需通过 GitHub 安装，请使用 CI 自动维护的预编译分支 `dist`（`github:DDNdles/Better-DeepSeek-Harness#dist`）；日常更推荐直接使用上方的 npm 包名 `better-deepseek-harness`（体积更小且支持内置自动更新）。
+
 也可直接从 [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases) 下载 `better-deepseek-harness-<version>.tgz` 及 `SHA256SUMS.txt`，或从源码本地验证并打包：
 
 ```bash

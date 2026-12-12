@@ -17,6 +17,7 @@
     "test": "pnpm run test:unit && pnpm run test:legacy",
     "verify": "node scripts/verify.mjs",
     "pack:dsh": "node scripts/pack.mjs",
+    "publish:dist": "node scripts/publish-dist-branch.mjs",
     "sync:check": "node scripts/sync-modules.mjs --check",
     "sync:modules": "node scripts/sync-modules.mjs",
     "bump:version": "node scripts/bump-version.mjs"

@@ -80,6 +80,8 @@ dsh plugin --profile web add better-deepseek-harness
 dsh plugin --profile desktop add better-deepseek-harness
 ```
 
+> **Installing from GitHub**: The `main` branch is the monorepo source root (without `dsh.bundle`), so pasting the default GitHub repo URL into DSH fails with `not-bundle`. To install from GitHub, target the CI-maintained prebuilt `dist` branch (`github:DDNdles/Better-DeepSeek-Harness#dist`). Using the npm package name `better-deepseek-harness` above is still recommended for smaller downloads and built-in auto-updates.
+
 Or download `better-deepseek-harness-<version>.tgz` from [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases), or build and verify from source:
 
 ```bash
