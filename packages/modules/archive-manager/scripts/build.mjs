@@ -23,5 +23,5 @@ const client = await build({
 });
 
 await writeFile('dist/client.js',
-  `window.__ModuleLoader__.load({id:"dsh-archive-manager",factory:(require)=>{const module={exports:{}};const exports=module.exports;\n${client.outputFiles[0].text}\nreturn module.exports;}});\n`,
+  `window.__ModuleLoader__.load({id:"@ddnoodles/dsh-archive-manager",factory:(require)=>{const module={exports:{}};const exports=module.exports;\n${client.outputFiles[0].text}\nreturn module.exports;}});\n`,
 );
