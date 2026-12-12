@@ -25,7 +25,7 @@ Pick a **planner model** and an **executor model** for DeepSeek Harness. The pla
 
 <p align="center"><img alt="Illustration of the composer control and model-pair dialog" src="../../docs/preview.svg" width="100%" /></p>
 
-> The illustration uses placeholder models. The plugin uses only routes already configured in DSH. It is inspired by research on Antigravity-style hand-offs; it does not integrate with Antigravity or MiniMax.
+> The illustration uses placeholder models. The plugin uses only routes already configured in DSH and is not affiliated with or connected to Antigravity or MiniMax; it implements a local-first read-only plan → same-turn hand-off → bounded replan workflow.
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
@@ -44,10 +44,10 @@ Pick a **planner model** and an **executor model** for DeepSeek Harness. The pla
 
 Requires DeepSeek Harness `0.2.2-rc.5` (Desktop or Web). Building from source requires Node.js `≥24`.
 
-Download `dsh-orchestrator-0.1.1.tgz` from [Releases](https://github.com/DDNdles/dsh-orchestrator/releases). Add the local package in DSH's plugin settings and restart, or install from the CLI:
+Download `dsh-orchestrator-0.1.2.tgz` from [Releases](https://github.com/DDNdles/dsh-orchestrator/releases). Add the local package in DSH's plugin settings and restart, or install from the CLI:
 
 ```bash
-dsh plugin --profile desktop add ./dsh-orchestrator-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-orchestrator-0.1.2.tgz
 # Use --profile web for the Web client.
 ```
 

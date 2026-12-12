@@ -25,7 +25,7 @@
 
 <p align="center"><img alt="输入框编排图标与双模型选择面板示意" src="docs/preview.zh.svg" width="100%" /></p>
 
-> 上图是界面示意，`Model A` / `Model B` 是占位。插件只使用 DSH 中已配置的模型，不连接 Antigravity 或 MiniMax。灵感来自所提供调研中的「只读规划 → 同回合交接 → 卡点回退」，并非对厂商内部实现的复刻。
+> 上图是界面示意，`Model A` / `Model B` 是占位。插件只使用 DSH 中已配置的模型，不连接 Antigravity 或 MiniMax；灵感来自「只读规划 → 同回合交接 → 卡点回退」的双模型协作模式，并非对任何厂商内部实现的复刻。
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
@@ -43,10 +43,10 @@
 ## 安装与使用
 
 - **运行要求：** DeepSeek Harness `0.2.2-rc.5`（Desktop / Web），源码构建需要 Node.js `≥24`。
-- 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载 `dsh-orchestrator-0.1.1.tgz`，在 DSH「设置 → 插件」添加本地包后重启，或使用 CLI：
+- 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载 `dsh-orchestrator-0.1.2.tgz`，在 DSH「设置 → 插件」添加本地包后重启，或使用 CLI：
 
 ```bash
-dsh plugin --profile desktop add ./dsh-orchestrator-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-orchestrator-0.1.2.tgz
 # Web 版本改用 --profile web。
 ```
 

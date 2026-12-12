@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Orquestrador de modelos",
+    "description": "Orquestração de dois modelos no mesmo turno para o DeepSeek Harness: defina modelos de planejamento e execução com níveis de raciocínio independentes, planeje em somente leitura e transfira a execução sem sair da conversa",
+    "detail": "docs/DETAIL.md"
+  }
+}

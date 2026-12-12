@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Model Orchestrator",
+    "description": "Same-turn dual-model orchestration for DeepSeek Harness: pick separate planner and executor models with independent reasoning levels, plan read-only, hand off in place, and fall back safely on blockers from a native composer control",
+    "detail": "docs/DETAIL.md"
+  }
+}
