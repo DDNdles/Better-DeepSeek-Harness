@@ -1,7 +1,9 @@
 {
-  "name": "dsh-orchestrator",
-  "version": "0.1.9",
-  "private": true,
+  "name": "@ddnoodles/dsh-orchestrator",
+  "version": "0.1.10",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Dual-model planner and executor orchestration for DeepSeek Harness: read-only planning, same-turn hand-offs, and bounded replanning from the composer model menu",
   "icon": "./icon.svg",
   "type": "module",
@@ -14,8 +16,22 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "locale", "docs", ".github/assets", ".github/i18n", "icon.svg", "cordis.patch.yml", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
-  "engines": { "node": ">=24.0.0", "dsh": "0.2.2-rc.5" },
+  "files": [
+    "dist",
+    "locale",
+    "docs",
+    ".github/assets",
+    ".github/i18n",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": "0.2.2-rc.5"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
@@ -42,7 +58,9 @@
     "vitest": "4.0.18"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "inject": [
@@ -57,5 +75,8 @@
     }
   },
   "license": "Apache-2.0",
-  "repository": { "type": "git", "url": "https://github.com/DDNdles/dsh-orchestrator.git" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DDNdles/dsh-orchestrator.git"
+  }
 }

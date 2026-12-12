@@ -19,7 +19,7 @@ it('loads the packed client into the native model menu without a separate overla
     window: {
       __ModuleLoader__: {
         load: ({ id, factory }: { id: string; factory: (lookup: (id: string) => unknown) => { apply: typeof apply } }) => {
-          expect(id).toBe('dsh-orchestrator');
+          expect(id).toBe('@ddnoodles/dsh-orchestrator');
           apply = factory(moduleName => moduleName === 'react' ? { ...React, useLayoutEffect: React.useEffect }
             : moduleName === '@deepseek-ai/dsh-client-ui-primitives'
             ? {
