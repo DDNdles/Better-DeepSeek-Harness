@@ -3,13 +3,12 @@ import { OUTPUT_STYLE_IDS, type OutputStyleId } from '../core/types.js';
 import { fillGlassMap, glassSpring, GLASS_DISPLACEMENT, GLASS_RADIUS } from './glass.js';
 
 interface StylePickerProps {
-  value: OutputStyleId;
-  disabled: boolean;
+  value: OutputStyleId | null;
   onChange: (value: OutputStyleId) => void;
   t: (key: string) => string;
 }
 
-export function StylePicker({ value, disabled, onChange, t }: StylePickerProps) {
+export function StylePicker({ value, onChange, t }: StylePickerProps) {
   const name = useId();
   const filterId = `dos-refraction-${name.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const gridRef = useRef<HTMLDivElement>(null);
@@ -26,7 +25,7 @@ export function StylePicker({ value, disabled, onChange, t }: StylePickerProps) 
     const lens = lensRef.current;
     const map = mapRef.current;
     const active = grid?.querySelector<HTMLElement>('.dos-style-option.is-active');
-    if (!grid || !lens || !map || !active) return;
+    if (value === null || !grid || !lens || !map || !active) return;
 
     const placeLens = (animate: boolean) => {
       const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = active;
@@ -38,7 +37,7 @@ export function StylePicker({ value, disabled, onChange, t }: StylePickerProps) 
       const resize = lens.style.width !== width || lens.style.height !== height;
       if (!resize && lens.style.left === left && lens.style.top === top) return;
 
-      const previous = lens.getBoundingClientRect();
+      const previous = lens.style.visibility === 'visible' ? lens.getBoundingClientRect() : null;
       motion.current?.cancel();
       Object.assign(lens.style, { left, top, width, height, visibility: 'visible' });
       if (resize) {
@@ -56,7 +55,7 @@ export function StylePicker({ value, disabled, onChange, t }: StylePickerProps) 
           lens.style.setProperty('--dos-refraction', `url("#${filterId}")`);
         }
       }
-      if (!animate || !previous.width || !previous.height || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!animate || !previous?.width || !previous.height || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const next = lens.getBoundingClientRect();
       const deltaX = previous.left + (previous.width - next.width) / 2 - next.left;
@@ -73,12 +72,12 @@ export function StylePicker({ value, disabled, onChange, t }: StylePickerProps) 
       }), { duration: 490 });
     };
 
-    placeLens(!disabled);
+    placeLens(true);
     const observer = new ResizeObserver(() => placeLens(false));
     observer.observe(grid);
     for (const tile of grid.querySelectorAll('.dos-style-option')) observer.observe(tile);
     return () => observer.disconnect();
-  }, [disabled, filterId, value]);
+  }, [filterId, value]);
 
   return (
     <div className="dos-style-card" role="radiogroup" aria-label={t('settings.title')}>
@@ -94,7 +93,7 @@ export function StylePicker({ value, disabled, onChange, t }: StylePickerProps) 
         <span className="dos-style-lens" ref={lensRef} aria-hidden="true" />
         {OUTPUT_STYLE_IDS.map((id) => (
           <label key={id} className={`dos-style-option${value === id ? ' is-active' : ''}`}>
-            <input type="radio" name={name} checked={value === id} disabled={disabled}
+            <input type="radio" name={name} checked={value === id} disabled={value === null}
               aria-labelledby={`${name}-${id}-name`} aria-describedby={`${name}-${id}-desc`}
               onChange={() => onChange(id)} />
             <span className="dos-style-name" id={`${name}-${id}-name`}>{t(`style.${id}.label`)}</span>

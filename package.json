@@ -1,6 +1,6 @@
 {
   "name": "dsh-output-style",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Claude-style output styles (Default, Concise, Explanatory, Learning, Proactive) plus a plan-first Suggest mode, injected into the DeepSeek Harness system prompt with rich Insight / Learn / Suggest cards",
   "icon": "./icon.svg",

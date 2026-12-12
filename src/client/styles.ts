@@ -50,9 +50,9 @@ export const OUTPUT_STYLE_CSS = `
 }
 .dos-logo { display: block; flex: none; color: var(--dsw-alias-label-primary, #111); }
 .dos-style-card {
-  --dos-glass-surface: oklch(from var(--dos-surface) l 0 0);
-  --dos-glass-ink: oklch(from var(--dos-ink) l 0 0);
-  --dos-glass-muted: oklch(from var(--dos-muted) l 0 0);
+  --dos-glass-surface: #fff;
+  --dos-glass-ink: #171717;
+  --dos-glass-muted: #5f5f5f;
   --dos-glass-edge: color-mix(in srgb, var(--dos-glass-ink) 11%, var(--dos-glass-surface));
   --dos-gloss: color-mix(in srgb, var(--dos-glass-surface) 75%, white);
   color: var(--dos-glass-ink);
@@ -62,14 +62,7 @@ export const OUTPUT_STYLE_CSS = `
   padding: 11px;
   border: 1px solid var(--dos-glass-edge);
   border-radius: 28px; corner-shape: round;
-  background:
-    linear-gradient(158deg, transparent 9%, color-mix(in srgb, var(--dos-glass-surface) 60%, transparent) 29%, transparent 46% 55%, color-mix(in srgb, var(--dos-glass-surface) 60%, transparent) 72%, transparent 88%),
-    radial-gradient(ellipse at 0% 12%, var(--dos-glass-edge), transparent 62%),
-    radial-gradient(ellipse at 100% 100%, var(--dos-glass-edge), transparent 57%),
-    var(--dos-glass-surface);
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / .34),
-    inset 0 -1px 3px color-mix(in srgb, var(--dos-glass-ink) 8%, transparent),
-    0 3px 10px color-mix(in srgb, var(--dos-glass-ink) 6%, transparent);
+  background: var(--dos-glass-surface);
 }
 .dos-optics { position: absolute; pointer-events: none; }
 .dos-style-grid {

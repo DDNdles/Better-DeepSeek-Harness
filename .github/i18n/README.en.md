@@ -28,7 +28,7 @@ cd dsh-output-style
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.4.tgz
 ```
 
 Desktop: **Settings → Plugins → Install from file**. Then open **Settings → Output Style**.

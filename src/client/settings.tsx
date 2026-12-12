@@ -73,7 +73,7 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
 
   return (
     <div className="dos-settings">
-      <StylePicker value={settings.style} disabled={!loaded} t={t} onChange={(style) => save({ style })} />
+      <StylePicker value={loaded ? settings.style : null} t={t} onChange={(style) => save({ style })} />
 
       <div>
         <div className="dos-row">

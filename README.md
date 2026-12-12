@@ -68,13 +68,13 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web**：
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.4.tgz
 ```
 
 **Desktop**：**设置 → 插件 → 从文件安装** 选择 `.tgz`，或退出客户端后：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-output-style-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-output-style-0.1.4.tgz"
 ```
 
 重启后打开 **设置 → 输出风格** 即可切换。
