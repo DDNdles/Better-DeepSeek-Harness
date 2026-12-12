@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 320" width="1040" height="320">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="1039" height="319" rx="16" fill="url(#bg-light)" stroke="#CBD5E1"/>
+  <g fill="none" stroke="#DBEAFE" stroke-width="1.2">
+    <circle cx="960" cy="300" r="90"/>
+    <circle cx="960" cy="300" r="145"/>
+    <circle cx="960" cy="300" r="200" stroke-dasharray="3 7"/>
+  </g>
+  <g transform="translate(56, 54)">
+    <rect width="48" height="48" rx="12" fill="url(#accent)"/>
+    <rect x="10" y="10" width="12" height="12" rx="3" fill="#FFFFFF"/>
+    <rect x="26" y="10" width="12" height="12" rx="3" fill="#93C5FD"/>
+    <rect x="10" y="26" width="12" height="12" rx="3" fill="#93C5FD"/>
+    <rect x="26" y="26" width="12" height="12" rx="3" fill="#FFFFFF"/>
+  </g>
+  <text x="120" y="72" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="2.2" fill="#2563EB">DEEPSEEK HARNESS · ALL-IN-ONE SUITE</text>
+  <text x="120" y="104" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#0F172A">Better DeepSeek Harness</text>
+  <text x="56" y="156" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" fill="#475569">21 dsh-* plugins unified into one installable bundle with per-module hot switches, Cordis fault isolation &amp; native UI.</text>
+  <g transform="translate(56, 196)" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">
+    <rect x="0" y="0" width="154" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="77" y="22" text-anchor="middle" fill="#1E40AF">21 Modules · 1 .tgz</text>
+    <rect x="170" y="0" width="166" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="253" y="22" text-anchor="middle" fill="#1E40AF">Cordis Sub-Fiber</text>
+    <rect x="352" y="0" width="174" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="439" y="22" text-anchor="middle" fill="#1E40AF">Zero Runtime Deps</text>
+    <rect x="542" y="0" width="176" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="630" y="22" text-anchor="middle" fill="#1E40AF">Native UI Primitives</text>
+  </g>
+  <text x="56" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#64748B">DSH &gt;=0.2.2-rc.1  ·  Node &gt;=24  ·  pnpm workspace  ·  Apache-2.0</text>
+</svg>
