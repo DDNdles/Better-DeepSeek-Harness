@@ -9,6 +9,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.2-rc.5" src="https://img.shields.io/badge/dsh-0.2.2--rc.5-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/engine.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/dsh-orchestrator/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DDNdles/dsh-orchestrator/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-orchestrator"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-orchestrator?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-orchestrator/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-orchestrator?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p><img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" /> &nbsp;<strong>DeepSeek Harness</strong></p>
 <p><a href="../../README.md">简体中文</a> · <strong>English</strong></p>
@@ -42,12 +44,22 @@ Pick a **planner model** and an **executor model** for DeepSeek Harness. The pla
 
 ## Quick Start
 
+Published on npm as [`@ddnoodles/dsh-orchestrator`](https://www.npmjs.com/package/@ddnoodles/dsh-orchestrator). Install directly from npm:
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-orchestrator
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-orchestrator
+```
+
 Requires DeepSeek Harness `0.2.2-rc.5` (Desktop or Web). Building from source requires Node.js `≥24`.
 
 Download a package from [Releases](https://github.com/DDNdles/dsh-orchestrator/releases) or build it from source. Add it in DSH's plugin manager and restart. For CLI installation, replace `x.y.z` with the package version:
 
 ```bash
-dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
+dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.10.tgz
 # Use --profile web for the Web client.
 ```
 
