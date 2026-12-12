@@ -4,9 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch: {}
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -22,8 +25,10 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Verify tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           TAG_VER="${GITHUB_REF_NAME#v}"
           PKG_VER="$(node -p "require('./packages/bundle/package.json').version")"
@@ -42,7 +47,25 @@ jobs:
         working-directory: .tmp-install/pack
         run: sha256sum *.tgz > SHA256SUMS.txt
 
+      - name: Attest package provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: .tmp-install/pack/*.tgz
+
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_NAME="$(node -p "require('./packages/bundle/package.json').name")"
+          PKG_VER="$(node -p "require('./packages/bundle/package.json').version")"
+          if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping."
+          else
+            npm publish .tmp-install/pack/*.tgz --access public --provenance
+          fi
+
       - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true

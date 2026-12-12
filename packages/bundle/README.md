@@ -9,6 +9,7 @@
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="packages/bundle/package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
+  <a href="https://www.npmjs.com/package/better-deepseek-harness"><img alt="npm" src="https://img.shields.io/npm/v/better-deepseek-harness?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/ci.yml?branch=main&style=flat-square&labelColor=24292F&label=CI" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/sync-upstream.yml"><img alt="Upstream Sync" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/sync-upstream.yml?style=flat-square&labelColor=24292F&label=upstream%20sync" /></a>
@@ -69,7 +70,17 @@
 
 ### 安装插件
 
-正式发布后可直接从 [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases) 下载 `better-deepseek-harness-<version>.tgz` 及 `SHA256SUMS.txt`，也可以从源码本地验证并打包：
+已发布至 npm（[`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness)），推荐直接通过 npm 名称一键安装：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add better-deepseek-harness
+
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add better-deepseek-harness
+```
+
+也可直接从 [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases) 下载 `better-deepseek-harness-<version>.tgz` 及 `SHA256SUMS.txt`，或从源码本地验证并打包：
 
 ```bash
 git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
@@ -78,12 +89,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.4.5.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.4.6.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.5.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.6.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -91,7 +102,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.5.t
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.6.tgz"
 ```
 
 安装重启后打开 **设置 → Better DSH** 即可按 5 大领域分组查看全部模块健康状态、搜索过滤并即时开关已接入模块。

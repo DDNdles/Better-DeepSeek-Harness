@@ -9,6 +9,7 @@
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="../../packages/bundle/package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
+  <a href="https://www.npmjs.com/package/better-deepseek-harness"><img alt="npm" src="https://img.shields.io/npm/v/better-deepseek-harness?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/ci.yml?branch=main&style=flat-square&labelColor=24292F&label=CI" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/actions/workflows/sync-upstream.yml"><img alt="Upstream Sync" src="https://img.shields.io/github/actions/workflow/status/DDNdles/Better-DeepSeek-Harness/sync-upstream.yml?style=flat-square&labelColor=24292F&label=upstream%20sync" /></a>
@@ -69,7 +70,17 @@
 
 ### Install
 
-Download `better-deepseek-harness-<version>.tgz` from [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases), or build and verify from source:
+Published on npm as [`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness). Install directly from npm:
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add better-deepseek-harness
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add better-deepseek-harness
+```
+
+Or download `better-deepseek-harness-<version>.tgz` from [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases), or build and verify from source:
 
 ```bash
 git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
@@ -81,7 +92,7 @@ pnpm run verify
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.5.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.6.tgz
 ```
 
 **Option 2: Desktop client**
@@ -89,7 +100,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.5.t
 Open **Settings → Plugins → Install from file** and select the `.tgz` archive, or install via CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.6.tgz"
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

@@ -26,6 +26,8 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: sync-upstream
@@ -88,6 +90,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
         if: steps.check.outputs.pending != '0' && inputs.dry_run != true
@@ -177,6 +180,26 @@ jobs:
           else
             echo "pushed_main=false" >> "$GITHUB_OUTPUT"
             echo "Fast-forward push to main failed (concurrent commit on main); falling back to PR."
+          fi
+
+      - name: Publish to npm
+        if: >-
+          steps.promote.outputs.pushed_main == 'true' &&
+          inputs.skip_release != true &&
+          steps.promote.outputs.tag != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "NPM_TOKEN is not configured; skipping npm publish."
+            exit 0
+          fi
+          PKG_NAME="$(node -p "require('./packages/bundle/package.json').name")"
+          PKG_VER="$(node -p "require('./packages/bundle/package.json').version")"
+          if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping."
+          else
+            npm publish .tmp-install/pack/*.tgz --access public --provenance
           fi
 
       - name: Publish GitHub Release

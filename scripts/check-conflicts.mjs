@@ -73,7 +73,10 @@ const sections = sectionIds(read(control), control);
 for (const { id, stage, kind, legacyPackageName, rpcNamespace, hasClient } of MODULE_CATALOG) {
   const dir = path.join(modules, id);
   const upstream = manifest(dir);
-  assert.equal(upstream.name, legacyPackageName);
+  assert(
+    upstream.name === legacyPackageName || upstream.name === `@ddnoodles/${legacyPackageName}`,
+    `Unexpected upstream package name for ${id}: ${upstream.name}`,
+  );
   if (stage !== 'active') continue;
   const legacy = kind === 'legacy-js';
   const namespaces = [];

@@ -31,9 +31,19 @@ export interface DisposableHandle {
   dispose(): Promise<void> | void;
 }
 
+function normalizeLegacyPackageName(name: string): string {
+  if (!name) return '';
+  if (name.startsWith('@')) {
+    const slash = name.indexOf('/');
+    if (slash > 0) return name.slice(slash + 1);
+  }
+  return name;
+}
+
 /**
  * Inspect Cordis Loader (when present on the host context) to find legacy
- * standalone `dsh-*` plugins that are already active in the same profile.
+ * standalone `dsh-*` plugins (unscoped or scoped, e.g. `@ddnoodles/dsh-*`)
+ * that are already active in the same profile.
  */
 export function detectLegacyPluginConflicts(
   ctx: any,
@@ -64,7 +74,9 @@ export function detectLegacyPluginConflicts(
           : typeof entry.id === 'string'
             ? entry.id
             : '';
+      const normalizedPkg = normalizeLegacyPackageName(pkgName);
       if (target.has(pkgName)) conflicts.add(pkgName);
+      else if (target.has(normalizedPkg)) conflicts.add(normalizedPkg);
       if (target.has(rowId)) conflicts.add(rowId);
     }
   }
@@ -74,8 +86,13 @@ export function detectLegacyPluginConflicts(
   if (registry && typeof registry.values === 'function') {
     for (const runtime of registry.values()) {
       const runtimeName = runtime?.name;
-      if (typeof runtimeName === 'string' && target.has(runtimeName)) {
-        conflicts.add(runtimeName);
+      if (typeof runtimeName === 'string') {
+        const normalizedRuntime = normalizeLegacyPackageName(runtimeName);
+        if (target.has(runtimeName)) {
+          conflicts.add(runtimeName);
+        } else if (target.has(normalizedRuntime)) {
+          conflicts.add(normalizedRuntime);
+        }
       }
     }
   }
