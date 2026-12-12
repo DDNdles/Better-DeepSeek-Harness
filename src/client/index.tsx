@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { Button, Modal, Switch } from '@deepseek-ai/dsh-client-ui-primitives';
+import { Button, IconChevronRightOutlineRegular, MenuItemButton, Modal, Switch } from '@deepseek-ai/dsh-client-ui-primitives';
 import deMeta from '../../locale/de.json' with { type: 'json' };
 import enMeta from '../../locale/en.json' with { type: 'json' };
 import esMeta from '../../locale/es.json' with { type: 'json' };
@@ -60,6 +60,10 @@ interface Props {
   ctx: ClientContext;
   t: Translate;
   sessionId: string;
+}
+interface DialogSeat {
+  open: (sessionId: string) => void;
+  register: (sessionId: string, open: () => void) => () => void;
 }
 const blank: Snapshot = { pair: null, enabled: false, phase: null };
 
@@ -130,7 +134,7 @@ function RoleField({ label, route, catalog, change, t, disabled }: {
   </div>;
 }
 
-function Panel({ ctx, t, sessionId, onChange }: Props & { onChange: (snapshot: Snapshot) => void }) {
+function Panel({ ctx, t, sessionId }: Props) {
   const [snapshot, setSnapshot] = useState(blank);
   const [planner, setPlanner] = useState<Route | null>(null);
   const [executor, setExecutor] = useState<Route | null>(null);
@@ -168,7 +172,6 @@ function Panel({ ctx, t, sessionId, onChange }: Props & { onChange: (snapshot: S
     try {
       const current = await action(ctx, endpoint, { sessionId, ...fields });
       setSnapshot(current);
-      onChange(current);
       setSaved(endpoint === 'save');
     } catch (error) {
       setError(error instanceof Error ? error.message : String(error));
@@ -210,48 +213,38 @@ function Panel({ ctx, t, sessionId, onChange }: Props & { onChange: (snapshot: S
   </div>;
 }
 
-function Composer({ available, ...props }: Props & { available: boolean }) {
-  return available && props.sessionId ? <ComposerControl key={props.sessionId} {...props} /> : null;
-}
-
-function ComposerControl({ ctx, t, sessionId }: Props) {
-  const [open, setOpen] = useState(false);
-  const [snapshot, setSnapshot] = useState(blank);
+function ModelMenuEntry({ ctx, t, sessionId, dialog, locked, dismiss }: Props & {
+  dialog: DialogSeat; locked: boolean; dismiss: () => void;
+}) {
+  const [snapshot, setSnapshot] = useState<Snapshot>();
   useEffect(() => {
     const abort = new AbortController();
-    let working = false;
-    const refresh = async () => {
-      if (working || document.visibilityState === 'hidden') return;
-      working = true;
-      try {
-        const current = await action(ctx, 'status', { sessionId }, abort.signal);
-        if (!abort.signal.aborted) setSnapshot(current);
-      } catch {
-        return;
-      } finally {
-        working = false;
-      }
-    };
-    void refresh();
-    const timer = window.setInterval(() => { if (snapshot.enabled || snapshot.phase) void refresh(); }, 2000);
-    window.addEventListener('focus', refresh);
-    return () => {
-      abort.abort();
-      window.clearInterval(timer);
-      window.removeEventListener('focus', refresh);
-    };
-  }, [ctx, sessionId, snapshot.enabled, snapshot.phase]);
+    void action(ctx, 'status', { sessionId }, abort.signal).then(current => {
+      if (!abort.signal.aborted) setSnapshot(current);
+    }).catch(() => undefined);
+    return () => abort.abort();
+  }, [ctx, sessionId]);
+  return <MenuItemButton disabled={locked} icon={<OrchestratorIcon />} onSelect={() => {
+    dismiss();
+    dialog.open(sessionId);
+  }}>
+    <span className="dsho-menu-copy">
+      <span>{t('title')}</span>
+      {snapshot && <span className={snapshot.enabled || snapshot.phase ? 'dsho-menu-active' : 'dsho-menu-status'}>
+        {t(snapshot.phase ?? (snapshot.enabled ? 'on' : 'off'))}
+      </span>}
+      <IconChevronRightOutlineRegular size={14} aria-hidden="true" />
+    </span>
+  </MenuItemButton>;
+}
 
-  const status = snapshot.phase ? t(snapshot.phase) : t(snapshot.enabled ? 'on' : 'off');
-  return <>
-    <Button type="button" size="sm" variant="toolbar" icon={<OrchestratorIcon />}
-      className={`dsho-composer${snapshot.enabled || snapshot.phase ? ' dsho-active' : ''}`}
-      title={`${t('title')} · ${status}`} aria-label={`${t('title')} · ${status}`} aria-haspopup="dialog" onClick={() => setOpen(true)} />
-    {open && <Modal open title={t('title')} closeLabel={t('close')} description={t('description')} className="dsho-dialog"
-      onClose={() => setOpen(false)}>
-      <Panel ctx={ctx} t={t} sessionId={sessionId} onChange={setSnapshot} />
-    </Modal>}
-  </>;
+function ModelDialog({ ctx, t, sessionId, dialog }: Props & { dialog: DialogSeat }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => dialog.register(sessionId, () => setOpen(true)), [dialog, sessionId]);
+  return open ? <Modal open title={t('title')} closeLabel={t('close')} description={t('description')} className="dsho-dialog"
+    onClose={() => setOpen(false)}>
+    <Panel ctx={ctx} t={t} sessionId={sessionId} />
+  </Modal> : null;
 }
 
 export const inject = ['connection', 'locale', 'slots', 'sessions'];
@@ -283,8 +276,21 @@ export function apply(ctx: any) {
   });
   const slot = (name: string, options: object, component: unknown) => ctx.slots.inject(name, () =>
     ctx.slots.register({ name, id: NAME, locale: NAME, ...options }, component));
-  ctx.effect(() => slot('conversation.input.right', {
-    order: 15,
-    inject: (sessionId: string) => ({ ctx, t, sessionId, available: ctx.sessions.subagentAddress(sessionId) === undefined }),
-  }, Composer));
+  const dialogs = new Map<string, () => void>();
+  const dialog: DialogSeat = {
+    open: sessionId => dialogs.get(sessionId)?.(),
+    register(sessionId, open) {
+      dialogs.set(sessionId, open);
+      return () => { if (dialogs.get(sessionId) === open) dialogs.delete(sessionId); };
+    },
+  };
+  const injectSession = (sessionId: string) => ({
+    ctx, t, sessionId, dialog, available: ctx.sessions.subagentAddress(sessionId) === undefined,
+  });
+  ctx.effect(() => slot('conversation.input.model.options', { order: 30, inject: injectSession },
+    ({ available, ...props }: Parameters<typeof ModelMenuEntry>[0] & { available: boolean }) =>
+      available ? <ModelMenuEntry key={props.sessionId} {...props} /> : null));
+  ctx.effect(() => slot('conversation.input.overlay', { inject: injectSession },
+    ({ available, ...props }: Parameters<typeof ModelDialog>[0] & { available: boolean }) =>
+      available ? <ModelDialog key={props.sessionId} {...props} /> : null));
 }

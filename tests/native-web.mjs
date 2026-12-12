@@ -19,8 +19,18 @@ const screenshot = async name => {
 try {
   await page.goto(url.href);
   await page.getByRole('button', { name: '继续', exact: true }).click();
-  await page.getByRole('button', { name: '模型编排 · 已关闭', exact: true }).click();
+  const trigger = page.getByRole('button', { name: /选择模型，当前 fixture-base/ });
+  const menu = page.getByRole('menu', { name: '模型与推理等级' });
+  const entry = menu.getByRole('menuitem', { name: /模型编排/ });
   const dialog = page.getByRole('dialog', { name: '模型编排' });
+  assert.equal(await page.getByRole('button', { name: /模型编排/ }).count(), 0);
+  await trigger.click();
+  await menu.getByRole('menuitem', { name: /^模型 fixture-base/ }).waitFor();
+  await menu.getByRole('menuitem', { name: /^推理等级/ }).waitFor();
+  await menu.getByRole('menuitem', { name: '模型编排 已关闭', exact: true }).waitFor();
+  await screenshot('native-model-menu.png');
+  await entry.click();
+  await menu.waitFor({ state: 'hidden' });
   await dialog.getByLabel('规划模型', { exact: true }).selectOption({ label: 'fixture-planner' });
   await dialog.getByLabel('执行模型', { exact: true }).selectOption({ label: 'fixture-executor' });
   await dialog.getByLabel('规划模型 · 推理强度', { exact: true }).selectOption('high');
@@ -31,6 +41,7 @@ try {
   await dialog.getByRole('switch', { name: '在此会话中启用', checked: true }).waitFor();
   await screenshot('native-model-pair.png');
   await dialog.getByRole('button', { name: '关闭', exact: true }).click();
+  assert.equal(await trigger.evaluate(button => button === document.activeElement), true);
 
   const send = async text => {
     await page.locator('[data-composer-input][contenteditable="true"]').fill(text);
@@ -56,7 +67,11 @@ try {
     } else assert(step.tools.includes('write'));
   }
 
-  await page.getByRole('button', { name: '模型编排 · 已开启', exact: true }).click();
+  await trigger.click();
+  await menu.getByRole('menuitem', { name: '模型编排 已开启', exact: true }).waitFor();
+  await entry.focus();
+  await entry.press('Enter');
+  await menu.waitFor({ state: 'hidden' });
   await dialog.getByRole('switch', { name: '在此会话中启用', checked: true }).click();
   await dialog.getByRole('switch', { name: '在此会话中启用', checked: false }).waitFor();
   await dialog.getByRole('button', { name: '关闭', exact: true }).click();

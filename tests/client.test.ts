@@ -5,9 +5,10 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
-it('loads the packed client and exposes only the native composer slot', () => {
+it('loads the packed client into the native model menu with a separate dialog seat', () => {
   const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
   expect(manifest.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-settings');
+  expect(manifest.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-model-selection');
   const require = createRequire(import.meta.url);
   const registrations = new Map();
   let registeredLocale: { ns: string; dict: Record<string, Record<string, string>> } | undefined;
@@ -20,7 +21,11 @@ it('loads the packed client and exposes only the native composer slot', () => {
         load: ({ id, factory }: { id: string; factory: (lookup: (id: string) => unknown) => { apply: typeof apply } }) => {
           expect(id).toBe('dsh-orchestrator');
           apply = factory(moduleName => moduleName === '@deepseek-ai/dsh-client-ui-primitives'
-            ? { Button: ({ icon, variant: _variant, size: _size, ...props }: any) => React.createElement('button', props, icon) }
+            ? {
+              MenuItemButton: ({ children, icon, disabled, onSelect }: any) =>
+                React.createElement('button', { role: 'menuitem', disabled, onClick: onSelect }, icon, children),
+              IconChevronRightOutlineRegular: () => React.createElement('svg'),
+            }
             : require(moduleName)).apply;
         },
       },
@@ -38,12 +43,16 @@ it('loads the packed client and exposes only the native composer slot', () => {
       register: (config: { name: string }, Component: React.ComponentType<any>) => registrations.set(config.name, { config, Component }),
     },
   });
-  expect([...registrations.keys()]).toEqual(['conversation.input.right']);
-  const { config, Component } = registrations.get('conversation.input.right');
-  const render = (id: string) => renderToStaticMarkup(React.createElement(Component, config.inject(id)));
-  expect(render('root')).toContain('aria-haspopup="dialog"');
-  expect(render('root')).toContain('<svg');
-  expect(render('child')).toBe('');
+  expect([...registrations.keys()]).toEqual(['conversation.input.model.options', 'conversation.input.overlay']);
+  const menu = registrations.get('conversation.input.model.options');
+  const dialog = registrations.get('conversation.input.overlay');
+  const render = ({ config, Component }: typeof menu, id: string, owner = {}) =>
+    renderToStaticMarkup(React.createElement(Component, { ...config.inject(id), ...owner }));
+  expect(render(menu, 'root', { locked: false })).toContain('role="menuitem"');
+  expect(render(menu, 'root', { locked: true })).toContain('disabled=""');
+  expect(render(menu, 'child')).toBe('');
+  expect(render(dialog, 'root')).toBe('');
+  expect(render(dialog, 'child')).toBe('');
   expect(registeredLocale?.ns).toBe('dsh-orchestrator');
   for (const lang of ['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']) {
     expect(registeredLocale?.dict[lang]?.['meta.title']).toBeTruthy();

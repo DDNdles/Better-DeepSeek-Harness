@@ -162,9 +162,9 @@ def build_hero(lang: str, dark: bool, version: str) -> str:
     is_zh = lang == "zh"
     subtitle = "同回合双模型编排 · 规划与执行各司其职" if is_zh else "Same-Turn Dual-Model Orchestration"
     desc = (
-        "输入框一键启用 · 只读规划交接 · 独立推理强度 · 卡点回退"
+        "模型菜单启用 · 只读规划交接 · 独立推理强度 · 卡点回退"
         if is_zh
-        else "Composer toggle · Read-only hand-off · Per-role effort · Bounded replan"
+        else "Model menu · Read-only hand-off · Per-role effort · Bounded replan"
     )
     stats = [
         ("2", "MODEL ROLES", 56, None),
@@ -323,7 +323,10 @@ def build_preview(lang: str) -> str:
             "executor": "执行模型",
             "save": "保存模型组合",
             "prompt": "分析项目结构，完成修改并运行测试。",
-            "phase": "规划 → 执行",
+            "model": "模型",
+            "effort": "推理等级",
+            "team": "启用智能体团队协作",
+            "on": "已开启",
             "tune": "推理：高",
             "standard": "推理：默认",
             "next": "更改从下一个新回合开始生效",
@@ -336,7 +339,10 @@ def build_preview(lang: str) -> str:
             "executor": "Executor",
             "save": "Save model pair",
             "prompt": "Inspect the project, apply the change, and run tests.",
-            "phase": "Plan → Execute",
+            "model": "Model",
+            "effort": "Reasoning effort",
+            "team": "Enable agent teams",
+            "on": "On",
             "tune": "Reasoning: high",
             "standard": "Reasoning: default",
             "next": "Changes take effect on the next new turn",
@@ -368,21 +374,29 @@ def build_preview(lang: str) -> str:
         text_path("DeepSeek Harness", 185, 51, 10.5, muted, "sans_bold")[0],
         '<rect x="174" y="78" width="198" height="37" rx="9" fill="#F6F8FE"/>',
         text_path(copy["prompt"], 183, 100, 8.2 if is_zh else 7.4, ink, f_reg)[0],
-        '<rect x="174" y="129" width="110" height="22" rx="8" fill="#EBF3FF"/>',
-        text_path(copy["phase"], 184, 143.5, 9.8, accent, f_bold)[0],
-        '<rect x="175" y="165" width="139" height="3" rx="1.5" fill="#E1E8F2"/>',
-        '<rect x="175" y="175" width="111" height="3" rx="1.5" fill="#E1E8F2"/>',
-        '<rect x="175" y="185" width="85" height="3" rx="1.5" fill="#E1E8F2"/>',
+        '<rect x="192" y="119" width="182" height="104" rx="11" fill="#EAF0FC"/>',
+        '<rect x="189" y="116" width="182" height="104" rx="11" fill="#FFFFFF" stroke="#DCE5F5"/>',
+        text_path(copy["model"], 199, 134, 9, ink, f_reg)[0],
+        text_path("Model A", 345, 134, 8.6, muted, "sans", anchor="end")[0],
+        text_path(copy["effort"], 199, 156, 9, ink, f_reg)[0],
+        text_path("High", 345, 156, 8.6, muted, "sans", anchor="end")[0],
+        text_path(copy["team"], 199, 178, 9, ink, f_reg)[0],
+        '<rect x="332" y="168" width="22" height="12" rx="6" fill="#DCE5F5"/>',
+        '<circle cx="339" cy="174" r="4" fill="#FFFFFF"/>',
+        '<rect x="195" y="187" width="170" height="24" rx="7" fill="#EBF3FF"/>',
+        icon_group(200, 191, 15),
+        text_path(copy["title"], 220, 202, 9.4, accent, f_bold)[0],
+        text_path(copy["on"], 345, 202, 8.5, accent, f_reg, anchor="end")[0],
+        f'<path d="m353 129 2.5 2.5-2.5 2.5m0 17 2.5 2.5-2.5 2.5m0 43 2.5 2.5-2.5 2.5" stroke="{muted}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>',
         # Composer
-        '<rect x="174" y="216" width="198" height="47" rx="10" fill="#FFFFFF" stroke="#DCE5F5"/>',
-        '<rect x="183" y="226" width="88" height="4" rx="2" fill="#DAE3F2"/>',
-        '<rect x="302" y="236" width="26" height="20" rx="6" fill="#E8F2FF" stroke="#BDD6FF"/>',
-        icon_group(307, 238, 16),
+        '<rect x="174" y="224" width="198" height="39" rx="10" fill="#FFFFFF" stroke="#DCE5F5"/>',
+        '<rect x="183" y="235" width="107" height="20" rx="6" fill="#F1F5FD"/>',
+        text_path("Model A  ·  High", 191, 248, 8.8, ink, "sans")[0],
+        f'<path d="m277 247 2.5-2.5 2.5 2.5" stroke="{muted}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>',
         f'<rect x="335" y="235" width="27" height="22" rx="7" fill="{blue}"/>',
         '<path d="M348.5 251v-10m-4 4 4-4 4 4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
-        # Clean dashed connector from top of orchestrator button directly into dialog (never crossing the send button!)
-        f'<path d="M315 236v-25q0-14 14-14h59" stroke="{blue}" stroke-width="1.3" stroke-dasharray="3 3" stroke-linecap="round"/>',
-        f'<circle cx="315" cy="236" r="2.2" fill="{blue}"/>',
+        f'<path d="M367 199h21" stroke="{blue}" stroke-width="1.3" stroke-dasharray="3 3" stroke-linecap="round"/>',
+        f'<circle cx="367" cy="199" r="2.2" fill="{blue}"/>',
         # Floating modal card + subtle shadow
         '<rect x="391" y="39" width="214" height="221" rx="12" fill="#EAF0FC"/>',
         '<rect x="388" y="34" width="214" height="221" rx="12" fill="#FFFFFF" stroke="#CCDCF8"/>',

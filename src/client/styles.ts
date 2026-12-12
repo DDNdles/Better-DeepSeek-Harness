@@ -1,5 +1,9 @@
 export const css = `
-.dsho-composer.dsho-active { color: #2872d8; background: color-mix(in srgb, #3a7be0 15%, transparent); }
+.dsho-menu-copy { display: flex; align-items: center; gap: 6px; }
+.dsho-menu-copy > :first-child { flex: 1; }
+.dsho-menu-copy > svg { flex: none; color: var(--dsw-alias-label-caption, currentColor); }
+.dsho-menu-status { color: var(--dsw-alias-label-caption, currentColor); }
+.dsho-menu-active { color: var(--dsw-alias-label-link, #3a7be0); }
 .dsho-dialog.dsho-dialog { width: min(520px, calc(100vw - 32px)); max-width: none; }
 .dsho-panel { display: grid; gap: 14px; min-width: 0; }
 .dsho-panel small { opacity: .78; }

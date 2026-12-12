@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "模型编排",
-    "description": "面向 DeepSeek Harness 的同回合双模型编排插件：独立配置规划与执行模型及推理强度，规划阶段只读调研、需要改动时同回合无缝交接，并支持有界卡点回退与输入框快捷开关",
+    "description": "面向 DeepSeek Harness 的同回合双模型编排插件：从模型选择菜单配置规划与执行模型及推理强度，支持只读规划、同回合交接及有界卡点回退",
     "detail": "docs/DETAIL.zh.md"
   }
 }

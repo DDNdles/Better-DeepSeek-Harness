@@ -23,7 +23,7 @@
 
 Pick a **planner model** and an **executor model** for DeepSeek Harness. The planner reads the project and hands off work to the executor when a change is needed. Both models work in the same conversation and turn; there is no manual model switch or extra agent to manage.
 
-<p align="center"><img alt="Illustration of the composer control and model-pair dialog" src="../../docs/preview.svg" width="100%" /></p>
+<p align="center"><img alt="Illustration of the Orchestrator entry in the composer model menu and the model-pair dialog" src="../../docs/preview.svg" width="100%" /></p>
 
 > The illustration uses placeholder models. The plugin uses only routes already configured in DSH and is not affiliated with or connected to Antigravity or MiniMax; it implements a local-first read-only plan → same-turn hand-off → bounded replan workflow.
 
@@ -51,7 +51,7 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 # Use --profile web for the Web client.
 ```
 
-1. Configure a DSH provider, then click the **Orchestrator** icon on the right of the composer. As of `0.1.4`, there is no separate settings page.
+1. Configure a DSH provider, then click the current model below the composer and choose **Orchestrator** from the model menu.
 2. Choose both models, set each reasoning level if supported, and save.
 3. In the same dialog, turn on **Enable in this conversation** and send a new message.
 
@@ -59,7 +59,7 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 
 ## Composer
 
-- The mode is **off by default** and toggled per conversation. The icon turns blue while the mode is enabled or running, and its tooltip shows the phase.
+- The mode is **off by default** and toggled per conversation. The right side of the menu item shows the conversation's orchestration status.
 - The pair is saved locally; conversation toggles reset when the Host restarts. Edits apply to the next fresh turn.
 - The same route with the same reasoning setting runs as one model. Different reasoning settings can still produce a hand-off on the same model.
 
@@ -79,4 +79,4 @@ npm run verify
 npm pack
 ```
 
-The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) adds the native composer icon and model-pair dialog. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).
+The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) adds the native model-menu item and model-pair dialog. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).
