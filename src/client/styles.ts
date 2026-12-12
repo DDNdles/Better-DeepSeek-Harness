@@ -1,42 +1,66 @@
 export const OUTPUT_STYLE_CSS = `
-.dos-hidden-source { display: none !important; }
-
 .dos-card {
-  --dos-accent: var(--dsw-alias-accent-primary, #3a7be0);
-  margin: 10px 0;
-  border: 1px solid color-mix(in srgb, var(--dos-accent) 28%, var(--dsw-alias-border-default, #e3e1da));
-  border-left: 3px solid var(--dos-accent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--dos-accent) 6%, var(--dsw-alias-bg-surface, transparent));
-  color: var(--dsw-alias-text-primary, inherit);
-  font-size: 13px;
-  line-height: 1.6;
-  overflow: hidden;
+  --dos-note-ink: var(--dsw-alias-label-primary, CanvasText);
+  --dos-note-muted: var(--dsw-alias-label-secondary, GrayText);
+  --dos-note-edge: color-mix(in srgb, var(--dos-note-ink) 13%, transparent);
+  --dos-note-fill: color-mix(in srgb, var(--dos-note-ink) 3%, transparent);
+  box-sizing: border-box;
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+  margin-block: .75em;
+  padding: clamp(15px, 3vw, 24px);
+  border: 1px solid var(--dos-note-edge);
+  border-radius: 16px;
+  background: var(--dos-note-fill);
+  color: var(--dos-note-ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
-.dos-card--learn { --dos-accent: #d9822b; }
-.dos-card--suggest { --dos-accent: #2f9e6e; }
-.dos-card-head {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--dos-accent) 18%, transparent);
+.dos-card-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dos-note-muted);
+  font-size: .77em;
+  font-weight: 650;
+  letter-spacing: .09em;
+  line-height: 1.35;
+  text-transform: uppercase;
 }
-.dos-card-icon { display: inline-flex; color: var(--dos-accent); }
-.dos-card-kind {
-  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-  color: var(--dos-accent);
+.dos-card-kicker::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid var(--dos-note-edge);
 }
-.dos-card-title { font-weight: 600; }
-.dos-card-body { padding: 10px 12px; display: grid; gap: 8px; }
-.dos-card-field { display: grid; grid-template-columns: 96px 1fr; gap: 10px; }
-.dos-card-field-label {
-  font-size: 12px; font-weight: 600; text-transform: capitalize;
-  color: var(--dsw-alias-text-secondary, #6b6f76);
+.dos-card-title {
+  font-size: 1.24em;
+  line-height: 1.36;
+  font-weight: 650;
+  text-wrap: pretty;
 }
-.dos-card-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
-.dos-card code {
-  font-family: var(--dsw-alias-font-mono, ui-monospace, monospace); font-size: 12px;
-  padding: 1px 5px; border-radius: 4px;
-  background: color-mix(in srgb, var(--dos-accent) 12%, transparent);
+.dos-card > .dos-card-fields, .dos-card > .dos-card-list { margin: 0; }
+.dos-card-fields dt { font-weight: 650; text-transform: capitalize; }
+.dos-card-fields dt:not(:first-child) { margin-block-start: .7em; }
+.dos-card-fields dd { margin: .15em 0 0; white-space: pre-line; }
+.dos-card > .dos-card-list {
+  display: grid;
+  gap: .5em;
+  padding-inline-start: 1.25em;
+  list-style-position: outside;
+}
+.dos-card > ul.dos-card-list { list-style-type: disc; }
+.dos-card > ol.dos-card-list { list-style-type: decimal; }
+.dos-card .dos-card-list > li { margin: 0; padding-inline-start: .23em; }
+.dos-card .dos-card-list > li::marker { color: var(--dos-note-muted); font-size: .87em; }
+.dos-card :not(pre) > code {
+  color: inherit;
+  background: color-mix(in srgb, var(--dos-note-ink) 7%, transparent);
+  font-family: var(--dsw-alias-font-mono, ui-monospace, monospace);
+  font-size: .88em;
+  padding: .08em .33em;
+  border-radius: 5px;
+  white-space: normal;
 }
 
 .dos-settings {

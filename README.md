@@ -26,7 +26,7 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的**输出风格插件**。复刻 Claude Desktop / Claude Code 的 **默认 / 简洁 / 讲解 / 学习 / 主动** 五种输出风格，并新增 DSH 独有的 **建议（Suggest）** 模式：对较大的任务先给出最佳工作流、依赖和实现方案，确认后再动手；小修小改和日常聊天照常直接处理。讲解、学习、建议三种模式还会把模型输出的结构化块渲染成**彩色卡片**。
+面向 **DeepSeek Harness (DSH)** 的**输出风格插件**。复刻 Claude Desktop / Claude Code 的 **默认 / 简洁 / 讲解 / 学习 / 主动** 五种输出风格，并新增 DSH 独有的 **建议（Suggest）** 模式：对较大的任务先给出最佳工作流、依赖和实现方案，确认后再动手；小修小改和日常聊天照常直接处理。讲解、学习、建议三种模式还会把模型输出的结构化块渲染成**单色批注卡片**。
 
 <p align="center">
   <img alt="输出风格设置页与卡片预览" src="docs/preview.zh.svg" width="100%" />
@@ -44,7 +44,7 @@
 | **系统提示注入** | `src/host/index.ts` | `systemPrompt.section`，order = `DEPLOYMENT_PERSONA_SUFFIX - 50`，`interpolate: false`；provider 每次组装时读取当前风格，切换后发 `system-prompt/change` |
 | **设置持久化** | `src/host/settings.ts` | `~/.dsh/dsh-output-style/settings.json`，原子写入与校验 |
 | **RPC** | `src/host/rpc.ts` | `dshOutputStyle`：`settings` / `updateSettings`（仅所有者）/ `preview` |
-| **客户端** | `src/client/*` | 设置页（`settings.section`）、对话区 MutationObserver 卡片渲染 |
+| **客户端** | `src/client/*` | 设置页（`settings.section`）、对话卡片（`conversation.chat.markdown.fence`） |
 
 > 为什么不拦截 `llm/stream`？主循环构建的请求是深度冻结的，必须能从会话日志原样重建。风格作为 section 进入 `system/message`，既可重建，又能在 `in-history` 路由下追加而不重写第 0 条消息，保住提示缓存。
 
@@ -68,13 +68,13 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web**：
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.5.tgz
 ```
 
 **Desktop**：**设置 → 插件 → 从文件安装** 选择 `.tgz`，或退出客户端后：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-output-style-0.1.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-output-style-0.1.5.tgz"
 ```
 
 重启后打开 **设置 → 输出风格** 即可切换。
@@ -108,7 +108,9 @@ title: section 注入而非请求拦截
 ```
 ````
 
-客户端在对话容器（`[data-conversation-scroll]`）上监听 DOM 变化，把 `language-dsh-*` 代码块隐藏并在前面插入卡片；插件卸载时恢复原代码块。设置侧栏显示单色棱镜 Logo。六种风格集中在一张自绘玻璃卡片内，选中透镜在支持的浏览器中折射底纹，切换时会拉伸、回弹；支持方向键和系统减少动态效果。注入预览随当前风格和附加指令更新，支持 Markdown 源码高亮、行号和复制。卡片开关和子代理设置保持原有行为。
+支持 `conversation.chat.markdown.fence` 的客户端会按语言标签渲染卡片，不读取或改写对话 DOM。批注卡片使用单色细边框、独立标题和正文排版；保留行内代码、加粗和列表。普通代码块不变。未加载插件或宿主不提供该插槽时，带标签的内容仍以普通代码块显示。
+
+设置侧栏显示单色棱镜 Logo。六种风格集中在一张自绘玻璃卡片内，选中透镜在支持的浏览器中折射底纹，切换时会拉伸、回弹；支持方向键和系统减少动态效果。注入预览随当前风格和附加指令更新，支持 Markdown 源码高亮、行号和复制。卡片开关和子代理设置保持原有行为。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />
 

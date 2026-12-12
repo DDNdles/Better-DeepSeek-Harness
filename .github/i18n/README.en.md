@@ -6,7 +6,7 @@
 <p><a href="../../README.md">简体中文</a> · <strong>English</strong></p>
 </div>
 
-An **output style plugin for DeepSeek Harness (DSH)**. It recreates the five Claude Code styles - **Default, Concise, Explanatory, Learning, Proactive** - and adds a DSH-only **Suggest** mode: for substantial tasks the model first proposes the best workflow, dependencies and implementation, then waits for approval; small edits and casual chat run directly. Explanatory, Learning and Suggest render structured blocks as **colored cards**.
+An **output style plugin for DeepSeek Harness (DSH)**. It recreates the five Claude Code styles - **Default, Concise, Explanatory, Learning, Proactive** - and adds a DSH-only **Suggest** mode: for substantial tasks the model first proposes the best workflow, dependencies and implementation, then waits for approval; small edits and casual chat run directly. Explanatory, Learning and Suggest render structured blocks as **monochrome note cards**.
 
 <p align="center"><img alt="Preview" src="../../docs/preview.svg" width="100%" /></p>
 
@@ -18,7 +18,7 @@ An **output style plugin for DeepSeek Harness (DSH)**. It recreates the five Cla
 | Injection | `src/host/index.ts` | `systemPrompt.section` at `DEPLOYMENT_PERSONA_SUFFIX - 50`, `interpolate: false`; emits `system-prompt/change` on switch |
 | Settings | `src/host/settings.ts` | `~/.dsh/dsh-output-style/settings.json`, atomic writes |
 | RPC | `src/host/rpc.ts` | `dshOutputStyle`: `settings` / `updateSettings` (owner only) / `preview` |
-| Client | `src/client/*` | Settings section and MutationObserver card rendering |
+| Client | `src/client/*` | Settings section and tagged cards via `conversation.chat.markdown.fence`; without that slot, the original code blocks remain visible |
 
 ## Install
 
@@ -28,7 +28,7 @@ cd dsh-output-style
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-output-style-0.1.5.tgz
 ```
 
 Desktop: **Settings → Plugins → Install from file**. Then open **Settings → Output Style**.

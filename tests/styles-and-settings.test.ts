@@ -2,10 +2,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { renderStylePrompt, suggestGate } from '../src/core/styles.js';
 import { DEFAULT_SETTINGS, OUTPUT_STYLE_IDS } from '../src/core/types.js';
 import { OutputStyleSettingsStore, normalizeSettings } from '../src/host/settings.js';
 import { cardKindOf, parseCard } from '../src/client/cards.js';
+import { OutputCardFence, registerCardFences } from '../src/client/OutputCard.js';
 import { fillGlassMap, glassSpring } from '../src/client/glass.js';
 
 const dirs: string[] = [];
@@ -77,10 +80,10 @@ describe('glass selection', () => {
 });
 
 describe('card parsing', () => {
-  test('detects card kinds from code class names', () => {
-    expect(cardKindOf('language-dsh-insight')).toBe('insight');
-    expect(cardKindOf('hljs language-dsh-suggest')).toBe('suggest');
-    expect(cardKindOf('language-ts')).toBeUndefined();
+  test('detects the language passed by the host fence slot', () => {
+    expect(cardKindOf('dsh-insight')).toBe('insight');
+    expect(cardKindOf('dsh-suggest')).toBe('suggest');
+    expect(cardKindOf('ts')).toBeUndefined();
   });
 
   test('parses title, fields, bullets and continuation lines', () => {
@@ -91,5 +94,51 @@ describe('card parsing', () => {
       { label: 'task', body: 'implement it' },
     ]);
     expect(card.bullets).toEqual(['point one', 'point two']);
+  });
+});
+
+describe('chat fence cards', () => {
+  const fallback = createElement('pre', null, 'Original fence');
+  const render = (lang: string, code: string) => renderToStaticMarkup(createElement(OutputCardFence, {
+    lang, code, t: (key) => key, children: fallback,
+  }));
+
+  test('registers only the three tagged chat fences', () => {
+    const registrations: unknown[] = [];
+    registerCardFences({ slots: {
+      inject: (slot: string, callback: () => void) => {
+        expect(slot).toBe('conversation.chat.markdown.fence');
+        callback();
+      },
+      register: (options: unknown, component: unknown) => {
+        expect(component).toBe(OutputCardFence);
+        registrations.push(options);
+      },
+    } }, 'dsh-output-style');
+    expect(registrations).toEqual(['insight', 'learn', 'suggest'].map((kind) => ({
+      name: 'conversation.chat.markdown.fence',
+      key: `dsh-${kind}`,
+      id: `dsh-output-style/fence/${kind}`,
+      locale: 'dsh-output-style',
+    })));
+  });
+
+  test('renders an insight as prose with safe inline formatting, not a code block', () => {
+    const html = render('dsh-insight', 'title: Why `WebView2`?\n- Reuse the **same service**.\n- Keep <script> as literal text.');
+    expect(html).toContain('data-dos-card="insight"');
+    expect(html).toContain('Why <code>WebView2</code>?');
+    expect(html).toContain('<li>Reuse the <strong>same service</strong>.</li>');
+    expect(html).toContain('&lt;script&gt;');
+    expect(html).not.toMatch(/<(pre|svg|script)\b/);
+  });
+
+  test('uses labeled fields for learning and orders suggest steps', () => {
+    expect(render('dsh-learn', 'task: Write `parse()`')).toContain('<dt>task</dt><dd>Write <code>parse()</code></dd>');
+    expect(render('dsh-suggest', '1. Inspect\n2. Validate')).toContain('<ol class="dos-card-list"><li>Inspect</li><li>Validate</li></ol>');
+  });
+
+  test('preserves ordinary and empty fences', () => {
+    expect(render('text', 'title: Normal example\n- leave this alone')).toBe('<pre>Original fence</pre>');
+    expect(render('dsh-insight', 'title: ')).toBe('<pre>Original fence</pre>');
   });
 });

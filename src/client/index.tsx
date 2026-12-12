@@ -6,9 +6,9 @@ import ja from '../../locale/ja.json' with { type: 'json' };
 import pt from '../../locale/pt.json' with { type: 'json' };
 import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
-import { observeCards } from './cards.js';
 import { flattenDictionary } from './locale.js';
 import { OutputStyleIcon } from './logo.js';
+import { registerCardFences } from './OutputCard.js';
 import { OutputStyleSettingsSection } from './settings.js';
 import { OUTPUT_STYLE_CSS } from './styles.js';
 
@@ -42,30 +42,7 @@ export function apply(ctx: any) {
     return () => style.remove();
   });
 
-  // Upgrade dsh-insight / dsh-learn / dsh-suggest fenced blocks in every conversation into cards.
-  ctx.effect(() => {
-    const heading = (kind: string) => t(`card.${kind}`);
-    const stops = new Map<Element, () => void>();
-    const attach = () => {
-      for (const el of document.querySelectorAll('[data-conversation-scroll]')) {
-        if (!stops.has(el)) stops.set(el, observeCards(el as HTMLElement, heading));
-      }
-      for (const [el, stop] of stops) {
-        if (!el.isConnected) {
-          stop();
-          stops.delete(el);
-        }
-      }
-    };
-    const bodyObserver = new MutationObserver(attach);
-    bodyObserver.observe(document.body, { childList: true, subtree: true });
-    attach();
-    return () => {
-      bodyObserver.disconnect();
-      for (const stop of stops.values()) stop();
-      stops.clear();
-    };
-  });
+  registerCardFences(ctx, NS);
 
   ctx.effect(() =>
     ctx.slots.inject('settings.section', () =>

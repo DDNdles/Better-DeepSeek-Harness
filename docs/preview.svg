@@ -19,14 +19,15 @@
   <text x="30" y="250" font-size="10.5" fill="#1E293B">Apply to subagents</text><rect x="226" y="240" width="26" height="14" rx="7" fill="#CBD5E1"/><circle cx="233" cy="247" r="5" fill="#fff"/>
   <rect x="282" y="18" width="340" height="264" rx="12" fill="#fff" stroke="#D5DFF8" stroke-width="1.4"/>
   <rect x="298" y="34" width="200" height="7" rx="3.5" fill="#CBD5E1"/><rect x="298" y="48" width="260" height="7" rx="3.5" fill="#E2E8F0"/>
-  <rect x="298" y="68" width="308" height="84" rx="9" fill="#F1F6FE" stroke="#C9DAF6"/><rect x="298" y="68" width="3" height="84" fill="#3A7BE0"/>
-  <text x="312" y="88" font-size="9.5" font-weight="700" fill="#3A7BE0">✦ INSIGHT</text><text x="370" y="88" font-size="10" font-weight="600" fill="#1E293B">section, not request hook</text>
-  <circle cx="316" cy="108" r="2" fill="#64748B"/><rect x="324" y="105" width="220" height="6" rx="3" fill="#C9DAF6"/>
-  <circle cx="316" cy="124" r="2" fill="#64748B"/><rect x="324" y="121" width="180" height="6" rx="3" fill="#DCE7F8"/>
-  <circle cx="316" cy="140" r="2" fill="#64748B"/><rect x="324" y="137" width="200" height="6" rx="3" fill="#DCE7F8"/>
-  <rect x="298" y="164" width="308" height="102" rx="9" fill="#FDF4EA" stroke="#F0D3B2"/><rect x="298" y="164" width="3" height="102" fill="#D9822B"/>
-  <text x="312" y="184" font-size="9.5" font-weight="700" fill="#D9822B">LEARN BY DOING</text>
-  <g font-size="9"><text x="312" y="206" font-weight="600" fill="#64748B">Context</text><rect x="370" y="200" width="200" height="6" rx="3" fill="#F0D3B2"/>
-  <text x="312" y="228" font-weight="600" fill="#64748B">Task</text><rect x="370" y="222" width="170" height="6" rx="3" fill="#F0D3B2"/>
-  <text x="312" y="250" font-weight="600" fill="#64748B">Guidance</text><rect x="370" y="244" width="210" height="6" rx="3" fill="#F6E2CC"/></g>
+  <rect x="298" y="68" width="308" height="84" rx="10" fill="#f6f6f6" stroke="#dedede"/>
+  <text x="312" y="86" font-size="8.5" font-weight="650" letter-spacing=".8" fill="#626262">INSIGHT</text><path d="M362 83H592" stroke="#dedede"/>
+  <text x="312" y="104" font-size="11" font-weight="650" fill="#171717">The style does not rewrite requests</text>
+  <circle cx="315" cy="119" r="1.5" fill="#626262"/><text x="324" y="122" font-size="9" fill="#292929">Use a dedicated system prompt section.</text>
+  <circle cx="315" cy="134" r="1.5" fill="#626262"/><text x="324" y="137" font-size="9" fill="#292929">Preserve existing requests and tool approvals.</text>
+  <rect x="298" y="164" width="308" height="102" rx="10" fill="#f6f6f6" stroke="#dedede"/>
+  <text x="312" y="182" font-size="8.5" font-weight="650" letter-spacing=".8" fill="#626262">LEARN BY DOING</text><path d="M410 179H592" stroke="#dedede"/>
+  <g font-size="9" fill="#292929">
+    <text x="312" y="201" font-weight="650">Context</text><text x="312" y="214">Read the settings for the active session.</text>
+    <text x="312" y="233" font-weight="650">Task</text><text x="312" y="246">Choose a sensible default for missing settings.</text>
+  </g>
 </svg>
