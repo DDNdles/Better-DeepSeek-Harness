@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" rx="14" fill="#F5F6FC" />
+  <!-- Left panel: Curated Providers & 11 Local Reverse Proxies -->
+  <rect x="20" y="20" width="286" height="260" rx="12" fill="#FFFFFF" stroke="#E4E8F5" />
+  <rect x="34" y="34" width="96" height="10" rx="5" fill="#CBD5F5" />
+  <rect x="214" y="31" width="78" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="253" y="42" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="9.5" font-weight="600" fill="#1D4ED8">11 Proxies</text>
+
+  <!-- Provider & proxy selector card -->
+  <rect x="34" y="58" width="258" height="154" rx="10" fill="#F8FAFF" stroke="#E2E8F8" />
+  <circle cx="48" cy="76" r="5" fill="#16A34A" fill-opacity="0.2" />
+  <circle cx="48" cy="76" r="3" fill="#16A34A" />
+  <text x="60" y="80" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" fill="#1E293B">Local Proxies · Multi-Account Hub</text>
+
+  <!-- Selected proxy group row -->
+  <rect x="44" y="92" width="238" height="32" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2" />
+  <circle cx="60" cy="108" r="7" fill="url(#mh_pv_en_blue)" />
+  <path d="M57 108L59.2 110.2L63.4 105.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="74" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="10.2" font-weight="500" fill="#1D4ED8">Codex · ZCode · Qoder · WorkBuddy</text>
+  <text x="272" y="112" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#3B82F6">↗</text>
+
+  <!-- Secondary proxy row -->
+  <rect x="44" y="132" width="238" height="30" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <circle cx="60" cy="147" r="6" fill="url(#mh_pv_en_teal)" />
+  <text x="74" y="151" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="10.2" fill="#334155">Claude Code · Cursor · Kiro · Kimi</text>
+
+  <!-- Custom compatible row -->
+  <rect x="44" y="170" width="238" height="30" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <circle cx="60" cy="185" r="6" fill="#93C5FD" />
+  <rect x="74" y="181" width="114" height="8" rx="4" fill="#CBD5E1" />
+  <rect x="204" y="177" width="68" height="16" rx="8" fill="#F1F5F9" />
+  <text x="238" y="188" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="8.5" font-weight="600" fill="#475569">Custom API</text>
+
+  <!-- Left action footer -->
+  <rect x="34" y="226" width="258" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="48" y="250" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="10.5" font-weight="500" fill="#475569">Web Sign-In · One-Click Sync to DSH</text>
+  <circle cx="272" cy="246" r="10" fill="#2563EB" />
+  <path d="M268.5 246H275.5M272.5 243L275.5 246L272.5 249" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Connecting arrow -->
+  <path d="M286 108H316" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 3" />
+  <path d="M312 103L318 108L312 113" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Right panel: Compact Searchable Models + Auto Thinking & Vision -->
+  <rect x="322" y="20" width="298" height="260" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.5" />
+  <path d="M322 32C322 25.3726 327.373 20 334 20H608C614.627 20 620 25.3726 620 32V52H322V32Z" fill="#F8FAFF" />
+  <line x1="322" y1="52" x2="620" y2="52" stroke="#E5E9F5" />
+  <rect x="334" y="26" width="190" height="20" rx="6" fill="#FFFFFF" stroke="#E2E8F8" />
+  <circle cx="346" cy="36" r="4" fill="url(#mh_pv_en_teal)" />
+  <text x="356" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="10.2" font-weight="600" fill="#0F172A">Settings → Models · Compact</text>
+  <rect x="546" y="28" width="62" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="577" y="39" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="9.2" font-weight="600" fill="#1D4ED8">Model Hub</text>
+
+  <!-- Auto-config status strip -->
+  <rect x="338" y="66" width="266" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="353" cy="84" r="5" fill="#10B981" fill-opacity="0.2" />
+  <circle cx="353" cy="84" r="2.5" fill="#10B981" />
+  <text x="365" y="88" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="10.2" fill="#475569">Auto-configure thinking · Vision · Compat</text>
+
+  <!-- Compact model table card -->
+  <rect x="338" y="114" width="266" height="114" rx="9" fill="#FFFFFF" stroke="#E2E8F0" />
+  <!-- Model row 1 -->
+  <rect x="348" y="124" width="246" height="28" rx="6" fill="#F8FAFF" stroke="#E2E8F8" />
+  <circle cx="361" cy="138" r="3" fill="#3B82F6" />
+  <rect x="371" y="134.5" width="68" height="7" rx="3.5" fill="#334155" fill-opacity="0.72" />
+  <rect x="454" y="130" width="42" height="16" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+  <text x="475" y="141" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="8.5" font-weight="600" fill="#059669">Vision</text>
+  <rect x="502" y="130" width="84" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="544" y="141" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="8.5" font-weight="600" fill="#1D4ED8">low·high·max</text>
+
+  <!-- Model row 2 -->
+  <rect x="348" y="158" width="246" height="28" rx="6" fill="#FFFFFF" stroke="#E5E9F5" />
+  <circle cx="361" cy="172" r="3" fill="#60A5FA" />
+  <rect x="371" y="168.5" width="56" height="7" rx="3.5" fill="#475569" fill-opacity="0.58" />
+  <rect x="454" y="164" width="42" height="16" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+  <text x="475" y="175" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="8.5" font-weight="600" fill="#059669">Vision</text>
+  <rect x="502" y="164" width="84" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="544" y="175" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="8.5" font-weight="600" fill="#1D4ED8">low·med·high</text>
+
+  <!-- Model row 3 -->
+  <rect x="348" y="192" width="246" height="26" rx="6" fill="#FFFFFF" stroke="#E5E9F5" />
+  <circle cx="361" cy="205" r="3" fill="#93C5FD" />
+  <rect x="371" y="201.5" width="74" height="7" rx="3.5" fill="#64748B" fill-opacity="0.5" />
+  <rect x="454" y="197" width="42" height="16" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+  <text x="475" y="208" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="8.5" font-weight="600" fill="#059669">Vision</text>
+  <rect x="502" y="197" width="84" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="544" y="208" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="8.5" font-weight="600" fill="#1D4ED8">med·high·xh</text>
+
+  <!-- Clean footer -->
+  <rect x="338" y="240" width="266" height="24" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="3 3" />
+  <text x="471" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="10" fill="#64748B">Native DSH UI · 1-Click Vision · Modal Config</text>
+
+  <defs>
+    <linearGradient id="mh_pv_en_blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#69B9FF" />
+      <stop offset="1" stop-color="#324DE2" />
+    </linearGradient>
+    <linearGradient id="mh_pv_en_teal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#45E7A4" />
+      <stop offset="1" stop-color="#05909D" />
+    </linearGradient>
+  </defs>
+</svg>
