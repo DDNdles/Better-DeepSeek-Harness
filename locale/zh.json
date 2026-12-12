@@ -1,23 +1,7 @@
 {
   "meta": {
     "title": "任务完成通知",
-    "description": "面向 DeepSeek Harness 的轻量级任务完成桌面通知插件：主会话回复完成时自动发送系统原生桌面通知（支持 Windows / macOS / Linux），提供极简开关与一键测试",
+    "description": "面向 DeepSeek Harness 的轻量级任务完成桌面通知插件：主会话回复完成时自动发送系统原生桌面通知（支持 Windows / macOS / Linux）",
     "detail": "docs/DETAIL.zh.md"
-  },
-  "settings": {
-    "nav": "完成通知",
-    "enabled": {
-      "title": "任务完成通知",
-      "desc": "当主会话任务完成时，通过系统原生桌面通知提醒您（自动忽略子智能体与已取消轮次）"
-    },
-    "sound": {
-      "title": "系统提示音",
-      "desc": "弹出桌面通知时伴随播放系统默认提示音"
-    },
-    "testButton": "发送测试通知",
-    "testing": "发送中…",
-    "testSent": "已发送测试通知",
-    "testFailed": "测试通知发送失败",
-    "saved": "已保存"
   }
 }

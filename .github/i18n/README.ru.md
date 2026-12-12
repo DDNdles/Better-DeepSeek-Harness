@@ -27,7 +27,7 @@
 </p>
 </div>
 
-Лёгкий плагин **системных уведомлений о завершении задач для DeepSeek Harness (DSH)**. Как только основная сессия завершает ход (`turn/end` с `reason.kind === "completed"`), `dsh-notify` отправляет нативное уведомление ОС (Windows Toast / macOS `osascript` / Linux `notify-send`). Субагенты и отменённые ходы автоматически игнорируются, а в разделе **Настройки → Уведомления** доступны два переключателя и кнопка проверки.
+Лёгкий плагин **системных уведомлений о завершении задач для DeepSeek Harness (DSH)**. Как только основная сессия завершает ход (`turn/end` с `reason.kind === "completed"`), `dsh-notify` отправляет нативное уведомление ОС (Windows Toast / macOS `osascript` / Linux `notify-send`). Субагенты и отменённые ходы автоматически игнорируются.
 
 <p align="center">
   <img alt="Предпросмотр уведомлений о задачах" src="../../docs/preview.svg" width="100%" />
@@ -41,7 +41,7 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.2.tgz
 ```
 
 В Desktop-клиенте выберите `.tgz` в разделе **Настройки → Плагины → Установить из файла** и перезапустите приложение.
@@ -50,4 +50,3 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
 
 - **Простота и готовность из коробки**: Уведомляет только о завершённых основных задачах, показывая имя проекта, фрагмент ответа и время выполнения.
 - **Нативные уведомления со стороны хоста**: Работает в CLI, Web и Desktop без запросов разрешений браузера и дубликатов.
-- **Нативный UI DSH**: Использует официальные компоненты `@deepseek-ai/dsh-client-ui-primitives` (`Switch` и `Button`).

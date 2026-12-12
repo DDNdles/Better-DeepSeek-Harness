@@ -78,7 +78,10 @@ if (contextMode) {
   if (!fs.existsSync(installedManifestPath)) fail(`Installed package not found: ${installedManifestPath}`);
   const installed = readJson(installedManifestPath);
   if (installed.name !== 'dsh-notify') fail(`Installed package is ${installed.name}, expected dsh-notify.`);
-  for (const relative of ['dist/host/index.js', 'dist/client.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.zh.md']) {
+  if (installed.dsh?.client || installed.exports?.['./client'] || fs.existsSync(path.join(installedDir, 'dist/client.js'))) {
+    fail(`Installed ${installed.name} still ships a client module.`);
+  }
+  for (const relative of ['dist/host/index.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.zh.md']) {
     if (!fs.existsSync(path.join(installedDir, relative))) fail(`Installed package is missing ${relative}.`);
   }
   record('installedVersion', installed.version);

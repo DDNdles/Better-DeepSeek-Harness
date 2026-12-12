@@ -34,13 +34,13 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的**轻量级任务完成桌面通知插件**。专注做好一件事：每当 DSH 主会话完成一轮任务（`turn/end` 且 `reason.kind === "completed"`），立即弹出一条干净的**系统原生桌面通知**（附带工作区目录名、回复摘要与本轮耗时），无需额外配置、无需浏览器授权弹窗，同时在 **设置 → 完成通知** 提供极简开关与一键测试，原生融入 DSH 界面。
+面向 **DeepSeek Harness (DSH)** 的**轻量级任务完成桌面通知插件**。每当 DSH 主会话完成一轮任务（`turn/end` 且 `reason.kind === "completed"`），宿主会发送一条**系统原生桌面通知**，附带工作区目录名、回复摘要与本轮耗时，无需浏览器授权。
 
 <p align="center">
-  <img alt="任务完成通知与极简设置预览" src="docs/preview.zh.svg" width="100%" />
+  <img alt="任务完成通知预览" src="docs/preview.zh.svg" width="100%" />
 </p>
 
-> **设计边界**：插件仅在本地订阅 `session/event` 生命周期并在主会话完成时调用系统原生通知通道，不发起任何网络请求，不上传任何对话内容，不新增斜杠命令或侧边栏标签页。设置界面完全复用官方 `@deepseek-ai/dsh-client-ui-primitives`（`Switch` / `Button`）与 `--dsw-alias-*` 主题令牌，浅色与深色模式无缝适配。
+> **设计边界**：插件仅在本地订阅 `session/event` 生命周期并在主会话完成时调用系统原生通知通道，不发起任何网络请求，不上传任何对话内容，也不注册前端设置页、斜杠命令或侧边栏标签页。
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
@@ -51,7 +51,6 @@
 | **通知文案与安全转义** | `src/core/format.ts` | 从 `assistant/message` 提取可见回复摘要，结合工作区目录名与本轮耗时生成标题与正文；清理控制字符、安全截断并执行 XML 转义 |
 | **跨平台原生通知器** | `src/core/notifier.ts` | 零运行时依赖调用系统原生通知：Windows 使用 PowerShell WinRT Toast（`-EncodedCommand` 防注入，优先 DeepSeek Harness AppID），macOS 使用 `osascript`，Linux 使用 `notify-send` |
 | **宿主事件监听与持久化** | `src/host/service.ts` + `settings.ts` + `rpc.ts` | 监听 `session/event` / `session/disposed`，自动过滤子智能体与未完成轮次并按 `(sessionId, turn)` 去重；原子持久化 `~/.dsh/dsh-notify/settings.json` 并暴露 `dshNotify` Typert RPC |
-| **极简原生设置页** | `src/client/settings.tsx` + `index.tsx` | 挂载至 `settings.section` 与 `settings.section.icon`，复用官方 `Switch` 与 `Button` 提供开关、提示音控制与一键测试 |
 
 <img alt="02" src=".github/assets/route-02.svg" width="100%" />
 
@@ -67,7 +66,7 @@
 
 ### 安装插件
 
-有正式发布包后，可从 [Releases](https://github.com/DDNdles/dsh-notify/releases) 查看。也可以从源码构建 `dsh-notify-0.1.1.tgz`：
+有正式发布包后，可从 [Releases](https://github.com/DDNdles/dsh-notify/releases) 查看。也可以从源码构建 `dsh-notify-0.1.2.tgz`：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-notify.git
@@ -80,7 +79,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.2.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,22 +88,17 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-notify-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-notify-0.1.2.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
-安装重启后默认立即生效：当主会话任务完成时，系统桌面右上角/右下角会自动弹出通知；如需静音或测试，可前往 **设置 → 完成通知** 一键切换。
+安装重启后，任务完成通知默认开启。升级时保留已有的启用状态和提示音配置。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
-## 能力与界面
+## 通知行为
 
-| 界面 / 能力 | 位置 | 特性说明 |
-| --- | --- | --- |
-| **任务完成自动提醒** | 后台宿主服务（自动触发） | 监听主会话 `turn/end`（`reason.kind === "completed"`），展示工作区名称、助手回复摘要与任务耗时 |
-| **任务完成通知开关** | 设置 → 完成通知 | 一键启用或暂停桌面通知，默认开启，修改立即持久化生效 |
-| **系统提示音开关** | 设置 → 完成通知 | 控制弹出通知时是否播放系统默认提示音，默认开启 |
-| **发送测试通知** | 设置 → 完成通知 | 点击按钮立即发送一条系统原生测试通知，快速验证系统通知权限与提示音状态 |
+后台宿主服务监听主会话 `turn/end`（`reason.kind === "completed"`），自动发送包含工作区名称、助手回复摘要和任务耗时的通知。插件不再提供设置页；已有配置和测试通知接口仍由下方宿主 RPC 提供。
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
 
@@ -128,9 +122,8 @@ node scripts/verify-profile.mjs --profile desktop
 dsh-notify/
 ├── src/
 │   ├── core/                     # 纯领域逻辑：通知文案格式化、安全转义与跨平台原生通知器
-│   ├── host/                     # Cordis 插件入口、NotifyService 事件追踪、设置存储与 Typert RPC（dshNotify）
-│   └── client/                   # DSH 设置页（复用 @deepseek-ai/dsh-client-ui-primitives）、图标与原生主题样式
-├── locale/                       # 8 门 DSH 界面语言包（zh / en / ja / de / es / fr / pt / ru）
+│   └── host/                     # Cordis 插件入口、NotifyService 事件追踪、设置存储与 Typert RPC（dshNotify）
+├── locale/                       # 8 门语言的插件元数据（zh / en / ja / de / es / fr / pt / ru）
 ├── docs/                         # DSH 插件详情页文档与矢量预览图（DETAIL.zh.md / DETAIL.md / preview*.svg）
 ├── scripts/                      # build / verify / verify-profile
 └── tests/                        # 3 个测试套件（文案与平台命令 + Host 服务与权限 + 打包激活校验）

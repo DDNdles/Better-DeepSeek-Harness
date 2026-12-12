@@ -34,13 +34,13 @@
 </p>
 </div>
 
-**Lightweight task-completion desktop notification plugin for DeepSeek Harness (DSH).** Focused on doing one thing cleanly: whenever a top-level DSH session finishes a turn (`turn/end` with `reason.kind === "completed"`), `dsh-notify` delivers a native OS desktop alert with the workspace name, a concise reply excerpt, and the elapsed duration—zero configuration, zero browser permission prompts, and a minimal native toggle card under **Settings → Notifications**.
+**Lightweight task-completion desktop notification plugin for DeepSeek Harness (DSH).** Whenever a top-level DSH session finishes a turn (`turn/end` with `reason.kind === "completed"`), `dsh-notify` delivers a native OS desktop alert with the workspace name, a concise reply excerpt, and the elapsed duration, without browser permission prompts.
 
 <p align="center">
-  <img alt="Task completion notification and settings preview" src="../../docs/preview.svg" width="100%" />
+  <img alt="Task completion notification preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-> **Design scope**: Subscribes locally to `session/event` and invokes the native OS notification channel when a top-level turn completes. Makes zero network requests, uploads no conversation data, and adds no slash commands or extra sidebar tabs. The settings UI reuses official `@deepseek-ai/dsh-client-ui-primitives` (`Switch` / `Button`) and `--dsw-alias-*` tokens for native light and dark themes.
+> **Design scope**: Subscribes locally to `session/event` and invokes the native OS notification channel when a top-level turn completes. Makes zero network requests, uploads no conversation data, and adds no settings page, slash commands, or extra sidebar tabs.
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
@@ -51,7 +51,6 @@
 | **Message Formatting & Escaping** | `src/core/format.ts` | Extracts visible text from `assistant/message`, formats elapsed duration and workspace folder name, sanitizes control chars, truncates safely, and escapes XML |
 | **Cross-Platform Notifier** | `src/core/notifier.ts` | Zero-dependency native OS notifications: Windows WinRT Toast (`-EncodedCommand`, preferring DeepSeek Harness AppID), macOS `osascript`, and Linux `notify-send` |
 | **Host Lifecycle & Settings** | `src/host/service.ts` + `settings.ts` + `rpc.ts` | Observes `session/event` / `session/disposed`, filters out subagents and non-completed turns, deduplicates `(sessionId, turn)`, atomically persists `~/.dsh/dsh-notify/settings.json`, and exposes `dshNotify` Typert RPC |
-| **Minimal Native Settings** | `src/client/settings.tsx` + `index.tsx` | Mounts in `settings.section` and `settings.section.icon` using official `Switch` and `Button` controls for toggles and one-click testing |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -67,7 +66,7 @@
 
 ### Installation
 
-When a package has been published, see [Releases](https://github.com/DDNdles/dsh-notify/releases). To build `dsh-notify-0.1.1.tgz` from source:
+When a package has been published, see [Releases](https://github.com/DDNdles/dsh-notify/releases). To build `dsh-notify-0.1.2.tgz` from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-notify.git
@@ -80,7 +79,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.2.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,11 +88,11 @@ node scripts/verify-profile.mjs --profile web
 Choose the `.tgz` in **Settings → Plugins → Install from file**, or install via the bundled CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-notify-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-notify-0.1.2.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
-After restarting, alerts work immediately by default. Open **Settings → Notifications** anytime to toggle alerts, mute sounds, or send a test notification.
+After restarting, alerts are enabled by default. Upgrades preserve existing notification and sound preferences.
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
@@ -102,9 +101,6 @@ After restarting, alerts work immediately by default. Open **Settings → Notifi
 | Capability / Surface | Location | Details |
 | --- | --- | --- |
 | **Automatic Completion Alerts** | Host background service | Fires on top-level `turn/end` (`reason.kind === "completed"`) with workspace name, reply snippet, and duration |
-| **Enable / Disable Toggle** | Settings → Notifications | Instantly enable or pause task-completion notifications (enabled by default) |
-| **System Sound Toggle** | Settings → Notifications | Toggle the native system notification sound on or off (enabled by default) |
-| **Test Notification** | Settings → Notifications | Sends a live OS notification immediately to verify desktop permissions and sound |
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 
@@ -128,8 +124,7 @@ After restarting, alerts work immediately by default. Open **Settings → Notifi
 dsh-notify/
 ├── src/
 │   ├── core/                     # Pure formatting, XML escaping, and cross-platform native OS notifier
-│   ├── host/                     # Cordis plugin entry, NotifyService turn tracking, settings store, and Typert RPC (dshNotify)
-│   └── client/                   # Minimal DSH Settings section (@deepseek-ai/dsh-client-ui-primitives), icon, and native theme styles
+│   └── host/                     # Cordis plugin entry, NotifyService turn tracking, settings store, and Typert RPC (dshNotify)
 ├── locale/                       # 8 DSH UI locales (zh / en / ja / de / es / fr / pt / ru)
 ├── docs/                         # DSH plugin detail docs & vector previews (DETAIL.zh.md / DETAIL.md / preview*.svg)
 ├── scripts/                      # build / verify / verify-profile

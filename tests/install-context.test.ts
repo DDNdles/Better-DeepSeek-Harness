@@ -1,12 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import React from 'react';
-import { renderToString } from 'react-dom/server';
 import { Context } from '@deepseek-ai/cordis';
 import { TypertRegistry } from '@deepseek-ai/dsh-typert-registry';
 import { TypertGatewayService } from '@deepseek-ai/dsh-api-gateway';
@@ -70,7 +66,6 @@ describe('packed dsh-notify in a minimal dsh context', () => {
   test('the tarball carries every runtime, locale, and plugin-detail file', () => {
     for (const relative of [
       'dist/host/index.js',
-      'dist/client.js',
       'icon.svg',
       'cordis.patch.yml',
       'README.md',
@@ -104,7 +99,7 @@ describe('packed dsh-notify in a minimal dsh context', () => {
     const enKeys = collectKeys(
       JSON.parse(fs.readFileSync(path.join(extractDir, 'package', 'locale', 'en.json'), 'utf8')),
     );
-    expect(enKeys.length).toBeGreaterThan(8);
+    expect(enKeys).toEqual(['meta.description', 'meta.detail', 'meta.title']);
     for (const loc of LOCALES) {
       const keys = collectKeys(
         JSON.parse(fs.readFileSync(path.join(extractDir, 'package', 'locale', `${loc}.json`), 'utf8')),
@@ -120,93 +115,15 @@ describe('packed dsh-notify in a minimal dsh context', () => {
     expect(installed.engines.dsh).toBe('>=0.2.2-rc.1 <0.3.0');
     expect(installed.peerDependencies['@deepseek-ai/cordis']).toBe('>=4.1.0 <5.0.0');
     expect(installed.peerDependencies['@deepseek-ai/schemastery']).toBe('>=3.19.0 <4.0.0');
-    expect(installed.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-primitives');
-    expect(installed.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-settings');
   });
 
-  test('loads and renders the packed client settings section through the DSH module loader', () => {
-    const clientPath = path.join(extractDir, 'package', 'dist', 'client.js');
-    const clientSource = fs.readFileSync(clientPath, 'utf8');
-    const requireFromProject = createRequire(import.meta.url);
-    const styleElement = { dataset: {} as Record<string, string>, textContent: '', remove() {} };
-    const primitives = {
-      Button: ({ children, ...props }: Record<string, any>) =>
-        React.createElement('button', props, children),
-      Switch: ({ label, checked }: { label: string; checked: boolean }) =>
-        React.createElement('button', { role: 'switch', 'aria-label': label, 'aria-checked': checked }),
-    };
-    const externalModules = new Map<string, unknown>([
-      ['react', React],
-      ['react/jsx-runtime', requireFromProject('react/jsx-runtime')],
-      ['@deepseek-ai/dsh-client-ui-primitives', primitives],
-    ]);
-    const capturedModule: { exports?: Record<string, any> } = {};
-
-    vm.runInNewContext(
-      clientSource,
-      {
-        document: {
-          createElement: () => styleElement,
-          head: { append() {} },
-        },
-        window: {
-          __ModuleLoader__: {
-            load(definition: { id: string; factory: (require: (name: string) => unknown) => unknown }) {
-              expect(definition.id).toBe('dsh-notify');
-              capturedModule.exports = definition.factory((name) => {
-                if (!externalModules.has(name)) throw new Error(`Unexpected client dependency: ${name}`);
-                return externalModules.get(name);
-              }) as Record<string, any>;
-            },
-          },
-        },
-      },
-      { filename: clientPath },
+  test('ships only a host module and cannot register a client settings section', () => {
+    const installed = JSON.parse(
+      fs.readFileSync(path.join(extractDir, 'package', 'package.json'), 'utf8'),
     );
-
-    const clientExports = capturedModule.exports;
-    expect(clientExports?.apply).toBeTypeOf('function');
-
-    const registered: Array<{
-      definition: Record<string, any>;
-      component: React.ComponentType<any>;
-    }> = [];
-    const clientCtx = {
-      effect(setup: () => unknown) {
-        return setup();
-      },
-      locale: {
-        register() {
-          return () => undefined;
-        },
-        bind() {
-          return (key: string) => key;
-        },
-      },
-      slots: {
-        inject(_name: string, setup: () => unknown) {
-          return setup();
-        },
-        register(definition: Record<string, any>, component: React.ComponentType<any>) {
-          registered.push({ definition, component });
-          return () => undefined;
-        },
-      },
-    };
-
-    clientExports!.apply(clientCtx);
-    expect(registered.map((slot) => slot.definition.name)).toEqual([
-      'settings.section',
-      'settings.section.icon',
-    ]);
-
-    const settingsSlot = registered.find((slot) => slot.definition.name === 'settings.section')!;
-    const props = settingsSlot.definition.inject();
-    const markup = renderToString(React.createElement(settingsSlot.component, props));
-    expect(markup).toContain('data-testid="dsh-notify-settings"');
-    expect(markup).toContain('role="switch"');
-    expect(markup).toContain('settings.testButton');
-    expect(styleElement.dataset.plugin).toBe('dsh-notify');
+    expect(installed.dsh.client).toBeUndefined();
+    expect(installed.exports['./client']).toBeUndefined();
+    expect(fs.existsSync(path.join(extractDir, 'package', 'dist', 'client.js'))).toBe(false);
   });
 
   test('the tarball ships no source maps or sourceMappingURL comments', () => {

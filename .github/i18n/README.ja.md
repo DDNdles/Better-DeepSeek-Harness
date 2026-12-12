@@ -27,7 +27,7 @@
 </p>
 </div>
 
-**DeepSeek Harness (DSH)** 向けの軽量な**タスク完了デスクトップ通知プラグイン**です。メインセッションのタスクが完了（`turn/end`・`reason.kind === "completed"`）すると、OS ネイティブ通知（Windows Toast / macOS `osascript` / Linux `notify-send`）を即座に送信します。サブエージェントや中断されたターンは自動的に除外され、**設定 → 完了通知**からオン／オフ・システム通知音・テスト送信を行えます。
+**DeepSeek Harness (DSH)** 向けの軽量な**タスク完了デスクトップ通知プラグイン**です。メインセッションのタスクが完了（`turn/end`・`reason.kind === "completed"`）すると、OS ネイティブ通知（Windows Toast / macOS `osascript` / Linux `notify-send`）を即座に送信します。サブエージェントや中断されたターンは自動的に除外されます。
 
 <p align="center">
   <img alt="タスク完了通知プレビュー" src="../../docs/preview.svg" width="100%" />
@@ -41,13 +41,12 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.2.tgz
 ```
 
-Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** で `dsh-notify-0.1.1.tgz` を選択するか、CLI で `--profile desktop` に追加して再起動してください。
+Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** で `dsh-notify-0.1.2.tgz` を選択するか、CLI で `--profile desktop` に追加して再起動してください。
 
 ## 主な特徴
 
 - **単一目的・設定不要**：メインセッションの完了時のみ通知し、作業ディレクトリ名・応答抜粋・所要時間を簡潔に表示します。
 - **ホスト側ネイティブ通知**：CLI / Web / Desktop を問わずホストプロセスから 1 回だけ通知するため、ブラウザの権限ダイアログや重複通知が発生しません。
-- **DSH ネイティブ UI**：`@deepseek-ai/dsh-client-ui-primitives` の `Switch` と `Button` のみで構成されたシンプルな設定項目を提供します。

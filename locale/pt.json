@@ -1,23 +1,7 @@
 {
   "meta": {
     "title": "Notificações de tarefas",
-    "description": "Plugin leve de notificações na área de trabalho para DeepSeek Harness: envia um alerta nativo do sistema (Windows / macOS / Linux) ao concluir uma tarefa principal, com controles simples e teste em um clique",
+    "description": "Plugin leve de notificações na área de trabalho para DeepSeek Harness: envia um alerta nativo do sistema (Windows / macOS / Linux) ao concluir uma tarefa principal",
     "detail": "docs/DETAIL.md"
-  },
-  "settings": {
-    "nav": "Notificações",
-    "enabled": {
-      "title": "Alertas de conclusão",
-      "desc": "Enviar notificação nativa da área de trabalho quando uma sessão principal concluir (ignora subagentes e turnos cancelados)"
-    },
-    "sound": {
-      "title": "Som do sistema",
-      "desc": "Reproduzir o som padrão do sistema em cada notificação"
-    },
-    "testButton": "Enviar notificação de teste",
-    "testing": "Enviando…",
-    "testSent": "Notificação de teste enviada",
-    "testFailed": "Falha ao enviar notificação de teste",
-    "saved": "Salvo"
   }
 }

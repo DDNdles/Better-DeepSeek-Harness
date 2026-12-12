@@ -1,23 +1,7 @@
 {
   "meta": {
     "title": "Task Notifications",
-    "description": "Lightweight desktop notification plugin for DeepSeek Harness: sends a native OS alert (Windows / macOS / Linux) whenever a top-level task completes, with simple toggles and one-click test",
+    "description": "Lightweight desktop notification plugin for DeepSeek Harness: sends a native OS alert (Windows / macOS / Linux) whenever a top-level task completes",
     "detail": "docs/DETAIL.md"
-  },
-  "settings": {
-    "nav": "Notifications",
-    "enabled": {
-      "title": "Task completion alerts",
-      "desc": "Send a native desktop notification when a top-level session finishes (ignores subagents and aborted turns)"
-    },
-    "sound": {
-      "title": "System sound",
-      "desc": "Play the default system notification sound with each alert"
-    },
-    "testButton": "Send test notification",
-    "testing": "Sending…",
-    "testSent": "Test notification sent",
-    "testFailed": "Failed to send test notification",
-    "saved": "Saved"
   }
 }

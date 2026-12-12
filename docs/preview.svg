@@ -15,31 +15,11 @@
 
   <rect x="0.5" y="0.5" width="959" height="419" rx="18" fill="url(#bgGrad)" stroke="#dde3ee" />
 
-  <!-- Left: Minimal DSH Settings Card -->
-  <g transform="translate(48, 52)">
-    <text x="0" y="18" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#64748b">DeepSeek Harness · Settings</text>
-    <text x="0" y="48" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Notifications</text>
-
-    <rect x="0" y="72" width="440" height="156" rx="14" fill="#ffffff" stroke="#e2e8f0" />
-
-    <!-- Row 1 -->
-    <text x="20" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="600" fill="#0f172a">Task completion alerts</text>
-    <text x="20" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#64748b">Send a native desktop alert when a top-level task finishes</text>
-    <rect x="378" y="98" width="42" height="24" rx="12" fill="#2563eb" />
-    <circle cx="408" cy="110" r="9" fill="#ffffff" />
-
-    <line x1="0" y1="150" x2="440" y2="150" stroke="#edf2f7" />
-
-    <!-- Row 2 -->
-    <text x="20" y="184" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="600" fill="#0f172a">System sound</text>
-    <text x="20" y="206" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#64748b">Play the default OS notification sound with each alert</text>
-    <rect x="378" y="176" width="42" height="24" rx="12" fill="#2563eb" />
-    <circle cx="408" cy="188" r="9" fill="#ffffff" />
-
-    <!-- Test button -->
-    <rect x="0" y="248" width="166" height="36" rx="9" fill="#ffffff" stroke="#cbd5e1" />
-    <text x="83" y="271" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Send test notification</text>
-    <text x="182" y="271" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" fill="#16a34a">✓ Test notification sent</text>
+  <g transform="translate(48, 148)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">
+    <text x="0" y="18" font-size="13" font-weight="600" fill="#1f5fc9">DeepSeek Harness · dsh-notify</text>
+    <text x="0" y="56" font-size="28" font-weight="700" fill="#0f172a">Task completion alerts</text>
+    <text x="0" y="88" font-size="15" fill="#475569">A desktop notification when your main task finishes.</text>
+    <text x="0" y="114" font-size="13" fill="#64748b">Subagent and interrupted turns are skipped.</text>
   </g>
 
   <!-- Center flow connector -->

@@ -27,7 +27,7 @@
 </p>
 </div>
 
-Plugin leve de **notificações na área de trabalho ao concluir tarefas para o DeepSeek Harness (DSH)**. Sempre que uma sessão principal conclui uma tarefa (`turn/end` com `reason.kind === "completed"`), o `dsh-notify` envia um alerta nativo do sistema operacional (Windows Toast / macOS `osascript` / Linux `notify-send`). Subagentes e turnos cancelados são ignorados automaticamente, e **Configurações → Notificações** oferece dois controles simples e um botão de teste.
+Plugin leve de **notificações na área de trabalho ao concluir tarefas para o DeepSeek Harness (DSH)**. Sempre que uma sessão principal conclui uma tarefa (`turn/end` com `reason.kind === "completed"`), o `dsh-notify` envia um alerta nativo do sistema operacional (Windows Toast / macOS `osascript` / Linux `notify-send`). Subagentes e turnos cancelados são ignorados automaticamente.
 
 <p align="center">
   <img alt="Prévia de notificações de tarefas" src="../../docs/preview.svg" width="100%" />
@@ -41,7 +41,7 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.2.tgz
 ```
 
 No cliente Desktop, selecione o pacote `.tgz` em **Configurações → Plugins → Instalar de arquivo** e reinicie.
@@ -50,4 +50,3 @@ No cliente Desktop, selecione o pacote `.tgz` em **Configurações → Plugins �
 
 - **Simples e pronto para uso**: Alerta apenas ao concluir tarefas principais com nome do projeto, trecho da resposta e duração.
 - **Notificações nativas no host**: Funciona no CLI, Web e Desktop sem prompts de permissão do navegador ou alertas duplicados.
-- **Interface nativa do DSH**: Usa os componentes oficiais `@deepseek-ai/dsh-client-ui-primitives` (`Switch` e `Button`).

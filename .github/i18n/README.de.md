@@ -27,7 +27,7 @@
 </p>
 </div>
 
-Leichtgewichtiges **Desktop-Benachrichtigungs-Plugin für DeepSeek Harness (DSH)**. Sobald eine Hauptsitzung eine Aufgabe abschließt (`turn/end` mit `reason.kind === "completed"`), sendet `dsh-notify` eine native Betriebssystem-Benachrichtigung (Windows Toast / macOS `osascript` / Linux `notify-send`). Subagenten und abgebrochene Durchläufe werden automatisch ausgefiltert; unter **Einstellungen → Benachrichtigungen** stehen zwei Schalter und ein Test-Button bereit.
+Leichtgewichtiges **Desktop-Benachrichtigungs-Plugin für DeepSeek Harness (DSH)**. Sobald eine Hauptsitzung eine Aufgabe abschließt (`turn/end` mit `reason.kind === "completed"`), sendet `dsh-notify` eine native Betriebssystem-Benachrichtigung (Windows Toast / macOS `osascript` / Linux `notify-send`). Subagenten und abgebrochene Durchläufe werden automatisch ausgefiltert.
 
 <p align="center">
   <img alt="Vorschau Aufgabenbenachrichtigungen" src="../../docs/preview.svg" width="100%" />
@@ -41,7 +41,7 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.2.tgz
 ```
 
 Im Desktop-Client unter **Einstellungen → Plugins → Aus Datei installieren** die erzeugte `.tgz`-Datei auswählen und neu starten.
@@ -50,4 +50,3 @@ Im Desktop-Client unter **Einstellungen → Plugins → Aus Datei installieren**
 
 - **Fokussiert & sofort einsatzbereit**: Meldet ausschließlich abgeschlossene Hauptaufgaben mit Projektname, Antwortauszug und Laufzeit.
 - **Native OS-Benachrichtigungen vom Host**: Funktioniert einheitlich in CLI, Web und Desktop ohne Browser-Berechtigungsdialoge oder doppelte Meldungen.
-- **Native DSH-Einstellungen**: Nutzt offizielle `@deepseek-ai/dsh-client-ui-primitives` (`Switch` & `Button`).

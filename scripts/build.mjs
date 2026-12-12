@@ -32,6 +32,8 @@ assertion(
 
 await fs.mkdir('dist/host', { recursive: true });
 await fs.rm('dist/host/index.js.map', { force: true });
+await fs.rm('dist/client.js', { force: true });
+await fs.rm('dist/client.js.map', { force: true });
 await build({
   entryPoints: ['src/host/index.ts'],
   outfile: 'dist/host/index.js',
@@ -42,24 +44,6 @@ await build({
   packages: 'external',
   sourcemap: false,
 });
-
-const client = await build({
-  entryPoints: ['src/client/index.tsx'],
-  platform: 'browser',
-  target: 'es2022',
-  format: 'cjs',
-  bundle: true,
-  write: false,
-  external: ['react', 'react/*', '@deepseek-ai/dsh-client-ui-primitives'],
-  jsx: 'automatic',
-  sourcemap: false,
-});
-const clientModule = client.outputFiles[0].text;
-assertion(!clientModule.includes('sourceMappingURL'), 'The DSH client bundle contains a sourceMappingURL');
-await fs.writeFile(
-  'dist/client.js',
-  `window.__ModuleLoader__.load({id:"dsh-notify",factory:(require)=>{const module={exports:{}};const exports=module.exports;\n${clientModule}\nreturn module.exports;}});\n`,
-);
 
 const hostModule = await fs.readFile('dist/host/index.js', 'utf8');
 assertion(!hostModule.includes('sourceMappingURL'), 'The host bundle contains a sourceMappingURL');
@@ -75,4 +59,4 @@ await walk('dist', async (file) => {
 });
 assertion(leftovers.length === 0, `Source maps must not ship: ${leftovers.join(', ')}`);
 assertion(offenders.length === 0, `Source map comments must not ship: ${offenders.join(', ')}`);
-console.log('Built host and DSH client module without source maps');
+console.log('Built DSH host module without source maps');

@@ -1,23 +1,7 @@
 {
   "meta": {
     "title": "Notificaciones de tareas",
-    "description": "Plugin ligero de notificaciones de escritorio para DeepSeek Harness: envía una alerta nativa del sistema (Windows / macOS / Linux) al completarse una tarea principal, con interruptores simples y prueba en un clic",
+    "description": "Plugin ligero de notificaciones de escritorio para DeepSeek Harness: envía una alerta nativa del sistema (Windows / macOS / Linux) al completarse una tarea principal",
     "detail": "docs/DETAIL.md"
-  },
-  "settings": {
-    "nav": "Notificaciones",
-    "enabled": {
-      "title": "Alertas al completar tareas",
-      "desc": "Enviar una notificación nativa de escritorio cuando finaliza una sesión principal (ignora subagentes y turnos cancelados)"
-    },
-    "sound": {
-      "title": "Sonido del sistema",
-      "desc": "Reproducir el sonido predeterminado del sistema con cada notificación"
-    },
-    "testButton": "Enviar notificación de prueba",
-    "testing": "Enviando…",
-    "testSent": "Notificación de prueba enviada",
-    "testFailed": "No se pudo enviar la notificación de prueba",
-    "saved": "Guardado"
   }
 }

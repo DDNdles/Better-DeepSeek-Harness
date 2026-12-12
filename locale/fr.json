@@ -1,23 +1,7 @@
 {
   "meta": {
     "title": "Notifications de fin de tâche",
-    "description": "Plugin léger de notifications bureau pour DeepSeek Harness : envoie une alerte système native (Windows / macOS / Linux) dès qu'une tâche principale se termine, avec options simples et test en un clic",
+    "description": "Plugin léger de notifications bureau pour DeepSeek Harness : envoie une alerte système native (Windows / macOS / Linux) dès qu'une tâche principale se termine",
     "detail": "docs/DETAIL.md"
-  },
-  "settings": {
-    "nav": "Notifications",
-    "enabled": {
-      "title": "Alertes de fin de tâche",
-      "desc": "Envoyer une notification bureau native lorsqu'une session principale se termine (ignore les sous-agents et tours annulés)"
-    },
-    "sound": {
-      "title": "Son système",
-      "desc": "Jouer le son de notification système par défaut avec chaque alerte"
-    },
-    "testButton": "Envoyer une notification test",
-    "testing": "Envoi…",
-    "testSent": "Notification test envoyée",
-    "testFailed": "Échec de l'envoi de la notification test",
-    "saved": "Enregistré"
   }
 }

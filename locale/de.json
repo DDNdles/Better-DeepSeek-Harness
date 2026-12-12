@@ -1,23 +1,7 @@
 {
   "meta": {
     "title": "Aufgabenbenachrichtigungen",
-    "description": "Leichtgewichtiges Desktop-Benachrichtigungs-Plugin für DeepSeek Harness: sendet eine native OS-Meldung (Windows / macOS / Linux), sobald eine Aufgabe abgeschlossen ist, mit einfachen Schaltern und Ein-Klick-Test",
+    "description": "Leichtgewichtiges Desktop-Benachrichtigungs-Plugin für DeepSeek Harness: sendet eine native OS-Meldung (Windows / macOS / Linux), sobald eine Aufgabe abgeschlossen ist",
     "detail": "docs/DETAIL.md"
-  },
-  "settings": {
-    "nav": "Benachrichtigungen",
-    "enabled": {
-      "title": "Benachrichtigung bei Abschluss",
-      "desc": "Native Desktop-Benachrichtigung senden, wenn eine Hauptsitzung abgeschlossen ist (ignoriert Subagenten und abgebrochene Durchläufe)"
-    },
-    "sound": {
-      "title": "Systemton",
-      "desc": "Bei jeder Benachrichtigung den Standard-Systemton abspielen"
-    },
-    "testButton": "Testbenachrichtigung senden",
-    "testing": "Wird gesendet…",
-    "testSent": "Testbenachrichtigung gesendet",
-    "testFailed": "Testbenachrichtigung fehlgeschlagen",
-    "saved": "Gespeichert"
   }
 }
