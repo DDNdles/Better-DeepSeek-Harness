@@ -66,7 +66,7 @@
 
 ### 安装插件
 
-有正式发布包后，可从 [Releases](https://github.com/DDNdles/dsh-notify/releases) 查看。也可以从源码构建 `dsh-notify-0.1.3.tgz`：
+有正式发布包后，可从 [Releases](https://github.com/DDNdles/dsh-notify/releases) 查看。也可以从源码构建 `dsh-notify-0.1.4.tgz`：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-notify.git
@@ -79,7 +79,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.4.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -88,7 +88,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-notify-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-notify-0.1.4.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

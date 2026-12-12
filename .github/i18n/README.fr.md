@@ -41,7 +41,7 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.4.tgz
 ```
 
 Dans le client Desktop, sélectionnez le fichier `.tgz` via **Paramètres → Plugins → Installer depuis un fichier** puis redémarrez.
