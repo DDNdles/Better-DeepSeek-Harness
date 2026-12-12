@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/dont-compact-bench"><img alt="Benchmarks" src="https://img.shields.io/badge/benchmarks-dont--compact--bench-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-autocompact"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-autocompact?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-autocompact/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-autocompact?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -106,6 +108,16 @@ Terminal-Bench 4.1 の公式 5 課題を**同一セッション内**で連続実
 | <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | CLI / Web / Desktop 対応 |
 | Node.js | `>= 24.0.0` | ESM ランタイム・フロントエンド依存ゼロ |
 
+npm（[`@ddnoodles/dsh-autocompact`](https://www.npmjs.com/package/@ddnoodles/dsh-autocompact)）から直接インストールできます：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-autocompact
+
+# Desktop クライアント（終了後に実行）
+dsh plugin --profile desktop add @ddnoodles/dsh-autocompact
+```
+
 ### ビルドと導入
 
 ```bash
@@ -119,13 +131,13 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Desktop クライアント**
 
 ```powershell
-dsh plugin --profile desktop add "file:$env:USERPROFILE\.dsh\plugin-cache\dsh-autocompact-0.5.0.tgz"
+dsh plugin --profile desktop add "file:$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-autocompact-0.5.1.tgz"
 ```
 
 **CLI / Web プロファイル**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-autocompact-0.5.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-autocompact-0.5.1.tgz
 ```
 
 クライアント再起動で即座に有効化されます。ON/OFF は DSH 標準のプラグイン管理から切り替えてください。
