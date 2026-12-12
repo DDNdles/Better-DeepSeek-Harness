@@ -11,6 +11,8 @@
   <a href="../../index.js"><img alt="Command /grill-me" src="https://img.shields.io/badge/command-%2Fgrill--me-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../skills/grill-me/SKILL.md"><img alt="Skill grill-me" src="https://img.shields.io/badge/skill-grill--me-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-grill-me"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-grill-me?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-grill-me/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-grill-me?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -66,9 +68,19 @@
 | Node.js | `>= 20.0.0` | 純粋な Node ESM、外部依存ゼロ・ビルド不要 |
 | DSH `/plan`・[`dsh-workflow`](https://github.com/DDNdles/dsh-workflow)（任意） | — | `/grill-me` で方針を固めた後、そのまま `/plan` や `/workflow` へ引き継ぎ可能 |
 
+npm（[`@ddnoodles/dsh-grill-me`](https://www.npmjs.com/package/@ddnoodles/dsh-grill-me)）から直接インストールできます：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-grill-me
+
+# Desktop クライアント（終了後に実行）
+dsh plugin --profile desktop add @ddnoodles/dsh-grill-me
+```
+
 ### プラグインの導入
 
-[Releases](https://github.com/DDNdles/dsh-grill-me/releases) から `dsh-grill-me-0.1.5.tgz` をダウンロードするか、ソースからパッケージ化します：
+[Releases](https://github.com/DDNdles/dsh-grill-me/releases) から `ddnoodles-dsh-grill-me-0.1.6.tgz` をダウンロードするか、ソースからパッケージ化します：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-grill-me.git
@@ -80,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方法 1：CLI / Web プロファイル**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-grill-me-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-grill-me-0.1.6.tgz
 ```
 
 **方法 2：Desktop クライアント**
@@ -88,7 +100,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-grill-me-0.1.5.tgz
 **設定 → プラグイン → ファイルからインストール** で `.tgz` を選択するか、同梱 CLI で導入して再起動します：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-grill-me-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-grill-me-0.1.6.tgz"
 ```
 
 再起動後：
