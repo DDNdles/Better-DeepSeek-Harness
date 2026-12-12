@@ -75,7 +75,7 @@ pnpm run verify
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.2.0.tgz
 ```
 
 **Option 2: Desktop client**
@@ -83,20 +83,20 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.t
 Open **Settings → Plugins → Install from file** and select the `.tgz` archive, or install via CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.2.0.tgz"
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
 ## Modules & Progress
 
-| Category | Active (Phase 1) | Imported / Upcoming (Phase 2 & 3) |
+| Category | Active (Phase 1 + 2 · 20/21) | Upcoming (Phase 3 · 1/21) |
 | --- | --- | --- |
-| **Models & Orchestration** | — | `model-hub`, `orchestrator`, `workflow`, `autocompact`, `toolsearch` |
-| **Chat & Sidebar** | `sidebar-chat`, `side-question` | `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate` |
-| **Workspace & Sessions** | — | `active-top`, `archive-manager`, `session-import`, `share` |
-| **Config & Notifications** | `notify` | `skill-manager`, `agent-md` |
-| **Analytics & Maintenance** | — | `usage`, `clean` |
+| **Models & Orchestration** | `model-hub`, `orchestrator`, `autocompact`, `toolsearch` | `workflow` |
+| **Chat & Sidebar** | `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate` | — |
+| **Workspace & Sessions** | `active-top`, `archive-manager`, `session-import`, `share` | — |
+| **Config & Notifications** | `notify`, `skill-manager`, `agent-md` | — |
+| **Analytics & Maintenance** | `usage`, `clean` | — |
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 

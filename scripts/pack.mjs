@@ -7,14 +7,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE_DIR = path.join(ROOT, 'packages', 'bundle');
 const PACK_DEST = path.join(ROOT, '.tmp-install', 'pack');
 
-// Sync root README and LICENSE into packages/bundle before packing
-fs.copyFileSync(path.join(ROOT, 'README.md'), path.join(BUNDLE_DIR, 'README.md'));
-fs.copyFileSync(path.join(ROOT, 'LICENSE'), path.join(BUNDLE_DIR, 'LICENSE'));
-
 fs.rmSync(PACK_DEST, { recursive: true, force: true });
 fs.mkdirSync(PACK_DEST, { recursive: true });
 
-// Temporarily strip workspace-only dependency from packed manifest via pnpm pack
 const output = execFileSync(
   'pnpm',
   ['pack', '--pack-destination', PACK_DEST],
@@ -31,6 +26,16 @@ if (!tgzPath || !fs.existsSync(tgzPath)) {
   throw new Error(`Expected packed tarball not found. Output:\n${output}`);
 }
 
+const packed = JSON.parse(execFileSync('tar', ['-xOzf', tgzPath, 'package/package.json'], { encoding: 'utf8' }));
+const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+if (packed.name !== 'better-deepseek-harness' || packed.version !== version ||
+    path.basename(tgzPath) !== `${packed.name}-${version}.tgz`) {
+  throw new Error(`Unexpected bundle name or version: ${tgzPath}`);
+}
+if (Object.keys(packed.dependencies ?? {}).length) {
+  throw new Error('Packed bundle must have zero runtime dependencies');
+}
+
 const listing = execFileSync('tar', ['-tzf', tgzPath], {
   encoding: 'utf8',
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -44,9 +49,9 @@ const requiredFiles = [
   'package/cordis.patch.yml',
   'package/icon.svg',
   'package/dist/host/index.js',
+  'package/dist/host/skills/grill-me/SKILL.md',
   'package/dist/client.js',
-  'package/locale/en.json',
-  'package/locale/zh.json',
+  ...['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'].map((locale) => `package/locale/${locale}.json`),
   'package/README.md',
   'package/LICENSE',
 ];

@@ -1,3 +1,5 @@
+- id: ui-settings-models
+  disabled: true
 - insert:
     - id: better-deepseek-harness
       name: better-deepseek-harness

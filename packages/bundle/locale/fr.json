@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "title": "Better DeepSeek Harness",
+    "description": "Suite d’extensions DeepSeek Harness avec commandes individuelles et isolation des erreurs"
+  },
+  "settings": {
+    "nav": "Better DSH",
+    "title": "Better DeepSeek Harness",
+    "subtitle": "Gérez les modules intégrés, vérifiez leur état et activez ou désactivez chaque fonction sans désinstaller le paquet.",
+    "searchPlaceholder": "Filtrer les modules…",
+    "reset": "Rétablir les valeurs par défaut",
+    "saved": "Modifications appliquées",
+    "allCategories": "Tous",
+    "reloadHint": "Les changements d’interface des modules actifs prennent effet immédiatement.",
+    "summary": "{active} actifs · {disabled} désactivés · {planned} à venir",
+    "conflictBanner": "Extensions autonomes détectées : {count}. Les modules en conflit ont été ignorés pour éviter les doublons.",
+    "categories": {
+      "models-orchestration": "Modèles et orchestration",
+      "chat-sidebar": "Discussion et barre latérale",
+      "workspace-sessions": "Espace de travail et sessions",
+      "config-notifications": "Configuration et notifications",
+      "analytics-maintenance": "Analyse et maintenance"
+    },
+    "status": {
+      "active": "Actif",
+      "disabled": "Désactivé",
+      "planned": "À venir",
+      "conflict": "Conflit d’extension",
+      "dependency-disabled": "Dépendance désactivée",
+      "error": "Erreur"
+    },
+    "modules": {
+      "model-hub": { "name": "Centre des modèles", "desc": "Paramètres centralisés des modèles et 11 adaptateurs de proxy inverse" },
+      "orchestrator": { "name": "Orchestrateur", "desc": "Confiez la planification et l’exécution à deux modèles distincts" },
+      "workflow": { "name": "Flux de travail", "desc": "Flux dynamiques typés et persistants à plusieurs agents" },
+      "autocompact": { "name": "Compression automatique", "desc": "Réduisez les sorties avec RTK et compactez le contexte" },
+      "toolsearch": { "name": "Recherche d’outils", "desc": "Recherchez des outils et chargez leurs schémas à la demande" },
+      "sidebar-chat": { "name": "Discussion latérale", "desc": "Affichez les discussions et les sous-agents dans la barre de droite" },
+      "side-question": { "name": "Question en marge", "desc": "Posez une question en citant la sélection dans le volet latéral" },
+      "turn-rail": { "name": "Fil des échanges", "desc": "Parcourez les longues discussions par échanges regroupés par jour" },
+      "followups": { "name": "Questions de suivi", "desc": "Affichez des questions pertinentes sous les réponses terminées" },
+      "output-style": { "name": "Style de réponse", "desc": "Six styles et fiches de réponse inspirés de Claude Code" },
+      "grill-me": { "name": "Grill Me", "desc": "Précisez vos besoins lors d’un entretien interactif avec /grill-me" },
+      "office-annotate": { "name": "Annotation de documents", "desc": "Sélectionnez des zones dans les aperçus Office et PDF" },
+      "active-top": { "name": "Activité en tête", "desc": "Placez les discussions et projets actifs en tête de liste" },
+      "archive-manager": { "name": "Gestion des archives", "desc": "Parcourez, recherchez et restaurez les archives par projet" },
+      "session-import": { "name": "Import de sessions", "desc": "Importez les sessions et projets locaux d’autres assistants" },
+      "share": { "name": "Partage de sessions", "desc": "Exportez les échanges choisis et importez des sessions natives" },
+      "skill-manager": { "name": "Compétences et MCP", "desc": "Gérez les compétences par espace et testez les connexions MCP" },
+      "agent-md": { "name": "Éditeur AGENTS.md", "desc": "Modifiez les instructions de vos fichiers AGENTS.md et CLAUDE.md" },
+      "notify": { "name": "Notifications de bureau", "desc": "Recevez un avis à la fin de chaque tâche" },
+      "usage": { "name": "Utilisation et coût", "desc": "Suivez les jetons consommés, les tarifs actuels et les mesures TPS/TTFT" },
+      "clean": { "name": "Nettoyage du stockage", "desc": "Analysez l’espace occupé et libérez de la place en toute sécurité" }
+    }
+  }
+}

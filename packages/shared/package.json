@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#native-primitives": "@deepseek-ai/dsh-client-ui-primitives",
+    "#native-typert": "@deepseek-ai/dsh-typert-protocol"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./catalog": "./src/catalog.ts",

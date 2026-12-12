@@ -1,102 +1,109 @@
-import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
+import { ACTIVE_MODULES, MODULE_CATALOG } from '../packages/shared/src/catalog.ts';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CATALOG_PATH = path.join(ROOT, 'packages', 'shared', 'src', 'catalog.ts');
-const MODULES_DIR = path.join(ROOT, 'packages', 'modules');
-const BUNDLE_PKG_PATH = path.join(ROOT, 'packages', 'bundle', 'package.json');
-const BUNDLE_HOST_REGISTRY = path.join(ROOT, 'packages', 'bundle', 'src', 'host', 'registry.ts');
-
-function fail(message) {
-  console.error(`[check-conflicts] FAIL: ${message}`);
-  process.exit(1);
-}
-
-const catalogText = await fs.readFile(CATALOG_PATH, 'utf8');
-const idMatches = [...catalogText.matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1]);
-const legacyMatches = [...catalogText.matchAll(/\blegacyPackageName:\s*'([^']+)'/g)].map((m) => m[1]);
-const rpcMatches = [...catalogText.matchAll(/\brpcNamespace:\s*'([^']+)'/g)].map((m) => m[1]);
+const root = path.resolve(import.meta.dirname, '..');
+const bundle = path.join(root, 'packages/bundle');
+const modules = path.join(root, 'packages/modules');
+const read = (file) => fs.readFileSync(file, 'utf8');
+const manifest = (dir) => JSON.parse(read(path.join(dir, 'package.json')));
+const pkg = manifest(bundle);
 
 function assertUnique(label, values) {
   const seen = new Set();
-  for (const v of values) {
-    if (seen.has(v)) fail(`Duplicate ${label}: ${v}`);
-    seen.add(v);
+  for (const value of values) {
+    assert(!seen.has(value), `Duplicate ${label}: ${value}`);
+    seen.add(value);
   }
 }
 
-if (idMatches.length !== 21) {
-  fail(`Expected 21 modules in catalog.ts, found ${idMatches.length}`);
-}
-assertUnique('module id', idMatches);
-assertUnique('legacyPackageName', legacyMatches);
-assertUnique('rpcNamespace', ['bdshControl', ...rpcMatches]);
-
-// Ensure every cataloged module directory exists under packages/modules/<id>
-for (const id of idMatches) {
-  const dir = path.join(MODULES_DIR, id);
-  try {
-    const stat = await fs.stat(dir);
-    if (!stat.isDirectory()) fail(`packages/modules/${id} is not a directory`);
-  } catch {
-    fail(`Missing module directory: packages/modules/${id}`);
-  }
-}
-
-// Scan wired host modules for duplicate TypertRemoteService namespaces
-const registryText = await fs.readFile(BUNDLE_HOST_REGISTRY, 'utf8');
-const wiredIds = [...registryText.matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1]);
-const seenServices = new Map([['bdshControl', 'bundle']]);
-
-async function collectFiles(dir) {
-  const out = [];
-  let entries;
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch {
-    return out;
-  }
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name === 'tests') continue;
-      out.push(...(await collectFiles(full)));
-    } else if (/\.(?:ts|tsx|js|mjs)$/.test(entry.name)) {
-      out.push(full);
-    }
-  }
-  return out;
-}
-
-for (const id of wiredIds) {
-  const files = await collectFiles(path.join(MODULES_DIR, id));
-  for (const file of files) {
-    const text = await fs.readFile(file, 'utf8');
-    for (const match of text.matchAll(/super\(\s*ctx\s*,\s*['"]([^'"]+)['"]\s*\)/g)) {
-      const svc = match[1];
-      if (seenServices.has(svc)) {
-        fail(`Duplicate Typert/Cordis service "${svc}" in "${id}" and "${seenServices.get(svc)}"`);
-      }
-      seenServices.set(svc, id);
+function checkRegistry(side, descriptors) {
+  const source = read(path.join(bundle, 'src', side, 'registry.ts'));
+  const imports = new Map(
+    [...source.matchAll(/import (?:\* as )?(\w+) from ['"]([^'"]+)['"]/g)]
+      .map(([, binding, specifier]) => [binding, specifier]),
+  );
+  const rows = [...source.matchAll(/\bid:\s*['"]([^'"]+)['"],\s*plugin:\s*(\w+)/g)];
+  const ids = rows.map(([, id]) => id);
+  assert.deepEqual([...ids].sort(), descriptors.map(({ id }) => id).sort(), `${side} registry differs from catalog`);
+  for (const [, id, binding] of rows) {
+    const descriptor = descriptors.find((item) => item.id === id);
+    const entry = descriptor.kind === 'ts-esbuild'
+      ? `../../../modules/${id}/src/${side}/index.js`
+      : side === 'host' ? `../../../modules/${id}/index.js` : `virtual:legacy-client/${id}`;
+    assert.equal(imports.get(binding), entry, `Wrong ${side} entry for ${id}`);
+    for (const dep of descriptor.dependsOn ?? []) {
+      assert(ids.slice(0, ids.indexOf(id)).includes(dep), `${side}: ${dep} must precede ${id}`);
     }
   }
 }
 
-// Validate bundle package.json manifest
-const bundlePkg = JSON.parse(await fs.readFile(BUNDLE_PKG_PATH, 'utf8'));
-if (bundlePkg.name !== 'better-deepseek-harness') {
-  fail(`Unexpected bundle package name: ${bundlePkg.name}`);
-}
-if (!bundlePkg.dsh?.bundle?.patch) fail('Bundle package.json missing dsh.bundle.patch');
-if (bundlePkg.dsh?.client?.platform !== 'web') fail('Bundle package.json missing dsh.client.platform="web"');
-if (!Array.isArray(bundlePkg.dsh?.client?.inject) || bundlePkg.dsh.client.inject.length === 0) {
-  fail('Bundle package.json missing dsh.client.inject array');
-}
-if (bundlePkg.dsh.client.inject.includes('dsh-sidebar-chat')) {
-  fail('Bundle dsh.client.inject must not list internal module dsh-sidebar-chat as an external dependency');
+function sectionIds(source, file) {
+  const constants = new Map(
+    [...source.matchAll(/\bconst\s+(\w+)\s*=\s*['"]([^'"]+)['"]/g)]
+      .map(([, name, value]) => [name, value]),
+  );
+  return [...source.matchAll(/\bname:\s*['"]settings\.section['"]\s*,([^}]*)/g)].map(([, props]) => {
+    const match = props.match(/\bid\b(?:\s*:\s*(?:['"]([^'"]+)['"]|(\w+)))?\s*,/);
+    const id = match && (match[1] ?? constants.get(match[2] ?? 'id'));
+    assert(id, `Unresolved settings.section id in ${file}`);
+    return id;
+  });
 }
 
-console.log(
-  `[check-conflicts] PASS: ${idMatches.length} cataloged modules verified, ${wiredIds.length} wired host modules clean (${seenServices.size} distinct RPC services).`,
-);
+assert.equal(MODULE_CATALOG.length, 21);
+assert.deepEqual(MODULE_CATALOG.filter(({ stage }) => stage === 'planned').map(({ id }) => id), ['workflow']);
+assertUnique('module ID', MODULE_CATALOG.map(({ id }) => id));
+assertUnique('legacy package', MODULE_CATALOG.map(({ legacyPackageName }) => legacyPackageName));
+const hosts = ACTIVE_MODULES.filter(({ hasHost }) => hasHost);
+const clients = ACTIVE_MODULES.filter(({ hasClient }) => hasClient);
+assert.equal(hosts.length, 20);
+assert.equal(clients.length, 18);
+checkRegistry('host', hosts);
+checkRegistry('client', clients);
+
+const services = ['bdshControl'];
+const injections = new Set();
+const control = path.join(bundle, 'src/client/index.tsx');
+const sections = sectionIds(read(control), control);
+for (const { id, stage, kind, legacyPackageName, rpcNamespace, hasClient } of MODULE_CATALOG) {
+  const dir = path.join(modules, id);
+  const upstream = manifest(dir);
+  assert.equal(upstream.name, legacyPackageName);
+  if (stage !== 'active') continue;
+  const legacy = kind === 'legacy-js';
+  const namespaces = [];
+  for (const file of fs.globSync(legacy ? 'index.js' : 'src/host/**/*.ts', { cwd: dir })) {
+    const source = read(path.join(dir, file));
+    for (const [, namespace] of source.matchAll(/\bsuper\(\s*\w+\s*,\s*['"]([^'"]+)['"]/g)) {
+      namespaces.push(namespace);
+    }
+  }
+  assert.deepEqual(namespaces, rpcNamespace ? [rpcNamespace] : [], `RPC namespace mismatch for ${id}`);
+  services.push(...namespaces);
+  if (!hasClient) continue;
+  for (const injection of upstream.dsh.client.inject) {
+    if (injection.startsWith('@deepseek-ai/')) injections.add(injection);
+  }
+  for (const file of fs.globSync(legacy ? 'client.js' : 'src/client/**/*.{ts,tsx}', { cwd: dir })) {
+    sections.push(...sectionIds(read(path.join(dir, file)), `${id}/${file}`));
+  }
+}
+assertUnique('RPC namespace', services);
+assertUnique('settings.section ID', sections);
+assert(sections.includes('models') && sections.includes(pkg.name), 'Missing Models or Control Center section');
+assert.equal(pkg.name, 'better-deepseek-harness');
+assert.equal(pkg.version, manifest(root).version);
+assert.equal(pkg.main, './dist/host/index.js');
+assert.equal(pkg.exports['./client'], './dist/client.js');
+assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
+assert.equal(pkg.dsh.client.platform, 'web');
+assert.deepEqual([...pkg.dsh.client.inject].sort(), [...injections].sort(), 'Incorrect client injection union');
+assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'Runtime dependencies must be bundled');
+const patch = parse(read(path.join(bundle, pkg.dsh.bundle.patch)));
+assert(patch.some((row) => row.id === 'ui-settings-models' && row.disabled === true), 'Duplicate Models page');
+assert(patch.some((row) => row.insert?.some(({ id, name }) => id === pkg.name && name === pkg.name)), 'Missing bundle patch');
+
+console.log(`[check-conflicts] PASS: ${hosts.length} hosts, ${clients.length} clients, ${services.length} RPC namespaces including control, ${sections.length} settings sections, ${injections.size} injections.`);

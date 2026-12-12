@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "title": "Better DeepSeek Harness",
+    "description": "Conjunto de complementos para DeepSeek Harness con controles individuales y aislamiento de fallos"
+  },
+  "settings": {
+    "nav": "Better DSH",
+    "title": "Better DeepSeek Harness",
+    "subtitle": "Gestiona los módulos integrados, consulta su estado y activa o desactiva funciones sin desinstalar el paquete.",
+    "searchPlaceholder": "Filtrar módulos…",
+    "reset": "Restablecer valores",
+    "saved": "Cambios aplicados",
+    "allCategories": "Todos",
+    "reloadHint": "Los cambios en la interfaz de los módulos activos se aplican de inmediato.",
+    "summary": "{active} activos · {disabled} desactivados · {planned} previstos",
+    "conflictBanner": "Complementos independientes detectados: {count}. Se omitieron los módulos en conflicto para evitar registros duplicados.",
+    "categories": {
+      "models-orchestration": "Modelos y orquestación",
+      "chat-sidebar": "Chat y barra lateral",
+      "workspace-sessions": "Espacio de trabajo y sesiones",
+      "config-notifications": "Configuración y notificaciones",
+      "analytics-maintenance": "Análisis y mantenimiento"
+    },
+    "status": {
+      "active": "Activo",
+      "disabled": "Desactivado",
+      "planned": "Previsto",
+      "conflict": "Conflicto con otro complemento",
+      "dependency-disabled": "Dependencia desactivada",
+      "error": "Error"
+    },
+    "modules": {
+      "model-hub": { "name": "Centro de modelos", "desc": "Configuración unificada de modelos y 11 adaptadores de proxy inverso" },
+      "orchestrator": { "name": "Orquestador", "desc": "Un modelo planifica y otro ejecuta las tareas" },
+      "workflow": { "name": "Flujos de trabajo", "desc": "Flujos dinámicos, tipados y reanudables con varios agentes" },
+      "autocompact": { "name": "Compactación automática", "desc": "Recorta la salida con RTK y compacta el contexto" },
+      "toolsearch": { "name": "Buscador de herramientas", "desc": "Busca herramientas y carga sus esquemas bajo demanda" },
+      "sidebar-chat": { "name": "Chat lateral", "desc": "Muestra chats y redirige subagentes a la barra derecha" },
+      "side-question": { "name": "Pregunta lateral", "desc": "Pregunta sobre el texto seleccionado con citas en la barra lateral" },
+      "turn-rail": { "name": "Navegador de turnos", "desc": "Recorre conversaciones largas por turnos agrupados por día" },
+      "followups": { "name": "Preguntas de seguimiento", "desc": "Sugiere preguntas relacionadas al final de cada respuesta" },
+      "output-style": { "name": "Estilo de respuesta", "desc": "Seis estilos de salida y tarjetas inspirados en Claude Code" },
+      "grill-me": { "name": "Grill Me", "desc": "Aclara los requisitos mediante una entrevista con /grill-me" },
+      "office-annotate": { "name": "Anotaciones de documentos", "desc": "Selecciona zonas en vistas previas de Office y PDF" },
+      "active-top": { "name": "Activos primero", "desc": "Coloca arriba las conversaciones y los proyectos activos" },
+      "archive-manager": { "name": "Gestor de archivos", "desc": "Explora, busca y restaura sesiones archivadas por proyecto" },
+      "session-import": { "name": "Importar sesiones", "desc": "Importa sesiones y proyectos locales de otros asistentes" },
+      "share": { "name": "Compartir sesiones", "desc": "Exporta turnos seleccionados e importa sesiones nativas" },
+      "skill-manager": { "name": "Gestor de habilidades y MCP", "desc": "Gestiona habilidades por espacio de trabajo y comprueba la conexión MCP" },
+      "agent-md": { "name": "Editor de AGENTS.md", "desc": "Edita las instrucciones de AGENTS.md y CLAUDE.md" },
+      "notify": { "name": "Notificaciones de escritorio", "desc": "Recibe un aviso cuando termine una tarea" },
+      "usage": { "name": "Uso y coste", "desc": "Consulta el consumo de tokens, precios actuales y métricas TPS/TTFT" },
+      "clean": { "name": "Limpieza de almacenamiento", "desc": "Analiza el uso del disco y libera espacio de forma segura" }
+    }
+  }
+}

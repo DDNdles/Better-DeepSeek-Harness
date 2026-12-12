@@ -5,7 +5,13 @@ import {
   type DisposableHandle,
   type ModuleId,
 } from '@bdsh/shared';
+import de from '../../locale/de.json' with { type: 'json' };
 import en from '../../locale/en.json' with { type: 'json' };
+import es from '../../locale/es.json' with { type: 'json' };
+import fr from '../../locale/fr.json' with { type: 'json' };
+import ja from '../../locale/ja.json' with { type: 'json' };
+import pt from '../../locale/pt.json' with { type: 'json' };
+import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
 import { ControlCenterSection } from './ControlCenterSection.js';
 import { ModuleErrorBoundary } from './ErrorBoundary.js';
@@ -58,12 +64,12 @@ function BundleNavIcon({ size = 16 }: { size?: number }) {
 
 export function apply(ctx: any): void {
   if (typeof ctx?.locale?.register === 'function') {
-    ctx.effect(() =>
-      ctx.locale.register(NS, {
-        en: flattenDictionary(en),
-        zh: flattenDictionary(zh),
-      }),
+    const english = flattenDictionary(en);
+    const dictionaries = Object.fromEntries(
+      Object.entries({ de, en, es, fr, ja, pt, ru, zh }).map(([locale, dictionary]) =>
+        [locale, { ...english, ...flattenDictionary(dictionary) }]),
     );
+    ctx.effect(() => ctx.locale.register(NS, dictionaries));
   }
   const t = typeof ctx?.locale?.bind === 'function' ? ctx.locale.bind(NS) : (k: string) => k;
 

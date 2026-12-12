@@ -31,6 +31,40 @@ async function walk(directory, visit) {
   }
 }
 
+const magpiePlugins = {
+  name: 'bdsh-magpie-plugins',
+  setup(buildApi) {
+    const entry = (provider) => JSON.stringify(
+      path.join(ROOT, 'node_modules', '@magpie-community', `opencode-${provider}-auth`, 'opencode.mjs'),
+    );
+    buildApi.onResolve({ filter: /^virtual:dsh-magpie-plugins$/ }, ({ path }) => ({
+      path,
+      namespace: 'bdsh-magpie',
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: 'bdsh-magpie' }, () => ({
+      resolveDir: ROOT,
+      contents: `
+        import { CursorAuthPlugin } from ${entry('cursor')};
+        import { KiroAuthPlugin } from ${entry('kiro')};
+        import { QoderAuthPlugin, QoderCNAuthPlugin } from ${entry('qoder')};
+        import { WorkBuddyAuthPlugin, WorkBuddyAIAuthPlugin } from ${entry('workbuddy')};
+        import { ZCodeAuthPlugin } from ${entry('zcode')};
+        import { ZenFreePlugin } from ${entry('zen-free')};
+        export const MAGPIE_OPENCODE_PLUGINS = {
+          cursor: CursorAuthPlugin,
+          kiro: KiroAuthPlugin,
+          qoder: QoderAuthPlugin,
+          qodercn: QoderCNAuthPlugin,
+          workbuddy: WorkBuddyAuthPlugin,
+          'workbuddy-intl': WorkBuddyAIAuthPlugin,
+          zcode: ZCodeAuthPlugin,
+          opencode: ZenFreePlugin,
+        };
+      `,
+    }));
+  },
+};
+
 /**
  * Adapts zero-build legacy `packages/modules/<slug>/client.js` files that wrap
  * themselves in `window.__ModuleLoader__.load({ id, factory(require) { ... } })`
@@ -48,33 +82,17 @@ const legacyClientAdapterPlugin = {
       const slug = args.path;
       const filePath = path.join(MODULES_DIR, slug, 'client.js');
       const source = await fs.readFile(filePath, 'utf8');
+      const registration = 'window.__ModuleLoader__.load(';
+      assert(source.startsWith(registration), `Expected DSH client registration in ${filePath}`);
       const contents = `
         import React from 'react';
         import ReactDOM from 'react-dom';
-        const __externals = {
-          react: React,
-          'react-dom': ReactDOM,
-        };
         const __shimRequire = (id) => {
-          if (id in __externals) return __externals[id];
+          if (id === 'react') return React;
+          if (id === 'react-dom') return ReactDOM;
           throw new Error('[bdsh] legacy client "' + ${JSON.stringify(slug)} + '" requested unsupported external: ' + id);
         };
-        let __registered = null;
-        const __registerLegacy = (entry) => {
-          __registered = entry;
-        };
-        {
-          const window = new Proxy(globalThis.window ?? globalThis, {
-            get(target, prop, receiver) {
-              if (prop === '__ModuleLoader__') {
-                return { load: __registerLegacy };
-              }
-              const value = Reflect.get(target, prop, receiver);
-              return typeof value === 'function' ? value.bind(target) : value;
-            },
-          });
-          ${source}
-        }
+        const __registered = (${source.slice(registration.length)}
         if (!__registered || typeof __registered.factory !== 'function') {
           throw new Error('[bdsh] legacy client "' + ${JSON.stringify(slug)} + '" did not register a factory');
         }
@@ -104,11 +122,19 @@ await build({
   platform: 'node',
   target: 'node24',
   format: 'esm',
+  banner: { js: `import { createRequire as bdshCreateRequire } from 'node:module'; const require = bdshCreateRequire(import.meta.url);` },
   bundle: true,
   minifySyntax: true,
   external: ['@deepseek-ai/*', 'node:*'],
+  plugins: [magpiePlugins],
   sourcemap: false,
 });
+
+await fs.cp(
+  path.join(MODULES_DIR, 'grill-me/skills/grill-me'),
+  path.join(DIST_DIR, 'host/skills/grill-me'),
+  { recursive: true },
+);
 
 const clientBuild = await build({
   entryPoints: [path.join(BUNDLE_DIR, 'src/client/index.tsx')],
@@ -118,7 +144,8 @@ const clientBuild = await build({
   bundle: true,
   write: false,
   loader: { '.svg': 'text' },
-  external: ['react', 'react/*', 'react-dom', '@deepseek-ai/dsh-client-ui-primitives'],
+  external: ['react', 'react/*', 'react-dom', 'react-dom/*', '@deepseek-ai/dsh-client-ui-primitives'],
+  define: { 'process.env.NODE_ENV': '"production"' },
   jsx: 'automatic',
   plugins: [legacyClientAdapterPlugin],
   sourcemap: false,

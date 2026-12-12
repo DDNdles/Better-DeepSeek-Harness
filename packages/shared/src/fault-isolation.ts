@@ -62,8 +62,8 @@ export function detectLegacyPluginConflicts(
   // Also check Cordis root registry if available
   const registry = ctx?.root?.registry;
   if (registry && typeof registry.values === 'function') {
-    for (const fork of registry.values()) {
-      const runtimeName = fork?.runtime?.name;
+    for (const runtime of registry.values()) {
+      const runtimeName = runtime?.name;
       if (typeof runtimeName === 'string' && target.has(runtimeName)) {
         conflicts.add(runtimeName);
       }

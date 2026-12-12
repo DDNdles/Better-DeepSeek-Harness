@@ -72,12 +72,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.1.0.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.2.0.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.2.0.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -85,7 +85,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.t
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.2.0.tgz"
 ```
 
 安装重启后打开 **设置 → Better DSH** 即可按 5 大领域分组查看全部模块健康状态、搜索过滤并即时开关已接入模块。
@@ -94,13 +94,13 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.t
 
 ## 模块清单与进度
 
-| 领域分组 | 已接入（Phase 1） | 已导入待接入（Phase 2 / 3） | 覆盖能力 |
+| 领域分组 | 已接入（Phase 1 + 2 · 20/21） | 待接入（Phase 3 · 1/21） | 覆盖能力 |
 | --- | --- | --- | --- |
-| **模型与编排** | — | `model-hub`、`orchestrator`、`workflow`、`autocompact`、`toolsearch` | 模型中心与 11 本地反代、双模型编排、多 Agent 动态工作流、自动压缩、工具按需检索 |
-| **对话与侧栏** | `sidebar-chat`、`side-question` | `turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate` | 右侧栏对话与划词侧问、轮次导航轨、追问建议、六种输出风格、`/grill-me` 访谈、文档框选批注 |
-| **工作区与会话** | — | `active-top`、`archive-manager`、`session-import`、`share` | 活跃会话置顶、归档浏览恢复、多端会话导入、按轮次导出分享 |
-| **配置与通知** | `notify` | `skill-manager`、`agent-md` | 桌面任务完成提醒、Skill 与 MCP 管理、`AGENTS.md` 原生编辑 |
-| **统计与清理** | — | `usage`、`clean` | Token 用量与实时定价/TPS/TTFT 统计、磁盘占用分析与安全清理 |
+| **模型与编排** | `model-hub`、`orchestrator`、`autocompact`、`toolsearch` | `workflow` | 模型中心与 11 本地反代、双模型编排、自动压缩、工具按需检索（`workflow` 将于 Phase 3 懒加载接入） |
+| **对话与侧栏** | `sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate` | — | 右侧栏对话与划词侧问、轮次导航轨、追问建议、六种输出风格、`/grill-me` 访谈与内置 skill、文档框选批注 |
+| **工作区与会话** | `active-top`、`archive-manager`、`session-import`、`share` | — | 活跃会话置顶、归档浏览恢复、多端会话导入、按轮次导出分享 |
+| **配置与通知** | `notify`、`skill-manager`、`agent-md` | — | 桌面任务完成提醒、Skill 与 MCP 管理、`AGENTS.md` 原生编辑 |
+| **统计与清理** | `usage`、`clean` | — | Token 用量与实时定价/TPS/TTFT 统计、磁盘占用分析与安全清理 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
 

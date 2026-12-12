@@ -33,15 +33,15 @@
 
 ## Модули и установка
 
-- **Фаза 1 активна (3/21)**: `notify`, `sidebar-chat`, `side-question`
-- **Фазы 2 и 3 импортированы (18/21)**: `model-hub`, `orchestrator`, `workflow`, `autocompact`, `toolsearch`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `skill-manager`, `agent-md`, `usage`, `clean`
+- **Фазы 1 и 2 активны (20/21)**: `model-hub`, `orchestrator`, `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
+- **Фаза 3 запланирована (1/21)**: `workflow`
 
 ```bash
 git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.1.0.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.2.0.tgz
 ```
 
 Полная документация: [English README](README.en.md) · [简体中文 README](../../README.md).
