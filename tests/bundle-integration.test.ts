@@ -176,7 +176,8 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
   it('mounts 21 subpath Cordis components in loader-managed mode and reacts to native disposal', () =>
     withHost(async (ctx, home) => {
       const loaderEntries = [
-        { id: 'better-deepseek-harness', options: { id: 'better-deepseek-harness', name: 'better-deepseek-harness' } },
+        // Mirrors cordis-plugin-include ensureInsertIds() for the id-less core bridge row
+        { id: '9f8e7d6c', options: { id: '9f8e7d6c', name: 'better-deepseek-harness' } },
         ...ACTIVE_MODULES.map(({ id }) => ({
           id: `bdsh-${id}`,
           options: { id: `bdsh-${id}`, name: `better-deepseek-harness/${id}` },

@@ -1,8 +1,7 @@
 - id: ui-settings-models
   disabled: true
 - insert:
-    - id: better-deepseek-harness
-      name: better-deepseek-harness
+    - name: better-deepseek-harness
     - id: bdsh-model-hub
       name: better-deepseek-harness/model-hub
     - id: bdsh-orchestrator
