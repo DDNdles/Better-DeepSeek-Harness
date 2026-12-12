@@ -8,6 +8,7 @@ import { expect, it } from 'vitest';
 it('loads the packed client and renders the composer control in the native right slot', () => {
   const require = createRequire(import.meta.url);
   const registrations = new Map();
+  let registeredLocale: { ns: string; dict: Record<string, Record<string, string>> } | undefined;
   let apply: (ctx: unknown) => void = () => { throw new Error('Bundle did not register'); };
   const script = readFileSync('dist/client.js', 'utf8');
   runInNewContext(script, {
@@ -25,7 +26,10 @@ it('loads the packed client and renders the composer control in the native right
   });
   apply({
     effect: (fn: () => unknown) => fn(),
-    locale: { bind: () => (key: string) => key, register: () => undefined },
+    locale: {
+      bind: () => (key: string) => key,
+      register: (ns: string, dict: Record<string, Record<string, string>>) => { registeredLocale = { ns, dict }; },
+    },
     sessions: { subagentAddress: (id: string) => id === 'child' ? 'child' : undefined },
     slots: {
       inject: (_name: string, fn: () => unknown) => fn(),
@@ -38,4 +42,12 @@ it('loads the packed client and renders the composer control in the native right
   expect(render('root')).toContain('aria-haspopup="dialog"');
   expect(render('root')).toContain('<svg');
   expect(render('child')).toBe('');
+  expect(registeredLocale?.ns).toBe('dsh-orchestrator');
+  for (const lang of ['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']) {
+    expect(registeredLocale?.dict[lang]?.['meta.title']).toBeTruthy();
+    expect(registeredLocale?.dict[lang]?.['meta.description']).toBeTruthy();
+    expect(registeredLocale?.dict[lang]?.['meta.detail']).toBeTruthy();
+  }
+  expect(registeredLocale?.dict.zh?.['meta.title']).toBe('模型编排');
+  expect(registeredLocale?.dict.zh?.['meta.detail']).toBe('docs/DETAIL.zh.md');
 });

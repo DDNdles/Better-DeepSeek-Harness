@@ -1,7 +1,26 @@
 import { useEffect, useId, useState } from 'react';
 import { Button, Modal, Switch } from '@deepseek-ai/dsh-client-ui-primitives';
+import deMeta from '../../locale/de.json' with { type: 'json' };
+import enMeta from '../../locale/en.json' with { type: 'json' };
+import esMeta from '../../locale/es.json' with { type: 'json' };
+import frMeta from '../../locale/fr.json' with { type: 'json' };
+import jaMeta from '../../locale/ja.json' with { type: 'json' };
+import ptMeta from '../../locale/pt.json' with { type: 'json' };
+import ruMeta from '../../locale/ru.json' with { type: 'json' };
+import zhMeta from '../../locale/zh.json' with { type: 'json' };
 import { NAME, sameRoute, type Pair, type Route, type Snapshot } from '../core/settings.js';
 import { css } from './styles.js';
+
+function flattenDictionary(value: Record<string, unknown>, prefix = ''): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, entry]) => {
+      const name = prefix ? `${prefix}.${key}` : key;
+      return typeof entry === 'string'
+        ? [[name, entry]]
+        : Object.entries(flattenDictionary(entry as Record<string, unknown>, name));
+    }),
+  );
+}
 
 const en = {
   title: 'Orchestrator',
@@ -244,7 +263,22 @@ function Settings(props: Props) {
 export const inject = ['connection', 'locale', 'slots', 'sessions'];
 
 export function apply(ctx: any) {
-  ctx.effect(() => ctx.locale.register(NAME, { en, zh }));
+  ctx.effect(() => {
+    const withMeta = (ui: Record<string, string>, meta: Record<string, unknown>) => ({
+      ...ui,
+      ...flattenDictionary(meta),
+    });
+    return ctx.locale.register(NAME, {
+      de: withMeta(en, deMeta),
+      en: withMeta(en, enMeta),
+      es: withMeta(en, esMeta),
+      fr: withMeta(en, frMeta),
+      ja: withMeta(en, jaMeta),
+      pt: withMeta(en, ptMeta),
+      ru: withMeta(en, ruMeta),
+      zh: withMeta(zh, zhMeta),
+    });
+  });
   const t: Translate = ctx.locale.bind(NAME);
   ctx.effect(() => {
     const sheet = document.createElement('style');
