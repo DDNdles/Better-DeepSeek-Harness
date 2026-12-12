@@ -29,7 +29,7 @@
   <!-- Bottom Suite Summary Pill -->
   <rect x="26" y="236" width="110" height="34" rx="8" fill="#F8FAFC" stroke="#E5E9F5" />
   <text x="36" y="250" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" font-weight="600" fill="#334155">All-in-One Suite</text>
-  <text x="36" y="262" font-family="ui-monospace,Consolas,monospace" font-size="7.8" fill="#3A7BE0">21 Modules · 5 Areas</text>
+  <text x="36" y="262" font-family="ui-monospace,Consolas,monospace" font-size="7.8" fill="#3A7BE0" data-version-badge="true">v0.4.8 · 21 Modules</text>
 
   <!-- Right Main Control Center -->
   <rect x="156" y="18" width="466" height="264" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.4" />
@@ -130,7 +130,7 @@
 
   <rect x="394" y="232" width="212" height="38" rx="8" fill="#F8FAFC" stroke="#E5E9F5" />
   <text x="406" y="246" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" fill="#64748B">Auto Upstream Sync &amp; Delivery</text>
-  <text x="406" y="261" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.4" font-weight="700" fill="#0F172A">21 Repos 6h Sync · Zero-Dep .tgz</text>
+  <text x="406" y="261" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.4" font-weight="700" fill="#0F172A">21 Repos 1h Sync · Auto-Update</text>
   <text x="596" y="255" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#94A3B8">›</text>
 
   <defs>

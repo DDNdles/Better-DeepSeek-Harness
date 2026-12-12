@@ -128,7 +128,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.8.t
 - **Cordis 子 Fiber 故障隔离**：每个模块在独立的 `ctx.plugin(...)` 子上下文中挂载并包裹异常捕获；单个模块抛出同步/异步错误只会在总控页标记为 `Error`，不会拖垮其余模块或宿主进程。
 - **依赖级联与热启停**：模块间的显式依赖（例如 `side-question` 依赖 `sidebar-chat` 提供的 `dshSidebarChatHost`）由控制服务按拓扑顺序挂载；关闭前置模块会自动卸载下游模块并标记为「前置已关闭」，重新开启后自动恢复。
 - **旧版独立插件自动避让**：启动时安全探测本机 Cordis Loader 是否已激活同名独立 `dsh-*` 插件；若存在冲突则自动跳过对应内置模块并在总控页顶部提示，避免重复注册导致命令、工具或 RPC 冲突。
-- **自动化上游同步与发版**：`.github/workflows/sync-upstream.yml` 每 6 小时自动巡检全部 21 个独立上游仓库（也支持手动 `workflow_dispatch` 指定单个模块或本地执行 `pnpm run sync:modules`）。检测到旧仓库有新提交后，自动通过 `git subtree pull` 增量合入并运行完整 `pnpm run verify`；全绿时自动递增 patch 版本、更新文档、推送 `main` 并发布新的 GitHub Release（含 `.tgz` 与 `SHA256SUMS.txt`）；若发生合并冲突或门禁失败，则自动创建待审查 PR / Issue 提醒人工处理，绝不污染 `main`。
+- **自动化上游同步、发版与客户端自动更新**：`.github/workflows/sync-upstream.yml` 每小时自动巡检全部 21 个独立上游仓库（也支持 `repository_dispatch`、手动 `workflow_dispatch` 或本地执行 `pnpm run sync:modules`）。检测到旧仓库有新提交后，自动通过 `git subtree pull` 增量合入并运行完整 `pnpm run verify`；全绿时自动递增 patch 版本、同步更新 Hero 图 / 预览图 / 多语言 README 版本号、推送 `main` 并通过 OIDC 直接发布至 npm 与 GitHub Release（含 `.tgz` 与 `SHA256SUMS.txt`），通过 npm 安装的 DSH 客户端会在后台自动静默检查更新；若发生合并冲突或门禁失败，则自动创建待审查 PR / Issue 提醒人工处理，绝不污染 `main`。
 - **自动化 CI / Release 流水线**：每次 Push / PR 触发 `.github/workflows/ci.yml`（Ubuntu + Node 24 + pnpm 缓存），自动执行构建、源码/测试类型检查、跨模块冲突门禁、Vitest 单元与真 Cordis/Typert 端到端测试、纯 JS 遗留测试及 `.tgz` 打包验证；手动推送 `v*` tag 仍可触发 `.github/workflows/release.yml`。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />

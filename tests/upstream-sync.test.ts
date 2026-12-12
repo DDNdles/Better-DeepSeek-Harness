@@ -59,9 +59,31 @@ describe('upstream-modules.json & release helpers', () => {
     expect(patchRes.changedFiles).toContain('packages/bundle/package.json');
     expect(patchRes.changedFiles).toContain('README.md');
     expect(patchRes.changedFiles).toContain('packages/bundle/README.md');
+    for (const locale of ['en', 'ja', 'de', 'es', 'fr', 'pt', 'ru']) {
+      expect(patchRes.changedFiles).toContain(`.github/i18n/README.${locale}.md`);
+    }
+    for (const hero of ['hero.svg', 'hero-dark.svg', 'hero-en.svg', 'hero-en-dark.svg']) {
+      expect(patchRes.changedFiles).toContain(`.github/assets/${hero}`);
+    }
+    expect(patchRes.changedFiles).toContain('docs/preview.zh.svg');
+    expect(patchRes.changedFiles).toContain('docs/preview.svg');
 
     expect(runDryBump('minor').newVersion).toBe(`${major}.${minor + 1}.0`);
     expect(runDryBump('major').newVersion).toBe(`${major + 1}.0.0`);
     expect(runDryBump('1.2.3').newVersion).toBe('1.2.3');
+  });
+
+  it('documents npm installation across all 8 localized READMEs', () => {
+    const readmePaths = [
+      path.join(ROOT, 'README.md'),
+      ...['en', 'ja', 'de', 'es', 'fr', 'pt', 'ru'].map((loc) =>
+        path.join(ROOT, '.github', 'i18n', `README.${loc}.md`),
+      ),
+    ];
+    for (const mdPath of readmePaths) {
+      const content = fs.readFileSync(mdPath, 'utf8');
+      expect(content).toContain('dsh plugin --profile web add better-deepseek-harness');
+      expect(content).toContain('dsh plugin --profile desktop add better-deepseek-harness');
+    }
   });
 });
