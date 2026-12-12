@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-office-annotate',
+  id: '@ddnoodles/dsh-office-annotate',
   factory(require) {
     const React = require('react');
     const ReactDOM = require('react-dom');

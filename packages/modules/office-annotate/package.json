@@ -1,7 +1,9 @@
 {
-  "name": "dsh-office-annotate",
-  "version": "0.1.2",
-  "private": true,
+  "name": "@ddnoodles/dsh-office-annotate",
+  "version": "0.1.3",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Visual region selection and change requests for DeepSeek Harness Office and PDF previews",
   "icon": "./icon.svg",
   "type": "module",
