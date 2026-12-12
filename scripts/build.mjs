@@ -41,7 +41,7 @@ const client = await build({
 });
 await fs.writeFile(
   path.join(dist, 'client.js'),
-  `window.__ModuleLoader__.load({id:"dsh-followups",factory:(require)=>{const module={exports:{}};const exports=module.exports;\n${client.outputFiles[0].text}\nreturn module.exports;}});\n`,
+  `window.__ModuleLoader__.load({id:"@ddnoodles/dsh-followups",factory:(require)=>{const module={exports:{}};const exports=module.exports;\n${client.outputFiles[0].text}\nreturn module.exports;}});\n`,
 );
 
 const maps = [];
