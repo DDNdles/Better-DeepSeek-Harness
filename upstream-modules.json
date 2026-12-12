@@ -6,147 +6,168 @@
       "repo": "DDNdles/dsh-model-hub",
       "branch": "main",
       "prefix": "packages/modules/model-hub",
-      "commit": "9910660aa5dad6e1127b975d86f9332b134be17c"
+      "commit": "ab5a1ab69282f805ae0527f6159db08351dd4ecb",
+      "syncedAt": "2026-12-12T17:18:08.968Z"
     },
     {
       "id": "orchestrator",
       "repo": "DDNdles/dsh-orchestrator",
       "branch": "main",
       "prefix": "packages/modules/orchestrator",
-      "commit": "2c23d671f30f8dbb83c0b427be751d7726713641"
+      "commit": "ab1e215193c49ba65652eae652d73fe9dae8c8da",
+      "syncedAt": "2026-12-12T17:18:09.670Z"
     },
     {
       "id": "workflow",
       "repo": "DDNdles/dsh-workflow",
       "branch": "main",
       "prefix": "packages/modules/workflow",
-      "commit": "064b0a63f27fd5c28151de9d569b738b0f8ce09e"
+      "commit": "7a34ddda745cfb5b311beb2153ffeed4ec3c17da",
+      "syncedAt": "2026-12-12T17:18:10.519Z"
     },
     {
       "id": "autocompact",
       "repo": "DDNdles/dsh-autocompact",
       "branch": "main",
       "prefix": "packages/modules/autocompact",
-      "commit": "6ec56702492e6861415e246b94667a8ec9554b0d"
+      "commit": "7101646b1ae061cb4d749df388e5f8abeec840d1",
+      "syncedAt": "2026-12-12T17:18:11.323Z"
     },
     {
       "id": "toolsearch",
       "repo": "DDNdles/dsh-toolsearch",
       "branch": "main",
       "prefix": "packages/modules/toolsearch",
-      "commit": "973fa3aef695a5156aeab984dfa44a7a0c60f0c7"
+      "commit": "292ce6ddd4720ff1436a3b07bef66c53fbe80adc",
+      "syncedAt": "2026-12-12T17:18:12.054Z"
     },
     {
       "id": "sidebar-chat",
       "repo": "DDNdles/dsh-sidebar-chat",
       "branch": "main",
       "prefix": "packages/modules/sidebar-chat",
-      "commit": "12129626bb792e07e54d70b725c6635936e45afd"
+      "commit": "7e35aee7b7400f839394de330f8c5fe522043257",
+      "syncedAt": "2026-12-12T17:18:12.872Z"
     },
     {
       "id": "side-question",
       "repo": "DDNdles/dsh-side-question",
       "branch": "main",
       "prefix": "packages/modules/side-question",
-      "commit": "52ec194cbc4e0f91065dfa7ef6aad3ea3a8d734e"
+      "commit": "1dbcd17efd4728ce6cbdedcf0a10992f53bb9942",
+      "syncedAt": "2026-12-12T17:18:13.685Z"
     },
     {
       "id": "turn-rail",
       "repo": "DDNdles/dsh-turn-rail",
       "branch": "main",
       "prefix": "packages/modules/turn-rail",
-      "commit": "a1958e53ab021fd46a77273ca0b0896d2a4e16b4"
+      "commit": "b15a9708659c62a41cec430dcce9ed1cea938891",
+      "syncedAt": "2026-12-12T17:18:14.422Z"
     },
     {
       "id": "followups",
       "repo": "DDNdles/dsh-followups",
       "branch": "main",
       "prefix": "packages/modules/followups",
-      "commit": "aca28087eafa5995e57e109d3043ce197f81b53f"
+      "commit": "303736e104ac6971325a844f79e0073484c7bde9",
+      "syncedAt": "2026-12-12T17:18:15.250Z"
     },
     {
       "id": "output-style",
       "repo": "DDNdles/dsh-output-style",
       "branch": "main",
       "prefix": "packages/modules/output-style",
-      "commit": "84bb421eef71ad0988b03e331ca5858fc208863d"
+      "commit": "e6ce798f9f03c7e1d0c203835383068813541fc3",
+      "syncedAt": "2026-12-12T17:18:15.993Z"
     },
     {
       "id": "grill-me",
       "repo": "DDNdles/dsh-grill-me",
       "branch": "main",
       "prefix": "packages/modules/grill-me",
-      "commit": "dfc02bde2b18f0601cf25667323bc225989e0c95"
+      "commit": "5e05c13866ee0bf8e8a60b2e6d33a16f73049452",
+      "syncedAt": "2026-12-12T17:18:16.814Z"
     },
     {
       "id": "office-annotate",
       "repo": "DDNdles/dsh-office-annotate",
       "branch": "main",
       "prefix": "packages/modules/office-annotate",
-      "commit": "ef1b5e032bd678adccae3972bd08f70ff8e915f0"
+      "commit": "55ed2a10773ac10cf2f14775b034ad9234f8ef9a",
+      "syncedAt": "2026-12-12T17:18:17.621Z"
     },
     {
       "id": "active-top",
       "repo": "DDNdles/dsh-active-top",
       "branch": "main",
       "prefix": "packages/modules/active-top",
-      "commit": "e0891d429203108a8dbb8fea1d8e6ffd7328ed8c"
+      "commit": "097883889ad3113664aa3c180ee320d1f7799591",
+      "syncedAt": "2026-12-12T17:18:18.418Z"
     },
     {
       "id": "archive-manager",
       "repo": "DDNdles/dsh-archive-manager",
       "branch": "main",
       "prefix": "packages/modules/archive-manager",
-      "commit": "825429cf032147e7bfaddaa2be66593229f14f5d"
+      "commit": "20245a366355dfd79900c35fd1253e6dbf4c5fd0",
+      "syncedAt": "2026-12-12T17:18:19.215Z"
     },
     {
       "id": "session-import",
       "repo": "DDNdles/dsh-session-import",
       "branch": "main",
       "prefix": "packages/modules/session-import",
-      "commit": "c60985e11c7ec5ce6655921c60f9d2a69941b368"
+      "commit": "ca6022595110a1da6851e611995b0629c983fefd",
+      "syncedAt": "2026-12-12T17:18:20.054Z"
     },
     {
       "id": "share",
       "repo": "DDNdles/dsh-share",
       "branch": "main",
       "prefix": "packages/modules/share",
-      "commit": "8486ee5263a23bb6d8b2a73ecfc49377532c8ad3"
+      "commit": "2375947459c13225c6ec47a975e9b4b257de8236",
+      "syncedAt": "2026-12-12T17:18:20.848Z"
     },
     {
       "id": "skill-manager",
       "repo": "DDNdles/dsh-skill-manager",
       "branch": "main",
       "prefix": "packages/modules/skill-manager",
-      "commit": "aba6c6b6f7dfe49b9540f5b05f26c36468f1a120"
+      "commit": "0a8c16205041461d6ac7ed9b77d4bdb09ac992c6",
+      "syncedAt": "2026-12-12T17:18:21.596Z"
     },
     {
       "id": "agent-md",
       "repo": "DDNdles/dsh-agent-md",
       "branch": "main",
       "prefix": "packages/modules/agent-md",
-      "commit": "bfd1ed2a9accd1cb73c65182fe5548cedb301ecb"
+      "commit": "3d261b7ea10077ff798c910af171edf640fac5f5",
+      "syncedAt": "2026-12-12T17:18:22.398Z"
     },
     {
       "id": "notify",
       "repo": "DDNdles/dsh-notify",
       "branch": "main",
       "prefix": "packages/modules/notify",
-      "commit": "a2a9a3c07fa3194d5549bded5cb94b6c6e190c20"
+      "commit": "093a711b481e19032bac68c5515cadf20b733e68",
+      "syncedAt": "2026-12-12T17:18:23.165Z"
     },
     {
       "id": "usage",
       "repo": "DDNdles/dsh-usage",
       "branch": "main",
       "prefix": "packages/modules/usage",
-      "commit": "10226f4b65ea1238d45fcc6485fef34f9b0c6987"
+      "commit": "6a9b084c85f1ad7096e99e9c69d17d6ce4b8863d",
+      "syncedAt": "2026-12-12T17:18:23.959Z"
     },
     {
       "id": "clean",
       "repo": "DDNdles/dsh-clean",
       "branch": "main",
       "prefix": "packages/modules/clean",
-      "commit": "650bbdac8b7703073c470ce2cc14a33a15772cf4"
+      "commit": "709b5a563ef4a5fd8004403a73171c0baf68121f",
+      "syncedAt": "2026-12-12T17:18:24.796Z"
     }
   ]
 }
