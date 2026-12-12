@@ -1,7 +1,9 @@
 {
-  "name": "dsh-autocompact",
-  "version": "0.5.0",
-  "private": true,
+  "name": "@ddnoodles/dsh-autocompact",
+  "version": "0.5.1",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Minimal headless task-switch compaction plugin for DeepSeek Harness: model compact_context tool + new-task review delegating directly to DSH native compaction",
   "icon": "./icon.svg",
   "type": "module",
