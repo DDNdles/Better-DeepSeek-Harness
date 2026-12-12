@@ -9,6 +9,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../client.js"><img alt="Protocol sidebarchat://" src="https://img.shields.io/badge/protocol-sidebarchat%3A%2F%2F-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-sidebar-chat"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-sidebar-chat?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-sidebar-chat/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-sidebar-chat?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -67,9 +69,19 @@
 | <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Работает в Web и Desktop |
 | Зависимости рантайма | Нет | Чистый клиентский ESM-модуль |
 
+Установите напрямую из npm ([`@ddnoodles/dsh-sidebar-chat`](https://www.npmjs.com/package/@ddnoodles/dsh-sidebar-chat)):
+
+```bash
+# Профиль CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-sidebar-chat
+
+# Профиль Desktop (после закрытия Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-sidebar-chat
+```
+
 ### Установка плагина
 
-Скачайте `dsh-sidebar-chat-0.1.3.tgz` из [Releases](https://github.com/DDNdles/dsh-sidebar-chat/releases) или упакуйте локально:
+Скачайте `ddnoodles-dsh-sidebar-chat-0.1.4.tgz` из [Releases](https://github.com/DDNdles/dsh-sidebar-chat/releases) или упакуйте локально:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-sidebar-chat.git
@@ -81,7 +93,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Вариант 1: Профиль CLI / Web**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-sidebar-chat-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-sidebar-chat-0.1.4.tgz
 ```
 
 **Вариант 2: Desktop-клиент**
@@ -89,7 +101,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-sidebar-chat-0.1.3.tgz
 Установите `.tgz` через **Настройки → Плагины → Установить из файла** или через CLI Desktop и перезапустите клиент:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-sidebar-chat-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-sidebar-chat-0.1.4.tgz"
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
