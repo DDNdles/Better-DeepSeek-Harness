@@ -77,7 +77,7 @@ if (contextMode) {
   if (!bundles.includes('dsh-output-style')) fail(`Profile ${profileName} does not select the dsh-output-style bundle.`);
   if (!fs.existsSync(installedManifestPath)) fail(`Installed package not found: ${installedManifestPath}`);
   const installed = readJson(installedManifestPath);
-  if (installed.name !== 'dsh-output-style') fail(`Installed package is ${installed.name}, expected dsh-output-style.`);
+  if (installed.name !== '@ddnoodles/dsh-output-style') fail(`Installed package is ${installed.name}, expected @ddnoodles/dsh-output-style.`);
   for (const relative of ['dist/host/index.js', 'dist/client.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.zh.md']) {
     if (!fs.existsSync(path.join(installedDir, relative))) fail(`Installed package is missing ${relative}.`);
   }
