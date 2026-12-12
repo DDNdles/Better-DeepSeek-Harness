@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Office Annotate",
+    "description": "Draw visual region annotations directly on PDF, Word, PowerPoint, and Excel previews with multi-region pins, context-framed high-DPI screenshots, extracted text fallback, and one-click delivery to chat",
+    "detail": "docs/DETAIL.md"
+  }
+}

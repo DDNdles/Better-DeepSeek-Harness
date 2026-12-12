@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "文档框选批注",
+    "description": "在官方 PDF、Word、PPT、Excel 预览中框选任意区域并附带修改意见，支持多选区批注、自动裁剪高清选区图与提取文本，一键填入输入框或发送至当前对话",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
