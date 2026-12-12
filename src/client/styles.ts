@@ -1,8 +1,6 @@
 export const css = `
 .dsho-composer.dsho-active { color: #2872d8; background: color-mix(in srgb, #3a7be0 15%, transparent); }
 .dsho-dialog.dsho-dialog { width: min(520px, calc(100vw - 32px)); max-width: none; }
-.dsho-settings { max-width: 760px; }
-.dsho-settings > p { margin-block: .5rem 1.25rem; }
 .dsho-panel { display: grid; gap: 14px; min-width: 0; }
 .dsho-panel small { opacity: .78; }
 .dsho-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr)); gap: 12px; }

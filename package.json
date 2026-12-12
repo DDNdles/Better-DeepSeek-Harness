@@ -1,6 +1,6 @@
 {
   "name": "dsh-orchestrator",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Dual-model planner and executor orchestration for DeepSeek Harness: read-only planning, same-turn hand-offs, and bounded replanning from a native composer control",
   "icon": "./icon.svg",
@@ -51,8 +51,7 @@
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-ui-settings"
+        "@deepseek-ai/dsh-client-ui-session"
       ]
     }
   },

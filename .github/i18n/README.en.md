@@ -44,16 +44,16 @@ Pick a **planner model** and an **executor model** for DeepSeek Harness. The pla
 
 Requires DeepSeek Harness `0.2.2-rc.5` (Desktop or Web). Building from source requires Node.js `≥24`.
 
-Download `dsh-orchestrator-0.1.3.tgz` from [Releases](https://github.com/DDNdles/dsh-orchestrator/releases). Add the local package in DSH's plugin settings and restart, or install from the CLI:
+Download a package from [Releases](https://github.com/DDNdles/dsh-orchestrator/releases) or build it from source. Add it in DSH's plugin manager and restart. For CLI installation, replace `x.y.z` with the package version:
 
 ```bash
-dsh plugin --profile desktop add ./dsh-orchestrator-0.1.3.tgz
+dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 # Use --profile web for the Web client.
 ```
 
-1. Configure a DSH provider, then open **Settings → Orchestrator** or use the two-node icon on the right of the composer.
+1. Configure a DSH provider, then click the **Orchestrator** icon on the right of the composer. As of `0.1.4`, there is no separate settings page.
 2. Choose both models, set each reasoning level if supported, and save.
-3. Open the composer dialog, turn on **Enable in this conversation**, and send a new message.
+3. In the same dialog, turn on **Enable in this conversation** and send a new message.
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
@@ -79,4 +79,4 @@ npm run verify
 npm pack
 ```
 
-The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) contributes native composer and settings slots. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).
+The [Host](../../src/host) owns routing and boundaries; the [client](../../src/client) adds the native composer icon and model-pair dialog. Run `node scripts/artwork.mjs` to rebuild the light/dark heroes, previews, and section routes. Licensed under [Apache-2.0](../../LICENSE); see [third-party notices](../../THIRD_PARTY_NOTICES.md).

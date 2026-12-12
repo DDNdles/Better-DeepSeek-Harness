@@ -43,16 +43,16 @@
 ## 安装与使用
 
 - **运行要求：** DeepSeek Harness `0.2.2-rc.5`（Desktop / Web），源码构建需要 Node.js `≥24`。
-- 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载 `dsh-orchestrator-0.1.3.tgz`，在 DSH「设置 → 插件」添加本地包后重启，或使用 CLI：
+- 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载发布包，或从源码构建。将包添加到 DSH「设置 → 插件」后重启；使用 CLI 时，将 `x.y.z` 替换为包的版本号：
 
 ```bash
-dsh plugin --profile desktop add ./dsh-orchestrator-0.1.3.tgz
+dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 # Web 版本改用 --profile web。
 ```
 
-1. 先在 DSH 配置至少一个可用的模型。打开 **设置 → 模型编排**，或点击输入框右侧的双节点图标。
+1. 先在 DSH 配置至少一个可用的模型，再点击输入框右侧的**模型编排**图标。自 `0.1.4` 起，插件不再提供独立设置页。
 2. 分别选 **规划模型**、**执行模型**。模型支持时可独立设置推理强度，点击 **保存模型组合**。
-3. 通过输入框图标打开面板，打开 **在此会话中启用**，再发送一条新消息。关闭它即可让后续新回合回到原模型。
+3. 在同一个弹窗中打开 **在此会话中启用**，再发送一条新消息。关闭它即可让后续新回合回到原模型。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
@@ -75,7 +75,7 @@ dsh plugin --profile desktop add ./dsh-orchestrator-0.1.3.tgz
 | 路径 | 内容 |
 | --- | --- |
 | [`src/host`](src/host) | 回合状态、工具限制、模型交接、RPC 与本地设置 |
-| [`src/client`](src/client) | 输入框和设置页的原生插槽、模型选择 |
+| [`src/client`](src/client) | 原生输入框图标、模型配置弹窗 |
 | [`tests`](tests) | 状态机、持久化和打包客户端测试 |
 | [`docs`](docs) | 双语界面示意 |
 

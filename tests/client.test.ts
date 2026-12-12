@@ -5,7 +5,9 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
-it('loads the packed client and renders the composer control in the native right slot', () => {
+it('loads the packed client and exposes only the native composer slot', () => {
+  const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+  expect(manifest.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-settings');
   const require = createRequire(import.meta.url);
   const registrations = new Map();
   let registeredLocale: { ns: string; dict: Record<string, Record<string, string>> } | undefined;
@@ -36,7 +38,7 @@ it('loads the packed client and renders the composer control in the native right
       register: (config: { name: string }, Component: React.ComponentType<any>) => registrations.set(config.name, { config, Component }),
     },
   });
-  expect([...registrations.keys()]).toEqual(['conversation.input.right', 'settings.section', 'settings.section.icon']);
+  expect([...registrations.keys()]).toEqual(['conversation.input.right']);
   const { config, Component } = registrations.get('conversation.input.right');
   const render = (id: string) => renderToStaticMarkup(React.createElement(Component, config.inject(id)));
   expect(render('root')).toContain('aria-haspopup="dialog"');

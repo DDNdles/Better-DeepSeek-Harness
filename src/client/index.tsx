@@ -59,7 +59,7 @@ interface ClientContext {
 interface Props {
   ctx: ClientContext;
   t: Translate;
-  sessionId?: string;
+  sessionId: string;
 }
 const blank: Snapshot = { pair: null, enabled: false, phase: null };
 
@@ -130,7 +130,7 @@ function RoleField({ label, route, catalog, change, t, disabled }: {
   </div>;
 }
 
-function Panel({ ctx, t, sessionId, onChange }: Props & { onChange?: (snapshot: Snapshot) => void }) {
+function Panel({ ctx, t, sessionId, onChange }: Props & { onChange: (snapshot: Snapshot) => void }) {
   const [snapshot, setSnapshot] = useState(blank);
   const [planner, setPlanner] = useState<Route | null>(null);
   const [executor, setExecutor] = useState<Route | null>(null);
@@ -168,7 +168,7 @@ function Panel({ ctx, t, sessionId, onChange }: Props & { onChange?: (snapshot: 
     try {
       const current = await action(ctx, endpoint, { sessionId, ...fields });
       setSnapshot(current);
-      onChange?.(current);
+      onChange(current);
       setSaved(endpoint === 'save');
     } catch (error) {
       setError(error instanceof Error ? error.message : String(error));
@@ -180,11 +180,11 @@ function Panel({ ctx, t, sessionId, onChange }: Props & { onChange?: (snapshot: 
   const dirty = !sameRoute(planner ?? undefined, snapshot.pair?.planner)
     || !sameRoute(executor ?? undefined, snapshot.pair?.executor);
   return <div className="dsho-panel">
-    {sessionId && <div className="dsho-toggle">
+    <div className="dsho-toggle">
       <div><strong>{t('enable')}</strong><small>{t('nextTurn')}</small></div>
       <Switch checked={snapshot.enabled} disabled={pending || !snapshot.pair}
         label={t('enable')} onChange={enabled => void update('toggle', { enabled })} />
-    </div>}
+    </div>
     {catalog ? <>
       <div className="dsho-roles">
         <RoleField label={t('planner')} route={planner} change={setPlanner} catalog={catalog} t={t} disabled={pending} />
@@ -199,7 +199,7 @@ function Panel({ ctx, t, sessionId, onChange }: Props & { onChange?: (snapshot: 
           {t('save')}
         </Button>
         {saved && !dirty && <small role="status">{t('saved')}</small>}
-        {sessionId && !snapshot.pair && <small>{t('notSaved')}</small>}
+        {!snapshot.pair && <small>{t('notSaved')}</small>}
       </div>
     </> : !catalogError && <span role="status">{t('loading')}</span>}
     {error && <small role="alert">{error}</small>}
@@ -254,12 +254,6 @@ function ComposerControl({ ctx, t, sessionId }: Props) {
   </>;
 }
 
-function Settings(props: Props) {
-  return <section className="dsho-settings">
-    <h2>{props.t('title')}</h2><p>{props.t('description')}</p><Panel {...props} />
-  </section>;
-}
-
 export const inject = ['connection', 'locale', 'slots', 'sessions'];
 
 export function apply(ctx: any) {
@@ -293,6 +287,4 @@ export function apply(ctx: any) {
     order: 15,
     inject: (sessionId: string) => ({ ctx, t, sessionId, available: ctx.sessions.subagentAddress(sessionId) === undefined }),
   }, Composer));
-  ctx.effect(() => slot('settings.section', { order: 28, label: () => t('title'), inject: () => ({ ctx, t }) }, Settings));
-  ctx.effect(() => slot('settings.section.icon', {}, OrchestratorIcon));
 }

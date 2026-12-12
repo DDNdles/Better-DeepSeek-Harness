@@ -317,7 +317,7 @@ def build_preview(lang: str) -> str:
 
     copy = (
         {
-            "settings": "模型编排",
+            "title": "模型编排",
             "enable": "在此会话中启用",
             "planner": "规划模型",
             "executor": "执行模型",
@@ -330,7 +330,7 @@ def build_preview(lang: str) -> str:
         }
         if is_zh
         else {
-            "settings": "Orchestrator",
+            "title": "Orchestrator",
             "enable": "Enable in this conversation",
             "planner": "Planner",
             "executor": "Executor",
@@ -357,9 +357,8 @@ def build_preview(lang: str) -> str:
         '<rect x="38" y="63" width="53" height="6" rx="3" fill="#CBD5E1"/>',
         '<rect x="28" y="83" width="106" height="22" rx="6" fill="#F8FAFC"/>',
         '<rect x="38" y="91" width="44" height="6" rx="3" fill="#CBD5E1"/>',
-        '<rect x="26" y="113" width="110" height="28" rx="8" fill="#EFF6FF" stroke="#C6DAFC"/>',
-        icon_group(34, 120, 14),
-        text_path(copy["settings"], 54, 131, 10.0, accent, f_bold)[0],
+        '<rect x="28" y="111" width="106" height="22" rx="6" fill="#F8FAFC"/>',
+        '<rect x="38" y="119" width="60" height="6" rx="3" fill="#CBD5E1"/>',
         '<rect x="28" y="154" width="69" height="5" rx="2.5" fill="#E8EDF5"/>',
         '<rect x="28" y="168" width="94" height="5" rx="2.5" fill="#E8EDF5"/>',
         '<rect x="28" y="182" width="72" height="5" rx="2.5" fill="#E8EDF5"/>',
@@ -388,7 +387,7 @@ def build_preview(lang: str) -> str:
         '<rect x="391" y="39" width="214" height="221" rx="12" fill="#EAF0FC"/>',
         '<rect x="388" y="34" width="214" height="221" rx="12" fill="#FFFFFF" stroke="#CCDCF8"/>',
         icon_group(402, 47, 18),
-        text_path(copy["settings"], 425, 61, 13.0, ink, f_bold)[0],
+        text_path(copy["title"], 425, 61, 13.0, ink, f_bold)[0],
         f'<path d="M401 73L588 73" stroke="{border}" stroke-width="1"/>',
         text_path(copy["enable"], 402, 94, 10.0 if is_zh else 9.6, ink, f_bold)[0],
         f'<rect x="557" y="82" width="29" height="16" rx="8" fill="{blue}"/>',
