@@ -1,7 +1,9 @@
 {
-  "name": "dsh-toolsearch",
-  "version": "0.1.6",
-  "private": true,
+  "name": "@ddnoodles/dsh-toolsearch",
+  "version": "0.1.7",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "On-demand deferred tool search and lazy schema loading for DeepSeek Harness",
   "icon": "./icon.svg",
   "type": "module",
