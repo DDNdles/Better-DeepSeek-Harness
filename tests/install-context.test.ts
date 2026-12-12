@@ -162,7 +162,7 @@ describe('packed dsh-usage in a minimal dsh context', () => {
         window: {
           __ModuleLoader__: {
             load(definition: { id: string; factory: (require: (name: string) => unknown) => unknown }) {
-              expect(definition.id).toBe('dsh-usage');
+              expect(definition.id).toBe('@ddnoodles/dsh-usage');
               capturedModule.exports = definition.factory((name) => {
                 if (!externalModules.has(name)) throw new Error(`Unexpected client dependency: ${name}`);
                 return externalModules.get(name);

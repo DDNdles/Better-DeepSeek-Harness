@@ -77,7 +77,7 @@ if (contextMode) {
   if (!bundles.includes('dsh-usage')) fail(`Profile ${profileName} does not select the dsh-usage bundle.`);
   if (!fs.existsSync(installedManifestPath)) fail(`Installed package not found: ${installedManifestPath}`);
   const installed = readJson(installedManifestPath);
-  if (installed.name !== 'dsh-usage') fail(`Installed package is ${installed.name}, expected dsh-usage.`);
+  if (installed.name !== '@ddnoodles/dsh-usage') fail(`Installed package is ${installed.name}, expected @ddnoodles/dsh-usage.`);
   for (const relative of ['dist/host/index.js', 'dist/client.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.zh.md']) {
     if (!fs.existsSync(path.join(installedDir, relative))) fail(`Installed package is missing ${relative}.`);
   }
