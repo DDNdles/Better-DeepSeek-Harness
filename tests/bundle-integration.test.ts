@@ -33,8 +33,8 @@ function registrations<T extends { name: string }>() {
 
 async function startHost(ctx: Context, dshHome: string, failCommands = false) {
   const sections = registrations();
-  const skills = registrations<{ name: string; path: string; content: string }>();
-  const commands = registrations<{ name: string; definitionId: string; handler: Function }>();
+  const skills = registrations<{ name: string; path?: string; content: string; resourceBase: { path: string } }>();
+  const commands = registrations<{ name: string; definitionId?: string; handler: Function }>();
   const tools = registrations();
   const stubs = {
     remoteAccess: { decide: () => ({ kind: 'allow' }) },
@@ -72,17 +72,26 @@ async function withHost(test: (ctx: Context, home: string) => Promise<void>) {
   }
 }
 
-describe('better-deepseek-harness Phase 2 bundle', () => {
-  it('activates all 20 Cordis fibers, routes RPCs, loads the packaged skill and cascades toggles', () =>
+describe('better-deepseek-harness Phase 3 bundle', () => {
+  it('enables all 21 modules, leaves workflow pending without services and cascades toggles', () =>
     withHost(async (ctx, home) => {
       const { bundle, call, control, sections, skills, commands, tools } = await startHost(ctx, home);
       const status = await control('status');
       expect(status.legacyConflicts).toEqual([]);
-      expect(status.modules.filter((item) => item.status === 'active')).toHaveLength(20);
-      expect(status.modules.filter((item) => item.status === 'planned').map((item) => item.id)).toEqual(['workflow']);
+      expect(status.modules.filter((item) => item.status === 'active')).toHaveLength(21);
+      expect(status.modules.filter((item) => item.status === 'planned')).toHaveLength(0);
       const fibers = [...ctx.registry.values()].flatMap((runtime) => [...runtime.fibers]);
       for (const { id, rpcNamespace } of ACTIVE_MODULES) {
-        expect(fibers.find((fiber) => fiber.name === `bdsh:${id}`)?.state, id).toBe(bundle.state);
+        const fiber = fibers.find((item) => item.name === `bdsh:${id}`);
+        if (id === 'workflow') {
+          expect(fiber?.state).toBe(0);
+          expect(ctx.get('dshWorkflow' as never)).toBeUndefined();
+          expect(skills.entries.has('dynamic-workflows')).toBe(false);
+          expect(commands.entries.has('workflow')).toBe(false);
+          expect(await fs.readdir(home)).not.toContain('dsh-workflow');
+          continue;
+        }
+        expect(fiber?.state, id).toBe(bundle.state);
         if (rpcNamespace) expect(ctx.get(rpcNamespace as never), rpcNamespace).toBeDefined();
       }
       expect(tools.entries.has('compact_context')).toBe(true);
@@ -110,9 +119,43 @@ describe('better-deepseek-harness Phase 2 bundle', () => {
       expect(disabled.modules.find((item) => item.id === 'side-question')?.status).toBe('dependency-disabled');
       expect(sections.entries.has('dsh-side-question:context')).toBe(false);
       const restored = await control('resetDefaults');
-      expect(restored.modules.filter((item) => item.status === 'active')).toHaveLength(20);
+      expect(restored.modules.filter((item) => item.status === 'active')).toHaveLength(21);
       expect(sections.entries.has('dsh-side-question:context')).toBe(true);
     }));
+
+  it('loads workflow when its services arrive and releases its registrations on disable', () =>
+    withHost(async (ctx, home) => {
+      const { call, control, skills, commands, tools } = await startHost(ctx, home);
+      const unregister = vi.fn();
+      const services = {
+        agents: { list: () => [] },
+        subagents: { registerProvider: () => unregister },
+        sessionPersistence: {}, sessionQuery: {}, ptcRuntime: {}, sandboxPolicy: {}, sandbox: {},
+        subprocess: {}, workingDirectory: {}, fs: {}, approval: {},
+      };
+      expect(ctx.get('dshWorkflow' as never)).toBeUndefined();
+      for (const [name, service] of Object.entries(services)) ctx.reflect.provide(name as never, service as never);
+      const [workflow] = [...ctx.registry.values()].find((runtime) => runtime.name === 'bdsh:workflow')!.fibers;
+      await workflow.inertia;
+      expect(ctx.get('dshWorkflow' as never)).toBeDefined();
+      expect(await call('dshWorkflow', 'settings')).toMatchObject({ triggerMode: 'alwaysOn' });
+      expect(skills.entries.get('dynamic-workflows')).toMatchObject({
+        resourceBase: { path: path.resolve(dist, '../skills/dynamic-workflows') },
+        content: expect.stringContaining('<!-- facade-dts:start -->'),
+      });
+      expect(commands.entries.get('workflow')?.handler).toBeTypeOf('function');
+      expect(tools.entries.has('CreateWorkflow')).toBe(true);
+      await fs.access(path.join(home, 'dsh-workflow/journal.sqlite'));
+
+      const status = await control('toggleModule', { id: 'workflow', enabled: false });
+      expect(status.modules.find((item) => item.id === 'workflow')?.status).toBe('disabled');
+      expect(ctx.get('dshWorkflow' as never)).toBeUndefined();
+      expect(skills.entries.has('dynamic-workflows')).toBe(false);
+      expect(commands.entries.has('workflow')).toBe(false);
+      expect(tools.entries.has('CreateWorkflow')).toBe(false);
+      expect(unregister).toHaveBeenCalledTimes(1);
+      expect(skills.entries.has('grill-me')).toBe(true);
+    }), 15000);
 
   it('skips standalone plugins and isolates a failed command registration from sibling RPCs', () =>
     withHost(async (ctx, home) => {
@@ -130,7 +173,7 @@ describe('better-deepseek-harness Phase 2 bundle', () => {
       expect(await call('dshOutputStyle', 'settings')).toMatchObject({ style: 'default' });
     }));
 
-  it('registers only a lazy client factory, then mounts 18 modules in dependency order', async () => {
+  it('registers only a lazy client factory, then mounts 19 modules in dependency order', async () => {
     const code = await fs.readFile(path.join(dist, 'client.js'), 'utf8');
     const load = vi.fn();
     const window = Object.freeze({ __ModuleLoader__: Object.freeze({ load }) });
@@ -160,6 +203,8 @@ describe('better-deepseek-harness Phase 2 bundle', () => {
     await new Promise(setImmediate);
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);
+    expect(mounted).toHaveLength(19);
+    expect(mounted).toContain('bdsh:workflow');
     expect(mounted).toEqual(ACTIVE_MODULES.filter(({ hasClient }) => hasClient).map(({ id }) => `bdsh:${id}`));
     expect(mounted.indexOf('bdsh:sidebar-chat')).toBeLessThan(mounted.indexOf('bdsh:side-question'));
   });

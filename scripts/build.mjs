@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -7,6 +8,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE_DIR = path.join(ROOT, 'packages', 'bundle');
 const MODULES_DIR = path.join(ROOT, 'packages', 'modules');
 const DIST_DIR = path.join(BUNDLE_DIR, 'dist');
+const WORKFLOW_DIR = path.join(MODULES_DIR, 'workflow');
+const ZCODE_DIR = path.join(WORKFLOW_DIR, 'vendor/zcode');
+const VENDOR_BUILD = path.join(ROOT, '.tmp-install/zcode-vendor');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -30,6 +34,35 @@ async function walk(directory, visit) {
     }
   }
 }
+
+async function prepareWorkflowCompiler() {
+  const generator = path.join(VENDOR_BUILD, 'scripts/generate-libs.mjs');
+  await fs.mkdir(path.dirname(generator), { recursive: true });
+  await fs.mkdir(path.join(VENDOR_BUILD, 'src/compiler'), { recursive: true });
+  await fs.copyFile(path.join(ZCODE_DIR, 'dynamic-workflow/scripts/generate-libs.mjs'), generator);
+  execFileSync(process.execPath, [generator], { cwd: VENDOR_BUILD, stdio: 'inherit' });
+}
+
+const workflowVendor = {
+  name: 'bdsh-workflow-vendor',
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^@zcode\/dynamic-workflow(-runtime)?(\/projections)?$/ }, ({ path: specifier }) => {
+      const [, vendor, entry = 'index'] = specifier.split('/');
+      return { path: path.join(ZCODE_DIR, vendor, 'src', `${entry}.ts`) };
+    });
+    buildApi.onResolve({ filter: /^\.\/libs\.generated\.js$/ }, () => ({
+      path: path.join(VENDOR_BUILD, 'src/compiler/libs.generated.ts'),
+    }));
+    buildApi.onLoad({ filter: /[\\/]typescript[\\/]lib[\\/]typescript\.js$/ }, async ({ path: file }) => {
+      const compiler = await fs.readFile(file, 'utf8');
+      const contents = compiler
+        .replace(/^\/\/# sourceMappingURL=typescript\.js\.map\s*$/m, '')
+        .replace('"sourceMappingURL"', '["source", "MappingURL"].join("")')
+        .replace(/\bsourceMappingURL\b(?= = getSourceMappingURL|\)|\})/g, 'emittedMapUrl');
+      return { contents, loader: 'js' };
+    });
+  },
+};
 
 const magpiePlugins = {
   name: 'bdsh-magpie-plugins',
@@ -116,9 +149,7 @@ assert(
 await fs.rm(DIST_DIR, { recursive: true, force: true });
 await fs.mkdir(path.join(DIST_DIR, 'host'), { recursive: true });
 
-await build({
-  entryPoints: [path.join(BUNDLE_DIR, 'src/host/index.ts')],
-  outfile: path.join(DIST_DIR, 'host/index.js'),
+const hostOptions = {
   platform: 'node',
   target: 'node24',
   format: 'esm',
@@ -126,15 +157,41 @@ await build({
   bundle: true,
   minifySyntax: true,
   external: ['@deepseek-ai/*', 'node:*'],
-  plugins: [magpiePlugins],
   sourcemap: false,
+  metafile: true,
+};
+
+const hostBuild = await build({
+  ...hostOptions,
+  entryPoints: [path.join(BUNDLE_DIR, 'src/host/index.ts')],
+  outfile: path.join(DIST_DIR, 'host/index.js'),
+  external: [...hostOptions.external, './workflow.js'],
+  plugins: [magpiePlugins],
 });
+assert(!Object.keys(hostBuild.metafile.inputs).some((file) =>
+  file.includes('modules/workflow/') || file.endsWith('typescript/lib/typescript.js')),
+  'Workflow compiler must not be bundled into the startup chunk');
+
+await prepareWorkflowCompiler();
+const workflowBuild = await build({
+  ...hostOptions,
+  entryPoints: [path.join(WORKFLOW_DIR, 'src/host/index.ts')],
+  outfile: path.join(DIST_DIR, 'host/workflow.js'),
+  define: { __filename: 'import.meta.filename', __dirname: 'import.meta.dirname' },
+  plugins: [workflowVendor],
+});
+assert(Object.keys(workflowBuild.metafile.inputs).some((file) => file.endsWith('typescript/lib/typescript.js')),
+  'Missing embedded TypeScript compiler');
 
 await fs.cp(
   path.join(MODULES_DIR, 'grill-me/skills/grill-me'),
   path.join(DIST_DIR, 'host/skills/grill-me'),
   { recursive: true },
 );
+
+const workflowSkills = path.join(BUNDLE_DIR, 'skills/dynamic-workflows');
+await fs.rm(workflowSkills, { recursive: true, force: true });
+await fs.cp(path.join(WORKFLOW_DIR, 'skills/dynamic-workflows'), workflowSkills, { recursive: true });
 
 const clientBuild = await build({
   entryPoints: [path.join(BUNDLE_DIR, 'src/client/index.tsx')],
@@ -174,7 +231,8 @@ assert(mapFiles.length === 0, `Source maps must not ship: ${mapFiles.join(', ')}
 assert(mapComments.length === 0, `Source map comments must not ship: ${mapComments.join(', ')}`);
 
 const hostStat = await fs.stat(path.join(DIST_DIR, 'host/index.js'));
+const workflowStat = await fs.stat(path.join(DIST_DIR, 'host/workflow.js'));
 const clientStat = await fs.stat(path.join(DIST_DIR, 'client.js'));
 console.log(
-  `Built better-deepseek-harness: host=${(hostStat.size / 1024).toFixed(1)} KiB, client=${(clientStat.size / 1024).toFixed(1)} KiB (0 sourcemaps)`,
+  `Built better-deepseek-harness: host=${hostStat.size} B, workflow=${workflowStat.size} B, client=${clientStat.size} B (0 sourcemaps)`,
 );

@@ -20,6 +20,7 @@ import * as skillManagerHost from '../../../modules/skill-manager/src/host/index
 import * as toolsearchHost from '../../../modules/toolsearch/src/host/index.js';
 import * as turnRailHost from '../../../modules/turn-rail/index.js';
 import * as usageHost from '../../../modules/usage/src/host/index.js';
+import * as workflowHost from './workflow-lazy.js';
 
 export interface HostModuleRegistration {
   readonly id: ModuleId;
@@ -38,6 +39,7 @@ const withDataDir = (plugin: { name: string }) =>
 export const WIRED_HOST_MODULES: readonly HostModuleRegistration[] = [
   { id: 'model-hub', plugin: modelHubHost, buildConfig: withDataDir(modelHubHost) },
   { id: 'orchestrator', plugin: orchestratorHost, buildConfig: withDataDir(orchestratorHost) },
+  { id: 'workflow', plugin: workflowHost, buildConfig: ({ dshHome }) => ({ dataDir: dshHome }) },
   { id: 'autocompact', plugin: autocompactHost },
   { id: 'toolsearch', plugin: toolsearchHost, buildConfig: withDataDir(toolsearchHost) },
   { id: 'sidebar-chat', plugin: sidebarChatHost },

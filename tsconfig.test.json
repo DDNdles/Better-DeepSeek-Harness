@@ -1,11 +1,5 @@
 {
-  "extends": "./tsconfig.base.json",
-  "compilerOptions": {
-    "allowJs": true,
-    "paths": {
-      "@bdsh/shared": ["./packages/shared/src/index.ts"]
-    }
-  },
+  "extends": "./packages/bundle/tsconfig.json",
   "include": [
     "packages/shared/src/**/*.d.ts",
     "tests/**/*.ts",

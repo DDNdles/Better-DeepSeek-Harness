@@ -17,6 +17,7 @@ import * as sideQuestionClient from '../../../modules/side-question/src/client/i
 import * as skillManagerClient from '../../../modules/skill-manager/src/client/index.js';
 import * as toolsearchClient from '../../../modules/toolsearch/src/client/index.js';
 import * as usageClient from '../../../modules/usage/src/client/index.js';
+import * as workflowClient from '../../../modules/workflow/src/client/index.js';
 
 export interface ClientModuleRegistration {
   readonly id: ModuleId;
@@ -30,6 +31,7 @@ export interface ClientModuleRegistration {
 export const WIRED_CLIENT_MODULES: readonly ClientModuleRegistration[] = [
   { id: 'model-hub', plugin: modelHubClient },
   { id: 'orchestrator', plugin: orchestratorClient },
+  { id: 'workflow', plugin: workflowClient },
   { id: 'toolsearch', plugin: toolsearchClient },
   { id: 'sidebar-chat', plugin: sidebarChatClient },
   { id: 'side-question', plugin: sideQuestionClient },

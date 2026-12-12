@@ -30,7 +30,8 @@ function checkRegistry(side, descriptors) {
   assert.deepEqual([...ids].sort(), descriptors.map(({ id }) => id).sort(), `${side} registry differs from catalog`);
   for (const [, id, binding] of rows) {
     const descriptor = descriptors.find((item) => item.id === id);
-    const entry = descriptor.kind === 'ts-esbuild'
+    const entry = id === 'workflow' && side === 'host' ? './workflow-lazy.js'
+      : descriptor.kind === 'ts-esbuild'
       ? `../../../modules/${id}/src/${side}/index.js`
       : side === 'host' ? `../../../modules/${id}/index.js` : `virtual:legacy-client/${id}`;
     assert.equal(imports.get(binding), entry, `Wrong ${side} entry for ${id}`);
@@ -54,13 +55,14 @@ function sectionIds(source, file) {
 }
 
 assert.equal(MODULE_CATALOG.length, 21);
-assert.deepEqual(MODULE_CATALOG.filter(({ stage }) => stage === 'planned').map(({ id }) => id), ['workflow']);
+assert.equal(ACTIVE_MODULES.length, 21);
+assert.equal(MODULE_CATALOG.filter(({ stage }) => stage === 'planned').length, 0);
 assertUnique('module ID', MODULE_CATALOG.map(({ id }) => id));
 assertUnique('legacy package', MODULE_CATALOG.map(({ legacyPackageName }) => legacyPackageName));
 const hosts = ACTIVE_MODULES.filter(({ hasHost }) => hasHost);
 const clients = ACTIVE_MODULES.filter(({ hasClient }) => hasClient);
-assert.equal(hosts.length, 20);
-assert.equal(clients.length, 18);
+assert.equal(hosts.length, 21);
+assert.equal(clients.length, 19);
 checkRegistry('host', hosts);
 checkRegistry('client', clients);
 
@@ -91,7 +93,10 @@ for (const { id, stage, kind, legacyPackageName, rpcNamespace, hasClient } of MO
     sections.push(...sectionIds(read(path.join(dir, file)), `${id}/${file}`));
   }
 }
+assert.equal(services.length, 16);
 assertUnique('RPC namespace', services);
+assert.equal(sections.length, 9);
+assert(sections.includes('dsh-workflow'), 'Missing Workflow section');
 assertUnique('settings.section ID', sections);
 assert(sections.includes('models') && sections.includes(pkg.name), 'Missing Models or Control Center section');
 assert.equal(pkg.name, 'better-deepseek-harness');

@@ -33,15 +33,14 @@
 
 ## Módulos e Instalação
 
-- **Fases 1 e 2 ativas (20/21)**: `model-hub`, `orchestrator`, `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
-- **Fase 3 planejada (1/21)**: `workflow`
+- **Todos os 21/21 módulos ativos (v0.3.0)**: `model-hub`, `orchestrator`, `workflow` (carregamento sob demanda), `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
 
 ```bash
 git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.2.0.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.3.0.tgz
 ```
 
 Documentação completa: [English README](README.en.md) · [简体中文 README](../../README.md).

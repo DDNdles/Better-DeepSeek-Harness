@@ -84,7 +84,7 @@ export const MODULE_CATALOG: readonly ModuleDescriptor[] = [
     id: 'workflow',
     legacyPackageName: 'dsh-workflow',
     category: 'models-orchestration',
-    stage: 'planned',
+    stage: 'active',
     kind: 'ts-esbuild',
     hasHost: true,
     hasClient: true,

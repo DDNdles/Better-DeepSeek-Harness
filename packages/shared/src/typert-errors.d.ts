@@ -57,5 +57,9 @@ declare module '@deepseek-ai/dsh-typert-protocol/types' {
     'usage/invalid': Record<string, unknown>;
     'usage/error': Record<string, unknown>;
     'usage/unauthorized': Record<string, unknown>;
+    'workflow/not-found': Record<string, unknown>;
+    'workflow/conflict': Record<string, unknown>;
+    'workflow/unauthorized': Record<string, unknown>;
+    'workflow/error': Record<string, unknown>;
   }
 }
