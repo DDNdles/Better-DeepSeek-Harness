@@ -1,7 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Button, Input, SegmentedControl } from '@deepseek-ai/dsh-client-ui-primitives';
-import { MODULE_CATALOG, type ModuleId } from '@bdsh/shared';
+import {
+  Button,
+  Checkbox,
+  IconChevronDownOutlineRegular,
+  Input,
+  Menu,
+  SegmentedControl,
+  type MenuEntry,
+} from '@deepseek-ai/dsh-client-ui-primitives';
+import { MODULE_CATEGORIES, MODULE_CATALOG, type ModuleId } from '@bdsh/shared';
 import {
   buildFeedbackDraft,
   copyMarkdownToClipboard,
@@ -42,12 +50,12 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
   const [target, setTarget] = useState<FeedbackTarget>('official');
   const [kind, setKind] = useState<FeedbackKind>('bug');
   const [moduleId, setModuleId] = useState<ModuleId | 'all'>('all');
+  const [moduleMenuOpen, setModuleMenuOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [details, setDetails] = useState('');
   const [officialCategory, setOfficialCategory] = useState('');
   const [includeDiagnostics, setIncludeDiagnostics] = useState(true);
   const [statusCache, setStatusCache] = useState<ControlStatusResponse | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') {
@@ -67,10 +75,10 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
       current = null;
       setAttached(null);
       setTarget('official');
+      setModuleMenuOpen(false);
       setTitle('');
       setDetails('');
       setOfficialCategory('');
-      setNotice(null);
     };
 
     const sync = () => {
@@ -126,6 +134,7 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
         attached.parts.footer.style.display = 'none';
       }
     } else {
+      setModuleMenuOpen(false);
       attached.parts.body.style.display = attached.origBodyDisplay;
       if (attached.parts.footer) {
         attached.parts.footer.style.display = attached.origFooterDisplay;
@@ -145,7 +154,31 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
     return () => controller.abort();
   }, [attached, ctx]);
 
+  const moduleMenuItems = useMemo<readonly MenuEntry[]>(() => {
+    const entries: MenuEntry[] = [
+      { id: 'all', label: t('feedback.moduleAll') },
+    ];
+    for (const cat of MODULE_CATEGORIES) {
+      const items = MODULE_CATALOG.filter((m) => m.category === cat);
+      if (items.length === 0) continue;
+      entries.push({ type: 'separator', id: `sep-${cat}` });
+      entries.push({ type: 'label', id: `lbl-${cat}`, text: t(`settings.categories.${cat}`) });
+      for (const mod of items) {
+        entries.push({
+          id: mod.id,
+          label: `${t(`settings.modules.${mod.id}.name`)} (${mod.id})`,
+        });
+      }
+    }
+    return entries;
+  }, [t]);
+
   if (!attached) return null;
+
+  const selectedModuleLabel =
+    moduleId === 'all'
+      ? t('feedback.moduleAll')
+      : `${t(`settings.modules.${moduleId}.name`)} (${moduleId})`;
 
   const handleTargetChange = (next: FeedbackTarget) => {
     if (next === 'bdsh' && target === 'official') {
@@ -155,11 +188,10 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
         setDetails(official.details);
       }
     }
-    setNotice(null);
     setTarget(next);
   };
 
-  const buildCurrentDraft = async () => {
+  const handleSubmit = async () => {
     let status = statusCache;
     if (!status && includeDiagnostics) {
       try {
@@ -169,7 +201,7 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
         // Proceed without live host snapshot if RPC is unavailable
       }
     }
-    return buildFeedbackDraft({
+    const draft = buildFeedbackDraft({
       kind,
       moduleId,
       officialCategory,
@@ -178,23 +210,10 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
       includeDiagnostics,
       status,
     });
-  };
-
-  const handleSubmit = async () => {
-    const draft = await buildCurrentDraft();
     const opened = openGitHubIssue(draft.url);
-    if (opened) {
-      setNotice(draft.truncated ? t('feedback.openedTruncated') : t('feedback.opened'));
-    } else {
+    if (!opened) {
       await copyMarkdownToClipboard(draft.body);
-      setNotice(t('feedback.popupBlocked'));
     }
-  };
-
-  const handleCopy = async () => {
-    const draft = await buildCurrentDraft();
-    const ok = await copyMarkdownToClipboard(draft.body);
-    setNotice(ok ? t('feedback.copied') : t('feedback.copyFailed'));
   };
 
   const targetOptions = [
@@ -234,22 +253,34 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
             </div>
 
             <div className="bdsh-field-row">
-              <label className="bdsh-field-label" htmlFor="bdsh-official-module">
-                {t('feedback.moduleLabel')}
-              </label>
-              <select
-                id="bdsh-official-module"
-                className="bdsh-select"
-                value={moduleId}
-                onChange={(e) => setModuleId(e.target.value as ModuleId | 'all')}
-              >
-                <option value="all">{t('feedback.moduleAll')}</option>
-                {MODULE_CATALOG.map((mod) => (
-                  <option key={mod.id} value={mod.id}>
-                    {t(`settings.modules.${mod.id}.name`)} ({mod.id})
-                  </option>
-                ))}
-              </select>
+              <span className="bdsh-field-label">{t('feedback.moduleLabel')}</span>
+              <Menu
+                open={moduleMenuOpen}
+                onClose={() => setModuleMenuOpen(false)}
+                items={moduleMenuItems}
+                selectedId={moduleId}
+                onSelect={(id) => {
+                  setModuleId(id as ModuleId | 'all');
+                  setModuleMenuOpen(false);
+                }}
+                portal
+                dense
+                minWidthFromAnchor
+                className="bdsh-module-menu-anchor"
+                listClassName="bdsh-module-menu-list"
+                anchor={
+                  <button
+                    type="button"
+                    className="bdsh-menu-trigger"
+                    aria-haspopup="menu"
+                    aria-expanded={moduleMenuOpen}
+                    onClick={() => setModuleMenuOpen((prev) => !prev)}
+                  >
+                    <span className="bdsh-menu-trigger-label">{selectedModuleLabel}</span>
+                    <IconChevronDownOutlineRegular size={14} aria-hidden="true" />
+                  </button>
+                }
+              />
             </div>
 
             <Input
@@ -266,14 +297,12 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
               onChange={(e) => setDetails(e.target.value)}
             />
 
-            <label className="bdsh-checkbox-row">
-              <input
-                type="checkbox"
-                checked={includeDiagnostics}
-                onChange={(e) => setIncludeDiagnostics(e.target.checked)}
-              />
-              <span>{t('feedback.includeDiagnostics')}</span>
-            </label>
+            <Checkbox
+              checked={includeDiagnostics}
+              onChange={setIncludeDiagnostics}
+              label={t('feedback.includeDiagnostics')}
+              className="bdsh-diagnostics-check"
+            />
 
             <Button
               variant="primary"
@@ -282,13 +311,6 @@ export function OfficialFeedbackBridge({ ctx, t }: OfficialFeedbackBridgeProps) 
             >
               {t('feedback.submitToGitHub')}
             </Button>
-
-            <div className="bdsh-modal-footer-meta">
-              <span className="bdsh-modal-hint">{notice ?? t('feedback.prefillHint')}</span>
-              <button type="button" className="bdsh-link-btn" onClick={() => void handleCopy()}>
-                {t('feedback.copyMarkdown')}
-              </button>
-            </div>
           </div>,
           attached.panelHost,
         )}
