@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Éditeur d'instructions Agent",
+    "description": "Modifiez les fichiers AGENTS.md et CLAUDE.md injectés dans DeepSeek Harness depuis Paramètres → Général, avec bascule global/espace de travail, aperçu Markdown en direct, suivi du budget 64 Ko et écriture atomique",
+    "detail": "docs/DETAIL.md"
+  },
+  "row": {
+    "title": "Instructions d'agent",
+    "description": "Modifiez les instructions globales et d'espace de travail injectées dans les conversations",
+    "editButton": "Modifier les instructions",
+    "globalNotCreated": "{path} (non créé)",
+    "workspaceCount": "+{count} fichiers d'instructions de projet"
+  },
+  "modal": {
+    "title": "Modifier les instructions d'agent"
+  },
+  "targets": {
+    "selectLabel": "Sélectionner un fichier d'instructions",
+    "candidateLabel": "Candidats de l'espace de travail",
+    "globalGroup": "Instructions globales (toutes les sessions)",
+    "workspaceGroup": "Instructions d'espace de travail (par projet)",
+    "primaryGlobal": "Global principal",
+    "sharedGlobal": "Global partagé",
+    "projectBase": "Base du projet",
+    "localOverlay": "Surcharge locale"
+  },
+  "editor": {
+    "ariaLabel": "Éditeur d'instructions AGENTS.md",
+    "placeholder": "Rédigez des instructions Markdown pour les agents DeepSeek Harness…",
+    "emptyPreview": "Rien à prévisualiser. Saisissez du Markdown pour voir l'aperçu en direct.",
+    "stats": "{bytes} · {lines} lignes",
+    "mode": {
+      "label": "Mode d'affichage",
+      "edit": "Édition",
+      "split": "Scindé",
+      "preview": "Aperçu"
+    }
+  },
+  "status": {
+    "loading": "Chargement…",
+    "notCreated": "Non créé",
+    "newFile": "Nouveau fichier",
+    "unsaved": "Modifications non enregistrées",
+    "synced": "Synchronisé",
+    "deduped": "Identique à {winner} (dédupliqué par DSH)"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "createAndSave": "Créer et enregistrer",
+    "saving": "Enregistrement…",
+    "discard": "Annuler les modifications",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "template": "Modèle",
+    "insertTemplate": "Insérer un modèle de départ",
+    "copyPath": "Copier le chemin complet",
+    "reload": "Recharger depuis le disque",
+    "reloadDisk": "Charger la version disque",
+    "forceSave": "Écraser quand même",
+    "delete": "Supprimer le fichier"
+  },
+  "confirm": {
+    "unsavedTitle": "Ignorer les modifications non enregistrées ?",
+    "unsavedDesc": "Vos modifications n'ont pas encore été enregistrées et seront perdues si vous continuez.",
+    "discardConfirm": "Ignorer les modifications",
+    "deleteTitle": "Supprimer le fichier d'instructions",
+    "deleteDesc": "Supprimer {path} du disque ? Les prochaines sessions n'injecteront plus ce fichier.",
+    "deleteAcknowledge": "Je confirme la suppression définitive de ce fichier"
+  },
+  "toast": {
+    "saved": "Fichier d'instructions enregistré",
+    "created": "Fichier créé et enregistré",
+    "deleted": "Fichier supprimé",
+    "pathCopied": "Chemin copié"
+  },
+  "warnings": {
+    "overBudget": "Le contenu dépasse la limite par défaut de DSH ({limit}) ; les octets en trop seront tronqués lors de l'injection."
+  },
+  "errors": {
+    "loadOverview": "Impossible de charger l'aperçu des instructions.",
+    "loadDocument": "Impossible de charger le fichier sélectionné.",
+    "save": "Échec de l'enregistrement du fichier d'instructions.",
+    "delete": "Échec de la suppression du fichier d'instructions.",
+    "conflict": "Le fichier a été modifié sur disque entre-temps. Rechargez-le ou écrasez-le."
+  }
+}

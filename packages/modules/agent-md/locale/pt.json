@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Editor de instruções Agent",
+    "description": "Edite os arquivos AGENTS.md e CLAUDE.md injetados no DeepSeek Harness direto em Configurações → Geral, com alternância global/workspace, pré-visualização Markdown ao vivo, orçamento de 64 KB e gravação atômica",
+    "detail": "docs/DETAIL.md"
+  },
+  "row": {
+    "title": "Instruções do agente",
+    "description": "Edite arquivos de instruções globais e de workspace injetados nas conversas",
+    "editButton": "Editar instruções",
+    "globalNotCreated": "{path} (não criado)",
+    "workspaceCount": "+{count} arquivos de instruções de workspace"
+  },
+  "modal": {
+    "title": "Editar instruções do agente"
+  },
+  "targets": {
+    "selectLabel": "Selecionar arquivo de instruções",
+    "candidateLabel": "Candidatos do workspace",
+    "globalGroup": "Instruções globais (todas as sessões)",
+    "workspaceGroup": "Instruções do workspace (por projeto)",
+    "primaryGlobal": "Global principal",
+    "sharedGlobal": "Global compartilhado",
+    "projectBase": "Base do projeto",
+    "localOverlay": "Sobreposição local"
+  },
+  "editor": {
+    "ariaLabel": "Editor de instruções AGENTS.md",
+    "placeholder": "Escreva instruções em Markdown para os agentes do DeepSeek Harness…",
+    "emptyPreview": "Nada para pré-visualizar ainda. Escreva Markdown para ver a pré-visualização ao vivo.",
+    "stats": "{bytes} · {lines} linhas",
+    "mode": {
+      "label": "Modo de visualização",
+      "edit": "Editar",
+      "split": "Dividido",
+      "preview": "Prévia"
+    }
+  },
+  "status": {
+    "loading": "Carregando…",
+    "notCreated": "Não criado",
+    "newFile": "Novo arquivo",
+    "unsaved": "Alterações não salvas",
+    "synced": "Sincronizado",
+    "deduped": "Igual a {winner} (deduplicado pelo DSH)"
+  },
+  "actions": {
+    "save": "Salvar",
+    "createAndSave": "Criar e salvar",
+    "saving": "Salvando…",
+    "discard": "Reverter",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "template": "Modelo",
+    "insertTemplate": "Inserir modelo inicial",
+    "copyPath": "Copiar caminho completo",
+    "reload": "Recarregar do disco",
+    "reloadDisk": "Carregar versão do disco",
+    "forceSave": "Sobrescrever mesmo assim",
+    "delete": "Excluir arquivo"
+  },
+  "confirm": {
+    "unsavedTitle": "Descartar alterações não salvas?",
+    "unsavedDesc": "Suas edições neste arquivo ainda não foram salvas e serão perdidas se continuar.",
+    "discardConfirm": "Descartar alterações",
+    "deleteTitle": "Excluir arquivo de instruções",
+    "deleteDesc": "Remover {path} do disco? Sessões futuras não injetarão mais este arquivo.",
+    "deleteAcknowledge": "Entendo que isso remove permanentemente o arquivo"
+  },
+  "toast": {
+    "saved": "Arquivo de instruções salvo",
+    "created": "Arquivo criado e salvo",
+    "deleted": "Arquivo excluído",
+    "pathCopied": "Caminho copiado"
+  },
+  "warnings": {
+    "overBudget": "O conteúdo excede o limite padrão do DSH ({limit}); bytes excedentes serão truncados na injeção."
+  },
+  "errors": {
+    "loadOverview": "Não foi possível carregar o resumo de instruções.",
+    "loadDocument": "Não foi possível carregar o arquivo selecionado.",
+    "save": "Falha ao salvar o arquivo de instruções.",
+    "delete": "Falha ao excluir o arquivo de instruções.",
+    "conflict": "Este arquivo foi alterado externamente no disco. Recarregue ou sobrescreva."
+  }
+}

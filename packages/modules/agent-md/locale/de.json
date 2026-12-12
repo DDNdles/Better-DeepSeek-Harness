@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Agent-Anweisungseditor",
+    "description": "Eingebundene AGENTS.md- und CLAUDE.md-Dateien direkt in Einstellungen → Allgemein bearbeiten – mit Global-/Workspace-Wechsel, Live-Markdown-Vorschau, 64-KB-Budgetanzeige und atomarem Speichern",
+    "detail": "docs/DETAIL.md"
+  },
+  "row": {
+    "title": "Agent-Anweisungen",
+    "description": "Globale und projektbezogene Anweisungsdateien bearbeiten, die in Gespräche injiziert werden",
+    "editButton": "Anweisungen bearbeiten",
+    "globalNotCreated": "{path} (nicht erstellt)",
+    "workspaceCount": "+{count} Workspace-Anweisungsdateien"
+  },
+  "modal": {
+    "title": "Agent-Anweisungen bearbeiten"
+  },
+  "targets": {
+    "selectLabel": "Anweisungsdatei auswählen",
+    "candidateLabel": "Workspace-Anweisungskandidaten",
+    "globalGroup": "Globale Anweisungen (alle Sitzungen)",
+    "workspaceGroup": "Workspace-Anweisungen (pro Projekt)",
+    "primaryGlobal": "Primär global",
+    "sharedGlobal": "Geteilt global",
+    "projectBase": "Projektbasis",
+    "localOverlay": "Lokale Überschreibung"
+  },
+  "editor": {
+    "ariaLabel": "AGENTS.md-Anweisungseditor",
+    "placeholder": "Markdown-Anweisungen für DeepSeek-Harness-Agenten schreiben…",
+    "emptyPreview": "Noch keine Vorschau. Geben Sie Markdown ein, um eine Live-Vorschau anzuzeigen.",
+    "stats": "{bytes} · {lines} Zeilen",
+    "mode": {
+      "label": "Ansichtsmodus",
+      "edit": "Bearbeiten",
+      "split": "Geteilt",
+      "preview": "Vorschau"
+    }
+  },
+  "status": {
+    "loading": "Laden…",
+    "notCreated": "Nicht erstellt",
+    "newFile": "Neue Datei",
+    "unsaved": "Ungespeicherte Änderungen",
+    "synced": "Synchronisiert",
+    "deduped": "Identisch mit {winner} (von DSH dedupliziert)"
+  },
+  "actions": {
+    "save": "Speichern",
+    "createAndSave": "Erstellen & Speichern",
+    "saving": "Speichert…",
+    "discard": "Zurücksetzen",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "template": "Vorlage",
+    "insertTemplate": "Startvorlage einfügen",
+    "copyPath": "Vollständigen Pfad kopieren",
+    "reload": "Von Festplatte neu laden",
+    "reloadDisk": "Dateiversion laden",
+    "forceSave": "Trotzdem überschreiben",
+    "delete": "Datei löschen"
+  },
+  "confirm": {
+    "unsavedTitle": "Ungespeicherte Änderungen verwerfen?",
+    "unsavedDesc": "Ihre Änderungen wurden noch nicht gespeichert. Beim Fortfahren gehen sie verloren.",
+    "discardConfirm": "Änderungen verwerfen",
+    "deleteTitle": "Anweisungsdatei löschen",
+    "deleteDesc": "{path} von der Festplatte entfernen? Künftige Sitzungen laden diese Datei nicht mehr.",
+    "deleteAcknowledge": "Ich bestätige das dauerhafte Löschen dieser Datei"
+  },
+  "toast": {
+    "saved": "Anweisungsdatei gespeichert",
+    "created": "Anweisungsdatei erstellt und gespeichert",
+    "deleted": "Anweisungsdatei gelöscht",
+    "pathCopied": "Dateipfad kopiert"
+  },
+  "warnings": {
+    "overBudget": "Der Inhalt überschreitet das DSH-Standardlimit ({limit}); überzählige Bytes werden beim Injizieren gekürzt."
+  },
+  "errors": {
+    "loadOverview": "Übersicht der Anweisungsdateien konnte nicht geladen werden.",
+    "loadDocument": "Ausgewählte Anweisungsdatei konnte nicht geladen werden.",
+    "save": "Speichern der Anweisungsdatei fehlgeschlagen.",
+    "delete": "Löschen der Anweisungsdatei fehlgeschlagen.",
+    "conflict": "Die Datei wurde extern geändert. Laden Sie sie neu oder überschreiben Sie sie."
+  }
+}

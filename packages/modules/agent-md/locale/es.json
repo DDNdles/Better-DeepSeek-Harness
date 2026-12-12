@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Editor de instrucciones Agent",
+    "description": "Edita los archivos AGENTS.md y CLAUDE.md inyectados en DeepSeek Harness desde Ajustes → General, con cambio global/workspace, vista previa Markdown en vivo, control de presupuesto de 64 KB y escritura atómica",
+    "detail": "docs/DETAIL.md"
+  },
+  "row": {
+    "title": "Instrucciones del agente",
+    "description": "Edita los archivos de instrucciones globales y de espacio de trabajo inyectados en las conversaciones",
+    "editButton": "Editar instrucciones",
+    "globalNotCreated": "{path} (no creado)",
+    "workspaceCount": "+{count} archivos de instrucciones de workspace"
+  },
+  "modal": {
+    "title": "Editar instrucciones del agente"
+  },
+  "targets": {
+    "selectLabel": "Seleccionar archivo de instrucciones",
+    "candidateLabel": "Candidatos del espacio de trabajo",
+    "globalGroup": "Instrucciones globales (todas las sesiones)",
+    "workspaceGroup": "Instrucciones del espacio de trabajo (por proyecto)",
+    "primaryGlobal": "Global principal",
+    "sharedGlobal": "Global compartido",
+    "projectBase": "Base del proyecto",
+    "localOverlay": "Superposición local"
+  },
+  "editor": {
+    "ariaLabel": "Editor de instrucciones AGENTS.md",
+    "placeholder": "Escribe instrucciones Markdown para los agentes de DeepSeek Harness…",
+    "emptyPreview": "Sin contenido para previsualizar. Escribe Markdown para ver la vista previa en vivo.",
+    "stats": "{bytes} · {lines} líneas",
+    "mode": {
+      "label": "Modo de vista",
+      "edit": "Editar",
+      "split": "Dividido",
+      "preview": "Vista previa"
+    }
+  },
+  "status": {
+    "loading": "Cargando…",
+    "notCreated": "No creado",
+    "newFile": "Archivo nuevo",
+    "unsaved": "Cambios sin guardar",
+    "synced": "Sincronizado",
+    "deduped": "Igual que {winner} (deduplicado por DSH)"
+  },
+  "actions": {
+    "save": "Guardar",
+    "createAndSave": "Crear y guardar",
+    "saving": "Guardando…",
+    "discard": "Revertir",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "template": "Plantilla",
+    "insertTemplate": "Insertar plantilla inicial",
+    "copyPath": "Copiar ruta completa",
+    "reload": "Recargar desde disco",
+    "reloadDisk": "Cargar versión del disco",
+    "forceSave": "Sobrescribir de todos modos",
+    "delete": "Eliminar archivo"
+  },
+  "confirm": {
+    "unsavedTitle": "¿Descartar cambios sin guardar?",
+    "unsavedDesc": "Tus cambios en este archivo aún no se han guardado. Si continúas, se perderán.",
+    "discardConfirm": "Descartar cambios",
+    "deleteTitle": "Eliminar archivo de instrucciones",
+    "deleteDesc": "¿Eliminar {path} del disco? Las futuras sesiones dejarán de inyectar este archivo.",
+    "deleteAcknowledge": "Entiendo que esto elimina permanentemente el archivo"
+  },
+  "toast": {
+    "saved": "Archivo de instrucciones guardado",
+    "created": "Archivo creado y guardado",
+    "deleted": "Archivo de instrucciones eliminado",
+    "pathCopied": "Ruta copiada"
+  },
+  "warnings": {
+    "overBudget": "El contenido supera el límite predeterminado de DSH ({limit}); los bytes excedentes se truncarán al inyectarse."
+  },
+  "errors": {
+    "loadOverview": "No se pudo cargar el resumen de instrucciones.",
+    "loadDocument": "No se pudo cargar el archivo seleccionado.",
+    "save": "Error al guardar el archivo de instrucciones.",
+    "delete": "Error al eliminar el archivo de instrucciones.",
+    "conflict": "El archivo se modificó en disco externamente. Recárgalo o sobrescríbelo."
+  }
+}

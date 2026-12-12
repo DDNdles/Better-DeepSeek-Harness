@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Agent 指令编辑器",
+    "description": "在「设置 → 通用」中直接编辑注入到 DeepSeek Harness 对话的 AGENTS.md / CLAUDE.md 指令文件，支持全局与工作区切换、实时 Markdown 预览、64 KB 字节预算监测与原子写入",
+    "detail": "docs/DETAIL.zh.md"
+  },
+  "row": {
+    "title": "Agent 指令",
+    "description": "编辑注入到对话上下文的全局与工作区指令文件",
+    "editButton": "编辑指令",
+    "globalNotCreated": "{path}（未创建）",
+    "workspaceCount": "另有 {count} 个工作区指令文件"
+  },
+  "modal": {
+    "title": "编辑 Agent 指令"
+  },
+  "targets": {
+    "selectLabel": "选择指令文件",
+    "candidateLabel": "工作区指令候选文件",
+    "globalGroup": "全局指令（对所有会话生效）",
+    "workspaceGroup": "工作区指令（按项目目录生效）",
+    "primaryGlobal": "主全局",
+    "sharedGlobal": "共享全局",
+    "projectBase": "项目基础",
+    "localOverlay": "本地覆盖"
+  },
+  "editor": {
+    "ariaLabel": "AGENTS.md 指令内容编辑器",
+    "placeholder": "在此编写 Markdown 格式的 Agent 指令…\n\n支持全局偏好、项目规范、常用命令与安全约束。",
+    "emptyPreview": "当前内容为空，输入 Markdown 指令后可在此实时预览。",
+    "stats": "{bytes} · {lines} 行",
+    "mode": {
+      "label": "编辑视图模式",
+      "edit": "编辑",
+      "split": "分栏",
+      "preview": "预览"
+    }
+  },
+  "status": {
+    "loading": "加载中…",
+    "notCreated": "未创建",
+    "newFile": "新建文件",
+    "unsaved": "未保存更改",
+    "synced": "已同步",
+    "deduped": "与 {winner} 内容相同（DSH 将自动去重）"
+  },
+  "actions": {
+    "save": "保存",
+    "createAndSave": "创建并保存",
+    "saving": "保存中…",
+    "discard": "还原更改",
+    "close": "关闭",
+    "cancel": "取消",
+    "template": "模板",
+    "insertTemplate": "插入推荐模板",
+    "copyPath": "复制绝对路径",
+    "reload": "从磁盘重新加载",
+    "reloadDisk": "加载磁盘版本",
+    "forceSave": "强制覆盖保存",
+    "delete": "删除文件"
+  },
+  "confirm": {
+    "unsavedTitle": "放弃未保存的修改？",
+    "unsavedDesc": "当前编辑的指令内容尚未保存，继续操作将丢弃这些更改。",
+    "discardConfirm": "放弃更改",
+    "deleteTitle": "删除指令文件",
+    "deleteDesc": "确定要从磁盘删除 {path} 吗？删除后后续会话将不再注入该文件。",
+    "deleteAcknowledge": "我确认永久删除此指令文件"
+  },
+  "toast": {
+    "saved": "已保存指令文件",
+    "created": "已创建并保存指令文件",
+    "deleted": "已删除指令文件",
+    "pathCopied": "已复制文件路径"
+  },
+  "warnings": {
+    "overBudget": "当前内容已超过 DSH 单链默认字节上限（{limit}），超出部分在注入时将被截断。"
+  },
+  "errors": {
+    "loadOverview": "无法读取指令文件概览。",
+    "loadDocument": "无法读取该指令文件内容。",
+    "save": "保存指令文件失败。",
+    "delete": "删除指令文件失败。",
+    "conflict": "检测到该文件在你打开后已被外部修改，请选择重新加载或强制覆盖。"
+  }
+}

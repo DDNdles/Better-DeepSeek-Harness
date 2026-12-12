@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Agent Instructions Editor",
+    "description": "Edit injected AGENTS.md / CLAUDE.md instruction files directly inside Settings → General, with global & workspace switching, live Markdown preview, 64 KB byte-budget tracking, and atomic writes",
+    "detail": "docs/DETAIL.md"
+  },
+  "row": {
+    "title": "Agent instructions",
+    "description": "Edit global and workspace instruction files injected into conversations",
+    "editButton": "Edit instructions",
+    "globalNotCreated": "{path} (not created)",
+    "workspaceCount": "+{count} workspace instruction files"
+  },
+  "modal": {
+    "title": "Edit Agent Instructions"
+  },
+  "targets": {
+    "selectLabel": "Select instruction file",
+    "candidateLabel": "Workspace instruction candidates",
+    "globalGroup": "Global instructions (all sessions)",
+    "workspaceGroup": "Workspace instructions (per project)",
+    "primaryGlobal": "Primary global",
+    "sharedGlobal": "Shared global",
+    "projectBase": "Project base",
+    "localOverlay": "Local overlay"
+  },
+  "editor": {
+    "ariaLabel": "AGENTS.md instruction editor",
+    "placeholder": "Write Markdown instructions for DeepSeek Harness agents…\n\nInclude communication preferences, repository conventions, commands, and constraints.",
+    "emptyPreview": "Nothing to preview yet. Write Markdown instructions to see a live preview here.",
+    "stats": "{bytes} · {lines} lines",
+    "mode": {
+      "label": "Editor view mode",
+      "edit": "Edit",
+      "split": "Split",
+      "preview": "Preview"
+    }
+  },
+  "status": {
+    "loading": "Loading…",
+    "notCreated": "Not created",
+    "newFile": "New file",
+    "unsaved": "Unsaved changes",
+    "synced": "Synced",
+    "deduped": "Matches {winner} (deduplicated by DSH)"
+  },
+  "actions": {
+    "save": "Save",
+    "createAndSave": "Create & Save",
+    "saving": "Saving…",
+    "discard": "Revert",
+    "close": "Close",
+    "cancel": "Cancel",
+    "template": "Template",
+    "insertTemplate": "Insert starter template",
+    "copyPath": "Copy full path",
+    "reload": "Reload from disk",
+    "reloadDisk": "Load disk version",
+    "forceSave": "Overwrite anyway",
+    "delete": "Delete file"
+  },
+  "confirm": {
+    "unsavedTitle": "Discard unsaved changes?",
+    "unsavedDesc": "Your edits to this instruction file have not been saved yet. Continuing will discard them.",
+    "discardConfirm": "Discard changes",
+    "deleteTitle": "Delete instruction file",
+    "deleteDesc": "Remove {path} from disk? Future sessions will no longer inject this file.",
+    "deleteAcknowledge": "I understand this permanently removes the instruction file"
+  },
+  "toast": {
+    "saved": "Instruction file saved",
+    "created": "Instruction file created and saved",
+    "deleted": "Instruction file deleted",
+    "pathCopied": "File path copied"
+  },
+  "warnings": {
+    "overBudget": "Content exceeds DSH's default per-chain byte cap ({limit}); trailing bytes will be truncated during injection."
+  },
+  "errors": {
+    "loadOverview": "Could not load instruction files overview.",
+    "loadDocument": "Could not load the selected instruction file.",
+    "save": "Failed to save instruction file.",
+    "delete": "Failed to delete instruction file.",
+    "conflict": "This file was modified on disk after you opened it. Reload the disk version or overwrite it."
+  }
+}
