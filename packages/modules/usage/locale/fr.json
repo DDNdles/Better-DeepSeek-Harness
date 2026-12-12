@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Utilisation des Tokens",
+    "description": "Panneau latéral local dédié à DeepSeek Harness : aujourd'hui / 7J / 30J / total, ventilation par modèle, rafraîchissement des tarifs LiteLLM, graphique en dégradé, anneau par modèle et TPS / TTFT",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": {
+    "nav": "Utilisation"
+  },
+  "page": {
+    "title": "Utilisation des Tokens",
+    "subtitle": "Journaux locaux DeepSeek Harness uniquement (ne lit jamais vos prompts), tarifs LiteLLM en direct et indexation incrémentale"
+  },
+  "periods": {
+    "ariaLabel": "Période",
+    "day": "Aujourd'hui",
+    "week": "7 jours",
+    "month": "30 jours",
+    "total": "Total"
+  },
+  "granularity": {
+    "hour": "Par heure",
+    "day": "Par jour",
+    "week": "Par semaine"
+  },
+  "controls": {
+    "currency": "Devise",
+    "refresh": "Actualiser",
+    "refreshing": "Actualisation…",
+    "exactNum": "Exact",
+    "compactNum": "Compact"
+  },
+  "pricing": {
+    "refreshing": "Mise à jour tarifs…",
+    "upstream": "Tarifs à jour",
+    "cached": "Tarifs en cache",
+    "stale": "Cache hors ligne",
+    "seed": "Tarifs de base",
+    "cardTitle": "Source des tarifs (TokenTracker / LiteLLM)",
+    "sourceLabel": "Source",
+    "modelsLabel": "Modèles",
+    "updatedLabel": "Dernière synchro",
+    "latencyLabel": "Latence",
+    "statusLabel": "Statut",
+    "matchLabel": "Règle",
+    "offPeakNote": "Tarif horaire DeepSeek : {offPeak} heures creuses (-50 %) / {peak} pleines",
+    "freeTag": "Gratuit",
+    "unpricedTag": "Non tarifé",
+    "offPeakTag": "Heures creuses"
+  },
+  "chart": {
+    "trendTitle": "Tendance des Tokens",
+    "costTrendTitle": "Tendance des Coûts",
+    "donutTitle": "Répartition par Modèle",
+    "metricSwitch": "Métrique",
+    "styleSwitch": "Style",
+    "tokens": "Tokens",
+    "cost": "Coût",
+    "area": "Courbe",
+    "bar": "Barres",
+    "others": "Autres",
+    "modelsCount": "{count} modèles",
+    "empty": "Aucune utilisation DSH sur cette période"
+  },
+  "heatmap": {
+    "title": "Carte thermique d'activité",
+    "subtitle": "Activité quotidienne de tokens sur 12 mois",
+    "months": "Jan,Fév,Mar,Avr,Mai,Juin,Juil,Août,Sep,Oct,Nov,Déc",
+    "weekdays": "Lun,Mer,Ven",
+    "noActivity": "Aucune activité",
+    "activeDays": "{count} jours actifs",
+    "currentStreak": "Série {count}j",
+    "longestStreak": "Record {count}j",
+    "peakDay": "Pic {date} ({tokens})",
+    "less": "Moins",
+    "more": "Plus"
+  },
+  "perf": {
+    "sectionLabel": "Performance et cache",
+    "tpsLabel": "Débit moyen (TPS)",
+    "tpsDetailTitle": "Détails du débit (TPS)",
+    "decodeSub": "Décodage {speed} tok/s · {count} mesures",
+    "samplesOnly": "{count} mesures",
+    "ttftLabel": "Premier token (TTFT)",
+    "ttftDetailTitle": "Détails du premier token (TTFT)",
+    "noSamples": "Aucune mesure streaming",
+    "trendTitle": "Tendance",
+    "byModelTitle": "Par modèle",
+    "scopeSwitch": "Définition",
+    "scopeEndToEnd": "Bout en bout",
+    "scopeDecode": "Décodage seul",
+    "scopeMeanReq": "Moy. requête",
+    "scopeP50": "Médiane P50",
+    "scopeMean": "Moyenne",
+    "scopeRange": "Min ~ Max",
+    "hintEndToEnd": "Sortie totale ÷ durée totale",
+    "hintDecode": "Hors attente TTFT",
+    "hintP50": "50 % plus rapides",
+    "hintTail": "Latence de queue",
+    "hintRange": "Plus rapide au plus lent",
+    "colSamples": "Mesures"
+  },
+  "tokens": {
+    "input": "Entrée",
+    "cacheRead": "Cache lu",
+    "output": "Sortie",
+    "reasoning": "Raisonnement",
+    "cacheHitRate": "Taux de cache",
+    "cacheShort": "Cache",
+    "reasonShort": "Raison."
+  },
+  "table": {
+    "title": "Détail par Modèle et Performance",
+    "subtitle": "Triez par colonne, survolez un modèle pour ses tarifs ou cliquez une ligne pour la mettre en évidence",
+    "clearFilter": "Effacer",
+    "empty": "Aucun appel modèle sur cette période",
+    "colModel": "Modèle",
+    "colTokens": "Total Tokens",
+    "colInputCache": "Entrée / Cache",
+    "colOutput": "Sortie / Raison.",
+    "colCost": "Coût Est.",
+    "colReqs": "Requêtes"
+  },
+  "common": {
+    "requestsCount": "{count} req.",
+    "sessionsCount": "{count} sessions",
+    "close": "Fermer"
+  },
+  "footer": {
+    "summary": "{files} fichiers DSH ({cached} en cache) · {ms}ms",
+    "pricing": "Tarifs : {source} ({models} modèles)"
+  }
+}

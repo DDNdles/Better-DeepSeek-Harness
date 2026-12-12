@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Token Usage",
+    "description": "Local-first DeepSeek Harness token usage sidebar: today / 7D / 30D / all-time totals, per-model breakdown, live upstream LiteLLM price refresh, gradient area chart, model share donut ring, and TPS / TTFT metrics",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": {
+    "nav": "Usage"
+  },
+  "page": {
+    "title": "Token Usage",
+    "subtitle": "DeepSeek Harness local session logs only (never reads prompts), paired with live upstream LiteLLM pricing and incremental indexing"
+  },
+  "periods": {
+    "ariaLabel": "Time range",
+    "day": "Today",
+    "week": "7 Days",
+    "month": "30 Days",
+    "total": "All Time"
+  },
+  "granularity": {
+    "hour": "Hourly",
+    "day": "Daily",
+    "week": "Weekly"
+  },
+  "controls": {
+    "currency": "Currency",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "exactNum": "Exact",
+    "compactNum": "Compact"
+  },
+  "pricing": {
+    "refreshing": "Updating prices…",
+    "upstream": "Live pricing",
+    "cached": "Cached pricing",
+    "stale": "Offline cache",
+    "seed": "Bundled seed",
+    "cardTitle": "Upstream Pricing (TokenTracker / LiteLLM)",
+    "sourceLabel": "Source",
+    "modelsLabel": "Catalog models",
+    "updatedLabel": "Last synced",
+    "latencyLabel": "Fetch latency",
+    "statusLabel": "Status",
+    "matchLabel": "Matcher",
+    "offPeakNote": "DeepSeek time-of-use: {offPeak} off-peak (50% off) / {peak} peak",
+    "freeTag": "Free",
+    "unpricedTag": "Unpriced",
+    "offPeakTag": "Off-peak"
+  },
+  "chart": {
+    "trendTitle": "Token Usage Trend",
+    "costTrendTitle": "Estimated Cost Trend",
+    "donutTitle": "Model Share",
+    "metricSwitch": "Metric",
+    "styleSwitch": "Chart style",
+    "tokens": "Tokens",
+    "cost": "Cost",
+    "area": "Line",
+    "bar": "Bar",
+    "others": "Others",
+    "modelsCount": "{count} models",
+    "empty": "No DSH usage recorded in this period"
+  },
+  "heatmap": {
+    "title": "Activity Heatmap",
+    "subtitle": "Daily token activity over the past year",
+    "months": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
+    "weekdays": "Mon,Wed,Fri",
+    "noActivity": "No activity recorded",
+    "activeDays": "{count} active days",
+    "currentStreak": "{count}d streak",
+    "longestStreak": "Best {count}d",
+    "peakDay": "Peak {date} ({tokens})",
+    "less": "Less",
+    "more": "More"
+  },
+  "perf": {
+    "sectionLabel": "Performance & cache telemetry",
+    "tpsLabel": "Avg Throughput (TPS)",
+    "tpsDetailTitle": "Throughput (TPS) Breakdown",
+    "decodeSub": "Decode {speed} tok/s · {count} samples",
+    "samplesOnly": "{count} samples",
+    "ttftLabel": "Avg First Token (TTFT)",
+    "ttftDetailTitle": "First Token Latency (TTFT) Breakdown",
+    "noSamples": "No streaming timing samples yet",
+    "trendTitle": "Trend Over Time",
+    "byModelTitle": "Per-Model Breakdown",
+    "scopeSwitch": "Definition",
+    "scopeEndToEnd": "End-to-End",
+    "scopeDecode": "Decode-only",
+    "scopeMeanReq": "Req Mean",
+    "scopeP50": "Median P50",
+    "scopeMean": "Mean",
+    "scopeRange": "Min ~ Max",
+    "hintEndToEnd": "Total output ÷ total time",
+    "hintDecode": "Excludes TTFT wait",
+    "hintP50": "50% of requests faster",
+    "hintTail": "Tail latency quantiles",
+    "hintRange": "Fastest to slowest",
+    "colSamples": "Samples"
+  },
+  "tokens": {
+    "input": "Input",
+    "cacheRead": "Cache Read",
+    "output": "Output",
+    "reasoning": "Reasoning",
+    "cacheHitRate": "Cache Hit Rate",
+    "cacheShort": "Hit",
+    "reasonShort": "Think"
+  },
+  "table": {
+    "title": "Model Breakdown & Performance",
+    "subtitle": "Click column headers to sort, hover a model name for per-MTok rates, or click a row to highlight it in the ring chart",
+    "clearFilter": "Clear highlight",
+    "empty": "No model calls recorded in this time window",
+    "colModel": "Model",
+    "colTokens": "Total Tokens",
+    "colInputCache": "Input / Cache",
+    "colOutput": "Output / Think",
+    "colCost": "Est. Cost",
+    "colReqs": "Requests"
+  },
+  "common": {
+    "requestsCount": "{count} reqs",
+    "sessionsCount": "{count} sessions",
+    "close": "Close"
+  },
+  "footer": {
+    "summary": "Indexed {files} DSH session logs ({cached} cached) · {ms}ms",
+    "pricing": "Pricing: {source} ({models} models)"
+  }
+}
