@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Notificações de tarefas",
+    "description": "Plugin leve de notificações na área de trabalho para DeepSeek Harness: envia um alerta nativo do sistema (Windows / macOS / Linux) ao concluir uma tarefa principal",
+    "detail": "docs/DETAIL.md"
+  }
+}

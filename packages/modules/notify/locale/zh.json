@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "任务完成通知",
+    "description": "面向 DeepSeek Harness 的轻量级任务完成桌面通知插件：主会话回复完成时自动发送系统原生桌面通知（支持 Windows / macOS / Linux）",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

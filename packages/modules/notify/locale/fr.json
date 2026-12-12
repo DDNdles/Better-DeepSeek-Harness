@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Notifications de fin de tâche",
+    "description": "Plugin léger de notifications bureau pour DeepSeek Harness : envoie une alerte système native (Windows / macOS / Linux) dès qu'une tâche principale se termine",
+    "detail": "docs/DETAIL.md"
+  }
+}

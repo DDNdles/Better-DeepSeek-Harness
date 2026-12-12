@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Aufgabenbenachrichtigungen",
+    "description": "Leichtgewichtiges Desktop-Benachrichtigungs-Plugin für DeepSeek Harness: sendet eine native OS-Meldung (Windows / macOS / Linux), sobald eine Aufgabe abgeschlossen ist",
+    "detail": "docs/DETAIL.md"
+  }
+}

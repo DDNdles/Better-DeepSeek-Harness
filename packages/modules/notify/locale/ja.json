@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "タスク完了通知",
+    "description": "DeepSeek Harness 向けの軽量デスクトップ通知プラグイン。メインセッションのタスク完了時に OS ネイティブ通知（Windows / macOS / Linux）を送信します",
+    "detail": "docs/DETAIL.md"
+  }
+}

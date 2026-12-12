@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Уведомления о задачах",
+    "description": "Лёгкий плагин системных уведомлений для DeepSeek Harness: отправляет нативное оповещение ОС (Windows / macOS / Linux) при завершении основной задачи",
+    "detail": "docs/DETAIL.md"
+  }
+}

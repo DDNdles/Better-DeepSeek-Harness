@@ -1,0 +1,52 @@
+﻿<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/hero-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/hero-en.svg" />
+  <img alt="dsh-notify" src="../assets/hero-en.svg" width="100%" />
+</picture>
+<p>
+  <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
+  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
+  <a href="../../src/core/notifier.ts"><img alt="Native OS Alerts" src="https://img.shields.io/badge/notify-Windows_%7C_macOS_%7C_Linux-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+</p>
+<p>
+  <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
+  &nbsp;<strong>DeepSeek Harness</strong>
+</p>
+<p>
+  <a href="../../README.md">简体中文</a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <strong>Español</strong> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.ru.md">Русский</a>
+</p>
+</div>
+
+Plugin ligero de **notificaciones de escritorio al completar tareas para DeepSeek Harness (DSH)**. Cada vez que una sesión principal finaliza una tarea (`turn/end` con `reason.kind === "completed"`), `dsh-notify` envía una notificación nativa del sistema operativo (Windows Toast / macOS `osascript` / Linux `notify-send`). Ignora subagentes y turnos cancelados.
+
+<p align="center">
+  <img alt="Vista previa de notificaciones de tareas" src="../../docs/preview.svg" width="100%" />
+</p>
+
+## Instalación
+
+```bash
+git clone https://github.com/DDNdles/dsh-notify.git
+cd dsh-notify
+npm install
+node scripts/verify.mjs
+npm pack --pack-destination ~/.dsh/plugin-cache
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-notify-0.1.4.tgz
+```
+
+En el cliente Desktop, selecciona el archivo `.tgz` desde **Configuración → Plugins → Instalar desde archivo** y reinicia.
+
+## Características
+
+- **Simple y listo para usar**: Notifica solo al completar tareas principales con nombre del proyecto, extracto de respuesta y duración.
+- **Notificaciones nativas desde el host**: Funciona igual en CLI, Web y Desktop sin diálogos de permiso del navegador ni alertas duplicadas.
