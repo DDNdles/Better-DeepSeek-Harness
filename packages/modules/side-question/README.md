@@ -9,6 +9,8 @@
   <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://github.com/DDNdles/dsh-sidebar-chat"><img alt="Requires dsh-sidebar-chat" src="https://img.shields.io/badge/requires-dsh--sidebar--chat%20%3E%3D0.1.3-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/core/prompt.ts"><img alt="Local Window <= 1.6K" src="https://img.shields.io/badge/context-local%20window%20%E2%89%A41.6K-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-side-question"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-side-question?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-side-question/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-side-question?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -81,7 +83,19 @@
 
 ### 安装插件（先装依赖 `dsh-sidebar-chat`）
 
-从 Releases 分别下载 [`dsh-sidebar-chat-0.1.3.tgz`](https://github.com/DDNdles/dsh-sidebar-chat/releases) 与 [`dsh-side-question-0.1.3.tgz`](https://github.com/DDNdles/dsh-side-question/releases)，或从源码打包：
+已发布至 npm（[`@ddnoodles/dsh-side-question`](https://www.npmjs.com/package/@ddnoodles/dsh-side-question)），推荐直接一键安装：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-sidebar-chat
+dsh plugin --profile web add @ddnoodles/dsh-side-question
+
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add @ddnoodles/dsh-sidebar-chat
+dsh plugin --profile desktop add @ddnoodles/dsh-side-question
+```
+
+从 Releases 分别下载 [`dsh-sidebar-chat-0.1.3.tgz`](https://github.com/DDNdles/dsh-sidebar-chat/releases) 与 [`ddnoodles-dsh-side-question-0.1.4.tgz`](https://github.com/DDNdles/dsh-side-question/releases)，或从源码打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-side-question.git
@@ -95,17 +109,17 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 
 ```bash
 dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-sidebar-chat-0.1.3.tgz
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-side-question-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-side-question-0.1.4.tgz
 ```
 
 **方式二：Desktop 客户端安装**
 
-在客户端 **设置 → 插件 → 从文件安装** 中依次安装 `dsh-sidebar-chat-0.1.3.tgz` 与 `dsh-side-question-0.1.3.tgz`，或在客户端退出后通过内置 CLI 安装并重启：
+在客户端 **设置 → 插件 → 从文件安装** 中依次安装 `dsh-sidebar-chat-0.1.3.tgz` 与 `ddnoodles-dsh-side-question-0.1.4.tgz`，或在客户端退出后通过内置 CLI 安装并重启：
 
 ```powershell
 $dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd"
 & $dsh plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-sidebar-chat-0.1.3.tgz"
-& $dsh plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-side-question-0.1.3.tgz"
+& $dsh plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-side-question-0.1.4.tgz"
 ```
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
