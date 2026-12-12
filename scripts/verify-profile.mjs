@@ -81,7 +81,7 @@ if (contextMode) {
   if (!bundles.includes('dsh-sidebar-chat')) fail(`Profile ${profileName} does not select mandatory bundle dsh-sidebar-chat.`);
   if (!fs.existsSync(installedManifestPath)) fail(`Installed package not found: ${installedManifestPath}`);
   const installed = readJson(installedManifestPath);
-  if (installed.name !== 'dsh-side-question') fail(`Installed package is ${installed.name}, expected dsh-side-question.`);
+  if (installed.name !== '@ddnoodles/dsh-side-question') fail(`Installed package is ${installed.name}, expected @ddnoodles/dsh-side-question.`);
   for (const relative of ['dist/host/index.js', 'dist/client.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.zh.md']) {
     if (!fs.existsSync(path.join(installedDir, relative))) fail(`Installed package is missing ${relative}.`);
   }
