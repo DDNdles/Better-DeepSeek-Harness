@@ -318,6 +318,7 @@ def build_preview(lang: str) -> str:
     copy = (
         {
             "title": "模型编排",
+            "back": "返回",
             "enable": "在此会话中启用",
             "planner": "规划模型",
             "executor": "执行模型",
@@ -334,6 +335,7 @@ def build_preview(lang: str) -> str:
         if is_zh
         else {
             "title": "Orchestrator",
+            "back": "Back",
             "enable": "Enable in this conversation",
             "planner": "Planner",
             "executor": "Executor",
@@ -400,7 +402,7 @@ def build_preview(lang: str) -> str:
         '<rect x="391" y="55" width="214" height="171" rx="12" fill="#EAF0FC"/>',
         '<rect x="388" y="52" width="214" height="171" rx="12" fill="#FFFFFF" stroke="#CCDCF8"/>',
         f'<path d="m409 64-3 3 3 3M400 78h190m-190 115h190" stroke="{border}" stroke-width="1.1" fill="none"/>',
-        text_path(copy["title"], 419, 71, 10.0, ink, f_bold)[0],
+        text_path(copy["back"], 419, 71, 9.0, ink, f_reg)[0],
         text_path(copy["enable"], 402, 94, 9.0, ink, f_reg)[0],
         f'<rect x="561" y="83" width="25" height="13" rx="6.5" fill="{blue}"/>',
         '<circle cx="579" cy="89.5" r="4.5" fill="#FFFFFF"/>',

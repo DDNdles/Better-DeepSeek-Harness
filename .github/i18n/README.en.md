@@ -53,7 +53,7 @@ dsh plugin --profile desktop add ./dsh-orchestrator-x.y.z.tgz
 
 1. Configure a DSH provider, then click the current model below the composer and choose **Orchestrator** from the model menu.
 2. Open the **Planner** and **Executor** lists in the same dropdown. Pick both models, set their reasoning levels if supported, and save the pair.
-3. In the Orchestrator submenu, turn on **Enable in this conversation** and send a new message.
+3. Once the pair is saved, turn on **Enable in this conversation** in the Orchestrator submenu and send a new message.
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 

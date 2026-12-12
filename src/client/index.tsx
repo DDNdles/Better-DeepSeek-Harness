@@ -33,7 +33,6 @@ const en = {
   loading: 'Loading models…', empty: 'No models found. Add a provider in DSH Models first.',
   retry: 'Retry', save: 'Save model pair', saved: 'Model pair saved.', back: 'Back',
   enable: 'Enable in this conversation',
-  notSaved: 'Save both models before enabling this mode.',
   same: 'Identical models and reasoning settings run as one model.',
   plan: 'Planning', execute: 'Executing', replan: 'Replanning', single: 'Single model',
   on: 'On', off: 'Off',
@@ -46,7 +45,6 @@ const zh: typeof en = {
   loading: '正在加载模型…', empty: '没有找到模型，请先到 DSH「模型」中配置提供方。',
   retry: '重试', save: '保存模型组合', saved: '已保存模型组合。', back: '返回',
   enable: '在此会话中启用',
-  notSaved: '请先保存两个模型，再启用编排。',
   same: '模型和推理强度完全相同时，将按单模型运行。',
   plan: '规划中', execute: '执行中', replan: '重新规划中', single: '单模型',
   on: '已开启', off: '已关闭',
@@ -268,7 +266,9 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
     </div>
     {pane.kind !== 'root' && <div className="dsho-pane" role="group" aria-label={title}>
       <div className="dsho-back">
-        <MenuItemButton icon={<IconChevronLeftOutlineRegular />} onSelect={back}>{`${t('back')} · ${title}`}</MenuItemButton>
+        <MenuItemButton icon={<IconChevronLeftOutlineRegular />} onSelect={back}>
+          {pane.kind === 'settings' ? t('back') : `${t('back')} · ${title}`}
+        </MenuItemButton>
       </div>
       {pane.kind === 'settings' && <>
         <div className="dsho-toggle">
@@ -299,7 +299,6 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
           if (draft.planner && draft.executor) void update('save', { pair: { planner: draft.planner, executor: draft.executor } });
         }}>{t('save')}</MenuItemButton>
         {saved && !dirty && <small role="status">{t('saved')}</small>}
-        {snapshot && !snapshot.pair && !saved && <small>{t('notSaved')}</small>}
         {draft.planner && sameRoute(draft.planner, draft.executor) && <small>{t('same')}</small>}
         {catalog?.failures.length ? <small>{t('unavailable')}</small> : null}
         {!catalog && !error && <small role="status">{t('loading')}</small>}

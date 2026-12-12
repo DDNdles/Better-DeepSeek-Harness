@@ -11,6 +11,6 @@ export const css = `
 .dsho-pane small { display: block; padding: 4px 8px; color: var(--dsw-alias-label-caption, currentColor); }
 .dsho-pane [role="searchbox"] { min-width: 0; width: 100%; }
 .dsho-back, .dsho-toggle { border-bottom: 1px solid color-mix(in srgb, currentColor 11%, transparent); }
-.dsho-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding-inline: 8px; }
+.dsho-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding-inline: 8px; font-size: 13px; line-height: 20px; }
 .dsho-options { min-height: 0; max-height: min(240px, 40vh); overflow: auto; }
 `;

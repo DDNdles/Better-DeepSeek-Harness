@@ -35,7 +35,19 @@ try {
   assert.equal(await page.getByRole('dialog').count(), 0);
   await menu.getByRole('menuitem', { name: /^模型 fixture-base/ }).waitFor({ state: 'hidden' });
   await menu.getByRole('switch', { name: '启用智能体团队协作' }).waitFor({ state: 'hidden' });
-  await settings.getByRole('menuitem', { name: /^规划模型 选择模型/ }).click();
+  const initialPlanner = settings.getByRole('menuitem', { name: /^规划模型 选择模型/ });
+  await initialPlanner.waitFor();
+  await settings.getByRole('menuitem', { name: '返回', exact: true }).waitFor();
+  assert.equal(await settings.getByText('请先保存两个模型，再启用编排。', { exact: true }).count(), 0);
+  assert.equal(await settings.getByRole('switch', { name: '在此会话中启用' }).isDisabled(), true);
+  const typography = element => {
+    const { fontSize, lineHeight } = getComputedStyle(element);
+    return { fontSize, lineHeight };
+  };
+  assert.deepEqual(await settings.getByText('在此会话中启用', { exact: true }).evaluate(typography),
+    await initialPlanner.evaluate(typography));
+  await screenshot('native-empty-orchestration-menu.png');
+  await initialPlanner.click();
   const search = planner.getByRole('searchbox', { name: '搜索模型' });
   await search.fill('不存在');
   await planner.getByText('没有匹配的模型。').waitFor();
@@ -56,7 +68,7 @@ try {
   await settings.getByRole('switch', { name: '在此会话中启用' }).click();
   await settings.getByRole('switch', { name: '在此会话中启用', checked: true }).waitFor();
   await screenshot('native-model-pair.png');
-  await settings.getByRole('menuitem', { name: /返回/ }).click();
+  await settings.getByRole('menuitem', { name: '返回', exact: true }).click();
   assert(await entry.evaluate(button => button === document.activeElement));
   await entry.press('Escape');
   await menu.waitFor({ state: 'hidden' });
@@ -96,7 +108,7 @@ try {
   await currentPlanner.press('Escape');
   await settings.getByRole('switch', { name: '在此会话中启用', checked: true }).click();
   await settings.getByRole('switch', { name: '在此会话中启用', checked: false }).waitFor();
-  await settings.getByRole('menuitem', { name: /返回/ }).press('Escape');
+  await settings.getByRole('menuitem', { name: '返回', exact: true }).press('Escape');
   await entry.press('Escape');
   await send('Verify normal model routing after disabling orchestration.');
   await page.getByRole('button', { name: '发送消息', exact: true }).waitFor();
