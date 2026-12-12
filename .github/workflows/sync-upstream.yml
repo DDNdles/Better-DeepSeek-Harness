@@ -164,15 +164,15 @@ jobs:
               git push origin "v${NEW_VERSION}"
               (cd .tmp-install/pack && sha256sum *.tgz > SHA256SUMS.txt)
               NEW_VERSION="$NEW_VERSION" node - <<'EOF'
-const fs = require('node:fs');
-const summary = JSON.parse(fs.readFileSync('.tmp-install/sync-summary.json', 'utf8'));
-const body = [
-  `Automated upstream sync release for **Better-DeepSeek-Harness v${process.env.NEW_VERSION}**.`,
-  '',
-  summary.markdown,
-].join('\n');
-fs.writeFileSync('.tmp-install/release-notes.md', `${body}\n`, 'utf8');
-EOF
+          const fs = require('node:fs');
+          const summary = JSON.parse(fs.readFileSync('.tmp-install/sync-summary.json', 'utf8'));
+          const body = [
+            `Automated upstream sync release for **Better-DeepSeek-Harness v${process.env.NEW_VERSION}**.`,
+            '',
+            summary.markdown,
+          ].join('\n');
+          fs.writeFileSync('.tmp-install/release-notes.md', `${body}\n`, 'utf8');
+          EOF
             fi
           else
             echo "pushed_main=false" >> "$GITHUB_OUTPUT"
@@ -214,34 +214,34 @@ EOF
           FAILED="$FAILED" \
           VERIFY_PASSED="${VERIFY_PASSED:-skipped}" \
           node - <<'EOF'
-const fs = require('node:fs');
-const summary = JSON.parse(fs.readFileSync('.tmp-install/sync-summary.json', 'utf8'));
-const verifyLog = fs.existsSync('.tmp-install/verify.log')
-  ? fs.readFileSync('.tmp-install/verify.log', 'utf8').trim().split(/\r?\n/).slice(-80).join('\n')
-  : '';
-const parts = [
-  'Automated upstream module sync requires manual attention.',
-  '',
-  `- Workflow run: ${process.env.RUN_URL}`,
-  `- Updated modules: ${process.env.UPDATED}`,
-  `- Failed module pulls: ${process.env.FAILED}`,
-  `- Verify gate passed: ${process.env.VERIFY_PASSED}`,
-  '',
-  summary.markdown,
-];
-if (verifyLog && process.env.VERIFY_PASSED !== 'true') {
-  parts.push(
-    '',
-    '<details><summary>Last 80 lines of verify output</summary>',
-    '',
-    '```text',
-    verifyLog,
-    '```',
-    '</details>',
-  );
-}
-fs.writeFileSync('.tmp-install/attention-body.md', `${parts.join('\n')}\n`, 'utf8');
-EOF
+          const fs = require('node:fs');
+          const summary = JSON.parse(fs.readFileSync('.tmp-install/sync-summary.json', 'utf8'));
+          const verifyLog = fs.existsSync('.tmp-install/verify.log')
+            ? fs.readFileSync('.tmp-install/verify.log', 'utf8').trim().split(/\r?\n/).slice(-80).join('\n')
+            : '';
+          const parts = [
+            'Automated upstream module sync requires manual attention.',
+            '',
+            `- Workflow run: ${process.env.RUN_URL}`,
+            `- Updated modules: ${process.env.UPDATED}`,
+            `- Failed module pulls: ${process.env.FAILED}`,
+            `- Verify gate passed: ${process.env.VERIFY_PASSED}`,
+            '',
+            summary.markdown,
+          ];
+          if (verifyLog && process.env.VERIFY_PASSED !== 'true') {
+            parts.push(
+              '',
+              '<details><summary>Last 80 lines of verify output</summary>',
+              '',
+              '```text',
+              verifyLog,
+              '```',
+              '</details>',
+            );
+          }
+          fs.writeFileSync('.tmp-install/attention-body.md', `${parts.join('\n')}\n`, 'utf8');
+          EOF
 
           COMMITS_AHEAD=$(git rev-list --count origin/main..HEAD || echo "0")
           if [ "$COMMITS_AHEAD" -gt 0 ]; then
