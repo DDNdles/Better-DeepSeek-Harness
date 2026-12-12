@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chat en barra lateral",
+    "description": "Abre cualquier conversación o subagente en una pestaña nativa de la barra lateral derecha sin cuadro de entrada",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" rx="14" fill="#F5F6FC" />
+  <!-- Left main conversation surface -->
+  <rect x="20" y="20" width="286" height="260" rx="12" fill="#FFFFFF" stroke="#E4E8F5" />
+  <rect x="34" y="34" width="110" height="10" rx="5" fill="#CBD5F5" />
+  <!-- Workflow card hint -->
+  <rect x="34" y="58" width="258" height="122" rx="10" fill="#F8FAFF" stroke="#E2E8F8" />
+  <circle cx="48" cy="76" r="5" fill="#16A34A" fill-opacity="0.2" />
+  <circle cx="48" cy="76" r="3" fill="#16A34A" />
+  <text x="60" y="80" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" fill="#1E293B">并行检索与复核</text>
+  <!-- Highlighted clickable subagent pill -->
+  <rect x="44" y="92" width="238" height="30" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2" />
+  <circle cx="60" cy="107" r="7" fill="url(#pv_zh_blue)" />
+  <text x="74" y="111" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="500" fill="#1D4ED8">复核员 · 权威来源核查</text>
+  <text x="258" y="111" font-family="system-ui,sans-serif" font-size="11" fill="#3B82F6">↗</text>
+  <rect x="44" y="130" width="238" height="26" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <circle cx="60" cy="143" r="6" fill="url(#pv_zh_teal)" />
+  <rect x="74" y="139" width="122" height="8" rx="4" fill="#CBD5E1" />
+  <!-- Left composer bar -->
+  <rect x="34" y="226" width="258" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+  <rect x="48" y="242" width="118" height="8" rx="4" fill="#CBD5E1" />
+  <circle cx="272" cy="246" r="10" fill="#2563EB" />
+  <!-- Connecting arrow -->
+  <path d="M286 107H316" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 3" />
+  <path d="M312 102L318 107L312 112" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Right sidebar readonly chat tab -->
+  <rect x="322" y="20" width="298" height="260" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.5" />
+  <!-- Tab strip -->
+  <path d="M322 32C322 25.3726 327.373 20 334 20H608C614.627 20 620 25.3726 620 32V52H322V32Z" fill="#F8FAFF" />
+  <line x1="322" y1="52" x2="620" y2="52" stroke="#E5E9F5" />
+  <rect x="334" y="26" width="160" height="20" rx="6" fill="#FFFFFF" stroke="#E2E8F8" />
+  <circle cx="346" cy="36" r="4" fill="url(#pv_zh_teal)" />
+  <text x="356" y="40" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">复核员 · 权威来源核查</text>
+  <!-- Sidebar badge -->
+  <rect x="546" y="28" width="62" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="577" y="39" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="600" fill="#1D4ED8">侧边栏</text>
+  <!-- Native conversation messages inside right tab -->
+  <rect x="444" y="66" width="160" height="28" rx="9" fill="#EEF2FF" />
+  <rect x="456" y="75" width="136" height="6" rx="3" fill="#6366F1" fill-opacity="0.5" />
+  <rect x="492" y="84" width="100" height="5" rx="2.5" fill="#6366F1" fill-opacity="0.3" />
+  <!-- Tool call accordion -->
+  <rect x="338" y="106" width="266" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="353" cy="124" r="5" fill="#10B981" fill-opacity="0.2" />
+  <circle cx="353" cy="124" r="2.5" fill="#10B981" />
+  <text x="365" y="128" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#475569">工具调用 · 检索官方档案并核对条目</text>
+  <!-- Assistant reply block -->
+  <rect x="338" y="154" width="266" height="72" rx="9" fill="#FFFFFF" stroke="#E2E8F0" />
+  <rect x="352" y="168" width="224" height="7" rx="3.5" fill="#334155" fill-opacity="0.72" />
+  <rect x="352" y="182" width="238" height="7" rx="3.5" fill="#64748B" fill-opacity="0.55" />
+  <rect x="352" y="196" width="198" height="7" rx="3.5" fill="#64748B" fill-opacity="0.45" />
+  <rect x="352" y="210" width="144" height="7" rx="3.5" fill="#10B981" fill-opacity="0.5" />
+  <!-- Clean footer showing no composer -->
+  <rect x="338" y="240" width="266" height="24" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="3 3" />
+  <text x="471" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#64748B">原生对话视图 · 无输入框，专注查阅完整轨迹</text>
+  <defs>
+    <linearGradient id="pv_zh_blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#69B9FF" />
+      <stop offset="1" stop-color="#324DE2" />
+    </linearGradient>
+    <linearGradient id="pv_zh_teal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#45E7A4" />
+      <stop offset="1" stop-color="#05909D" />
+    </linearGradient>
+  </defs>
+</svg>

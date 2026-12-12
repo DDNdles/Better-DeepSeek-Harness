@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chat en barre latérale",
+    "description": "Ouvre toute conversation ou sous-agent dans un onglet natif de la barre latérale droite sans zone de saisie",
+    "detail": "docs/DETAIL.md"
+  }
+}
