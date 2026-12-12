@@ -1,7 +1,9 @@
 {
-  "name": "dsh-notify",
-  "version": "0.1.4",
-  "private": true,
+  "name": "@ddnoodles/dsh-notify",
+  "version": "0.1.5",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Lightweight desktop notification plugin for DeepSeek Harness that alerts you when a task completes",
   "icon": "./icon.svg",
   "type": "module",

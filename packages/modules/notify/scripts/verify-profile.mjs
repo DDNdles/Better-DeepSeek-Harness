@@ -77,7 +77,7 @@ if (contextMode) {
   if (!bundles.includes('dsh-notify')) fail(`Profile ${profileName} does not select the dsh-notify bundle.`);
   if (!fs.existsSync(installedManifestPath)) fail(`Installed package not found: ${installedManifestPath}`);
   const installed = readJson(installedManifestPath);
-  if (installed.name !== 'dsh-notify') fail(`Installed package is ${installed.name}, expected dsh-notify.`);
+  if (installed.name !== '@ddnoodles/dsh-notify') fail(`Installed package is ${installed.name}, expected @ddnoodles/dsh-notify.`);
   if (installed.dsh?.client || installed.exports?.['./client'] || fs.existsSync(path.join(installedDir, 'dist/client.js'))) {
     fail(`Installed ${installed.name} still ships a client module.`);
   }

@@ -1,3 +1,3 @@
 - insert:
     - id: dsh-notify
-      name: dsh-notify
+      name: '@ddnoodles/dsh-notify'
