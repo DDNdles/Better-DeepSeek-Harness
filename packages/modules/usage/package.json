@@ -1,7 +1,9 @@
 {
-  "name": "dsh-usage",
-  "version": "0.1.9",
-  "private": true,
+  "name": "@ddnoodles/dsh-usage",
+  "version": "0.1.10",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Local-first DeepSeek Harness token usage, live upstream pricing, and TPS/TTFT analytics sidebar for DeepSeek Harness",
   "icon": "./icon.svg",
   "type": "module",
