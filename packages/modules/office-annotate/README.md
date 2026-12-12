@@ -10,6 +10,8 @@
   <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-office-annotate/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -67,7 +69,17 @@
 
 ### 安装插件
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-office-annotate/releases) 下载最新 `dsh-office-annotate-0.1.2.tgz`，或从源码自行打包：
+已发布至 npm（[`@ddnoodles/dsh-office-annotate`](https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate)），推荐直接一键安装：
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-office-annotate
+
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add @ddnoodles/dsh-office-annotate
+```
+
+可直接从 [Releases](https://github.com/DDNdles/dsh-office-annotate/releases) 下载最新 `ddnoodles-dsh-office-annotate-0.1.3.tgz`，或从源码自行打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
@@ -79,7 +91,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.2.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.3.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -87,7 +99,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.2.tgz
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-office-annotate-0.1.2.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-office-annotate-0.1.3.tgz"
 ```
 
 ### 使用流程

@@ -10,6 +10,8 @@
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-office-annotate/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -39,12 +41,22 @@
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
 ## 鏍¤瑜岄偑钖姱鑳佹郴閭?鎳?鎳堣閿岃姱璋㈣锜硅姱鑳侀偑钖噲姊?
+
+Установите напрямую из npm ([`@ddnoodles/dsh-office-annotate`](https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate)):
+
+```bash
+# Профиль CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-office-annotate
+
+# Профиль Desktop (после закрытия Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-office-annotate
+```
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
 cd dsh-office-annotate
 npm test
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.2.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.3.tgz
 ```
 
 琚ㄨ娉昏鑺硠瑜屾 PDF 鎳堣阿鎳?鑺鎳堣钖娉?鍐欒姱娉昏灞戞钖 鑳?閿岃閭儊鑺硠 閿岄偑钖璋㈡噲, 钖偑鍗稿睉鎳堣姊?**琚熼偑閿岃鑺鎳堣瑜?閿岃閭儊娉绘噲** (`Ctrl+Shift+X` / `閳?閳?X`), 鑳佽鍐欐璋㈡噲瑜屾 鑺啓钖 鎳堣阿鎳?钖瑜嬫郴鑺阿瑜滄郴鑺?鑺枩璋㈤偑瑜嬭姊版硠 (`Enter` 閳?瑜嬭姱瑜忚閭柂鎳堣瑜? `Ctrl+Enter` 閳?瑜嬭閭煿瑜?鑺閿岃閭儊鎳堣瑜? 鎳?鑳佽鏂滄瑜夋噲瑜屾 **琚?閿岃姱璋㈡ 鑳佽儊鑺啓閭?* 鎳堣阿鎳?**琚ㄨ閿岃閭儊鎳堣瑜?(N)**. 琚ユ噲瑜戞钖煿鎳堣: [MIT](../../LICENSE).
