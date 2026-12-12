@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+<rect x="0" y="0" width="640" height="300" rx="14" fill="#F5F6FC" stroke="none"/>
+<g font-family="system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="18" y="18" width="126" height="264" rx="12" fill="#FFF" stroke="#E4EAF6"/>
+<circle cx="36" cy="36" r="7" fill="#3A7BE0" stroke="none" stroke-width="1"/>
+<text x="48" y="40" font-size="10.5" font-weight="700" letter-spacing="0" fill="#16243A">DSH</text>
+<rect x="28" y="55" width="106" height="22" rx="6" fill="#F8FAFC" stroke="none"/>
+<rect x="38" y="63" width="53" height="6" rx="3" fill="#CBD5E1" stroke="none"/>
+<rect x="28" y="83" width="106" height="22" rx="6" fill="#F8FAFC" stroke="none"/>
+<rect x="38" y="91" width="44" height="6" rx="3" fill="#CBD5E1" stroke="none"/>
+<rect x="26" y="113" width="110" height="28" rx="8" fill="#EFF6FF" stroke="#C6DAFC"/>
+<g transform="translate(34 120) scale(0.21875)">  <rect x="7" y="7" width="20" height="20" rx="6" fill="#93b4eb" stroke="#1f5fc9" stroke-width="3.5"/>  <rect x="37" y="37" width="20" height="20" rx="6" fill="#3a7be0" stroke="#1f5fc9" stroke-width="3.5"/>  <path d="M33 17h6a8 8 0 0 1 8 8v6m-5-5 5 5 5-5M31 47h-6a8 8 0 0 1-8-8v-6m-5 5 5-5 5 5" stroke="#1f5fc9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>  <circle cx="17" cy="17" r="2" fill="#1f5fc9"/>  <circle cx="47" cy="47" r="2" fill="#fff"/></g>
+<text x="54" y="131" font-size="10" font-weight="650" letter-spacing="0" fill="#1F5FC9">模型编排</text>
+<rect x="28" y="154" width="69" height="5" rx="2.5" fill="#E8EDF5" stroke="none"/>
+<rect x="28" y="168" width="94" height="5" rx="2.5" fill="#E8EDF5" stroke="none"/>
+<rect x="28" y="182" width="72" height="5" rx="2.5" fill="#E8EDF5" stroke="none"/>
+<rect x="156" y="18" width="466" height="264" rx="12" fill="#FFF" stroke="#D5DFF8"/>
+<rect x="174" y="33" width="148" height="29" rx="8" fill="#F1F5FD" stroke="none"/>
+<text x="185" y="51" font-size="10.5" font-weight="650" letter-spacing="0" fill="#596C84">DeepSeek Harness</text>
+<rect x="174" y="78" width="198" height="37" rx="9" fill="#F6F8FE" stroke="none"/>
+<text x="183" y="100" font-size="8.5" font-weight="500" letter-spacing="0" fill="#16243A">分析项目结构，完成修改并运行测试。</text>
+<rect x="174" y="129" width="110" height="22" rx="8" fill="#EBF3FF" stroke="none"/>
+<text x="184" y="143.5" font-size="10" font-weight="650" letter-spacing="0" fill="#1F5FC9">规划 → 执行</text>
+<rect x="175" y="165" width="139" height="3" rx="1.5" fill="#E1E8F2" stroke="none"/>
+<rect x="175" y="175" width="111" height="3" rx="1.5" fill="#E1E8F2" stroke="none"/>
+<rect x="175" y="185" width="85" height="3" rx="1.5" fill="#E1E8F2" stroke="none"/>
+<rect x="174" y="216" width="198" height="47" rx="10" fill="#FFF" stroke="#DCE5F5"/>
+<rect x="183" y="226" width="88" height="4" rx="2" fill="#DAE3F2" stroke="none"/>
+<rect x="302" y="236" width="26" height="20" rx="6" fill="#E8F2FF" stroke="#BDD6FF"/>
+<g transform="translate(307 238) scale(0.25)">  <rect x="7" y="7" width="20" height="20" rx="6" fill="#93b4eb" stroke="#1f5fc9" stroke-width="3.5"/>  <rect x="37" y="37" width="20" height="20" rx="6" fill="#3a7be0" stroke="#1f5fc9" stroke-width="3.5"/>  <path d="M33 17h6a8 8 0 0 1 8 8v6m-5-5 5 5 5-5M31 47h-6a8 8 0 0 1-8-8v-6m-5 5 5-5 5 5" stroke="#1f5fc9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>  <circle cx="17" cy="17" r="2" fill="#1f5fc9"/>  <circle cx="47" cy="47" r="2" fill="#fff"/></g>
+<rect x="335" y="235" width="27" height="22" rx="7" fill="#3A7BE0" stroke="none"/>
+<path d="M348.5 251v-10m-4 4 4-4 4 4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M327 246h29q22 0 22-19v-28" stroke="#3A7BE0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="391" y="39" width="214" height="221" rx="12" fill="#EAF0FC" stroke="none"/>
+<rect x="388" y="34" width="214" height="221" rx="12" fill="#FFF" stroke="#CCDCF8"/>
+<g transform="translate(402 47) scale(0.28125)">  <rect x="7" y="7" width="20" height="20" rx="6" fill="#93b4eb" stroke="#1f5fc9" stroke-width="3.5"/>  <rect x="37" y="37" width="20" height="20" rx="6" fill="#3a7be0" stroke="#1f5fc9" stroke-width="3.5"/>  <path d="M33 17h6a8 8 0 0 1 8 8v6m-5-5 5 5 5-5M31 47h-6a8 8 0 0 1-8-8v-6m-5 5 5-5 5 5" stroke="#1f5fc9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>  <circle cx="17" cy="17" r="2" fill="#1f5fc9"/>  <circle cx="47" cy="47" r="2" fill="#fff"/></g>
+<text x="425" y="61" font-size="13.5" font-weight="750" letter-spacing="0" fill="#16243A">模型编排</text>
+<path d="M401 73L588 73" stroke="#E4EAF6" stroke-width="1"/>
+<text x="402" y="94" font-size="10.2" font-weight="650" letter-spacing="0" fill="#16243A">在此会话中启用</text>
+<rect x="557" y="82" width="29" height="16" rx="8" fill="#3A7BE0" stroke="none"/>
+<circle cx="577" cy="90" r="5.5" fill="#FFF" stroke="none" stroke-width="1"/>
+<text x="402" y="112" font-size="8.1" font-weight="500" letter-spacing="0" fill="#596C84">更改从下一个新回合开始生效</text>
+<rect x="401" y="122" width="89" height="77" rx="8" fill="#F8FAFF" stroke="#E4EAF6"/>
+<rect x="499" y="122" width="89" height="77" rx="8" fill="#F8FAFF" stroke="#E4EAF6"/>
+<text x="409" y="143" font-size="10" font-weight="720" letter-spacing="0" fill="#16243A">规划模型</text>
+<text x="507" y="143" font-size="10" font-weight="720" letter-spacing="0" fill="#16243A">执行模型</text>
+<rect x="408" y="152" width="75" height="20" rx="5" fill="#FFF" stroke="#DCE5F5"/>
+<rect x="506" y="152" width="75" height="20" rx="5" fill="#FFF" stroke="#DCE5F5"/>
+<text x="414" y="166" font-size="8.4" font-weight="500" letter-spacing="0" fill="#16243A">Model A</text>
+<text x="512" y="166" font-size="8.4" font-weight="500" letter-spacing="0" fill="#16243A">Model B</text>
+<path d="m472 161 3 3 3-3m92 0 3 3 3-3" stroke="#596C84" stroke-linejoin="round"/>
+<text x="409" y="187" font-size="7.4" font-weight="500" letter-spacing="0" fill="#596C84">推理：高</text>
+<text x="507" y="187" font-size="7.4" font-weight="500" letter-spacing="0" fill="#596C84">推理：默认</text>
+<rect x="401" y="213" width="96" height="24" rx="7" fill="#3A7BE0" stroke="none"/>
+<text x="411" y="229" font-size="9.2" font-weight="650" letter-spacing="0" fill="#FFF">保存模型组合</text>
+</g>
+</svg>

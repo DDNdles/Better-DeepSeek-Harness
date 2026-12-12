@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" fill="none">
+<rect x="0.5" y="0.5" width="1039" height="339" rx="16" fill="#11161D" stroke="#232A33"/>
+<clipPath id="card"><rect x="0.5" y="0.5" width="1039" height="339" rx="16" fill="white" stroke="none"/></clipPath>
+<g clip-path="url(#card)"><circle cx="1040" cy="340" r="64" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="96" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="128" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="160" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="192" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="224" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="256" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="288" fill="none" stroke="#1B222B" stroke-width="1"/><circle cx="1040" cy="340" r="320" fill="none" stroke="#1B222B" stroke-width="1"/></g>
+<g font-family="system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="56" y="50" width="8" height="8" rx="1" fill="#5B95F0" stroke="none"/>
+<text x="77" y="58" font-size="11" font-weight="650" letter-spacing="2.2" fill="#929DAA">DEEPSEEK HARNESS  /  PLUGIN</text>
+<rect x="56" y="82" width="54" height="54" rx="12" fill="#18202B" stroke="#232A33"/>
+<g transform="translate(63 89) scale(0.625)">  <rect x="7" y="7" width="20" height="20" rx="6" fill="#93b4eb" stroke="#1f5fc9" stroke-width="3.5"/>  <rect x="37" y="37" width="20" height="20" rx="6" fill="#3a7be0" stroke="#1f5fc9" stroke-width="3.5"/>  <path d="M33 17h6a8 8 0 0 1 8 8v6m-5-5 5 5 5-5M31 47h-6a8 8 0 0 1-8-8v-6m-5 5 5-5 5 5" stroke="#1f5fc9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>  <circle cx="17" cy="17" r="2" fill="#1f5fc9"/>  <circle cx="47" cy="47" r="2" fill="#fff"/></g>
+<text x="129" y="126" font-size="45" font-weight="760" letter-spacing="-1.9" fill="#ECEEF1">dsh-orchestrator</text>
+<text x="56" y="179" font-size="21" font-weight="650" letter-spacing="0" fill="#C9CDD3">Planner and executor models for DeepSeek Harness</text>
+<text x="56" y="208" font-size="14" font-weight="500" letter-spacing="0" fill="#929DAA">Composer toggle · Same-turn hand-off · Bounded replanning</text>
+<text x="56" y="268" font-size="28" font-weight="750" letter-spacing="0" fill="#ECEEF1">02</text><text x="56" y="290" font-size="10" font-weight="650" letter-spacing="1" fill="#929DAA">MODEL ROLES</text>
+<path d="M177 238L177 291" stroke="#232A33" stroke-width="1"/><text x="193" y="268" font-size="28" font-weight="750" letter-spacing="0" fill="#ECEEF1">01</text><text x="193" y="290" font-size="10" font-weight="650" letter-spacing="1" fill="#929DAA">NATIVE CHAT</text>
+<path d="M314 238L314 291" stroke="#232A33" stroke-width="1"/><text x="330" y="268" font-size="28" font-weight="750" letter-spacing="0" fill="#ECEEF1">02</text><text x="330" y="290" font-size="10" font-weight="650" letter-spacing="1" fill="#929DAA">MAX HAND-BACKS</text>
+<path d="M451 238L451 291" stroke="#232A33" stroke-width="1"/><text x="467" y="268" font-size="28" font-weight="750" letter-spacing="0" fill="#ECEEF1">00</text><text x="467" y="290" font-size="10" font-weight="650" letter-spacing="1" fill="#929DAA">EXTRA AGENTS</text>
+<circle cx="640" cy="54" r="3.5" fill="#5B95F0" stroke="none" stroke-width="1"/>
+<text x="659" y="58" font-size="10" font-weight="650" letter-spacing="1.4" fill="#929DAA">ONE CHAT · TWO MODELS</text>
+<path d="M640 58L640 210" stroke="#5B95F0" stroke-width="2"/>
+<path d="M640 210L640 267" stroke="#929DAA" stroke-width="1.2" stroke-dasharray="3 5"/>
+<circle cx="640" cy="105" r="6" fill="#11161D" stroke="#5B95F0" stroke-width="2"/><text x="661" y="106" font-size="17" font-weight="700" letter-spacing="0" fill="#ECEEF1">Read-only plan</text><text x="661" y="124" font-size="12" font-weight="500" letter-spacing="0" fill="#929DAA">Independent model and effort</text>
+<circle cx="640" cy="159" r="6" fill="#11161D" stroke="#5B95F0" stroke-width="2"/><circle cx="640" cy="159" r="2.3" fill="#5B95F0" stroke="none" stroke-width="1"/><text x="661" y="160" font-size="17" font-weight="700" letter-spacing="0" fill="#ECEEF1">In-place hand-off</text><text x="661" y="178" font-size="12" font-weight="500" letter-spacing="0" fill="#929DAA">Plan stays in the current turn</text>
+<circle cx="640" cy="213" r="6" fill="#11161D" stroke="#5B95F0" stroke-width="2"/><text x="661" y="214" font-size="17" font-weight="700" letter-spacing="0" fill="#ECEEF1">Execute &amp; verify</text><text x="661" y="232" font-size="12" font-weight="500" letter-spacing="0" fill="#929DAA">Preserve native DSH permissions</text>
+<circle cx="640" cy="267" r="6" fill="#11161D" stroke="#5B95F0" stroke-width="2"/><text x="661" y="268" font-size="17" font-weight="700" letter-spacing="0" fill="#ECEEF1">Bounded hand-back</text><text x="661" y="286" font-size="12" font-weight="500" letter-spacing="0" fill="#929DAA">Replan instead of retrying blindly</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="60" viewBox="0 0 960 60" fill="none">
+<g font-family="system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<text x="0" y="48" font-size="26" font-weight="760" letter-spacing="0" fill="#3A7BE0">02</text>
+<path d="M107 38L296 #8B949E" stroke="1.2" stroke-width="3 5"/>
+<path d="M317 38L506 #8B949E" stroke="1.2" stroke-width="3 5"/>
+<path d="M527 38L716 #8B949E" stroke="1.2" stroke-width="3 5"/>
+<path d="M737 38L926 #8B949E" stroke="1.2" stroke-width="3 5"/>
+<circle cx="96" cy="38" r="4.5" fill="none" stroke="#8B949E" stroke-width="1.5"/>
+<circle cx="306" cy="38" r="8.5" fill="none" stroke="#3A7BE0" stroke-width="2"/>
+<circle cx="516" cy="38" r="4.5" fill="none" stroke="#8B949E" stroke-width="1.5"/>
+<circle cx="726" cy="38" r="4.5" fill="none" stroke="#8B949E" stroke-width="1.5"/>
+<circle cx="936" cy="38" r="4.5" fill="none" stroke="#8B949E" stroke-width="1.5"/>
+<circle cx="306" cy="38" r="4" fill="#3A7BE0" stroke="none" stroke-width="1"/>
+<path d="M268 38L295 38" stroke="#3A7BE0" stroke-width="2"/>
+<g text-anchor="middle"><text x="306" y="14" font-size="10" font-weight="750" letter-spacing="1" fill="#3A7BE0">QUICK START</text></g>
+</g>
+</svg>

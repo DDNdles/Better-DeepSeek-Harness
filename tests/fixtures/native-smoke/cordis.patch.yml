@@ -1,0 +1,7 @@
+- insert:
+    - id: dsho-native-smoke
+      name: dsho-native-smoke
+- id: agent-default-model
+  config:
+    provider: dsho-fixture
+    model: fixture-base
