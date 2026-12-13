@@ -5806,7 +5806,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.4.9",
+  version: "0.4.10",
   publishConfig: {
     access: "public"
   },
