@@ -255,7 +255,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
     expect(client.inject).toEqual(['connection', 'locale', 'slots']);
     const register = vi.fn();
     const injectedSlots: string[] = [];
-    const registeredSlots: Array<{ name: string; id: string }> = [];
+    const registeredSlots: Array<{ name: string; id?: string; key?: string }> = [];
     const mounted: string[] = [];
     client.apply({
       locale: { register },
@@ -264,8 +264,12 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
           injectedSlots.push(name);
           return fn();
         },
-        register: (meta: { name: string; id: string }) => {
-          registeredSlots.push({ name: meta.name, id: meta.id });
+        register: (meta: { name: string; id?: string; key?: string }) => {
+          registeredSlots.push({
+            name: meta.name,
+            ...(meta.id === undefined ? {} : { id: meta.id }),
+            ...(meta.key === undefined ? {} : { key: meta.key }),
+          });
           return () => {};
         },
       },
@@ -276,8 +280,12 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       plugin: (plugin: { name: string }) => mounted.push(plugin.name),
     });
     await new Promise(setImmediate);
-    expect(injectedSlots).toEqual(['shell.overlay']);
-    expect(registeredSlots).toEqual([{ name: 'shell.overlay', id: 'better-deepseek-harness-feedback' }]);
+    expect(injectedSlots).toEqual(['plugins.row.config', 'shell.overlay']);
+    expect(registeredSlots).toEqual([
+      ...['bdsh-model-hub', 'bdsh-workflow', 'bdsh-toolsearch', 'bdsh-output-style', 'bdsh-archive-manager', 'bdsh-session-import', 'bdsh-skill-manager']
+        .map((rowId) => ({ name: 'plugins.row.config', key: `better-deepseek-harness#${rowId}` })),
+      { name: 'shell.overlay', id: 'better-deepseek-harness-feedback' },
+    ]);
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);
     expect(mounted).toHaveLength(19);
