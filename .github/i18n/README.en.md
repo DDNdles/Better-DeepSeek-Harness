@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/adapters/index.ts"><img alt="14 Harnesses" src="https://img.shields.io/badge/harnesses-14_supported-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-session-import"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-session-import?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -62,7 +62,7 @@ A **multi-harness local session and project migration plugin** for **DeepSeek Ha
 
 ### Requirements
 
-- **DeepSeek Harness**: `>= 0.2.2-rc.1 < 0.3.0` (CLI, Web, and Desktop)
+- **DeepSeek Harness**: `>= 0.2.2-rc.1 < 0.4.0` (CLI, Web, and Desktop)
 - **Node.js**: `>= 24.0.0` (built-in ESM & `node:sqlite`)
 
 ### Build & Install (`0.1.6`)
@@ -88,7 +88,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web profile:**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-session-import-0.1.7.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-session-import-0.1.8.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -97,7 +97,7 @@ node scripts/verify-profile.mjs --profile web
 Install the `.tgz` from **Settings → Plugins → Install from file**, or run:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-session-import-0.1.7.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-session-import-0.1.8.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

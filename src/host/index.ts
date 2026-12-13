@@ -3,8 +3,6 @@ import Schema from '@deepseek-ai/schemastery';
 import { resolveDshHome } from '@deepseek-ai/dsh-home-paths';
 import type {
   HostSessionPersistence,
-  HostSessionProjectionCache,
-  HostSessionStore,
   HostWorkspaceRegistry,
 } from './dsh.d.ts';
 import { SessionImportRpcService } from './rpc.js';
@@ -38,8 +36,6 @@ export function apply(ctx: any, config: Config = {}): void {
     scanCacheStore,
     getPersistence: () => ctx.get?.('sessionPersistence') as HostSessionPersistence | undefined,
     getWorkspaceRegistry: () => ctx.get?.('workspaceRegistry') as HostWorkspaceRegistry | undefined,
-    getProjectionCache: () => ctx.get?.('sessionProjectionCache') as HostSessionProjectionCache | undefined,
-    getSessionStore: () => ctx.get?.('sessions') as HostSessionStore | undefined,
     warn: (message) => ctx.logger?.warn?.(message),
   });
 

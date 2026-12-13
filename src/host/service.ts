@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
-import { Session, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session';
 import { getAdapter, getAllAdapters } from '../core/adapters/index.js';
 import { convertToDshSession } from '../core/converter.js';
+import { validateDshSessionLog } from '../core/session-validation.js';
 import {
   canonicalPathKey,
   cleanWorkspacePath,
@@ -32,8 +32,6 @@ import {
 } from '../core/types.js';
 import type {
   HostSessionPersistence,
-  HostSessionProjectionCache,
-  HostSessionStore,
   HostWorkspace,
   HostWorkspaceRegistry,
 } from './dsh.d.ts';
@@ -45,8 +43,6 @@ export interface SessionImportServiceDeps {
   readonly scanCacheStore?: ScanCacheStore;
   readonly getPersistence: () => HostSessionPersistence | undefined;
   readonly getWorkspaceRegistry: () => HostWorkspaceRegistry | undefined;
-  readonly getProjectionCache?: () => HostSessionProjectionCache | undefined;
-  readonly getSessionStore?: () => HostSessionStore | undefined;
   readonly adapterContextOverrides?: Partial<HarnessAdapterContext>;
   readonly warn?: (message: string) => void;
 }
@@ -546,8 +542,6 @@ export class SessionImportService {
     if (!persistence) {
       throw new Error('DSH sessionPersistence service is unavailable.');
     }
-    const projectionCache = this.deps.getProjectionCache?.();
-    const sessionStore = this.deps.getSessionStore?.();
 
     const settings = await this.deps.settingsStore.load();
     const targetMode = request.targetMode ?? 'auto';
@@ -616,14 +610,7 @@ export class SessionImportService {
             titlePrefixMode,
           });
 
-          // Validate against DSH's real Session.create() BEFORE writing anything to disk.
-          Session.create(
-            SessionId(converted.header.id),
-            converted.events as any,
-            converted.header as any,
-            undefined,
-            sessionStore?.messageProjections as any,
-          );
+          await validateDshSessionLog(converted.header, converted.events);
 
           signal?.throwIfAborted();
           const handle = await persistence.create(converted.header, { signal });
@@ -634,18 +621,6 @@ export class SessionImportService {
             await handle.flush();
           } finally {
             await handle.close();
-          }
-
-          try {
-            projectionCache?.coldSnapshot(
-              converted.header,
-              SessionLogOffset(0) as number,
-              converted.events,
-            );
-          } catch (error) {
-            this.deps.warn?.(
-              `dsh-session-import: projection cache warmup skipped for ${converted.header.id}: ${error instanceof Error ? error.message : String(error)}`,
-            );
           }
 
           await workspace.attachSession(converted.header.id);

@@ -1,6 +1,6 @@
 {
   "name": "@ddnoodles/dsh-session-import",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "publishConfig": {
     "access": "public"
   },
@@ -28,7 +28,7 @@
   ],
   "engines": {
     "node": ">=24.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": ">=0.2.2-rc.1 <0.4.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -40,25 +40,32 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-session": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-session": ">=0.2.2-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-session-store": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.4.0",
     "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0"
   },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-session-store": {
+      "optional": true
+    }
+  },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-session": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.1",
-    "@deepseek-ai/schemastery": "3.19.0",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-home-paths": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-session-store": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "3.20.0",
     "@types/node": "24.10.1",
-    "@types/react": "18.3.27",
-    "@types/react-dom": "18.3.7",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.7",
     "esbuild": "0.27.0",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
     "typescript": "5.9.3",
     "vitest": "4.0.18"
   },

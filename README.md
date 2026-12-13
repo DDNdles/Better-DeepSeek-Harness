@@ -7,7 +7,7 @@
 <p>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="DSH 0.2.x–0.3.x" src="https://img.shields.io/badge/dsh-0.2.x%E2%80%930.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="src/core/adapters/index.ts"><img alt="14 Harnesses" src="https://img.shields.io/badge/harnesses-14_supported-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-session-import"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-session-import?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -42,7 +42,7 @@
   <img alt="跨 Harness 会话迁移界面预览" src="docs/preview.zh.svg" width="100%" />
 </p>
 
-> **设计边界与致谢**：插件坚持零自定义会话事件类型、严格只读扫描与最小侵入原则——所有交互融入客户端原生「设置 → 会话迁移」页并完全复用官方 `@deepseek-ai/dsh-client-ui-primitives` 组件，SQLite 源库通过 Node 24 内置 `node:sqlite` 只读模式及 WAL 临时快照安全读取（零原生编译依赖、绝不改动原工具数据），写入前均经 DSH 真实 `Session.create()` 校验。跨工具迁移交互与项目分组选择体验参照 ZCode 设计，完整归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
+> **设计边界与致谢**：插件坚持零自定义会话事件类型、严格只读扫描与最小侵入原则——所有交互融入客户端原生「设置 → 会话迁移」页并完全复用官方 `@deepseek-ai/dsh-client-ui-primitives` 组件，SQLite 源库通过 Node 24 内置 `node:sqlite` 只读模式及 WAL 临时快照安全读取（零原生编译依赖、绝不改动原工具数据），写入前在 DSH 0.3.x 经 `@deepseek-ai/dsh-session-store` 的 `validateSessionLog` 校验，旧版 DSH 回退到 `Session.create()`。跨工具迁移交互与项目分组选择体验参照 ZCode 设计，完整归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
@@ -52,7 +52,7 @@
 | --- | --- | --- |
 | **14 款 Harness 适配器** | `src/core/adapters/*.ts` | 跨平台（Windows / macOS / Linux + 环境变量 + 自定义目录）统一发现与解析 14 款主流工具的 JSONL、JSON、树状 DAG（Pi）、SQLite（OpenCode v2/v1、Cursor、Hermes、Kiro CLI、WorkBuddy）、Event Stream（Kimi Code）及 Antigravity Transcript |
 | **只读安全存储层** | `src/core/paths.ts` + `sqlite.ts` | 基于 Node 24 原生 `node:sqlite` 实现零原生编译依赖的只读 SQLite 读取（锁库时自动回退至 WAL 临时只读快照）；内置编码路径贪心文件系统还原与 `file://` URI 解码 |
-| **原生 DSH v4 转换器** | `src/core/converter.ts` | 对齐 DSH 官方 `LogBuilder` 规范，将异构对话无损转换为标准 `turn/start`、`step/start`、`user/message`、`assistant/message`（含 `reasoning`）、`tool/call`、`tool/result` 与 `session/title` 事件，写入前经 `Session.create()` 真实验证 |
+| **原生 DSH v4 转换器** | `src/core/converter.ts` | 对齐 DSH 官方 `LogBuilder` 规范，将异构对话无损转换为标准 `turn/start`、`step/start`、`user/message`、`assistant/message`（含 `reasoning`）、`tool/call`、`tool/result` 与 `session/title` 事件，写入前经原生 session log 校验 |
 | **工作区与幂等服务** | `src/host/service.ts` + `storage.ts` + `rpc.ts` | 通过 DSH 原生 `sessionPersistence`、`sessionProjectionCache` 与 `workspaceRegistry` 完成会话落盘与工作区自动匹配/新建，并通过 `~/.dsh/dsh-session-import/state.json` 实现来源去重与 Owner 权限校验 |
 | **原生设置迁移台** | `src/client/settings.tsx` | 复用 `@deepseek-ai/dsh-client-ui-primitives` 构建 ZCode 风格迁移工作台：来源徽章筛选、项目树多选、对话预览弹窗、一键仅添加项目工作区及高级路径覆盖 |
 
@@ -64,7 +64,7 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.4.0` | 同时兼容 DSH 0.2.x 与 0.3.0-rc.1 的 CLI、Web 与 Desktop 客户端 |
 | Node.js | `>= 24.0.0` | 原生 ESM 运行时与内置 `node:sqlite`（零原生依赖编译） |
 | 搭配推荐 | [`dsh-share`](https://github.com/DDNdles/dsh-share) · [`dsh-archive-manager`](https://github.com/DDNdles/dsh-archive-manager) | 迁移后的原生会话可直接分享导出、归档管理或继续对话 |
 
@@ -93,7 +93,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-session-import-0.1.7.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-session-import-0.1.8.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -102,7 +102,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-session-import-0.1.7.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-session-import-0.1.8.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -172,5 +172,5 @@ dsh-session-import/
 ├── locale/                       # 8 门 DSH 界面语言包（zh / en / ja / de / es / fr / pt / ru）
 ├── docs/                         # DSH 插件详情页文档与矢量预览图（DETAIL*.md / preview*.svg）
 ├── scripts/                      # build / verify / verify-profile
-└── tests/                        # 14 款适配器 + DSH Session.create() 校验 + 端到端迁移 + 打包激活校验
+└── tests/                        # 14 款适配器 + DSH session log 校验 + 端到端迁移 + 打包激活校验
 ```
