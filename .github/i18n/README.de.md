@@ -79,7 +79,7 @@ dsh plugin --profile web add @ddnoodles/dsh-workflow
 dsh plugin --profile desktop add @ddnoodles/dsh-workflow
 ```
 
-Laden Sie `ddnoodles-dsh-workflow-0.1.8.tgz` aus den [Releases](https://github.com/DDNdles/dsh-workflow/releases) herunter oder bauen Sie das Paket selbst:
+Laden Sie `ddnoodles-dsh-workflow-0.1.9.tgz` aus den [Releases](https://github.com/DDNdles/dsh-workflow/releases) herunter oder bauen Sie das Paket selbst:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-workflow.git
@@ -92,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI- / Web-Profil**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-workflow-0.1.8.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-workflow-0.1.9.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -101,7 +101,7 @@ node scripts/verify-profile.mjs --profile web
 Installieren Sie die `.tgz`-Datei über **Einstellungen → Plugins → Aus Datei installieren** oder über die gebündelte Desktop-CLI und starten Sie die App neu:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-workflow-0.1.8.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-workflow-0.1.9.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
