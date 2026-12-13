@@ -1,5 +1,9 @@
 # Changelog
 
+# 0.1.6 - 2026-12-13
+
+- Support DSH 0.3.0-rc.1 with updated Cordis, Typert, Schemastery, and React 19 development contracts.
+
 ## 0.1.4 - 2026-12-10
 
 ### Security
