@@ -51,6 +51,8 @@ const requiredFiles = [
   'package/icon.svg',
   'package/dist/host/index.js',
   'package/dist/host/workflow.js',
+  'package/dist/host/session-import.js',
+  'package/dist/host/share.js',
   'package/dist/host/skills/grill-me/SKILL.md',
   ...['SKILL.md', 'examples.md', 'patterns.md'].map((file) => `package/skills/dynamic-workflows/${file}`),
   ...MODULE_CATALOG.flatMap(({ id }) => [

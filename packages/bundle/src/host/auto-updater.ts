@@ -96,7 +96,19 @@ export function compareSemver(a: string, b: string): number {
   if (pa.prerelease === pb.prerelease) return 0;
   if (!pa.prerelease) return 1;
   if (!pb.prerelease) return -1;
-  return pa.prerelease.localeCompare(pb.prerelease);
+  const left = pa.prerelease.split('.');
+  const right = pb.prerelease.split('.');
+  for (let index = 0; index < Math.min(left.length, right.length); index++) {
+    const first = left[index];
+    const second = right[index];
+    if (first === second) continue;
+    const firstNumeric = /^\d+$/.test(first);
+    const secondNumeric = /^\d+$/.test(second);
+    if (firstNumeric !== secondNumeric) return firstNumeric ? -1 : 1;
+    if (firstNumeric && first.length !== second.length) return first.length - second.length;
+    return first < second ? -1 : 1;
+  }
+  return left.length - right.length;
 }
 
 export function pickNewestCompatibleVersion(

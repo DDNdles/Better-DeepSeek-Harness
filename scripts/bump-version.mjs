@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SEMVER_RE = /^(\d+)\.(\d+)\.(\d+)$/;
+const SEMVER_RE = /^(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/;
 
 // Precomputed Segoe UI Bold 11px glyph outlines ([advanceWidth, absoluteSvgPathD])
 // Enables byte-identical Hero SVG kicker updates on Windows, macOS, and Ubuntu CI with zero external deps.
@@ -38,6 +38,7 @@ export function computeNextVersion(current, target = 'patch') {
   if (target === 'sync') return current;
   const [major, minor, patch] = match.slice(1).map(Number);
 
+  if (target === 'patch' && match[4]) return `${major}.${minor}.${patch}-rc.${Number(match[4]) + 1}`;
   if (target === 'patch') return `${major}.${minor}.${patch + 1}`;
   if (target === 'minor') return `${major}.${minor + 1}.0`;
   if (target === 'major') return `${major + 1}.0.0`;
@@ -121,7 +122,7 @@ export function updateHeroSvgVersion(svgContent, newVersion, prefix = DEFAULT_HE
   if (taggedMatch) {
     const existingLabel = taggedMatch[1];
     const fill = taggedMatch[2];
-    const basePrefix = existingLabel.replace(/\s*·\s*v\d+\.\d+\.\d+\s*$/, '').trim() || prefix;
+    const basePrefix = existingLabel.replace(/\s*·\s*v\d+\.\d+\.\d+(?:-rc\.\d+)?\s*$/, '').trim() || prefix;
     const nextLabel = `${basePrefix} · v${newVersion}`;
     return svgContent.replace(taggedRe, renderKickerPath(nextLabel, { fill }));
   }
@@ -139,7 +140,7 @@ export function updateHeroSvgVersion(svgContent, newVersion, prefix = DEFAULT_HE
   const textKickerRe = /(<rect\b[^>]*x="56"[^>]*y="(?:48|50)"[^>]*\/>\s*<text\b[^>]*>)([^<]*)(<\/text>)/;
   const textMatch = textKickerRe.exec(svgContent);
   if (textMatch) {
-    const baseText = textMatch[2].replace(/\s*·\s*v\d+\.\d+\.\d+\s*$/, '').trim();
+    const baseText = textMatch[2].replace(/\s*·\s*v\d+\.\d+\.\d+(?:-rc\.\d+)?\s*$/, '').trim();
     return svgContent.replace(textKickerRe, `$1${baseText} · v${newVersion}$3`);
   }
 
@@ -152,7 +153,7 @@ export function updatePreviewSvgVersion(svgContent, newVersion) {
   if (taggedTextRe.test(svgContent)) {
     return svgContent.replace(taggedTextRe, (_, open, body, close) => {
       const updated = /v\d+\.\d+\.\d+/.test(body)
-        ? body.replace(/v\d+\.\d+\.\d+/, `v${newVersion}`)
+        ? body.replace(/v\d+\.\d+\.\d+(?:-rc\.\d+)?/, `v${newVersion}`)
         : `v${newVersion} · ${body}`;
       return `${open}${updated}${close}`;
     });
@@ -163,7 +164,7 @@ export function updatePreviewSvgVersion(svgContent, newVersion) {
   if (taggedGroupRe.test(svgContent)) {
     return svgContent.replace(taggedGroupRe, (_, before, body, after) => {
       const updated = /v\d+\.\d+\.\d+/.test(body)
-        ? body.replace(/v\d+\.\d+\.\d+/, `v${newVersion}`)
+        ? body.replace(/v\d+\.\d+\.\d+(?:-rc\.\d+)?/, `v${newVersion}`)
         : `v${newVersion}`;
       return `${before}${updated}${after}`;
     });
@@ -178,7 +179,7 @@ export function replaceVersionInMarkdown(content, oldVersion, newVersion) {
 
   // Replace tarball filenames (any stale x.y.z for this bundle) without touching engine ranges
   next = next.replace(
-    /better-deepseek-harness-\d+\.\d+\.\d+\.tgz/g,
+    /better-deepseek-harness-\d+\.\d+\.\d+(?:-rc\.\d+)?\.tgz/g,
     `better-deepseek-harness-${newVersion}.tgz`,
   );
   // Replace pinned npm install references if present
@@ -188,7 +189,7 @@ export function replaceVersionInMarkdown(content, oldVersion, newVersion) {
   );
   // Replace GitHub Release download URLs for this repo
   next = next.replace(
-    /(Better-DeepSeek-Harness\/releases\/download\/)v\d+\.\d+\.\d+(\/)/g,
+    /(Better-DeepSeek-Harness\/releases\/download\/)v\d+\.\d+\.\d+(?:-rc\.\d+)?(\/)/g,
     `$1v${newVersion}$2`,
   );
   // Replace explicit version callouts such as "(v0.4.8)" or "（v0.4.8）"

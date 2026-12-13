@@ -166,12 +166,21 @@ const hostBuild = await build({
   ...hostOptions,
   entryPoints: [path.join(BUNDLE_DIR, 'src/host/index.ts')],
   outfile: path.join(DIST_DIR, 'host/index.js'),
-  external: [...hostOptions.external, './workflow.js'],
+  external: [...hostOptions.external, './workflow.js', './session-import.js', './share.js'],
   plugins: [magpiePlugins],
 });
 assert(!Object.keys(hostBuild.metafile.inputs).some((file) =>
   file.includes('modules/workflow/') || file.endsWith('typescript/lib/typescript.js')),
   'Workflow compiler must not be bundled into the startup chunk');
+for (const id of ['session-import', 'share']) {
+  assert(!Object.keys(hostBuild.metafile.inputs).some((file) => file.includes(`modules/${id}/`)),
+    `${id} must not be linked into the startup chunk`);
+  await build({
+    ...hostOptions,
+    entryPoints: [path.join(MODULES_DIR, id, 'src/host/index.ts')],
+    outfile: path.join(DIST_DIR, `host/${id}.js`),
+  });
+}
 
 await prepareWorkflowCompiler();
 const workflowBuild = await build({

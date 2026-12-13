@@ -60,6 +60,7 @@ export class BundleControlService {
   private readonly store: BundleSettingsStore;
   private readonly loaderManagedMode: boolean;
   private reconcileQueue: Promise<void> = Promise.resolve();
+  private disposed = false;
 
   constructor(
     private readonly ctx: any,
@@ -90,6 +91,10 @@ export class BundleControlService {
     void this.reconcile();
   }
 
+  async ready(): Promise<void> {
+    await this.reconcileQueue;
+  }
+
   async attachLoaderModule(id: ModuleId, subCtx: any): Promise<void> {
     if (!(id in MODULE_BY_ID)) {
       throw new Error(`Unknown module: ${id}`);
@@ -115,6 +120,7 @@ export class BundleControlService {
   }
 
   private async reconcileInternal(): Promise<void> {
+    if (this.disposed) return;
     const toggles = this.store.getToggles();
 
     // First unmount any disabled, conflicted, or dependency-blocked modules (reverse order)
@@ -139,15 +145,27 @@ export class BundleControlService {
 
     // Mount eligible wired modules in dependency order
     for (const id of orderedIds) {
+      if (this.disposed) return;
       const desired = this.computeEligibility(id, toggles);
       if (!desired.canMount) continue;
       if (this.handles.has(id)) continue;
 
       const reg = this.hostRegistry.get(id)!;
+      let plugin;
+      try {
+        plugin = 'load' in reg ? await reg.load() : reg.plugin;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        this.statusMap.set(id, { status: 'error', message });
+        this.ctx.logger?.warn?.(`[better-deepseek-harness] module "${id}" failed to load: ${message}`);
+        continue;
+      }
+      if (this.disposed) return;
+      if (!this.computeEligibility(id, this.store.getToggles()).canMount) continue;
       const modConfig = reg.buildConfig ? reg.buildConfig({ dshHome: this.options.dshHome }) : {};
       const mountCtx = this.loaderManagedMode ? (this.loaderContexts.get(id) ?? this.ctx) : this.ctx;
       this.statusMap.set(id, { status: 'active' });
-      const handle = mountIsolatedSubPlugin(mountCtx, id, reg.plugin, modConfig, (status, message) => {
+      const handle = mountIsolatedSubPlugin(mountCtx, id, plugin, modConfig, (status, message) => {
         this.statusMap.set(id, { status, message });
       });
       this.handles.set(id, handle);
@@ -257,6 +275,7 @@ export class BundleControlService {
   }
 
   async dispose(): Promise<void> {
+    this.disposed = true;
     this.loaderContexts.clear();
     const entries = [...this.handles.entries()].reverse();
     this.handles.clear();

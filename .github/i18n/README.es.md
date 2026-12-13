@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../packages/bundle/package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../packages/bundle/package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://www.npmjs.com/package/better-deepseek-harness"><img alt="npm" src="https://img.shields.io/npm/v/better-deepseek-harness?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
@@ -40,19 +40,19 @@
 
 ## Módulos e Instalación
 
-- **Los 21/21 módulos activos (v0.4.10)**: `model-hub`, `orchestrator`, `workflow` (carga diferida), `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
+- **DSH 0.3** · Se mantienen los ajustes de modelos nativos. Las preguntas rápidas funcionan por separado. La búsqueda de herramientas está desactivada inicialmente. Usa 0.4.x con DSH 0.2.
 
 Instala directamente desde npm ([`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness), con actualización automática silenciosa):
 
 ```bash
 # Perfil CLI / Web
-dsh plugin --profile web add better-deepseek-harness
+dsh plugin --profile web add better-deepseek-harness@next
 
 # Perfil Desktop (tras cerrar Desktop)
-dsh plugin --profile desktop add better-deepseek-harness
+dsh plugin --profile desktop add better-deepseek-harness@next
 ```
 
-> **Instalación desde GitHub**: La rama `main` es la raíz del monorepo fuente (sin `dsh.bundle`), por lo que instalar la URL por defecto en DSH falla con `not-bundle`. Si prefieres instalar desde GitHub, usa la rama precompilada `dist` mantenida por CI (`github:DDNdles/Better-DeepSeek-Harness#dist`). Se recomienda el paquete npm `better-deepseek-harness` para instalaciones más ligeras y actualizaciones automáticas.
+> **Instalación desde GitHub**: La rama `main` es la raíz del monorepo fuente (sin `dsh.bundle`), por lo que instalar la URL por defecto en DSH falla con `not-bundle`. Si prefieres instalar desde GitHub, usa la rama precompilada `dist-next` mantenida por CI (`github:DDNdles/Better-DeepSeek-Harness#dist-next`). Se recomienda el paquete npm `better-deepseek-harness` para instalaciones más ligeras y actualizaciones automáticas.
 
 O compila e instala el archivo `.tgz` desde el código fuente:
 
@@ -61,7 +61,7 @@ git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.10.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.1.tgz
 ```
 
 Documentación completa: [English README](README.en.md) · [简体中文 README](../../README.md).

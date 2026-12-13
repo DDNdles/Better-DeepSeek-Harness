@@ -26,7 +26,10 @@ function checkRegistry(side, descriptors) {
       .map(([, binding, specifier]) => [binding, specifier]),
   );
   const rows = [...source.matchAll(/\bid:\s*['"]([^'"]+)['"],\s*plugin:\s*(\w+)/g)];
-  const ids = rows.map(([, id]) => id);
+  const lazyRows = [...source.matchAll(
+    /\bid:\s*['"]([^'"]+)['"],\s*load:\s*\(\)\s*=>\s*import\(['"]([^'"]+)['"]\)/g,
+  )];
+  const ids = [...rows.map(([, id]) => id), ...lazyRows.map(([, id]) => id)];
   assert.deepEqual([...ids].sort(), descriptors.map(({ id }) => id).sort(), `${side} registry differs from catalog`);
   for (const [, id, binding] of rows) {
     const descriptor = descriptors.find((item) => item.id === id);
@@ -38,6 +41,11 @@ function checkRegistry(side, descriptors) {
     for (const dep of descriptor.dependsOn ?? []) {
       assert(ids.slice(0, ids.indexOf(id)).includes(dep), `${side}: ${dep} must precede ${id}`);
     }
+  }
+  for (const [, id, specifier] of lazyRows) {
+    const expected = id === 'session-import' || id === 'share' ? `./${id}.js` : undefined;
+    assert.equal(side, 'host', `${id} uses unsupported lazy loading outside the host registry`);
+    assert.equal(specifier, expected, `Wrong lazy host entry for ${id}`);
   }
 }
 
@@ -98,10 +106,15 @@ for (const { id, stage, kind, legacyPackageName, rpcNamespace, hasClient } of MO
 }
 assert.equal(services.length, 16);
 assertUnique('RPC namespace', services);
-assert.equal(sections.length, 8);
+assert.equal(sections.length, 7);
 assert(sections.includes('dsh-workflow'), 'Missing Workflow section');
 assertUnique('settings.section ID', sections);
-assert(sections.includes('models'), 'Missing Models section');
+const modelHubClient = read(path.join(modules, 'model-hub/src/client/index.tsx'));
+assert(
+  modelHubClient.includes("ctx.slots.inject(FOOTER_SLOT") && modelHubClient.includes("'settings.models.footer'"),
+  'Model Hub extensions must mount inside the official Models section',
+);
+assert(!sections.includes('models'), 'The native Models section must stay available');
 assert(!sections.includes(pkg.name), 'Bundle must not register a Better DSH settings.section');
 assert.equal(pkg.name, 'better-deepseek-harness');
 assert.equal(pkg.version, manifest(root).version);
@@ -112,7 +125,7 @@ assert.equal(pkg.dsh.client.platform, 'web');
 assert.deepEqual([...pkg.dsh.client.inject].sort(), [...injections].sort(), 'Incorrect client injection union');
 assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'Runtime dependencies must be bundled');
 const patch = parse(read(path.join(bundle, pkg.dsh.bundle.patch)));
-assert(patch.some((row) => row.id === 'ui-settings-models' && row.disabled === true), 'Duplicate Models page');
+assert(!patch.some((row) => row.id === 'ui-settings-models' && row.disabled === true), 'Do not disable the official Models page');
 const inserted = patch.flatMap((row) => (Array.isArray(row.insert) ? row.insert : []));
 assert(
   inserted.some((row) => row.name === pkg.name && row.id === undefined),

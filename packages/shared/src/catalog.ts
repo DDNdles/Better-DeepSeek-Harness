@@ -137,7 +137,6 @@ export const MODULE_CATALOG: readonly ModuleDescriptor[] = [
     hasHost: true,
     hasClient: true,
     defaultEnabled: true,
-    dependsOn: ['sidebar-chat'],
     rpcNamespace: 'dshSideQuestion',
   },
   {

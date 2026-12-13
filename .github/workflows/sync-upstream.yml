@@ -151,6 +151,10 @@ jobs:
         run: |
           set -euo pipefail
           SYNC_BRANCH="${{ steps.pull.outputs.branch }}"
+          PACKAGE_VERSION="$(node -p "require('./packages/bundle/package.json').version")"
+          if [[ "$PACKAGE_VERSION" == *-* ]]; then
+            SKIP_RELEASE=true
+          fi
 
           if [ "$SKIP_RELEASE" != "true" ]; then
             NEW_VERSION=$(node scripts/bump-version.mjs patch --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).newVersion")

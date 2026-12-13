@@ -31,25 +31,26 @@ function registrations<T extends { name: string }>() {
   };
 }
 
-async function startHost(ctx: Context, dshHome: string, failCommands = false) {
+async function startHost(ctx: Context, dshHome: string, failCommands = false, entry = hostFile) {
   const sections = registrations();
   const skills = registrations<{ name: string; path?: string; content: string; resourceBase: { path: string } }>();
   const commands = registrations<{ name: string; definitionId?: string; handler: Function }>();
   const tools = registrations();
   const stubs = {
     remoteAccess: { decide: () => ({ kind: 'allow' }) },
-    systemPrompt: { section: sections.register },
+    systemPrompt: { section: sections.register, getSectionOrder: () => [] },
+    agents: { list: () => [] },
     sessions: { list: () => [] },
     llm: {},
     compaction: {},
     skills,
     commands: failCommands ? { register() { throw new Error('command registration failed'); } } : commands,
-    tools: { register: tools.register, guard: () => () => {} },
+    tools: { register: tools.register, guard: () => () => {}, include: () => () => {}, getAll: () => [] },
   };
   for (const [name, service] of Object.entries(stubs)) ctx.reflect.provide(name as never, service as never);
   await ctx.plugin(TypertRegistry);
   await ctx.plugin(TypertGatewayService);
-  const bundle = await ctx.plugin(await import(pathToFileURL(hostFile).href), { dshHome });
+  const bundle = await ctx.plugin(await import(pathToFileURL(entry).href), { dshHome });
   const gateway = ctx.get('typertGateway') as TypertGatewayService;
   const call = (namespace: string, endpoint: string, payload: Record<string, unknown> = {}) =>
     gateway.invoke({ namespace, method: 'call', args: { endpoint, payload }, peer: peer as never });
@@ -73,7 +74,7 @@ async function withHost(test: (ctx: Context, home: string) => Promise<void>) {
 }
 
 describe('better-deepseek-harness Phase 3 bundle', () => {
-  it('enables all 21 modules, leaves workflow pending without services and cascades toggles', () =>
+  it('enables 21 modules, waits for workflow services and keeps lightweight questions independent', () =>
     withHost(async (ctx, home) => {
       const { bundle, call, control, sections, skills, commands, tools } = await startHost(ctx, home);
       const status = await control('status');
@@ -116,8 +117,8 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
 
       const disabled = await control('toggleModule', { id: 'sidebar-chat', enabled: false });
       expect(disabled.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('disabled');
-      expect(disabled.modules.find((item) => item.id === 'side-question')?.status).toBe('dependency-disabled');
-      expect(sections.entries.has('dsh-side-question:context')).toBe(false);
+      expect(disabled.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
+      expect(sections.entries.has('dsh-side-question:context')).toBe(true);
       const restored = await control('resetDefaults');
       expect(restored.modules.filter((item) => item.status === 'active')).toHaveLength(21);
       expect(sections.entries.has('dsh-side-question:context')).toBe(true);
@@ -128,7 +129,6 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       const { call, control, skills, commands, tools } = await startHost(ctx, home);
       const unregister = vi.fn();
       const services = {
-        agents: { list: () => [] },
         subagents: { registerProvider: () => unregister },
         sessionPersistence: {}, sessionQuery: {}, ptcRuntime: {}, sandboxPolicy: {}, sandbox: {},
         subprocess: {}, workingDirectory: {}, fs: {}, approval: {},
@@ -156,6 +156,24 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(unregister).toHaveBeenCalledTimes(1);
       expect(skills.entries.has('grill-me')).toBe(true);
     }), 15000);
+
+  it('isolates unavailable module chunks without blocking healthy siblings', async () => {
+    const folder = await fs.mkdtemp(path.join(path.dirname(dist), '.tmp-host-'));
+    try {
+      const entry = path.join(folder, 'index.js');
+      await fs.copyFile(hostFile, entry);
+      await withHost(async (ctx, home) => {
+        const { call, control } = await startHost(ctx, home, false, entry);
+        const status = await control('status');
+        for (const id of ['session-import', 'share']) {
+          expect(status.modules.find((item) => item.id === id)).toMatchObject({ status: 'error' });
+        }
+        expect(await call('dshNotify', 'settings')).toMatchObject({ enabled: true });
+      });
+    } finally {
+      await fs.rm(folder, { recursive: true, force: true });
+    }
+  });
 
   it('skips standalone plugins and isolates a failed command registration from sibling RPCs', () =>
     withHost(async (ctx, home) => {
@@ -208,9 +226,8 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       await new Promise((resolve) => setTimeout(resolve, 30));
       const afterDispose = await control('status');
       expect(afterDispose.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('disabled');
-      expect(afterDispose.modules.find((item) => item.id === 'side-question')?.status).toBe('dependency-disabled');
+      expect(afterDispose.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
 
-      // Re-mounting restores both sidebar-chat and side-question
       const sidebarMod = await import(pathToFileURL(path.join(dist, 'host/modules/sidebar-chat.js')).href);
       ctx.plugin(sidebarMod);
       await new Promise((resolve) => setTimeout(resolve, 30));
@@ -266,6 +283,6 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
     expect(mounted).toHaveLength(19);
     expect(mounted).toContain('bdsh:workflow');
     expect(mounted).toEqual(ACTIVE_MODULES.filter(({ hasClient }) => hasClient).map(({ id }) => `bdsh:${id}`));
-    expect(mounted.indexOf('bdsh:sidebar-chat')).toBeLessThan(mounted.indexOf('bdsh:side-question'));
+    expect(mounted).toContain('bdsh:side-question');
   });
 });

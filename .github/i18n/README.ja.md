@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../packages/bundle/package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../packages/bundle/package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://www.npmjs.com/package/better-deepseek-harness"><img alt="npm" src="https://img.shields.io/npm/v/better-deepseek-harness?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
@@ -40,7 +40,7 @@
 
 ## アーキテクチャとモジュール
 
-- **全 21/21 モジュール統合完了（v0.4.10）**：`model-hub`、`orchestrator`、`workflow`（遅延読み込みチャンク）、`autocompact`、`toolsearch`、`sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate`、`active-top`、`archive-manager`、`session-import`、`share`、`notify`、`skill-manager`、`agent-md`、`usage`、`clean`
+- **DSH 0.3** · 標準モデル設定を維持し、クイック質問は単独で使えます。ツール検索は初期状態でオフです。DSH 0.2 では 0.4.x をお使いください。
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -50,13 +50,13 @@ npm（[`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add better-deepseek-harness
+dsh plugin --profile web add better-deepseek-harness@next
 
 # Desktop クライアント（終了後に実行）
-dsh plugin --profile desktop add better-deepseek-harness
+dsh plugin --profile desktop add better-deepseek-harness@next
 ```
 
-> **GitHub からインストールする場合**: `main` ブランチはモノレポのソースルート（`dsh.bundle` なし）のため、デフォルト URL をそのまま指定すると `not-bundle` エラーになります。GitHub 経由でインストールする場合は CI 自動更新のビルド済み `dist` ブランチ（`github:DDNdles/Better-DeepSeek-Harness#dist`）を指定してください。通常は上記の npm パッケージ `better-deepseek-harness` を推奨します。
+> **GitHub からインストールする場合**: `main` ブランチはモノレポのソースルート（`dsh.bundle` なし）のため、デフォルト URL をそのまま指定すると `not-bundle` エラーになります。GitHub 経由でインストールする場合は CI 自動更新のビルド済み `dist-next` ブランチ（`github:DDNdles/Better-DeepSeek-Harness#dist-next`）を指定してください。通常は上記の npm パッケージ `better-deepseek-harness` を推奨します。
 
 またはソースからビルドして `.tgz` をインストールします：
 
@@ -65,7 +65,7 @@ git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.10.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.1.tgz
 ```
 
 詳細は [English README](README.en.md) または [简体中文 README](../../README.md) をご覧ください。

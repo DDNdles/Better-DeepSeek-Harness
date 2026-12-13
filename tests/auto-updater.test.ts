@@ -25,6 +25,13 @@ afterEach(() => {
 });
 
 describe('BundleAutoUpdater', () => {
+  it('orders numeric RC versions and keeps stable installations on stable releases', () => {
+    const candidates = [{ version: '0.5.0-rc.10' }, { version: '0.5.0-rc.2' }];
+    expect(pickNewestCompatibleVersion(candidates, '0.5.0-rc.1')).toBe('0.5.0-rc.10');
+    expect(pickNewestCompatibleVersion(candidates, '0.4.10')).toBeFalsy();
+    expect(pickNewestCompatibleVersion([...candidates, { version: '0.5.0' }], '0.5.0-rc.2')).toBe('0.5.0');
+  });
+
   it('picks the newest compatible, non-deprecated, stable semver version', () => {
     const picked = pickNewestCompatibleVersion(
       [

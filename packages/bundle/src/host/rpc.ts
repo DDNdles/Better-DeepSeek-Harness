@@ -40,6 +40,7 @@ export class BundleControlRpcService extends TypertRemoteService {
     const body = payload && typeof payload === 'object' ? payload : {};
     switch (endpoint) {
       case 'status':
+        await this.service.ready();
         return this.service.getStatus();
 
       case 'toggleModule': {

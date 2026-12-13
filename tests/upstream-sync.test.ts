@@ -40,7 +40,8 @@ describe('upstream-modules.json & release helpers', () => {
     const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
       version: string;
     };
-    const [major, minor, patch] = rootPkg.version.split('.').map(Number);
+    const [base, candidate] = rootPkg.version.split('-rc.');
+    const [major, minor, patch] = base.split('.').map(Number);
 
     const runDryBump = (target: string) =>
       JSON.parse(
@@ -53,7 +54,8 @@ describe('upstream-modules.json & release helpers', () => {
 
     const patchRes = runDryBump('patch');
     expect(patchRes.oldVersion).toBe(rootPkg.version);
-    expect(patchRes.newVersion).toBe(`${major}.${minor}.${patch + 1}`);
+    expect(patchRes.newVersion).toBe(candidate ? `${base}-rc.${Number(candidate) + 1}` : `${major}.${minor}.${patch + 1}`);
+    expect(runDryBump(base).newVersion).toBe(base);
     expect(patchRes.dryRun).toBe(true);
     expect(patchRes.changedFiles).toContain('package.json');
     expect(patchRes.changedFiles).toContain('packages/bundle/package.json');

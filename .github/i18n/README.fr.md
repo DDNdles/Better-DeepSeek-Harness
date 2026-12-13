@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../packages/bundle/package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../packages/bundle/package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://www.npmjs.com/package/better-deepseek-harness"><img alt="npm" src="https://img.shields.io/npm/v/better-deepseek-harness?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
@@ -40,19 +40,19 @@
 
 ## Modules et Installation
 
-- **Les 21/21 modules actifs (v0.4.10)** : `model-hub`, `orchestrator`, `workflow` (chargement différé), `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
+- **DSH 0.3** · Les paramètres natifs des modèles restent accessibles. Les questions rapides fonctionnent séparément. La recherche d’outils est désactivée par défaut. Utilisez 0.4.x pour DSH 0.2.
 
 Installez directement depuis npm ([`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness), avec mises à jour automatiques silencieuses) :
 
 ```bash
 # Profil CLI / Web
-dsh plugin --profile web add better-deepseek-harness
+dsh plugin --profile web add better-deepseek-harness@next
 
 # Profil Desktop (après avoir fermé Desktop)
-dsh plugin --profile desktop add better-deepseek-harness
+dsh plugin --profile desktop add better-deepseek-harness@next
 ```
 
-> **Installation depuis GitHub** : La branche `main` est la racine source du monorepo (sans `dsh.bundle`), ce qui provoque l'erreur `not-bundle` dans DSH. Pour installer depuis GitHub, utilisez la branche précompilée `dist` maintenue par CI (`github:DDNdles/Better-DeepSeek-Harness#dist`). Le paquet npm `better-deepseek-harness` reste recommandé pour des mises à jour automatiques.
+> **Installation depuis GitHub** : La branche `main` est la racine source du monorepo (sans `dsh.bundle`), ce qui provoque l'erreur `not-bundle` dans DSH. Pour installer depuis GitHub, utilisez la branche précompilée `dist-next` maintenue par CI (`github:DDNdles/Better-DeepSeek-Harness#dist-next`). Le paquet npm `better-deepseek-harness` reste recommandé pour des mises à jour automatiques.
 
 Ou compilez et installez le paquet `.tgz` depuis les sources :
 
@@ -61,7 +61,7 @@ git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.10.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.1.tgz
 ```
 
 Documentation complète : [English README](README.en.md) · [简体中文 README](../../README.md).

@@ -12,8 +12,6 @@ import * as notifyHost from '../../../modules/notify/src/host/index.js';
 import * as officeAnnotateHost from '../../../modules/office-annotate/index.js';
 import * as orchestratorHost from '../../../modules/orchestrator/src/host/index.js';
 import * as outputStyleHost from '../../../modules/output-style/src/host/index.js';
-import * as sessionImportHost from '../../../modules/session-import/src/host/index.js';
-import * as shareHost from '../../../modules/share/src/host/index.js';
 import * as sidebarChatHost from '../../../modules/sidebar-chat/index.js';
 import * as sideQuestionHost from '../../../modules/side-question/src/host/index.js';
 import * as skillManagerHost from '../../../modules/skill-manager/src/host/index.js';
@@ -22,11 +20,14 @@ import * as turnRailHost from '../../../modules/turn-rail/index.js';
 import * as usageHost from '../../../modules/usage/src/host/index.js';
 import * as workflowHost from './workflow-lazy.js';
 
-export interface HostModuleRegistration {
+type HostModuleSource = { readonly plugin: CordisPluginLike } | {
+  readonly load: () => Promise<CordisPluginLike>;
+};
+
+export type HostModuleRegistration = HostModuleSource & {
   readonly id: ModuleId;
-  readonly plugin: CordisPluginLike;
   readonly buildConfig?: (rootConfig: { dshHome: string }) => Record<string, unknown>;
-}
+};
 
 const withHome = ({ dshHome }: { dshHome: string }) => ({ dshHome });
 const withDataDir = (plugin: { name: string }) =>
@@ -51,8 +52,16 @@ export const WIRED_HOST_MODULES: readonly HostModuleRegistration[] = [
   { id: 'office-annotate', plugin: officeAnnotateHost },
   { id: 'active-top', plugin: activeTopHost },
   { id: 'archive-manager', plugin: archiveManagerHost },
-  { id: 'session-import', plugin: sessionImportHost, buildConfig: withDataDir(sessionImportHost) },
-  { id: 'share', plugin: shareHost, buildConfig: withDataDir(shareHost) },
+  {
+    id: 'session-import',
+    load: () => import('./session-import.js'),
+    buildConfig: withDataDir({ name: 'dsh-session-import' }),
+  },
+  {
+    id: 'share',
+    load: () => import('./share.js'),
+    buildConfig: withDataDir({ name: 'dsh-share' }),
+  },
   { id: 'skill-manager', plugin: skillManagerHost, buildConfig: withHome },
   { id: 'agent-md', plugin: agentMdHost, buildConfig: withHome },
   { id: 'notify', plugin: notifyHost, buildConfig: withHome },
