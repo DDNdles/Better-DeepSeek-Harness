@@ -4,9 +4,9 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Session, SessionId } from '@deepseek-ai/dsh-session';
 import { getAdapter } from '../src/core/adapters/index.js';
 import { convertToDshSession } from '../src/core/converter.js';
+import { validateDshSessionLog } from '../src/core/session-validation.js';
 import { ALL_HARNESS_IDS, type HarnessAdapterContext, type HarnessId } from '../src/core/types.js';
 
 const tempDirs: string[] = [];
@@ -29,7 +29,7 @@ afterEach(() => {
   }
 });
 
-describe('All 14 Harness Adapters + Real DSH Session.create() Validation', () => {
+describe('All 14 Harness Adapters + DSH log validation', () => {
   it('registers all 14 requested harnesses', () => {
     expect(ALL_HARNESS_IDS).toEqual([
       'codex',
@@ -52,7 +52,7 @@ describe('All 14 Harness Adapters + Real DSH Session.create() Validation', () =>
     }
   });
 
-  it('scans, parses, converts, and validates all 14 harnesses against DSH Session.create()', async () => {
+  it('scans, parses, converts, and validates all 14 harnesses with validateSessionLog', async () => {
     const home = makeTempDir('dsh-si-home-');
     const roaming = path.join(home, 'AppData', 'Roaming');
     const local = path.join(home, 'AppData', 'Local');
@@ -374,7 +374,6 @@ describe('All 14 Harness Adapters + Real DSH Session.create() Validation', () =>
       ].join('\n') + '\n',
     );
 
-    // Run every single one of the 14 adapters, load full session, convert to DSH v4, and validate with REAL `Session.create()`!
     for (const id of ALL_HARNESS_IDS) {
       const adapter = getAdapter(id as HarnessId);
       const scanResult = await adapter.scan(ctx);
@@ -400,13 +399,8 @@ describe('All 14 Harness Adapters + Real DSH Session.create() Validation', () =>
       expect(converted.turnCount).toBeGreaterThanOrEqual(1);
       expect(converted.events.length).toBeGreaterThanOrEqual(5);
 
-      // REAL DSH Session.create() validation — guarantees 100% native DSH compatibility!
-      const dshSession = Session.create(
-        SessionId(converted.header.id),
-        converted.events as any,
-        converted.header as any,
-      );
-      expect(dshSession.id).toBe(converted.header.id);
+      await expect(validateDshSessionLog(converted.header, converted.events)).resolves.toBeUndefined();
+      await expect(validateDshSessionLog(converted.header, converted.events.slice(1))).rejects.toThrow(/seq/);
     }
   });
 });

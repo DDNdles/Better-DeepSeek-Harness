@@ -55,7 +55,7 @@
   <rect x="338" y="66" width="266" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
   <circle cx="353" cy="84" r="5" fill="#10B981" fill-opacity="0.2" />
   <circle cx="353" cy="84" r="2.5" fill="#10B981" />
-  <text x="365" y="88" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#475569">Session.create() 校验通过 · 自动挂载工作区</text>
+  <text x="365" y="88" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#475569">原生会话日志校验通过 · 自动挂载工作区</text>
 
   <!-- Preserved native transcript card -->
   <rect x="338" y="114" width="266" height="114" rx="9" fill="#FFFFFF" stroke="#E2E8F0" />
@@ -83,6 +83,6 @@
   </defs>
   <g data-version-badge="true">
     <rect x="580" y="284" width="50" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#D5DFF8" stroke-width="0.8" />
-    <text x="605" y="293.2" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="#3A7BE0">v0.1.7</text>
+    <text x="605" y="293.2" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="#3A7BE0">v0.1.8</text>
   </g>
 </svg>

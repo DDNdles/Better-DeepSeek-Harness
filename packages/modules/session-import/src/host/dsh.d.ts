@@ -12,14 +12,6 @@ export interface HostSessionPersistence {
   stat?(id: string, options?: { signal?: AbortSignal }): Promise<unknown>;
 }
 
-export interface HostSessionStore {
-  readonly messageProjections?: readonly unknown[];
-}
-
-export interface HostSessionProjectionCache {
-  coldSnapshot(header: SessionHeaderData, offset: number, events: readonly SessionEventRecord[]): void;
-}
-
 export interface HostWorkspace {
   readonly id: string;
   readonly path: string;

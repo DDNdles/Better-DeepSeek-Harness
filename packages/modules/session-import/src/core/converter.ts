@@ -10,8 +10,8 @@ import {
   type NormalizedSession,
   type NormalizedToolCall,
   type NormalizedToolResult,
-  type SessionEventRecord,
   type SessionHeaderData,
+  type SessionEventRecord,
   type TitlePrefixMode,
 } from './types.js';
 
@@ -185,7 +185,7 @@ function groupMessagesIntoTurns(
 /**
  * Convert a normalized external harness session into a 100% canonical DSH v4 session
  * (mirroring official `@deepseek-ai/dsh-deepseek-chat-import`'s `LogBuilder`) so the
- * imported session validates cleanly via `Session.create()` and can be resumed natively in DSH.
+ * imported log can be validated and resumed natively in DSH.
  */
 export function convertToDshSession(
   session: NormalizedSession,
