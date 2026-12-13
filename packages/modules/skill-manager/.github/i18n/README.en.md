@@ -36,26 +36,25 @@
 </p>
 </div>
 
-A **Skills and MCP server management plugin** for **DeepSeek Harness (DSH)**. It adds two dedicated native pages inside DSH Settings — **Settings → Skills** and **Settings → MCP Servers** — bringing per-workspace skill enable/disable overrides, symlink-safe two-step uninstallation, malformed `SKILL.md` diagnostics, unified managed + standalone MCP management, and live connectivity probing across Streamable HTTP (JSON & SSE) and Stdio transports.
+A **Skills management plugin** for **DeepSeek Harness (DSH)**. Manage installed skills and the community skill market in **Settings → Skills**, with workspace-specific controls, safe uninstall, malformed `SKILL.md` diagnostics, and custom public GitHub sources. Configure MCP servers in DSH **Connectors**.
 
 <p align="center">
-  <img alt="Skills and MCP Settings Preview" src="../../docs/preview.svg" width="100%" />
+  <img alt="Skills settings and community market preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-> **Design Boundaries & Attribution**: Built with zero host patches and strict safety guarantees — all UI surfaces follow native DSH `--dsw-alias-*` semantic tokens in light and dark themes; uninstalling symlinked or Windows NTFS Junction skills removes only the link without touching target files; editing `cordis.patch.yml` preserves user comments and `!!js` tags via YAML AST; unloading the plugin cleanly restores original `ctx.skills` method descriptors. Per-workspace override UX, source grouping, malformed skill diagnostics, and MCP failure remediation hints draw partial inspiration from `zai-org/ZCode`. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
+> **Design Boundaries & Attribution**: Built with zero host patches and strict safety guarantees — the UI follows native DSH `--dsw-alias-*` semantic tokens in light and dark themes; uninstalling symlinked or Windows NTFS Junction skills removes only the link without touching target files; unloading the plugin restores original `ctx.skills` method descriptors. Workspace overrides, source grouping, and malformed-skill diagnostics draw partial inspiration from `zai-org/ZCode`. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
-> **DSH 0.3** · Edit managed servers in Connectors. Inspect tools, test connections and reconnect here.
+> **DSH 0.3** · Manage skills and discover community skills in **Settings → Skills**. Manage MCP servers in **Connectors**.
 
 ## Core Architecture
 
 | Layer | Core Modules | Responsibilities |
 | --- | --- | --- |
-| **Policy & Parsing Core** | `src/core/policy.ts` + `frontmatter.ts` + `mcp-validate.ts` | Cross-platform canonical paths & `fs:<baseDir>:<name>` skill keys, exact & longest-ancestor workspace override resolution, DSH `SKILL.md` YAML frontmatter validation/diagnostics, MCP validation, secret redaction (preserving `${credential:...}`), failure classification, and `mcpServers` JSON import |
+| **Policy & Parsing Core** | `src/core/policy.ts` + `frontmatter.ts` | Cross-platform canonical paths & `fs:<baseDir>:<name>` skill keys, exact & longest-ancestor workspace override resolution, and DSH `SKILL.md` YAML frontmatter validation/diagnostics |
 | **Host Skill Governance** | `src/host/skill-manager.ts` + `store.ts` | Wraps `ctx.skills.snapshot`/`list`/`get` via `ctx.effect` and triggers `control.invalidate()` via an empty sync provider; discovers project/user `.dsh/skills`, `.agents/skills`, and bundled preset skills; enforces `lstat`-verified symlink/junction-safe uninstall and atomic JSON persistence |
-| **MCP Bridge & Live Probe** | `src/host/mcp-manager.ts` + `mcp-probe.ts` | Unifies `mcp-manager` managed servers and standalone `@deepseek-ai/dsh-mcp-client` rows in `cordis.patch.yml`; runs a 3-tier probe (`mcpManager.probe` → `dsh-mcp-client` → native JSON-RPC 2.0 HTTP JSON/SSE + Stdio with paginated `tools/list`) |
-| **Dual Settings Pages** | `src/client/SkillsSettingsPage.tsx` + `McpSettingsPage.tsx` + `src/host/rpc.ts` | Mounts **Skills** (`order: 24`) and **MCP Servers** (`order: 25`) in Settings navigation over owner-guarded `dshSkillManager` Typert RPC |
+| **Native Skills Settings** | `src/client/SkillsSettingsPage.tsx` + `src/host/rpc.ts` | Manages installed skills, workspace overrides, and the community market in the Skills settings page |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -65,23 +64,23 @@ A **Skills and MCP server management plugin** for **DeepSeek Harness (DSH)**. It
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Compatible with CLI, Web, and Desktop clients |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | DSH 0.3 prerelease channel; compatible with CLI, Web, and Desktop |
 | Node.js | `>= 24.0.0` | Native ESM runtime and bundling |
-| [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch) (Recommended) | — | Pairs cleanly with deferred on-demand MCP tool loading |
+| [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch) (Recommended) | — | Complements DSH's on-demand tool loading |
 
 ### Install the Plugin
 
-Published on npm as [`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager). Install directly from npm:
+The DSH 0.3 build is published on npm under the `next` tag. DSH 0.2.x users should keep using the matching older release from GitHub Releases.
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-skill-manager
+dsh plugin --profile web add @ddnoodles/dsh-skill-manager@next
 
 # Desktop profile (after closing Desktop)
-dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
+dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager@next
 ```
 
-Download the latest `ddnoodles-dsh-skill-manager-0.3.5.tgz` from [Releases](https://github.com/DDNdles/dsh-skill-manager/releases), or build and pack from source:
+Download a `.tgz` matching your DSH version from [Releases](https://github.com/DDNdles/dsh-skill-manager/releases), or build and pack from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -94,7 +93,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.7.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -103,13 +102,12 @@ node scripts/verify-profile.mjs --profile web
 Choose the `.tgz` package in **Settings → Plugins → Install from file**, or install via the bundled CLI while Desktop is closed and restart:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.7.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
 After restarting DSH:
 1. Open **Settings → Skills**: switch between **Global Defaults** and any workspace, toggle skills per repository, reset workspace overrides, create a new `SKILL.md`, inspect skill contents/files, or uninstall safely.
-2. Open **Settings → MCP Servers**: inspect live connection status and tool counts across managed and standalone MCP servers, click **Test All** or probe individual/draft configs, add/edit/toggle/restart/uninstall servers, or import `{ "mcpServers": { ... } }` JSON snippets.
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
@@ -120,9 +118,6 @@ After restarting DSH:
 | **Per-Workspace Skill Overrides** | Settings → Skills | Syncs DSH workspaces and supports custom directories; maintains independent `inherit / enabled / disabled` overrides per workspace with longest-ancestor matching and one-click reset |
 | **Symlink-Safe Uninstall & Creation** | Settings → Skills | Inline two-step uninstall for user/project skills; detects symlinks and Windows NTFS Junctions and unlinks only the pointer without deleting target folders; built-in `SKILL.md` authoring form |
 | **Diagnostics & Shadow Detection** | Settings → Skills | Flags missing frontmatter, invalid kebab-case names, legacy keys, and YAML errors, plus highlights lower-precedence skills shadowed by same-name entries |
-| **Unified MCP Control Plane** | Settings → MCP Servers | Manages `mcp-manager`, plugin-registered, and standalone `cordis.patch.yml` (`dsh-mcp-client`) entries in one place; masks sensitive headers/env while keeping `${credential:...}` readable |
-| **Multi-Transport Live Probe** | Settings → MCP Servers | One-click single, draft, or bulk connectivity testing over Streamable HTTP (JSON & SSE) and Stdio; displays latency, discovered tools, and categorized troubleshooting hints (auth 401/403, timeout, refused, ENOENT, protocol) |
-| **JSON Snippet Batch Import** | Settings → MCP Servers | Paste standard `{ "mcpServers": { ... } }` JSON blocks to import multiple HTTP or Stdio servers with pre-save connectivity verification |
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 
@@ -130,7 +125,7 @@ After restarting DSH:
 
 `dsh-skill-manager` works seamlessly alongside native DSH features and community plugins such as [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch), [`dsh-workflow`](https://github.com/DDNdles/dsh-workflow), and [`dsh-autocompact`](https://github.com/DDNdles/dsh-autocompact):
 
-- **With `dsh-toolsearch`**: Manage, toggle, and probe any number of MCP servers in `dsh-skill-manager` while letting `dsh-toolsearch` defer `mcp__*` schemas on demand to keep initial prompt tokens minimal. Settings pages align consecutively at `order: 24 / 25 / 26`.
+- **With `dsh-toolsearch`**: Manage skills independently while `dsh-toolsearch` loads tools on demand to keep initial prompt tokens minimal.
 - **With symlinked / multi-repo skill libraries**: Keep shared skills linked into `~/.dsh/skills` while toggling them independently per workspace and safely unlinking without risking source directories.
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
@@ -140,20 +135,20 @@ After restarting DSH:
 ```text
 dsh-skill-manager/
 ├── src/
-│   ├── core/                     # Pure domain logic: types, workspace policy, SKILL.md frontmatter parser, MCP validation
-│   ├── host/                     # Cordis entry, atomic store, ctx.skills governance, MCP bridge, 3-tier probe, RPC & command
-│   └── client/                   # Dual native Settings pages (SkillsSettingsPage / McpSettingsPage), DSH styles & i18n
+│   ├── core/                     # Pure domain logic: types, workspace policy, SKILL.md frontmatter parser
+│   ├── host/                     # Cordis entry, atomic store, ctx.skills governance, RPC & command
+│   └── client/                   # Native Skills settings page, DSH styles & i18n
 ├── locale/                       # 8 DSH UI locales (zh / en / ja / de / es / fr / pt / ru)
 ├── docs/                         # DSH plugin detail docs & vector previews (DETAIL.zh.md / DETAIL.md / preview*.svg)
 ├── scripts/                      # build / verify / verify-profile
-└── tests/                        # 5 test suites (policy, validation, symlink/workspace skills, live HTTP/SSE/Stdio probe, tarball boot)
+└── tests/                        # Tests for policy, workspace skills, market, and tarball boot
 ```
 
 <details>
-<summary>Expand to view r RPC endpoints</summary>
+<summary>Expand to view RPC endpoints</summary>
 
 | Entry | Kind | Purpose |
 | --- | --- | --- |
-| `dshSkillManager/*` | Typert RPC | Exposes `listSkills`, `skillDetail`, `toggleSkill`, `uninstallSkill`, `listMcp`, `probeMcp`, `probeAllMcp`, and unified `call` (owner-only auth on all mutations) |
+| `dshSkillManager/*` | Typert RPC | Exposes skill catalog, details, workspace controls, safe uninstall, and skill-market operations |
 
 </details>
