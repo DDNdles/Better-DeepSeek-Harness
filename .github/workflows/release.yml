@@ -45,6 +45,18 @@ jobs:
           PKG_VER="$(node -p "require('./package.json').version")"
           echo "name=$PKG_NAME" >> "$GITHUB_OUTPUT"
           echo "version=$PKG_VER" >> "$GITHUB_OUTPUT"
+          DSH_RANGE="$(node -p "require('./package.json').engines?.dsh || ''")"
+          NPM_TAG=latest
+          IS_PRERELEASE=false
+          if [[ "$DSH_RANGE" == *'0.3.0-rc.1'* ]]; then
+            NPM_TAG=next
+            IS_PRERELEASE=true
+          fi
+          echo "npm_tag=$NPM_TAG" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+          RELEASE_CHANNEL="DSH 0.2.x stable"
+          if [ "$IS_PRERELEASE" = "true" ]; then RELEASE_CHANNEL="DSH 0.3.0-rc.1 prerelease"; fi
+          echo "release_channel=$RELEASE_CHANNEL" >> "$GITHUB_OUTPUT"
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG_VER="${GITHUB_REF_NAME#v}"
             if [ "$TAG_VER" != "$PKG_VER" ]; then
@@ -84,6 +96,7 @@ jobs:
           subject-path: release/*.tgz
 
       - name: Publish to npm
+        continue-on-error: true
         env:
           NPM_STAGE_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -95,7 +108,8 @@ jobs:
             exit 0
           fi
           # 1) Try OIDC Trusted Publishing directly (zero secrets, permanent)
-          if npm publish "$TGZ" --access public --provenance; then
+          NPM_TAG="${{ steps.meta.outputs.npm_tag }}"
+          if npm publish "$TGZ" --tag "$NPM_TAG" --access public --provenance; then
             echo "Published ${PKG_NAME}@${PKG_VER} directly via OIDC Trusted Publishing."
             exit 0
           fi
@@ -105,7 +119,7 @@ jobs:
             NPMRC_TMP="$(mktemp)"
             trap 'rm -f "$NPMRC_TMP"' EXIT
             printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$NPMRC_TMP"
-            NPM_CONFIG_USERCONFIG="$NPMRC_TMP" npm stage publish "$TGZ" --access public --provenance
+            NPM_CONFIG_USERCONFIG="$NPMRC_TMP" npm stage publish "$TGZ" --tag "$NPM_TAG" --access public --provenance
           else
             echo "OIDC publish failed and NPM_TOKEN is not configured."
             exit 1
@@ -115,7 +129,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.meta.outputs.version }}
+          name: v${{ steps.meta.outputs.version }} · ${{ steps.meta.outputs.release_channel }}
+          prerelease: ${{ steps.meta.outputs.prerelease == 'true' }}
+          make_latest: false
           generate_release_notes: true
+          body: |
+            Compatibility channel: ${{ steps.meta.outputs.release_channel }}.
+            DSH 0.2.x users should continue using the preserved 0.2.x-compatible release.
           files: |
             release/*.tgz
             release/SHA256SUMS.txt
