@@ -13,42 +13,17 @@ import ja from '../../locale/ja.json' with { type: 'json' };
 import pt from '../../locale/pt.json' with { type: 'json' };
 import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
-import { ControlCenterSection } from './ControlCenterSection.js';
 import { ModuleErrorBoundary } from './ErrorBoundary.js';
 import { OfficialFeedbackBridge } from './OfficialFeedbackBridge.js';
 import { WIRED_CLIENT_MODULES } from './registry.js';
 import { fetchControlStatus, type ControlStatusResponse } from './rpc.js';
 
 const NS = 'better-deepseek-harness';
-const SECTION_ID = 'better-deepseek-harness';
+const PLUGIN_ID = 'better-deepseek-harness';
 
 export const inject = ['connection', 'locale', 'slots'] as const;
 
-const CONTROL_CENTER_CSS = `
-.bdsh-settings { display: flex; flex-direction: column; gap: 16px; }
-.bdsh-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.bdsh-title { margin: 0; font-size: 16px; font-weight: 600; color: var(--dsw-alias-label-primary, inherit); }
-.bdsh-subtitle { margin: 4px 0 0; font-size: 13px; color: var(--dsw-alias-label-secondary, #888); }
-.bdsh-header-actions { display: flex; align-items: center; gap: 8px; }
-.bdsh-toolbar { display: flex; flex-direction: column; gap: 10px; }
-.bdsh-search { max-width: 320px; }
-.bdsh-banner { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; font-size: 13px; }
-.bdsh-banner-warn { background: var(--dsw-alias-bg-warning-subtle, rgba(245,158,11,0.12)); color: var(--dsw-alias-label-warning, #b45309); }
-.bdsh-group { border: 1px solid var(--dsw-alias-border-subtle, rgba(128,128,128,0.2)); border-radius: 10px; overflow: hidden; }
-.bdsh-group-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--dsw-alias-bg-secondary, rgba(128,128,128,0.06)); }
-.bdsh-group-header h3 { margin: 0; font-size: 13px; font-weight: 600; }
-.bdsh-group-count { font-size: 12px; color: var(--dsw-alias-label-secondary, #888); }
-.bdsh-list { display: flex; flex-direction: column; }
-.bdsh-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 14px; border-top: 1px solid var(--dsw-alias-border-subtle, rgba(128,128,128,0.14)); }
-.bdsh-row-info { min-width: 0; flex: 1; }
-.bdsh-row-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.bdsh-row-name { font-size: 13px; font-weight: 500; }
-.bdsh-row-pkg { font-size: 11px; color: var(--dsw-alias-label-tertiary, #888); }
-.bdsh-row-desc { margin: 4px 0 0; font-size: 12px; color: var(--dsw-alias-label-secondary, #888); }
-.bdsh-row-msg { margin: 4px 0 0; font-size: 12px; color: var(--dsw-alias-label-warning, #b45309); }
-.bdsh-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--dsw-alias-label-secondary, #888); }
-.bdsh-notice-ok { color: var(--dsw-alias-label-success, #16a34a); }
-.bdsh-notice-error { color: var(--dsw-alias-label-danger, #dc2626); }
+const BUNDLE_CSS = `
 .bdsh-error-box { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 8px; border: 1px solid var(--dsw-alias-border-danger, #dc2626); font-size: 13px; }
 .bdsh-official-switcher-host { padding: 0 24px 6px; }
 .bdsh-official-switcher { display: flex; align-items: center; }
@@ -75,17 +50,6 @@ const CONTROL_CENTER_CSS = `
 .bdsh-modal-submit { width: 100%; height: 44px; border-radius: var(--dsw-radius-lg, 10px); font-size: 14px; font-weight: 500; margin-top: 4px; }
 `;
 
-function BundleNavIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" />
-      <rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.55" />
-      <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.55" />
-      <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function apply(ctx: any): void {
   if (typeof ctx?.locale?.register === 'function') {
     const english = flattenDictionary(en);
@@ -100,8 +64,8 @@ export function apply(ctx: any): void {
   if (typeof document !== 'undefined') {
     ctx.effect(() => {
       const style = document.createElement('style');
-      style.dataset.plugin = SECTION_ID;
-      style.textContent = CONTROL_CENTER_CSS;
+      style.dataset.plugin = PLUGIN_ID;
+      style.textContent = BUNDLE_CSS;
       document.head.append(style);
       return () => style.remove();
     }, 'better-deepseek-harness: styles');
@@ -148,42 +112,8 @@ export function apply(ctx: any): void {
     }
   }, 'better-deepseek-harness: client module lifecycle');
 
-  // Register Control Center settings section
+  // Register Official / Better DSH feedback switcher overlay
   if (typeof ctx?.slots?.inject === 'function') {
-    const WrappedSection = (props: { ctx: any; t: (key: string, params?: Record<string, unknown>) => string }) => (
-      <ModuleErrorBoundary label="Better DeepSeek Harness">
-        <ControlCenterSection
-          ctx={props.ctx}
-          t={props.t}
-          onStatusUpdated={(next) => {
-            void reconcileClientModules(next);
-          }}
-        />
-      </ModuleErrorBoundary>
-    );
-
-    ctx.effect(() =>
-      ctx.slots.inject('settings.section', () =>
-        ctx.slots.register(
-          {
-            name: 'settings.section',
-            id: SECTION_ID,
-            order: 15,
-            label: () => t('settings.nav'),
-            locale: NS,
-            inject: () => ({ ctx, t }),
-          },
-          WrappedSection,
-        ),
-      ),
-    );
-
-    ctx.effect(() =>
-      ctx.slots.inject('settings.section.icon', () =>
-        ctx.slots.register({ name: 'settings.section.icon', id: SECTION_ID, locale: NS }, BundleNavIcon),
-      ),
-    );
-
     const WrappedFeedbackBridge = (props: { ctx: any; t: (key: string, params?: Record<string, unknown>) => string }) => (
       <ModuleErrorBoundary label="Better DeepSeek Harness Feedback">
         <OfficialFeedbackBridge ctx={props.ctx} t={props.t} />
@@ -195,7 +125,7 @@ export function apply(ctx: any): void {
         ctx.slots.register(
           {
             name: 'shell.overlay',
-            id: `${SECTION_ID}-feedback`,
+            id: `${PLUGIN_ID}-feedback`,
             locale: NS,
             inject: () => ({ ctx, t }),
           },

@@ -1,4 +1,4 @@
-import type { ModuleId, ModuleStatusSnapshot, ModuleToggleMap } from '@bdsh/shared';
+import type { ModuleStatusSnapshot, ModuleToggleMap } from '@bdsh/shared';
 
 export interface BundleDiagnostics {
   readonly version: string;
@@ -30,16 +30,4 @@ export async function callControlRpc<T = unknown>(
 
 export function fetchControlStatus(ctx: any, signal?: AbortSignal): Promise<ControlStatusResponse> {
   return callControlRpc<ControlStatusResponse>(ctx, 'status', {}, signal);
-}
-
-export function toggleModuleRpc(
-  ctx: any,
-  id: ModuleId,
-  enabled: boolean,
-): Promise<ControlStatusResponse> {
-  return callControlRpc<ControlStatusResponse>(ctx, 'toggleModule', { id, enabled });
-}
-
-export function resetDefaultsRpc(ctx: any): Promise<ControlStatusResponse> {
-  return callControlRpc<ControlStatusResponse>(ctx, 'resetDefaults', {});
 }

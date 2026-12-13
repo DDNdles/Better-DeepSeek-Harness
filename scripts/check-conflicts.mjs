@@ -98,10 +98,11 @@ for (const { id, stage, kind, legacyPackageName, rpcNamespace, hasClient } of MO
 }
 assert.equal(services.length, 16);
 assertUnique('RPC namespace', services);
-assert.equal(sections.length, 9);
+assert.equal(sections.length, 8);
 assert(sections.includes('dsh-workflow'), 'Missing Workflow section');
 assertUnique('settings.section ID', sections);
-assert(sections.includes('models') && sections.includes(pkg.name), 'Missing Models or Control Center section');
+assert(sections.includes('models'), 'Missing Models section');
+assert(!sections.includes(pkg.name), 'Bundle must not register a Better DSH settings.section');
 assert.equal(pkg.name, 'better-deepseek-harness');
 assert.equal(pkg.version, manifest(root).version);
 assert.equal(pkg.main, './dist/host/index.js');

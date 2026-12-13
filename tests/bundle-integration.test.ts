@@ -237,9 +237,21 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
     expect(load).toHaveBeenCalledTimes(1);
     expect(client.inject).toEqual(['connection', 'locale', 'slots']);
     const register = vi.fn();
+    const injectedSlots: string[] = [];
+    const registeredSlots: Array<{ name: string; id: string }> = [];
     const mounted: string[] = [];
     client.apply({
       locale: { register },
+      slots: {
+        inject: (name: string, fn: () => unknown) => {
+          injectedSlots.push(name);
+          return fn();
+        },
+        register: (meta: { name: string; id: string }) => {
+          registeredSlots.push({ name: meta.name, id: meta.id });
+          return () => {};
+        },
+      },
       effect: (setup: () => unknown) => setup(),
       connection: { rpc: { call: async () => ({
         modules: ACTIVE_MODULES.map(({ id }) => ({ id, enabled: true, status: 'active' })),
@@ -247,6 +259,8 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       plugin: (plugin: { name: string }) => mounted.push(plugin.name),
     });
     await new Promise(setImmediate);
+    expect(injectedSlots).toEqual(['shell.overlay']);
+    expect(registeredSlots).toEqual([{ name: 'shell.overlay', id: 'better-deepseek-harness-feedback' }]);
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);
     expect(mounted).toHaveLength(19);

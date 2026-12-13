@@ -107,7 +107,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.9.t
 & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.4.9.tgz"
 ```
 
-安装重启后打开 **设置 → Better DSH** 即可按 5 大领域分组查看全部模块健康状态、搜索过滤并即时开关已接入模块。
+安装重启后在 **设置 → 插件 → Better DeepSeek Harness** 详情页中即可逐个启停全部 21 个独立模块，不额外占用设置侧边栏。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
