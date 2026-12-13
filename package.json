@@ -1,6 +1,6 @@
 {
   "name": "@ddnoodles/dsh-archive-manager",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "publishConfig": {
     "access": "public"
   },
@@ -30,7 +30,7 @@
   ],
   "engines": {
     "node": ">=24.0.0",
-    "dsh": ">=0.2.2-rc.5 <0.3.0"
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -40,11 +40,11 @@
     "prepack": "npm run build"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.3.0"
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.4.0"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
-    "@types/react": "18.3.27",
+    "@types/react": "19.3.3",
     "esbuild": "0.27.0",
     "typescript": "5.9.3"
   },
