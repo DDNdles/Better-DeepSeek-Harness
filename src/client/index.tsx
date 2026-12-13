@@ -8,7 +8,6 @@ import pt from '../../locale/pt.json' with { type: 'json' };
 import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
 import { flattenDictionary } from './locale.js';
-import { McpSettingsPage } from './McpSettingsPage.js';
 import { SkillsSettingsPage } from './SkillsSettingsPage.js';
 import { SKILL_MANAGER_CSS } from './styles.js';
 
@@ -16,7 +15,6 @@ export { RemoteCallError, rpc } from './rpc.js';
 
 const NS = 'dsh-skill-manager';
 const SKILLS_SECTION_ID = 'dsh-skill-manager-skills';
-const MCP_SECTION_ID = 'dsh-skill-manager-mcp';
 const COMMAND_NAME = 'skill-manager';
 
 type Translator = (key: string, params?: Record<string, unknown>) => string;
@@ -45,28 +43,6 @@ export function SkillsNavIcon({ size }: { size?: number }) {
           stroke="none"
         />
       </g>
-    </svg>
-  );
-}
-
-export function McpNavIcon({ size }: { size?: number }) {
-  const s = size ?? 16;
-  return (
-    <svg
-      width={s}
-      height={s}
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.45"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      style={{ display: 'block', flexShrink: 0, transform: 'translateY(1px)' }}
-    >
-      <path d="M6.2 2.2v2.6M9.8 2.2v2.6" />
-      <path d="M4.2 4.8h7.6v2.1a3.8 3.8 0 0 1-7.6 0V4.8Z" />
-      <path d="M8 10.7v3.1" />
     </svg>
   );
 }
@@ -173,7 +149,6 @@ export function apply(ctx: any) {
     return () => style.remove();
   });
 
-  // Settings Page 1: Skills (global + per-workspace management & market)
   ctx.effect(() =>
     ctx.slots.inject('settings.section', () =>
       ctx.slots.register(
@@ -198,35 +173,6 @@ export function apply(ctx: any) {
           locale: NS,
         },
         ({ size }: any) => <SkillsNavIcon size={size ?? 16} />,
-      ),
-    ),
-  );
-
-  // Settings Page 2: MCP Servers (management + connectivity probe)
-  ctx.effect(() =>
-    ctx.slots.inject('settings.section', () =>
-      ctx.slots.register(
-        {
-          name: 'settings.section',
-          id: MCP_SECTION_ID,
-          order: 25,
-          label: () => t('settings.mcpNav'),
-          locale: NS,
-          inject: () => ({ ctx, t }),
-        },
-        McpSettingsPage,
-      ),
-    ),
-  );
-  ctx.effect(() =>
-    ctx.slots.inject('settings.section.icon', () =>
-      ctx.slots.register(
-        {
-          name: 'settings.section.icon',
-          id: MCP_SECTION_ID,
-          locale: NS,
-        },
-        ({ size }: any) => <McpNavIcon size={size ?? 16} />,
       ),
     ),
   );

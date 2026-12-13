@@ -1,10 +1,10 @@
 {
   "name": "@ddnoodles/dsh-skill-manager",
-  "version": "0.3.5",
+  "version": "0.3.7",
   "publishConfig": {
     "access": "public"
   },
-  "description": "Skills and MCP server manager with per-workspace skill controls and live connectivity probing for DeepSeek Harness",
+  "description": "Skills manager with per-workspace controls and a community skill market for DeepSeek Harness",
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",
@@ -41,7 +41,6 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.0",
     "@deepseek-ai/dsh-home-paths": "0.3.0-rc.1",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
     "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1",
     "@deepseek-ai/schemastery": "~3.20.0"
   },
@@ -52,7 +51,6 @@
     "@deepseek-ai/dsh-api-gateway": "0.3.0-rc.1",
     "@deepseek-ai/dsh-home-paths": "0.3.0-rc.1",
     "@deepseek-ai/dsh-scope": "0.3.0-rc.1",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
     "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1",
     "@deepseek-ai/dsh-typert-registry": "0.3.0-rc.1",
     "@deepseek-ai/schemastery": "3.20.0",

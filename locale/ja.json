@@ -1,12 +1,11 @@
 {
   "meta": {
-    "title": "スキル＆MCP マネージャー",
-    "description": "スキル · MCP 診断. 管理対象のサーバーは「コネクタ」で編集します。ここではツールの確認、接続テストと再接続ができます。",
+    "title": "スキルマネージャー",
+    "description": "インストール済みスキル、ワークスペース設定、コミュニティソースを管理します。",
     "detail": "docs/DETAIL.md"
   },
   "settings": {
-    "skillsNav": "スキル",
-    "mcpNav": "MCP 診断"
+    "skillsNav": "スキル"
   },
   "common": {
     "refresh": "更新",

@@ -36,26 +36,25 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的**技能（Skills）与 MCP 服务器管理插件**。在 DSH 设置页中原生提供两个独立页面——**设置 → 技能**与**设置 → MCP 服务器**，支持按工作区独立启用/禁用技能、软链安全的二次确认卸载、畸形 `SKILL.md` 诊断、以及针对 Streamable HTTP（JSON / SSE）与 Stdio 的 MCP 实时连通性探活、失败后自动重试与统一纳管。
+面向 **DeepSeek Harness (DSH)** 的技能管理插件。在 DSH「设置 → 技能」中管理已安装技能和社区技能市场，支持按工作区独立启用或禁用、安全卸载、畸形 `SKILL.md` 诊断，以及自定义公开技能市场来源。MCP 服务配置和探活由 DSH 的「连接器」管理。
 
 <p align="center">
-  <img alt="技能与 MCP 设置双页预览" src="docs/preview.zh.svg" width="100%" />
+  <img alt="技能设置与社区市场预览" src="docs/preview.zh.svg" width="100%" />
 </p>
 
-> **设计边界与致谢**：插件坚持零宿主补丁与安全第一原则——前端全部采用 DSH 原生 `--dsw-alias-*` 语义色板与明暗主题，卸载软链接或 Windows NTFS Junction 技能时仅解除链接而绝不触碰源目录，编辑 `cordis.patch.yml` 时通过 YAML AST 完整保留注释与 `!!js` 标签，卸载插件即恢复 `ctx.skills` 原生方法描述符。分工作区覆盖语义、来源分组、畸形技能诊断与 MCP 故障分类提示部分参照 `zai-org/ZCode` 适配，完整归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
+> **设计边界与致谢**：插件坚持零宿主补丁与安全第一原则，前端采用 DSH 原生 `--dsw-alias-*` 语义色板与明暗主题；卸载软链接或 Windows NTFS Junction 技能时只移除链接，不触碰源目录；卸载插件后恢复 `ctx.skills` 原生方法描述符。工作区覆盖、来源分组与畸形技能诊断部分参考 `zai-org/ZCode`，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
-> **DSH 0.3** · 在「连接器」里编辑托管服务器。这里可查看工具、测试连接和重连。
+> **DSH 0.3** · 技能配置和技能市场位于「设置 → 技能」。MCP 服务器配置位于「连接器」。
 
 ## 核心架构
 
 | 层级 | 核心组件 | 职责说明 |
 | --- | --- | --- |
-| **策略与解析引擎** | `src/core/policy.ts` + `frontmatter.ts` + `mcp-validate.ts` | 跨平台规范路径与 `fs:<baseDir>:<name>` 技能键、工作区精确/祖先前缀覆盖解析、`SKILL.md` 前置 YAML 校验与诊断、MCP 命名/敏感头脱敏（保留 `${credential:...}`）、故障分类与 `mcpServers` JSON 导入 |
+| **策略与解析引擎** | `src/core/policy.ts` + `frontmatter.ts` | 跨平台规范路径与 `fs:<baseDir>:<name>` 技能键、工作区精确/祖先前缀覆盖解析、`SKILL.md` 前置 YAML 校验与诊断 |
 | **技能宿主治理** | `src/host/skill-manager.ts` + `store.ts` | 通过 `ctx.effect` 无损包覆 `ctx.skills.snapshot`/`list`/`get` 并注册空同步 Provider 触发 `control.invalidate()`；扫描全局与项目 `.dsh/skills` / `.agents/skills` 及内置预设技能；内置 `lstat` 软链/Junction 保护卸载与原子状态落盘 |
-| **MCP 桥接与探活** | `src/host/mcp-manager.ts` + `mcp-probe.ts` | 通过 DSH 0.3 `tools.getAll()` 汇总已注册工具，纳管 `mcp-manager` 托管服务器与 `cordis.patch.yml` 独立 `@deepseek-ai/dsh-mcp-client` 条目（如 Magpie），并保留单一 MCP server owner；三级探活链（`mcpManager.probe` → `dsh-mcp-client` → 原生 JSON-RPC 2.0 HTTP JSON/SSE + Stdio 分页 `tools/list`） |
-| **原生设置页** | `src/client/SkillsSettingsPage.tsx` + `McpSettingsPage.tsx` | 在设置页提供「技能」（内置「已安装」与「技能市场」视图切换）与「MCP 服务器」两个页面，通过 `dshSkillManager` Typert RPC 与宿主通信 |
+| **原生设置页** | `src/client/SkillsSettingsPage.tsx` | 在「技能」页面管理已安装技能与技能市场，通过 `dshSkillManager` Typert RPC 与宿主通信 |
 
 <img alt="02" src=".github/assets/route-02.svg" width="100%" />
 
@@ -67,21 +66,21 @@
 | --- | --- | --- |
 | <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
 | Node.js | `>= 24.0.0` | 原生 ESM 运行时与构建打包 |
-| [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)（推荐搭配） | — | 管理 MCP 与按需延迟加载 MCP 工具完美互补 |
+| [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)（推荐搭配） | — | 由 ToolSearch 管理工具的按需加载设置 |
 
 ### 安装插件
 
-已发布至 npm（[`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager)），推荐直接一键安装：
+DSH 0.3 兼容版使用 npm `next` 标签（[`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager)）；DSH 0.2.x 用户继续使用兼容旧版，见仓库 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 中标注的 0.2.x 版本。
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-skill-manager
+dsh plugin --profile web add @ddnoodles/dsh-skill-manager@next
 
 # Desktop 客户端（退出 Desktop 后执行）
-dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
+dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager@next
 ```
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 下载 `ddnoodles-dsh-skill-manager-0.3.5.tgz`，或从源码自行构建打包：
+可从 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 下载与 DSH 版本对应的 `.tgz` 包，或从源码自行构建打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -94,7 +93,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.7.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -103,13 +102,12 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.7.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
 安装重启后即刻自动生效：
 1. 打开 **设置 → 技能**：顶部切换「全局默认」或任意工作区，单独开启/关闭技能、重置工作区覆盖、展开查看详情与目录文件、或安全卸载技能。
-2. 用 Owner 连接打开 **设置 → MCP 服务器**：分别查看 DSH 运行状态、实际注册的工具数和上次探活结果。探活发现的工具显示在检测详情里，只有 DSH 注册后的工具才会计入目录。独立 HTTP 服务器在连接失败时仍可自动重试；Stdio 服务器可手动检测。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
@@ -121,9 +119,6 @@ node scripts/verify-profile.mjs --profile desktop
 | **软链安全卸载与新建** | 设置 → 技能 | 针对全局/项目技能提供行内二次确认卸载；遇到符号链接或 Windows Junction 时明确标注并仅移除链接本身，绝不删除源目录；内置 `SKILL.md` 创建表单 |
 | **技能市场** | 设置 → 技能 → 技能市场 | 在「技能」设置页顶部切换「已安装 / 技能市场」。默认同步 [`yzfly/awesome-dsh-skills`](https://github.com/yzfly/awesome-dsh-skills) 每日更新的 DSH 实测技能目录（仅收录通过 `SKILL.md` 校验的仓库，按 Star 排序，支持搜索、分页与刷新）；通过「管理来源」还可添加任意公开 GitHub 仓库与子目录。安装时实时固定提交哈希并校验文件完整性，不会自动执行脚本；移除来源不会卸载已安装技能。 |
 | **畸形技能与遮蔽诊断** | 设置 → 技能 | 实时检测缺失 frontmatter、非法 kebab-case 名称、废弃字段与 YAML 语法错误，并提示同名高优先级技能遮蔽（Shadowed）来源 |
-| **统一 MCP 视图与编辑** | 设置 → MCP 服务器 | 同屏纳管 `mcp-manager` 托管条目、插件注册条目与 `cordis.patch.yml` 独立 `dsh-mcp-client` 条目；敏感 Header/Env 自动脱敏并完整保留 `${credential:...}` |
-| **多传输实时连通探针** | 设置 → MCP 服务器 | 一键单台或全量探活，兼容 Streamable HTTP（JSON 与 `text/event-stream` SSE）及 Stdio 子进程，展示握手耗时、发现工具列表与分类排障建议（401 鉴权 / 超时 / 拒连 / ENOENT / 协议错误） |
-| **JSON 片段批量导入** | 设置 → MCP 服务器 | 直接粘贴标准 `{ "mcpServers": { ... } }` 配置片段批量导入 HTTP 或 Stdio 服务器，并支持在写入前点击「测连草稿」验证可用性 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
 
@@ -131,7 +126,7 @@ node scripts/verify-profile.mjs --profile desktop
 
 `dsh-skill-manager` 与 DSH 原生能力及其他社区插件（如 [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)、[`dsh-workflow`](https://github.com/DDNdles/dsh-workflow)、[`dsh-autocompact`](https://github.com/DDNdles/dsh-autocompact)）**天然互补**：
 
-- **搭配 `dsh-toolsearch` 使用**：在 `dsh-skill-manager` 中自由接入、探活与启停多台 MCP 服务器，同时由 `dsh-toolsearch` 将所有 `mcp__*` 工具按需延迟加载，兼得丰富能力与低 Token 开销；两插件在设置页依次排布于 `order: 24 / 25 / 26`，视觉风格完全统一。
+- **搭配 `dsh-toolsearch` 使用**：由 `dsh-toolsearch` 按需加载工具，`dsh-skill-manager` 负责技能的工作区控制与市场管理。
 - **搭配多仓库 / Magpie 软链技能生态使用**：将通用技能集中维护并通过软链/Junction 挂入 `~/.dsh/skills` 时，可为不同项目工作区独立开启或屏蔽特定技能，需要移除链接时也完全不用担心误删源仓库。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />
@@ -141,9 +136,9 @@ node scripts/verify-profile.mjs --profile desktop
 ```text
 dsh-skill-manager/
 ├── src/
-│   ├── core/                     # 纯领域模块：类型定义、工作区覆盖策略、SKILL.md 前置解析、MCP 校验与故障分类
-│   ├── host/                     # Cordis 宿主入口、状态原子存储、ctx.skills 治理、MCP 桥接、三级连通探针与 RPC
-│   └── client/                   # 技能（含技能市场）、MCP 设置页，DSH 样式表与 RPC/多语言封装
+│   ├── core/                     # 纯领域模块：技能类型、工作区覆盖策略与 SKILL.md 前置解析
+│   ├── host/                     # Cordis 宿主入口、状态原子存储、ctx.skills 治理与 RPC
+│   └── client/                   # 技能与技能市场设置页、DSH 样式表与 RPC/多语言封装
 ├── locale/                       # 8 门 DSH 界面语言包（zh / en / ja / de / es / fr / pt / ru）
 ├── docs/                         # DSH 插件详情页文档与矢量预览图（DETAIL.zh.md / DETAIL.md / preview*.svg）
 ├── scripts/                      # build / verify / verify-profile
@@ -155,6 +150,6 @@ dsh-skill-manager/
 
 | 入口 | 类型 | 作用 |
 | --- | --- | --- |
-| `dshSkillManager/*` | Typert RPC | MCP 端点（含统一 `call` 入口）要求具备交互权限的 Owner。`listMcp` 仅读取运行状态、配置和已缓存的探活结果，`refreshMcp` 可额外探活尚未连接的独立 HTTP 服务器；`probeMcp`、`probeAllMcp` 和 `probeMcpDraft` 用于手动检测。 |
+| `dshSkillManager/*` | Typert RPC | 技能市场浏览、安装和技能管理操作要求具备交互权限的 Owner。 |
 
 </details>

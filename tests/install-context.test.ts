@@ -20,10 +20,6 @@ const RPC_ENDPOINTS = [
   'skillDetail',
   'toggleSkill',
   'uninstallSkill',
-  'listMcp',
-  'refreshMcp',
-  'probeMcp',
-  'probeAllMcp',
 ];
 
 let fiber: any;
@@ -65,11 +61,6 @@ beforeAll(async () => {
     list: async () => [],
     snapshot: async () => ({ version: 1, skills: [] }),
     get: async () => undefined,
-  });
-  ctx.provide('tools', {
-    register: () => () => undefined,
-    getAll: () => [],
-    get: () => undefined,
   });
   ctx.provide('commands', {
     register: (definition: any) => {
@@ -163,7 +154,7 @@ describe('packed dsh-skill-manager in a minimal dsh context', () => {
     expect(skillsRes.skills.some((s: any) => s.name === 'sample-skill')).toBe(true);
   });
 
-  test('MCP RPC requires an owner connection even when the gateway permits a guest', async () => {
+  test('market RPC requires an owner connection even when the gateway permits a guest', async () => {
     const invoke = (method: string, args: Record<string, unknown>, kind: string, interactions: 'answer' | 'none') =>
       gateway.invoke({
         namespace: 'dshSkillManager',
@@ -180,10 +171,6 @@ describe('packed dsh-skill-manager in a minimal dsh context', () => {
       });
 
     const cases = [
-      ...['listMcp', 'refreshMcp', 'probeMcp', 'probeAllMcp'].map((endpoint) => [endpoint, { payload: {} }] as const),
-      ...['listMcp', 'refreshMcp', 'probeMcp', 'probeAllMcp', 'probeMcpDraft', 'upsertMcp'].map(
-        (endpoint) => ['call', { endpoint, payload: {} }] as const,
-      ),
       ...['listMarketSkills', 'listMarketSkillsPage', 'installMarketSkill', 'listMarketRepositories', 'addMarketRepository', 'removeMarketRepository'].map(
         (endpoint) => ['call', { endpoint, payload: {} }] as const,
       ),
@@ -196,10 +183,8 @@ describe('packed dsh-skill-manager in a minimal dsh context', () => {
         code: 'skill-manager/unauthorized',
       });
     }
-    await expect(invoke('listMcp', { payload: {} }, 'owner', 'answer')).resolves.toMatchObject({ servers: [] });
-    await expect(invoke('call', { endpoint: 'refreshMcp', payload: {} }, 'owner', 'answer'))
-      .resolves.toMatchObject({ servers: [] });
-    await expect(invoke('probeAllMcp', { payload: {} }, 'owner', 'answer')).resolves.toMatchObject({ results: {} });
+    expect((gateway as unknown as { claimsEndpoint(endpoint: string): boolean }).claimsEndpoint('dshSkillManager/listMcp'))
+      .toBe(false);
     const originalFetch = globalThis.fetch;
     globalThis.fetch = (async () =>
       Response.json([
@@ -232,8 +217,6 @@ describe('packed dsh-skill-manager in a minimal dsh context', () => {
     }
     await expect(invoke('call', { endpoint: 'listMarketRepositories', payload: {} }, 'owner', 'answer'))
       .resolves.toEqual([]);
-    await expect(ctx.get('dshSkillManager').listMcp({}, new AbortController().signal))
-      .rejects.toMatchObject({ code: 'skill-manager/unauthorized' });
   });
 
   test('does not register any slash commands', () => {

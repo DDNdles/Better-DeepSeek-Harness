@@ -3,14 +3,13 @@ import path from 'node:path';
 import Schema from '@deepseek-ai/schemastery';
 import { resolveAgentsHome, resolveDshHome } from '@deepseek-ai/dsh-home-paths';
 import { getOptionalService } from './cordis-util.js';
-import { McpManagerBridgeService } from './mcp-manager.js';
 import { SkillManagerRpcService } from './rpc.js';
 import { SkillManagerService } from './skill-manager.js';
 import { SkillMarketService } from './skill-market.js';
 import { SkillManagerStore } from './store.js';
 
 export const name = 'dsh-skill-manager';
-export const inject = ['skills', 'tools', 'typertGateway'];
+export const inject = ['skills', 'typertGateway'];
 
 export const Config = Schema.object({
   dataDir: Schema.string().default(''),
@@ -57,7 +56,6 @@ export function apply(ctx: any, config: SkillManagerPluginConfig = {}) {
 
   const store = new SkillManagerStore(dataDir);
   const skillManager = new SkillManagerService(ctx, store, { dshHome, agentsHome });
-  const mcpManager = new McpManagerBridgeService(ctx);
   const skillMarket = new SkillMarketService(
     skillManager.dshSkillsDir,
     () => skillManager.notifySkillsChanged(),
@@ -71,7 +69,7 @@ export function apply(ctx: any, config: SkillManagerPluginConfig = {}) {
   ctx.effect(() => () => skillMarket.dispose(), 'dsh-skill-manager: skill market lifecycle');
 
   // Expose Host<->Client Typert RPC service (`dshSkillManager`).
-  new SkillManagerRpcService(ctx, skillManager, mcpManager, skillMarket);
+  new SkillManagerRpcService(ctx, skillManager, skillMarket);
 
   getOptionalService(ctx, 'logger')?.info?.(
     `[dsh-skill-manager] active (skills=${skillManager.dshSkillsDir}, dataDir=${dataDir})`,

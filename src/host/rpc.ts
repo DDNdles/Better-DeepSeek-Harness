@@ -1,6 +1,5 @@
 import { Remote, RemoteError, TypertRemoteService, type RemoteErrorCode, type RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol';
-import type { CreateSkillInput, McpServerUpsertInput, WorkspaceOverrideState } from '../core/types.js';
-import type { McpManagerBridgeService } from './mcp-manager.js';
+import type { CreateSkillInput, WorkspaceOverrideState } from '../core/types.js';
 import type { SkillManagerService } from './skill-manager.js';
 import type { SkillMarketService } from './skill-market.js';
 
@@ -32,16 +31,6 @@ const OWNER_ENDPOINTS = new Set([
   'listMarketRepositories',
   'addMarketRepository',
   'removeMarketRepository',
-  'listMcp',
-  'refreshMcp',
-  'probeMcp',
-  'probeAllMcp',
-  'probeMcpDraft',
-  'upsertMcp',
-  'importMcpJson',
-  'toggleMcp',
-  'uninstallMcp',
-  'restartMcp',
 ]);
 
 function assertAuthorized(endpoint: string, invocation?: RemoteInvocation): void {
@@ -61,14 +50,14 @@ function assertAuthorized(endpoint: string, invocation?: RemoteInvocation): void
   if (principalKind !== undefined && principalKind !== 'owner') {
     throw new RemoteError(
       'skill-manager/unauthorized' as RemoteErrorCode,
-      'Only the session owner may modify Skills or MCP servers.',
+      'Only the session owner may modify Skills.',
       { endpoint },
     );
   }
   if (interactions !== undefined && interactions !== 'answer') {
     throw new RemoteError(
       'skill-manager/unauthorized' as RemoteErrorCode,
-      'This connection does not have permission to modify Skills or MCP servers.',
+      'This connection does not have permission to modify Skills.',
       { endpoint },
     );
   }
@@ -78,7 +67,6 @@ export class SkillManagerRpcService extends TypertRemoteService {
   constructor(
     ctx: any,
     private readonly skillManager: SkillManagerService,
-    private readonly mcpManager: McpManagerBridgeService,
     private readonly skillMarket: SkillMarketService,
   ) {
     super(ctx, 'dshSkillManager');
@@ -157,39 +145,6 @@ export class SkillManagerRpcService extends TypertRemoteService {
             typeof payload.workspacePath === 'string' ? payload.workspacePath : null,
           );
 
-        /* ── MCP endpoints ───────────────────────────────────────────────── */
-        case 'listMcp':
-          return await this.mcpManager.listServers();
-        case 'refreshMcp':
-          return await this.mcpManager.listServers({ refresh: true });
-        case 'upsertMcp':
-          return await this.mcpManager.upsertServer(payload as unknown as McpServerUpsertInput);
-        case 'importMcpJson':
-          return await this.mcpManager.importServersJson(String(payload.json ?? ''));
-        case 'toggleMcp':
-          return await this.mcpManager.toggleServer(String(payload.id ?? ''), payload.enabled === true);
-        case 'uninstallMcp':
-          return await this.mcpManager.uninstallServer(String(payload.id ?? ''));
-        case 'restartMcp':
-          return await this.mcpManager.restartServer(String(payload.id ?? ''));
-        case 'probeMcp':
-          return await this.mcpManager.probeServerById(
-            String(payload.id ?? ''),
-            typeof payload.timeoutMs === 'number' ? payload.timeoutMs : 10_000,
-            signal,
-          );
-        case 'probeAllMcp':
-          return await this.mcpManager.probeAllServers(
-            typeof payload.timeoutMs === 'number' ? payload.timeoutMs : 10_000,
-            signal,
-          );
-        case 'probeMcpDraft':
-          return await this.mcpManager.probeDraft(
-            payload as unknown as McpServerUpsertInput,
-            typeof payload.timeoutMs === 'number' ? payload.timeoutMs : 10_000,
-            signal,
-          );
-
         default:
           throw new RemoteError(
             'skill-manager/invalid' as RemoteErrorCode,
@@ -233,25 +188,6 @@ export class SkillManagerRpcService extends TypertRemoteService {
     return this.invoke('uninstallSkill', payload, signal);
   }
 
-  @Remote
-  async listMcp(payload: Payload, signal: AbortSignal) {
-    return this.invoke('listMcp', payload, signal);
-  }
-
-  @Remote
-  async refreshMcp(payload: Payload, signal: AbortSignal) {
-    return this.invoke('refreshMcp', payload, signal);
-  }
-
-  @Remote
-  async probeMcp(payload: Payload, signal: AbortSignal) {
-    return this.invoke('probeMcp', payload, signal);
-  }
-
-  @Remote
-  async probeAllMcp(payload: Payload, signal: AbortSignal) {
-    return this.invoke('probeAllMcp', payload, signal);
-  }
 }
 
 function normalizeOverride(raw: unknown): WorkspaceOverrideState {

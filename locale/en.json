@@ -1,12 +1,11 @@
 {
   "meta": {
-    "title": "Skills & MCP Manager",
-    "description": "Skills · MCP diagnostics. Edit managed servers in Connectors. Inspect tools, test connections and reconnect here.",
+    "title": "Skills Manager",
+    "description": "Manage installed skills, workspace controls, and community skill sources.",
     "detail": "docs/DETAIL.md"
   },
   "settings": {
-    "skillsNav": "Skills",
-    "mcpNav": "MCP diagnostics"
+    "skillsNav": "Skills"
   },
   "common": {
     "refresh": "Refresh",
