@@ -56,26 +56,26 @@ describe('package manifest', () => {
   });
 
   test('dsh compatibility is pinned by engines.dsh and rc.1 devDependencies', () => {
-    expect(manifest.engines.dsh).toBe('>=0.2.2-rc.1 <0.3.0');
+    expect(manifest.engines.dsh).toBe('>=0.3.0-rc.1 <0.4.0');
     expect(manifest.engines.node).toBe('>=24.0.0');
     for (const name of ['@deepseek-ai/dsh-api-gateway', '@deepseek-ai/dsh-typert-protocol', '@deepseek-ai/dsh-typert-registry']) {
-      expect(manifest.devDependencies[name], `${name} must stay on the rc.1 development line`).toBe('0.2.2-rc.1');
+      expect(manifest.devDependencies[name], `${name} must stay on the rc.1 development line`).toBe('0.3.0-rc.1');
     }
     for (const [name, version] of Object.entries(manifest.devDependencies ?? {})) {
       if (name.startsWith('@deepseek-ai/dsh-')) {
-        expect(version, `${name} must stay on the rc.1 development line`).toBe('0.2.2-rc.1');
+        expect(version, `${name} must stay on the rc.1 development line`).toBe('0.3.0-rc.1');
       }
     }
   });
 
   test('peer ranges stay inside the engines.dsh compatibility window', () => {
     const peers = manifest.peerDependencies ?? {};
-    expect(peers['@deepseek-ai/cordis']).toBe('>=4.1.0 <5.0.0');
-    expect(peers['@deepseek-ai/schemastery']).toBe('>=3.19.0 <4.0.0');
+    expect(peers['@deepseek-ai/cordis']).toBe('>=4.2.0 <5.0.0');
+    expect(peers['@deepseek-ai/schemastery']).toBe('>=3.20.0 <4.0.0');
 
     const engine = rangeBounds(manifest.engines.dsh);
-    expect(engine.lower).toBe('0.2.2-rc.1');
-    expect(engine.upper).toBe('0.3.0');
+    expect(engine.lower).toBe('0.3.0-rc.1');
+    expect(engine.upper).toBe('0.4.0');
 
     const dshPeers = Object.keys(peers).filter((name) => name.startsWith('@deepseek-ai/dsh-')).sort();
     expect(dshPeers).toEqual([

@@ -17,7 +17,7 @@ import { WorkflowSettingsSection, WorkflowSettingsView } from '../src/client/set
 import { HoleList } from '../src/client/holes.js';
 import { QuestionList } from '../src/client/questions.js';
 import { ActorTranscript } from '../src/client/transcript.js';
-import { WorkflowModelSelect, filterModelGroups, matchesModelQuery, normalizeModelGroups } from '../src/client/model-select.js';
+import { WorkflowModelSelect, filterModelGroups, loadModelCatalog, matchesModelQuery, normalizeModelGroups } from '../src/client/model-select.js';
 import { activateTabKey, tabListTarget } from '../src/client/a11y.js';
 
 const contexts: Context[] = [];
@@ -920,6 +920,18 @@ describe('tab title, model select, and dock UX fixes', () => {
     }));
     expect(namedHtml).toContain('USTC 检索审计');
     expect(namedHtml).not.toContain('edb6a8');
+  });
+
+  it('falls back to remote.models and discards cancelled results', async () => {
+    const groups = [{ id: 'provider', models: [{ id: 'model' }] }];
+    const unavailable = async () => { throw new Error('unavailable'); };
+    const controller = new AbortController();
+    const get = (name: string) => name === 'remote.models'
+      ? { catalog: async () => ({ ok: true, value: { groups } }) }
+      : undefined;
+    expect(await loadModelCatalog(unavailable, { get })).toEqual(normalizeModelGroups(groups));
+    controller.abort();
+    expect(await loadModelCatalog(unavailable, { get }, controller.signal)).toEqual([]);
   });
 
   it('renders WorkflowModelSelect with provider groups and reasoning effort selector', () => {
