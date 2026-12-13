@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=20" src="https://img.shields.io/badge/node-%E2%89%A520-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -55,7 +55,7 @@ git clone https://github.com/DDNdles/dsh-office-annotate.git
 cd dsh-office-annotate
 npm test
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.4.tgz
 ```
 
 1. 閸欑偨鍋熼妶銈冨剶閵夋劑鍏楅妵?PDF閵夌睕ord閵夌睌PT閵夌眻xcel 閵夋洏鍋傞妶銈冨劮閵堟帡鏋婇妵宥冧绩閵囨瑣鈧?2. 娑撳鍎撮妵?**婢跺娲块妶鎺嶇贩闂?璺?Ctrl Shift X**閿涘牄浼ㄩ妵鐔翠紖 `Ctrl+Shift+X` / `閳?閳?X`閿涘鍊伴妶顖樺劧閵夊啨鍋楅妵妞间绩閵囨瑣鈧?3. 閵夋哎鍏楅妶闀愮瑐閵囇佸剶閵夆斂鍎嶉妶鑸粣閵囷妇鐦庨崶灞傚€伴崶灞備缉閵嗕礁顦弴缈犵贩闂嬬鍊伴崗銉ュ閵囨ぜ浼ㄩ妵娆欑礄`Enter` 閵囇傜箽鐎涙ǜ浠愰妵锕侇槵閺佹媽鎷烽崝鐘偓涔trl+Enter` 閵囇冨祮閺呭倿鈧椒淇婇敍澶堚偓?4. 閵夆偓閵夌鍋楅妷鎰╁厳閵囧鍊?**閸忋儱濮忓▎鍕╀紩** 閵囦勘浠ч妵?**闁椒淇?(N)** 閵堟帡浼曢幎鐐粣閵囦勘浠氶妴鍌濃攺缁辫埇浼?[LICENSE](../../LICENSE) 閵堟帒寮悡褋浠愰妵锔轰焊閵囩姰浠岄妵鍕┾偓?
