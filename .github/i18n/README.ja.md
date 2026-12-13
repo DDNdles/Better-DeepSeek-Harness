@@ -40,7 +40,7 @@
 
 ## アーキテクチャとモジュール
 
-- **全 21/21 モジュール統合完了（v0.4.9）**：`model-hub`、`orchestrator`、`workflow`（遅延読み込みチャンク）、`autocompact`、`toolsearch`、`sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate`、`active-top`、`archive-manager`、`session-import`、`share`、`notify`、`skill-manager`、`agent-md`、`usage`、`clean`
+- **全 21/21 モジュール統合完了（v0.4.10）**：`model-hub`、`orchestrator`、`workflow`（遅延読み込みチャンク）、`autocompact`、`toolsearch`、`sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate`、`active-top`、`archive-manager`、`session-import`、`share`、`notify`、`skill-manager`、`agent-md`、`usage`、`clean`
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -65,7 +65,7 @@ git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.9.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.10.tgz
 ```
 
 詳細は [English README](README.en.md) または [简体中文 README](../../README.md) をご覧ください。

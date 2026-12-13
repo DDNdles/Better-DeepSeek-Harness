@@ -40,7 +40,7 @@
 
 ## Modules et Installation
 
-- **Les 21/21 modules actifs (v0.4.9)** : `model-hub`, `orchestrator`, `workflow` (chargement différé), `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
+- **Les 21/21 modules actifs (v0.4.10)** : `model-hub`, `orchestrator`, `workflow` (chargement différé), `autocompact`, `toolsearch`, `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate`, `active-top`, `archive-manager`, `session-import`, `share`, `notify`, `skill-manager`, `agent-md`, `usage`, `clean`
 
 Installez directement depuis npm ([`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness), avec mises à jour automatiques silencieuses) :
 
@@ -61,7 +61,7 @@ git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.9.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.4.10.tgz
 ```
 
 Documentation complète : [English README](README.en.md) · [简体中文 README](../../README.md).
