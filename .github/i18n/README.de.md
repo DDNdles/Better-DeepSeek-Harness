@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-share"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-share?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/dsh-share/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-share?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
@@ -35,7 +35,7 @@ Plugin für **DeepSeek Harness (DSH)** zum **nativen Importieren von Sitzungslog
 
 ## Funktionen
 
-- **Nativer Sitzungsimport**: Importiert `dsh-session-*.zip` und `session.v4.jsonl` nach vollständiger `Session.create()`-Validierung direkt in einen Workspace.
+- **Nativer Sitzungsimport**: Importiert `dsh-session-*.zip` und `session.v4.jsonl` nach vollständiger `validateSessionLog()`-Validierung direkt in einen Workspace.
 - **Erweiterter Sitzungslog-Download**: Wählen Sie alle, erste N, letzte N oder beliebige Gesprächsrunden (`1-3, 5`) aus und bearbeiten Sie den Exporttitel.
 - **Vollständige Anhänge & Subagents**: Stellt `media/`, `files/` und `subagents/` mit neu generierten Sitzungs-IDs wieder her.
 
@@ -57,7 +57,7 @@ cd dsh-share
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-share-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-share-0.1.6.tgz
 ```
 
 Siehe auch [English README](README.en.md) und [中文 README](../../README.md).

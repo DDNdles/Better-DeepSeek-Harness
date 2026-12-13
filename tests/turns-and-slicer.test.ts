@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Session, SessionId } from '@deepseek-ai/dsh-session';
+import { SessionId, type SessionEvent, type SessionHeader } from '@deepseek-ai/dsh-session';
+import { validateSessionLog } from '@deepseek-ai/dsh-session-store';
 import { extractLatestTitle, normalizeTitle, parseSessionJsonl, serializeSessionJsonl } from '../src/core/jsonl.js';
 import { sliceSessionLog } from '../src/core/slicer.js';
 import {
@@ -185,7 +186,7 @@ function makeMultiTurnSession(): ParsedSessionLog {
 function assertValidDshSession(log: { header: ParsedSessionLog['header']; events: readonly SessionEventRecord[] }) {
   const id = SessionId(log.header.id);
   const { type: _omit, ...cleanHeader } = log.header;
-  return Session.create(id, log.events as any, { ...cleanHeader, id } as any);
+  validateSessionLog({ ...cleanHeader, id } as SessionHeader, log.events as readonly SessionEvent[]);
 }
 
 describe('turns & range helpers', () => {
@@ -221,7 +222,7 @@ describe('turns & range helpers', () => {
   });
 });
 
-describe('sliceSessionLog & real DSH Session.create validation', () => {
+describe('sliceSessionLog & native DSH session-store validation', () => {
   it('applies a custom user-pinned title on a full session without losing events', () => {
     const log = makeMultiTurnSession();
     const res = sliceSessionLog(log, { customTitle: '精选分享标题' });
@@ -258,11 +259,9 @@ describe('sliceSessionLog & real DSH Session.create validation', () => {
     const reqHdr = res.events[(devMsg!.data as any).headerSeq];
     expect(reqHdr?.type).toBe('request/header');
 
-    // Verify DSH's real Session.create() accepts the sliced log with zero errors!
-    const session = assertValidDshSession(res);
-    expect(session.seq).toBeGreaterThanOrEqual(res.events.length);
+    expect(() => assertValidDshSession(res)).not.toThrow();
 
-    // Roundtrip JSONL serialize -> parse -> Session.create()
+    // Roundtrip JSONL serialize -> parse -> native validation.
     const jsonl = serializeSessionJsonl(res.header, res.events);
     const reparsed = parseSessionJsonl(jsonl);
     expect(() => assertValidDshSession(reparsed)).not.toThrow();

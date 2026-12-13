@@ -1,6 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { stat } from 'node:fs/promises';
-import { Session, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session';
+import {
+  SessionId,
+  type SessionEvent,
+  type SessionHeader,
+  type SessionMessageProjection,
+} from '@deepseek-ai/dsh-session';
+import { validateSessionLog } from '@deepseek-ai/dsh-session-store';
 import { ShareArchiveError, unpackShareArchive, type UnpackedSubagentLog } from '../core/archive.js';
 import {
   collectEventsAttachmentRefs,
@@ -29,15 +35,13 @@ import {
 import type {
   HostAttachmentStore,
   HostSessionPersistence,
-  HostSessionProjectionCache,
   HostWorkspace,
 } from './dsh.d.ts';
 
 export interface ShareImportDeps {
   readonly persistence: HostSessionPersistence;
-  readonly projectionCache?: HostSessionProjectionCache;
   readonly attachments?: HostAttachmentStore;
-  readonly messageProjections?: readonly unknown[];
+  readonly messageProjections?: readonly SessionMessageProjection[];
   readonly workspaceRegistered: (id: string) => boolean;
   readonly createSessionId?: () => string;
   readonly warn?: (message: string) => void;
@@ -151,7 +155,7 @@ function validateWithDshSession(
   id: string,
   events: readonly SessionEventRecord[],
   header: SessionHeaderData,
-  messageProjections?: readonly unknown[],
+  messageProjections?: readonly SessionMessageProjection[],
 ): void {
   const brandedId = SessionId(id);
   const dshHeader = {
@@ -165,12 +169,12 @@ function validateWithDshSession(
     delegationDepth: header.delegationDepth ?? 0,
     ...(header.agentPreset !== undefined ? { agentPreset: header.agentPreset } : {}),
   };
-  Session.create(
-    brandedId,
-    events as any,
-    dshHeader as any,
+  validateSessionLog(
+    dshHeader as SessionHeader,
+    events as readonly SessionEvent[],
     undefined,
-    messageProjections as any,
+    undefined,
+    messageProjections,
   );
 }
 
@@ -397,7 +401,7 @@ export async function importSessionArchive(
     );
   }
 
-  // Validate root (and each subagent) through DSH's real `Session.create()` BEFORE writing anything to disk.
+  // Validate root and subagent logs with DSH before persisting them.
   try {
     validateWithDshSession(preparedRoot.header.id, preparedRoot.events, preparedRoot.header, deps.messageProjections);
   } catch (error) {
@@ -418,7 +422,7 @@ export async function importSessionArchive(
     }
   }
 
-  // Stage 3: Persist root + subagents via DSH's native `SessionPersistence` & warm projection cache.
+  // Stage 3: Persist root and subagents via DSH's native `SessionPersistence`.
   const totalWrites = 1 + validSubagents.length;
   let written = 0;
   request.onProgress?.('writing', 0, totalWrites);
@@ -434,11 +438,6 @@ export async function importSessionArchive(
       await handle.flush();
     } finally {
       await handle.close();
-    }
-    try {
-      deps.projectionCache?.coldSnapshot(log.header, SessionLogOffset(0), log.events);
-    } catch (error) {
-      warn(`Projection cache warmup skipped for ${log.header.id}: ${error instanceof Error ? error.message : String(error)}`);
     }
     written += 1;
     request.onProgress?.('writing', written, totalWrites);

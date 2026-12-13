@@ -17,7 +17,6 @@ import type {
   HostAttachmentStore,
   HostConnectionService,
   HostSessionPersistence,
-  HostSessionProjectionCache,
   HostSessionQueryEngine,
   HostSessionStore,
   HostWorkspaceRegistry,
@@ -77,7 +76,6 @@ export function apply(ctx: any, config: Config = {}): void {
     const sessions = ctx.get?.('sessions') as HostSessionStore | undefined;
     return {
       persistence,
-      projectionCache: ctx.get?.('sessionProjectionCache') as HostSessionProjectionCache | undefined,
       attachments: ctx.get?.('attachments') as HostAttachmentStore | undefined,
       messageProjections: sessions?.messageProjections,
       workspaceRegistered: (id) => registry.get(id) !== undefined,
