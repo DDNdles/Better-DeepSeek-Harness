@@ -79,14 +79,14 @@ dsh plugin --profile desktop add @ddnoodles/dsh-side-question
 
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-side-question-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-side-question-0.1.6.tgz
 ```
 
 Desktop CLI:
 
 ```powershell
 $dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd"
-& $dsh plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-side-question-0.1.5.tgz"
+& $dsh plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-side-question-0.1.6.tgz"
 ```
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />

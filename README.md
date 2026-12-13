@@ -91,7 +91,7 @@ dsh plugin --profile web add @ddnoodles/dsh-side-question
 dsh plugin --profile desktop add @ddnoodles/dsh-side-question
 ```
 
-从 Releases 下载 `ddnoodles-dsh-side-question-0.1.5.tgz`，或从源码打包：
+从 Releases 下载 `ddnoodles-dsh-side-question-0.1.6.tgz`，或从源码打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-side-question.git
@@ -104,16 +104,16 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-side-question-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-side-question-0.1.6.tgz
 ```
 
 **方式二：Desktop 客户端安装**
 
-在客户端 **设置 → 插件 → 从文件安装** 中选择 `ddnoodles-dsh-side-question-0.1.5.tgz`，或通过内置 CLI 安装：
+在客户端 **设置 → 插件 → 从文件安装** 中选择 `ddnoodles-dsh-side-question-0.1.6.tgz`，或通过内置 CLI 安装：
 
 ```powershell
 $dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd"
-& $dsh plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-side-question-0.1.5.tgz"
+& $dsh plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-side-question-0.1.6.tgz"
 ```
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
