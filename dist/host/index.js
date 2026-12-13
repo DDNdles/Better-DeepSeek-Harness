@@ -5743,7 +5743,10 @@ function detectLegacyPluginConflicts(ctx, legacyPackageNames) {
   if (rawEntries && typeof rawEntries[Symbol.iterator] == "function")
     for (let entry2 of rawEntries) {
       if (!entry2 || entry2.disabled) continue;
-      let pkgName = typeof entry2.options?.name == "string" ? entry2.options.name : typeof entry2.name == "string" ? entry2.name : "", rowId = typeof entry2.options?.id == "string" ? entry2.options.id : typeof entry2.id == "string" ? entry2.id : "", normalizedPkg = normalizeLegacyPackageName(pkgName);
+      let pkgName = typeof entry2.options?.name == "string" ? entry2.options.name.trim() : typeof entry2.name == "string" ? entry2.name.trim() : "";
+      if (!pkgName || pkgName === "better-deepseek-harness" || pkgName.startsWith("better-deepseek-harness/"))
+        continue;
+      let rowId = typeof entry2.options?.id == "string" ? entry2.options.id : typeof entry2.id == "string" ? entry2.id : "", normalizedPkg = normalizeLegacyPackageName(pkgName);
       target.has(pkgName) ? conflicts.add(pkgName) : target.has(normalizedPkg) && conflicts.add(normalizedPkg), target.has(rowId) && conflicts.add(rowId);
     }
   let registry = ctx?.registry;
@@ -5805,7 +5808,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.0-rc.2",
+  version: "0.5.0-rc.3",
   publishConfig: {
     access: "public"
   },

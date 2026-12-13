@@ -45,15 +45,6 @@
 
 > **设计边界与兼容性**：合集包严格遵循 DSH `dsh-client-modules` 单包客户端加载规范，将所有模块编译为单份 Host 入口与单份懒加载 Client 工厂（零 `.map` 文件与 `sourceMappingURL`）；各模块原有 `~/.dsh/dsh-*/` 持久化目录、RPC 命名空间与命令名保持完全向后兼容，从独立插件迁移零数据丢失。前端总控页严格复用官方 `@deepseek-ai/dsh-client-ui-primitives` 与 `--dsw-alias-*` 主题变量，自动适配浅色与深色模式。
 
-## DSH 版本通道
-
-| DSH 版本 | 整合包版本 | 安装 |
-| --- | --- | --- |
-| `0.3.0-rc.1` 及后续 `0.3.x` | `0.5.0-rc.2` 及 `next` | `dsh plugin --profile desktop add better-deepseek-harness@next` |
-| `0.2.x` | `0.4.10` 稳定版 | 从 [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases) 安装对应 `.tgz`，或使用 npm `latest` |
-
-每个独立插件仓库沿用相同约定：适配 DSH 0.3 的包发布到 npm `next` 与 GitHub Pre-release，原有适配 DSH 0.2.x 的稳定版与 Release 保留不动。
-
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
 ## 核心架构
@@ -100,12 +91,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.5.0-rc.2.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.5.0-rc.3.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.2.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.3.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -113,7 +104,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-r
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.0-rc.2.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.0-rc.3.tgz"
 ```
 
 安装重启后在 **设置 → 插件 → Better DeepSeek Harness** 详情页中即可逐个启停全部 21 个独立模块，不额外占用设置侧边栏。

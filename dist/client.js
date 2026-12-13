@@ -1573,7 +1573,7 @@ var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primit
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.0-rc.2",
+  version: "0.5.0-rc.3",
   publishConfig: {
     access: "public"
   },
@@ -56136,15 +56136,13 @@ var WIRED_CLIENT_MODULES = [
 var import_jsx_runtime49 = require("react/jsx-runtime");
 var NS13 = "better-deepseek-harness";
 var PLUGIN_ID4 = "better-deepseek-harness";
-var SETTINGS_ROW_IDS = [
-  "bdsh-model-hub",
-  "bdsh-workflow",
-  "bdsh-toolsearch",
-  "bdsh-output-style",
-  "bdsh-archive-manager",
-  "bdsh-session-import",
-  "bdsh-skill-manager"
-];
+function resolveRootContext(ctx) {
+  let fiber = ctx?.fiber;
+  while (fiber?.parent?.fiber && fiber.parent.fiber !== fiber) {
+    fiber = fiber.parent.fiber;
+  }
+  return typeof fiber?.ctx?.plugin === "function" ? fiber.ctx : ctx;
+}
 var inject15 = ["connection", "locale", "slots"];
 var BUNDLE_CSS = `
 .bdsh-error-box { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 8px; border: 1px solid var(--dsw-alias-border-danger, #dc2626); font-size: 13px; }
@@ -56181,23 +56179,6 @@ function apply15(ctx) {
     ctx.effect(() => ctx.locale.register(NS13, dictionaries));
   }
   const t = typeof ctx?.locale?.bind === "function" ? ctx.locale.bind(NS13) : (k) => k;
-  if (typeof ctx?.slots?.inject === "function") {
-    ctx.effect(
-      () => ctx.slots.inject("plugins.row.config", () => {
-        const disposers = SETTINGS_ROW_IDS.map(
-          (rowId) => ctx.slots.register(
-            {
-              name: "plugins.row.config",
-              key: `${PLUGIN_ID4}#${rowId}`,
-              locale: NS13
-            },
-            ({ view }) => view === "summary" ? null : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { children: t("pluginSettings.inSettings") })
-          )
-        );
-        return () => disposers.forEach((dispose) => dispose());
-      })
-    );
-  }
   if (typeof document !== "undefined") {
     ctx.effect(() => {
       const style = document.createElement("style");
@@ -56222,10 +56203,11 @@ function apply15(ctx) {
         await existing.dispose();
       }
     }
+    const moduleMountCtx = resolveRootContext(ctx);
     for (const reg of WIRED_CLIENT_MODULES) {
       if (!activeIds.has(reg.id)) continue;
       if (clientHandles.has(reg.id)) continue;
-      const handle = mountIsolatedSubPlugin(ctx, reg.id, reg.plugin, {}, () => {
+      const handle = mountIsolatedSubPlugin(moduleMountCtx, reg.id, reg.plugin, {}, () => {
       });
       clientHandles.set(reg.id, handle);
     }
