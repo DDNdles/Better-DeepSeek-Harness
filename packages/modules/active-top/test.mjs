@@ -624,7 +624,7 @@ test('apply() works under strict Cordis Proxy that throws on un-injected service
   };
 
   function makeStrictScope(injectedNames, activeServices = new Set(['sessions', 'workspaces', 'slots'])) {
-    const allowed = new Set([...injectedNames, 'effect', 'inject', 'get']);
+    const allowed = new Set([...injectedNames.map((name) => name.split('.')[0]), 'effect', 'inject', 'get']);
     const target = {
       effect(fn) {
         const cleanup = fn();
@@ -657,7 +657,7 @@ test('apply() works under strict Cordis Proxy that throws on un-injected service
   assert.deepEqual(insertCalls, []);
 
   // Now simulate Cordis resolving lazy uiSession & remoteAccess injections later.
-  pendingInjects.get('uiSession')?.();
+  pendingInjects.get('uiSession.sessionStatus')?.();
   pendingInjects.get('remoteAccess')?.();
 
   statusObs.set(new Map([['s2', { running: true }]]));
