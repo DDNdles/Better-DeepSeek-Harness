@@ -6,7 +6,9 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { Context } from '@deepseek-ai/cordis';
 import { TypertGatewayService } from '@deepseek-ai/dsh-api-gateway';
 import { MessageId, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm';
-import { Session, SessionId, SessionStore, type TurnEndReason } from '@deepseek-ai/dsh-session';
+import { SessionId, type Session, type SessionHeaderMeta, type TurnEndReason } from '@deepseek-ai/dsh-session';
+import { PersistedSessionDataService } from '@deepseek-ai/dsh-session-data-persisted';
+import { SessionStore } from '@deepseek-ai/dsh-session-store';
 import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol';
 import { TypertRegistry } from '@deepseek-ai/dsh-typert-registry';
 import type { FollowUpTurnRecord } from '../src/core/types.js';
@@ -55,10 +57,14 @@ function createService(dependencies: Record<string, unknown> = {}) {
   return service;
 }
 
-function liveSession() {
+async function liveSession(id = sessionId, meta?: SessionHeaderMeta) {
   const ctx = new Context();
   const sessions = new SessionStore(ctx);
-  const session = sessions.create(sessionId);
+  const data = await new PersistedSessionDataService(ctx).create(id, meta);
+  const session = sessions.prepare(data, { mode: 'create' });
+  await data.flush();
+  sessions.enter(session);
+  sessions.announce(session);
   session.append('request/header', { header: { config: route }, reason: 'initial' });
   return { ctx, sessions, session };
 }
@@ -194,7 +200,7 @@ describe('follow-up generation service', () => {
   });
 
   test('prewarms asynchronously, shares in-flight work across sequence aliases, and excludes reasoning', async () => {
-    const { ctx, sessions, session } = liveSession();
+    const { ctx, sessions, session } = await liveSession();
     const started = Promise.withResolvers<void>();
     const release = Promise.withResolvers<void>();
     const stream = vi.fn(async function* (_request: GenerateOptions) {
@@ -228,7 +234,7 @@ describe('follow-up generation service', () => {
   });
 
   test('cancels prior work when a newer turn starts and skips aborted or failed turns', async () => {
-    const { ctx, sessions, session } = liveSession();
+    const { ctx, sessions, session } = await liveSession();
     const ready = Promise.withResolvers<GenerateOptions>();
     const stream = vi.fn(async function* (request: GenerateOptions): AsyncIterable<StreamChunk> {
       ready.resolve(request);
@@ -254,10 +260,9 @@ describe('follow-up generation service', () => {
   });
 
   test('skips background prewarming for subagent sessions', async () => {
-    const ctx = new Context();
-    const sessions = new SessionStore(ctx);
-    const subagent = sessions.create(SessionId('subagent-1'), { meta: { origin: 'subagent', delegationDepth: 1 } });
-    subagent.append('request/header', { header: { config: route }, reason: 'initial' });
+    const { ctx, sessions, session: subagent } = await liveSession(SessionId('subagent-1'), {
+      origin: 'subagent', delegationDepth: 1,
+    });
     const stream = vi.fn((_request: GenerateOptions) => modelStream());
     const service = createService({ llm: { stream }, sessions });
     const unsubscribe = ctx.on('session/event', (observed, event) => service.onSessionEvent(observed, event));
@@ -284,7 +289,7 @@ describe('follow-up generation service', () => {
   });
 
   test('queries historical session turns completed before plugin activation', async () => {
-    const { sessions, session } = liveSession();
+    const { sessions, session } = await liveSession();
     const { request, end } = endTurn(session, 1);
     const dispose = vi.fn();
     const read = vi.fn(async () => ({ events: session.snapshotEvents(), [Symbol.dispose]: dispose }));
