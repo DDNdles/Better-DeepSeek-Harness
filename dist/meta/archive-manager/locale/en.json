@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Archive Manager",
+    "description": "Browse, search, and sort archived conversations in collapsible project groups inside native Settings → Archive management, with multi-select, single or batch restoration, and permanent deletion"
+  }
+}

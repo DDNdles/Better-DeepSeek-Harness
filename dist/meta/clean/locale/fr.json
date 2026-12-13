@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gestionnaire de stockage",
+    "description": "Analyse l'espace disque utilisé par DeepSeek Harness par catégorie et nettoie en toute sécurité caches, anciens paquets et journaux"
+  }
+}

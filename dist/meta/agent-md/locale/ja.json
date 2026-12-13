@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent 指示エディター",
+    "description": "「設定 → 一般」内で DeepSeek Harness に注入される AGENTS.md / CLAUDE.md を直接編集。グローバル・ワークスペース切替、ライブ Markdown プレビュー、64 KB バイト予算監視、アトミック保存に対応"
+  }
+}

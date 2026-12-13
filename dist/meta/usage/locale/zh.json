@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Token 用量",
+    "description": "面向 DeepSeek Harness 的本地优先 Token 用量统计侧边栏：涵盖今天 / 一周 / 一月 / 总计用量、分模型统计、每次实时刷新上游 LiteLLM 定价、渐变趋势图、环形占比图与 TPS / TTFT 性能监控"
+  }
+}

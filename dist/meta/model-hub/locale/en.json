@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model Hub",
+    "description": "Extends the native DeepSeek Harness 0.3 Models page with 11 Magpie reverse proxies and a custom compatible-provider form, without replacing the native provider editor"
+  }
+}

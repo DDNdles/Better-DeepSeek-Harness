@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Style de sortie",
+    "description": "Styles de sortie façon Claude (Par défaut, Concis, Explicatif, Apprentissage, Proactif) et un mode Suggestion qui planifie d'abord, injectés dans le prompt système de DSH avec des cartes Insight / Learn"
+  }
+}

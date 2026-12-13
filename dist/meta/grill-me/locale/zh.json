@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "审问式需求澄清",
+    "description": "将 Antigravity 的 /grill-me 交互式追问工作流引入 DSH，注册为原生技能与 /grill-me 斜杠命令，在动手前逐层厘清方案决策"
+  }
+}

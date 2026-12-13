@@ -1,0 +1,9 @@
+![Better DeepSeek Harness Control Center & 21-Module Suite Preview](preview.svg)
+
+## Highlights
+
+- **All-in-One 21-Component Native Suite**: Consolidates 21 standalone `dsh-*` plugins—Model Hub (with 11 local proxies), Orchestrator, Dynamic Workflow, Auto Compact, Tool Search, Sidebar Chat, Side Question, Turn Rail, Follow-ups, Output Style, Grill Me, Office Annotate, Active Top, Archive Manager, Session Import, Session Share, Skill & MCP Manager, AGENTS.md Editor, Desktop Notify, Token Usage, and Storage Cleaner—into a single zero-runtime-dependency `.tgz` package exposing all 21 native components and switches.
+- **Native Plugin-List Hot Toggles**: Toggle any of the 21 modules directly in DSH's native Plugin Detail list without cluttering the Settings sidebar; UI extensions strictly reuse `@deepseek-ai/dsh-client-ui-primitives` and `--dsw-alias-*` theme tokens.
+- **Official / Better DSH Feedback Switcher**: Seamlessly adds an **Official / Better DSH** tab toggle inside DSH's native "Submit feedback" modal—carry over your typed draft, pick the target module, optionally attach Better DSH version & module-health diagnostics, and open a pre-filled GitHub Issue page (zero chat logs or private paths leaked).
+- **Cordis Sub-Fiber Isolation & Conflict Avoidance**: Every module mounts in an isolated sub-fiber with dependency cascading (`sidebar-chat` → `side-question`) so one fault never takes down the host or sibling modules; automatically detects and skips conflicting standalone `dsh-*` plugins while preserving all existing `~/.dsh/dsh-*/` data directories.
+- **Lazy Workflow Chunk, Hourly Sync & Silent Auto-Update**: Splits the embedded TypeScript compiler in `workflow` into a dedicated lazy-loaded chunk to keep startup fast; preserves all 21 upstream histories via `git subtree` with hourly automated sync/npm publishing and silent background auto-updates inside DSH.

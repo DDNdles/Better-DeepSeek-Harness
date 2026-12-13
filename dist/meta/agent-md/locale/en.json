@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent Instructions Editor",
+    "description": "Edit injected AGENTS.md / CLAUDE.md instruction files directly inside Settings → General, with global & workspace switching, live Markdown preview, 64 KB byte-budget tracking, and atomic writes"
+  }
+}

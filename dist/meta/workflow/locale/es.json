@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Flujos dinámicos",
+    "description": "Orquesta flujos de trabajo multiagente desde el chat con /workflow, revisión previa, línea de tiempo en vivo, control de concurrencia y modelos, e inspección de subagentes"
+  }
+}

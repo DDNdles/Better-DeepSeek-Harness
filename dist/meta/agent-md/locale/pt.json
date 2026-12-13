@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Editor de instruções Agent",
+    "description": "Edite os arquivos AGENTS.md e CLAUDE.md injetados no DeepSeek Harness direto em Configurações → Geral, com alternância global/workspace, pré-visualização Markdown ao vivo, orçamento de 64 KB e gravação atômica"
+  }
+}

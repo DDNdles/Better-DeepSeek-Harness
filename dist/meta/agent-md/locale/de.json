@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent-Anweisungseditor",
+    "description": "Eingebundene AGENTS.md- und CLAUDE.md-Dateien direkt in Einstellungen → Allgemein bearbeiten – mit Global-/Workspace-Wechsel, Live-Markdown-Vorschau, 64-KB-Budgetanzeige und atomarem Speichern"
+  }
+}

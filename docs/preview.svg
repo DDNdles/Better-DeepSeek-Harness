@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" rx="14" fill="#F5F6FC" />
+
+  <!-- Left DSH Settings Sidebar -->
+  <rect x="18" y="18" width="126" height="264" rx="12" fill="#FFFFFF" stroke="#E4E8F5" />
+  <circle cx="36" cy="36" r="7" fill="url(#bdsh_pv_en_blue)" />
+  <text x="48" y="40" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">DSH Settings</text>
+  <rect x="28" y="54" width="106" height="22" rx="6" fill="#F8FAFC" />
+  <rect x="38" y="62" width="46" height="6" rx="3" fill="#CBD5E1" />
+  <rect x="28" y="82" width="106" height="22" rx="6" fill="#F8FAFC" />
+  <rect x="38" y="90" width="58" height="6" rx="3" fill="#CBD5E1" />
+
+  <!-- Highlighted Better DSH Nav Row -->
+  <rect x="26" y="110" width="110" height="28" rx="8" fill="#EFF6FF" stroke="#3A7BE0" stroke-width="1.2" />
+  <g transform="translate(34 118)">
+    <rect x="0" y="0" width="5" height="5" rx="1.3" fill="#3A7BE0" />
+    <rect x="0" y="6.8" width="5" height="5" rx="1.3" fill="#3A7BE0" />
+    <rect x="6.8" y="6.8" width="5" height="5" rx="1.3" fill="#3A7BE0" />
+    <path d="M9.3 0C9.7 1.8 10.3 2.4 12.1 2.8C10.3 3.2 9.7 3.8 9.3 5.6C8.9 3.8 8.3 3.2 6.5 2.8C8.3 2.4 8.9 1.8 9.3 0Z" fill="#45D9E7" />
+  </g>
+  <text x="52" y="128" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">Better DSH</text>
+
+  <!-- Secondary sidebar rows -->
+  <rect x="28" y="152" width="76" height="6" rx="3" fill="#E2E8F0" />
+  <rect x="28" y="166" width="96" height="6" rx="3" fill="#EDF2F7" />
+  <rect x="28" y="180" width="84" height="6" rx="3" fill="#EDF2F7" />
+  <rect x="28" y="194" width="66" height="6" rx="3" fill="#EDF2F7" />
+
+  <!-- Bottom Suite Summary Pill -->
+  <rect x="26" y="236" width="110" height="34" rx="8" fill="#F8FAFC" stroke="#E5E9F5" />
+  <text x="36" y="250" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" font-weight="600" fill="#334155">All-in-One Suite</text>
+  <text x="36" y="262" font-family="ui-monospace,Consolas,monospace" font-size="7.8" fill="#3A7BE0" data-version-badge="true">v0.5.0-rc.1 · 21 Modules</text>
+
+  <!-- Right Main Control Center -->
+  <rect x="156" y="18" width="466" height="264" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.4" />
+
+  <!-- Header -->
+  <text x="172" y="40" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#0F172A">Better DeepSeek Harness</text>
+  <rect x="336" y="27" width="86" height="18" rx="9" fill="#ECFDF5" stroke="#A7F3D0" />
+  <circle cx="346" cy="36" r="2.8" fill="#10B981" />
+  <text x="353" y="39.5" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" font-weight="600" fill="#047857">21/21 Active</text>
+
+  <rect x="430" y="27" width="114" height="18" rx="7" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="440" cy="35.5" r="2.8" stroke="#94A3B8" stroke-width="1.2" />
+  <path d="M442.2 37.7L444 39.5" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" />
+  <text x="449" y="39" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" fill="#94A3B8">Filter 21 modules…</text>
+
+  <rect x="550" y="27" width="56" height="18" rx="7" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="578" y="39" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" fill="#334155">Reset</text>
+
+  <!-- 5-Category Segmented Filter Bar -->
+  <rect x="172" y="53" width="434" height="22" rx="7" fill="#F1F5F9" />
+  <rect x="174" y="55" width="46" height="18" rx="5" fill="#FFFFFF" />
+  <g font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8.2" text-anchor="middle">
+    <text x="197" y="67" font-weight="600" fill="#0F172A">All</text>
+    <text x="260" y="67" fill="#64748B">Models</text>
+    <text x="336" y="67" fill="#64748B">Chat &amp; UI</text>
+    <text x="416" y="67" fill="#64748B">Sessions</text>
+    <text x="494" y="67" fill="#64748B">Config</text>
+    <text x="568" y="67" fill="#64748B">Analytics</text>
+  </g>
+
+  <!-- 2x3 Module Cards Grid -->
+  <!-- Card 1: Model Hub -->
+  <rect x="172" y="83" width="212" height="42" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <rect x="180" y="93" width="22" height="22" rx="6" fill="#EFF6FF" />
+  <rect x="185" y="98" width="5.2" height="5.2" rx="1.2" fill="#3A7BE0" />
+  <rect x="191.8" y="98" width="5.2" height="5.2" rx="1.2" fill="#60A5FA" />
+  <rect x="185" y="104.8" width="12" height="4.2" rx="1.2" fill="#324DE2" />
+  <text x="209" y="101" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.2" font-weight="600" fill="#0F172A">Model Hub</text>
+  <text x="209" y="114" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="7.6" fill="#64748B">11 local proxies · unified config</text>
+  <rect x="352" y="97.5" width="24" height="13" rx="6.5" fill="#0F172A" />
+  <circle cx="369.5" cy="104" r="4.5" fill="#FFFFFF" />
+
+  <!-- Card 2: Orchestrator & Workflow -->
+  <rect x="394" y="83" width="212" height="42" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <rect x="402" y="93" width="22" height="22" rx="6" fill="#EEF2FF" />
+  <circle cx="408" cy="100" r="2.2" fill="#4F46E5" />
+  <circle cx="418" cy="100" r="2.2" fill="#6366F1" />
+  <circle cx="413" cy="109" r="2.2" fill="#3A7BE0" />
+  <path d="M409.5 101.5L412 107.2M416.5 101.5L414 107.2" stroke="#6366F1" stroke-width="1.3" />
+  <text x="431" y="101" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.2" font-weight="600" fill="#0F172A">Orchestrator &amp; Workflow</text>
+  <text x="431" y="114" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="7.6" fill="#64748B">Multi-agent flows · lazy chunk</text>
+  <rect x="574" y="97.5" width="24" height="13" rx="6.5" fill="#0F172A" />
+  <circle cx="591.5" cy="104" r="4.5" fill="#FFFFFF" />
+
+  <!-- Card 3: Sidebar Chat & Side Question -->
+  <rect x="172" y="131" width="212" height="42" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <rect x="180" y="141" width="22" height="22" rx="6" fill="#ECFEFF" />
+  <rect x="185" y="146" width="12" height="12" rx="2.5" stroke="#0891B2" stroke-width="1.4" />
+  <line x1="193" y1="146" x2="193" y2="158" stroke="#0891B2" stroke-width="1.4" />
+  <text x="209" y="149" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.2" font-weight="600" fill="#0F172A">Sidebar Chat &amp; Side Q</text>
+  <text x="209" y="162" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="7.6" fill="#64748B">Quotes · turn rail · follow-ups</text>
+  <rect x="352" y="145.5" width="24" height="13" rx="6.5" fill="#0F172A" />
+  <circle cx="369.5" cy="152" r="4.5" fill="#FFFFFF" />
+
+  <!-- Card 4: Workspace & Sessions -->
+  <rect x="394" y="131" width="212" height="42" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <rect x="402" y="141" width="22" height="22" rx="6" fill="#EFF6FF" />
+  <path d="M407 153L413 147L419 153" stroke="#3A7BE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="413" y1="148" x2="413" y2="157.5" stroke="#3A7BE0" stroke-width="1.8" stroke-linecap="round" />
+  <text x="431" y="149" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.2" font-weight="600" fill="#0F172A">Active Top &amp; Sessions</text>
+  <text x="431" y="162" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="7.6" fill="#64748B">Archive · multi-import · share</text>
+  <rect x="574" y="145.5" width="24" height="13" rx="6.5" fill="#0F172A" />
+  <circle cx="591.5" cy="152" r="4.5" fill="#FFFFFF" />
+
+  <!-- Card 5: Skill / MCP / AGENTS.md -->
+  <rect x="172" y="179" width="212" height="42" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <rect x="180" y="189" width="22" height="22" rx="6" fill="#F0FDF4" />
+  <path d="M186.5 200L190 203.5L196 196.5" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="209" y="197" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.2" font-weight="600" fill="#0F172A">Skill / MCP &amp; AGENTS.md</text>
+  <text x="209" y="210" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="7.6" fill="#64748B">Workspace tools · desktop notify</text>
+  <rect x="352" y="193.5" width="24" height="13" rx="6.5" fill="#0F172A" />
+  <circle cx="369.5" cy="200" r="4.5" fill="#FFFFFF" />
+
+  <!-- Card 6: Usage & Clean -->
+  <rect x="394" y="179" width="212" height="42" rx="8" fill="#FFFFFF" stroke="#E5E9F5" />
+  <rect x="402" y="189" width="22" height="22" rx="6" fill="#EFF6FF" />
+  <path d="M407 204L410.5 200L413.5 202L419 195.5" stroke="#3A7BE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="431" y="197" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.2" font-weight="600" fill="#0F172A">Token Usage &amp; Cleaner</text>
+  <text x="431" y="210" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="7.6" fill="#64748B">Live pricing · TPS/TTFT · clean</text>
+  <rect x="574" y="193.5" width="24" height="13" rx="6.5" fill="#0F172A" />
+  <circle cx="591.5" cy="200" r="4.5" fill="#FFFFFF" />
+
+  <!-- Bottom 2-Column Architecture Strip -->
+  <rect x="172" y="232" width="212" height="38" rx="8" fill="#F8FAFC" stroke="#E5E9F5" />
+  <text x="184" y="246" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" fill="#64748B">Cordis Sub-Fiber Fault Isolation</text>
+  <text x="184" y="261" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.4" font-weight="700" fill="#0F172A">21 Components · Conflict Dedup</text>
+  <text x="374" y="255" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#94A3B8">›</text>
+
+  <rect x="394" y="232" width="212" height="38" rx="8" fill="#F8FAFC" stroke="#E5E9F5" />
+  <text x="406" y="246" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" fill="#64748B">Auto Upstream Sync &amp; Delivery</text>
+  <text x="406" y="261" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.4" font-weight="700" fill="#0F172A">21 Repos 1h Sync · Auto-Update</text>
+  <text x="596" y="255" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#94A3B8">›</text>
+
+  <defs>
+    <linearGradient id="bdsh_pv_en_blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#69B9FF" />
+      <stop offset="1" stop-color="#324DE2" />
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Estilo de salida",
+    "description": "Estilos de salida al estilo de Claude (Predeterminado, Conciso, Explicativo, Aprendizaje, Proactivo) más un modo Sugerencia que planifica primero, inyectados en el prompt de sistema de DSH con tarjetas Insight / Learn"
+  }
+}

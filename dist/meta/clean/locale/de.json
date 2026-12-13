@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Speicherverwaltung",
+    "description": "Analysiert den Speicherverbrauch von DeepSeek Harness nach Kategorien und bereinigt Caches, alte Plugin-Archive und Backups sicher"
+  }
+}

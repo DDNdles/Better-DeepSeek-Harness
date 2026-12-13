@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "工具搜索",
+    "description": "按需延迟加载工具定义，初始仅向模型通告工具名并提供 ToolSearch / LocalToolSearch 检索入口，显著降低 MCP 与扩展工具的上下文 Token 占用"
+  }
+}

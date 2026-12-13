@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent 指令编辑器",
+    "description": "在「设置 → 通用」中直接编辑注入到 DeepSeek Harness 对话的 AGENTS.md / CLAUDE.md 指令文件，支持全局与工作区切换、实时 Markdown 预览、64 KB 字节预算监测与原子写入"
+  }
+}

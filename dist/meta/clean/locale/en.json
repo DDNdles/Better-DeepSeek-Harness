@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Storage Manager",
+    "description": "Inspect DeepSeek Harness disk usage by category and safely clean caches, old plugin tarballs, backups, and unused data in a ZCode-style Resource Manager"
+  }
+}

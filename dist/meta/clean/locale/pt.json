@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gerenciador de Armazenamento",
+    "description": "Analisa o uso de disco do DeepSeek Harness por categoria e limpa caches, pacotes antigos e backups com segurança"
+  }
+}

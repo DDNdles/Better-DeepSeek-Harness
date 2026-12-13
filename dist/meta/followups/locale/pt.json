@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sugestões para continuar",
+    "description": "Exibe 3 sugestões contextuais geradas pelo modelo ativo empilhadas verticalmente abaixo da barra de ações após cada resposta concluída; clique para preencher o rascunho sem enviar, ou Shift+clique para acrescentar"
+  }
+}

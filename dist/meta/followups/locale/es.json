@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sugerencias para continuar",
+    "description": "Muestra 3 sugerencias contextuales generadas por el modelo activo apiladas verticalmente debajo de la barra de acciones al completar cada respuesta; haz clic para rellenar el borrador sin enviar, o Mayús+clic para añadir"
+  }
+}

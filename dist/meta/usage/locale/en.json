@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Token Usage",
+    "description": "Local-first DeepSeek Harness token usage sidebar: today / 7D / 30D / all-time totals, per-model breakdown, live upstream LiteLLM price refresh, gradient area chart, model share donut ring, and TPS / TTFT metrics"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ツール検索",
+    "description": "開始時にツール名のみを通知し、ToolSearch / LocalToolSearch で必要なスキーマをオンデマンド読込してコンテキスト消費を削減"
+  }
+}

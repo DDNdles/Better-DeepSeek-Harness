@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "模型中心",
+    "description": "为 DeepSeek Harness 0.3 原生模型页扩展 11 路 Magpie 本地反代和自定义兼容供应商表单，不替换原生供应商编辑器"
+  }
+}
