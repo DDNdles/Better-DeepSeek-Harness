@@ -6,7 +6,7 @@
 </picture>
 <p>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-3A7BE0?style=flat-square&labelColor=24292F" /></a>
-  <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="client.js"><img alt="Protocol sidebarchat://" src="https://img.shields.io/badge/protocol-sidebarchat%3A%2F%2F-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-sidebar-chat"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-sidebar-chat?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -67,7 +67,7 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | 同时兼容 Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 同时兼容 Web 与 Desktop 客户端 |
 | 运行时依赖 | 无 | 纯客户端 ESM 模块，开箱即用 |
 
 ### 安装插件
@@ -82,7 +82,7 @@ dsh plugin --profile web add @ddnoodles/dsh-sidebar-chat
 dsh plugin --profile desktop add @ddnoodles/dsh-sidebar-chat
 ```
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-sidebar-chat/releases) 下载最新 `ddnoodles-dsh-sidebar-chat-0.1.4.tgz`，或从源码打包：
+可直接从 [Releases](https://github.com/DDNdles/dsh-sidebar-chat/releases) 下载 `ddnoodles-dsh-sidebar-chat-0.1.5.tgz`，或从源码打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-sidebar-chat.git
@@ -94,7 +94,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-sidebar-chat-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-sidebar-chat-0.1.5.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -102,7 +102,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-sidebar-chat-0.1.
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后通过内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-sidebar-chat-0.1.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-sidebar-chat-0.1.5.tgz"
 ```
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />

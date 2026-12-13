@@ -302,6 +302,7 @@ window.__ModuleLoader__.load({
             : parsed.sessionId;
           const reference = sessions.retain(target, {
             source: 'sidebarChat',
+            facets: { conversation: true },
             signal,
           });
           try {
