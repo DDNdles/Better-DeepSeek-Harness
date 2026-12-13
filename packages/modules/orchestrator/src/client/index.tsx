@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   IconCheckOutlineRegular, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular,
-  Input, MenuGroup, MenuItemButton, Switch, observeStickyMenuGroups, rankByName,
+  Input, MenuGroup, MenuItemButton, Switch, observeStickyMenuGroups,
 } from '@deepseek-ai/dsh-client-ui-primitives';
+import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search';
 import deMeta from '../../locale/de.json' with { type: 'json' };
 import enMeta from '../../locale/en.json' with { type: 'json' };
 import esMeta from '../../locale/es.json' with { type: 'json' };
@@ -123,9 +124,10 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
   const returnTo = useRef('');
   const initial = useRef(true);
   const writing = useRef(false);
-  const filtered = useMemo(() => (catalog?.groups ?? []).map(group => ({
-    ...group, models: rankByName(group.models, query.trim()),
-  })).filter(group => group.models.length), [catalog, query]);
+  const filtered = useMemo(() => (catalog?.groups ?? []).map(group => {
+    const index = new TextSearchIndex(group.models, model => ({ fuzzy: [model.name, model.id] }));
+    return { ...group, models: index.search(query.trim()) };
+  }).filter(group => group.models.length), [catalog, query]);
 
   useEffect(() => {
     if (pane.kind === 'model' && modelOptions.current) return observeStickyMenuGroups(modelOptions.current);
@@ -145,7 +147,7 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
     if (!loadCatalog) return;
     const abort = new AbortController();
     setError('');
-    void request<Catalog>(ctx, 'session/modelCatalog', {}, abort.signal).then(models => {
+    void request<Catalog>(ctx, 'models/catalog', {}, abort.signal).then(models => {
       if (abort.signal.aborted) return;
       setCatalog(models);
     }).catch(error => { if (!abort.signal.aborted) setError(String(error.message ?? error)); });

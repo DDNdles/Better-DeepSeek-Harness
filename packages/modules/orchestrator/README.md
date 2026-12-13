@@ -6,7 +6,7 @@
 <p>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Node ≥24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="package.json"><img alt="DSH 0.2.2-rc.5" src="https://img.shields.io/badge/dsh-0.2.2--rc.5-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="DSH 0.3.0-rc.1" src="https://img.shields.io/badge/dsh-0.3.0--rc.1-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/host/engine.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/dsh-orchestrator/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DDNdles/dsh-orchestrator/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-orchestrator"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-orchestrator?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -54,11 +54,11 @@ dsh plugin --profile web add @ddnoodles/dsh-orchestrator
 dsh plugin --profile desktop add @ddnoodles/dsh-orchestrator
 ```
 
-- **运行要求：** DeepSeek Harness `0.2.2-rc.5`（Desktop / Web），源码构建需要 Node.js `≥24`。
+- **运行要求：** DeepSeek Harness `0.3.0-rc.1`（Desktop / Web），源码构建需要 Node.js `≥24`。
 - 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载发布包，或从源码构建。将包添加到 DSH「设置 → 插件」后重启；使用 CLI 时，将 `x.y.z` 替换为包的版本号：
 
 ```bash
-dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.10.tgz
+dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.11.tgz
 # Web 版本改用 --profile web。
 ```
 
