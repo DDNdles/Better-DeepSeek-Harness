@@ -283,6 +283,7 @@ function SkillRow({
 }
 
 export function SkillsSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
+  const viewId = React.useId();
   const [activeView, setActiveView] = useState<SkillPageView>('installed');
   const [catalog, setCatalog] = useState<SkillCatalogResponse | null>(null);
   const [selectedWorkspace, setSelectedWorkspace] = useState<string | null>(null);
@@ -738,6 +739,7 @@ export function SkillsSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
       {/* Row 1: View switch (Installed / Skill Market) + contextual right control */}
       <div className="dsm-row">
         <SegmentedControl
+          id={viewId}
           label={t('skills.title')}
           value={activeView}
           onChange={setActiveView}
@@ -791,7 +793,7 @@ export function SkillsSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
                 }
               >
                 <MenuItemButton
-                  selected={selectedWorkspace === null}
+                  current={selectedWorkspace === null}
                   icon={<IconGlobeOutlineRegular size={14} />}
                   onSelect={() => {
                     setScopeMenuOpen(false);
@@ -804,7 +806,7 @@ export function SkillsSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
                 {(catalog?.workspaces ?? []).map((ws) => (
                   <MenuItemButton
                     key={ws.canonicalKey}
-                    selected={selectedWorkspace === ws.path}
+                    current={selectedWorkspace === ws.path}
                     icon={<IconFolderOpenOutlineRegular size={14} />}
                     onSelect={() => {
                       setScopeMenuOpen(false);
@@ -1320,7 +1322,7 @@ export function SkillsSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
               {t('common.cancel')}
             </Button>
             <Button
-              variant="danger"
+              variant="primary"
               disabled={busyKey === uninstallTarget?.key}
               onClick={() => void handleUninstall()}
             >
@@ -1331,7 +1333,7 @@ export function SkillsSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
       />
 
       {toast ? (
-        <Toast key={toast.seq} text={toast.text} tone={toast.tone} onDone={() => setToast(null)} />
+        <Toast key={toast.seq} text={toast.text} tone={toast.tone === 'success' ? 'success' : undefined} onDone={() => setToast(null)} />
       ) : null}
     </div>
   );

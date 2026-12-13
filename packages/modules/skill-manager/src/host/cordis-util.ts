@@ -11,7 +11,12 @@ export function getOptionalService<T = any>(ctx: any, name: string): T | undefin
     } catch {
       // Fall through when ctx.get rejects unknown services.
     }
-    const root = ctx.root;
+    let root: any;
+    try {
+      root = ctx.get('root');
+    } catch {
+      root = undefined;
+    }
     if (root && root !== ctx && typeof root.get === 'function') {
       try {
         const rootValue = root.get(name);

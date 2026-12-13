@@ -666,9 +666,9 @@ export class McpManagerBridgeService {
   private collectLiveToolsByServer(): Map<string, string[]> {
     const map = new Map<string, string[]>();
     const tools = getOptionalService(this.ctx, 'tools');
-    if (!tools || typeof tools.definitions !== 'function') return map;
+    if (!tools || typeof tools.getAll !== 'function') return map;
     try {
-      for (const def of tools.definitions()) {
+      for (const def of tools.getAll()) {
         const name = typeof def?.name === 'string' ? def.name : '';
         if (!name.startsWith('mcp__')) continue;
         const rest = name.slice(5);
@@ -676,6 +676,7 @@ export class McpManagerBridgeService {
         if (sep <= 0) continue;
         const serverName = rest.slice(0, sep);
         const rawToolName = rest.slice(sep + 2);
+        if (rawToolName === 'load_tools') continue;
         const list = map.get(serverName) ?? [];
         list.push(rawToolName);
         map.set(serverName, list);

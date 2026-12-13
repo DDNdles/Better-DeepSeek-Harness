@@ -256,7 +256,8 @@ function McpServerRow({
   const statusLabel = t(`mcp.status.${server.status.state}`);
   const transportLabel = server.transport === 'streamable-http' ? 'HTTP' : 'Stdio';
   const toolCount = server.liveTools.length;
-  const hasMenu = server.editable || server.origin === 'managed' || server.removable;
+  const managed = server.origin === 'managed';
+  const hasMenu = managed ? server.restartable : server.editable || server.removable;
 
   return (
     <div className={`dsm-item ${server.enabled ? '' : 'is-muted'}`.trim()}>
@@ -304,12 +305,14 @@ function McpServerRow({
             </button>
           </Tooltip>
 
-          <Switch
-            checked={server.enabled}
-            disabled={busy || !server.toggleable}
-            label={server.name}
-            onChange={onToggleEnabled}
-          />
+          {server.toggleable && !managed ? (
+            <Switch
+              checked={server.enabled}
+              disabled={busy}
+              label={server.name}
+              onChange={onToggleEnabled}
+            />
+          ) : null}
 
           {hasMenu ? (
             <Menu
@@ -330,7 +333,7 @@ function McpServerRow({
                 />
               }
             >
-              {server.editable ? (
+              {!managed && server.editable ? (
                 <MenuItemButton
                   icon={<IconEditOutlineRegular size={14} />}
                   onSelect={() => {
@@ -342,7 +345,7 @@ function McpServerRow({
                 </MenuItemButton>
               ) : null}
 
-              {server.origin === 'managed' && server.enabled ? (
+              {managed && server.restartable ? (
                 <MenuItemButton
                   icon={<IconRefreshOutlineRegular size={14} />}
                   onSelect={() => {
@@ -354,7 +357,7 @@ function McpServerRow({
                 </MenuItemButton>
               ) : null}
 
-              {server.removable ? (
+              {!managed && server.removable ? (
                 <MenuItemButton
                   danger
                   icon={<IconTrashOutlineRegular size={14} />}
@@ -429,6 +432,7 @@ function McpServerRow({
 }
 
 export function McpSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
+  const transportId = React.useId();
   const [catalog, setCatalog] = useState<McpCatalogResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -710,6 +714,7 @@ export function McpSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
       <div className="dsm-row">
         <div className="dsm-row-text">
           <div className="dsm-row-title">{t('mcp.probe.rowTitle')}</div>
+          <div className="dsm-row-meta">{t('mcp.subtitle')}</div>
         </div>
         <div className="dsm-row-controls">
           <button
@@ -878,6 +883,7 @@ export function McpSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
           <div className="dsm-field">
             <label className="dsm-label">{t('mcp.form.transport')}</label>
             <SegmentedControl
+              id={transportId}
               label={t('mcp.form.transport')}
               value={form.transport}
               onChange={(v) => setForm((f) => ({ ...f, transport: v }))}
@@ -1116,7 +1122,7 @@ export function McpSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
               {t('common.cancel')}
             </Button>
             <Button
-              variant="danger"
+              variant="primary"
               disabled={busyId === uninstallTarget?.id}
               onClick={() => void handleUninstall()}
             >
@@ -1127,7 +1133,7 @@ export function McpSettingsPage({ ctx, t }: { ctx: any; t: Translator }) {
       />
 
       {toast ? (
-        <Toast key={toast.seq} text={toast.text} tone={toast.tone} onDone={() => setToast(null)} />
+        <Toast key={toast.seq} text={toast.text} tone={toast.tone === 'success' ? 'success' : undefined} onDone={() => setToast(null)} />
       ) : null}
     </div>
   );

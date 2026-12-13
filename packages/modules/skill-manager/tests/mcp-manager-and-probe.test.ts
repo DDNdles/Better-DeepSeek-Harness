@@ -291,10 +291,11 @@ describe('McpManagerBridgeService unified managed + standalone YAML management',
         profileName: 'test-profile',
       },
       tools: {
-        definitions() {
+        getAll() {
           return [
             { name: 'mcp__magpie__memory_search' },
             { name: 'mcp__docs__search' },
+            { name: 'mcp__docs__load_tools' },
           ];
         },
       },
@@ -436,7 +437,7 @@ describe('McpManagerBridgeService unified managed + standalone YAML management',
           return { warnings: [], pending: [] };
         },
       },
-      tools: { definitions: () => [] },
+      tools: { getAll: () => [] },
       root: {
         loader: { entries: () => [loaderEntry] },
         get(name: string) {
@@ -567,7 +568,7 @@ describe('McpManagerBridgeService unified managed + standalone YAML management',
 
     const fakeCtx: any = {
       profileContext: { patchPath },
-      tools: { definitions: () => registeredToolNames.map((name) => ({ name })) },
+      tools: { getAll: () => registeredToolNames.map((name) => ({ name })) },
       root: {
         loader: { entries: () => [loaderEntry] },
         get(name: string) {

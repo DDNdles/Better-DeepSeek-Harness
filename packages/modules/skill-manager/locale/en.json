@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Skills & MCP Manager",
-    "description": "Adds dedicated Skills and MCP Servers pages in DeepSeek Harness Settings with global and per-workspace skill toggles, safe uninstall, and live MCP connectivity probing",
+    "description": "Skills · MCP diagnostics. Edit managed servers in Connectors. Inspect tools, test connections and reconnect here.",
     "detail": "docs/DETAIL.md"
   },
   "settings": {
     "skillsNav": "Skills",
-    "mcpNav": "MCP Servers"
+    "mcpNav": "MCP diagnostics"
   },
   "common": {
     "refresh": "Refresh",
@@ -152,8 +152,8 @@
     "pageSummary": "Page {page} of {totalPages} · {total} skills"
   },
   "mcp": {
-    "title": "MCP Servers",
-    "subtitle": "Manage DSH managed and profile MCP servers, import JSON configs, toggle or uninstall servers, and run real protocol connectivity probes",
+    "title": "MCP diagnostics",
+    "subtitle": "Edit managed servers in Connectors. Inspect tools, test connections and reconnect here.",
     "searchPlaceholder": "Filter by server name, endpoint, or tool name…",
     "loading": "Loading MCP servers…",
     "empty": "No MCP servers configured or matching the current filter.",
