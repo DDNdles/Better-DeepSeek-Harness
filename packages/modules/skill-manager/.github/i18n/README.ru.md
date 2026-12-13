@@ -71,7 +71,7 @@ dsh plugin --profile web add @ddnoodles/dsh-skill-manager
 dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
 ```
 
-Скачайте `ddnoodles-dsh-skill-manager-0.3.5.tgz` из [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) или соберите из исходников:
+Скачайте `ddnoodles-dsh-skill-manager-0.3.7.tgz` из [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) или соберите из исходников:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -79,7 +79,7 @@ cd dsh-skill-manager
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.7.tgz
 ```
 
 В Desktop-клиенте выберите `.tgz` в **Настройки → Плагины → Установить из файла** или используйте встроенный CLI с `--profile desktop`.

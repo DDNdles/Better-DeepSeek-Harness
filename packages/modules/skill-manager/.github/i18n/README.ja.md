@@ -81,7 +81,7 @@ dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
 
 ### プラグインの導入
 
-[Releases](https://github.com/DDNdles/dsh-skill-manager/releases) から最新の `ddnoodles-dsh-skill-manager-0.3.5.tgz` を取得するか、ソースからビルドします：
+[Releases](https://github.com/DDNdles/dsh-skill-manager/releases) から最新の `ddnoodles-dsh-skill-manager-0.3.7.tgz` を取得するか、ソースからビルドします：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -94,7 +94,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web プロファイルへのインストール**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.7.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -103,7 +103,7 @@ node scripts/verify-profile.mjs --profile web
 **設定 → プラグイン → ファイルからインストール** で `.tgz` を選択するか、アプリ終了後に内蔵 CLI から追加して再起動します：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.7.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
