@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=20" src="https://img.shields.io/badge/node-%E2%89%A520-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../index.js"><img alt="Command /grill-me" src="https://img.shields.io/badge/command-%2Fgrill--me-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../skills/grill-me/SKILL.md"><img alt="Skill grill-me" src="https://img.shields.io/badge/skill-grill--me-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
@@ -64,7 +64,7 @@
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Works across CLI, Web, Desktop, and ACP clients |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Works across CLI, Web, Desktop, and ACP clients |
 | Node.js | `>= 20.0.0` | Pure Node ESM runtime, zero dependencies, no build step |
 | DSH `/plan` · [`dsh-workflow`](https://github.com/DDNdles/dsh-workflow) (optional) | — | Align every decision with `/grill-me` first, then hand off into `/plan` or `/workflow` |
 
@@ -80,7 +80,7 @@ dsh plugin --profile web add @ddnoodles/dsh-grill-me
 dsh plugin --profile desktop add @ddnoodles/dsh-grill-me
 ```
 
-Download the latest `ddnoodles-dsh-grill-me-0.1.6.tgz` from [Releases](https://github.com/DDNdles/dsh-grill-me/releases), or pack directly from source:
+Download the latest `ddnoodles-dsh-grill-me-0.1.7.tgz` from [Releases](https://github.com/DDNdles/dsh-grill-me/releases), or pack directly from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-grill-me.git
@@ -92,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-grill-me-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-grill-me-0.1.7.tgz
 ```
 
 **Option 2: Desktop client**
@@ -100,7 +100,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-grill-me-0.1.6.tg
 Install the `.tgz` from **Settings → Plugins → Install from file**, or run the Desktop-bundled CLI and restart DeepSeek Harness:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-grill-me-0.1.6.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-grill-me-0.1.7.tgz"
 ```
 
 After restarting:

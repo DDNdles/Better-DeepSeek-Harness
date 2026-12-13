@@ -1,6 +1,6 @@
 {
   "name": "@ddnoodles/dsh-grill-me",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "publishConfig": {
     "access": "public"
   },
@@ -29,11 +29,12 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node ./test.mjs"
+    "test": "node ./test.mjs",
+    "verify": "npm test"
   },
   "engines": {
-    "node": ">=20.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "node": ">=24.0.0",
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
   },
   "dsh": {
     "bundle": {
