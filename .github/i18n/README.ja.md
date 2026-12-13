@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/parser.ts"><img alt="Follow-ups 3 vertical" src="https://img.shields.io/badge/followups-3_vertical-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-followups"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-followups?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -63,7 +63,7 @@
 
 | 依存関係 | 要件 | 備考 |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | CLI / Web / Desktop クライアント対応 |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | CLI / Web / Desktop クライアント対応 |
 | Node.js | `>= 24.0.0` | ESM ランタイムおよびビルド |
 | 追加実行依存ゼロ | — | オフライン `.tgz` 導入、現在の会話モデルをそのまま利用 |
 
@@ -79,7 +79,7 @@ dsh plugin --profile desktop add @ddnoodles/dsh-followups
 
 ### インストール
 
-[Releases](https://github.com/DDNdles/dsh-followups/releases) から `ddnoodles-dsh-followups-0.1.8.tgz` を取得するか、ソースからビルドして導入します：
+[Releases](https://github.com/DDNdles/dsh-followups/releases) から `ddnoodles-dsh-followups-0.1.9.tgz` を取得するか、ソースからビルドして導入します：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -87,14 +87,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-followups-0.1.8.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-followups-0.1.9.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** から `.tgz` を選択するか、終了後に内蔵 CLI でインストールして再起動してください：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-followups-0.1.8.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-followups-0.1.9.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

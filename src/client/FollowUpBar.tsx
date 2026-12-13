@@ -107,7 +107,7 @@ export function FollowUpBar({
   const [inserted, setInserted] = useState<string>();
   const probe = useRef<HTMLSpanElement>(null);
   const root = useRef<HTMLDivElement>(null);
-  const feedbackTimer = useRef<ReturnType<typeof setTimeout>>();
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useBrowserLayoutEffect(() => {
     if (!canHaveComposer || keySeq === undefined) return;
