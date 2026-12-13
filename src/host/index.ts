@@ -1,6 +1,7 @@
 import { join, resolve } from 'node:path';
 import Schema from '@deepseek-ai/schemastery';
 import { resolveDshHome } from '@deepseek-ai/dsh-home-paths';
+import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline';
 import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
 import { NAME, record, type Snapshot } from '../core/settings.js';
 import { HANDOFF, Orchestrator, REPLAN } from './engine.js';
@@ -14,7 +15,7 @@ declare module '@deepseek-ai/dsh-typert-protocol/types' {
 }
 
 export const name = NAME;
-export const inject = ['tools', 'typertGateway'];
+export const inject = ['tools', 'typertGateway', 'agents'];
 export const Config = Schema.object({ dataDir: Schema.string().default('') });
 
 export function assertOwner(peer: unknown): void {
@@ -68,14 +69,16 @@ export function apply(ctx: any, config: { dataDir?: string } = {}) {
   const warn = (message: string) => ctx.logger?.warn?.(`[${NAME}] ${message}`);
   const store = new PairStore(join(config.dataDir ? resolve(config.dataDir) : join(resolveDshHome(), NAME), 'settings.json'), warn);
   const enabled = new Set<string>();
-  const engine = new Orchestrator(ctx.tools, warn);
+  const controls = new AgentToolRegistry();
+  type RegistryAgent = Parameters<typeof controls.set>[0];
+  const engine = new Orchestrator(ctx.tools, name => controls.get(name),
+    (agent, names) => controls.set(agent as unknown as RegistryAgent, names), warn);
   new OrchestratorRpc(ctx, store, enabled, engine);
-
-  ctx.effect(() => () => engine.dispose());
-  ctx.effect(() => ctx.tools.guard((execution: Parameters<typeof engine.guard>[0]) => engine.guard(execution)));
-  for (const tool of [HANDOFF, REPLAN]) {
-    ctx.effect(() => ctx.tools.register({
+  const controlNames = [HANDOFF, REPLAN];
+  for (const tool of controlNames) {
+    controls.register({
       name: tool,
+      host: 'independent',
       description: tool === HANDOFF
         ? 'Hand a concrete implementation plan to the configured executor in the same turn.'
         : 'Return to the read-only planner for a material blocker or unexpected project constraint.',
@@ -85,12 +88,18 @@ export function apply(ctx: any, config: { dataDir?: string } = {}) {
         required: ['detail'],
         additionalProperties: false,
       },
-      output: { schema: { type: 'string' }, render: (_args: unknown, text: string) => [{ type: 'text', text }] },
-      async execute(args: unknown, exec: Parameters<typeof engine.validateControl>[2]) {
+      output: { schema: { type: 'string' }, render: (_args, text) => [{ type: 'text', text: String(text) }] },
+      async execute(args, exec) {
         return engine.validateControl(tool, args, exec);
       },
-    }, { when: ({ agent }: { agent: Parameters<typeof engine.available>[1] }) => engine.available(tool, agent) }));
+    });
   }
+  for (const agent of ctx.agents.list()) controls.set(agent, []);
+  ctx.on('agent/created', ({ agent }: { agent: RegistryAgent }) => controls.set(agent, []));
+
+  ctx.effect(() => () => engine.dispose());
+  ctx.effect(() => ctx.tools.include(controls));
+  ctx.effect(() => ctx.tools.guard((execution: Parameters<typeof engine.guard>[0]) => engine.guard(execution)));
   ctx.on('agent/inbox/claimed', ({ agent, turn, message }: {
     agent: Parameters<typeof engine.claim>[0]; turn: number; message: unknown;
   }) => engine.claim(agent, turn, message, enabled.has(agent.session.id) ? store.get() : null));

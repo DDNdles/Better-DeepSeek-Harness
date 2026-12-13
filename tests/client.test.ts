@@ -14,6 +14,8 @@ it('loads the packed client into the native model menu without a separate overla
   let registeredLocale: { ns: string; dict: Record<string, Record<string, string>> } | undefined;
   let apply: (ctx: unknown) => void = () => { throw new Error('Bundle did not register'); };
   const script = readFileSync('dist/client.js', 'utf8');
+  expect(script).toContain('models/catalog');
+  expect(script).not.toContain('session/modelCatalog');
   runInNewContext(script, {
     document: { createElement: () => ({ dataset: {} }), head: { append: () => undefined } },
     window: {

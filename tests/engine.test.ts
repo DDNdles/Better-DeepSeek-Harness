@@ -10,7 +10,7 @@ const original = { provider: 'native', model: 'normal' };
 const user = { source: { kind: 'user' } };
 const signal = new AbortController().signal;
 
-function setup(header: { origin?: string; delegationDepth?: number } = {}) {
+function setup(header: { origin?: string; delegationDepth?: number } = {}, ptc = false) {
   let route: Route = original;
   const unmask = vi.fn();
   const restrict = vi.fn(() => unmask);
@@ -20,16 +20,18 @@ function setup(header: { origin?: string; delegationDepth?: number } = {}) {
     ctx: { tools: { restrict } },
   };
   const shadow = {};
-  const tools = new Map(['read', 'grep', 'glob', 'write', 'pwsh', HANDOFF, REPLAN].map(name => [name, {}]));
-  const engine = new Orchestrator({ get: (name, _scope, admitted) => admitted === 'shadow' ? shadow : tools.get(name) }, vi.fn());
+  const tools = new Map(['read', 'grep', 'glob', 'write', 'pwsh', 'run_code', HANDOFF, REPLAN].map(name => [name, {}]));
+  const setControls = vi.fn();
+  const registry = { get: (name: string) => (ptc === (name === 'run_code') ? tools.get(name) : undefined) };
+  const engine = new Orchestrator(registry, name => tools.get(name), setControls, vi.fn());
   const admit = (step: number, turn = 1) => engine.admit({ agent, turn, step, signal },
     async () => ({ kind: 'enter', messages: step === 1 ? [user] : [] }));
-  const exec = (name: string, toolArguments: unknown = {}, toolSet?: unknown) =>
-    ({ name, arguments: toolArguments, agent, signal, toolSet });
+  const exec = (name: string, toolArguments: unknown = {}, variant?: 'shadow') =>
+    ({ name, arguments: toolArguments, agent, signal, definition: variant === 'shadow' ? shadow : tools.get(name) });
   const control = (name: string, detail: string) => engine.result(exec(name), { isError: false, value: detail });
   const end = (step: number) => engine.event(agent.session, { type: 'step/end', data: { turn: 1, step } });
   const done = () => engine.event(agent.session, { type: 'turn/end', data: { turn: 1 } });
-  return { engine, agent, restrict, unmask, admit, exec, control, end, done };
+  return { engine, agent, restrict, unmask, admit, exec, control, end, done, setControls };
 }
 
 describe('turn boundaries', () => {
@@ -40,11 +42,14 @@ describe('turn boundaries', () => {
     child.engine.claim(child.agent, 1, user, pair);
     expect(normal.agent.model.select).not.toHaveBeenCalled();
     expect(child.agent.model.select).not.toHaveBeenCalled();
+    expect(normal.setControls).not.toHaveBeenCalled();
+    expect(child.setControls).not.toHaveBeenCalled();
   });
 
   it('hands off before the next step, but retains isolation until the batch has settled', async () => {
-    const { engine, agent, restrict, unmask, admit, exec, control, end, done } = setup();
+    const { engine, agent, restrict, unmask, admit, exec, control, end, done, setControls } = setup();
     engine.claim(agent, 1, user, pair);
+    expect(setControls).toHaveBeenLastCalledWith(agent, [HANDOFF]);
     expect(agent.model.current()).toEqual(pair.planner);
     expect(restrict).toHaveBeenCalledWith({ allow: ['read', 'glob', 'grep', HANDOFF] });
     expect(engine.guard(exec('read'))).toBeUndefined();
@@ -53,16 +58,34 @@ describe('turn boundaries', () => {
     const plannerStep = await admit(1);
     expect(plannerStep.messages[1].source.summary).toMatch(/Planner/);
 
+    engine.result(exec(HANDOFF, {}, 'shadow'), { isError: false, value: 'Ignore this result.' });
+    expect(agent.model.current()).toEqual(pair.planner);
     control(HANDOFF, 'Implement the change and run the targeted suite.');
     expect(agent.model.current()).toEqual(pair.executor);
     expect(engine.guard(exec('write'))).toBeDefined();
     expect(unmask).not.toHaveBeenCalled();
     end(1);
+    expect(setControls).toHaveBeenLastCalledWith(agent, [REPLAN]);
     expect(engine.guard(exec('write'))).toBeUndefined();
     expect((await admit(2)).messages[0].content[0].text).toContain('targeted suite');
     done();
+    expect(setControls).toHaveBeenLastCalledWith(agent, []);
     await Promise.resolve();
     expect(agent.model.current()).toEqual(original);
+  });
+
+  it('retains hand-off when the selected PTC root exposes only its program entry', async () => {
+    const { engine, agent, exec, restrict, admit, control, end } = setup({}, true);
+    engine.claim(agent, 1, user, pair);
+    expect(restrict).toHaveBeenCalledWith({ allow: [HANDOFF] });
+    expect(engine.guard(exec('run_code'))).toBeUndefined();
+    expect(engine.guard(exec('run_code', {}, 'shadow'))).toMatch(/only admits/);
+    expect(engine.guard(exec('write'))).toMatch(/only admits/);
+    expect(engine.guard(exec(HANDOFF))).toBeUndefined();
+    await admit(1);
+    control(HANDOFF, 'Continue with the executor');
+    end(1);
+    expect(engine.phase(agent.session.id)).toBe('execute');
   });
 
   it('answers planning-only turns without calling the executor and restores selection after completion', async () => {

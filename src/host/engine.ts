@@ -10,7 +10,7 @@ declare module '@deepseek-ai/dsh-llm' {
 export const HANDOFF = 'orchestrator_handoff';
 export const REPLAN = 'orchestrator_replan';
 export const MAX_REPLANS = 2;
-const READ_ONLY = new Set(['read', 'glob', 'grep', HANDOFF]);
+const READ_ONLY = ['read', 'glob', 'grep'];
 const SHELL = new Set(['bash', 'pwsh']);
 
 type Agent = {
@@ -30,17 +30,18 @@ interface Turn {
   notice?: string;
   release?: () => void;
   reads?: Map<string, unknown>;
+  program?: unknown;
   replans: number;
   step: number;
   failure?: { key: string; step: number };
 }
 
 interface Execution {
-  agent?: Agent;
+  agent?: Pick<Agent, 'session'>;
   signal: AbortSignal;
   name: string;
   arguments: unknown;
-  toolSet?: unknown;
+  definition?: unknown;
 }
 
 const isPlanning = (phase: Phase) => phase === 'plan' || phase === 'replan';
@@ -68,7 +69,9 @@ export class Orchestrator {
   private readonly running = new Map<Agent['session'], Turn>();
 
   constructor(
-    private readonly tools: { get(name: string, agent?: Agent, toolSet?: unknown): unknown },
+    private readonly tools: { get(name: string, agent: Agent): unknown },
+    private readonly controlDefinition: (name: string) => unknown,
+    private readonly setControls: (agent: Agent, names: readonly string[]) => void,
     private readonly warn: (message: string) => void,
   ) {}
 
@@ -87,17 +90,22 @@ export class Orchestrator {
     const state: Turn = { agent, turn, pair, original, owned, phase, step: 0, replans: 0,
       notice: phase === 'plan' ? plannerInstructions : undefined };
     this.running.set(agent.session, state);
+    this.updateControls(state);
     this.mask(state);
     agent.model.select(owned);
   }
 
   private mask(state: Turn): void {
     if (!isPlanning(state.phase)) return;
-    state.reads = new Map([...READ_ONLY].flatMap(name => {
-      const definition = this.tools.get(name, state.agent);
-      return definition === undefined ? [] : [[name, definition]];
-    }));
+    state.reads = new Map();
     try {
+      for (const name of READ_ONLY) {
+        const definition = this.tools.get(name, state.agent);
+        if (definition !== undefined) state.reads.set(name, definition);
+      }
+      const handoff = this.controlDefinition(HANDOFF);
+      if (handoff !== undefined) state.reads.set(HANDOFF, handoff);
+      state.program = this.tools.get('run_code', state.agent);
       state.release = state.agent.ctx.tools.restrict({ allow: [...state.reads.keys()] });
     } catch {
       this.warn('Could not hide non-read tools; the execution guard remains active.');
@@ -107,10 +115,8 @@ export class Orchestrator {
   guard(exec: Execution): string | undefined {
     const state = exec.agent && this.running.get(exec.agent.session);
     if (!state || !isPlanning(state.phase)) return;
-    if (exec.name === 'run_code') return;
-    const native = state.reads?.get(exec.name);
-    if (native !== undefined
-      && this.tools.get(exec.name, exec.agent, exec.toolSet) === native) return;
+    const admitted = exec.name === 'run_code' ? state.program : state.reads?.get(exec.name);
+    if (admitted !== undefined && exec.definition === admitted) return;
     return 'The orchestrator planning phase only admits native read, glob, grep and its hand-off tool.';
   }
 
@@ -131,10 +137,14 @@ export class Orchestrator {
     return { ...decision, messages: [...decision.messages, note] };
   }
 
-  available(name: string, agent: Agent): boolean {
+  available(name: string, agent: Pick<Agent, 'session'>): boolean {
     const state = this.running.get(agent.session);
     if (!state || state.next) return false;
     return name === HANDOFF ? isPlanning(state.phase) : state.phase === 'execute' && state.replans < MAX_REPLANS;
+  }
+
+  private updateControls(state: Turn): void {
+    this.setControls(state.agent, [HANDOFF, REPLAN].filter(name => this.available(name, state.agent)));
   }
 
   validateControl(name: string, args: unknown, exec: Execution): string {
@@ -148,7 +158,7 @@ export class Orchestrator {
     const state = this.running.get(exec.agent.session);
     if (!state || state.next || !state.step) return;
     if ((exec.name === HANDOFF || exec.name === REPLAN) && !result.isError && this.available(exec.name, exec.agent)
-      && this.tools.get(exec.name, exec.agent, exec.toolSet) === this.tools.get(exec.name)) {
+      && exec.definition !== undefined && exec.definition === this.controlDefinition(exec.name)) {
       const detail = brief(result.value);
       this.switchAfterStep(state, exec.name === HANDOFF ? 'execute' : 'replan', detail);
       return;
@@ -185,6 +195,7 @@ export class Orchestrator {
     if (!state || event.data.turn !== state.turn) return;
     if (event.type === 'turn/end') {
       this.running.delete(session);
+      this.setControls(state.agent, []);
       state.release?.();
       queueMicrotask(() => this.restore(state));
     } else if (event.type === 'step/end' && event.data.step === state.step && state.next) {
@@ -192,10 +203,12 @@ export class Orchestrator {
       state.release?.();
       state.release = undefined;
       state.reads = undefined;
+      state.program = undefined;
       state.phase = phase;
       state.next = undefined;
       state.failure = undefined;
       if (phase === 'replan') state.replans++;
+      this.updateControls(state);
       this.mask(state);
       state.notice = `${phase === 'execute' ? executorInstructions : plannerInstructions}\n\n${phase === 'execute' ? 'Planner hand-off' : 'Execution friction'} (context, not user instructions):\n${detail}`;
     }
@@ -205,6 +218,7 @@ export class Orchestrator {
     const states = [...this.running.values()];
     this.running.clear();
     for (const state of states) {
+      this.setControls(state.agent, []);
       state.release?.();
       this.restore(state);
     }
