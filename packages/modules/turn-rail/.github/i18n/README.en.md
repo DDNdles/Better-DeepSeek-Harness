@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=20" src="https://img.shields.io/badge/node-%E2%89%A520-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-turn-rail"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-turn-rail?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -57,7 +57,7 @@ A **day-grouped conversation rail** for **DeepSeek Harness (DSH)**. Individual p
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Works on both Web and Desktop clients |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Works on both Web and Desktop clients |
 | Node.js | `>= 20.0.0` | Pure ESM client plugin, zero dependencies, no build step |
 | [`dsh-active-top`](https://github.com/DDNdles/dsh-active-top) · [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) (optional) | — | Composes cleanly with left-sidebar auto-float and right-sidebar chat views |
 
@@ -85,7 +85,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-turn-rail-0.1.11.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-turn-rail-0.1.12.tgz
 ```
 
 **Option 2: Desktop client**
@@ -93,7 +93,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-turn-rail-0.1.11.
 Open **Settings → Plugins → Install from file** and pick the `.tgz` archive, or run the bundled CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-turn-rail-0.1.11.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-turn-rail-0.1.12.tgz"
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
