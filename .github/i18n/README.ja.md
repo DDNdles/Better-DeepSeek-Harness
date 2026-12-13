@@ -65,7 +65,7 @@ git clone https://github.com/DDNdles/Better-DeepSeek-Harness.git
 cd Better-DeepSeek-Harness
 pnpm install
 pnpm run verify
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.3.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.4.tgz
 ```
 
 詳細は [English README](README.en.md) または [简体中文 README](../../README.md) をご覧ください。
