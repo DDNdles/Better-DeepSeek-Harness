@@ -55,7 +55,7 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
 var require_identity = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/identity.js"(exports) {
     "use strict";
-    var ALIAS = Symbol.for("yaml.alias"), DOC = Symbol.for("yaml.document"), MAP = Symbol.for("yaml.map"), PAIR = Symbol.for("yaml.pair"), SCALAR = Symbol.for("yaml.scalar"), SEQ = Symbol.for("yaml.seq"), NODE_TYPE = Symbol.for("yaml.node.type"), isAlias = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === ALIAS, isDocument = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === DOC, isMap2 = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === MAP, isPair = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === PAIR, isScalar = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SCALAR, isSeq2 = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SEQ;
+    var ALIAS = Symbol.for("yaml.alias"), DOC = Symbol.for("yaml.document"), MAP = Symbol.for("yaml.map"), PAIR = Symbol.for("yaml.pair"), SCALAR = Symbol.for("yaml.scalar"), SEQ = Symbol.for("yaml.seq"), NODE_TYPE = Symbol.for("yaml.node.type"), isAlias = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === ALIAS, isDocument = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === DOC, isMap = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === MAP, isPair = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === PAIR, isScalar = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SCALAR, isSeq = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SEQ;
     function isCollection(node) {
       if (node && typeof node == "object")
         switch (node[NODE_TYPE]) {
@@ -88,11 +88,11 @@ var require_identity = __commonJS({
     exports.isAlias = isAlias;
     exports.isCollection = isCollection;
     exports.isDocument = isDocument;
-    exports.isMap = isMap2;
+    exports.isMap = isMap;
     exports.isNode = isNode;
     exports.isPair = isPair;
     exports.isScalar = isScalar;
-    exports.isSeq = isSeq2;
+    exports.isSeq = isSeq;
   }
 });
 
@@ -101,13 +101,13 @@ var require_visit = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/visit.js"(exports) {
     "use strict";
     var identity = require_identity(), BREAK = Symbol("break visit"), SKIP = Symbol("skip children"), REMOVE = Symbol("remove node");
-    function visit2(node, visitor) {
+    function visit(node, visitor) {
       let visitor_ = initVisitor(visitor);
       identity.isDocument(node) ? visit_(null, node.contents, visitor_, Object.freeze([node])) === REMOVE && (node.contents = null) : visit_(null, node, visitor_, Object.freeze([]));
     }
-    visit2.BREAK = BREAK;
-    visit2.SKIP = SKIP;
-    visit2.REMOVE = REMOVE;
+    visit.BREAK = BREAK;
+    visit.SKIP = SKIP;
+    visit.REMOVE = REMOVE;
     function visit_(key, node, visitor, path35) {
       let ctrl = callVisitor(key, node, visitor, path35);
       if (identity.isNode(ctrl) || identity.isPair(ctrl))
@@ -219,7 +219,7 @@ var require_visit = __commonJS({
         throw new Error(`Cannot replace node with ${pt} parent`);
       }
     }
-    exports.visit = visit2;
+    exports.visit = visit;
     exports.visitAsync = visitAsync;
   }
 });
@@ -228,7 +228,7 @@ var require_visit = __commonJS({
 var require_directives = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/doc/directives.js"(exports) {
     "use strict";
-    var identity = require_identity(), visit2 = require_visit(), escapeChars = {
+    var identity = require_identity(), visit = require_visit(), escapeChars = {
       "!": "%21",
       ",": "%2C",
       "[": "%5B",
@@ -331,7 +331,7 @@ var require_directives = __commonJS({
         let lines = this.yaml.explicit ? [`%YAML ${this.yaml.version || "1.2"}`] : [], tagEntries = Object.entries(this.tags), tagNames;
         if (doc && tagEntries.length > 0 && identity.isNode(doc.contents)) {
           let tags = {};
-          visit2.visit(doc.contents, (_key, node) => {
+          visit.visit(doc.contents, (_key, node) => {
             identity.isNode(node) && node.tag && (tags[node.tag] = !0);
           }), tagNames = Object.keys(tags);
         } else
@@ -352,7 +352,7 @@ var require_directives = __commonJS({
 var require_anchors = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/doc/anchors.js"(exports) {
     "use strict";
-    var identity = require_identity(), visit2 = require_visit();
+    var identity = require_identity(), visit = require_visit();
     function anchorIsValid(anchor) {
       if (/[\x00-\x19\s,[\]{}]/.test(anchor)) {
         let msg = `Anchor must not contain whitespace or control characters: ${JSON.stringify(anchor)}`;
@@ -362,7 +362,7 @@ var require_anchors = __commonJS({
     }
     function anchorNames(root) {
       let anchors = /* @__PURE__ */ new Set();
-      return visit2.visit(root, {
+      return visit.visit(root, {
         Value(_key, node) {
           node.anchor && anchors.add(node.anchor);
         }
@@ -504,7 +504,7 @@ var require_Node = __commonJS({
 var require_Alias = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/Alias.js"(exports) {
     "use strict";
-    var anchors = require_anchors(), visit2 = require_visit(), identity = require_identity(), Node = require_Node(), toJS = require_toJS(), Alias = class extends Node.NodeBase {
+    var anchors = require_anchors(), visit = require_visit(), identity = require_identity(), Node = require_Node(), toJS = require_toJS(), Alias = class extends Node.NodeBase {
       constructor(source) {
         super(identity.ALIAS), this.source = source, Object.defineProperty(this, "tag", {
           set() {
@@ -518,10 +518,10 @@ var require_Alias = __commonJS({
        */
       resolve(doc) {
         let found;
-        return visit2.visit(doc, {
+        return visit.visit(doc, {
           Node: (_key, node) => {
             if (node === this)
-              return visit2.visit.BREAK;
+              return visit.visit.BREAK;
             node.anchor === this.source && (found = node);
           }
         }), found;
@@ -583,7 +583,7 @@ var require_Alias = __commonJS({
 var require_Scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/Scalar.js"(exports) {
     "use strict";
-    var identity = require_identity(), Node = require_Node(), toJS = require_toJS(), isScalarValue = (value) => !value || typeof value != "function" && typeof value != "object", Scalar2 = class extends Node.NodeBase {
+    var identity = require_identity(), Node = require_Node(), toJS = require_toJS(), isScalarValue = (value) => !value || typeof value != "function" && typeof value != "object", Scalar = class extends Node.NodeBase {
       constructor(value) {
         super(identity.SCALAR), this.value = value;
       }
@@ -594,12 +594,12 @@ var require_Scalar = __commonJS({
         return String(this.value);
       }
     };
-    Scalar2.BLOCK_FOLDED = "BLOCK_FOLDED";
-    Scalar2.BLOCK_LITERAL = "BLOCK_LITERAL";
-    Scalar2.PLAIN = "PLAIN";
-    Scalar2.QUOTE_DOUBLE = "QUOTE_DOUBLE";
-    Scalar2.QUOTE_SINGLE = "QUOTE_SINGLE";
-    exports.Scalar = Scalar2;
+    Scalar.BLOCK_FOLDED = "BLOCK_FOLDED";
+    Scalar.BLOCK_LITERAL = "BLOCK_LITERAL";
+    Scalar.PLAIN = "PLAIN";
+    Scalar.QUOTE_DOUBLE = "QUOTE_DOUBLE";
+    Scalar.QUOTE_SINGLE = "QUOTE_SINGLE";
+    exports.Scalar = Scalar;
     exports.isScalarValue = isScalarValue;
   }
 });
@@ -608,7 +608,7 @@ var require_Scalar = __commonJS({
 var require_createNode = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/doc/createNode.js"(exports) {
     "use strict";
-    var Alias = require_Alias(), identity = require_identity(), Scalar2 = require_Scalar(), defaultTagPrefix = "tag:yaml.org,2002:";
+    var Alias = require_Alias(), identity = require_identity(), Scalar = require_Scalar(), defaultTagPrefix = "tag:yaml.org,2002:";
     function findTagObject(value, tagName, tags) {
       if (tagName) {
         let match = tags.filter((t) => t.tag === tagName), tagObj = match.find((t) => !t.format) ?? match[0];
@@ -636,13 +636,13 @@ var require_createNode = __commonJS({
       let tagObj = findTagObject(value, tagName, schema.tags);
       if (!tagObj) {
         if (value && typeof value.toJSON == "function" && (value = value.toJSON()), !value || typeof value != "object") {
-          let node2 = new Scalar2.Scalar(value);
+          let node2 = new Scalar.Scalar(value);
           return ref && (ref.node = node2), node2;
         }
         tagObj = value instanceof Map ? schema[identity.MAP] : Symbol.iterator in Object(value) ? schema[identity.SEQ] : schema[identity.MAP];
       }
       onTagObj && (onTagObj(tagObj), delete ctx.onTagObj);
-      let node = tagObj?.createNode ? tagObj.createNode(ctx.schema, value, ctx) : typeof tagObj?.nodeClass?.from == "function" ? tagObj.nodeClass.from(ctx.schema, value, ctx) : new Scalar2.Scalar(value);
+      let node = tagObj?.createNode ? tagObj.createNode(ctx.schema, value, ctx) : typeof tagObj?.nodeClass?.from == "function" ? tagObj.nodeClass.from(ctx.schema, value, ctx) : new Scalar.Scalar(value);
       return tagName ? node.tag = tagName : tagObj.default || (node.tag = tagObj.tag), ref && (ref.node = node), node;
     }
     exports.createNode = createNode;
@@ -888,7 +888,7 @@ ${indent}${text.slice(fold + 1, end2)}`);
 var require_stringifyString = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/stringify/stringifyString.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), foldFlowLines = require_foldFlowLines(), getFoldOptions = (ctx, isBlock) => ({
+    var Scalar = require_Scalar(), foldFlowLines = require_foldFlowLines(), getFoldOptions = (ctx, isBlock) => ({
       indentAtStart: isBlock ? ctx.indent.length : ctx.indentAtStart,
       lineWidth: ctx.options.lineWidth,
       minContentWidth: ctx.options.minContentWidth
@@ -1000,7 +1000,7 @@ ${indent}`) + "'";
       let { blockQuote, commentString, lineWidth } = ctx.options;
       if (!blockQuote || /\n[\t ]+$/.test(value) || /^\s*$/.test(value))
         return quotedString(value, ctx);
-      let indent = ctx.indent || (ctx.forceBlockIndent || containsDocumentMarker(value) ? "  " : ""), literal = blockQuote === "literal" ? !0 : blockQuote === "folded" || type === Scalar2.Scalar.BLOCK_FOLDED ? !1 : type === Scalar2.Scalar.BLOCK_LITERAL ? !0 : !lineLengthOverLimit(value, lineWidth, indent.length);
+      let indent = ctx.indent || (ctx.forceBlockIndent || containsDocumentMarker(value) ? "  " : ""), literal = blockQuote === "literal" ? !0 : blockQuote === "folded" || type === Scalar.Scalar.BLOCK_FOLDED ? !1 : type === Scalar.Scalar.BLOCK_LITERAL ? !0 : !lineLengthOverLimit(value, lineWidth, indent.length);
       if (!value)
         return literal ? `|
 ` : `>
@@ -1033,7 +1033,7 @@ ${indent}`) + "'";
       if (comment && (header += " " + commentString(comment.replace(/ ?[\r\n]+/g, " ")), onComment && onComment()), !literal) {
         let foldedValue = value.replace(/\n+/g, `
 $&`).replace(/(?:^|\n)([\t ].*)(?:([\n\t ]*)\n(?![\n\t ]))?/g, "$1$2").replace(/\n+/g, `$&${indent}`), literalFallback = !1, foldOptions = getFoldOptions(ctx, !0);
-        blockQuote !== "folded" && type !== Scalar2.Scalar.BLOCK_FOLDED && (foldOptions.onOverflow = () => {
+        blockQuote !== "folded" && type !== Scalar.Scalar.BLOCK_FOLDED && (foldOptions.onOverflow = () => {
           literalFallback = !0;
         });
         let body = foldFlowLines.foldFlowLines(`${start}${foldedValue}${end}`, indent, foldFlowLines.FOLD_BLOCK, foldOptions);
@@ -1052,7 +1052,7 @@ ${indent}${start}${value}${end}`;
       if (!value || /^[\n\t ,[\]{}#&*!|>'"%@`]|^[?-]$|^[?-][ \t]|[\n:][ \t]|[ \t]\n|[\n\t ]#|[\n\t :]$/.test(value))
         return implicitKey || inFlow || !value.includes(`
 `) ? quotedString(value, ctx) : blockString(item, ctx, onComment, onChompKeep);
-      if (!implicitKey && !inFlow && type !== Scalar2.Scalar.PLAIN && value.includes(`
+      if (!implicitKey && !inFlow && type !== Scalar.Scalar.PLAIN && value.includes(`
 `))
         return blockString(item, ctx, onComment, onChompKeep);
       if (containsDocumentMarker(value)) {
@@ -1072,17 +1072,17 @@ ${indent}`);
     }
     function stringifyString(item, ctx, onComment, onChompKeep) {
       let { implicitKey, inFlow } = ctx, ss = typeof item.value == "string" ? item : Object.assign({}, item, { value: String(item.value) }), { type } = item;
-      type !== Scalar2.Scalar.QUOTE_DOUBLE && /[\x00-\x08\x0b-\x1f\x7f-\x9f\u{D800}-\u{DFFF}]/u.test(ss.value) && (type = Scalar2.Scalar.QUOTE_DOUBLE);
+      type !== Scalar.Scalar.QUOTE_DOUBLE && /[\x00-\x08\x0b-\x1f\x7f-\x9f\u{D800}-\u{DFFF}]/u.test(ss.value) && (type = Scalar.Scalar.QUOTE_DOUBLE);
       let _stringify = (_type) => {
         switch (_type) {
-          case Scalar2.Scalar.BLOCK_FOLDED:
-          case Scalar2.Scalar.BLOCK_LITERAL:
+          case Scalar.Scalar.BLOCK_FOLDED:
+          case Scalar.Scalar.BLOCK_LITERAL:
             return implicitKey || inFlow ? quotedString(ss.value, ctx) : blockString(ss, ctx, onComment, onChompKeep);
-          case Scalar2.Scalar.QUOTE_DOUBLE:
+          case Scalar.Scalar.QUOTE_DOUBLE:
             return doubleQuotedString(ss.value, ctx);
-          case Scalar2.Scalar.QUOTE_SINGLE:
+          case Scalar.Scalar.QUOTE_SINGLE:
             return singleQuotedString(ss.value, ctx);
-          case Scalar2.Scalar.PLAIN:
+          case Scalar.Scalar.PLAIN:
             return plainString(ss, ctx, onComment, onChompKeep);
           default:
             return null;
@@ -1202,7 +1202,7 @@ ${ctx.indent}${str3}` : str3;
 var require_stringifyPair = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/stringify/stringifyPair.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), stringify = require_stringify(), stringifyComment = require_stringifyComment();
+    var identity = require_identity(), Scalar = require_Scalar(), stringify = require_stringify(), stringifyComment = require_stringifyComment();
     function stringifyPair({ key, value }, ctx, onComment, onChompKeep) {
       let { allNullValues, doc, indent, indentStep, options: { commentString, indentSeq, simpleKeys } } = ctx, keyComment = identity.isNode(key) && key.comment || null;
       if (simpleKeys) {
@@ -1213,7 +1213,7 @@ var require_stringifyPair = __commonJS({
           throw new Error(msg);
         }
       }
-      let explicitKey = !simpleKeys && (!key || keyComment && value == null && !ctx.inFlow || identity.isCollection(key) || (identity.isScalar(key) ? key.type === Scalar2.Scalar.BLOCK_FOLDED || key.type === Scalar2.Scalar.BLOCK_LITERAL : typeof key == "object"));
+      let explicitKey = !simpleKeys && (!key || keyComment && value == null && !ctx.inFlow || identity.isCollection(key) || (identity.isScalar(key) ? key.type === Scalar.Scalar.BLOCK_FOLDED || key.type === Scalar.Scalar.BLOCK_LITERAL : typeof key == "object"));
       ctx = Object.assign({}, ctx, {
         allNullValues: !1,
         implicitKey: !explicitKey && (simpleKeys || !allNullValues),
@@ -1287,16 +1287,16 @@ var require_log = __commonJS({
 var require_merge = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), MERGE_KEY = "<<", merge2 = {
+    var identity = require_identity(), Scalar = require_Scalar(), MERGE_KEY = "<<", merge2 = {
       identify: (value) => value === MERGE_KEY || typeof value == "symbol" && value.description === MERGE_KEY,
       default: "key",
       tag: "tag:yaml.org,2002:merge",
       test: /^<<$/,
-      resolve: () => Object.assign(new Scalar2.Scalar(Symbol(MERGE_KEY)), {
+      resolve: () => Object.assign(new Scalar.Scalar(Symbol(MERGE_KEY)), {
         addToJSMap: addMergeToJSMap
       }),
       stringify: () => MERGE_KEY
-    }, isMergeKey = (ctx, key) => (merge2.identify(key) || identity.isScalar(key) && (!key.type || key.type === Scalar2.Scalar.PLAIN) && merge2.identify(key.value)) && ctx?.doc.schema.tags.some((tag) => tag.tag === merge2.tag && tag.default);
+    }, isMergeKey = (ctx, key) => (merge2.identify(key) || identity.isScalar(key) && (!key.type || key.type === Scalar.Scalar.PLAIN) && merge2.identify(key.value)) && ctx?.doc.schema.tags.some((tag) => tag.tag === merge2.tag && tag.default);
     function addMergeToJSMap(ctx, map, value) {
       if (value = ctx && identity.isAlias(value) ? value.resolve(ctx.doc) : value, identity.isSeq(value))
         for (let it of value.items)
@@ -1501,7 +1501,7 @@ ${indent}${end}`;
 var require_YAMLMap = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/YAMLMap.js"(exports) {
     "use strict";
-    var stringifyCollection = require_stringifyCollection(), addPairToJSMap = require_addPairToJSMap(), Collection = require_Collection(), identity = require_identity(), Pair = require_Pair(), Scalar2 = require_Scalar();
+    var stringifyCollection = require_stringifyCollection(), addPairToJSMap = require_addPairToJSMap(), Collection = require_Collection(), identity = require_identity(), Pair = require_Pair(), Scalar = require_Scalar();
     function findPair(items, key) {
       let k = identity.isScalar(key) ? key.value : key;
       for (let it of items)
@@ -1548,7 +1548,7 @@ var require_YAMLMap = __commonJS({
         if (prev) {
           if (!overwrite)
             throw new Error(`Key ${_pair.key} already set`);
-          identity.isScalar(prev.value) && Scalar2.isScalarValue(_pair.value) ? prev.value.value = _pair.value : prev.value = _pair.value;
+          identity.isScalar(prev.value) && Scalar.isScalarValue(_pair.value) ? prev.value.value = _pair.value : prev.value = _pair.value;
         } else if (sortEntries) {
           let i = this.items.findIndex((item) => sortEntries(_pair, item) < 0);
           i === -1 ? this.items.push(_pair) : this.items.splice(i, 0, _pair);
@@ -1623,7 +1623,7 @@ var require_map = __commonJS({
 var require_YAMLSeq = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/YAMLSeq.js"(exports) {
     "use strict";
-    var createNode = require_createNode(), stringifyCollection = require_stringifyCollection(), Collection = require_Collection(), identity = require_identity(), Scalar2 = require_Scalar(), toJS = require_toJS(), YAMLSeq = class extends Collection.Collection {
+    var createNode = require_createNode(), stringifyCollection = require_stringifyCollection(), Collection = require_Collection(), identity = require_identity(), Scalar = require_Scalar(), toJS = require_toJS(), YAMLSeq = class extends Collection.Collection {
       static get tagName() {
         return "tag:yaml.org,2002:seq";
       }
@@ -1674,7 +1674,7 @@ var require_YAMLSeq = __commonJS({
         if (typeof idx != "number")
           throw new Error(`Expected a valid index, not ${key}.`);
         let prev = this.items[idx];
-        identity.isScalar(prev) && Scalar2.isScalarValue(value) ? prev.value = value : this.items[idx] = value;
+        identity.isScalar(prev) && Scalar.isScalarValue(value) ? prev.value = value : this.items[idx] = value;
       }
       toJSON(_, ctx) {
         let seq = [];
@@ -1755,13 +1755,13 @@ var require_string = __commonJS({
 var require_null = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/common/null.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), nullTag = {
+    var Scalar = require_Scalar(), nullTag = {
       identify: (value) => value == null,
-      createNode: () => new Scalar2.Scalar(null),
+      createNode: () => new Scalar.Scalar(null),
       default: !0,
       tag: "tag:yaml.org,2002:null",
       test: /^(?:~|[Nn]ull|NULL)?$/,
-      resolve: () => new Scalar2.Scalar(null),
+      resolve: () => new Scalar.Scalar(null),
       stringify: ({ source }, ctx) => typeof source == "string" && nullTag.test.test(source) ? source : ctx.options.nullStr
     };
     exports.nullTag = nullTag;
@@ -1772,12 +1772,12 @@ var require_null = __commonJS({
 var require_bool = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/core/bool.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), boolTag = {
+    var Scalar = require_Scalar(), boolTag = {
       identify: (value) => typeof value == "boolean",
       default: !0,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:[Tt]rue|TRUE|[Ff]alse|FALSE)$/,
-      resolve: (str3) => new Scalar2.Scalar(str3[0] === "t" || str3[0] === "T"),
+      resolve: (str3) => new Scalar.Scalar(str3[0] === "t" || str3[0] === "T"),
       stringify({ source, value }, ctx) {
         if (source && boolTag.test.test(source)) {
           let sv = source[0] === "t" || source[0] === "T";
@@ -1819,7 +1819,7 @@ var require_stringifyNumber = __commonJS({
 var require_float = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/core/float.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
+    var Scalar = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
       identify: (value) => typeof value == "number",
       default: !0,
       tag: "tag:yaml.org,2002:float",
@@ -1843,7 +1843,7 @@ var require_float = __commonJS({
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:\.[0-9]+|[0-9]+\.[0-9]*)$/,
       resolve(str3) {
-        let node = new Scalar2.Scalar(parseFloat(str3)), dot = str3.indexOf(".");
+        let node = new Scalar.Scalar(parseFloat(str3)), dot = str3.indexOf(".");
         return dot !== -1 && str3[str3.length - 1] === "0" && (node.minFractionDigits = str3.length - dot - 1), node;
       },
       stringify: stringifyNumber.stringifyNumber
@@ -1918,7 +1918,7 @@ var require_schema = __commonJS({
 var require_schema2 = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/json/schema.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), map = require_map(), seq = require_seq();
+    var Scalar = require_Scalar(), map = require_map(), seq = require_seq();
     function intIdentify(value) {
       return typeof value == "bigint" || Number.isInteger(value);
     }
@@ -1932,7 +1932,7 @@ var require_schema2 = __commonJS({
       },
       {
         identify: (value) => value == null,
-        createNode: () => new Scalar2.Scalar(null),
+        createNode: () => new Scalar.Scalar(null),
         default: !0,
         tag: "tag:yaml.org,2002:null",
         test: /^null$/,
@@ -1979,7 +1979,7 @@ var require_schema2 = __commonJS({
 var require_binary = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/binary.js"(exports) {
     "use strict";
-    var node_buffer = __require("node:buffer"), Scalar2 = require_Scalar(), stringifyString = require_stringifyString(), binary = {
+    var node_buffer = __require("node:buffer"), Scalar = require_Scalar(), stringifyString = require_stringifyString(), binary = {
       identify: (value) => value instanceof Uint8Array,
       // Buffer inherits from Uint8Array
       default: !1,
@@ -2016,11 +2016,11 @@ var require_binary = __commonJS({
           str3 = btoa(s);
         } else
           throw new Error("This environment does not support writing binary tags; either Buffer or btoa is required");
-        if (type || (type = Scalar2.Scalar.BLOCK_LITERAL), type !== Scalar2.Scalar.QUOTE_DOUBLE) {
+        if (type || (type = Scalar.Scalar.BLOCK_LITERAL), type !== Scalar.Scalar.QUOTE_DOUBLE) {
           let lineWidth = Math.max(ctx.options.lineWidth - ctx.indent.length, ctx.options.minContentWidth), n = Math.ceil(str3.length / lineWidth), lines = new Array(n);
           for (let i = 0, o = 0; i < n; ++i, o += lineWidth)
             lines[i] = str3.substr(o, lineWidth);
-          str3 = lines.join(type === Scalar2.Scalar.BLOCK_LITERAL ? `
+          str3 = lines.join(type === Scalar.Scalar.BLOCK_LITERAL ? `
 ` : " ");
         }
         return stringifyString.stringifyString({ comment, type, value: str3 }, ctx, onComment, onChompKeep);
@@ -2034,7 +2034,7 @@ var require_binary = __commonJS({
 var require_pairs = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports) {
     "use strict";
-    var identity = require_identity(), Pair = require_Pair(), Scalar2 = require_Scalar(), YAMLSeq = require_YAMLSeq();
+    var identity = require_identity(), Pair = require_Pair(), Scalar = require_Scalar(), YAMLSeq = require_YAMLSeq();
     function resolvePairs(seq, onError) {
       if (identity.isSeq(seq))
         for (let i = 0; i < seq.items.length; ++i) {
@@ -2042,7 +2042,7 @@ var require_pairs = __commonJS({
           if (!identity.isPair(item)) {
             if (identity.isMap(item)) {
               item.items.length > 1 && onError("Each pair must have its own sequence indicator");
-              let pair = item.items[0] || new Pair.Pair(new Scalar2.Scalar(null));
+              let pair = item.items[0] || new Pair.Pair(new Scalar.Scalar(null));
               if (item.commentBefore && (pair.key.commentBefore = pair.key.commentBefore ? `${item.commentBefore}
 ${pair.key.commentBefore}` : item.commentBefore), item.comment) {
                 let cn = pair.value ?? pair.key;
@@ -2150,7 +2150,7 @@ var require_omap = __commonJS({
 var require_bool2 = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/bool.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar();
+    var Scalar = require_Scalar();
     function boolStringify({ value, source }, ctx) {
       return source && (value ? trueTag : falseTag).test.test(source) ? source : value ? ctx.options.trueStr : ctx.options.falseStr;
     }
@@ -2159,14 +2159,14 @@ var require_bool2 = __commonJS({
       default: !0,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:Y|y|[Yy]es|YES|[Tt]rue|TRUE|[Oo]n|ON)$/,
-      resolve: () => new Scalar2.Scalar(!0),
+      resolve: () => new Scalar.Scalar(!0),
       stringify: boolStringify
     }, falseTag = {
       identify: (value) => value === !1,
       default: !0,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:N|n|[Nn]o|NO|[Ff]alse|FALSE|[Oo]ff|OFF)$/,
-      resolve: () => new Scalar2.Scalar(!1),
+      resolve: () => new Scalar.Scalar(!1),
       stringify: boolStringify
     };
     exports.falseTag = falseTag;
@@ -2178,7 +2178,7 @@ var require_bool2 = __commonJS({
 var require_float2 = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/float.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
+    var Scalar = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
       identify: (value) => typeof value == "number",
       default: !0,
       tag: "tag:yaml.org,2002:float",
@@ -2202,7 +2202,7 @@ var require_float2 = __commonJS({
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:[0-9][0-9_]*)?\.[0-9_]*$/,
       resolve(str3) {
-        let node = new Scalar2.Scalar(parseFloat(str3.replace(/_/g, ""))), dot = str3.indexOf(".");
+        let node = new Scalar.Scalar(parseFloat(str3.replace(/_/g, ""))), dot = str3.indexOf(".");
         if (dot !== -1) {
           let f = str3.substring(dot + 1).replace(/_/g, "");
           f[f.length - 1] === "0" && (node.minFractionDigits = f.length);
@@ -3119,7 +3119,7 @@ var require_resolve_flow_collection = __commonJS({
     "use strict";
     var identity = require_identity(), Pair = require_Pair(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), resolveEnd = require_resolve_end(), resolveProps = require_resolve_props(), utilContainsNewline = require_util_contains_newline(), utilMapIncludes = require_util_map_includes(), blockMsg = "Block collections are not allowed within flow collections", isBlock = (token) => token && (token.type === "block-map" || token.type === "block-seq");
     function resolveFlowCollection({ composeNode, composeEmptyNode }, ctx, fc, onError, tag) {
-      let isMap2 = fc.start.source === "{", fcName = isMap2 ? "flow map" : "flow sequence", NodeClass = tag?.nodeClass ?? (isMap2 ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq), coll = new NodeClass(ctx.schema);
+      let isMap = fc.start.source === "{", fcName = isMap ? "flow map" : "flow sequence", NodeClass = tag?.nodeClass ?? (isMap ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq), coll = new NodeClass(ctx.schema);
       coll.flow = !0;
       let atRoot = ctx.atRoot;
       atRoot && (ctx.atRoot = !1), ctx.atKey && (ctx.atKey = !1);
@@ -3140,7 +3140,7 @@ var require_resolve_flow_collection = __commonJS({
 ` + props.comment : coll.comment = props.comment), offset = props.end;
             continue;
           }
-          !isMap2 && ctx.options.strict && utilContainsNewline.containsNewline(key) && onError(
+          !isMap && ctx.options.strict && utilContainsNewline.containsNewline(key) && onError(
             key,
             // checked by containsNewline()
             "MULTILINE_IMPLICIT_KEY",
@@ -3168,7 +3168,7 @@ var require_resolve_flow_collection = __commonJS({
 ` + prevItemComment : prev.comment = prevItemComment, props.comment = props.comment.substring(prevItemComment.length + 1);
           }
         }
-        if (!isMap2 && !sep && !props.found) {
+        if (!isMap && !sep && !props.found) {
           let valueNode = value ? composeNode(ctx, value, props, onError) : composeEmptyNode(ctx, props.end, sep, null, props, onError);
           coll.items.push(valueNode), offset = valueNode.range[2], isBlock(value) && onError(valueNode.range, "BLOCK_IN_FLOW", blockMsg);
         } else {
@@ -3185,7 +3185,7 @@ var require_resolve_flow_collection = __commonJS({
             startOnNewline: !1
           });
           if (valueProps.found) {
-            if (!isMap2 && !props.found && ctx.options.strict) {
+            if (!isMap && !props.found && ctx.options.strict) {
               if (sep)
                 for (let st of sep) {
                   if (st === valueProps.found)
@@ -3202,7 +3202,7 @@ var require_resolve_flow_collection = __commonJS({
           valueNode ? isBlock(value) && onError(valueNode.range, "BLOCK_IN_FLOW", blockMsg) : valueProps.comment && (keyNode.comment ? keyNode.comment += `
 ` + valueProps.comment : keyNode.comment = valueProps.comment);
           let pair = new Pair.Pair(keyNode, valueNode);
-          if (ctx.options.keepSourceTokens && (pair.srcToken = collItem), isMap2) {
+          if (ctx.options.keepSourceTokens && (pair.srcToken = collItem), isMap) {
             let map = coll;
             utilMapIncludes.mapIncludes(ctx, map.items, keyNode) && onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique"), map.items.push(pair);
           } else {
@@ -3214,7 +3214,7 @@ var require_resolve_flow_collection = __commonJS({
           offset = valueNode ? valueNode.range[2] : valueProps.end;
         }
       }
-      let expectedEnd = isMap2 ? "}" : "]", [ce, ...ee] = fc.end, cePos = offset;
+      let expectedEnd = isMap ? "}" : "]", [ce, ...ee] = fc.end, cePos = offset;
       if (ce && ce.source === expectedEnd)
         cePos = ce.offset + ce.source.length;
       else {
@@ -3237,7 +3237,7 @@ var require_resolve_flow_collection = __commonJS({
 var require_compose_collection = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/compose-collection.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), resolveBlockMap = require_resolve_block_map(), resolveBlockSeq = require_resolve_block_seq(), resolveFlowCollection = require_resolve_flow_collection();
+    var identity = require_identity(), Scalar = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), resolveBlockMap = require_resolve_block_map(), resolveBlockSeq = require_resolve_block_seq(), resolveFlowCollection = require_resolve_flow_collection();
     function resolveCollection(CN, ctx, token, onError, tagName, tag) {
       let coll = token.type === "block-map" ? resolveBlockMap.resolveBlockMap(CN, ctx, token, onError, tag) : token.type === "block-seq" ? resolveBlockSeq.resolveBlockSeq(CN, ctx, token, onError, tag) : resolveFlowCollection.resolveFlowCollection(CN, ctx, token, onError, tag), Coll = coll.constructor;
       return tagName === "!" || tagName === Coll.tagName ? (coll.tag = Coll.tagName, coll) : (tagName && (coll.tag = tagName), coll);
@@ -3259,7 +3259,7 @@ var require_compose_collection = __commonJS({
         else
           return kt ? onError(tagToken, "BAD_COLLECTION_TYPE", `${kt.tag} used for ${expType} collection, but expects ${kt.collection ?? "scalar"}`, !0) : onError(tagToken, "TAG_RESOLVE_FAILED", `Unresolved tag: ${tagName}`, !0), resolveCollection(CN, ctx, token, onError, tagName);
       }
-      let coll = resolveCollection(CN, ctx, token, onError, tagName, tag), res = tag.resolve?.(coll, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg), ctx.options) ?? coll, node = identity.isNode(res) ? res : new Scalar2.Scalar(res);
+      let coll = resolveCollection(CN, ctx, token, onError, tagName, tag), res = tag.resolve?.(coll, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg), ctx.options) ?? coll, node = identity.isNode(res) ? res : new Scalar.Scalar(res);
       return node.range = coll.range, node.tag = tagName, tag?.format && (node.format = tag.format), node;
     }
     exports.composeCollection = composeCollection;
@@ -3270,12 +3270,12 @@ var require_compose_collection = __commonJS({
 var require_resolve_block_scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/resolve-block-scalar.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar();
+    var Scalar = require_Scalar();
     function resolveBlockScalar(ctx, scalar, onError) {
       let start = scalar.offset, header = parseBlockScalarHeader(scalar, ctx.options.strict, onError);
       if (!header)
         return { value: "", type: null, comment: "", range: [start, start, start] };
-      let type = header.mode === ">" ? Scalar2.Scalar.BLOCK_FOLDED : Scalar2.Scalar.BLOCK_LITERAL, lines = scalar.source ? splitLines(scalar.source) : [], chompStart = lines.length;
+      let type = header.mode === ">" ? Scalar.Scalar.BLOCK_FOLDED : Scalar.Scalar.BLOCK_LITERAL, lines = scalar.source ? splitLines(scalar.source) : [], chompStart = lines.length;
       for (let i = lines.length - 1; i >= 0; --i) {
         let content = lines[i][1];
         if (content === "" || content === "\r")
@@ -3313,7 +3313,7 @@ var require_resolve_block_scalar = __commonJS({
           let message = `Block scalar lines must not be less indented than their ${header.indent ? "explicit indentation indicator" : "first line"}`;
           onError(offset - content.length - (crlf ? 2 : 1), "BAD_INDENT", message), indent = "";
         }
-        type === Scalar2.Scalar.BLOCK_LITERAL ? (value += sep + indent.slice(trimIndent) + content, sep = `
+        type === Scalar.Scalar.BLOCK_LITERAL ? (value += sep + indent.slice(trimIndent) + content, sep = `
 `) : indent.length > trimIndent || content[0] === "	" ? (sep === " " ? sep = `
 ` : !prevMoreIndented && sep === `
 ` && (sep = `
@@ -3397,18 +3397,18 @@ var require_resolve_block_scalar = __commonJS({
 var require_resolve_flow_scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/resolve-flow-scalar.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), resolveEnd = require_resolve_end();
+    var Scalar = require_Scalar(), resolveEnd = require_resolve_end();
     function resolveFlowScalar(scalar, strict, onError) {
       let { offset, type, source, end } = scalar, _type, value, _onError = (rel, code, msg) => onError(offset + rel, code, msg);
       switch (type) {
         case "scalar":
-          _type = Scalar2.Scalar.PLAIN, value = plainValue(source, _onError);
+          _type = Scalar.Scalar.PLAIN, value = plainValue(source, _onError);
           break;
         case "single-quoted-scalar":
-          _type = Scalar2.Scalar.QUOTE_SINGLE, value = singleQuotedValue(source, _onError);
+          _type = Scalar.Scalar.QUOTE_SINGLE, value = singleQuotedValue(source, _onError);
           break;
         case "double-quoted-scalar":
-          _type = Scalar2.Scalar.QUOTE_DOUBLE, value = doubleQuotedValue(source, _onError);
+          _type = Scalar.Scalar.QUOTE_DOUBLE, value = doubleQuotedValue(source, _onError);
           break;
         /* istanbul ignore next should not happen */
         default:
@@ -3577,17 +3577,17 @@ var require_resolve_flow_scalar = __commonJS({
 var require_compose_scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/compose-scalar.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), resolveBlockScalar = require_resolve_block_scalar(), resolveFlowScalar = require_resolve_flow_scalar();
+    var identity = require_identity(), Scalar = require_Scalar(), resolveBlockScalar = require_resolve_block_scalar(), resolveFlowScalar = require_resolve_flow_scalar();
     function composeScalar(ctx, token, tagToken, onError) {
       let { value, type, comment, range } = token.type === "block-scalar" ? resolveBlockScalar.resolveBlockScalar(ctx, token, onError) : resolveFlowScalar.resolveFlowScalar(token, ctx.options.strict, onError), tagName = tagToken ? ctx.directives.tagName(tagToken.source, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg)) : null, tag;
       ctx.options.stringKeys && ctx.atKey ? tag = ctx.schema[identity.SCALAR] : tagName ? tag = findScalarTagByName(ctx.schema, value, tagName, tagToken, onError) : token.type === "scalar" ? tag = findScalarTagByTest(ctx, value, token, onError) : tag = ctx.schema[identity.SCALAR];
       let scalar;
       try {
         let res = tag.resolve(value, (msg) => onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), ctx.options);
-        scalar = identity.isScalar(res) ? res : new Scalar2.Scalar(res);
+        scalar = identity.isScalar(res) ? res : new Scalar.Scalar(res);
       } catch (error) {
         let msg = error instanceof Error ? error.message : String(error);
-        onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), scalar = new Scalar2.Scalar(value);
+        onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), scalar = new Scalar.Scalar(value);
       }
       return scalar.range = range, scalar.source = value, type && (scalar.type = type), tagName && (scalar.tag = tagName), tag.format && (scalar.format = tag.format), comment && (scalar.comment = comment), scalar;
     }
@@ -4104,13 +4104,13 @@ var require_cst_visit = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/parse/cst-visit.js"(exports) {
     "use strict";
     var BREAK = Symbol("break visit"), SKIP = Symbol("skip children"), REMOVE = Symbol("remove item");
-    function visit2(cst, visitor) {
+    function visit(cst, visitor) {
       "type" in cst && cst.type === "document" && (cst = { start: cst.start, value: cst.value }), _visit(Object.freeze([]), cst, visitor);
     }
-    visit2.BREAK = BREAK;
-    visit2.SKIP = SKIP;
-    visit2.REMOVE = REMOVE;
-    visit2.itemAtPath = (cst, path35) => {
+    visit.BREAK = BREAK;
+    visit.SKIP = SKIP;
+    visit.REMOVE = REMOVE;
+    visit.itemAtPath = (cst, path35) => {
       let item = cst;
       for (let [field3, index2] of path35) {
         let tok = item?.[field3];
@@ -4121,8 +4121,8 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit2.parentCollection = (cst, path35) => {
-      let parent = visit2.itemAtPath(cst, path35.slice(0, -1)), field3 = path35[path35.length - 1][0], coll = parent?.[field3];
+    visit.parentCollection = (cst, path35) => {
+      let parent = visit.itemAtPath(cst, path35.slice(0, -1)), field3 = path35[path35.length - 1][0], coll = parent?.[field3];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
@@ -4149,7 +4149,7 @@ var require_cst_visit = __commonJS({
       }
       return typeof ctrl == "function" ? ctrl(item, path35) : ctrl;
     }
-    exports.visit = visit2;
+    exports.visit = visit;
   }
 });
 
@@ -5135,8 +5135,8 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              let fs20 = this.flowScalar(this.type);
-              atNextItem || it.value ? (map.items.push({ start, key: fs20, sep: [] }), this.onKeyLine = !0) : it.sep ? this.stack.push(fs20) : (Object.assign(it, { key: fs20, sep: [] }), this.onKeyLine = !0);
+              let fs19 = this.flowScalar(this.type);
+              atNextItem || it.value ? (map.items.push({ start, key: fs19, sep: [] }), this.onKeyLine = !0) : it.sep ? this.stack.push(fs19) : (Object.assign(it, { key: fs19, sep: [] }), this.onKeyLine = !0);
               return;
             }
             default: {
@@ -5234,8 +5234,8 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              let fs20 = this.flowScalar(this.type);
-              !it || it.value ? fc.items.push({ start: [], key: fs20, sep: [] }) : it.sep ? this.stack.push(fs20) : Object.assign(it, { key: fs20, sep: [] });
+              let fs19 = this.flowScalar(this.type);
+              !it || it.value ? fc.items.push({ start: [], key: fs19, sep: [] }) : it.sep ? this.stack.push(fs19) : Object.assign(it, { key: fs19, sep: [] });
               return;
             }
             case "flow-map-end":
@@ -5381,7 +5381,7 @@ var require_public_api = __commonJS({
           doc.errors.forEach(errors.prettifyError(source, lineCounter2)), doc.warnings.forEach(errors.prettifyError(source, lineCounter2));
       return docs.length > 0 ? docs : Object.assign([], { empty: !0 }, composer$1.streamInfo());
     }
-    function parseDocument2(source, options = {}) {
+    function parseDocument(source, options = {}) {
       let { lineCounter: lineCounter2, prettyErrors } = parseOptions(options), parser$1 = new parser.Parser(lineCounter2?.addNewLine), composer$1 = new composer.Composer(options), doc = null;
       for (let _doc of composer$1.compose(parser$1.parse(source), !0, source.length))
         if (!doc)
@@ -5395,7 +5395,7 @@ var require_public_api = __commonJS({
     function parse(src, reviver, options) {
       let _reviver;
       typeof reviver == "function" ? _reviver = reviver : options === void 0 && reviver && typeof reviver == "object" && (options = reviver);
-      let doc = parseDocument2(src, options);
+      let doc = parseDocument(src, options);
       if (!doc)
         return null;
       if (doc.warnings.forEach((warning) => log.warn(doc.options.logLevel, warning)), doc.errors.length > 0) {
@@ -5420,7 +5420,7 @@ var require_public_api = __commonJS({
     }
     exports.parse = parse;
     exports.parseAllDocuments = parseAllDocuments;
-    exports.parseDocument = parseDocument2;
+    exports.parseDocument = parseDocument;
     exports.stringify = stringify;
   }
 });
@@ -5429,7 +5429,7 @@ var require_public_api = __commonJS({
 var require_dist = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/index.js"(exports) {
     "use strict";
-    var composer = require_composer(), Document = require_Document(), Schema12 = require_Schema(), errors = require_errors(), Alias = require_Alias(), identity = require_identity(), Pair = require_Pair(), Scalar2 = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), cst = require_cst(), lexer = require_lexer(), lineCounter = require_line_counter(), parser = require_parser(), publicApi = require_public_api(), visit2 = require_visit();
+    var composer = require_composer(), Document = require_Document(), Schema12 = require_Schema(), errors = require_errors(), Alias = require_Alias(), identity = require_identity(), Pair = require_Pair(), Scalar = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), cst = require_cst(), lexer = require_lexer(), lineCounter = require_line_counter(), parser = require_parser(), publicApi = require_public_api(), visit = require_visit();
     exports.Composer = composer.Composer;
     exports.Document = Document.Document;
     exports.Schema = Schema12.Schema;
@@ -5446,7 +5446,7 @@ var require_dist = __commonJS({
     exports.isScalar = identity.isScalar;
     exports.isSeq = identity.isSeq;
     exports.Pair = Pair.Pair;
-    exports.Scalar = Scalar2.Scalar;
+    exports.Scalar = Scalar.Scalar;
     exports.YAMLMap = YAMLMap.YAMLMap;
     exports.YAMLSeq = YAMLSeq.YAMLSeq;
     exports.CST = cst;
@@ -5457,8 +5457,8 @@ var require_dist = __commonJS({
     exports.parseAllDocuments = publicApi.parseAllDocuments;
     exports.parseDocument = publicApi.parseDocument;
     exports.stringify = publicApi.stringify;
-    exports.visit = visit2.visit;
-    exports.visitAsync = visit2.visitAsync;
+    exports.visit = visit.visit;
+    exports.visitAsync = visit.visitAsync;
   }
 });
 
@@ -5805,7 +5805,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.0-rc.1",
+  version: "0.5.0-rc.2",
   publishConfig: {
     access: "public"
   },
@@ -5926,7 +5926,7 @@ var package_default = {
   },
   devDependencies: {
     "@bdsh/shared": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-settings-models": "0.3.0-rc.1"
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.1"
   },
   dsh: {
     bundle: {
@@ -5953,7 +5953,6 @@ var package_default = {
         "@deepseek-ai/dsh-client-ui-session",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-settings-general",
-        "@deepseek-ai/dsh-client-ui-settings-models",
         "@deepseek-ai/dsh-client-ui-session-status",
         "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
@@ -10761,10 +10760,10 @@ var NATIVE_LIMITS = {
 function kindOf(f) {
   if (f.end) return "stream end";
   try {
-    let fs20 = nativeFields(f.data), updates = fs20.filter((m) => m.num === 1).flatMap((m) => nativeFields(m.data));
-    if (fs20.length && fs20.every((m) => m.num === 1) && updates.length && updates.every((u2) => u2.num === 13)) return null;
+    let fs19 = nativeFields(f.data), updates = fs19.filter((m) => m.num === 1).flatMap((m) => nativeFields(m.data));
+    if (fs19.length && fs19.every((m) => m.num === 1) && updates.length && updates.every((u2) => u2.num === 13)) return null;
     let u = updates.find((u2) => u2.num !== 13);
-    return u ? UPDATES[u.num] ?? `update #${u.num}` : MESSAGES[fs20[0]?.num] ?? `message #${fs20[0]?.num}`;
+    return u ? UPDATES[u.num] ?? `update #${u.num}` : MESSAGES[fs19[0]?.num] ?? `message #${fs19[0]?.num}`;
   } catch {
     return "malformed message";
   }
@@ -10928,9 +10927,9 @@ var StepScale = class _StepScale {
 }, stepScale = new StepScale();
 function webSearchQuery(data, parse = nativeFields) {
   try {
-    let fs20 = parse(data), id = fs20.find((f) => f.num === 1);
+    let fs19 = parse(data), id = fs19.find((f) => f.num === 1);
     if (id && (id.wire !== 0 || !Number.isInteger(id.n) || id.n < 0 || id.n > 4294967295)) return null;
-    let q = fs20.filter((f) => f.num !== 1).at(-1);
+    let q = fs19.filter((f) => f.num !== 1).at(-1);
     if (!q || q.num !== 2 && q.num !== 9 || q.wire !== 2) return null;
     let args = parse(q.data).some((f) => f.num === 1 && f.wire === 2);
     return { id: id?.n ?? 0, field: q.num, args };
@@ -11074,8 +11073,8 @@ function nativeFields(input, maxFields = 1 / 0) {
 function nativeMcpArgs(input, limits = NATIVE_LIMITS) {
   input.length > limits.argumentBytes && invalid("native MCP argument byte limit reached", 502);
   let remaining = limits.argumentFields, read = (b) => {
-    let fs21 = nativeFields(b, remaining);
-    return remaining -= fs21.length, fs21;
+    let fs20 = nativeFields(b, remaining);
+    return remaining -= fs20.length, fs20;
   }, typed = (f, wire) => {
     f.wire !== wire && invalid("invalid native MCP argument field type", 502);
   }, utf8 = (b) => {
@@ -11124,12 +11123,12 @@ function nativeMcpArgs(input, limits = NATIVE_LIMITS) {
         }
     return value;
   }
-  let fs20 = read(input), entries = [];
-  for (let f of fs20)
+  let fs19 = read(input), entries = [];
+  for (let f of fs19)
     [1, 3, 4, 5, 9].includes(f.num) ? (typed(f, 2), utf8(f.data)) : f.num === 2 ? (typed(f, 2), entries.push(mapEntry(f.data, 0))) : f.num === 6 ? typed(f, 2) : f.num === 7 && typed(f, 0);
-  return { fields: fs20, args: Object.fromEntries(entries) };
+  return { fields: fs19, args: Object.fromEntries(entries) };
 }
-var field = (fs20, n) => fs20.find((f) => f.num === n), str = (fs20, n) => field(fs20, n)?.data.toString("utf8") ?? "", num = (fs20, n) => field(fs20, n)?.n ?? 0, EXEC_META = /* @__PURE__ */ new Set([1, 15, 19, 55, 57, 58, 59]), CITED_TEXT_MAX = 150;
+var field = (fs19, n) => fs19.find((f) => f.num === n), str = (fs19, n) => field(fs19, n)?.data.toString("utf8") ?? "", num = (fs19, n) => field(fs19, n)?.n ?? 0, EXEC_META = /* @__PURE__ */ new Set([1, 15, 19, 55, 57, 58, 59]), CITED_TEXT_MAX = 150;
 function trimCited(s) {
   let t = String(s ?? "").trim();
   if (!t) return "";
@@ -13270,7 +13269,7 @@ function fields(b) {
   }
   return out;
 }
-var field2 = (fs20, num5) => fs20.find((f) => f.num === num5), pbStr = (fs20, num5) => field2(fs20, num5)?.data.toString("utf8") ?? "", pbNum = (fs20, num5) => field2(fs20, num5)?.n ?? 0;
+var field2 = (fs19, num5) => fs19.find((f) => f.num === num5), pbStr = (fs19, num5) => field2(fs19, num5)?.data.toString("utf8") ?? "", pbNum = (fs19, num5) => field2(fs19, num5)?.n ?? 0;
 function pbValue(v) {
   if (v == null) return pb().varint(1, 0);
   if (typeof v == "number") return pb().double(2, v);
@@ -29561,1245 +29560,6 @@ function getOptionalService(ctx, name19) {
     }
   }
 }
-function getOptionalLoader(ctx) {
-  if (ctx)
-    try {
-      let root = ctx.root ?? ctx;
-      if (typeof root?.get == "function") {
-        let fromGet = root.get("loader");
-        if (fromGet !== void 0) return fromGet;
-      }
-      return root?.loader;
-    } catch {
-      return;
-    }
-}
-
-// packages/modules/skill-manager/src/host/mcp-manager.ts
-var import_yaml = __toESM(require_dist(), 1);
-import fs13 from "node:fs/promises";
-import { existsSync as existsSync4 } from "node:fs";
-
-// packages/modules/skill-manager/src/core/mcp-validate.ts
-var MCP_SERVER_NAME_PATTERN = /^[A-Za-z0-9_-]{1,32}$/, SECRET_KEY_PATTERN = /(?:authorization|token|secret|api[-_]?key|password|passwd|cookie|credential|bearer|private)/i, CREDENTIAL_TEMPLATE_PATTERN = /\$\{credential:[^}]+\}/;
-function isValidMcpServerName(name19) {
-  return MCP_SERVER_NAME_PATTERN.test(name19);
-}
-function redactSensitiveRecord(record2) {
-  if (!record2 || typeof record2 != "object") return {};
-  let out = {};
-  for (let [key, rawValue] of Object.entries(record2)) {
-    let value = typeof rawValue == "string" ? rawValue : String(rawValue ?? "");
-    if (!value) {
-      out[key] = "";
-      continue;
-    }
-    if (CREDENTIAL_TEMPLATE_PATTERN.test(value)) {
-      out[key] = value;
-      continue;
-    }
-    if (SECRET_KEY_PATTERN.test(key)) {
-      out[key] = "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022";
-      continue;
-    }
-    out[key] = value;
-  }
-  return out;
-}
-function formatMcpEndpoint(entry2) {
-  if (entry2.transport === "streamable-http")
-    return (entry2.url ?? "").trim() || "(unset URL)";
-  let cmd = (entry2.command ?? "").trim(), args = Array.isArray(entry2.args) ? entry2.args.filter(Boolean) : [];
-  return cmd ? args.length > 0 ? `${cmd} ${args.join(" ")}` : cmd : "(unset command)";
-}
-function classifyMcpFailure(message, reason) {
-  if (reason === "cleanup" || reason === "unclosed-generation") return "cleanup";
-  let text = (message ?? "").toLowerCase();
-  return text ? /abort|timed?\s*out|timeout|etimedout/.test(text) ? "timeout" : /econnrefused|econnreset|enotfound|ehostunreach|fetch failed|network|socket hang up|connect error/.test(text) ? "connection-refused" : /\b401\b|\b403\b|unauthorized|forbidden|invalid.?token|auth|credential/.test(text) ? "auth" : /enoent|not recognized|cannot find|spawn .* enoent|command not found/.test(text) ? "command-not-found" : /\b404\b|not found/.test(text) ? "not-found" : /json-?rpc|invalid json|content-type|protocol|initialize|unexpected token|parse/.test(text) ? "protocol" : "unknown" : "unknown";
-}
-function validateAndNormalizeMcpInput(input, existing) {
-  let name19 = (input.name ?? "").trim();
-  if (!isValidMcpServerName(name19))
-    throw new Error(
-      `Invalid MCP server name "${name19}": use 1-32 characters of letters, digits, "_" or "-" (e.g. github, local-docs).`
-    );
-  let transport = input.transport === "stdio" ? "stdio" : "streamable-http", enabled = input.enabled !== !1, startupTimeoutMs = clampPositiveInt(input.startupTimeoutMs, 3e4, 1e3, 3e5), toolCallTimeoutMs = typeof input.toolCallTimeoutMs == "number" && Number.isFinite(input.toolCallTimeoutMs) && input.toolCallTimeoutMs >= 1e3 ? Math.min(6e5, Math.round(input.toolCallTimeoutMs)) : void 0, reconnectEnabled = input.reconnectEnabled !== !1;
-  if (transport === "stdio") {
-    let command = (input.command ?? "").trim();
-    if (!command)
-      throw new Error("Stdio MCP server requires a non-empty command (e.g. npx, uvx, node, python).");
-    let args = Array.isArray(input.args) ? input.args.map((a) => String(a)).filter((a) => a.length > 0) : [], env3 = mergeMaskedRecord(input.env, existing?.env), cwd = (input.cwd ?? "").trim();
-    return {
-      name: name19,
-      entry: {
-        transport: "stdio",
-        command,
-        args,
-        env: env3,
-        cwd,
-        url: "",
-        headers: {},
-        enabled,
-        startupTimeoutMs,
-        ...toolCallTimeoutMs !== void 0 ? { toolCallTimeoutMs } : {},
-        reconnect: { enabled: reconnectEnabled }
-      }
-    };
-  }
-  let url = (input.url ?? "").trim();
-  if (!url)
-    throw new Error("Streamable HTTP MCP server requires an endpoint URL (e.g. https://.../mcp).");
-  if (!CREDENTIAL_TEMPLATE_PATTERN.test(url)) {
-    let parsed;
-    try {
-      parsed = new URL(url);
-    } catch {
-      throw new Error(`Invalid MCP endpoint URL "${url}".`);
-    }
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
-      throw new Error(`Unsupported URL protocol "${parsed.protocol}": use http:// or https://.`);
-  }
-  let headers = mergeMaskedRecord(input.headers, existing?.headers);
-  return {
-    name: name19,
-    entry: {
-      transport: "streamable-http",
-      command: "",
-      args: [],
-      env: {},
-      cwd: "",
-      url,
-      headers,
-      enabled,
-      startupTimeoutMs,
-      ...toolCallTimeoutMs !== void 0 ? { toolCallTimeoutMs } : {},
-      reconnect: { enabled: reconnectEnabled }
-    }
-  };
-}
-function clampPositiveInt(value, fallback, min, max) {
-  return typeof value != "number" || !Number.isFinite(value) ? fallback : Math.max(min, Math.min(max, Math.round(value)));
-}
-function mergeMaskedRecord(incoming, existing) {
-  let result2 = {};
-  if (!incoming || typeof incoming != "object") return result2;
-  for (let [rawKey, rawVal] of Object.entries(incoming)) {
-    let key = rawKey.trim();
-    if (!key) continue;
-    let val = typeof rawVal == "string" ? rawVal : String(rawVal ?? "");
-    val === "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" && existing && typeof existing[key] == "string" ? result2[key] = existing[key] : result2[key] = val;
-  }
-  return result2;
-}
-function parseMcpImportJson(rawText) {
-  let parsed;
-  try {
-    parsed = JSON.parse(rawText);
-  } catch (error) {
-    throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
-  }
-  if (!parsed || typeof parsed != "object" || Array.isArray(parsed))
-    throw new Error('JSON must be an object containing "mcpServers" or server entries.');
-  let root = parsed, mapSource = root.mcpServers && typeof root.mcpServers == "object" && !Array.isArray(root.mcpServers) ? root.mcpServers : root.servers && typeof root.servers == "object" && !Array.isArray(root.servers) ? root.servers : root, items = [];
-  for (let [rawName, rawEntry] of Object.entries(mapSource)) {
-    if (!rawEntry || typeof rawEntry != "object" || Array.isArray(rawEntry)) continue;
-    let obj = rawEntry, sanitizedName = rawName.trim().replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 32);
-    if (!isValidMcpServerName(sanitizedName))
-      throw new Error(`Cannot import server "${rawName}": name must match [A-Za-z0-9_-]{1,32}.`);
-    let rawTransport = String(obj.transport ?? obj.type ?? "").toLowerCase(), hasUrl = typeof obj.url == "string" && obj.url.trim().length > 0, hasCommand = typeof obj.command == "string" && obj.command.trim().length > 0, transport = rawTransport === "stdio" || !hasUrl && hasCommand ? "stdio" : "streamable-http";
-    items.push({
-      name: sanitizedName,
-      transport,
-      enabled: obj.disabled === !0 ? !1 : obj.enabled !== !1,
-      ...transport === "stdio" ? {
-        command: typeof obj.command == "string" ? obj.command : "",
-        args: Array.isArray(obj.args) ? obj.args.map((x) => String(x)) : [],
-        env: toStringRecord(obj.env),
-        cwd: typeof obj.cwd == "string" ? obj.cwd : ""
-      } : {
-        url: typeof obj.url == "string" ? obj.url : "",
-        headers: toStringRecord(obj.headers)
-      }
-    });
-  }
-  if (items.length === 0)
-    throw new Error("No valid MCP server definitions found in JSON.");
-  return items;
-}
-function toStringRecord(raw) {
-  if (!raw || typeof raw != "object" || Array.isArray(raw)) return {};
-  let out = {};
-  for (let [k, v] of Object.entries(raw))
-    k.trim() && (out[k.trim()] = typeof v == "string" ? v : String(v ?? ""));
-  return out;
-}
-
-// packages/modules/skill-manager/src/host/mcp-probe.ts
-import { spawn as spawn3 } from "node:child_process";
-var DEFAULT_TIMEOUT_MS = 1e4, DEFAULT_MAX_TOOL_NAMES = 512, DEFAULT_MAX_PAGES = 8, MCP_PROTOCOL_VERSION = "2025-03-26";
-function normalizeDshProbeResult(raw, method) {
-  let probedAt = Date.now(), durationMs = typeof raw?.durationMs == "number" ? raw.durationMs : 0, closeConfirmed = raw?.closeConfirmed !== !1, cleanupError = typeof raw?.cleanupError == "string" ? raw.cleanupError : void 0;
-  if (raw?.ok === !0)
-    return {
-      ok: !0,
-      ...raw.serverInfo?.name ? {
-        serverInfo: {
-          name: String(raw.serverInfo.name),
-          version: String(raw.serverInfo.version ?? "")
-        }
-      } : {},
-      toolNames: Array.isArray(raw.toolNames) ? raw.toolNames.map((n) => String(n)) : [],
-      truncated: raw.truncated === !0,
-      durationMs,
-      closeConfirmed,
-      ...cleanupError ? { cleanupError } : {},
-      probedAt,
-      method
-    };
-  let stage = raw?.stage === "list" ? "list" : "connect", message = typeof raw?.message == "string" && raw.message ? raw.message : "MCP connectivity probe failed.";
-  return {
-    ok: !1,
-    stage,
-    toolNames: [],
-    truncated: !1,
-    durationMs,
-    message,
-    failureKind: classifyMcpFailure(message),
-    closeConfirmed,
-    ...cleanupError ? { cleanupError } : {},
-    probedAt,
-    method
-  };
-}
-async function probeMcpDirect(config, options = {}) {
-  let timeoutMs = Math.max(1e3, Math.min(6e4, options.timeoutMs ?? DEFAULT_TIMEOUT_MS)), maxToolNames = options.maxToolNames ?? DEFAULT_MAX_TOOL_NAMES, maxPages = options.maxPages ?? DEFAULT_MAX_PAGES;
-  return config.transport === "stdio" ? probeStdioDirect(config, timeoutMs, maxToolNames, maxPages, options.signal) : probeHttpDirect(config, timeoutMs, maxToolNames, maxPages, options.signal);
-}
-async function probeHttpDirect(config, timeoutMs, maxToolNames, maxPages, externalSignal) {
-  let startedAt = Date.now(), url = (config.url ?? "").trim();
-  if (!url)
-    return {
-      ok: !1,
-      stage: "connect",
-      toolNames: [],
-      truncated: !1,
-      durationMs: 0,
-      message: "Streamable HTTP MCP server is missing a URL.",
-      failureKind: "unknown",
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  let controller = new AbortController(), timer = setTimeout(() => controller.abort(new Error(`Probe timed out after ${timeoutMs} ms`)), timeoutMs), onExternalAbort = () => controller.abort(externalSignal?.reason ?? new Error("Probe aborted"));
-  externalSignal?.addEventListener("abort", onExternalAbort, { once: !0 }), externalSignal?.aborted && onExternalAbort();
-  let stage = "connect", sessionId;
-  try {
-    let baseHeaders = {
-      "Content-Type": "application/json",
-      Accept: "application/json, text/event-stream",
-      ...config.headers ?? {}
-    }, initResp = await fetch(url, {
-      method: "POST",
-      headers: baseHeaders,
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: 1,
-        method: "initialize",
-        params: {
-          protocolVersion: MCP_PROTOCOL_VERSION,
-          capabilities: {},
-          clientInfo: { name: "dsh-skill-manager-probe", version: "0.1.0" }
-        }
-      }),
-      signal: controller.signal
-    });
-    if (!initResp.ok) {
-      let snippet = await safeReadSnippet(initResp);
-      throw new Error(
-        `HTTP ${initResp.status} ${initResp.statusText}${snippet ? `: ${snippet}` : ""}`.trim()
-      );
-    }
-    sessionId = initResp.headers.get("mcp-session-id") ?? void 0;
-    let initPayload = await readJsonRpcResponse(initResp, 1);
-    if (initPayload.error)
-      throw new Error(initPayload.error.message || `MCP initialize error (${initPayload.error.code})`);
-    let result2 = initPayload.result ?? {}, serverInfo = result2?.serverInfo && typeof result2.serverInfo.name == "string" ? {
-      name: String(result2.serverInfo.name),
-      version: String(result2.serverInfo.version ?? "")
-    } : void 0, sessionHeaders = {
-      ...baseHeaders,
-      ...sessionId ? { "Mcp-Session-Id": sessionId } : {}
-    };
-    try {
-      await fetch(url, {
-        method: "POST",
-        headers: sessionHeaders,
-        body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
-        signal: controller.signal
-      });
-    } catch {
-    }
-    stage = "list";
-    let toolNames2 = [], truncated = !1;
-    if (!result2?.capabilities || result2.capabilities.tools !== void 0) {
-      let cursor;
-      for (let page2 = 0; page2 < maxPages; page2 += 1) {
-        let listReq = {
-          jsonrpc: "2.0",
-          id: 2 + page2,
-          method: "tools/list",
-          ...cursor ? { params: { cursor } } : {}
-        }, listResp = await fetch(url, {
-          method: "POST",
-          headers: sessionHeaders,
-          body: JSON.stringify(listReq),
-          signal: controller.signal
-        });
-        if (!listResp.ok) {
-          let snippet = await safeReadSnippet(listResp);
-          throw new Error(
-            `HTTP ${listResp.status} ${listResp.statusText}${snippet ? `: ${snippet}` : ""}`.trim()
-          );
-        }
-        let listPayload = await readJsonRpcResponse(listResp, 2 + page2);
-        if (listPayload.error) {
-          if (listPayload.error.code === -32601 && page2 === 0) break;
-          throw new Error(listPayload.error.message || `tools/list failed (${listPayload.error.code})`);
-        }
-        let tools = Array.isArray(listPayload.result?.tools) ? listPayload.result.tools : [];
-        for (let tool of tools) {
-          if (toolNames2.length >= maxToolNames) {
-            truncated = !0;
-            break;
-          }
-          typeof tool?.name == "string" && toolNames2.push(tool.name);
-        }
-        if (cursor = typeof listPayload.result?.nextCursor == "string" ? listPayload.result.nextCursor : void 0, !cursor || truncated) break;
-        page2 === maxPages - 1 && (truncated = !0);
-      }
-    }
-    if (sessionId)
-      try {
-        await fetch(url, {
-          method: "DELETE",
-          headers: { ...baseHeaders, "Mcp-Session-Id": sessionId },
-          signal: AbortSignal.timeout(1500)
-        });
-      } catch {
-      }
-    return {
-      ok: !0,
-      ...serverInfo ? { serverInfo } : {},
-      toolNames: toolNames2,
-      truncated,
-      durationMs: Date.now() - startedAt,
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  } catch (error) {
-    let message = formatProbeError(error, controller.signal);
-    return {
-      ok: !1,
-      stage,
-      toolNames: [],
-      truncated: !1,
-      durationMs: Date.now() - startedAt,
-      message,
-      failureKind: classifyMcpFailure(message),
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  } finally {
-    clearTimeout(timer), externalSignal?.removeEventListener("abort", onExternalAbort);
-  }
-}
-async function probeStdioDirect(config, timeoutMs, maxToolNames, maxPages, externalSignal) {
-  let startedAt = Date.now(), command = (config.command ?? "").trim();
-  if (!command)
-    return {
-      ok: !1,
-      stage: "connect",
-      toolNames: [],
-      truncated: !1,
-      durationMs: 0,
-      message: "Stdio MCP server is missing a command.",
-      failureKind: "command-not-found",
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  let stage = "connect", child, stderrTail = "", pending = /* @__PURE__ */ new Map(), stdoutBuf = "", childExited = !1, exitError, failAllPending = (err) => {
-    for (let entry2 of pending.values()) entry2.reject(err);
-    pending.clear();
-  };
-  try {
-    child = spawn3(command, config.args ?? [], {
-      cwd: config.cwd?.trim() || void 0,
-      env: { ...process.env, ...config.env ?? {} },
-      stdio: ["pipe", "pipe", "pipe"],
-      shell: !1,
-      windowsHide: !0
-    }), child.stderr?.setEncoding("utf8"), child.stderr?.on("data", (chunk) => {
-      stderrTail = `${stderrTail}${chunk}`.slice(-600);
-    }), child.stdout?.setEncoding("utf8"), child.stdout?.on("data", (chunk) => {
-      stdoutBuf += chunk;
-      let idx = stdoutBuf.indexOf(`
-`);
-      for (; idx >= 0; ) {
-        let line = stdoutBuf.slice(0, idx).trim();
-        if (stdoutBuf = stdoutBuf.slice(idx + 1), line)
-          try {
-            let msg = JSON.parse(line);
-            if (typeof msg?.id == "number" && pending.has(msg.id)) {
-              let handler = pending.get(msg.id);
-              pending.delete(msg.id), handler.resolve(msg);
-            }
-          } catch {
-          }
-        idx = stdoutBuf.indexOf(`
-`);
-      }
-    }), child.once("error", (err) => {
-      childExited = !0, exitError = err, failAllPending(err);
-    }), child.once("exit", (code, sig) => {
-      childExited = !0;
-      let detail2 = stderrTail.trim() ? ` (${stderrTail.trim()})` : "";
-      exitError = new Error(
-        `MCP process exited unexpectedly (code=${String(code)}, signal=${String(sig)})${detail2}`
-      ), failAllPending(exitError);
-    });
-    let deadline = startedAt + timeoutMs, sendRpc = (id, method, params) => {
-      let remaining = deadline - Date.now();
-      return remaining <= 0 ? Promise.reject(new Error(`Probe timed out after ${timeoutMs} ms`)) : externalSignal?.aborted ? Promise.reject(new Error("Probe aborted")) : childExited ? Promise.reject(exitError ?? new Error("MCP process exited before responding")) : new Promise((resolve4, reject) => {
-        let timer = setTimeout(() => {
-          pending.delete(id), reject(new Error(`Probe timed out after ${timeoutMs} ms waiting for ${method}`));
-        }, remaining), onAbort = () => {
-          clearTimeout(timer), pending.delete(id), reject(new Error("Probe aborted"));
-        };
-        externalSignal?.addEventListener("abort", onAbort, { once: !0 }), pending.set(id, {
-          resolve: (val) => {
-            clearTimeout(timer), externalSignal?.removeEventListener("abort", onAbort), resolve4(val);
-          },
-          reject: (err) => {
-            clearTimeout(timer), externalSignal?.removeEventListener("abort", onAbort), reject(err);
-          }
-        });
-        let payload = `${JSON.stringify({ jsonrpc: "2.0", id, method, ...params ? { params } : {} })}
-`;
-        child.stdin.write(payload, (writeErr) => {
-          writeErr && (clearTimeout(timer), pending.delete(id), reject(writeErr));
-        });
-      });
-    }, initResp = await sendRpc(1, "initialize", {
-      protocolVersion: MCP_PROTOCOL_VERSION,
-      capabilities: {},
-      clientInfo: { name: "dsh-skill-manager-probe", version: "0.1.0" }
-    });
-    if (initResp?.error)
-      throw new Error(initResp.error.message || `MCP initialize error (${initResp.error.code})`);
-    let result2 = initResp?.result ?? {}, serverInfo = result2?.serverInfo && typeof result2.serverInfo.name == "string" ? { name: String(result2.serverInfo.name), version: String(result2.serverInfo.version ?? "") } : void 0;
-    try {
-      child.stdin?.write(`${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}
-`);
-    } catch {
-    }
-    stage = "list";
-    let toolNames2 = [], truncated = !1;
-    if (!result2?.capabilities || result2.capabilities.tools !== void 0) {
-      let cursor;
-      for (let page2 = 0; page2 < maxPages; page2 += 1) {
-        let listResp = await sendRpc(2 + page2, "tools/list", cursor ? { cursor } : void 0);
-        if (listResp?.error) {
-          if (listResp.error.code === -32601 && page2 === 0) break;
-          throw new Error(listResp.error.message || `tools/list failed (${listResp.error.code})`);
-        }
-        let tools = Array.isArray(listResp?.result?.tools) ? listResp.result.tools : [];
-        for (let tool of tools) {
-          if (toolNames2.length >= maxToolNames) {
-            truncated = !0;
-            break;
-          }
-          typeof tool?.name == "string" && toolNames2.push(tool.name);
-        }
-        if (cursor = typeof listResp?.result?.nextCursor == "string" ? listResp.result.nextCursor : void 0, !cursor || truncated) break;
-        page2 === maxPages - 1 && (truncated = !0);
-      }
-    }
-    let closeConfirmed = await closeChildProcess(child);
-    return {
-      ok: !0,
-      ...serverInfo ? { serverInfo } : {},
-      toolNames: toolNames2,
-      truncated,
-      durationMs: Date.now() - startedAt,
-      closeConfirmed,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  } catch (error) {
-    let closeConfirmed = child ? await closeChildProcess(child) : !0, rawMsg = error instanceof Error ? error.message : String(error), message = stderrTail.trim() && !rawMsg.includes(stderrTail.trim()) ? `${rawMsg} (${stderrTail.trim()})` : rawMsg;
-    return {
-      ok: !1,
-      stage,
-      toolNames: [],
-      truncated: !1,
-      durationMs: Date.now() - startedAt,
-      message,
-      failureKind: classifyMcpFailure(message),
-      closeConfirmed,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  }
-}
-async function closeChildProcess(child) {
-  return child.exitCode !== null || child.killed ? !0 : new Promise((resolve4) => {
-    let settled = !1, finish = (ok) => {
-      settled || (settled = !0, clearTimeout(killTimer), clearTimeout(giveUpTimer), resolve4(ok));
-    };
-    child.once("exit", () => finish(!0));
-    try {
-      child.stdin?.end(), child.kill("SIGTERM");
-    } catch {
-    }
-    let killTimer = setTimeout(() => {
-      if (child.exitCode === null)
-        try {
-          child.kill("SIGKILL");
-        } catch {
-        }
-    }, 1e3), giveUpTimer = setTimeout(() => finish(child.exitCode !== null), 2500);
-  });
-}
-async function readJsonRpcResponse(response, expectedId) {
-  let contentType = (response.headers.get("content-type") ?? "").toLowerCase(), bodyText2 = await response.text();
-  if (contentType.includes("text/event-stream")) {
-    let events3 = parseSseJsonPayloads(bodyText2), matched = events3.find((item) => item?.id === expectedId) ?? events3.at(-1);
-    if (!matched)
-      throw new Error("SSE response did not contain a JSON-RPC message.");
-    return matched;
-  }
-  try {
-    return JSON.parse(bodyText2);
-  } catch (error) {
-    throw new Error(`Invalid JSON-RPC response: ${error instanceof Error ? error.message : String(error)}`);
-  }
-}
-function parseSseJsonPayloads(raw) {
-  let out = [], blocks = raw.split(/\r?\n\r?\n/);
-  for (let block of blocks) {
-    let dataLines = block.split(/\r?\n/).filter((line) => line.startsWith("data:")).map((line) => line.slice(5).trim());
-    if (dataLines.length === 0) continue;
-    let joined = dataLines.join(`
-`).trim();
-    if (!(!joined || joined === "[DONE]"))
-      try {
-        out.push(JSON.parse(joined));
-      } catch {
-      }
-  }
-  return out;
-}
-async function safeReadSnippet(response) {
-  try {
-    let text = (await response.text()).replace(/\s+/g, " ").trim();
-    return text.length > 180 ? `${text.slice(0, 177)}...` : text;
-  } catch {
-    return "";
-  }
-}
-function formatProbeError(error, signal) {
-  if (signal.aborted && signal.reason instanceof Error)
-    return signal.reason.message;
-  if (error instanceof Error) {
-    let cause = error.cause;
-    return cause instanceof Error && cause.message && !error.message.includes(cause.message) ? `${error.message}: ${cause.message}` : error.message;
-  }
-  return String(error);
-}
-
-// packages/modules/skill-manager/src/host/mcp-manager.ts
-var MCP_CLIENT_PKG = "@deepseek-ai/dsh-mcp-client", MCP_MANAGER_PKG = "@deepseek-ai/dsh-mcp-manager", DEFAULT_MCP_MANAGER_ENTRY_ID = "mcp-manager", McpManagerBridgeService = class {
-  constructor(ctx) {
-    this.ctx = ctx;
-    typeof ctx?.effect == "function" && ctx.effect(() => () => {
-      this.lifetime.abort();
-    }, "dsh-skill-manager: mcp auto-probe lifecycle");
-  }
-  probeCache = /* @__PURE__ */ new Map();
-  autoProbeInFlight = /* @__PURE__ */ new Map();
-  lifetime = new AbortController();
-  /** Collect every MCP server across `mcpManager` (configured + plugin-registered) and standalone `dsh-mcp-client` rows. */
-  async listServers(options) {
-    let mcpManager = this.getMcpManager(), liveToolsByServer = this.collectLiveToolsByServer(), managedEntryId = this.findMcpManagerEntryId(), configuredManaged = this.readManagedServerConfigs(managedEntryId), items = [], seenManagedNames = /* @__PURE__ */ new Set(), pendingAutoProbes = [], views = typeof mcpManager?.list == "function" ? mcpManager.list() : [], viewsByName = new Map(views.map((v) => [v.name, v])), allManagedNames = /* @__PURE__ */ new Set([
-      ...Object.keys(configuredManaged),
-      ...views.map((v) => v.name)
-    ]);
-    for (let serverName of allManagedNames) {
-      seenManagedNames.add(serverName);
-      let rawCfg = configuredManaged[serverName], view = viewsByName.get(serverName), isConfigured = rawCfg !== void 0, origin = isConfigured ? "managed" : "plugin", transport = rawCfg?.transport === "stdio" ? "stdio" : "streamable-http", enabled = isConfigured ? rawCfg.enabled !== !1 : view?.status?.state !== "disabled", liveTools = liveToolsByServer.get(serverName) ?? [], id = `${origin}:${serverName}`, lastProbe = this.probeCache.get(id), status = normalizeRuntimeStatus(view?.status, enabled, liveTools.length);
-      items.push({
-        id,
-        name: serverName,
-        origin,
-        transport,
-        enabled,
-        editable: isConfigured && this.canMutateManaged(),
-        toggleable: isConfigured && this.canMutateManaged(),
-        removable: isConfigured && this.canMutateManaged(),
-        restartable: typeof mcpManager?.restart == "function" && enabled,
-        endpoint: formatMcpEndpoint({
-          transport,
-          url: rawCfg?.url,
-          command: rawCfg?.command,
-          args: rawCfg?.args
-        }),
-        command: String(rawCfg?.command ?? ""),
-        args: Array.isArray(rawCfg?.args) ? rawCfg.args.map(String) : [],
-        envKeys: rawCfg?.env && typeof rawCfg.env == "object" ? Object.keys(rawCfg.env) : [],
-        env: redactSensitiveRecord(rawCfg?.env),
-        cwd: String(rawCfg?.cwd ?? ""),
-        url: String(rawCfg?.url ?? ""),
-        headerKeys: rawCfg?.headers && typeof rawCfg.headers == "object" ? Object.keys(rawCfg.headers) : [],
-        headers: redactSensitiveRecord(rawCfg?.headers),
-        startupTimeoutMs: typeof rawCfg?.startupTimeoutMs == "number" ? rawCfg.startupTimeoutMs : 3e4,
-        ...typeof rawCfg?.toolCallTimeoutMs == "number" ? { toolCallTimeoutMs: rawCfg.toolCallTimeoutMs } : {},
-        reconnectEnabled: rawCfg?.reconnect?.enabled !== !1,
-        status,
-        liveTools,
-        ...lastProbe ? { lastProbe } : {}
-      });
-    }
-    let standaloneEntries = await this.readStandaloneClientEntries();
-    for (let entry2 of standaloneEntries) {
-      if (seenManagedNames.has(entry2.serverName) && !entry2.userInserted) continue;
-      let loaderEntry = this.findLoaderEntryById(entry2.id), liveTools = liveToolsByServer.get(entry2.serverName) ?? [], rawStatus = this.readLoaderEntryConnectionStatus(loaderEntry), enabled = !entry2.disabled, id = `profile:${entry2.id}`, lastProbe = this.probeCache.get(id), status = normalizeRuntimeStatus(rawStatus, enabled, liveTools.length), item = {
-        id,
-        name: entry2.serverName,
-        entryId: entry2.id,
-        origin: "profile-client",
-        transport: entry2.transport,
-        enabled,
-        editable: !1,
-        toggleable: this.canMutateProfile(),
-        removable: entry2.userInserted && this.canMutateProfile(),
-        restartable: !1,
-        endpoint: formatMcpEndpoint({
-          transport: entry2.transport,
-          url: entry2.url,
-          command: entry2.command,
-          args: entry2.args
-        }),
-        command: entry2.command,
-        args: entry2.args,
-        envKeys: Object.keys(entry2.env),
-        env: redactSensitiveRecord(entry2.env),
-        cwd: entry2.cwd,
-        url: entry2.url,
-        headerKeys: Object.keys(entry2.headers),
-        headers: redactSensitiveRecord(entry2.headers),
-        startupTimeoutMs: entry2.startupTimeoutMs,
-        ...entry2.toolCallTimeoutMs !== void 0 ? { toolCallTimeoutMs: entry2.toolCallTimeoutMs } : {},
-        reconnectEnabled: entry2.reconnectEnabled,
-        status,
-        liveTools,
-        ...lastProbe ? { lastProbe } : {}
-      };
-      items.push(item);
-      let isLoaderInitializing = !!loaderEntry?._initTask || loaderEntry?.fiber?.state === 1;
-      options?.refresh && enabled && item.transport === "streamable-http" && status.state !== "connected" && status.state !== "waiting-credentials" && !isLoaderInitializing && pendingAutoProbes.push({ item, promise: this.scheduleAutoProbe(item) });
-    }
-    if (pendingAutoProbes.length > 0) {
-      await waitWithBudget(
-        Promise.allSettled(pendingAutoProbes.map((p) => p.promise)),
-        250
-      );
-      for (let { item } of pendingAutoProbes) {
-        let freshProbe = this.probeCache.get(item.id);
-        freshProbe && (item.lastProbe = freshProbe);
-      }
-    }
-    items.sort((a, b) => a.name.localeCompare(b.name) || a.origin.localeCompare(b.origin));
-    let summary = {
-      total: items.length,
-      connected: items.filter((s) => s.status.state === "connected").length,
-      disabled: items.filter((s) => !s.enabled || s.status.state === "disabled").length,
-      attention: items.filter(
-        (s) => s.status.state === "failed" || s.status.state === "reconnecting" || s.status.state === "waiting-credentials"
-      ).length,
-      totalTools: new Set(items.flatMap((s) => s.liveTools.map((tool) => `mcp__${s.name}__${tool}`))).size
-    };
-    return {
-      servers: items,
-      summary,
-      capabilities: {
-        hasMcpManager: !!mcpManager,
-        canMutateManaged: this.canMutateManaged(),
-        canMutateProfile: this.canMutateProfile()
-      }
-    };
-  }
-  /** Create or update a managed MCP server inside `mcp-manager`. */
-  async upsertServer(input) {
-    let managedEntryId = this.findMcpManagerEntryId(), existing = this.readManagedServerConfigs(managedEntryId)[input.name?.trim() ?? ""], { name: name19, entry: entry2 } = validateAndNormalizeMcpInput(input, existing), conflict = (await this.listServers()).servers.find((s) => s.name === name19 && s.origin !== "managed");
-    if (conflict)
-      throw new Error(
-        `Server name "${name19}" is already in use by a ${conflict.origin} MCP server. Choose another name.`
-      );
-    return await this.writeManagedServer(managedEntryId, name19, entry2), this.probeCache.delete(`managed:${name19}`), this.listServers();
-  }
-  /** Import one or multiple MCP servers from a standard JSON snippet (`{ "mcpServers": { ... } }`). */
-  async importServersJson(rawJson) {
-    let parsed = parseMcpImportJson(rawJson), managedEntryId = this.findMcpManagerEntryId(), configured = this.readManagedServerConfigs(managedEntryId), imported = [], errors = [];
-    for (let item of parsed)
-      try {
-        let { name: name19, entry: entry2 } = validateAndNormalizeMcpInput(item, configured[item.name]);
-        await this.writeManagedServer(managedEntryId, name19, entry2), this.probeCache.delete(`managed:${name19}`), imported.push(name19);
-      } catch (error) {
-        errors.push({
-          name: item.name,
-          message: error instanceof Error ? error.message : String(error)
-        });
-      }
-    return {
-      imported,
-      errors,
-      catalog: await this.listServers()
-    };
-  }
-  /** Toggle a managed or standalone `dsh-mcp-client` server enabled/disabled. */
-  async toggleServer(id, enabled) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    if (target.origin === "managed") {
-      let entryId = this.findMcpManagerEntryId();
-      return await this.mutateManagedServerEnabled(entryId, target.name, enabled), this.probeCache.delete(id), this.listServers();
-    }
-    if (target.origin === "profile-client" && target.entryId)
-      return await this.editProfilePatchForStandalone(target.entryId, "toggle", enabled), this.probeCache.delete(id), this.listServers();
-    throw new Error(`MCP server "${target.name}" is registered by a plugin and cannot be toggled here.`);
-  }
-  /** Uninstall (delete) a managed or user-inserted profile MCP server. */
-  async uninstallServer(id) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    if (!target.removable)
-      throw new Error(`MCP server "${target.name}" is read-only and cannot be uninstalled.`);
-    if (target.origin === "managed") {
-      let entryId = this.findMcpManagerEntryId();
-      return await this.deleteManagedServer(entryId, target.name), this.probeCache.delete(id), this.listServers();
-    }
-    if (target.origin === "profile-client" && target.entryId)
-      return await this.editProfilePatchForStandalone(target.entryId, "remove"), this.probeCache.delete(id), this.listServers();
-    throw new Error(`Unsupported MCP server origin: ${target.origin}`);
-  }
-  /** Restart/reconnect a live managed MCP server via `ctx.mcpManager.restart()`. */
-  async restartServer(id) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    let mcpManager = this.getMcpManager();
-    if (!mcpManager || typeof mcpManager.restart != "function")
-      throw new Error("DSH MCP Manager service is not active in this profile.");
-    return await mcpManager.restart(target.name), this.probeCache.delete(id), this.listServers();
-  }
-  /** Run a live connectivity + tool discovery probe against one configured MCP server. */
-  async probeServerById(id, timeoutMs = 1e4, signal) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    let probe = await this.executeProbeForServer(target, timeoutMs, signal);
-    return this.probeCache.set(id, probe), { id, name: target.name, probe, catalog: await this.listServers() };
-  }
-  /** Run connectivity probes across all configured MCP servers in parallel (bounded concurrency). */
-  async probeAllServers(timeoutMs = 1e4, signal) {
-    let catalog2 = await this.listServers(), results = {}, queue = [...catalog2.servers], concurrency = Math.min(4, Math.max(1, queue.length));
-    return await Promise.all(
-      Array.from({ length: concurrency }, async () => {
-        for (; queue.length > 0; ) {
-          let item = queue.shift();
-          if (!item || signal?.aborted) break;
-          let probe = await this.executeProbeForServer(item, timeoutMs, signal);
-          this.probeCache.set(item.id, probe), results[item.id] = probe;
-        }
-      })
-    ), {
-      results,
-      catalog: await this.listServers()
-    };
-  }
-  /** Test connectivity for an unsaved draft MCP server config from the Add/Edit form. */
-  async probeDraft(input, timeoutMs = 1e4, signal) {
-    let managedEntryId = this.findMcpManagerEntryId(), existing = this.readManagedServerConfigs(managedEntryId)[input.name?.trim() ?? ""], { name: name19, entry: entry2 } = validateAndNormalizeMcpInput(input, existing), directCfg = {
-      serverName: name19,
-      transport: entry2.transport,
-      url: entry2.url,
-      headers: entry2.headers,
-      command: entry2.command,
-      args: entry2.args,
-      env: entry2.env,
-      cwd: entry2.cwd
-    }, dshProbe = await this.tryProbeViaDshClient(directCfg, timeoutMs, signal);
-    return dshProbe || probeMcpDirect(directCfg, { timeoutMs, signal });
-  }
-  scheduleAutoProbe(target) {
-    let existing = this.autoProbeInFlight.get(target.id);
-    if (existing) return existing;
-    let run2 = (async () => {
-      try {
-        if (this.lifetime.signal.aborted) return;
-        let probe = await this.executeProbeForServer(target, 5e3, this.lifetime.signal);
-        this.lifetime.signal.aborted || this.probeCache.set(target.id, probe);
-      } catch {
-      } finally {
-        this.autoProbeInFlight.delete(target.id);
-      }
-    })();
-    return this.autoProbeInFlight.set(target.id, run2), run2;
-  }
-  async executeProbeForServer(target, timeoutMs, signal) {
-    let mcpManager = this.getMcpManager();
-    if ((target.origin === "managed" || target.origin === "plugin") && typeof mcpManager?.probe == "function")
-      try {
-        let raw = await mcpManager.probe(target.name, { timeoutMs, signal });
-        return normalizeDshProbeResult(raw, "mcp-manager");
-      } catch (error) {
-        let msg = error instanceof Error ? error.message : String(error);
-        if (!/unknown server/i.test(msg))
-          return {
-            ok: !1,
-            stage: "connect",
-            toolNames: [],
-            truncated: !1,
-            durationMs: 0,
-            message: msg,
-            failureKind: classifyMcpFailure(msg),
-            closeConfirmed: !0,
-            probedAt: Date.now(),
-            method: "mcp-manager"
-          };
-      }
-    let rawEntry = target.origin === "profile-client" && target.entryId ? (await this.readStandaloneClientEntries()).find((e) => e.id === target.entryId) : this.readManagedServerConfigs(this.findMcpManagerEntryId())[target.name], directCfg = {
-      serverName: target.name,
-      transport: rawEntry?.transport ?? target.transport,
-      url: rawEntry?.url ?? target.url,
-      headers: rawEntry?.headers ?? target.headers,
-      command: rawEntry?.command ?? target.command,
-      args: rawEntry?.args ?? target.args,
-      env: rawEntry?.env ?? target.env,
-      cwd: rawEntry?.cwd ?? target.cwd
-    }, dshProbe = await this.tryProbeViaDshClient(directCfg, timeoutMs, signal, target.entryId);
-    return dshProbe || probeMcpDirect(directCfg, { timeoutMs, signal });
-  }
-  async tryProbeViaDshClient(config, timeoutMs, signal, entryId) {
-    let resolveExports = (entry2) => {
-      let mod = entry2?.moduleNamespace;
-      if (mod && typeof mod.probeServer == "function" && typeof mod.Config == "function") return mod;
-      let rt = entry2?.fiber?.runtime;
-      if (rt && typeof rt.probeServer == "function" && typeof rt.Config == "function") return rt;
-    }, clientRuntime;
-    if (entryId && (clientRuntime = resolveExports(this.findLoaderEntryById(entryId))), !clientRuntime) {
-      let loaderEntries = this.getLoaderEntries();
-      for (let entry2 of loaderEntries) {
-        if (entry2?.options?.name !== MCP_CLIENT_PKG) continue;
-        let resolved = resolveExports(entry2);
-        if (resolved) {
-          clientRuntime = resolved;
-          break;
-        }
-      }
-    }
-    if (!clientRuntime || typeof clientRuntime.probeServer != "function" || typeof clientRuntime.Config != "function")
-      return null;
-    try {
-      let clientConfig = config.transport === "stdio" ? clientRuntime.Config({
-        transport: "stdio",
-        serverName: config.serverName,
-        command: config.command ?? "",
-        args: config.args ?? [],
-        env: config.env ?? {},
-        cwd: config.cwd ?? "",
-        expandTemplates: !0,
-        failOnStartupError: !1
-      }) : clientRuntime.Config({
-        transport: "streamable-http",
-        serverName: config.serverName,
-        url: config.url ?? "",
-        headers: config.headers ?? {},
-        expandTemplates: !0,
-        failOnStartupError: !1
-      }), raw = await clientRuntime.probeServer(this.ctx, clientConfig, { timeoutMs, signal });
-      return normalizeDshProbeResult(raw, "mcp-client");
-    } catch {
-      return null;
-    }
-  }
-  getMcpManager() {
-    return getOptionalService(this.ctx, "mcpManager");
-  }
-  getLoaderEntries() {
-    let loader = getOptionalLoader(this.ctx);
-    if (!loader || typeof loader.entries != "function") return [];
-    try {
-      return [...loader.entries()];
-    } catch {
-      return [];
-    }
-  }
-  findLoaderEntryById(id) {
-    return this.getLoaderEntries().find((entry2) => entry2?.options?.id === id);
-  }
-  findMcpManagerEntryId() {
-    return this.getLoaderEntries().find(
-      (entry2) => entry2?.options?.name === MCP_MANAGER_PKG || entry2?.options?.id === DEFAULT_MCP_MANAGER_ENTRY_ID
-    )?.options?.id ?? DEFAULT_MCP_MANAGER_ENTRY_ID;
-  }
-  canMutateManaged() {
-    let settings = getOptionalService(this.ctx, "settings"), configEditor = getOptionalService(this.ctx, "configEditor");
-    return !!(settings && typeof settings.mutate == "function" || configEditor && typeof configEditor.edit == "function");
-  }
-  canMutateProfile() {
-    let profile = getOptionalService(this.ctx, "profileContext");
-    return typeof profile?.patchPath == "string" && profile.patchPath.length > 0;
-  }
-  readManagedServerConfigs(entryId) {
-    let liveServers = this.getMcpManager()?.config?.servers;
-    if (liveServers) {
-      let resolved = typeof liveServers.get == "function" ? liveServers.get() : liveServers;
-      if (resolved && typeof resolved == "object")
-        return { ...resolved };
-    }
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.describe == "function")
-      try {
-        let desc = settings.describe({ redactSecrets: !1 })?.find((row) => row.ns === entryId);
-        if (desc?.value?.servers && typeof desc.value.servers == "object")
-          return { ...desc.value.servers };
-      } catch {
-      }
-    return {};
-  }
-  async writeManagedServer(entryId, serverName, entry2) {
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.mutate == "function") {
-      await settings.mutate(entryId, [{ op: "set", path: ["servers", serverName], value: entry2 }]);
-      return;
-    }
-    let configEditor = getOptionalService(this.ctx, "configEditor");
-    if (configEditor && typeof configEditor.entries == "function" && typeof configEditor.edit == "function") {
-      let target = configEditor.entries().find((row) => row?.options?.id === entryId);
-      if (!target) throw new Error(`Configurable entry "${entryId}" not found in active profile.`);
-      await configEditor.edit(target, (current2) => {
-        let servers = isPlainObject(current2.servers) ? { ...current2.servers } : {};
-        return servers[serverName] = entry2, { ...current2, servers };
-      });
-      return;
-    }
-    throw new Error("This DSH profile does not expose live settings editing for mcp-manager.");
-  }
-  async mutateManagedServerEnabled(entryId, serverName, enabled) {
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.mutate == "function") {
-      await settings.mutate(entryId, [{ op: "set", path: ["servers", serverName, "enabled"], value: enabled }]);
-      return;
-    }
-    let configEditor = getOptionalService(this.ctx, "configEditor");
-    if (configEditor && typeof configEditor.entries == "function" && typeof configEditor.edit == "function") {
-      let target = configEditor.entries().find((row) => row?.options?.id === entryId);
-      if (!target) throw new Error(`Configurable entry "${entryId}" not found in active profile.`);
-      await configEditor.edit(target, (current2) => {
-        let servers = isPlainObject(current2.servers) ? { ...current2.servers } : {}, prev = isPlainObject(servers[serverName]) ? { ...servers[serverName] } : {};
-        return servers[serverName] = { ...prev, enabled }, { ...current2, servers };
-      });
-      return;
-    }
-    throw new Error("This DSH profile does not expose live settings editing for mcp-manager.");
-  }
-  async deleteManagedServer(entryId, serverName) {
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.mutate == "function") {
-      await settings.mutate(entryId, [{ op: "unset", path: ["servers", serverName] }]);
-      return;
-    }
-    let configEditor = getOptionalService(this.ctx, "configEditor");
-    if (configEditor && typeof configEditor.entries == "function" && typeof configEditor.edit == "function") {
-      let target = configEditor.entries().find((row) => row?.options?.id === entryId);
-      if (!target) throw new Error(`Configurable entry "${entryId}" not found in active profile.`);
-      await configEditor.edit(target, (current2) => {
-        let servers = isPlainObject(current2.servers) ? { ...current2.servers } : {};
-        return delete servers[serverName], { ...current2, servers };
-      });
-      return;
-    }
-    throw new Error("This DSH profile does not expose live settings editing for mcp-manager.");
-  }
-  collectLiveToolsByServer() {
-    let map = /* @__PURE__ */ new Map(), tools = getOptionalService(this.ctx, "tools");
-    if (!tools || typeof tools.getAll != "function") return map;
-    try {
-      for (let def of tools.getAll()) {
-        let name19 = typeof def?.name == "string" ? def.name : "";
-        if (!name19.startsWith("mcp__")) continue;
-        let rest2 = name19.slice(5), sep = rest2.indexOf("__");
-        if (sep <= 0) continue;
-        let serverName = rest2.slice(0, sep), rawToolName = rest2.slice(sep + 2);
-        if (rawToolName === "load_tools") continue;
-        let list2 = map.get(serverName) ?? [];
-        list2.push(rawToolName), map.set(serverName, list2);
-      }
-    } catch {
-    }
-    for (let list2 of map.values()) list2.sort();
-    return map;
-  }
-  readLoaderEntryConnectionStatus(entry2) {
-    if (entry2?.fiber)
-      try {
-        let statusFn = entry2.moduleNamespace?.connectionStatusOf ?? entry2.fiber.runtime?.connectionStatusOf;
-        if (typeof statusFn == "function")
-          return statusFn(entry2.fiber)?.current?.();
-      } catch {
-      }
-  }
-  /**
-   * Discover standalone `@deepseek-ai/dsh-mcp-client` rows from both live Cordis loader
-   * AND the profile's `cordis.patch.yml` (so disabled entries remain visible & toggleable).
-   */
-  async readStandaloneClientEntries() {
-    let byId = /* @__PURE__ */ new Map();
-    for (let entry2 of this.getLoaderEntries()) {
-      let opts = entry2?.options;
-      if (!opts || opts.name !== MCP_CLIENT_PKG || typeof opts.id != "string") continue;
-      let cfg = isPlainObject(opts.config) ? opts.config : {}, serverName = typeof cfg.serverName == "string" && cfg.serverName.trim() ? cfg.serverName.trim() : opts.id, transport = cfg.transport === "stdio" ? "stdio" : "streamable-http", isDisabled = typeof entry2.disabled == "boolean" ? entry2.disabled : opts.disabled === !0;
-      byId.set(opts.id, {
-        id: opts.id,
-        serverName,
-        transport,
-        url: typeof cfg.url == "string" ? cfg.url : "",
-        headers: toStringMap(cfg.headers),
-        command: typeof cfg.command == "string" ? cfg.command : "",
-        args: Array.isArray(cfg.args) ? cfg.args.map(String) : [],
-        env: toStringMap(cfg.env),
-        cwd: typeof cfg.cwd == "string" ? cfg.cwd : "",
-        startupTimeoutMs: typeof cfg.startupTimeoutMs == "number" ? cfg.startupTimeoutMs : 3e4,
-        ...typeof cfg.toolCallTimeoutMs == "number" ? { toolCallTimeoutMs: cfg.toolCallTimeoutMs } : {},
-        reconnectEnabled: cfg.reconnect?.enabled !== !1,
-        disabled: isDisabled,
-        userInserted: !1
-      });
-    }
-    let profile = getOptionalService(this.ctx, "profileContext"), patchPath = typeof profile?.patchPath == "string" ? profile.patchPath : "";
-    if (patchPath && existsSync4(patchPath))
-      try {
-        let raw = await fs13.readFile(patchPath, "utf8"), parsed = parseStandaloneRowsFromPatchYaml(raw);
-        for (let row of parsed.inserted) {
-          let existing = byId.get(row.id), patchDisabled = parsed.disabledOverrides.has(row.id) ? parsed.disabledOverrides.get(row.id) : row.disabled;
-          byId.set(row.id, {
-            ...existing ?? row,
-            ...row,
-            userInserted: !0,
-            disabled: patchDisabled
-          });
-        }
-        for (let [id, disabled] of parsed.disabledOverrides) {
-          let existing = byId.get(id);
-          existing && (existing.disabled = disabled);
-        }
-      } catch {
-      }
-    return [...byId.values()];
-  }
-  /** Safely toggle or remove a standalone `dsh-mcp-client` row in `cordis.patch.yml` and reconcile live. */
-  async editProfilePatchForStandalone(entryId, action, enabled) {
-    let profile = getOptionalService(this.ctx, "profileContext"), patchPath = typeof profile?.patchPath == "string" ? profile.patchPath : "";
-    if (!patchPath)
-      throw new Error("No profile patch path is available to modify standalone MCP entries.");
-    let hmr = getOptionalService(this.ctx, "hmr"), run2 = async () => {
-      let before = existsSync4(patchPath) ? await fs13.readFile(patchPath, "utf8") : `[]
-`, nextYaml = transformStandalonePatchYaml(before, entryId, action, enabled);
-      if (await writePatchFileAtomic(patchPath, nextYaml), hmr && typeof hmr.reconcileProfile == "function") {
-        try {
-          let requiredIds = action === "toggle" && enabled ? [entryId] : [];
-          await hmr.reconcileProfile(requiredIds);
-        } catch (error) {
-          throw await writePatchFileAtomic(patchPath, before).catch(() => {
-          }), await hmr.reconcileProfile([]).catch(() => {
-          }), error;
-        }
-        return;
-      }
-      await this.reconcileProfileBestEffort(profile);
-    };
-    hmr && typeof hmr.runExclusive == "function" ? await hmr.runExclusive(run2) : await run2();
-  }
-  async reconcileProfileBestEffort(profile) {
-    try {
-      let bootMod = await import("@deepseek-ai/dsh-app-boot");
-      if (typeof bootMod?.readProfilePatches == "function" && typeof bootMod?.reconcileProfilePatches == "function") {
-        let patches = bootMod.readProfilePatches("dsh", profile);
-        await bootMod.reconcileProfilePatches(this.ctx.root, patches, "dsh");
-      }
-    } catch {
-    }
-  }
-};
-function parseStandaloneRowsFromPatchYaml(rawYaml) {
-  let inserted = [], disabledOverrides = /* @__PURE__ */ new Map(), data = (0, import_yaml.parseDocument)(rawYaml, {
-    customTags: [{ tag: "tag:yaml.org,2002:js", resolve: (v) => ({ __jsExpr: v }) }]
-  }).toJS();
-  if (!Array.isArray(data)) return { inserted, disabledOverrides };
-  for (let item of data)
-    if (!(!item || typeof item != "object"))
-      if (Array.isArray(item.insert))
-        for (let row of item.insert) {
-          if (!row || typeof row != "object" || row.name !== MCP_CLIENT_PKG || typeof row.id != "string") continue;
-          let cfg = isPlainObject(row.config) ? row.config : {}, transport = cfg.transport === "stdio" ? "stdio" : "streamable-http";
-          inserted.push({
-            id: row.id,
-            serverName: typeof cfg.serverName == "string" && cfg.serverName.trim() ? cfg.serverName.trim() : row.id,
-            transport,
-            url: typeof cfg.url == "string" ? cfg.url : "",
-            headers: toStringMap(cfg.headers),
-            command: typeof cfg.command == "string" ? cfg.command : "",
-            args: Array.isArray(cfg.args) ? cfg.args.map(String) : [],
-            env: toStringMap(cfg.env),
-            cwd: typeof cfg.cwd == "string" ? cfg.cwd : "",
-            startupTimeoutMs: typeof cfg.startupTimeoutMs == "number" ? cfg.startupTimeoutMs : 3e4,
-            ...typeof cfg.toolCallTimeoutMs == "number" ? { toolCallTimeoutMs: cfg.toolCallTimeoutMs } : {},
-            reconnectEnabled: cfg.reconnect?.enabled !== !1,
-            disabled: row.disabled === !0,
-            userInserted: !0
-          });
-        }
-      else typeof item.id == "string" && typeof item.disabled == "boolean" && disabledOverrides.set(item.id, item.disabled);
-  return { inserted, disabledOverrides };
-}
-function transformStandalonePatchYaml(rawYaml, entryId, action, enabled) {
-  let doc = (0, import_yaml.parseDocument)(rawYaml || `[]
-`, {
-    customTags: [{ tag: "tag:yaml.org,2002:js", resolve: (v) => ({ __jsExpr: v }) }]
-  });
-  if (doc.errors.length > 0)
-    throw doc.errors[0];
-  if (!(0, import_yaml.isSeq)(doc.contents))
-    throw new Error("cordis.patch.yml must be a YAML sequence.");
-  let rootSeq = doc.contents;
-  rootSeq.flow = !1;
-  let touchedInsertedRow = !1;
-  for (let i = rootSeq.items.length - 1; i >= 0; i -= 1) {
-    let item = rootSeq.items[i];
-    if (!(0, import_yaml.isMap)(item)) continue;
-    let itemMap = item, insertNode = itemMap.get("insert", !0);
-    if (!(0, import_yaml.isSeq)(insertNode)) continue;
-    let insertSeq = insertNode;
-    for (let j = insertSeq.items.length - 1; j >= 0; j -= 1) {
-      let row = insertSeq.items[j];
-      if (!(0, import_yaml.isMap)(row)) continue;
-      let rowMap = row;
-      rowMap.get("id") === entryId && (touchedInsertedRow = !0, action === "remove" ? insertSeq.delete(j) : enabled ? rowMap.delete("disabled") : rowMap.set("disabled", !0));
-    }
-    action === "remove" && insertSeq.items.length === 0 && itemMap.items.length === 1 && rootSeq.delete(i);
-  }
-  for (let i = rootSeq.items.length - 1; i >= 0; i -= 1) {
-    let item = rootSeq.items[i];
-    if (!(0, import_yaml.isMap)(item)) continue;
-    let itemMap = item;
-    itemMap.has("insert") || itemMap.get("id") === entryId && (action === "remove" ? rootSeq.delete(i) : touchedInsertedRow || enabled ? (itemMap.delete("disabled"), itemMap.items.length <= Number(itemMap.has("id")) + Number(itemMap.has("name")) && rootSeq.delete(i)) : itemMap.set("disabled", !0));
-  }
-  return action === "toggle" && !enabled && !touchedInsertedRow && (rootSeq.items.some(
-    (item) => (0, import_yaml.isMap)(item) && !item.has("insert") && item.get("id") === entryId
-  ) || rootSeq.add(doc.createNode({ id: entryId, disabled: !0 }))), (0, import_yaml.visit)(doc, {
-    Map(_key, node) {
-      if (node.items.length !== 1) return;
-      let expr = node.get("__jsExpr");
-      if (typeof expr != "string") return;
-      let scalar = new import_yaml.Scalar(expr);
-      return scalar.tag = "tag:yaml.org,2002:js", scalar;
-    }
-  }), String(doc);
-}
-function normalizeRuntimeStatus(raw, enabled, liveToolCount) {
-  if (!enabled)
-    return { state: "disabled" };
-  let fallback = { state: liveToolCount > 0 ? "connected" : "unknown" };
-  if (!raw || typeof raw != "object")
-    return fallback;
-  switch (raw.state) {
-    case "connected":
-      return {
-        state: "connected",
-        ...typeof raw.connectedAt == "number" ? { connectedAt: raw.connectedAt } : {}
-      };
-    case "connecting":
-      return {
-        state: "connecting",
-        attempt: typeof raw.attempt == "number" ? raw.attempt : 0
-      };
-    case "reconnecting":
-      return {
-        state: "reconnecting",
-        attempt: typeof raw.attempt == "number" ? raw.attempt : 1,
-        maxAttempts: typeof raw.maxAttempts == "number" ? raw.maxAttempts : 5,
-        nextRetryAtMs: typeof raw.nextRetryAtMs == "number" ? raw.nextRetryAtMs : Date.now(),
-        lastError: typeof raw.lastError == "string" ? raw.lastError : void 0,
-        failureKind: classifyMcpFailure(raw.lastError)
-      };
-    case "waiting-credentials":
-      return {
-        state: "waiting-credentials",
-        lastError: typeof raw.lastError == "string" ? raw.lastError : void 0,
-        failureKind: "auth"
-      };
-    case "disabled":
-      return { state: "disabled" };
-    case "closed":
-      return { state: "closed" };
-    case "failed": {
-      let lastError = typeof raw.lastError == "string" ? raw.lastError : typeof raw.result?.cleanupError == "string" ? raw.result.cleanupError : void 0;
-      return {
-        state: "failed",
-        reason: typeof raw.reason == "string" ? raw.reason : void 0,
-        ...lastError ? { lastError } : {},
-        failureKind: classifyMcpFailure(lastError, raw.reason)
-      };
-    }
-    default:
-      return fallback;
-  }
-}
-async function waitWithBudget(task, budgetMs) {
-  let timer;
-  try {
-    await Promise.race([
-      task,
-      new Promise((resolve4) => {
-        timer = setTimeout(resolve4, budgetMs), timer.unref?.();
-      })
-    ]);
-  } finally {
-    timer && clearTimeout(timer);
-  }
-}
-async function writePatchFileAtomic(patchPath, content) {
-  let tmpPath = `${patchPath}.${process.pid}.${Date.now()}.tmp`;
-  await fs13.writeFile(tmpPath, content, { encoding: "utf8", mode: 384 });
-  try {
-    await fs13.rename(tmpPath, patchPath);
-  } catch {
-    await fs13.writeFile(patchPath, content, { encoding: "utf8", mode: 384 }), await fs13.rm(tmpPath, { force: !0 }).catch(() => {
-    });
-  }
-}
-function isPlainObject(value) {
-  return !!value && typeof value == "object" && !Array.isArray(value);
-}
-function toStringMap(value) {
-  if (!isPlainObject(value)) return {};
-  let out = {};
-  for (let [k, v] of Object.entries(value))
-    out[k] = typeof v == "string" ? v : String(v ?? "");
-  return out;
-}
 
 // packages/modules/skill-manager/src/host/rpc.ts
 import { Remote as Remote10, RemoteError as RemoteError10, TypertRemoteService as TypertRemoteService10 } from "@deepseek-ai/dsh-typert-protocol";
@@ -30818,17 +29578,7 @@ var MUTATING_ENDPOINTS3 = /* @__PURE__ */ new Set([
   "installMarketSkill",
   "listMarketRepositories",
   "addMarketRepository",
-  "removeMarketRepository",
-  "listMcp",
-  "refreshMcp",
-  "probeMcp",
-  "probeAllMcp",
-  "probeMcpDraft",
-  "upsertMcp",
-  "importMcpJson",
-  "toggleMcp",
-  "uninstallMcp",
-  "restartMcp"
+  "removeMarketRepository"
 ]);
 function assertAuthorized6(endpoint, invocation) {
   let peer = invocation?.peer;
@@ -30845,21 +29595,20 @@ function assertAuthorized6(endpoint, invocation) {
   if (principalKind !== void 0 && principalKind !== "owner")
     throw new RemoteError10(
       "skill-manager/unauthorized",
-      "Only the session owner may modify Skills or MCP servers.",
+      "Only the session owner may modify Skills.",
       { endpoint }
     );
   if (interactions !== void 0 && interactions !== "answer")
     throw new RemoteError10(
       "skill-manager/unauthorized",
-      "This connection does not have permission to modify Skills or MCP servers.",
+      "This connection does not have permission to modify Skills.",
       { endpoint }
     );
 }
-var _probeAllMcp_dec, _probeMcp_dec, _refreshMcp_dec, _listMcp_dec, _uninstallSkill_dec, _toggleSkill_dec, _skillDetail_dec, _listSkills_dec, _call_dec10, _a10, _init10, SkillManagerRpcService = class extends (_a10 = TypertRemoteService10, _call_dec10 = [Remote10], _listSkills_dec = [Remote10], _skillDetail_dec = [Remote10], _toggleSkill_dec = [Remote10], _uninstallSkill_dec = [Remote10], _listMcp_dec = [Remote10], _refreshMcp_dec = [Remote10], _probeMcp_dec = [Remote10], _probeAllMcp_dec = [Remote10], _a10) {
-  constructor(ctx, skillManager, mcpManager, skillMarket) {
+var _uninstallSkill_dec, _toggleSkill_dec, _skillDetail_dec, _listSkills_dec, _call_dec10, _a10, _init10, SkillManagerRpcService = class extends (_a10 = TypertRemoteService10, _call_dec10 = [Remote10], _listSkills_dec = [Remote10], _skillDetail_dec = [Remote10], _toggleSkill_dec = [Remote10], _uninstallSkill_dec = [Remote10], _a10) {
+  constructor(ctx, skillManager, skillMarket) {
     super(ctx, "dshSkillManager");
     this.skillManager = skillManager;
-    this.mcpManager = mcpManager;
     this.skillMarket = skillMarket;
     __runInitializers(_init10, 5, this);
   }
@@ -30935,38 +29684,6 @@ var _probeAllMcp_dec, _probeMcp_dec, _refreshMcp_dec, _listMcp_dec, _uninstallSk
             String(payload.path ?? ""),
             typeof payload.workspacePath == "string" ? payload.workspacePath : null
           );
-        /* ── MCP endpoints ───────────────────────────────────────────────── */
-        case "listMcp":
-          return await this.mcpManager.listServers();
-        case "refreshMcp":
-          return await this.mcpManager.listServers({ refresh: !0 });
-        case "upsertMcp":
-          return await this.mcpManager.upsertServer(payload);
-        case "importMcpJson":
-          return await this.mcpManager.importServersJson(String(payload.json ?? ""));
-        case "toggleMcp":
-          return await this.mcpManager.toggleServer(String(payload.id ?? ""), payload.enabled === !0);
-        case "uninstallMcp":
-          return await this.mcpManager.uninstallServer(String(payload.id ?? ""));
-        case "restartMcp":
-          return await this.mcpManager.restartServer(String(payload.id ?? ""));
-        case "probeMcp":
-          return await this.mcpManager.probeServerById(
-            String(payload.id ?? ""),
-            typeof payload.timeoutMs == "number" ? payload.timeoutMs : 1e4,
-            signal
-          );
-        case "probeAllMcp":
-          return await this.mcpManager.probeAllServers(
-            typeof payload.timeoutMs == "number" ? payload.timeoutMs : 1e4,
-            signal
-          );
-        case "probeMcpDraft":
-          return await this.mcpManager.probeDraft(
-            payload,
-            typeof payload.timeoutMs == "number" ? payload.timeoutMs : 1e4,
-            signal
-          );
         default:
           throw new RemoteError10(
             "skill-manager/invalid",
@@ -30998,33 +29715,21 @@ var _probeAllMcp_dec, _probeMcp_dec, _refreshMcp_dec, _listMcp_dec, _uninstallSk
   async uninstallSkill(payload, signal) {
     return this.invoke("uninstallSkill", payload, signal);
   }
-  async listMcp(payload, signal) {
-    return this.invoke("listMcp", payload, signal);
-  }
-  async refreshMcp(payload, signal) {
-    return this.invoke("refreshMcp", payload, signal);
-  }
-  async probeMcp(payload, signal) {
-    return this.invoke("probeMcp", payload, signal);
-  }
-  async probeAllMcp(payload, signal) {
-    return this.invoke("probeAllMcp", payload, signal);
-  }
 };
-_init10 = __decoratorStart(_a10), __decorateElement(_init10, 1, "call", _call_dec10, SkillManagerRpcService), __decorateElement(_init10, 1, "listSkills", _listSkills_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "skillDetail", _skillDetail_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "toggleSkill", _toggleSkill_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "uninstallSkill", _uninstallSkill_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "listMcp", _listMcp_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "refreshMcp", _refreshMcp_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "probeMcp", _probeMcp_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "probeAllMcp", _probeAllMcp_dec, SkillManagerRpcService), __decoratorMetadata(_init10, SkillManagerRpcService);
+_init10 = __decoratorStart(_a10), __decorateElement(_init10, 1, "call", _call_dec10, SkillManagerRpcService), __decorateElement(_init10, 1, "listSkills", _listSkills_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "skillDetail", _skillDetail_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "toggleSkill", _toggleSkill_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "uninstallSkill", _uninstallSkill_dec, SkillManagerRpcService), __decoratorMetadata(_init10, SkillManagerRpcService);
 function normalizeOverride(raw) {
   if (raw === "enabled" || raw === "disabled" || raw === "inherit") return raw;
   throw new RemoteError10("skill-manager/invalid", `Invalid override value: ${String(raw)}`, {});
 }
 
 // packages/modules/skill-manager/src/host/skill-manager.ts
-import fs14 from "node:fs/promises";
-import { existsSync as existsSync5 } from "node:fs";
+import fs13 from "node:fs/promises";
+import { existsSync as existsSync4 } from "node:fs";
 import path20 from "node:path";
-import { spawn as spawn4 } from "node:child_process";
+import { spawn as spawn3 } from "node:child_process";
 
 // packages/modules/skill-manager/src/core/frontmatter.ts
-var import_yaml2 = __toESM(require_dist(), 1), SKILL_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+var import_yaml = __toESM(require_dist(), 1), SKILL_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function isValidSkillName(name19) {
   return SKILL_NAME_PATTERN.test(name19);
 }
@@ -31070,7 +29775,7 @@ function parseSkillDocument(raw) {
     return { ok: !1, code: "missing-frontmatter", message: 'Unclosed YAML frontmatter block (missing closing "---").' };
   let yamlText = raw.slice(firstLineEnd + 1, closing.start), parsed;
   try {
-    parsed = (0, import_yaml2.parse)(yamlText);
+    parsed = (0, import_yaml.parse)(yamlText);
   } catch (error) {
     return {
       ok: !1,
@@ -31135,7 +29840,7 @@ function renderSkillMarkdown(input) {
     description
   };
   input.whenToUse?.trim() && (frontmatter.whenToUse = input.whenToUse.trim()), input.modelInvocable === !1 && (frontmatter["disable-model-invocation"] = !0), input.userInvocable === !1 && (frontmatter["user-invocable"] = !1);
-  let yamlBlock = (0, import_yaml2.stringify)(frontmatter).trimEnd(), body = input.content.trim() || `# ${name19}
+  let yamlBlock = (0, import_yaml.stringify)(frontmatter).trimEnd(), body = input.content.trim() || `# ${name19}
 
 Describe the workflow and instructions for this skill here.`;
   return `---
@@ -31728,7 +30433,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     let content = "", files = [];
     if (item.path)
       try {
-        let raw = await fs14.readFile(item.path, "utf8"), parsed = parseSkillDocument(raw);
+        let raw = await fs13.readFile(item.path, "utf8"), parsed = parseSkillDocument(raw);
         content = parsed.ok ? parsed.body : raw;
       } catch {
       }
@@ -31825,13 +30530,13 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       throw new Error(`Refusing to uninstall path outside managed skill roots: ${entryPath}`);
     if (path20.basename(entryPath) === ".system")
       throw new Error('Refusing to remove protected ".system" directory.');
-    let wasSymlink = !1, info = await fs14.lstat(entryPath);
+    let wasSymlink = !1, info = await fs13.lstat(entryPath);
     if (info.isSymbolicLink())
       wasSymlink = !0, await removeSymlinkOrJunction(entryPath);
     else if (info.isDirectory())
-      await fs14.rm(entryPath, { recursive: !0, force: !0 });
+      await fs13.rm(entryPath, { recursive: !0, force: !0 });
     else if (info.isFile())
-      await fs14.rm(entryPath, { force: !0 });
+      await fs13.rm(entryPath, { force: !0 });
     else
       throw new Error(`Unsupported filesystem entry type at ${entryPath}`);
     return this.store.update((current2) => purgeSkillKey(current2, item.key)), this.notifySkillsChanged(), {
@@ -31858,11 +30563,11 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     let skillDir = path20.join(targetRoot, skillName);
     if (!isDirectChildOfRoot(targetRoot, skillDir))
       throw new Error(`Invalid skill directory path: ${skillDir}`);
-    if (existsSync5(skillDir))
+    if (existsSync4(skillDir))
       throw new Error(`A skill named "${skillName}" already exists in ${targetRoot}.`);
-    await fs14.mkdir(skillDir, { recursive: !0 });
+    await fs13.mkdir(skillDir, { recursive: !0 });
     let skillFile = path20.join(skillDir, "SKILL.md");
-    return await fs14.writeFile(skillFile, markdown, "utf8"), this.notifySkillsChanged(), {
+    return await fs13.writeFile(skillFile, markdown, "utf8"), this.notifySkillsChanged(), {
       createdPath: skillFile,
       catalog: await this.getCatalog(workspacePath)
     };
@@ -31875,7 +30580,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       return resolvedKey === rk || resolvedKey.startsWith(`${rk}/`);
     }))
       throw new Error(`Refusing to open path outside skill directories: ${resolved}`);
-    return await fs14.mkdir(resolved, { recursive: !0 }), openNativeDirectory(resolved), { opened: resolved };
+    return await fs13.mkdir(resolved, { recursive: !0 }), openNativeDirectory(resolved), { opened: resolved };
   }
   getAllowedRoots(projectRoot) {
     let roots = [this.dshSkillsDir, this.agentsSkillsDir];
@@ -31958,7 +30663,7 @@ function sourceRank(source) {
 }
 async function isExistingDirectory(dirPath) {
   try {
-    return (await fs14.stat(dirPath)).isDirectory();
+    return (await fs13.stat(dirPath)).isDirectory();
   } catch {
     return !1;
   }
@@ -31967,7 +30672,7 @@ async function findGitProjectRoot(cwd) {
   let current2 = path20.resolve(cwd);
   for (; ; ) {
     try {
-      return await fs14.access(path20.join(current2, ".git")), current2;
+      return await fs13.access(path20.join(current2, ".git")), current2;
     } catch {
     }
     let parent = path20.dirname(current2);
@@ -31978,7 +30683,7 @@ async function findGitProjectRoot(cwd) {
 async function scanSkillRoot(root) {
   let skills = [], diagnostics = [], entries;
   try {
-    entries = await fs14.readdir(root.dir, { withFileTypes: !0, encoding: "utf8" });
+    entries = await fs13.readdir(root.dir, { withFileTypes: !0, encoding: "utf8" });
   } catch (error) {
     return error?.code === "ENOENT" || error?.code === "ENOTDIR" ? { skills, diagnostics } : (diagnostics.push({
       path: root.dir,
@@ -31992,8 +30697,8 @@ async function scanSkillRoot(root) {
     let entryPath = path20.join(root.dir, entry2.name), isSymlink = entry2.isSymbolicLink(), symlinkTarget, effectiveType = "other";
     if (isSymlink)
       try {
-        symlinkTarget = await fs14.readlink(entryPath);
-        let targetStat = await fs14.stat(entryPath);
+        symlinkTarget = await fs13.readlink(entryPath);
+        let targetStat = await fs13.stat(entryPath);
         targetStat.isDirectory() ? effectiveType = "directory" : targetStat.isFile() && (effectiveType = "file");
       } catch (error) {
         diagnostics.push({
@@ -32010,8 +30715,8 @@ async function scanSkillRoot(root) {
       effectiveType = "file";
     else
       try {
-        isSymlink = (await fs14.lstat(entryPath)).isSymbolicLink();
-        let sinfo = await fs14.stat(entryPath);
+        isSymlink = (await fs13.lstat(entryPath)).isSymbolicLink();
+        let sinfo = await fs13.stat(entryPath);
         sinfo.isDirectory() ? effectiveType = "directory" : sinfo.isFile() && (effectiveType = "file");
       } catch {
         continue;
@@ -32025,10 +30730,10 @@ async function scanSkillRoot(root) {
       continue;
     let rawContent, resolvedFilePath, sizeBytes;
     try {
-      resolvedFilePath = await fs14.realpath(logicalFilePath);
-      let fileStat = await fs14.stat(resolvedFilePath);
+      resolvedFilePath = await fs13.realpath(logicalFilePath);
+      let fileStat = await fs13.stat(resolvedFilePath);
       if (!fileStat.isFile()) continue;
-      sizeBytes = fileStat.size, rawContent = await fs14.readFile(resolvedFilePath, "utf8");
+      sizeBytes = fileStat.size, rawContent = await fs13.readFile(resolvedFilePath, "utf8");
     } catch (error) {
       if (error?.code === "ENOENT" || error?.code === "ENOTDIR")
         continue;
@@ -32084,7 +30789,7 @@ async function listRelativeFiles(baseDir, limit) {
     if (results.length >= limit) return;
     let entries;
     try {
-      entries = await fs14.readdir(current2, { withFileTypes: !0, encoding: "utf8" });
+      entries = await fs13.readdir(current2, { withFileTypes: !0, encoding: "utf8" });
     } catch {
       return;
     }
@@ -32099,22 +30804,22 @@ async function listRelativeFiles(baseDir, limit) {
 }
 async function removeSymlinkOrJunction(linkPath) {
   try {
-    await fs14.unlink(linkPath);
+    await fs13.unlink(linkPath);
   } catch (error) {
     if (process.platform === "win32" && (error?.code === "EPERM" || error?.code === "EISDIR")) {
-      await fs14.rmdir(linkPath);
+      await fs13.rmdir(linkPath);
       return;
     }
     throw error;
   }
 }
 function openNativeDirectory(dirPath) {
-  process.platform === "win32" ? spawn4("explorer.exe", [dirPath], { detached: !0, stdio: "ignore", windowsHide: !0 }).unref() : process.platform === "darwin" ? spawn4("open", [dirPath], { detached: !0, stdio: "ignore" }).unref() : spawn4("xdg-open", [dirPath], { detached: !0, stdio: "ignore" }).unref();
+  process.platform === "win32" ? spawn3("explorer.exe", [dirPath], { detached: !0, stdio: "ignore", windowsHide: !0 }).unref() : process.platform === "darwin" ? spawn3("open", [dirPath], { detached: !0, stdio: "ignore" }).unref() : spawn3("xdg-open", [dirPath], { detached: !0, stdio: "ignore" }).unref();
 }
 
 // packages/modules/skill-manager/src/host/skill-market.ts
 import { createHash as createHash9 } from "node:crypto";
-import fs15 from "node:fs/promises";
+import fs14 from "node:fs/promises";
 import path21 from "node:path";
 var MAX_UPSTREAM_BYTES = 4 * 1024 * 1024, MAX_TREE_BYTES = 8 * 1024 * 1024, MAX_SKILL_BYTES = 8 * 1024 * 1024, MAX_FILE_BYTES = 4 * 1024 * 1024, MAX_FILES = 256, UPSTREAM_TTL_MS = 600 * 1e3, DISK_CACHE_MAX_AGE_MS = 1440 * 60 * 1e3, DISK_CACHE_FILE = "market-catalog-cache.json";
 async function readBounded(response, maxBytes) {
@@ -32179,14 +30884,14 @@ function discoverSkills(tree, repository2, directory) {
   ].sort();
 }
 async function exists2(file) {
-  return fs15.lstat(file).then(() => !0, (error) => {
+  return fs14.lstat(file).then(() => !0, (error) => {
     if (error.code === "ENOENT") return !1;
     throw error;
   });
 }
 async function listInstalledSkillNames(skillsRoot) {
   try {
-    let entries = await fs15.readdir(skillsRoot);
+    let entries = await fs14.readdir(skillsRoot);
     return new Set(entries);
   } catch (error) {
     if (error.code === "ENOENT") return /* @__PURE__ */ new Set();
@@ -32243,7 +30948,7 @@ var SkillMarketService = class {
     if (!(this.diskCacheLoaded || !this.cacheFilePath)) {
       this.diskCacheLoaded = !0;
       try {
-        let raw = await fs15.readFile(this.cacheFilePath, "utf8"), parsed = JSON.parse(raw);
+        let raw = await fs14.readFile(this.cacheFilePath, "utf8"), parsed = JSON.parse(raw);
         typeof parsed?.fetchedAt == "number" && Number.isFinite(parsed.fetchedAt) && Array.isArray(parsed.entries) && parsed.entries.length > 0 && Date.now() - parsed.fetchedAt < DISK_CACHE_MAX_AGE_MS && (this.upstreamCatalog = parsed.entries, this.upstreamFetchedAt = parsed.fetchedAt);
       } catch {
       }
@@ -32252,13 +30957,13 @@ var SkillMarketService = class {
   async writeDiskCache(entries, fetchedAt) {
     if (this.cacheFilePath)
       try {
-        await fs15.mkdir(path21.dirname(this.cacheFilePath), { recursive: !0 });
+        await fs14.mkdir(path21.dirname(this.cacheFilePath), { recursive: !0 });
         let tmp = `${this.cacheFilePath}.${process.pid}.${Date.now()}.tmp`;
-        await fs15.writeFile(tmp, JSON.stringify({ fetchedAt, entries }), "utf8");
+        await fs14.writeFile(tmp, JSON.stringify({ fetchedAt, entries }), "utf8");
         try {
-          await fs15.rename(tmp, this.cacheFilePath);
+          await fs14.rename(tmp, this.cacheFilePath);
         } catch {
-          await fs15.writeFile(this.cacheFilePath, JSON.stringify({ fetchedAt, entries }), "utf8"), await fs15.rm(tmp, { force: !0 }).catch(() => {
+          await fs14.writeFile(this.cacheFilePath, JSON.stringify({ fetchedAt, entries }), "utf8"), await fs14.rm(tmp, { force: !0 }).catch(() => {
           });
         }
       } catch {
@@ -32451,24 +31156,24 @@ var SkillMarketService = class {
       let targetName = entry2.directory === "" ? skill.name : entry2.name;
       if (await exists2(path21.join(this.skillsRoot, targetName)))
         throw new Error(`A global skill named "${targetName}" already exists.`);
-      await fs15.mkdir(this.skillsRoot, { recursive: !0 });
-      let rootInfo = await fs15.lstat(this.skillsRoot);
+      await fs14.mkdir(this.skillsRoot, { recursive: !0 });
+      let rootInfo = await fs14.lstat(this.skillsRoot);
       if (!rootInfo.isDirectory() || rootInfo.isSymbolicLink())
         throw new Error("The global skill root is not an ordinary directory.");
-      let root = await fs15.realpath(this.skillsRoot), stage = await fs15.mkdtemp(path21.join(root, ".market-")), target = path21.join(root, targetName);
+      let root = await fs14.realpath(this.skillsRoot), stage = await fs14.mkdtemp(path21.join(root, ".market-")), target = path21.join(root, targetName);
       try {
         for (let file of files) {
           signal.throwIfAborted();
           let destination = path21.join(stage, ...file.relative.split("/"));
-          await fs15.mkdir(path21.dirname(destination), { recursive: !0 }), await fs15.writeFile(destination, downloaded.get(file.relative), {
+          await fs14.mkdir(path21.dirname(destination), { recursive: !0 }), await fs14.writeFile(destination, downloaded.get(file.relative), {
             flag: "wx",
             mode: file.mode === "100755" ? 493 : 420
           });
         }
         if (signal.throwIfAborted(), await exists2(target)) throw new Error(`A global skill named "${targetName}" already exists.`);
-        await fs15.rename(stage, target);
+        await fs14.rename(stage, target);
       } finally {
-        await fs15.rm(stage, { recursive: !0, force: !0 });
+        await fs14.rm(stage, { recursive: !0, force: !0 });
       }
       return this.onInstalled(), { name: targetName };
     } finally {
@@ -32478,7 +31183,7 @@ var SkillMarketService = class {
 };
 
 // packages/modules/skill-manager/src/host/store.ts
-import fs16 from "node:fs";
+import fs15 from "node:fs";
 import path22 from "node:path";
 var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   filePath;
@@ -32500,8 +31205,8 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   loadFromDisk() {
     if (!this.filePath) return structuredClone(EMPTY_STATE);
     try {
-      if (!fs16.existsSync(this.filePath)) return structuredClone(EMPTY_STATE);
-      let raw = fs16.readFileSync(this.filePath, "utf8");
+      if (!fs15.existsSync(this.filePath)) return structuredClone(EMPTY_STATE);
+      let raw = fs15.readFileSync(this.filePath, "utf8");
       return sanitizeState(JSON.parse(raw));
     } catch {
       return structuredClone(EMPTY_STATE);
@@ -32510,16 +31215,16 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   saveToDisk(state) {
     if (!this.filePath) return;
     let dir = path22.dirname(this.filePath);
-    fs16.mkdirSync(dir, { recursive: !0 });
+    fs15.mkdirSync(dir, { recursive: !0 });
     let serialized = `${JSON.stringify(state, null, 2)}
 `, tmpPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
-    fs16.writeFileSync(tmpPath, serialized, { encoding: "utf8", mode: 384 });
+    fs15.writeFileSync(tmpPath, serialized, { encoding: "utf8", mode: 384 });
     try {
-      fs16.renameSync(tmpPath, this.filePath);
+      fs15.renameSync(tmpPath, this.filePath);
     } catch {
-      fs16.writeFileSync(this.filePath, serialized, { encoding: "utf8", mode: 384 });
+      fs15.writeFileSync(this.filePath, serialized, { encoding: "utf8", mode: 384 });
       try {
-        fs16.rmSync(tmpPath, { force: !0 });
+        fs15.rmSync(tmpPath, { force: !0 });
       } catch {
       }
     }
@@ -32527,7 +31232,7 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
 };
 
 // packages/modules/skill-manager/src/host/index.ts
-var name14 = "dsh-skill-manager", inject12 = ["skills", "tools", "typertGateway"], Config9 = Schema8.object({
+var name14 = "dsh-skill-manager", inject12 = ["skills", "typertGateway"], Config9 = Schema8.object({
   dataDir: Schema8.string().default(""),
   dshHome: Schema8.string().default(""),
   agentsHome: Schema8.string().default("")
@@ -32555,14 +31260,14 @@ function resolveDataDir4(configured, dshHome) {
   return trimmed || path23.join(dshHome, "dsh-skill-manager");
 }
 function apply15(ctx, config = {}) {
-  let dshHome = resolveDshRoot(config.dshHome), agentsHome = resolveAgentsRoot(config.agentsHome), dataDir = resolveDataDir4(config.dataDir, dshHome), store = new SkillManagerStore(dataDir), skillManager = new SkillManagerService(ctx, store, { dshHome, agentsHome }), mcpManager = new McpManagerBridgeService(ctx), skillMarket = new SkillMarketService(
+  let dshHome = resolveDshRoot(config.dshHome), agentsHome = resolveAgentsRoot(config.agentsHome), dataDir = resolveDataDir4(config.dataDir, dshHome), store = new SkillManagerStore(dataDir), skillManager = new SkillManagerService(ctx, store, { dshHome, agentsHome }), skillMarket = new SkillMarketService(
     skillManager.dshSkillsDir,
     () => skillManager.notifySkillsChanged(),
     (input, init) => globalThis.fetch(input, init),
     store,
     dataDir
   );
-  ctx.effect(() => skillManager.install(), "dsh-skill-manager: skill visibility enforcement"), ctx.effect(() => () => skillMarket.dispose(), "dsh-skill-manager: skill market lifecycle"), new SkillManagerRpcService(ctx, skillManager, mcpManager, skillMarket), getOptionalService(ctx, "logger")?.info?.(
+  ctx.effect(() => skillManager.install(), "dsh-skill-manager: skill visibility enforcement"), ctx.effect(() => () => skillMarket.dispose(), "dsh-skill-manager: skill market lifecycle"), new SkillManagerRpcService(ctx, skillManager, skillMarket), getOptionalService(ctx, "logger")?.info?.(
     `[dsh-skill-manager] active (skills=${skillManager.dshSkillsDir}, dataDir=${dataDir})`
   );
 }
@@ -33275,7 +31980,7 @@ function hydrateSessionToolSearchState(session) {
 }
 
 // packages/modules/toolsearch/src/host/settings.ts
-import fs17 from "node:fs";
+import fs16 from "node:fs";
 import path24 from "node:path";
 var DEFAULT_TOOLSEARCH_SETTINGS = {
   mode: "off",
@@ -33337,11 +32042,11 @@ var ToolSearchSettingsStore = class {
         return;
       }
       try {
-        if (!fs17.existsSync(this.filePath)) {
+        if (!fs16.existsSync(this.filePath)) {
           this.cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
           return;
         }
-        let raw = fs17.readFileSync(this.filePath, "utf8");
+        let raw = fs16.readFileSync(this.filePath, "utf8");
         this.cache = normalizeToolSearchSettings(JSON.parse(raw));
       } catch {
         this.cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
@@ -33351,19 +32056,19 @@ var ToolSearchSettingsStore = class {
   persist() {
     if (!this.filePath) return;
     let dir = path24.dirname(this.filePath);
-    fs17.mkdirSync(dir, { recursive: !0 });
+    fs16.mkdirSync(dir, { recursive: !0 });
     let serialized = `${JSON.stringify(this.cache, null, 2)}
 `, tmpPath = `${this.filePath}.tmp-${process.pid}-${Date.now()}`;
     try {
-      fs17.writeFileSync(tmpPath, serialized, "utf8");
+      fs16.writeFileSync(tmpPath, serialized, "utf8");
       try {
-        fs17.renameSync(tmpPath, this.filePath);
+        fs16.renameSync(tmpPath, this.filePath);
       } catch {
-        fs17.writeFileSync(this.filePath, serialized, "utf8");
+        fs16.writeFileSync(this.filePath, serialized, "utf8");
       }
     } finally {
       try {
-        fs17.existsSync(tmpPath) && fs17.unlinkSync(tmpPath);
+        fs16.existsSync(tmpPath) && fs16.unlinkSync(tmpPath);
       } catch {
       }
     }
@@ -37280,7 +35985,7 @@ var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshH
 ];
 
 // packages/bundle/src/host/store.ts
-import fs18 from "node:fs";
+import fs17 from "node:fs";
 import path32 from "node:path";
 var BundleSettingsStore = class {
   filePath;
@@ -37293,7 +35998,7 @@ var BundleSettingsStore = class {
     for (let id of configDisabled)
       id in MODULE_BY_ID && (base[id] = !1);
     try {
-      let raw = fs18.readFileSync(this.filePath, "utf8"), parsed = JSON.parse(raw);
+      let raw = fs17.readFileSync(this.filePath, "utf8"), parsed = JSON.parse(raw);
       if (parsed && typeof parsed == "object" && parsed.modules && typeof parsed.modules == "object")
         for (let item of MODULE_CATALOG) {
           let val = parsed.modules[item.id];
@@ -37317,13 +36022,13 @@ var BundleSettingsStore = class {
   }
   save() {
     let dir = path32.dirname(this.filePath);
-    fs18.mkdirSync(dir, { recursive: !0 });
+    fs17.mkdirSync(dir, { recursive: !0 });
     let tmpPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`, payload = {
       version: 1,
       modules: this.state
     };
-    fs18.writeFileSync(tmpPath, `${JSON.stringify(payload, null, 2)}
-`, "utf8"), fs18.renameSync(tmpPath, this.filePath);
+    fs17.writeFileSync(tmpPath, `${JSON.stringify(payload, null, 2)}
+`, "utf8"), fs17.renameSync(tmpPath, this.filePath);
   }
 };
 
@@ -37545,7 +36250,7 @@ var _call_dec13, _a13, _init13, BundleControlRpcService = class extends (_a13 = 
 _init13 = __decoratorStart(_a13), __decorateElement(_init13, 1, "call", _call_dec13, BundleControlRpcService), __decoratorMetadata(_init13, BundleControlRpcService);
 
 // packages/bundle/src/host/auto-updater.ts
-import fs19 from "node:fs";
+import fs18 from "node:fs";
 import path33 from "node:path";
 var AUTO_UPDATE_PACKAGE_NAME = "better-deepseek-harness", DEFAULT_STARTUP_DELAY_MS = 15e3, DEFAULT_CHECK_INTERVAL_MS = 360 * 60 * 1e3, DEFAULT_RETRY_COOLDOWN_MS = 360 * 60 * 1e3, STATE_FILENAME = "auto-update-state.json", SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
 function parseSemver(version2) {
@@ -37586,7 +36291,7 @@ function pickNewestCompatibleVersion(versions, currentVersion) {
 }
 function readState2(stateFile2) {
   try {
-    let raw = fs19.readFileSync(stateFile2, "utf8"), parsed = JSON.parse(raw);
+    let raw = fs18.readFileSync(stateFile2, "utf8"), parsed = JSON.parse(raw);
     return parsed && typeof parsed == "object" ? parsed : {};
   } catch {
     return {};
@@ -37594,10 +36299,10 @@ function readState2(stateFile2) {
 }
 function writeState(stateFile2, state) {
   try {
-    fs19.mkdirSync(path33.dirname(stateFile2), { recursive: !0 });
+    fs18.mkdirSync(path33.dirname(stateFile2), { recursive: !0 });
     let tmp = `${stateFile2}.tmp-${process.pid}-${Date.now()}`;
-    fs19.writeFileSync(tmp, `${JSON.stringify(state, null, 2)}
-`, "utf8"), fs19.renameSync(tmp, stateFile2);
+    fs18.writeFileSync(tmp, `${JSON.stringify(state, null, 2)}
+`, "utf8"), fs18.renameSync(tmp, stateFile2);
   } catch {
   }
 }
