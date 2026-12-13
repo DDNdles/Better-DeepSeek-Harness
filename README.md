@@ -6,8 +6,8 @@
 </picture>
 <p>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-3A7BE0?style=flat-square&labelColor=24292F" /></a>
-  <a href="package.json"><img alt="Node >=20" src="https://img.shields.io/badge/node-%E2%89%A520-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
+  <a href="package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -63,8 +63,8 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | 兼容官方 Web 与 Desktop 内置 PDF / Office / Excel 预览器 |
-| Node.js | `>= 20.0.0` | 纯 ESM 客户端插件，零外部依赖、无需构建 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 兼容官方 Web 与 Desktop 内置 PDF / Office / Excel 预览器 |
+| Node.js | `>= 24.0.0` | 纯 ESM 客户端插件，零外部依赖、无需构建 |
 | 官方 `present` 与 `office-kit`（已内置） | — | 点击对话中模型 `present` 交付的 Office/PDF 卡片即可直接侧栏预览并框选返修 |
 
 ### 安装插件
@@ -79,19 +79,19 @@ dsh plugin --profile web add @ddnoodles/dsh-office-annotate
 dsh plugin --profile desktop add @ddnoodles/dsh-office-annotate
 ```
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-office-annotate/releases) 下载最新 `ddnoodles-dsh-office-annotate-0.1.3.tgz`，或从源码自行打包：
+可直接从 [Releases](https://github.com/DDNdles/dsh-office-annotate/releases) 下载最新 `ddnoodles-dsh-office-annotate-0.1.4.tgz`，或从源码自行打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
 cd dsh-office-annotate
-npm test
+npm run verify
 npm pack --pack-destination ~/.dsh/plugin-cache
 ```
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.4.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -99,7 +99,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-office-annotate-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-office-annotate-0.1.4.tgz"
 ```
 
 ### 使用流程

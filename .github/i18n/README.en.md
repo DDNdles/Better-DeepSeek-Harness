@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=20" src="https://img.shields.io/badge/node-%E2%89%A520-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../client.js"><img alt="Pure Client UI" src="https://img.shields.io/badge/surface-client_UI-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-office-annotate"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-office-annotate?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -56,7 +56,7 @@ A **Codex-style visual region annotation and change-request plugin** for **DeepS
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Works on both Web and Desktop official PDF / Office / Excel previews |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Works on both Web and Desktop official PDF / Office / Excel previews |
 | Node.js | `>= 20.0.0` | Pure ESM client UI plugin, zero external dependencies, zero build |
 | Built-in `present` & `office-kit` | 閳?| Click any `present`-delivered Office/PDF card in chat to preview and annotate right away |
 
@@ -72,7 +72,7 @@ dsh plugin --profile web add @ddnoodles/dsh-office-annotate
 dsh plugin --profile desktop add @ddnoodles/dsh-office-annotate
 ```
 
-Download the latest `ddnoodles-dsh-office-annotate-0.1.3.tgz` from [Releases](https://github.com/DDNdles/dsh-office-annotate/releases), or pack from source:
+Download the latest `ddnoodles-dsh-office-annotate-0.1.4.tgz` from [Releases](https://github.com/DDNdles/dsh-office-annotate/releases), or pack from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
@@ -84,7 +84,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0.1.4.tgz
 ```
 
 **Option 2: Desktop app**
@@ -92,7 +92,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-office-annotate-0
 Go to **Settings 閳?Plugins 閳?Install from file** and select the `.tgz`, or install via the bundled CLI while Desktop is closed and relaunch:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-office-annotate-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-office-annotate-0.1.4.tgz"
 ```
 
 ### Workflow
