@@ -88,13 +88,13 @@ export async function loadModelCatalog(
     const groups = normalizeModelGroups(raw);
     if (groups.length > 0) return groups;
   } catch {
-    // Fall through to DSH native session.modelCatalog if available.
   }
   if (signal?.aborted) return [];
   try {
-    const remote = (typeof ctx?.get === 'function' ? ctx.get('remote') : undefined) ?? ctx?.remote;
-    if (typeof remote?.session?.modelCatalog === 'function') {
-      const response = await remote.session.modelCatalog();
+    const models = (typeof ctx?.get === 'function' ? ctx.get('remote.models') : undefined) ?? ctx?.remote?.models;
+    if (typeof models?.catalog === 'function') {
+      const response = await models.catalog();
+      if (signal?.aborted || response?.ok === false) return [];
       const catalog = response && typeof response === 'object' && 'value' in response ? response.value : response;
       return normalizeModelGroups(catalog);
     }
