@@ -125,6 +125,7 @@ function normalizeModelsArray(raw: unknown): ModelDraft[] {
 }
 
 export interface ModelsHubSectionProps {
+  readonly embedded?: boolean;
   readonly ctx?: any;
   readonly t?: (key: string) => string;
   readonly renderSlot?: (
@@ -134,12 +135,12 @@ export interface ModelsHubSectionProps {
   ) => React.ReactNode;
 }
 
-export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSectionProps) {
+export function ModelsHubSection({ ctx, t: translate, renderSlot, embedded = false }: ModelsHubSectionProps) {
   const t = translate ?? ((k: string) => k);
   const topTabsId = useId();
   const providerSubTabId = useId();
 
-  const [tab, setTab] = useState<ActiveTab>('configured');
+  const [tab, setTab] = useState<ActiveTab>(embedded ? 'proxies' : 'configured');
   const [loading, setLoading] = useState(true);
   const [writable, setWritable] = useState(true);
   const [rows, setRows] = useState<DirectoryRow[]>([]);
@@ -200,7 +201,7 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSec
   const [dragProvider, setDragProvider] = useState<string | undefined>();
   const [dragOverProvider, setDragOverProvider] = useState<string | undefined>();
   const providerElements = useRef(new Map<string, HTMLDivElement>());
-  const previousProviderTops = useRef<Map<string, number> | undefined>();
+  const previousProviderTops = useRef<Map<string, number> | undefined>(undefined);
 
   useEffect(() => {
     try {
@@ -803,7 +804,7 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSec
       setCustomBaseURL('');
       setCustomApiKey('');
       showToast(t('messages.addedProvider').replace('{name}', String(profile.displayName)));
-      setTab('configured');
+      if (!embedded) setTab('configured');
       await loadSnapshot();
     } catch (err) {
       if (newlyCreatedCredential && ctx.remote.credentials?.unset) {
@@ -912,10 +913,10 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSec
             setTab(next);
           }}
           options={[
-            {
+            ...(!embedded ? [{
               value: 'configured',
               label: `${t('tabs.configured')} (${configuredRows.length})`,
-            },
+            } as const] : []),
             {
               value: 'proxies',
               label: `${t('tabs.proxies')} (${PROXY_PROVIDER_IDS.length})`,

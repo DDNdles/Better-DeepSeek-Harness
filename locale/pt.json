@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Model Hub",
-    "description": "Página de modelos do DeepSeek Harness redesenhada com provedores selecionados, lista compacta pesquisável, autoconfiguração de raciocínio/visão e 11 proxys reversos locais do Magpie",
+    "description": "Amplia a página nativa de modelos do DSH 0.3 com 11 proxys Magpie e um formulário de provedores compatíveis, sem substituir o editor nativo",
     "detail": "docs/DETAIL.md"
   },
   "settings": {
