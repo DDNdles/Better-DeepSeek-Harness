@@ -33,7 +33,7 @@ interface SelectOption<T extends string> {
 }
 
 const DEFAULT_SETTINGS: ToolSearchSettings = {
-  mode: 'auto',
+  mode: 'off',
   deferPolicy: 'core-resident',
   maxResults: 5,
   applyToSubagents: true,
@@ -235,7 +235,6 @@ export function ToolSearchSettingsSection({ ctx, t }: { ctx: any; t: Translator 
         value: 'auto',
         label: t('settings.mode.auto.label'),
         description: t('settings.mode.auto.desc'),
-        isDefault: true,
       },
       {
         value: 'native',
@@ -251,6 +250,7 @@ export function ToolSearchSettingsSection({ ctx, t }: { ctx: any; t: Translator 
         value: 'off',
         label: t('settings.mode.off.label'),
         description: t('settings.mode.off.desc'),
+        isDefault: true,
       },
     ],
     [t],

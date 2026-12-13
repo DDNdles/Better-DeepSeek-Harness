@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/search.ts"><img alt="ZCode Parity" src="https://img.shields.io/badge/search-ZCode_parity-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-toolsearch"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-toolsearch?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -46,6 +46,8 @@
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
+> **DSH 0.3** · A busca de ferramentas começa desativada. O DSH controla o carregamento do MCP com toolLoading.
+
 ## Arquitetura
 
 - **Motor ZCode (`src/core/`)**: `select:A,B`, nomes curtos e prefixos MCP, `+obrigatório`, proteção contra metacaracteres regex e pontuação ponderada.
@@ -72,7 +74,7 @@ cd dsh-toolsearch
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-toolsearch-0.1.7.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-toolsearch-0.1.8.tgz
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/search.ts"><img alt="ZCode Parity" src="https://img.shields.io/badge/search-ZCode_parity-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-toolsearch"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-toolsearch?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -46,12 +46,14 @@
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
+> **DSH 0.3** · Tool Search starts off. DSH controls on-demand MCP loading with toolLoading.
+
 ## Architecture
 
 | Layer | Core Components | Responsibility |
 | --- | --- | --- |
 | **Search & Classification** | `src/core/search.ts` + `classifier.ts` + `hints.ts` | ZCode-parity query engine (`select:A,B`, MCP short names & prefixes, `+required`, literal regex safety, weighted ranking), built-in DSH hints, and 3 deferral policies (`core-resident` / `defer-all` / `mcp-and-extensions`) |
-| **Dual-Mode Exposure** | `src/host/service.ts` + `executor.ts` | `auto` routes by model `toolUpdate` support: **Native mode** dynamically unlocks via `agent.ctx.tools.restrict()` using DSH's `tool-addition` / `defer_loading`; **Local mode** freezes `tools` for KV cache stability and executes via `DeferredToolCall` + `ToolExecutionPipeline` |
+| **Dual-Mode Exposure** | `src/host/service.ts` + `executor.ts` | `auto` routes by model `toolUpdate` support: **Native mode** restricts per Agent and restores native tool definitions after search; **Local mode** keeps the model tool set stable and runs deferred calls through DSH's execution pipeline, including approvals, guards, and argument validation |
 | **Incremental Notices & Recovery** | `src/core/announcement.ts` + `src/host/recovery.ts` | Emits compact `<system-reminder>` name deltas only on startup or catalog changes (MCP connect/disconnect/reconnect); restores discovery and announcement state losslessly from standard session logs across restarts and compactions |
 | **Native Settings** | `src/client/settings.tsx` + `src/host/rpc.ts` | Native **Settings → Tool Search** panel with live initial schema token savings meter, interactive query simulator, per-tool resident/deferred pinning |
 
@@ -63,7 +65,7 @@
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Compatible with CLI, Web, and Desktop clients |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Compatible with CLI, Web, and Desktop clients |
 | Node.js | `>= 24.0.0` | Native ESM runtime and build toolchain |
 | [`dsh-workflow`](https://github.com/DDNdles/dsh-workflow) · MCP Servers (optional) | — | Larger MCP & plugin catalogs yield greater initial schema token savings |
 
@@ -92,7 +94,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-toolsearch-0.1.7.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-toolsearch-0.1.8.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -101,7 +103,7 @@ node scripts/verify-profile.mjs --profile web
 Choose the `.tgz` in **Settings → Plugins → Install from file**, or install via the bundled CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-toolsearch-0.1.7.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-toolsearch-0.1.8.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -150,6 +152,6 @@ dsh-toolsearch/
 | --- | --- | --- |
 | `ToolSearch` | `native` / `auto` (with `toolUpdate`) | Searches deferred tools via `select:`, `mcp__` prefix, `+required`, or keywords; returns `<functions>` schemas and unlocks them immediately for direct calls |
 | `LocalToolSearch` | `local` / `auto` (without `toolUpdate`) | Keeps `tools` frozen for KV prefix caching, expanding `<functions>` inline and deduplicating already-loaded tools |
-| `DeferredToolCall` | `local` | Executes `{name, input}` through DSH's native `ToolExecutionPipeline` (approvals, guards, schema validation) while rejecting resident tools |
+| `DeferredToolCall` | `local` | Executes `{name, input}` through DSH 0.3's execution pipeline (approvals, guards, schema validation) while rejecting resident tools |
 
 </details>

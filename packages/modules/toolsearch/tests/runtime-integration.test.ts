@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { Context } from '@deepseek-ai/cordis';
 import { createScope } from '@deepseek-ai/dsh-scope';
 import { SystemPrompt } from '@deepseek-ai/dsh-system-prompt';
-import { ToolsService, defineTool, projectToolSchema } from '@deepseek-ai/dsh-tools';
-import { ToolExecutionPipeline, executeToolBatch } from '@deepseek-ai/dsh-tools/pipeline';
+import { ToolsService, defineTool } from '@deepseek-ai/dsh-tools';
+import { NativeToolRegistry, ToolStep } from '@deepseek-ai/dsh-tools/pipeline';
 import { TypertRegistry } from '@deepseek-ai/dsh-typert-registry';
 import { TypertGatewayService } from '@deepseek-ai/dsh-api-gateway';
 import * as plugin from '../src/host/index.js';
@@ -21,11 +21,12 @@ interface TestHarness {
   dispose: () => Promise<void>;
   createAgent: (id: string, opts?: { provider?: string; model?: string; depth?: number; presetAllow?: string[] }) => any;
   runPreStep: (agent: any) => Promise<any>;
-  executeCalls: (agent: any, toolSet: any, calls: Array<{ id: string; name: string; arguments: string }>) => Promise<any>;
+  executeCalls: (agent: any, toolStep: any, calls: Array<{ id: string; name: string; arguments: string }>) => Promise<any>;
 }
 
 async function createRealDshHarness(
   modelCapabilities: Record<string, { toolUpdate?: 'addition-only' | 'in-history' }> = {},
+  optIn = true,
 ): Promise<TestHarness> {
   const ctx: any = new Context();
   new TypertRegistry(ctx);
@@ -39,15 +40,11 @@ async function createRealDshHarness(
   const systemPrompt = new SystemPrompt(ctx, {
     includeHarnessIdentity: true,
     includeRuntimeContext: true,
-    personaPrefix: '',
-    personaSuffix: '',
+    personaPrefix: { get: () => '' },
+    personaSuffix: { get: () => '' },
   });
   const tools = new ToolsService(ctx);
-  const pipeline = new ToolExecutionPipeline(ctx);
-  tools.setExecutor({
-    describe: (defs: any[]) => ({ schemas: defs.map((def) => projectToolSchema(def, false)) }),
-    execute: (input: any) => executeToolBatch(input, pipeline, () => 4),
-  } as any);
+  tools.setRoot(new NativeToolRegistry());
 
   ctx.provide('llm', {
     resolveModelInfo: async (provider: string, model: string) => {
@@ -99,6 +96,7 @@ async function createRealDshHarness(
 
   const fiber = ctx.plugin(plugin, { dataDir: ':memory:' });
   await fiber;
+  if (optIn) await ctx.get('dshToolsearch').updateSettings({ mode: 'auto' }, new AbortController().signal);
 
   const scopes: any[] = [];
   const createAgent = (
@@ -132,23 +130,23 @@ async function createRealDshHarness(
   const runPreStep = async (agent: any) => {
     const selection = agent.model.current();
     const signal = new AbortController().signal;
-    const toolSet = await tools.resolve({ agent, modelSelection: selection, signal } as any);
-    const assembly = await systemPrompt.assemble({ scope: agent, modelSelection: selection, toolSet } as any);
     const decision = await ctx.waterfall('agent/pre-step', { agent, messages: [], turn: 1, step: 1, signal, modelSelection: selection }, () =>
       Promise.resolve({ kind: 'enter', messages: [] }),
     );
-    return { toolSet, assembly, decision };
+    const toolStep = ToolStep.capture(tools, agent);
+    const assembly = await systemPrompt.assemble({ scope: agent, modelSelection: selection, toolStep } as any);
+    return { toolStep, assembly, decision };
   };
 
   const executeCalls = async (
     agent: any,
-    toolSet: any,
+    toolStep: any,
     calls: Array<{ id: string; name: string; arguments: string }>,
   ) => {
     return tools.execute({
       calls: calls.map((c) => ({ type: 'tool-call', ...c })),
       agent,
-      toolSet,
+      toolStep,
       signal: new AbortController().signal,
     } as any);
   };
@@ -184,6 +182,18 @@ afterEach(async () => {
 });
 
 describe('dsh-toolsearch real DSH runtime integration', () => {
+  test('preserves the native tool surface until explicitly enabled', async () => {
+    harness = await createRealDshHarness({}, false);
+    const step = await harness.runPreStep(harness.createAgent('agent-default'));
+    const names = step.assembly.tools.map((tool: any) => tool.name);
+    expect(names).toContain('mcp__github__create_issue');
+    expect(names).toContain('schedule_create');
+    for (const control of [TOOL_SEARCH_NAME, LOCAL_TOOL_SEARCH_NAME, DEFERRED_TOOL_CALL_NAME]) {
+      expect(names).not.toContain(control);
+    }
+    expect(step.decision.messages).toHaveLength(0);
+  });
+
   test('native mode hides deferred schemas at step 1, announces names once, and unlocks after ToolSearch', async () => {
     harness = await createRealDshHarness({
       'deepseek/deepseek-reasoner': { toolUpdate: 'addition-only' },
@@ -208,14 +218,14 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(notice.content[0].text).not.toContain('owner/repo');
 
     // Direct call to an unloaded deferred tool receives ZCode-style corrective guidance.
-    const earlyFail = await harness.executeCalls(agent, step1.toolSet, [
+    const earlyFail = await harness.executeCalls(agent, step1.toolStep, [
       { id: 'c0', name: 'mcp__github__create_issue', arguments: '{"repo":"a/b","title":"hi"}' },
     ]);
     expect(earlyFail.results[0].result.isError).toBe(true);
     expect(earlyFail.results[0].result.content[0].text).toContain('select:mcp__github__create_issue');
 
     // Model calls ToolSearch to fetch and unlock mcp__github__create_issue.
-    const searchBatch = await harness.executeCalls(agent, step1.toolSet, [
+    const searchBatch = await harness.executeCalls(agent, step1.toolStep, [
       { id: 'c1', name: TOOL_SEARCH_NAME, arguments: JSON.stringify({ query: 'select:mcp__github__create_issue', max_results: 5 }) },
     ]);
     expect(searchBatch.results[0].result.isError).toBe(false);
@@ -223,7 +233,6 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(searchText).toContain('<functions>');
     expect(searchText).toContain('"name":"mcp__github__create_issue"');
     expect(searchText).toContain('Loaded and unlocked: mcp__github__create_issue');
-    step1.toolSet.dispose();
 
     // Step 2: mcp__github__create_issue is now unlocked natively, and no duplicate announcement is emitted!
     const step2 = await harness.runPreStep(agent);
@@ -236,12 +245,11 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(step2.decision.messages).toHaveLength(0);
 
     // Model invokes mcp__github__create_issue directly!
-    const callBatch = await harness.executeCalls(agent, step2.toolSet, [
+    const callBatch = await harness.executeCalls(agent, step2.toolStep, [
       { id: 'c2', name: 'mcp__github__create_issue', arguments: JSON.stringify({ repo: 'DDNdles/dsh-toolsearch', title: 'Works' }) },
     ]);
     expect(callBatch.results[0].result.isError).toBe(false);
     expect(callBatch.results[0].result.content[0].text).toContain('DDNdles/dsh-toolsearch');
-    step2.toolSet.dispose();
   });
 
   test('local mode freezes tools array and executes deferred tools through real ToolExecutionPipeline', async () => {
@@ -250,6 +258,16 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     });
     const guardSpy = vi.fn(() => undefined);
     harness.tools.guard(guardSpy);
+    const nestedDefinitions: string[] = [];
+    harness.ctx.on('tools/pre-execute', async (exec: any, next: () => Promise<any>) => {
+      if (exec.parent) {
+        expect(exec.definition?.name).toBe(exec.name);
+        nestedDefinitions.push(exec.definition.name);
+      }
+      return next();
+    });
+    const nestedPostExecute = vi.fn(async (_exec: any, _result: any, next: () => Promise<any>) => next());
+    harness.ctx.on('tools/post-execute', nestedPostExecute);
 
     const agent = harness.createAgent('agent-local', { provider: 'openai', model: 'gpt-4o' });
     const step1 = await harness.runPreStep(agent);
@@ -261,7 +279,7 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     ]);
 
     // Search via LocalToolSearch
-    const searchBatch = await harness.executeCalls(agent, step1.toolSet, [
+    const searchBatch = await harness.executeCalls(agent, step1.toolStep, [
       { id: 'l1', name: LOCAL_TOOL_SEARCH_NAME, arguments: JSON.stringify({ query: 'cron schedule', max_results: 5 }) },
     ]);
     expect(searchBatch.results[0].result.isError).toBe(false);
@@ -269,12 +287,11 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(searchBatch.results[0].result.content[0].text).toContain('DeferredToolCall');
 
     // Repeated search deduplicates schema with already-loaded reminder
-    const repeatBatch = await harness.executeCalls(agent, step1.toolSet, [
+    const repeatBatch = await harness.executeCalls(agent, step1.toolStep, [
       { id: 'l2', name: LOCAL_TOOL_SEARCH_NAME, arguments: JSON.stringify({ query: 'select:schedule_create', max_results: 5 }) },
     ]);
     expect(repeatBatch.results[0].result.content[0].text).toContain('Tool definitions already available');
     expect(repeatBatch.results[0].result.content[0].text).not.toContain('<function>');
-    step1.toolSet.dispose();
 
     // Step 2: top-level tools remain 100% frozen (KV cache safe!)
     const step2 = await harness.runPreStep(agent);
@@ -286,14 +303,14 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     ]);
 
     // Calling resident tool via DeferredToolCall fails with ZCode direct-call guidance
-    const residentFail = await harness.executeCalls(agent, step2.toolSet, [
+    const residentFail = await harness.executeCalls(agent, step2.toolStep, [
       { id: 'l3', name: DEFERRED_TOOL_CALL_NAME, arguments: JSON.stringify({ name: 'read', input: { path: 'a.txt' } }) },
     ]);
     expect(residentFail.results[0].result.isError).toBe(true);
     expect(residentFail.results[0].result.content[0].text).toContain('Call read directly');
 
     // Calling deferred tool via DeferredToolCall runs real ToolExecutionPipeline & guards!
-    const execBatch = await harness.executeCalls(agent, step2.toolSet, [
+    const execBatch = await harness.executeCalls(agent, step2.toolStep, [
       {
         id: 'l4',
         name: DEFERRED_TOOL_CALL_NAME,
@@ -306,9 +323,11 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(execBatch.results[0].result.isError).toBe(false);
     expect(execBatch.results[0].result.content[0].text).toContain('daily check');
     expect(guardSpy).toHaveBeenCalled();
+    expect(nestedDefinitions).toContain('schedule_create');
+    expect(nestedPostExecute).toHaveBeenCalled();
 
     // Undiscovered tool with invalid args includes full input schema correction hint!
-    const invalidUndiscovered = await harness.executeCalls(agent, step2.toolSet, [
+    const invalidUndiscovered = await harness.executeCalls(agent, step2.toolStep, [
       {
         id: 'l5',
         name: DEFERRED_TOOL_CALL_NAME,
@@ -318,7 +337,6 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(invalidUndiscovered.results[0].result.isError).toBe(true);
     expect(invalidUndiscovered.results[0].result.content[0].text).toContain('select:mcp__github__create_issue');
     expect(invalidUndiscovered.results[0].result.content[0].text).toContain('"required":["repo","title"]');
-    step2.toolSet.dispose();
   });
 
   test('defer-all hides even core tools initially and unlocks them on demand', async () => {
@@ -331,14 +349,12 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     const step1 = await harness.runPreStep(agent);
     expect(step1.assembly.tools.map((t: any) => t.name)).toEqual([TOOL_SEARCH_NAME]);
 
-    await harness.executeCalls(agent, step1.toolSet, [
+    await harness.executeCalls(agent, step1.toolStep, [
       { id: 'd1', name: TOOL_SEARCH_NAME, arguments: JSON.stringify({ query: 'select:read', max_results: 5 }) },
     ]);
-    step1.toolSet.dispose();
 
     const step2 = await harness.runPreStep(agent);
     expect(step2.assembly.tools.map((t: any) => t.name).sort()).toEqual([TOOL_SEARCH_NAME, 'read']);
-    step2.toolSet.dispose();
   });
 
   test('never leaks tools restricted by another preset and auto-disables when 0 deferred tools exist', async () => {
@@ -350,7 +366,6 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     const step1 = await harness.runPreStep(agent);
     expect(step1.assembly.tools.map((t: any) => t.name)).toEqual(['read']);
     expect(step1.decision.messages).toHaveLength(0);
-    step1.toolSet.dispose();
   });
 
   test('hot-connecting and disconnecting an MCP tool updates restrictions and emits incremental notices', async () => {
@@ -361,7 +376,6 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
 
     const step1 = await harness.runPreStep(agent);
     expect(step1.decision.messages).toHaveLength(1);
-    step1.toolSet.dispose();
 
     // Hot-register a new MCP tool mid-session
     const disposeMcp = harness.tools.register(
@@ -381,7 +395,6 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(step2.assembly.tools.map((t: any) => t.name)).not.toContain('mcp__notion__search_pages');
     expect(step2.decision.messages).toHaveLength(1);
     expect(step2.decision.messages[0].content[0].text).toContain('mcp__notion__search_pages');
-    step2.toolSet.dispose();
 
     // Disconnect the MCP tool
     disposeMcp();
@@ -389,7 +402,6 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(step3.decision.messages).toHaveLength(1);
     expect(step3.decision.messages[0].content[0].text).toContain('their MCP server disconnected');
     expect(step3.decision.messages[0].content[0].text).toContain('mcp__notion__search_pages');
-    step3.toolSet.dispose();
   });
 
   test('subagent toggle, off mode, and plugin unload cleanly restore full tool visibility', async () => {
@@ -406,26 +418,22 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     expect(mainStep.assembly.tools.map((t: any) => t.name)).not.toContain('schedule_create');
     expect(subStep.assembly.tools.map((t: any) => t.name)).toContain('schedule_create');
     expect(subStep.assembly.tools.map((t: any) => t.name)).not.toContain(TOOL_SEARCH_NAME);
-    mainStep.toolSet.dispose();
-    subStep.toolSet.dispose();
 
     // Switching mode to off restores all tools immediately on existing agents.
     await harness.rpc.updateSettings({ mode: 'off' }, new AbortController().signal);
     const mainOff = await harness.runPreStep(main);
     expect(mainOff.assembly.tools.map((t: any) => t.name)).toContain('schedule_create');
     expect(mainOff.assembly.tools.map((t: any) => t.name)).not.toContain(TOOL_SEARCH_NAME);
-    mainOff.toolSet.dispose();
 
     // Re-enable and then dispose plugin -> restrictions must be fully released.
     await harness.rpc.updateSettings({ mode: 'native' }, new AbortController().signal);
     const mainAgain = await harness.runPreStep(main);
     expect(mainAgain.assembly.tools.map((t: any) => t.name)).not.toContain('schedule_create');
-    mainAgain.toolSet.dispose();
 
     const { tools } = harness;
     await harness.dispose();
     harness = undefined;
-    expect(tools.definitions(main).map((t: any) => t.name)).toContain('schedule_create');
+    expect(tools.getAll(main).map((t: any) => t.name)).toContain('schedule_create');
   });
 
   test('Desktop/Web preset-scoped built-in tools appear in Settings catalog and work across native/local modes', async () => {
@@ -441,15 +449,11 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
     const systemPrompt = new SystemPrompt(ctx, {
       includeHarnessIdentity: true,
       includeRuntimeContext: true,
-      personaPrefix: '',
-      personaSuffix: '',
+      personaPrefix: { get: () => '' },
+      personaSuffix: { get: () => '' },
     });
     const tools = new ToolsService(ctx);
-    const pipeline = new ToolExecutionPipeline(ctx);
-    tools.setExecutor({
-      describe: (defs: any[]) => ({ schemas: defs.map((def) => projectToolSchema(def, false)) }),
-      execute: (input: any) => executeToolBatch(input, pipeline, () => 4),
-    } as any);
+    tools.setRoot(new NativeToolRegistry());
     ctx.provide('llm', {
       resolveModelInfo: async () => ({}),
     });
@@ -519,23 +523,23 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
       agent.ctx = agentScope.ctx;
       agentPresetMap.set(agentScope.ctx, { key: presetKey });
       ctx.emit('agent/created', { agent });
+      ctx.emit('session/event', agent.session, {
+        type: 'agent-preset/selected',
+        data: { preset: 'standard' },
+      });
 
-      const toolSet = await tools.resolve({
-        agent,
-        modelSelection: { provider: 'openai', model: 'gpt-4o' },
-        signal: new AbortController().signal,
-      } as any);
+      const toolStep = ToolStep.capture(tools, agent);
       const assembly = await systemPrompt.assemble({
         scope: agent,
         modelSelection: { provider: 'openai', model: 'gpt-4o' },
-        toolSet,
+        toolStep,
       } as any);
       const visibleNames = assembly.tools.map((t: any) => t.name).sort();
       expect(visibleNames).toEqual([DEFERRED_TOOL_CALL_NAME, LOCAL_TOOL_SEARCH_NAME, 'pwsh', 'read']);
 
       const callRes = await tools.execute({
         agent,
-        toolSet,
+        toolStep,
         signal: new AbortController().signal,
         calls: [
           {
@@ -548,7 +552,6 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
       expect(callRes.results[0].result.isError).toBe(false);
       expect((callRes.results[0].result.content[0] as any).text).toContain('job_list');
 
-      toolSet.dispose();
       await agentScope.dispose();
     } finally {
       await fork.dispose();

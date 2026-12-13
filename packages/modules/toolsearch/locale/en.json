@@ -7,7 +7,7 @@
   "settings": {
     "nav": "Tool Search",
     "title": "Tool Search Settings",
-    "subtitle": "ZCode-style lazy tool discovery: expose deferred tool names only at startup and fetch full JSON schemas on demand via ToolSearch",
+    "subtitle": "Tool Search starts off. DSH controls on-demand MCP loading with toolLoading.",
     "saved": "Saved",
     "refresh": "Refresh",
     "loading": "Loading tool catalog…",

@@ -7,7 +7,7 @@
   "settings": {
     "nav": "Tool-Suche",
     "title": "Tool-Suche Einstellungen",
-    "subtitle": "Verzögertes Tool-Laden nach ZCode-Vorbild: nur Namen beim Start, vollständige Schemas bei Bedarf über ToolSearch",
+    "subtitle": "Die Werkzeugsuche ist zunächst deaktiviert. DSH steuert das Laden von MCP über toolLoading.",
     "saved": "Gespeichert",
     "refresh": "Aktualisieren",
     "loading": "Tool-Katalog wird geladen…",

@@ -7,7 +7,7 @@
 <p>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="src/core/search.ts"><img alt="ZCode Parity" src="https://img.shields.io/badge/search-ZCode_parity-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-toolsearch"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-toolsearch?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -46,12 +46,14 @@
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
+> **DSH 0.3** · 工具搜索默认关闭。MCP 按需加载由 DSH 的 toolLoading 控制。
+
 ## 核心架构
 
 | 层级 | 核心组件 | 职责说明 |
 | --- | --- | --- |
 | **检索引擎与分类** | `src/core/search.ts` + `classifier.ts` + `hints.ts` | 完整对齐 ZCode 检索文法（`select:A,B`、MCP 短名与前缀、`+必含词`、字面量正则保护与加权评分），内置 DSH 常用工具提示词与三种延迟策略（`core-resident` / `defer-all` / `mcp-and-extensions`） |
-| **双模暴露与缓存** | `src/host/service.ts` + `executor.ts` | `auto` 按宿主模型 `toolUpdate` 能力自动分流：**Native 模式**通过 `agent.ctx.tools.restrict()` 实时解锁并复用 DSH 原生 `tool-addition` / `defer_loading`；**Local 模式**冻结 `tools` 数组保 KV 缓存，经 `DeferredToolCall` + `ToolExecutionPipeline` 执行完整审批与守卫链 |
+| **双模暴露与缓存** | `src/host/service.ts` + `executor.ts` | `auto` 按宿主模型 `toolUpdate` 能力自动分流：**Native 模式**按 Agent 限制并在检索后恢复原生工具定义；**Local 模式**保持模型工具集稳定，经 `DeferredToolCall` 与 DSH 执行管线完成审批、守卫和参数校验 |
 | **增量通告与冷恢复** | `src/core/announcement.ts` + `src/host/recovery.ts` | 仅在目录首次出现或增删重连（MCP 断连/重连）时通过标准 `notice` 消息增量通告名称；重启与压缩后直接从标准会话事件无损恢复已发现集合与通告状态（Local 模式支持压缩后自动提升） |
 | **原生设置** | `src/client/settings.tsx` + `src/host/rpc.ts` | 挂载至原生「设置 → 工具搜索」，支持精简模式/策略切换、在线模拟模型检索、逐工具固定「常驻/延迟」覆盖 |
 
@@ -63,7 +65,7 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
 | Node.js | `>= 24.0.0` | 原生 ESM 运行时与打包构建 |
 | [`dsh-workflow`](https://github.com/DDNdles/dsh-workflow) · MCP 服务器（推荐搭配） | — | 安装的扩展工具与 MCP 服务器越多，首轮上下文 Token 节省越显著 |
 
@@ -92,7 +94,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-toolsearch-0.1.7.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-toolsearch-0.1.8.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -101,7 +103,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-toolsearch-0.1.7.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-toolsearch-0.1.8.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -154,6 +156,6 @@ dsh-toolsearch/
 | --- | --- | --- |
 | `ToolSearch` | `native` / `auto`（支持 `toolUpdate`） | 按 `select:<name>`、`mcp__` 前缀、`+required` 或关键词检索延迟工具，返回 `<functions>` Schema 并立即在当前会话解锁供下轮直接调用 |
 | `LocalToolSearch` | `local` / `auto`（无 `toolUpdate`） | 保持请求 `tools` 数组冻结保护 KV 缓存，按需在结果内展开 `<functions>` Schema 并自动去重已加载工具 |
-| `DeferredToolCall` | `local` | 接收 `{name, input}`，经 DSH 原生 `ToolExecutionPipeline`（含审批、守卫、超时与校验）执行已延迟工具，并拒绝转发常驻工具 |
+| `DeferredToolCall` | `local` | 接收 `{name, input}`，经 DSH 0.3 执行管线（含审批、守卫、超时与校验）执行已延迟工具，并拒绝转发常驻工具 |
 
 </details>

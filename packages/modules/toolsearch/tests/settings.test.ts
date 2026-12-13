@@ -50,6 +50,6 @@ describe('ToolSearchSettingsStore', () => {
     expect(() => store.update({ deferPolicy: 'bogus' as any })).toThrow(/Invalid deferPolicy/);
     expect(store.update({ maxResults: 999 }).maxResults).toBe(30);
     expect(store.update({ maxResults: -5 }).maxResults).toBe(1);
-    expect(normalizeToolSearchSettings({ mode: 'invalid', maxResults: 0 }).mode).toBe('auto');
+    expect(normalizeToolSearchSettings({ mode: 'invalid', maxResults: 0 }).mode).toBe('off');
   });
 });
