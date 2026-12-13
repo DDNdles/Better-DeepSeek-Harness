@@ -1,6 +1,6 @@
 {
   "name": "@ddnoodles/dsh-sidebar-chat",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "publishConfig": {
     "access": "public"
   },
@@ -27,10 +27,26 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node ./test.mjs"
+    "test": "node ./test.mjs",
+    "verify": "node --check index.js && node --check client.js && node test.mjs && npm pack --dry-run --ignore-scripts"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "node": ">=24.0.0",
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "~3.20.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "3.20.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dsh": {
     "bundle": {
@@ -44,6 +60,7 @@
         "@deepseek-ai/dsh-client-resources",
         "@deepseek-ai/dsh-client-ui-chat",
         "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-ui-sidebar-right",
         "@deepseek-ai/dsh-client-ui-workspace"
       ]
