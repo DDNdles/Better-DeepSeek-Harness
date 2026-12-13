@@ -1,18 +1,18 @@
 {
   "meta": {
-    "title": "Seitenfrage",
-    "description": "Erfordert dsh-sidebar-chat. Text markieren und Strg+E drücken, um eine native Seitenleisten-Unterhaltung mit Zitat-Chip und begrenztem lokalem Kontext zu öffnen",
+    "title": "Kurze Rückfrage",
+    "description": "Mit Strg+E öffnen Sie einen separaten Seitenchat mit der Auswahl und einem kurzen Auszug.",
     "detail": "docs/DETAIL.md"
   },
   "pill": {
     "quote": "Zitieren",
-    "sideQuestion": "Seitenfrage"
+    "sideQuestion": "Kurze Rückfrage"
   },
   "tab": {
-    "title": "Seitenfrage"
+    "title": "Kurze Rückfrage"
   },
   "shortcut": {
-    "label": "Seitenfrage öffnen",
+    "label": "Kurze Rückfrage",
     "noSession": "Keine aktive Unterhaltung verfügbar"
   }
 }

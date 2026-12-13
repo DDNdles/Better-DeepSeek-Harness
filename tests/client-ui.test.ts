@@ -10,34 +10,30 @@ import {
   type ClientContext,
   type WorkspacesServiceLike,
 } from '../src/client/index.js';
-import { SelectionPill } from '../src/client/SelectionPill.js';
+import { SideQuestionSelectionAction } from '../src/client/SelectionAction.js';
 
-describe('client/ui & native dsh-sidebar-chat integration', () => {
-  it('declares mandatory Cordis injection on dshSidebarChat, sessions, and conversation', () => {
-    expect(inject).toContain('dshSidebarChat');
+describe('client/ui & native right-sidebar integration', () => {
+  it('uses native selection actions and an independent right-sidebar tab', () => {
+    expect(inject).not.toContain('dshSidebarChat');
     expect(inject).toContain('sessions');
     expect(inject).toContain('conversation');
+    expect(inject).toContain('resources');
+    expect(inject).toContain('sidebarRightTabs');
   });
 
-  it('renders the floating Quote | Side Question selection pill with shortcut hints', () => {
+  it('renders Side Question as a secondary action without replacing native Quote', () => {
     const html = renderToStaticMarkup(
-      createElement(SelectionPill, {
+      createElement(SideQuestionSelectionAction, {
         sessionId: 'parent-1',
         dismiss: () => {},
         readText: () => 'React',
         clearSelection: () => {},
-        inputActions: { insertQuote: () => true },
         onSideQuestion: () => {},
-        t: (key) => (key === 'pill.quote' ? 'Quote' : 'Side Question'),
+        t: () => 'Side Question',
       }),
     );
 
-    expect(html).toContain('data-action="quote"');
-    expect(html).toContain('data-action="side-question"');
-    expect(html).toContain('Quote');
     expect(html).toContain('Side Question');
-    expect(html).toContain('Ctrl+L');
-    expect(html).toContain('Ctrl+E');
   });
 
   it('resolves parent workspaceId and builds CSS rules to hide active side-question rows', () => {
@@ -79,7 +75,7 @@ describe('client/ui & native dsh-sidebar-chat integration', () => {
       'side-1': { cwd: 'D:/workspace/demo', blank: false, running: false },
       'side-2': { cwd: 'D:/workspace/demo', blank: true, running: false },
     };
-    let pillInject: ((sessionId: string) => { onSideQuestion?: (id: string, q: string, ex?: string) => void }) | undefined;
+    let actionInject: ((sessionId: string) => { onSideQuestion?: (q: string, ex?: string) => void }) | undefined;
 
     const notifyRetain = (id: string) => {
       for (const fn of retainListeners.get(id) ?? []) fn();
@@ -174,23 +170,6 @@ describe('client/ui & native dsh-sidebar-chat integration', () => {
           },
         },
       },
-      dshSidebarChat: {
-        version: '0.1.3',
-        kind: 'dshSidebarChat',
-        protocol: 'sidebarchat',
-        openSession(options) {
-          sidebarOpens.push(options);
-          // Simulate dsh-sidebar-chat resource provider retaining the session in the sidebar
-          const cur = retainState.get(options.sessionId) ?? { referenceCount: 0, retainedBy: {} };
-          if (!cur.retainedBy.sidebarChat) {
-            cur.referenceCount += 1;
-            cur.retainedBy.sidebarChat = 1;
-            retainState.set(options.sessionId, cur);
-            notifyRetain(options.sessionId);
-          }
-          return `dsh-resource://sidebarchat/session/${options.sessionId}?interactive=1`;
-        },
-      },
       connection: {
         rpc: {
           call: vi.fn(async (_path, _method, input) => {
@@ -202,10 +181,23 @@ describe('client/ui & native dsh-sidebar-chat integration', () => {
       slots: {
         inject: (_name, register) => register(),
         register(def) {
-          if (def.name === 'conversation.chat.text-interaction' && def.key === 'quote') {
-            pillInject = def.inject as typeof pillInject;
+          if (def.name === 'conversation.chat.selection-actions' && def.id === 'side-question.selection') {
+            actionInject = def.inject as typeof actionInject;
           }
           return () => {};
+        },
+      },
+      resources: { register: () => () => {} },
+      sidebarRightTabs: { register: () => () => {} },
+      sidebarRight: {
+        openResource(address, options) {
+          sidebarOpens.push({ address, options });
+          const sessionId = decodeURIComponent(address.slice('dsh-resource://sidequestion/session/'.length));
+          const cur = retainState.get(sessionId) ?? { referenceCount: 0, retainedBy: {} };
+          cur.referenceCount += 1;
+          cur.retainedBy.sideQuestionTab = 1;
+          retainState.set(sessionId, cur);
+          notifyRetain(sessionId);
         },
       },
       effect(fn) {
@@ -226,30 +218,25 @@ describe('client/ui & native dsh-sidebar-chat integration', () => {
       },
     }));
     expect(PLUGIN_ID).toBe('dsh-side-question');
-    expect(pillInject).toBeDefined();
+    expect(actionInject).toBeDefined();
 
     // 1. First side-question click attaches to parent's workspaceId (never creating Ungrouped)
-    pillInject!('parent-1').onSideQuestion!('parent-1', 'first quote', 'first excerpt');
+    actionInject!('parent-1').onSideQuestion!('first quote', 'first excerpt');
     await new Promise((r) => setTimeout(r, 30));
 
     expect(createCalls).toEqual([{ workspaceId: 'ws-demo' }]);
     expect(sidebarOpens).toEqual([
-      {
-        sessionId: 'side-1',
-        title: 'Side Question',
-        interactive: true,
-        preferNewPane: false,
-      },
+      { address: 'dsh-resource://sidequestion/session/side-1', options: { kind: 'dshSideQuestion', preferNewPane: false } },
     ]);
     expect(insertedQuotes).toEqual([{ scope: { scopeSessionId: 'side-1' }, text: 'first quote' }]);
     expect(focusCalls.length).toBeGreaterThanOrEqual(1);
     expect(rpcCalls).toHaveLength(1);
     expect(retainState.get('side-1')?.retainedBy.sideQuestion).toBe(0);
-    expect(retainState.get('side-1')?.retainedBy.sidebarChat).toBe(1);
+    expect(retainState.get('side-1')?.retainedBy.sideQuestionTab).toBe(1);
     expect(archiveCalls).toHaveLength(0);
 
     // 2. Second click while sidebar tab is still open reuses side-1 and appends a second native quote chip
-    pillInject!('parent-1').onSideQuestion!('parent-1', 'second quote', 'second excerpt');
+    actionInject!('parent-1').onSideQuestion!('second quote', 'second excerpt');
     await new Promise((r) => setTimeout(r, 30));
 
     expect(createCalls).toHaveLength(1);
@@ -257,21 +244,21 @@ describe('client/ui & native dsh-sidebar-chat integration', () => {
     expect(insertedQuotes[1]).toEqual({ scope: { scopeSessionId: 'side-1' }, text: 'second quote' });
 
     // 3. Closing the non-blank sidebar tab triggers auto-archive with stopActivity: true
-    retainState.set('side-1', { referenceCount: 0, retainedBy: { sidebarChat: 0, sideQuestion: 0 } });
+    retainState.set('side-1', { referenceCount: 0, retainedBy: { sideQuestionTab: 0, sideQuestion: 0 } });
     notifyRetain('side-1');
     await new Promise((r) => setTimeout(r, 40));
 
     expect(archiveCalls).toEqual([{ id: 'side-1', options: { stopActivity: true } }]);
 
     // 4. Next click creates a fresh side-2 session; closing it while still blank skips archiveSession
-    pillInject!('parent-1').onSideQuestion!('parent-1', 'fresh quote', 'fresh excerpt');
+    actionInject!('parent-1').onSideQuestion!('fresh quote', 'fresh excerpt');
     await new Promise((r) => setTimeout(r, 30));
 
     expect(createCalls).toHaveLength(2);
-    expect(sidebarOpens.at(-1)).toMatchObject({ sessionId: 'side-2', interactive: true });
+    expect(sidebarOpens.at(-1)).toMatchObject({ address: 'dsh-resource://sidequestion/session/side-2' });
     expect(insertedQuotes.at(-1)).toEqual({ scope: { scopeSessionId: 'side-2' }, text: 'fresh quote' });
 
-    retainState.set('side-2', { referenceCount: 0, retainedBy: { sidebarChat: 0, sideQuestion: 0 } });
+    retainState.set('side-2', { referenceCount: 0, retainedBy: { sideQuestionTab: 0, sideQuestion: 0 } });
     notifyRetain('side-2');
     await new Promise((r) => setTimeout(r, 40));
 

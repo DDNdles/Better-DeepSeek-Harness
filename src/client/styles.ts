@@ -5,4 +5,6 @@ export const SIDE_QUESTION_CSS = [
   '.dsq-pill-btn:active{background:var(--dsw-alias-bg-active,rgba(0,0,0,.1));}',
   '.dsq-pill-kbd{font-size:11.5px;font-weight:400;color:var(--dsw-alias-label-tertiary,#71717a);}',
   '.dsq-pill-sep{width:1px;height:14px;margin:0 2px;background:var(--dsw-alias-border-l2,rgba(0,0,0,.1));flex:none;}',
+  '.dsq-selection-action{display:inline-flex;align-items:center;height:28px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--dsw-alias-label-primary,#18181b);font-family:inherit;font-size:12.5px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;}',
+  '.dsq-selection-action:hover{background:var(--dsw-alias-bg-hover,rgba(0,0,0,.06));}',
 ].join('\n');

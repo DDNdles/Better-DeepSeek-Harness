@@ -9,17 +9,16 @@ interface SystemPromptServiceLike {
     readonly name: string;
     readonly order: number;
     readonly interpolate?: boolean;
-    readonly text: (context: { agent?: { session?: { id?: string } } }) => string;
+    readonly text: (context: { session?: { id?: string } }) => string;
   }): () => void;
 }
 
 export const name = 'dsh-side-question';
 
 /**
- * Mandatory dependency on `dsh-sidebar-chat` (via `dshSidebarChatHost`), plus
  * `systemPrompt` for scoped bounded-context injection and `typertGateway` for RPC.
  */
-export const inject = ['dshSidebarChatHost', 'systemPrompt', 'typertGateway'] as const;
+export const inject = ['systemPrompt', 'typertGateway'] as const;
 
 export const Config = z.object({});
 
@@ -27,9 +26,7 @@ export function apply(ctx: Context): void {
   const service = new SideQuestionContextService(ctx);
   ctx.effect(() => () => service.dispose(), 'dsh-side-question: service');
 
-  const systemPrompt = (ctx as { get?(name: string): unknown }).get?.('systemPrompt') as
-    | SystemPromptServiceLike
-    | undefined;
+  const systemPrompt = (ctx as Context & { systemPrompt?: SystemPromptServiceLike }).systemPrompt;
   if (typeof systemPrompt?.section === 'function') {
     ctx.effect(
       () =>
@@ -37,7 +34,7 @@ export function apply(ctx: Context): void {
           name: 'dsh-side-question:context',
           order: 950,
           interpolate: false,
-          text: (assembleContext) => service.renderSystemSection(assembleContext.agent?.session?.id),
+          text: (assembleContext) => service.renderSystemSection(assembleContext.session?.id),
         }),
       'dsh-side-question: system prompt section',
     );
