@@ -1573,7 +1573,7 @@ var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primit
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.0-rc.3",
+  version: "0.5.0-rc.4",
   publishConfig: {
     access: "public"
   },
