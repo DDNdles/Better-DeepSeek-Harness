@@ -45,6 +45,15 @@
 
 > **设计边界与兼容性**：合集包严格遵循 DSH `dsh-client-modules` 单包客户端加载规范，将所有模块编译为单份 Host 入口与单份懒加载 Client 工厂（零 `.map` 文件与 `sourceMappingURL`）；各模块原有 `~/.dsh/dsh-*/` 持久化目录、RPC 命名空间与命令名保持完全向后兼容，从独立插件迁移零数据丢失。前端总控页严格复用官方 `@deepseek-ai/dsh-client-ui-primitives` 与 `--dsw-alias-*` 主题变量，自动适配浅色与深色模式。
 
+## DSH 版本通道
+
+| DSH 版本 | 整合包版本 | 安装 |
+| --- | --- | --- |
+| `0.3.0-rc.1` 及后续 `0.3.x` | `0.5.0-rc.2` 及 `next` | `dsh plugin --profile desktop add better-deepseek-harness@next` |
+| `0.2.x` | `0.4.10` 稳定版 | 从 [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases) 安装对应 `.tgz`，或使用 npm `latest` |
+
+每个独立插件仓库沿用相同约定：适配 DSH 0.3 的包发布到 npm `next` 与 GitHub Pre-release，原有适配 DSH 0.2.x 的稳定版与 Release 保留不动。
+
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
 ## 核心架构
@@ -91,12 +100,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.5.0-rc.1.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.5.0-rc.2.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.1.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.2.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -104,7 +113,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-r
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.0-rc.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.0-rc.2.tgz"
 ```
 
 安装重启后在 **设置 → 插件 → Better DeepSeek Harness** 详情页中即可逐个启停全部 21 个独立模块，不额外占用设置侧边栏。
@@ -118,7 +127,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-r
 | **模型与编排** | `model-hub`、`orchestrator`、`workflow`（独立懒加载块）、`autocompact`、`toolsearch` | 模型中心与 11 本地反代、双模型编排、多 Agent 动态工作流（按需加载 `dist/host/workflow.js` 与内置 skill）、自动压缩、工具按需检索 |
 | **对话与侧栏** | `sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate` | 右侧栏对话与划词侧问、轮次导航轨、追问建议、六种输出风格、`/grill-me` 访谈与内置 skill、文档框选批注 |
 | **工作区与会话** | `active-top`、`archive-manager`、`session-import`、`share` | 活跃会话置顶、归档浏览恢复、多端会话导入、按轮次导出分享 |
-| **配置与通知** | `notify`、`skill-manager`、`agent-md` | 桌面任务完成提醒、Skill 与 MCP 管理、`AGENTS.md` 原生编辑 |
+| **配置与通知** | `notify`、`skill-manager`、`agent-md` | 桌面任务提醒、工作区技能管理与市场、`AGENTS.md` 编辑 |
 | **统计与清理** | `usage`、`clean` | Token 用量与实时定价/TPS/TTFT 统计、磁盘占用分析与安全清理 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
@@ -128,7 +137,8 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-r
 为保证 21 个模块合包后依然稳定、可维护且易于排查问题，仓库内置四层工程保障：
 
 - **Cordis 子 Fiber 故障隔离**：每个模块在独立的 `ctx.plugin(...)` 子上下文中挂载并包裹异常捕获；单个模块抛出同步/异步错误只会在总控页标记为 `Error`，不会拖垮其余模块或宿主进程。
-- **DSH 0.3** · 模型页保留官方设置。轻量追问可独立使用。工具搜索默认关闭。旧版 DSH 0.2 请继续使用 0.4.x。
+- **设置页边界** · 插件详情页只负责模块启停；各模块原有设置仍留在 DSH「设置」页，模型中心保持原来的独立「设置 → 模型」页面。
+- **兼容版本** · `0.5.x` 适用于 DSH `0.3.0-rc.1`，`0.4.x` 适用于 DSH `0.2.x`。
 - **旧版独立插件自动避让**：启动时安全探测本机 Cordis Loader 是否已激活同名独立 `dsh-*` 插件；若存在冲突则自动跳过对应内置模块并在总控页顶部提示，避免重复注册导致命令、工具或 RPC 冲突。
 - **自动化上游同步、发版与客户端自动更新**：`.github/workflows/sync-upstream.yml` 每小时自动巡检全部 21 个独立上游仓库（也支持 `repository_dispatch`、手动 `workflow_dispatch` 或本地执行 `pnpm run sync:modules`）。检测到旧仓库有新提交后，自动通过 `git subtree pull` 增量合入并运行完整 `pnpm run verify`；全绿时自动递增 patch 版本、同步更新 Hero 图 / 预览图 / 多语言 README 版本号、推送 `main` 并通过 OIDC 直接发布至 npm 与 GitHub Release（含 `.tgz` 与 `SHA256SUMS.txt`），通过 npm 安装的 DSH 客户端会在后台自动静默检查更新；若发生合并冲突或门禁失败，则自动创建待审查 PR / Issue 提醒人工处理，绝不污染 `main`。
 - **自动化 CI / Release 流水线**：每次 Push / PR 触发 `.github/workflows/ci.yml`（Ubuntu + Node 24 + pnpm 缓存），自动执行构建、源码/测试类型检查、跨模块冲突门禁、Vitest 单元与真 Cordis/Typert 端到端测试、纯 JS 遗留测试及 `.tgz` 打包验证；手动推送 `v*` tag 仍可触发 `.github/workflows/release.yml`。

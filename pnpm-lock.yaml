@@ -174,7 +174,7 @@ importers:
       '@bdsh/shared':
         specifier: workspace:*
         version: link:../shared
-      '@deepseek-ai/dsh-client-ui-settings-models':
+      '@deepseek-ai/dsh-client-ui-settings':
         specifier: 0.3.0-rc.1
         version: 0.3.0-rc.1(@deepseek-ai/cordis@4.2.0)
 
@@ -240,8 +240,8 @@ packages:
     peerDependencies:
       '@deepseek-ai/cordis': ~4.2.0
 
-  '@deepseek-ai/dsh-client-ui-settings-models@0.3.0-rc.1':
-    resolution: {integrity: sha512-jRptoTtqf0nmGP+gJ/HolE8+axssx8brvIYCj9hs0wjRJ2zhR0CiBtNwRUcWdJB3eggJ54rqPhJ96ZqtDpcpAw==}
+  '@deepseek-ai/dsh-client-ui-settings@0.3.0-rc.1':
+    resolution: {integrity: sha512-LPVUyRVqYFweojAeJ18WDZnqsDZTFHiswfUSS6BPqzIG117odj6lRqSsW0wcuMoKi5VjQAgh3z1qE83eS33iFA==}
     peerDependencies:
       '@deepseek-ai/cordis': ~4.2.0
 
@@ -1244,7 +1244,7 @@ snapshots:
     dependencies:
       '@deepseek-ai/cordis': 4.2.0
 
-  '@deepseek-ai/dsh-client-ui-settings-models@0.3.0-rc.1(@deepseek-ai/cordis@4.2.0)':
+  '@deepseek-ai/dsh-client-ui-settings@0.3.0-rc.1(@deepseek-ai/cordis@4.2.0)':
     dependencies:
       '@deepseek-ai/cordis': 4.2.0
       '@deepseek-ai/schemastery': 3.20.0

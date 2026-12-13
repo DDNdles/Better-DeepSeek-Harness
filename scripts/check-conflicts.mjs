@@ -111,10 +111,15 @@ assert(sections.includes('dsh-workflow'), 'Missing Workflow section');
 assertUnique('settings.section ID', sections);
 const modelHubClient = read(path.join(modules, 'model-hub/src/client/index.tsx'));
 assert(
-  modelHubClient.includes("ctx.slots.inject(FOOTER_SLOT") && modelHubClient.includes("'settings.models.footer'"),
-  'Model Hub extensions must mount inside the official Models section',
+  modelHubClient.includes("ctx.slots.inject('settings.section'") && modelHubClient.includes("id: SECTION_ID"),
+  'Model Hub must preserve its original dedicated Models settings page',
 );
-assert(!sections.includes('models'), 'The native Models section must stay available');
+assert(sections.includes('models'), 'The original Model Hub settings section must stay available');
+const bundleClient = read(path.join(bundle, 'src/client/index.tsx'));
+assert(bundleClient.includes("ctx.slots.inject('plugins.row.config'"), 'Bundle settings pages must stay out of plugin-row pages');
+for (const id of ['model-hub', 'workflow', 'toolsearch', 'output-style', 'archive-manager', 'session-import', 'skill-manager']) {
+  assert(bundleClient.includes(`bdsh-${id}`), `Missing Plugins-page settings boundary for ${id}`);
+}
 assert(!sections.includes(pkg.name), 'Bundle must not register a Better DSH settings.section');
 assert.equal(pkg.name, 'better-deepseek-harness');
 assert.equal(pkg.version, manifest(root).version);
@@ -125,13 +130,13 @@ assert.equal(pkg.dsh.client.platform, 'web');
 assert.deepEqual([...pkg.dsh.client.inject].sort(), [...injections].sort(), 'Incorrect client injection union');
 assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'Runtime dependencies must be bundled');
 const patch = parse(read(path.join(bundle, pkg.dsh.bundle.patch)));
-assert(!patch.some((row) => row.id === 'ui-settings-models' && row.disabled === true), 'Do not disable the official Models page');
 const inserted = patch.flatMap((row) => (Array.isArray(row.insert) ? row.insert : []));
+assert(inserted.some((row) => row.id === 'ui-settings-models' && row.disabled === true), 'Keep the original Model Hub page as the Models settings entry');
 assert(
   inserted.some((row) => row.name === pkg.name && row.id === undefined),
   'Missing internal core bridge entry (without id) in cordis.patch.yml',
 );
-const visibleComponents = inserted.filter((row) => typeof row.id === 'string' && row.group !== true);
+const visibleComponents = inserted.filter((row) => typeof row.id === 'string' && row.group !== true && row.disabled !== true);
 assert.equal(visibleComponents.length, MODULE_CATALOG.length, 'Plugin Components UI must list exactly 21 modules');
 for (const { id } of MODULE_CATALOG) {
   const expectedName = `${pkg.name}/${id}`;

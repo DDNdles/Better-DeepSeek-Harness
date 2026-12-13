@@ -1,4 +1,7 @@
 - insert:
+    - id: ui-settings-models
+      disabled: true
+- insert:
     - name: better-deepseek-harness
     - id: bdsh-model-hub
       name: better-deepseek-harness/model-hub

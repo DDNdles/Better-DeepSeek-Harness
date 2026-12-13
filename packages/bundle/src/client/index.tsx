@@ -20,6 +20,15 @@ import { fetchControlStatus, type ControlStatusResponse } from './rpc.js';
 
 const NS = 'better-deepseek-harness';
 const PLUGIN_ID = 'better-deepseek-harness';
+const SETTINGS_ROW_IDS = [
+  'bdsh-model-hub',
+  'bdsh-workflow',
+  'bdsh-toolsearch',
+  'bdsh-output-style',
+  'bdsh-archive-manager',
+  'bdsh-session-import',
+  'bdsh-skill-manager',
+] as const;
 
 export const inject = ['connection', 'locale', 'slots'] as const;
 
@@ -60,6 +69,25 @@ export function apply(ctx: any): void {
     ctx.effect(() => ctx.locale.register(NS, dictionaries));
   }
   const t = typeof ctx?.locale?.bind === 'function' ? ctx.locale.bind(NS) : (k: string) => k;
+
+  if (typeof ctx?.slots?.inject === 'function') {
+    ctx.effect(() =>
+      ctx.slots.inject('plugins.row.config', () => {
+        const disposers = SETTINGS_ROW_IDS.map((rowId) =>
+          ctx.slots.register(
+            {
+              name: 'plugins.row.config',
+              key: `${PLUGIN_ID}#${rowId}`,
+              locale: NS,
+            },
+            ({ view }: { view: string }) =>
+              view === 'summary' ? null : <p>{t('pluginSettings.inSettings')}</p>,
+          ),
+        );
+        return () => disposers.forEach((dispose: () => void) => dispose());
+      }),
+    );
+  }
 
   if (typeof document !== 'undefined') {
     ctx.effect(() => {

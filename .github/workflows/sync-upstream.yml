@@ -152,9 +152,14 @@ jobs:
           set -euo pipefail
           SYNC_BRANCH="${{ steps.pull.outputs.branch }}"
           PACKAGE_VERSION="$(node -p "require('./packages/bundle/package.json').version")"
+          IS_PRERELEASE=false
+          NPM_TAG=latest
           if [[ "$PACKAGE_VERSION" == *-* ]]; then
-            SKIP_RELEASE=true
+            IS_PRERELEASE=true
+            NPM_TAG=next
           fi
+          echo "prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+          echo "npm_tag=$NPM_TAG" >> "$GITHUB_OUTPUT"
 
           if [ "$SKIP_RELEASE" != "true" ]; then
             NEW_VERSION=$(node scripts/bump-version.mjs patch --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).newVersion")
@@ -178,6 +183,8 @@ jobs:
           const body = [
             `Automated upstream sync release for **Better-DeepSeek-Harness v${process.env.NEW_VERSION}**.`,
             '',
+            'DSH 0.3 compatibility channel. Prereleases use the npm `next` tag; existing DSH 0.2.x stable releases remain available.',
+            '',
             summary.markdown,
           ].join('\n');
           fs.writeFileSync('.tmp-install/release-notes.md', `${body}\n`, 'utf8');
@@ -198,6 +205,7 @@ jobs:
           subject-path: .tmp-install/pack/*.tgz
 
       - name: Publish to npm
+        continue-on-error: true
         if: >-
           steps.promote.outputs.pushed_main == 'true' &&
           inputs.skip_release != true &&
@@ -211,7 +219,8 @@ jobs:
             echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping."
             exit 0
           fi
-          if npm publish .tmp-install/pack/*.tgz --access public --provenance; then
+          NPM_TAG="${{ steps.promote.outputs.npm_tag }}"
+          if npm publish .tmp-install/pack/*.tgz --tag "$NPM_TAG" --access public --provenance; then
             echo "Published ${PKG_NAME}@${PKG_VER} directly via OIDC Trusted Publishing."
             exit 0
           fi
@@ -219,7 +228,7 @@ jobs:
             NPMRC_TMP="$(mktemp)"
             trap 'rm -f "$NPMRC_TMP"' EXIT
             printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$NPMRC_TMP"
-            NPM_CONFIG_USERCONFIG="$NPMRC_TMP" npm stage publish .tmp-install/pack/*.tgz --access public --provenance
+            NPM_CONFIG_USERCONFIG="$NPMRC_TMP" npm stage publish .tmp-install/pack/*.tgz --tag "$NPM_TAG" --access public --provenance
           else
             echo "OIDC publish failed and NPM_TOKEN is not configured."
             exit 1
@@ -230,7 +239,12 @@ jobs:
           steps.promote.outputs.pushed_main == 'true' &&
           inputs.skip_release != true &&
           steps.promote.outputs.tag != ''
-        run: node scripts/publish-dist-branch.mjs --push
+        run: |
+          DIST_BRANCH=dist
+          if [[ "${{ steps.promote.outputs.prerelease }}" == "true" ]]; then
+            DIST_BRANCH=dist-next
+          fi
+          node scripts/publish-dist-branch.mjs --branch "$DIST_BRANCH" --push
 
       - name: Publish GitHub Release
         if: >-
@@ -240,7 +254,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.promote.outputs.tag }}
-          name: ${{ steps.promote.outputs.tag }}
+          name: ${{ steps.promote.outputs.tag }} · DSH 0.3.0-rc.1
+          prerelease: ${{ steps.promote.outputs.prerelease == 'true' }}
+          make_latest: false
           body_path: .tmp-install/release-notes.md
           files: |
             .tmp-install/pack/*.tgz

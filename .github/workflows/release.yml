@@ -81,6 +81,7 @@ jobs:
           subject-path: .tmp-install/pack/*.tgz
 
       - name: Publish to npm
+        continue-on-error: true
         env:
           NPM_STAGE_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -124,8 +125,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.bump.outputs.bumped == 'true' && steps.bump.outputs.tag || github.ref_name }}
+          name: ${{ steps.bump.outputs.bumped == 'true' && steps.bump.outputs.tag || github.ref_name }} · DSH 0.3
           prerelease: ${{ contains(steps.bump.outputs.tag || github.ref_name, '-') }}
+          make_latest: false
           generate_release_notes: true
+          body: |
+            DSH 0.3 compatibility channel. The prerelease is listed separately from DSH 0.2.x stable releases.
           files: |
             .tmp-install/pack/*.tgz
             .tmp-install/pack/SHA256SUMS.txt
