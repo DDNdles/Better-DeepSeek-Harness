@@ -112,9 +112,10 @@ describe('packed dsh-notify in a minimal dsh context', () => {
     const installed = JSON.parse(
       fs.readFileSync(path.join(extractDir, 'package', 'package.json'), 'utf8'),
     );
-    expect(installed.engines.dsh).toBe('>=0.2.2-rc.1 <0.3.0');
-    expect(installed.peerDependencies['@deepseek-ai/cordis']).toBe('>=4.1.0 <5.0.0');
-    expect(installed.peerDependencies['@deepseek-ai/schemastery']).toBe('>=3.19.0 <4.0.0');
+    expect(installed.engines.dsh).toBe('>=0.3.0-rc.1 <0.4.0');
+    expect(installed.peerDependencies['@deepseek-ai/cordis']).toBe('>=4.2.0 <5.0.0');
+    expect(installed.peerDependencies['@deepseek-ai/dsh-session-store']).toBe('>=0.3.0-rc.1 <0.4.0');
+    expect(installed.peerDependencies['@deepseek-ai/schemastery']).toBe('>=3.20.0 <4.0.0');
   });
 
   test('ships only a host module and cannot register a client settings section', () => {
