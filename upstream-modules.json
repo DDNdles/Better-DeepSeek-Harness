@@ -22,8 +22,8 @@
       "repo": "DDNdles/dsh-workflow",
       "branch": "main",
       "prefix": "packages/modules/workflow",
-      "commit": "f4c22ead4f952d23970337c11ba626c0734906c2",
-      "syncedAt": "2026-12-13T12:54:42.494Z"
+      "commit": "b26d8c33443d55d2e1da5111babd3490da141310",
+      "syncedAt": "2026-12-13T22:50:57.904Z"
     },
     {
       "id": "autocompact",
@@ -38,8 +38,8 @@
       "repo": "DDNdles/dsh-toolsearch",
       "branch": "main",
       "prefix": "packages/modules/toolsearch",
-      "commit": "fe4978b864d9f00ea214b495f73710a26de61bbf",
-      "syncedAt": "2026-12-13T12:55:01.298Z"
+      "commit": "ad76ec16c02a42e99e9bec4d3d22b962af6fc37d",
+      "syncedAt": "2026-12-13T22:50:58.395Z"
     },
     {
       "id": "sidebar-chat",
@@ -54,8 +54,8 @@
       "repo": "DDNdles/dsh-side-question",
       "branch": "main",
       "prefix": "packages/modules/side-question",
-      "commit": "6ac22405feaabd7529102ee5f632ed4418f68d05",
-      "syncedAt": "2026-12-13T12:55:23.394Z"
+      "commit": "b1ce70c1668d70b0e1211e9c0decb20cac13bc2a",
+      "syncedAt": "2026-12-13T22:50:58.947Z"
     },
     {
       "id": "turn-rail",
@@ -134,8 +134,8 @@
       "repo": "DDNdles/dsh-skill-manager",
       "branch": "main",
       "prefix": "packages/modules/skill-manager",
-      "commit": "e4276e7349e3ff44a03fb70fa2f734af9265d21e",
-      "syncedAt": "2026-12-13T12:56:39.362Z"
+      "commit": "76ca441a4a8114892dc69d6e0e76c383b07c09fa",
+      "syncedAt": "2026-12-13T22:50:59.517Z"
     },
     {
       "id": "agent-md",
