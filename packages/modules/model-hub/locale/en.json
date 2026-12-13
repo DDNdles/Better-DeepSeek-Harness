@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Model Hub",
-    "description": "Redesigned DeepSeek Harness Models settings with curated official providers, compact searchable model rows, one-click thinking/multimodal auto-config, and 11 built-in Magpie local reverse proxies",
+    "description": "Extends the native DeepSeek Harness 0.3 Models page with 11 Magpie reverse proxies and a custom compatible-provider form, without replacing the native provider editor",
     "detail": "docs/DETAIL.md"
   },
   "settings": {

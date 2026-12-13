@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/types.ts"><img alt="11 Reverse Proxies" src="https://img.shields.io/badge/proxies-11_Magpie_adapters-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-model-hub"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-model-hub?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -36,13 +36,13 @@
 </p>
 </div>
 
-**Centro rediseñado de configuración de modelos e importador de 11 proxys inversos para DeepSeek Harness (DSH).** Proveedores principales seleccionados, lista compacta con búsqueda, autoconfiguración en un clic de razonamiento y multimodalidad, y 11 proxys de Magpie en el orden de `dsh-session-import`.
+**Extensión nativa de la página Modelos de DSH 0.3 con 11 proxys de Magpie.** Conserva intactos la página y el editor de proveedores oficiales, y añade el centro de proxys y un formulario de proveedores compatibles en `settings.models.footer`.
 
 <p align="center">
   <img alt="Model Hub UI preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-> **Design scope & attribution**: Reversible replacement via `cordis.patch.yml` (preserving `settings.models.provider-card` and `settings.models.footer` child slots); uninstalling restores the stock page immediately. Local credential imports copy read-only into `~/.dsh/dsh-model-hub/auth.json` (`0600`) without touching Magpie or CLI files. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
+> **Design scope & attribution**: The plugin leaves the native Models page and provider editor intact, adding an ordered extension in the official `settings.models.footer` list slot. Local credential imports copy read-only into `~/.dsh/dsh-model-hub/auth.json` without touching Magpie or CLI files. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
@@ -53,7 +53,7 @@
 | **Auto-Config & Protocol Support** | `src/core/auto-config.ts` + `types.ts` | 11 reverse-proxy definitions in `dsh-session-import` order, and automatic thinking/vision/capacity/compat inference across DeepSeek, GPT-5/6, Codex, Claude 4, Gemini 2.5/3, Qwen, GLM, MiniMax, and Kimi |
 | **Dual Reverse-Proxy Runtime** | `src/host/opencode-runtime.ts` + `native-proxies.ts` | Pure Node.js 24 runtime hosting all 6 zero-dep `@magpie-community/opencode-*-auth` packages plus native OAuth PKCE / device-code proxy handlers for Codex, Claude Code, and Kimi Code |
 | **Embedded Loopback Gateway** | `src/host/gateway.ts` + `auth-store.ts` | Local `127.0.0.1` streaming reverse-proxy gateway (`3497` with automatic fallback), `/v1/models` discovery, and read-only local credential detection/import from Magpie and local CLIs |
-| **Refactored Native UI** | `src/client/ModelsHubSection.tsx` + `ProxyHubPanel.tsx` + `ModelRowCompact.tsx` | Built on `@deepseek-ai/dsh-client-ui-primitives` with `Configured / Local Proxies (11) / Add Provider` tabs, compact searchable rows, one-click vision chips, and quick thinking-effort presets |
+| **Native Models Extension** | Official `settings.models.footer` + `src/client/ModelsHubSection.tsx` | Keeps native provider management intact and adds `Local Proxies (11) / Add Provider` panels |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -63,7 +63,7 @@
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Compatible with CLI, Web, and Desktop clients |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Compatible with CLI, Web, and Desktop clients |
 | Node.js | `>= 24.0.0` | Native ESM runtime and build toolchain |
 | Magpie / Local CLIs (optional) | — | Existing Magpie, Codex, Claude Code, or Kimi logins can be imported read-only in one click; standalone sign-in also works without Magpie |
 
@@ -90,7 +90,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-model-hub-0.1.17.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-model-hub-0.1.18.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -99,7 +99,7 @@ node scripts/verify-profile.mjs --profile web
 Choose the `.tgz` in **Settings → Plugins → Install from file**, or install via the bundled CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-model-hub-0.1.17.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-model-hub-0.1.18.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

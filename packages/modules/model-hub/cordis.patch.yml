@@ -1,5 +1,3 @@
-- id: ui-settings-models
-  disabled: true
 - insert:
     - id: dsh-model-hub
       name: '@ddnoodles/dsh-model-hub'
