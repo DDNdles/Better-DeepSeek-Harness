@@ -498,6 +498,7 @@ describe('dsh-toolsearch real DSH runtime integration', () => {
 
     try {
       const rpc = ctx.get('dshToolsearch');
+      await rpc.updateSettings({ mode: 'auto' }, new AbortController().signal);
       const catalog = await rpc.catalog({}, new AbortController().signal);
       const residentNames = catalog.tools.filter((t: any) => !t.deferred).map((t: any) => t.name);
       const deferredNames = catalog.tools.filter((t: any) => t.deferred).map((t: any) => t.name);
