@@ -7,7 +7,7 @@
 <p>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/host/skill-manager.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="src/core/policy.ts"><img alt="Per-Workspace Skills" src="https://img.shields.io/badge/skills-per--workspace-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-skill-manager?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -46,13 +46,15 @@
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
+> **DSH 0.3** · 在「连接器」里编辑托管服务器。这里可查看工具、测试连接和重连。
+
 ## 核心架构
 
 | 层级 | 核心组件 | 职责说明 |
 | --- | --- | --- |
 | **策略与解析引擎** | `src/core/policy.ts` + `frontmatter.ts` + `mcp-validate.ts` | 跨平台规范路径与 `fs:<baseDir>:<name>` 技能键、工作区精确/祖先前缀覆盖解析、`SKILL.md` 前置 YAML 校验与诊断、MCP 命名/敏感头脱敏（保留 `${credential:...}`）、故障分类与 `mcpServers` JSON 导入 |
 | **技能宿主治理** | `src/host/skill-manager.ts` + `store.ts` | 通过 `ctx.effect` 无损包覆 `ctx.skills.snapshot`/`list`/`get` 并注册空同步 Provider 触发 `control.invalidate()`；扫描全局与项目 `.dsh/skills` / `.agents/skills` 及内置预设技能；内置 `lstat` 软链/Junction 保护卸载与原子状态落盘 |
-| **MCP 桥接与探活** | `src/host/mcp-manager.ts` + `mcp-probe.ts` | 统一纳管 `mcp-manager` 托管服务器与 `cordis.patch.yml` 独立 `@deepseek-ai/dsh-mcp-client` 条目（如 Magpie）；三级探活链（`mcpManager.probe` → `dsh-mcp-client` → 原生 JSON-RPC 2.0 HTTP JSON/SSE + Stdio 分页 `tools/list`） |
+| **MCP 桥接与探活** | `src/host/mcp-manager.ts` + `mcp-probe.ts` | 通过 DSH 0.3 `tools.getAll()` 汇总已注册工具，纳管 `mcp-manager` 托管服务器与 `cordis.patch.yml` 独立 `@deepseek-ai/dsh-mcp-client` 条目（如 Magpie），并保留单一 MCP server owner；三级探活链（`mcpManager.probe` → `dsh-mcp-client` → 原生 JSON-RPC 2.0 HTTP JSON/SSE + Stdio 分页 `tools/list`） |
 | **原生设置页** | `src/client/SkillsSettingsPage.tsx` + `McpSettingsPage.tsx` | 在设置页提供「技能」（内置「已安装」与「技能市场」视图切换）与「MCP 服务器」两个页面，通过 `dshSkillManager` Typert RPC 与宿主通信 |
 
 <img alt="02" src=".github/assets/route-02.svg" width="100%" />
@@ -63,7 +65,7 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
 | Node.js | `>= 24.0.0` | 原生 ESM 运行时与构建打包 |
 | [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)（推荐搭配） | — | 管理 MCP 与按需延迟加载 MCP 工具完美互补 |
 
@@ -79,7 +81,7 @@ dsh plugin --profile web add @ddnoodles/dsh-skill-manager
 dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
 ```
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 下载最新 `ddnoodles-dsh-skill-manager-0.3.4.tgz`，或从源码自行构建打包：
+可直接从 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 下载 `ddnoodles-dsh-skill-manager-0.3.5.tgz`，或从源码自行构建打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -92,7 +94,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.5.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -101,7 +103,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-skill-manager-0.3.5.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

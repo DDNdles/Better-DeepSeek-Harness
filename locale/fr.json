@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Gestionnaire Skills & MCP",
-    "description": "Ajoute deux pages dédiées dans les paramètres DeepSeek Harness (Skills et Serveurs MCP) : gestion par espace de travail, désinstallation sûre et test de connectivité MCP",
+    "description": "Skills · Diagnostic MCP. Modifiez les serveurs gérés dans Connecteurs. Ici, vous pouvez consulter les outils, tester la connexion et vous reconnecter.",
     "detail": "docs/DETAIL.md"
   },
   "settings": {
     "skillsNav": "Skills",
-    "mcpNav": "Serveurs MCP"
+    "mcpNav": "Diagnostic MCP"
   },
   "common": {
     "refresh": "Actualiser",
@@ -152,8 +152,8 @@
     "pageSummary": "Page {page} sur {totalPages} · {total} skills"
   },
   "mcp": {
-    "title": "Serveurs MCP",
-    "subtitle": "Gérez les serveurs MCP managés et de profil, importez du JSON, basculez ou désinstallez et testez la connectivité réelle",
+    "title": "Diagnostic MCP",
+    "subtitle": "Modifiez les serveurs gérés dans Connecteurs. Ici, vous pouvez consulter les outils, tester la connexion et vous reconnecter.",
     "searchPlaceholder": "Filtrer par nom, endpoint ou outil…",
     "loading": "Chargement des serveurs MCP…",
     "empty": "Aucun serveur MCP configuré ou correspondant.",

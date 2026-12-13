@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/skill-manager.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/core/policy.ts"><img alt="Per-Workspace Skills" src="https://img.shields.io/badge/skills-per--workspace-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-skill-manager?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -46,6 +46,8 @@ Ein **Skills- und MCP-Server-Verwaltungsplugin** für **DeepSeek Harness (DSH)**
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
+> **DSH 0.3** · Verwaltete Server bearbeiten Sie unter Konnektoren. Hier können Sie Werkzeuge prüfen und Verbindungen testen oder wiederherstellen.
+
 ## Kernarchitektur
 
 | Ebene | Kernmodule | Aufgaben |
@@ -69,7 +71,7 @@ dsh plugin --profile web add @ddnoodles/dsh-skill-manager
 dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
 ```
 
-Laden Sie `ddnoodles-dsh-skill-manager-0.3.4.tgz` aus [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) oder bauen Sie das Paket selbst:
+Laden Sie `ddnoodles-dsh-skill-manager-0.3.5.tgz` aus [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) oder bauen Sie das Paket selbst:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-skill-manager.git
@@ -77,7 +79,7 @@ cd dsh-skill-manager
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-skill-manager-0.3.5.tgz
 ```
 
 In der Desktop-App wählen Sie die `.tgz`-Datei unter **Einstellungen → Plugins → Aus Datei installieren** oder nutzen die mitgelieferte CLI für `--profile desktop`.

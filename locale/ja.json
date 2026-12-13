@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "スキル＆MCP マネージャー",
-    "description": "DeepSeek Harness の設定に「スキル」と「MCP サーバー」の 2 ページを追加。ワークスペース別のスキル ON/OFF、安全なアンインストール、MCP のリアルタイム疎通確認に対応",
+    "description": "スキル · MCP 診断. 管理対象のサーバーは「コネクタ」で編集します。ここではツールの確認、接続テストと再接続ができます。",
     "detail": "docs/DETAIL.md"
   },
   "settings": {
     "skillsNav": "スキル",
-    "mcpNav": "MCP サーバー"
+    "mcpNav": "MCP 診断"
   },
   "common": {
     "refresh": "更新",
@@ -152,8 +152,8 @@
     "pageSummary": "{page} / {totalPages} ページ · 全 {total} 件"
   },
   "mcp": {
-    "title": "MCP サーバー管理",
-    "subtitle": "マネージドおよび Profile の MCP サーバーを管理し、追加・編集・JSON インポート・プロトコル疎通テストを実行します",
+    "title": "MCP 診断",
+    "subtitle": "管理対象のサーバーは「コネクタ」で編集します。ここではツールの確認、接続テストと再接続ができます。",
     "searchPlaceholder": "サーバー名・エンドポイント・ツール名で検索…",
     "loading": "MCP サーバーを読み込み中…",
     "empty": "該当する MCP サーバーがありません。",

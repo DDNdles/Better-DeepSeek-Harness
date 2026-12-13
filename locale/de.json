@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Skills & MCP Manager",
-    "description": "Fügt zwei Einstellungsseiten (Skills & MCP-Server) in DeepSeek Harness hinzu: globale und arbeitsbereichsspezifische Skill-Steuerung, sichere Deinstallation und MCP-Verbindungstests",
+    "description": "Skills · MCP-Diagnose. Verwaltete Server bearbeiten Sie unter Konnektoren. Hier können Sie Werkzeuge prüfen und Verbindungen testen oder wiederherstellen.",
     "detail": "docs/DETAIL.md"
   },
   "settings": {
     "skillsNav": "Skills",
-    "mcpNav": "MCP-Server"
+    "mcpNav": "MCP-Diagnose"
   },
   "common": {
     "refresh": "Aktualisieren",
@@ -152,8 +152,8 @@
     "pageSummary": "Seite {page} von {totalPages} · {total} Skills"
   },
   "mcp": {
-    "title": "MCP-Server",
-    "subtitle": "Verwaltete und Profil-MCP-Server konfigurieren, JSON importieren, umschalten und Protokoll-Konnektivität live testen",
+    "title": "MCP-Diagnose",
+    "subtitle": "Verwaltete Server bearbeiten Sie unter Konnektoren. Hier können Sie Werkzeuge prüfen und Verbindungen testen oder wiederherstellen.",
     "searchPlaceholder": "Nach Servername, Endpunkt oder Tool filtern…",
     "loading": "MCP-Server werden geladen…",
     "empty": "Keine MCP-Server konfiguriert oder passend zum Filter.",

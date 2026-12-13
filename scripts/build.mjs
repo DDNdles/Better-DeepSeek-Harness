@@ -36,7 +36,7 @@ await build({
   target: 'node24',
   format: 'esm',
   bundle: true,
-  packages: 'external',
+  external: ['@deepseek-ai/*'],
   sourcemap: false,
 });
 
