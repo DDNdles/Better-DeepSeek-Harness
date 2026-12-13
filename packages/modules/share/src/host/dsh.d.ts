@@ -1,3 +1,4 @@
+import type { SessionStore } from '@deepseek-ai/dsh-session';
 import type {
   FileAttachmentRefLike,
   ImageAttachmentRefLike,
@@ -20,7 +21,7 @@ export interface HostConnectionService {
 
 export interface HostSessionHandle {
   readonly header: SessionHeaderData;
-  read(fromSeq?: number, toSeq?: number, options?: { signal?: AbortSignal }): Promise<{
+  read(offset?: number, length?: number, options?: { signal?: AbortSignal }): Promise<{
     readonly events: readonly SessionEventRecord[];
   }>;
   append(events: readonly SessionEventRecord[]): Promise<void>;
@@ -47,14 +48,7 @@ export interface HostSessionQueryEngine {
   }>;
 }
 
-export interface HostLiveSession {
-  flush?(signal?: AbortSignal): Promise<void>;
-}
-
-export interface HostSessionStore {
-  get?(id: string): HostLiveSession | undefined;
-  readonly messageProjections?: readonly unknown[];
-}
+export type HostSessionStore = Pick<SessionStore, 'get' | 'flush' | 'messageProjections'>;
 
 export interface HostAttachmentStore {
   readImage(ref: ImageAttachmentRefLike, signal?: AbortSignal): Promise<{
@@ -83,8 +77,4 @@ export interface HostWorkspace {
 export interface HostWorkspaceRegistry {
   get(id: string): HostWorkspace | undefined;
   list?(): readonly HostWorkspace[];
-}
-
-export interface HostSessionProjectionCache {
-  coldSnapshot(header: SessionHeaderData, offset: number, events: readonly SessionEventRecord[]): void;
 }

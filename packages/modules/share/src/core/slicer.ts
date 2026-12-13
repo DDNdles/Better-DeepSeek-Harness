@@ -108,7 +108,7 @@ function rewriteTurnNumberInData(event: SessionEventRecord, newTurn: number): un
 
 /**
  * Slice a DSH session log by 1-based turn selection and/or apply a custom title,
- * preserving every DSH `Session.create()` invariant:
+ * preserving the invariants checked by DSH's `validateSessionLog()`:
  * - Contiguous `seq` starting from `0`
  * - Valid `surfaceOp` (`append` and `replace` ranges) and `sourceEventSeqs`
  * - Protected system prompt at surface node 0

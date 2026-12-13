@@ -1,3 +1,4 @@
+import { SessionId } from '@deepseek-ai/dsh-session';
 import { Zip, ZipDeflate } from 'fflate';
 import {
   collectEventsAttachmentRefs,
@@ -65,9 +66,11 @@ export async function flushLiveSession(
   signal?: AbortSignal,
 ): Promise<void> {
   signal?.throwIfAborted();
-  const live = sessions?.get?.(sessionId);
-  if (!live || typeof live.flush !== 'function') return;
-  await live.flush(signal);
+  if (!sessions) return;
+  const live = sessions.get(SessionId(sessionId));
+  if (!live) return;
+  await sessions.flush(live);
+  signal?.throwIfAborted();
 }
 
 /** Read one session's complete logical header + events through persistence. */

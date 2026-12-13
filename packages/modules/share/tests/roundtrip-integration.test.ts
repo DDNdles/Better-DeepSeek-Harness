@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import type { Session } from '@deepseek-ai/dsh-session';
 import { afterEach, describe, expect, it } from 'vitest';
 import { packShareArchiveSync, unpackShareArchive } from '../src/core/archive.js';
 import { extractLatestTitle, serializeSessionJsonl, SESSION_LOG_FILENAME } from '../src/core/jsonl.js';
@@ -11,6 +12,7 @@ import type {
   HostSessionHandle,
   HostSessionPersistence,
   HostSessionQueryEngine,
+  HostSessionStore,
   HostWorkspace,
 } from '../src/host/dsh.d.ts';
 import { handleExportRoute, inspectStoredSession } from '../src/host/exporter.js';
@@ -27,7 +29,6 @@ function createMemoryHost() {
   const storedSessions = new Map<string, { header: SessionHeaderData; events: SessionEventRecord[] }>();
   const storedImages = new Map<string, { ref: ImageAttachmentRefLike; data: Uint8Array }>();
   const storedFiles = new Map<string, { name: string; data: Uint8Array }>();
-  const projectionSnapshots: Array<{ id: string; count: number }> = [];
 
   const persistence: HostSessionPersistence = {
     async open(id) {
@@ -89,6 +90,11 @@ function createMemoryHost() {
       storedImages.set(id, { ref, data: new Uint8Array(input.data) });
       return ref;
     },
+    async *readFileStream(ref) {
+      const found = storedFiles.get(ref.attachmentId);
+      if (!found) throw new Error(`missing file ${ref.attachmentId}`);
+      yield found.data;
+    },
     async saveFile(input) {
       const id = shaId(input.data);
       const name = input.name ?? 'file';
@@ -119,15 +125,9 @@ function createMemoryHost() {
     storedSessions,
     storedImages,
     storedFiles,
-    projectionSnapshots,
     persistence,
     attachments,
     sessionQuery,
-    projectionCache: {
-      coldSnapshot(header: SessionHeaderData, _offset: number, events: readonly SessionEventRecord[]) {
-        projectionSnapshots.push({ id: header.id, count: events.length });
-      },
-    },
   };
 }
 
@@ -143,6 +143,8 @@ describe('end-to-end selective export -> native import roundtrip', () => {
     const sourceHost = createMemoryHost();
     const imgA = await sourceHost.attachments.saveImage({ data: PNG_A, mediaType: 'image/png', name: 'turn1.png' });
     const imgB = await sourceHost.attachments.saveImage({ data: PNG_B, mediaType: 'image/png', name: 'turn2.png' });
+    const fileBytes = new TextEncoder().encode('Turn two notes');
+    const fileB = await sourceHost.attachments.saveFile!({ data: fileBytes, name: 'notes.txt' });
 
     const rootId = 'session-source-root';
     const sub1Id = 'session-sub-turn1-aaaa';
@@ -196,7 +198,11 @@ describe('end-to-end selective export -> native import roundtrip', () => {
           id: 'u2',
           role: 'user',
           source: { kind: 'user' },
-          content: [{ type: 'text', text: 'Turn two screenshot review' }, { type: 'image', attachment: imgB }],
+          content: [
+            { type: 'text', text: 'Turn two screenshot review' },
+            { type: 'image', attachment: imgB },
+            { type: 'file', attachment: fileB },
+          ],
         },
       },
       {
@@ -273,23 +279,37 @@ describe('end-to-end selective export -> native import roundtrip', () => {
     );
     expect(headRes.status).toBe(200);
 
+    const liveSession = { id: rootId } as Session;
+    const flushed: Session[] = [];
+    const sessions: HostSessionStore = {
+      get: (id) => id === rootId ? liveSession : undefined,
+      async flush(session) {
+        flushed.push(session);
+        return true;
+      },
+      messageProjections: [],
+    };
     const getRes = await handleExportRoute(
       {
         sessionPersistence: sourceHost.persistence,
         sessionQuery: sourceHost.sessionQuery,
         attachments: sourceHost.attachments,
-        sessions: undefined,
+        sessions,
       },
       new Request(exportUrl, { method: 'GET' }),
       DEFAULT_SHARE_SETTINGS,
     );
     expect(getRes.status).toBe(200);
+    expect(flushed).toEqual([liveSession]);
     const zipBytes = new Uint8Array(await getRes.arrayBuffer());
 
     // Verify exported ZIP contains ONLY imgB & sub2Id (not imgA or sub1Id!)
     const unpackedExport = unpackShareArchive(zipBytes);
     expect(unpackedExport.media).toHaveLength(1);
     expect(unpackedExport.media[0]!.parsed.attachmentId).toBe(imgB.attachmentId);
+    expect(unpackedExport.files).toHaveLength(1);
+    expect(unpackedExport.files[0]!.parsed.name).toBe('notes.txt');
+    expect(unpackedExport.files[0]!.data).toEqual(fileBytes);
     expect(unpackedExport.subagents).toHaveLength(1);
     expect(unpackedExport.subagents[0]!.log.header.id).toBe(sub2Id);
     expect(extractLatestTitle(unpackedExport.root.events)).toBe('精选两轮对话');
@@ -313,14 +333,13 @@ describe('end-to-end selective export -> native import roundtrip', () => {
       resolveWorkspace: (id) => (id === targetWorkspace.id ? targetWorkspace : undefined),
       createDeps: () => ({
         persistence: targetHost.persistence,
-        projectionCache: targetHost.projectionCache,
         attachments: targetHost.attachments,
         workspaceRegistered: (id) => id === targetWorkspace.id,
       }),
     });
 
     const uploadRes = await route(
-      new Request(`http://localhost/api/dsh-share/import?workspaceId=${targetWorkspace.id}`, {
+      new Request(`http://localhost/api/dsh-share/import?workspaceId=${targetWorkspace.id}&turns=1`, {
         method: 'POST',
         headers: { 'content-type': 'application/octet-stream' },
         body: zipBytes,
@@ -336,14 +355,16 @@ describe('end-to-end selective export -> native import roundtrip', () => {
 
     const imported = outcomeLine.outcome.value;
     expect(imported.title).toBe('精选两轮对话');
-    expect(imported.turnCount).toBe(2);
+    expect(imported.turnCount).toBe(1);
     expect(imported.subagentCount).toBe(1);
     expect(imported.importedImages).toBe(1);
+    expect(imported.importedFiles).toBe(1);
+    expect(targetHost.storedFiles.get(fileB.attachmentId)?.data).toEqual(fileBytes);
+    expect(imported.warnings).toEqual([]);
 
     // Only root session is attached to the sidebar workspace; subagent is linked via parentSession!
     expect(attachedIds).toEqual([imported.sessionId]);
     expect(targetHost.storedSessions.size).toBe(2);
-    expect(targetHost.projectionSnapshots).toHaveLength(2);
 
     const storedRoot = targetHost.storedSessions.get(imported.sessionId)!;
     expect(storedRoot.header.cwd).toBe(targetDir);
@@ -356,6 +377,7 @@ describe('end-to-end selective export -> native import roundtrip', () => {
     const assistantText = JSON.stringify(storedRoot.events);
     expect(assistantText).toContain(storedSub!.header.id);
     expect(assistantText).not.toContain(sub2Id);
+    expect(assistantText).not.toContain('Turn three wrap-up');
   });
 
   it('imports a ZIP directly via importSessionArchive with an import-time title override', async () => {
@@ -388,7 +410,6 @@ describe('end-to-end selective export -> native import roundtrip', () => {
     const res = await importSessionArchive(
       {
         persistence: targetHost.persistence,
-        projectionCache: targetHost.projectionCache,
         attachments: targetHost.attachments,
         workspaceRegistered: () => true,
       },
