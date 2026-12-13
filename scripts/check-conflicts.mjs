@@ -116,10 +116,9 @@ assert(
 );
 assert(sections.includes('models'), 'The original Model Hub settings section must stay available');
 const bundleClient = read(path.join(bundle, 'src/client/index.tsx'));
-assert(bundleClient.includes("ctx.slots.inject('plugins.row.config'"), 'Bundle settings pages must stay out of plugin-row pages');
-for (const id of ['model-hub', 'workflow', 'toolsearch', 'output-style', 'archive-manager', 'session-import', 'skill-manager']) {
-  assert(bundleClient.includes(`bdsh-${id}`), `Missing Plugins-page settings boundary for ${id}`);
-}
+assert(!bundleClient.includes("'plugins.row.config'"), 'Bundle must not register plugins.row.config settings rows on the Plugins page');
+assert(!bundleClient.includes("'plugins.bundle.config'"), 'Bundle must not register plugins.bundle.config on the Plugins page');
+assert(bundleClient.includes('resolveRootContext'), 'Bundle must mount client modules on root context so Settings sections stay out of Plugin Detail');
 assert(!sections.includes(pkg.name), 'Bundle must not register a Better DSH settings.section');
 assert.equal(pkg.name, 'better-deepseek-harness');
 assert.equal(pkg.version, manifest(root).version);

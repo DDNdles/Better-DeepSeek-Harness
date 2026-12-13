@@ -20,15 +20,14 @@ import { fetchControlStatus, type ControlStatusResponse } from './rpc.js';
 
 const NS = 'better-deepseek-harness';
 const PLUGIN_ID = 'better-deepseek-harness';
-const SETTINGS_ROW_IDS = [
-  'bdsh-model-hub',
-  'bdsh-workflow',
-  'bdsh-toolsearch',
-  'bdsh-output-style',
-  'bdsh-archive-manager',
-  'bdsh-session-import',
-  'bdsh-skill-manager',
-] as const;
+
+function resolveRootContext(ctx: any): any {
+  let fiber = ctx?.fiber;
+  while (fiber?.parent?.fiber && fiber.parent.fiber !== fiber) {
+    fiber = fiber.parent.fiber;
+  }
+  return typeof fiber?.ctx?.plugin === 'function' ? fiber.ctx : ctx;
+}
 
 export const inject = ['connection', 'locale', 'slots'] as const;
 
@@ -70,25 +69,6 @@ export function apply(ctx: any): void {
   }
   const t = typeof ctx?.locale?.bind === 'function' ? ctx.locale.bind(NS) : (k: string) => k;
 
-  if (typeof ctx?.slots?.inject === 'function') {
-    ctx.effect(() =>
-      ctx.slots.inject('plugins.row.config', () => {
-        const disposers = SETTINGS_ROW_IDS.map((rowId) =>
-          ctx.slots.register(
-            {
-              name: 'plugins.row.config',
-              key: `${PLUGIN_ID}#${rowId}`,
-              locale: NS,
-            },
-            ({ view }: { view: string }) =>
-              view === 'summary' ? null : <p>{t('pluginSettings.inSettings')}</p>,
-          ),
-        );
-        return () => disposers.forEach((dispose: () => void) => dispose());
-      }),
-    );
-  }
-
   if (typeof document !== 'undefined') {
     ctx.effect(() => {
       const style = document.createElement('style');
@@ -122,11 +102,14 @@ export function apply(ctx: any): void {
       }
     }
 
-    // Mount enabled modules in dependency order
+    // Mount enabled modules on the root client context (still explicitly disposed by
+    // this plugin's lifecycle effect) so DSH 0.3's Plugin Detail page does not mirror
+    // our dedicated Settings sidebar sections into the bundle's description/component view.
+    const moduleMountCtx = resolveRootContext(ctx);
     for (const reg of WIRED_CLIENT_MODULES) {
       if (!activeIds.has(reg.id)) continue;
       if (clientHandles.has(reg.id)) continue;
-      const handle = mountIsolatedSubPlugin(ctx, reg.id, reg.plugin, {}, () => {});
+      const handle = mountIsolatedSubPlugin(moduleMountCtx, reg.id, reg.plugin, {}, () => {});
       clientHandles.set(reg.id, handle);
     }
   };

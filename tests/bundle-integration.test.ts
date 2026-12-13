@@ -177,13 +177,23 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
 
   it('skips standalone plugins and isolates a failed command registration from sibling RPCs', () =>
     withHost(async (ctx, home) => {
-      ctx.reflect.provide('loader' as never, { entries: [{ id: 'dsh-model-hub' }] } as never);
+      ctx.reflect.provide(
+        'loader' as never,
+        {
+          entries: [
+            { id: 'dsh-model-hub', options: { id: 'dsh-model-hub', name: 'dsh-model-hub' } },
+            // Orphan patch override (no package name) must NOT be treated as a legacy conflict
+            { id: 'dsh-workflow', options: { id: 'dsh-workflow' }, disabled: false },
+          ],
+        } as never,
+      );
       await ctx.plugin({ name: 'dsh-notify', apply() {} });
       const { control, call } = await startHost(ctx, home, true);
       const status = await control('status');
       expect([...status.legacyConflicts].sort()).toEqual(['dsh-model-hub', 'dsh-notify']);
       expect(status.modules.filter((item) => item.status === 'conflict').map((item) => item.id))
         .toEqual(['model-hub', 'notify']);
+      expect(status.modules.find((item) => item.id === 'workflow')?.status).toBe('active');
       expect(ctx.get('dshModelHub' as never)).toBeUndefined();
       expect(status.modules.find((item) => item.id === 'grill-me')).toMatchObject({
         status: 'error', message: 'command registration failed',
@@ -257,7 +267,15 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
     const injectedSlots: string[] = [];
     const registeredSlots: Array<{ name: string; id?: string; key?: string }> = [];
     const mounted: string[] = [];
+    const rootMounted: string[] = [];
+    const rootCtx = {
+      plugin: (plugin: { name: string }) => rootMounted.push(plugin.name),
+    };
+    const rootFiber: any = { ctx: rootCtx };
+    rootFiber.parent = { fiber: rootFiber };
+    const childFiber = { parent: { fiber: rootFiber } };
     client.apply({
+      fiber: childFiber,
       locale: { register },
       slots: {
         inject: (name: string, fn: () => unknown) => {
@@ -280,17 +298,16 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       plugin: (plugin: { name: string }) => mounted.push(plugin.name),
     });
     await new Promise(setImmediate);
-    expect(injectedSlots).toEqual(['plugins.row.config', 'shell.overlay']);
+    expect(injectedSlots).toEqual(['shell.overlay']);
     expect(registeredSlots).toEqual([
-      ...['bdsh-model-hub', 'bdsh-workflow', 'bdsh-toolsearch', 'bdsh-output-style', 'bdsh-archive-manager', 'bdsh-session-import', 'bdsh-skill-manager']
-        .map((rowId) => ({ name: 'plugins.row.config', key: `better-deepseek-harness#${rowId}` })),
       { name: 'shell.overlay', id: 'better-deepseek-harness-feedback' },
     ]);
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);
-    expect(mounted).toHaveLength(19);
-    expect(mounted).toContain('bdsh:workflow');
-    expect(mounted).toEqual(ACTIVE_MODULES.filter(({ hasClient }) => hasClient).map(({ id }) => `bdsh:${id}`));
-    expect(mounted).toContain('bdsh:side-question');
+    expect(mounted).toEqual([]);
+    expect(rootMounted).toHaveLength(19);
+    expect(rootMounted).toContain('bdsh:workflow');
+    expect(rootMounted).toEqual(ACTIVE_MODULES.filter(({ hasClient }) => hasClient).map(({ id }) => `bdsh:${id}`));
+    expect(rootMounted).toContain('bdsh:side-question');
   });
 });

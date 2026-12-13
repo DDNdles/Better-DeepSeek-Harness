@@ -64,10 +64,16 @@ export function detectLegacyPluginConflicts(
       if (!entry || entry.disabled) continue;
       const pkgName =
         typeof entry.options?.name === 'string'
-          ? entry.options.name
+          ? entry.options.name.trim()
           : typeof entry.name === 'string'
-            ? entry.name
+            ? entry.name.trim()
             : '';
+      // Orphan patch overrides in cordis.patch.yml (e.g. `- id: dsh-workflow / disabled: false`)
+      // carry no package `name` and are not active standalone plugins.
+      if (!pkgName) continue;
+      if (pkgName === 'better-deepseek-harness' || pkgName.startsWith('better-deepseek-harness/')) {
+        continue;
+      }
       const rowId =
         typeof entry.options?.id === 'string'
           ? entry.options.id
