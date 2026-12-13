@@ -14,7 +14,7 @@ export function StylePicker({ value, onChange, t }: StylePickerProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const lensRef = useRef<HTMLSpanElement>(null);
   const mapRef = useRef<SVGFEImageElement>(null);
-  const motion = useRef<Animation>();
+  const motion = useRef<Animation | undefined>(undefined);
 
   useLayoutEffect(() => {
     return () => motion.current?.cancel();
