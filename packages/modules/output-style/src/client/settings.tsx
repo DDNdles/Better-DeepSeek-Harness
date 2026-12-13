@@ -18,7 +18,7 @@ export function OutputStyleSettingsSection({ ctx, t }: { ctx: any; t: Translator
   const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
   const [loaded, setLoaded] = useState(false);
   const appendixId = useId();
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const committed = useRef(DEFAULT_SETTINGS);
   const saves = useRef(Promise.resolve());
   const revision = useRef(0);
