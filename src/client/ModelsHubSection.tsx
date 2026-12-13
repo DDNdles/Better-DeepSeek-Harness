@@ -125,7 +125,6 @@ function normalizeModelsArray(raw: unknown): ModelDraft[] {
 }
 
 export interface ModelsHubSectionProps {
-  readonly embedded?: boolean;
   readonly ctx?: any;
   readonly t?: (key: string) => string;
   readonly renderSlot?: (
@@ -135,12 +134,12 @@ export interface ModelsHubSectionProps {
   ) => React.ReactNode;
 }
 
-export function ModelsHubSection({ ctx, t: translate, renderSlot, embedded = false }: ModelsHubSectionProps) {
+export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSectionProps) {
   const t = translate ?? ((k: string) => k);
   const topTabsId = useId();
   const providerSubTabId = useId();
 
-  const [tab, setTab] = useState<ActiveTab>(embedded ? 'proxies' : 'configured');
+  const [tab, setTab] = useState<ActiveTab>('configured');
   const [loading, setLoading] = useState(true);
   const [writable, setWritable] = useState(true);
   const [rows, setRows] = useState<DirectoryRow[]>([]);
@@ -804,7 +803,7 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot, embedded = fal
       setCustomBaseURL('');
       setCustomApiKey('');
       showToast(t('messages.addedProvider').replace('{name}', String(profile.displayName)));
-      if (!embedded) setTab('configured');
+      setTab('configured');
       await loadSnapshot();
     } catch (err) {
       if (newlyCreatedCredential && ctx.remote.credentials?.unset) {
@@ -913,10 +912,10 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot, embedded = fal
             setTab(next);
           }}
           options={[
-            ...(!embedded ? [{
+            {
               value: 'configured',
               label: `${t('tabs.configured')} (${configuredRows.length})`,
-            } as const] : []),
+            },
             {
               value: 'proxies',
               label: `${t('tabs.proxies')} (${PROXY_PROVIDER_IDS.length})`,

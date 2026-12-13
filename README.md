@@ -36,13 +36,13 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的模型管理插件。保留 DSH 0.3 原生「设置 → 模型」页面与供应商编辑器，并在官方 `settings.models.footer` 扩展区提供 **11 个 Magpie 同款本地反代**和自定义兼容供应商入口。插件 UI 复用官方 `@deepseek-ai/dsh-client-ui-primitives`，支持多账号保存切换、凭证导入与模型同步。
+面向 **DeepSeek Harness (DSH)** 的模型管理插件。提供原来的独立「设置 → 模型」页面：精选常用供应商、紧凑模型列表、思考与多模态配置，并内置 **11 个 Magpie 同款本地反代**。支持多账号保存切换、凭证导入与模型同步。
 
 <p align="center">
   <img alt="模型中心与反代导入界面预览" src="docs/preview.zh.svg" width="100%" />
 </p>
 
-> **设计边界与致谢**：插件不替换 DSH 原生模型设置页，只向官方 `settings.models.footer` 列表槽添加反代与自定义供应商面板；原生供应商卡片、编辑器及其 `provider-card` 扩展保持不变。本机凭证导入以只读方式拷贝至 `~/.dsh/dsh-model-hub/auth.json`，绝不修改 Magpie 或各 CLI 原文件。内置网关使用安装级随机 token；社区反代适配包与归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
+> **设计边界与致谢**：模型配置保留在插件原有的独立设置页，不复制到 DSH「插件」页；本机凭证以只读方式导入至 `~/.dsh/dsh-model-hub/auth.json`，绝不修改 Magpie 或 CLI 原文件。内置网关使用安装级随机 token；社区反代适配包与归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
@@ -53,7 +53,7 @@
 | **智能能力引擎与协议适配** | `src/core/auto-config.ts` + `types.ts` | 优先使用实时目录提供的思考档位、输入类型和容量；资料不全时再用本机目录和内置规则补全 |
 | **双栈反代运行时** | `src/host/opencode-runtime.ts` + `native-proxies.ts` | 纯 Node.js 24 运行时直接驱动 6 个 `@magpie-community/opencode-*-auth` 零依赖插件（覆盖 ZCode、Qoder、Qoder CN、WorkBuddy、WorkBuddy AI、Cursor、OpenCode、Kiro），并原生实现 Codex、Claude Code、Kimi Code 的 OAuth PKCE / 设备码登录、令牌自动续期与请求代理 |
 | **嵌入式本地网关与凭证库** | `src/host/gateway.ts` + `auth-store.ts` | 仅监听 `127.0.0.1` 的轻量流式反代网关（默认 `3497`，冲突自动回退），原生支持 SSE 流透传与 `/v1/models` 发现；自动只读扫描 Magpie / Codex / Claude Code / Kimi CLI 登录态，一键导入至插件独立凭证库 |
-| **原生模型页扩展** | DSH `settings.models.footer` + `src/client/ModelsHubSection.tsx` | 不覆盖原生模型管理；在官方页面底部提供「本地反代 / 添加供应商」面板，复用官方 UI primitives |
+| **独立模型设置页** | `src/client/ModelsHubSection.tsx` | 恢复原有的已配置、模型管理、本地反代与添加供应商页面布局 |
 
 <img alt="02" src=".github/assets/route-02.svg" width="100%" />
 
@@ -69,17 +69,17 @@
 
 ### 安装插件
 
-已发布至 npm（[`@ddnoodles/dsh-model-hub`](https://www.npmjs.com/package/@ddnoodles/dsh-model-hub)），推荐直接一键安装：
+DSH 0.3 兼容版发布至 npm `next` 标签。DSH 0.2.x 用户继续从 [Releases](https://github.com/DDNdles/dsh-model-hub/releases) 安装对应稳定版。
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-model-hub
+dsh plugin --profile web add @ddnoodles/dsh-model-hub@next
 
 # Desktop 客户端（退出 Desktop 后执行）
-dsh plugin --profile desktop add @ddnoodles/dsh-model-hub
+dsh plugin --profile desktop add @ddnoodles/dsh-model-hub@next
 ```
 
-可从 [Releases](https://github.com/DDNdles/dsh-model-hub/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.18`。
+可从 [Releases](https://github.com/DDNdles/dsh-model-hub/releases) 下载 `.tgz` 安装包。下方命令从源码构建并安装 `0.1.19`。
 
 ```bash
 git clone https://github.com/DDNdles/dsh-model-hub.git
@@ -92,7 +92,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-model-hub-0.1.18.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-model-hub-0.1.19.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -101,18 +101,17 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-model-hub-0.1.18.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-model-hub-0.1.19.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
-安装后打开 **设置 → 模型**；原生供应商管理仍由 DSH 提供，页面底部可打开本地反代和自定义供应商面板：
+安装后打开原有的 **设置 → 模型** 页面：
 
 > 从 `0.1.6` 或更早版本升级到 `0.1.7` 或更高版本后，本地反代 URL 增加了安装级安全 token。请在「本地反代」页对已同步的路由重新点击一次「同步模型」，以更新旧的 `baseURL`。
 
-1. 在 DSH 原生供应商卡片中管理模型和连接设置；插件不替换原生模型编辑器。
-2. 在页面底部的 **本地反代** 面板中添加、切换或移除账号；切换后，新请求使用所选账号，既有模型路由保持不变。
-3. 点击 **同步模型** 读取当前账号目录；若上游目录不可用，备用建议会注明来源且不会默认选中。
-4. 在页面底部的 **添加供应商** 面板中创建自定义兼容接口，并选择对应协议。
+1. 在 **已配置** 页管理供应商模型与思考/多模态能力。
+2. 在 **本地反代** 页添加、切换或移除账号，并同步模型目录。
+3. 在 **添加供应商** 页创建自定义兼容接口。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
@@ -121,8 +120,8 @@ node scripts/verify-profile.mjs --profile desktop
 | 原有痛点 / 能力 | 位置 | 解决方式与特性说明 |
 | --- | --- | --- |
 | **自定义兼容接口** | 设置 → 模型 → 添加供应商 | 设置路由 ID、显示名称、协议、Base URL 与 API Key |
-| **原生供应商与模型管理** | DSH 设置 → 模型 | 保留官方模型、连接配置及供应商编辑流程，不覆盖原生页面 |
-| **11 路 Magpie 本地反代** | 设置 → 模型 → 页面底部 | 多账号登录管理、只读导入本地凭证、同步模型与自定义兼容供应商 |
+| **供应商与模型管理** | 设置 → 模型 → 已配置 | 紧凑可搜索模型列表、思考强度与多模态配置 |
+| **11 路 Magpie 本地反代** | 设置 → 模型 → 本地反代 | 多账号登录、只读导入凭证与同步模型 |
 | **11 路 Magpie 同款反代** | 设置 → 模型 → 本地反代 | 严格按 `dsh-session-import` 顺序排列并复用同款官方 SVG 品牌图标，支持自动探测导入 Magpie / CLI 凭证、OAuth PKCE / 设备码 / API Key 登录与本地回环网关流式代理 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
