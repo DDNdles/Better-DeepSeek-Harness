@@ -1022,7 +1022,7 @@ window.__ModuleLoader__.load({
       };
 
       if (typeof ctx.inject === 'function') {
-        ctx.inject(['uiSession'], attachSessionStatus);
+        ctx.inject(['uiSession.sessionStatus'], attachSessionStatus);
         ctx.inject(['remoteAccess'], attachRemoteAccess);
       } else {
         if (getOptionalService(ctx, 'uiSession')) attachSessionStatus(ctx);
