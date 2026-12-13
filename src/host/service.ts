@@ -1,4 +1,7 @@
 import { createUserMessage } from '@deepseek-ai/dsh-llm';
+import { scopeChainOf } from '@deepseek-ai/dsh-scope';
+import { RUN_CODE_NAME, type ToolDefinition, type ToolExecution } from '@deepseek-ai/dsh-tools';
+import type { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline';
 
 declare module '@deepseek-ai/dsh-llm' {
   interface MessageSourceMap {
@@ -65,10 +68,8 @@ interface ManagedAgentState {
   readonly agent: any;
   readonly isSubagent: boolean;
   resolvedMode: ResolvedToolSearchMode;
-  modelKey: string;
-  knownDefs: Map<string, any>;
+  availableDefs: Map<string, ToolDefinition>;
   ourDenied: Set<string>;
-  externallyDenied: Set<string>;
   restrictDisposer: (() => void) | undefined;
   discoveredInSurface: Set<string>;
   preCompactDiscovered: Set<string>;
@@ -112,14 +113,6 @@ export interface SearchExecutionResult {
   readonly already_loaded: string[];
   readonly total_deferred_tools: number;
   readonly renderedText: string;
-}
-
-function setsEqual(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
-  if (a.size !== b.size) return false;
-  for (const item of a) {
-    if (!b.has(item)) return false;
-  }
-  return true;
 }
 
 function isAgentSubagent(agent: any): boolean {
@@ -169,6 +162,7 @@ export class ToolSearchService {
   constructor(
     private readonly ctx: any,
     homeDir: string,
+    private readonly controlRegistry: AgentToolRegistry,
   ) {
     this.settingsStore = new ToolSearchSettingsStore(homeDir);
   }
@@ -195,19 +189,14 @@ export class ToolSearchService {
     }
   }
 
-  private getScopeDefinitions(scope: unknown): Map<string, any> {
-    const map = new Map<string, any>();
+  private getScopeDefinitions(scope?: object): Map<string, ToolDefinition> {
     try {
-      const defs = typeof this.ctx?.tools?.definitions === 'function' ? this.ctx.tools.definitions(scope) : [];
-      if (Array.isArray(defs)) {
-        for (const def of defs) {
-          if (def && typeof def.name === 'string') map.set(def.name, def);
-        }
-      }
-    } catch {
-      // Tools service may be unavailable during teardown.
+      const definitions: readonly ToolDefinition[] = this.ctx.tools.getAll(scope);
+      return new Map(definitions.map((definition) => [definition.name, definition]));
+    } catch (error) {
+      if ((error as { code?: string })?.code !== 'TOOL_REGISTRY_UNAVAILABLE') throw error;
+      return new Map();
     }
-    return map;
   }
 
   /** Read every global registered tool definition from DSH ToolsService. */
@@ -215,113 +204,37 @@ export class ToolSearchService {
     return this.getScopeDefinitions(undefined);
   }
 
-  private getAgentPresetScopeKey(agent: any): unknown {
-    const agentPresets = this.getAgentPresetsService();
-    if (!agentPresets || typeof agentPresets.generationFor !== 'function') return undefined;
-    try {
-      const gen = (agent?.ctx ? agentPresets.generationFor(agent.ctx) : undefined) ?? agentPresets.generationFor(agent);
-      return gen?.key;
-    } catch {
-      return undefined;
+  private getInheritedDefinitions(agent: object): Map<string, ToolDefinition> {
+    const definitions = this.getGlobalDefinitions();
+    for (const scope of scopeChainOf(agent).slice(1).reverse()) {
+      for (const [name, definition] of this.getScopeDefinitions(scope)) definitions.set(name, definition);
     }
-  }
-
-  /**
-   * Read every inherited (global + enclosing agent-preset) tool definition available to `agent`
-   * before our own `agent.ctx.tools.restrict({ deny })` filter is applied.
-   */
-  private getAgentInheritedDefinitions(
-    agent: any,
-    agentView: { visible: Map<string, any>; restrictableNames: Set<string> },
-    knownDefs?: Map<string, any>,
-  ): Map<string, any> {
-    const map = this.getGlobalDefinitions();
-    const presetKey = this.getAgentPresetScopeKey(agent);
-    if (presetKey !== undefined) {
-      for (const [name, def] of this.getScopeDefinitions(presetKey)) {
-        map.set(name, def);
-      }
-    }
-    for (const [name, def] of agentView.visible.entries()) {
-      if (agentView.restrictableNames.has(name)) {
-        map.set(name, def);
-      }
-    }
-    if (knownDefs) {
-      for (const [name, def] of map.entries()) {
-        if (agentView.restrictableNames.has(name)) knownDefs.set(name, def);
-      }
-      for (const name of [...knownDefs.keys()]) {
-        if (!agentView.restrictableNames.has(name)) {
-          knownDefs.delete(name);
-        } else if (!map.has(name)) {
-          map.set(name, knownDefs.get(name));
-        }
-      }
-    }
-    return map;
+    return definitions;
   }
 
   /**
    * Read the combined catalog across the global root scope and mounted agent presets
    * (in DSH Desktop/Web, built-in core tools like read/write/edit/pwsh live inside agent presets).
    */
-  private getCatalogDefinitions(extraScopeKeys: readonly unknown[] = []): Map<string, any> {
+  private getCatalogDefinitions(extraScopeKeys: readonly object[] = []): Map<string, ToolDefinition> {
     const map = this.getGlobalDefinitions();
 
-    const mergeScope = (scopeKey: unknown) => {
+    const mergeScope = (scopeKey: object | undefined) => {
       if (scopeKey === undefined || scopeKey === null) return;
       for (const [name, def] of this.getScopeDefinitions(scopeKey)) {
         map.set(name, def);
       }
     };
 
-    const agentPresets = this.getAgentPresetsService();
-    if (agentPresets) {
-      try {
-        const defaultId = typeof agentPresets.defaultId === 'string' ? agentPresets.defaultId : undefined;
-        const defaultKey = defaultId ? agentPresets.definitions?.get?.(defaultId)?.generation?.key : undefined;
-        if (defaultKey !== undefined) {
-          mergeScope(defaultKey);
-        } else if (agentPresets.generations && typeof agentPresets.generations.keys === 'function') {
-          for (const key of agentPresets.generations.keys()) mergeScope(key);
-        }
-      } catch {
-        // Ignore transient preset registry state.
-      }
-    }
-
     for (const key of extraScopeKeys) mergeScope(key);
 
     for (const state of this.managed.values()) {
-      mergeScope(this.getAgentPresetScopeKey(state.agent));
-      for (const [name, def] of state.knownDefs.entries()) {
+      for (const [name, def] of state.availableDefs.entries()) {
         if (!map.has(name)) map.set(name, def);
       }
     }
 
     return map;
-  }
-
-  private getAgentView(agent: any): { visible: Map<string, any>; restrictableNames: Set<string> } {
-    try {
-      if (typeof this.ctx?.tools?.view === 'function') {
-        const view = this.ctx.tools.view(agent);
-        return {
-          visible: view?.visible instanceof Map ? view.visible : new Map(),
-          restrictableNames: view?.restrictableNames instanceof Set ? view.restrictableNames : new Set(),
-        };
-      }
-    } catch {
-      // Fall back to definitions() when view() is absent in simplified test contexts.
-    }
-    const defs = typeof this.ctx?.tools?.definitions === 'function' ? this.ctx.tools.definitions(agent) : [];
-    const visible = new Map<string, any>();
-    for (const def of Array.isArray(defs) ? defs : []) {
-      if (def && typeof def.name === 'string') visible.set(def.name, def);
-    }
-    const globals = this.getGlobalDefinitions();
-    return { visible, restrictableNames: new Set(globals.keys()) };
   }
 
   /** Resolve `auto` against `ctx.llm.resolveModelInfo` (`toolUpdate`) with caching. */
@@ -379,27 +292,14 @@ export class ToolSearchService {
 
     const sessionId = typeof agent?.session?.id === 'string' ? agent.session.id : agentId;
     const hydrated = hydrateSessionToolSearchState(agent?.session);
-    const agentView = this.getAgentView(agent);
-    const knownDefs = new Map<string, any>();
-    const inheritedDefs = this.getAgentInheritedDefinitions(agent, agentView, knownDefs);
-    const externallyDenied = new Set<string>();
-    for (const name of inheritedDefs.keys()) {
-      if (!agentView.visible.has(name) && !isControlToolName(name)) {
-        externallyDenied.add(name);
-      }
-    }
-
-    const route = readAgentModelRoute(agent);
     const state: ManagedAgentState = {
       agentId,
       sessionId,
       agent,
       isSubagent: isAgentSubagent(agent),
       resolvedMode: this.resolveSyncModeHint(agent),
-      modelKey: route.provider && route.model ? `${route.provider}/${route.model}` : '',
-      knownDefs,
+      availableDefs: new Map(),
       ourDenied: new Set(),
-      externallyDenied,
       restrictDisposer: undefined,
       discoveredInSurface: hydrated.surfaceDiscovered,
       preCompactDiscovered: hydrated.preCompactDiscovered,
@@ -415,15 +315,13 @@ export class ToolSearchService {
   detachAgent(agentId: string): void {
     const state = this.managed.get(agentId);
     if (!state) return;
-    this.releaseRestriction(state);
     this.managed.delete(agentId);
+    this.controlRegistry.set(state.agent, []);
+    this.releaseRestriction(state);
   }
 
   disposeAll(): void {
-    for (const state of this.managed.values()) {
-      this.releaseRestriction(state);
-    }
-    this.managed.clear();
+    for (const id of this.managed.keys()) this.detachAgent(id);
   }
 
   private releaseRestriction(state: ManagedAgentState): void {
@@ -464,85 +362,51 @@ export class ToolSearchService {
     state.surfaceSignature = currentSig;
   }
 
-  /** Recompute and atomically swap `agent.ctx.tools.restrict({ deny })` without triggering re-entrancy loops. */
   syncAgentRestriction(state: ManagedAgentState): void {
+    if (this.applyingRestriction) return;
     const settings = this.settingsStore.get();
-    const agentView = this.getAgentView(state.agent);
-    const inheritedDefs = this.getAgentInheritedDefinitions(state.agent, agentView, state.knownDefs);
-
-    // Refresh externally-denied tracking without falsely counting our own denials.
-    for (const name of inheritedDefs.keys()) {
-      if (isControlToolName(name)) continue;
-      if (agentView.visible.has(name)) {
-        state.externallyDenied.delete(name);
-      } else if (!state.ourDenied.has(name)) {
-        state.externallyDenied.add(name);
-      }
-    }
-    for (const name of [...state.externallyDenied]) {
-      if (!inheritedDefs.has(name)) state.externallyDenied.delete(name);
-    }
-
-    const active =
-      state.resolvedMode !== 'off' &&
-      !(state.isSubagent && !settings.applyToSubagents);
-
-    const nextDenied = new Set<string>();
-    if (active) {
-      for (const [name, def] of inheritedDefs.entries()) {
-        if (isControlToolName(name)) continue;
-        if (!agentView.restrictableNames.has(name)) continue;
-        if (state.externallyDenied.has(name)) continue;
-
-        const configuredDeferred = shouldDeferTool(name, {
-          deferPolicy: settings.deferPolicy,
-          alwaysLoad: settings.alwaysLoad,
-          alwaysDefer: settings.alwaysDefer,
-          definitionDeferLoading: def?.deferLoading === true,
-        });
-        if (!configuredDeferred) continue;
-
-        if (state.resolvedMode === 'native') {
-          if (state.discoveredInSurface.has(name) || state.preCompactDiscovered.has(name)) continue;
-        } else if (state.resolvedMode === 'local') {
-          // ZCode Local mode: promote pre-compaction discovered tools after compaction.
-          if (state.preCompactDiscovered.has(name)) continue;
-        }
-        nextDenied.add(name);
-      }
-    }
-
-    if (setsEqual(nextDenied, state.ourDenied)) return;
-
-    const scopedTools = state.agent?.ctx?.tools;
-    if (!scopedTools || typeof scopedTools.restrict !== 'function') {
-      state.ourDenied = nextDenied;
-      return;
-    }
-
-    const prev = this.applyingRestriction;
     this.applyingRestriction = true;
     try {
-      if (state.restrictDisposer) {
-        try {
-          state.restrictDisposer();
-        } catch {
-          // Ignore disposal errors on already-closed scopes.
-        }
-        state.restrictDisposer = undefined;
+      this.releaseRestriction(state);
+      const visible = this.getScopeDefinitions(state.agent);
+      for (const name of visible.keys()) {
+        if (isControlToolName(name) || name === RUN_CODE_NAME) visible.delete(name);
       }
+      state.availableDefs = visible;
+      const nextDenied = new Set<string>();
+      let hasConfiguredDeferred = false;
+      if (state.resolvedMode !== 'off' && !(state.isSubagent && !settings.applyToSubagents)) {
+        const inherited = this.getInheritedDefinitions(state.agent);
+        for (const [name, definition] of visible) {
+          const inheritedDefinition = inherited.get(name);
+          if (!inheritedDefinition || definition !== inheritedDefinition) continue;
+          if (!shouldDeferTool(name, {
+            deferPolicy: settings.deferPolicy,
+            alwaysLoad: settings.alwaysLoad,
+            alwaysDefer: settings.alwaysDefer,
+            definitionDeferLoading: definition.deferLoading === true,
+          })) continue;
+          hasConfiguredDeferred = true;
+          if (state.preCompactDiscovered.has(name)) continue;
+          if (state.resolvedMode === 'native' && state.discoveredInSurface.has(name)) continue;
+          nextDenied.add(name);
+        }
+      }
+      this.controlRegistry.set(state.agent, !hasConfiguredDeferred ? [] :
+        state.resolvedMode === 'native' ? [TOOL_SEARCH_NAME] : [LOCAL_TOOL_SEARCH_NAME, DEFERRED_TOOL_CALL_NAME]);
       if (nextDenied.size > 0) {
-        const denyList = [...nextDenied].sort();
-        state.restrictDisposer = scopedTools.restrict({ deny: denyList });
+        state.restrictDisposer = state.agent.ctx.tools.restrict({ deny: [...nextDenied].sort() });
       }
       state.ourDenied = nextDenied;
     } catch (error) {
+      state.availableDefs = new Map();
+      state.ourDenied.clear();
+      this.controlRegistry.set(state.agent, []);
       this.ctx?.logger?.warn?.(
         `[dsh-toolsearch] failed to apply scoped tool restriction for agent "${state.agentId}": ${error instanceof Error ? error.message : String(error)}`,
       );
-      state.ourDenied = new Set();
     } finally {
-      this.applyingRestriction = prev;
+      this.applyingRestriction = false;
     }
   }
 
@@ -553,7 +417,8 @@ export class ToolSearchService {
 
   onSessionEvent(session: any, event: any): void {
     if (!session || !event) return;
-    if (event.type !== 'model/selection' && event.type !== 'compaction/summary' && event.type !== 'compaction/end') {
+    if (event.type !== 'model/selection' && event.type !== 'agent-preset/selected' &&
+        event.type !== 'compaction/summary' && event.type !== 'compaction/end') {
       return;
     }
     for (const state of this.managed.values()) {
@@ -563,11 +428,13 @@ export class ToolSearchService {
         this.syncAgentRestriction(state);
       } else if (event.type === 'model/selection') {
         const route = { provider: event.data?.provider, model: event.data?.model };
-        void this.resolveModeForAgent(state.agent, route).then((mode) => {
-          state.resolvedMode = mode;
-          state.modelKey = route.provider && route.model ? `${route.provider}/${route.model}` : '';
-          this.syncAgentRestriction(state);
+        void this.prepareAgentStep(state.agent, route).catch((error) => {
+          this.ctx?.logger?.warn?.(
+            `[dsh-toolsearch] failed to update agent "${state.agentId}" after model selection: ${error instanceof Error ? error.message : String(error)}`,
+          );
         });
+      } else {
+        this.syncAgentRestriction(state);
       }
     }
   }
@@ -579,53 +446,14 @@ export class ToolSearchService {
     }
   }
 
-  /** Step-time activation check (`when` callback for ToolSearch / LocalToolSearch / DeferredToolCall). */
-  async shouldAdmitControlTool(
-    controlName: typeof TOOL_SEARCH_NAME | typeof LOCAL_TOOL_SEARCH_NAME | typeof DEFERRED_TOOL_CALL_NAME,
-    context: { agent?: any; modelSelection?: { provider?: string; model?: string }; signal?: AbortSignal },
-  ): Promise<boolean> {
-    const agent = context?.agent;
-    if (!agent) return false;
+  async prepareAgentStep(agent: any, modelSelection?: { provider?: string; model?: string }, signal?: AbortSignal): Promise<void> {
     const state = this.attachAgent(agent);
-    if (!state) return false;
-
-    const mode = await this.resolveModeForAgent(agent, context.modelSelection, context.signal);
-    const route = readAgentModelRoute(agent, context.modelSelection);
-    const nextModelKey = route.provider && route.model ? `${route.provider}/${route.model}` : '';
-    if (state.resolvedMode !== mode || state.modelKey !== nextModelKey) {
-      state.resolvedMode = mode;
-      state.modelKey = nextModelKey;
-      this.syncAgentRestriction(state);
-    }
-
-    if (mode === 'off') return false;
-    const hasConfiguredDeferred = this.hasConfiguredDeferredTools(state);
-    if (!hasConfiguredDeferred) return false;
-
-    if (controlName === TOOL_SEARCH_NAME) return mode === 'native';
-    return mode === 'local';
-  }
-
-  private hasConfiguredDeferredTools(state: ManagedAgentState): boolean {
-    const settings = this.settingsStore.get();
-    const agentView = this.getAgentView(state.agent);
-    const inheritedDefs = this.getAgentInheritedDefinitions(state.agent, agentView, state.knownDefs);
-    for (const [name, def] of inheritedDefs.entries()) {
-      if (isControlToolName(name)) continue;
-      if (!agentView.restrictableNames.has(name)) continue;
-      if (state.externallyDenied.has(name)) continue;
-      if (
-        shouldDeferTool(name, {
-          deferPolicy: settings.deferPolicy,
-          alwaysLoad: settings.alwaysLoad,
-          alwaysDefer: settings.alwaysDefer,
-          definitionDeferLoading: def?.deferLoading === true,
-        })
-      ) {
-        return true;
-      }
-    }
-    return false;
+    if (!state) return;
+    const mode = await this.resolveModeForAgent(agent, modelSelection, signal);
+    if (signal?.aborted || this.managed.get(state.agentId) !== state) return;
+    state.resolvedMode = mode;
+    this.refreshSurfaceStateIfChanged(state);
+    this.syncAgentRestriction(state);
   }
 
   /** Build the complete allowed candidate catalog for one agent (never exposes externally denied tools). */
@@ -635,24 +463,8 @@ export class ToolSearchService {
     availableNames: Set<string>;
     registeredNames: Set<string>;
   } {
-    const agentView = this.getAgentView(state.agent);
-    const inheritedDefs = this.getAgentInheritedDefinitions(state.agent, agentView, state.knownDefs);
-    const defsByName = new Map<string, any>();
-    const registeredNames = new Set<string>();
-
-    // Inherited (global + agent preset) tools allowed for this agent (including ones currently hidden only by us).
-    for (const [name, def] of inheritedDefs.entries()) {
-      registeredNames.add(name);
-      if (isControlToolName(name)) continue;
-      if (state.externallyDenied.has(name)) continue;
-      defsByName.set(name, def);
-    }
-    // Scope-local tools registered directly on this agent (e.g. submit_result) stay resident.
-    for (const [name, def] of agentView.visible.entries()) {
-      registeredNames.add(name);
-      if (isControlToolName(name)) continue;
-      defsByName.set(name, def);
-    }
+    const defsByName = state.availableDefs;
+    const registeredNames = new Set([...this.getInheritedDefinitions(state.agent).keys(), ...defsByName.keys()]);
 
     const candidates: ToolSearchCandidate[] = [];
     for (const name of [...defsByName.keys()].sort()) {
@@ -661,7 +473,7 @@ export class ToolSearchService {
       candidates.push({
         name,
         description: schema.description,
-        searchHint: lookupSearchHint(name, typeof def.searchHint === 'string' ? def.searchHint : undefined),
+        searchHint: lookupSearchHint(name, typeof (def as any).searchHint === 'string' ? (def as any).searchHint : undefined),
         mcp: parseMcpToolName(name),
         deferred: state.ourDenied.has(name),
         category: classifyToolCategory(name),
@@ -834,14 +646,11 @@ export class ToolSearchService {
 
     const agent = exec?.agent;
     const state = agent ? this.attachAgent(agent) : undefined;
-    const targetDef = state
-      ? this.getAgentInheritedDefinitions(state.agent, this.getAgentView(state.agent), state.knownDefs).get(targetName)
-      : this.getCatalogDefinitions().get(targetName);
-
-    if (!targetDef || state?.externallyDenied.has(targetName)) {
+    const targetDef = state?.availableDefs.get(targetName);
+    if (!state || !targetDef) {
       throw new Error(`Deferred tool "${targetName}" is not available in this session.`);
     }
-    if (state && !state.ourDenied.has(targetName)) {
+    if (!state.ourDenied.has(targetName)) {
       throw new Error(
         `Call ${targetName} directly using its normal tool call. ${DEFERRED_TOOL_CALL_NAME} is only for deferred tools.`,
       );
@@ -858,6 +667,7 @@ export class ToolSearchService {
       targetSchema: toSchemaLike(targetDef),
       targetInput,
       outerExec: exec,
+      resolveTarget: () => state.ourDenied.has(targetName) ? state.availableDefs.get(targetName) : undefined,
       wasDiscovered,
     });
   }
@@ -869,9 +679,6 @@ export class ToolSearchService {
     const state = this.attachAgent(agent);
     if (!state || state.resolvedMode === 'off') return undefined;
     if (state.isSubagent && !settings.applyToSubagents) return undefined;
-
-    this.refreshSurfaceStateIfChanged(state);
-    this.syncAgentRestriction(state);
 
     const { availableNames, registeredNames } = this.buildAgentCatalog(state);
     const delta = computeAnnouncementDelta({
@@ -897,8 +704,8 @@ export class ToolSearchService {
   }
 
   /** Enhance `ToolNotFoundError` when the model tries to call an unloaded deferred tool directly. */
-  getUnloadedDirectCallGuidance(exec: any, result: any): string | undefined {
-    if (!result?.isError || !exec?.agent || typeof exec.name !== 'string') return undefined;
+  getUnloadedDirectCallGuidance(exec: ToolExecution, result: any): string | undefined {
+    if (!result?.isError || exec.definition || exec.parent || !exec.agent) return undefined;
     const state = this.managed.get(String(exec.agent.id ?? ''));
     if (!state || state.resolvedMode === 'off') return undefined;
     if (!state.ourDenied.has(exec.name)) return undefined;
@@ -915,7 +722,7 @@ export class ToolSearchService {
   }
 
   /** Produce live catalog, token savings, and per-session stats for the Settings UI. */
-  getCatalogSnapshot(sessionId?: string, extraScopeKeys: readonly unknown[] = []): CatalogSnapshot {
+  getCatalogSnapshot(sessionId?: string, extraScopeKeys: readonly object[] = []): CatalogSnapshot {
     const settings = this.settingsStore.get();
     const catalogDefs = this.getCatalogDefinitions(extraScopeKeys);
     const allSchemas: ToolSchemaLike[] = [];
@@ -1004,7 +811,7 @@ export class ToolSearchService {
   async getCatalogSnapshotAsync(sessionId?: string): Promise<CatalogSnapshot> {
     const agentPresets = this.getAgentPresetsService();
     if (agentPresets && typeof agentPresets.acquireScope === 'function') {
-      let lease: { key?: unknown; [Symbol.asyncDispose]?: () => Promise<void> } | undefined;
+      let lease: { key?: object; [Symbol.asyncDispose]?: () => Promise<void> } | undefined;
       try {
         lease = await agentPresets.acquireScope();
         return this.getCatalogSnapshot(sessionId, lease?.key !== undefined ? [lease.key] : []);

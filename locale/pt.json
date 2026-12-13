@@ -7,7 +7,7 @@
   "settings": {
     "nav": "Busca de Ferramentas",
     "title": "Configurações de Busca de Ferramentas",
-    "subtitle": "Descoberta preguiçosa no estilo ZCode: apenas nomes no início e esquemas completos sob demanda via ToolSearch",
+    "subtitle": "A busca de ferramentas começa desativada. O DSH controla o carregamento do MCP com toolLoading.",
     "saved": "Salvo",
     "refresh": "Atualizar",
     "loading": "Carregando catálogo…",

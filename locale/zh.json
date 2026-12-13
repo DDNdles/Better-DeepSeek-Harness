@@ -7,7 +7,7 @@
   "settings": {
     "nav": "工具搜索",
     "title": "工具搜索设置",
-    "subtitle": "仿 ZCode 按需延迟加载工具定义：初始仅暴露工具名，模型按需通过 ToolSearch 检索并加载完整参数结构",
+    "subtitle": "工具搜索默认关闭。MCP 按需加载由 DSH 的 toolLoading 控制。",
     "saved": "已保存",
     "refresh": "刷新目录",
     "loading": "加载工具目录中…",

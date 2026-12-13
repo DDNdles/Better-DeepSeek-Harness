@@ -110,7 +110,7 @@ export interface DeferClassificationOptions {
  * followed by explicit `alwaysDefer`, then tool-level `deferLoading: true`, then preset policy.
  */
 export function shouldDeferTool(name: string, options: DeferClassificationOptions): boolean {
-  if (isControlToolName(name)) return false;
+  if (isControlToolName(name) || (isMcpToolName(name) && name.endsWith('__load_tools'))) return false;
   if (matchesAnyPattern(options.alwaysLoad, name)) return false;
   if (matchesAnyPattern(options.alwaysDefer, name)) return true;
   if (options.definitionDeferLoading === true) return true;

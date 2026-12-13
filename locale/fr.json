@@ -7,7 +7,7 @@
   "settings": {
     "nav": "Recherche d'outils",
     "title": "Paramètres de recherche d'outils",
-    "subtitle": "Découverte différée inspirée de ZCode : seuls les noms sont exposés au démarrage, les schémas complets sont chargés à la demande",
+    "subtitle": "La recherche d’outils est désactivée par défaut. DSH gère le chargement de MCP avec toolLoading.",
     "saved": "Enregistré",
     "refresh": "Actualiser",
     "loading": "Chargement du catalogue…",

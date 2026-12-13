@@ -7,7 +7,7 @@
   "settings": {
     "nav": "ツール検索",
     "title": "ツール検索設定",
-    "subtitle": "ZCode 風のオンデマンド遅延読込：初回はツール名のみ通知し、必要時に ToolSearch でスキーマを取得します",
+    "subtitle": "ツール検索は初期状態でオフです。MCP のオンデマンド読み込みには DSH の toolLoading を使います。",
     "saved": "保存しました",
     "refresh": "更新",
     "loading": "ツール一覧を読み込み中…",

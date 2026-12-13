@@ -1,6 +1,8 @@
 import path from 'node:path';
 import Schema from '@deepseek-ai/schemastery';
 import { resolveDshHome } from '@deepseek-ai/dsh-home-paths';
+import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline';
+import type { JsonSchemaNode, ToolDefinition } from '@deepseek-ai/dsh-tools';
 import {
   DEFERRED_TOOL_CALL_DESCRIPTION,
   LOCAL_TOOL_SEARCH_DESCRIPTION,
@@ -40,7 +42,7 @@ const TOOL_SEARCH_PARAMETERS = {
       description: TOOL_SEARCH_MAX_RESULTS_PARAM_DESCRIPTION,
     },
   },
-} as const;
+} satisfies JsonSchemaNode;
 
 const TOOL_SEARCH_OUTPUT_SCHEMA = {
   type: 'object',
@@ -55,7 +57,7 @@ const TOOL_SEARCH_OUTPUT_SCHEMA = {
     total_deferred_tools: { type: 'number' },
     renderedText: { type: 'string' },
   },
-} as const;
+} satisfies JsonSchemaNode;
 
 const DEFERRED_TOOL_CALL_PARAMETERS = {
   type: 'object',
@@ -72,7 +74,7 @@ const DEFERRED_TOOL_CALL_PARAMETERS = {
       description: 'Arguments object matching the deferred tool schema returned by LocalToolSearch.',
     },
   },
-} as const;
+} satisfies JsonSchemaNode;
 
 const DEFERRED_TOOL_CALL_OUTPUT_SCHEMA = {
   type: 'object',
@@ -82,31 +84,32 @@ const DEFERRED_TOOL_CALL_OUTPUT_SCHEMA = {
     target: { type: 'string' },
     blocks: { type: 'array' },
   },
-} as const;
+} satisfies JsonSchemaNode;
 
 function buildSearchToolDefinition(
   toolName: typeof TOOL_SEARCH_NAME | typeof LOCAL_TOOL_SEARCH_NAME,
   mode: 'native' | 'local',
   description: string,
   service: ToolSearchService,
-) {
+): ToolDefinition {
   return {
     name: toolName,
     description,
     parameters: TOOL_SEARCH_PARAMETERS,
     output: {
       schema: TOOL_SEARCH_OUTPUT_SCHEMA,
-      render(_args: unknown, value: SearchExecutionResult) {
-        return [{ type: 'text', text: value.renderedText }];
+      render(_args: unknown, value) {
+        return [{ type: 'text', text: (value as unknown as SearchExecutionResult).renderedText }];
       },
-      presentationMeta(_args: unknown, value: SearchExecutionResult) {
+      presentationMeta(_args: unknown, value) {
+        const result = value as unknown as SearchExecutionResult;
         return {
           dshToolsearch: {
-            mode: value.mode,
-            query: value.query,
-            matches: value.matches,
-            loaded: value.loaded,
-            alreadyLoaded: value.already_loaded,
+            mode: result.mode,
+            query: result.query,
+            matches: result.matches,
+            loaded: result.loaded,
+            alreadyLoaded: result.already_loaded,
           },
         };
       },
@@ -123,7 +126,8 @@ function buildSearchToolDefinition(
         rawInput: query,
       };
     },
-    async execute(args: { query?: unknown; max_results?: unknown }, exec: any): Promise<SearchExecutionResult> {
+    async execute(args: { query?: unknown; max_results?: unknown }, exec): Promise<SearchExecutionResult> {
+      if (!exec.agent) throw new Error('ToolSearch requires an agent.');
       if (exec?.signal?.aborted) throw new Error('ToolSearch was cancelled.');
       const query = typeof args?.query === 'string' ? args.query : '';
       const maxResults =
@@ -135,15 +139,18 @@ function buildSearchToolDefinition(
   };
 }
 
-function buildDeferredCallToolDefinition(service: ToolSearchService) {
+function buildDeferredCallToolDefinition(service: ToolSearchService): ToolDefinition {
   return {
     name: DEFERRED_TOOL_CALL_NAME,
     description: DEFERRED_TOOL_CALL_DESCRIPTION,
     parameters: DEFERRED_TOOL_CALL_PARAMETERS,
     output: {
       schema: DEFERRED_TOOL_CALL_OUTPUT_SCHEMA,
-      render(_args: unknown, value: { blocks: Record<string, unknown>[] }) {
-        return value.blocks;
+      render(_args: unknown, value) {
+        const blocks = (value as unknown as {
+          blocks: Awaited<ReturnType<ToolSearchService['executeDeferredCall']>>['content'];
+        }).blocks;
+        return [...blocks] as any;
       },
     },
     presentCall(args: { name?: unknown }) {
@@ -155,7 +162,8 @@ function buildDeferredCallToolDefinition(service: ToolSearchService) {
         rawInput: target,
       };
     },
-    async execute(args: { name?: unknown; input?: unknown }, exec: any) {
+    async execute(args: { name?: unknown; input?: unknown }, exec) {
+      if (!exec.agent) throw new Error('DeferredToolCall requires an agent.');
       const result = await service.executeDeferredCall(
         {
           name: typeof args?.name === 'string' ? args.name : '',
@@ -192,7 +200,8 @@ function resolveDataDir(config: { dataDir?: string }): string {
 
 export function apply(ctx: any, config: { dataDir?: string } = {}) {
   const homeDir = resolveDataDir(config);
-  const service = new ToolSearchService(ctx, homeDir);
+  const controlRegistry = new AgentToolRegistry();
+  const service = new ToolSearchService(ctx, homeDir, controlRegistry);
 
   const nativeSearchTool = buildSearchToolDefinition(
     TOOL_SEARCH_NAME,
@@ -218,56 +227,29 @@ export function apply(ctx: any, config: { dataDir?: string } = {}) {
   // Clean up all scoped agent restrictions when the plugin unloads.
   ctx.effect(() => () => service.disposeAll(), 'dsh-toolsearch: release scoped restrictions');
 
-  // Register ToolSearch, LocalToolSearch, and DeferredToolCall with step-time admission gating.
-  ctx.effect(
-    () =>
-      ctx.tools.register(nativeSearchTool, {
-        when: (context: any) => service.shouldAdmitControlTool(TOOL_SEARCH_NAME, context),
-      }),
-    'dsh-toolsearch: ToolSearch tool',
-  );
-  ctx.effect(
-    () =>
-      ctx.tools.register(localSearchTool, {
-        when: (context: any) => service.shouldAdmitControlTool(LOCAL_TOOL_SEARCH_NAME, context),
-      }),
-    'dsh-toolsearch: LocalToolSearch tool',
-  );
-  ctx.effect(
-    () =>
-      ctx.tools.register(deferredCallTool, {
-        when: (context: any) => service.shouldAdmitControlTool(DEFERRED_TOOL_CALL_NAME, context),
-      }),
-    'dsh-toolsearch: DeferredToolCall tool',
-  );
+  ctx.effect(function* () {
+    yield controlRegistry.register(nativeSearchTool);
+    yield controlRegistry.register(localSearchTool);
+    yield controlRegistry.register(deferredCallTool);
+    yield ctx.tools.include(controlRegistry);
+  }, 'dsh-toolsearch: control tools');
 
-  // Static system prompt guidance — only included when a search control tool is admitted in the step.
-  const promptOrder =
-    typeof ctx.systemPrompt?.getSectionOrder === 'function'
-      ? (ctx.systemPrompt.getSectionOrder('MCP_SERVERS') ?? 3100) + 50
-      : 3150;
-  ctx.effect(
-    () =>
-      ctx.systemPrompt.section({
-        name: 'tool:dsh-toolsearch',
-        order: promptOrder,
-        interpolate: false,
-        text: ({ scope, toolSet }: { scope?: any; toolSet?: any }) => {
-          if (ctx.tools.get(LOCAL_TOOL_SEARCH_NAME, scope, toolSet) !== undefined) {
-            return renderStaticSystemPromptGuidance('local');
-          }
-          if (ctx.tools.get(TOOL_SEARCH_NAME, scope, toolSet) !== undefined) {
-            return renderStaticSystemPromptGuidance('native');
-          }
-          return '';
-        },
-      }),
-    'dsh-toolsearch: system prompt guidance',
-  );
+  ctx.effect(() => ctx.systemPrompt.section({
+    name: 'tool:dsh-toolsearch',
+    order: ctx.systemPrompt.getSectionOrder('MCP_SERVERS') + 50,
+    interpolate: false,
+    text: ({ scope, toolStep }: any) => {
+      if (!scope) return '';
+      const declarations: readonly ToolDefinition[] = toolStep?.declarations ?? ctx.tools.getAll(scope);
+      if (declarations.some((tool) => tool.name === LOCAL_TOOL_SEARCH_NAME)) return renderStaticSystemPromptGuidance('local');
+      if (declarations.some((tool) => tool.name === TOOL_SEARCH_NAME)) return renderStaticSystemPromptGuidance('native');
+      return '';
+    },
+  }), 'dsh-toolsearch: system prompt guidance');
 
   // Attach to newly created agents so step 1 immediately defers non-resident tools.
-  ctx.on('agent/created', ({ agent }: { agent?: any }) => {
-    if (agent) service.attachAgent(agent);
+  ctx.on('agent/created', async ({ agent }: { agent?: any }) => {
+    if (agent) await service.prepareAgentStep(agent);
   });
   ctx.on('agent/disposed', ({ agent, id }: { agent?: any; id?: string }) => {
     const targetId = typeof agent?.id === 'string' ? agent.id : typeof id === 'string' ? id : '';
@@ -279,6 +261,13 @@ export function apply(ctx: any, config: { dataDir?: string } = {}) {
     service.onToolsChanged();
   });
 
+  try {
+    const agents = typeof ctx.get === 'function' ? ctx.get('agents') : undefined;
+    for (const agent of agents?.list?.() ?? []) service.attachAgent(agent);
+  } catch {
+    // Agent registry is optional in minimal contexts.
+  }
+
   // Track model switches and compaction boundaries for cache-safe mode updates & re-announcements.
   ctx.on('session/event', (session: any, event: any) => {
     service.onSessionEvent(session, event);
@@ -286,9 +275,12 @@ export function apply(ctx: any, config: { dataDir?: string } = {}) {
 
   // Emit incremental `<system-reminder>` deferred tool-name notices only when the catalog changes.
   ctx.on('agent/pre-step', async (payload: any, next: () => Promise<any>) => {
+    const agent = payload?.agent;
+    if (agent && !payload?.signal?.aborted) {
+      await service.prepareAgentStep(agent, payload.modelSelection, payload.signal);
+    }
     const decision = await next();
     if (!decision || decision.kind === 'reject') return decision;
-    const agent = payload?.agent;
     if (!agent || payload?.signal?.aborted) return decision;
     const announcement = service.buildPreStepAnnouncement(agent);
     if (!announcement) return decision;

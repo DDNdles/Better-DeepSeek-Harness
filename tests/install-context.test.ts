@@ -23,8 +23,8 @@ let fiber: any;
 let ctx: any;
 let gateway: TypertGatewayService;
 let tarball: string;
-const registeredTools: any[] = [];
 const registeredCommands: any[] = [];
+const includedRegistries: any[] = [];
 
 beforeAll(async () => {
   tarball = process.env.DSH_TOOLSEARCH_TARBALL ?? packTarball();
@@ -49,11 +49,11 @@ beforeAll(async () => {
   });
 
   ctx.provide('tools', {
-    register: (definition: any) => {
-      registeredTools.push(definition);
+    include: (registry: any) => {
+      includedRegistries.push(registry);
       return () => undefined;
     },
-    definitions: () => registeredTools,
+    getAll: (scope?: object) => includedRegistries.flatMap((registry) => registry.getAll(scope)),
     get: () => undefined,
   });
   ctx.provide('systemPrompt', {
@@ -114,9 +114,16 @@ describe('packed dsh-toolsearch in a minimal dsh context', () => {
 
   test('the packed manifest stays inside the engines.dsh window', () => {
     const installed = JSON.parse(fs.readFileSync(path.join(extractDir, 'package', 'package.json'), 'utf8'));
-    expect(installed.engines.dsh).toBe('>=0.2.2-rc.1 <0.3.0');
-    expect(installed.peerDependencies['@deepseek-ai/cordis']).toBe('>=4.1.0 <5.0.0');
-    expect(installed.peerDependencies['@deepseek-ai/schemastery']).toBe('>=3.19.0 <4.0.0');
+    expect(installed.engines.dsh).toBe('>=0.3.0-rc.1 <0.4.0');
+    expect(installed.peerDependencies['@deepseek-ai/cordis']).toBe('~4.2.0');
+    expect(installed.peerDependencies['@deepseek-ai/schemastery']).toBe('~3.20.0');
+    expect(installed.peerDependencies['@deepseek-ai/dsh-tools']).toBe('>=0.3.0-rc.1 <0.4.0');
+    expect(installed.devDependencies['@deepseek-ai/dsh-tools']).toBe('0.3.0-rc.1');
+    expect(installed.devDependencies.react).toMatch(/^19\./);
+    expect(installed.devDependencies['react-dom']).toMatch(/^19\./);
+    expect(installed.devDependencies['@types/react']).toMatch(/^19\./);
+    expect(installed.devDependencies['@types/react-dom']).toMatch(/^19\./);
+    expect(installed.version).toBe(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version);
   });
 
   test('the tarball ships no source maps or sourceMappingURL comments', () => {
@@ -145,10 +152,11 @@ describe('packed dsh-toolsearch in a minimal dsh context', () => {
   });
 
   test('registers the three model-facing tools and zero slash commands', () => {
-    expect(registeredTools.map((tool) => tool.name).sort()).toEqual(
+    const definitions = includedRegistries.flatMap((registry) => registry.getAll());
+    expect(definitions.map((tool: any) => tool.name).sort()).toEqual(
       [DEFERRED_TOOL_CALL_NAME, LOCAL_TOOL_SEARCH_NAME, TOOL_SEARCH_NAME].sort(),
     );
-    for (const tool of registeredTools) {
+    for (const tool of definitions) {
       expect(tool.parameters?.type).toBe('object');
       expect(tool.output?.render).toBeTypeOf('function');
     }

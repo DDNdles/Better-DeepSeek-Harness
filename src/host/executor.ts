@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline';
 import { renderValidationCorrectionHint } from '../core/description.js';
 import type { ToolSchemaLike } from '../core/types.js';
 
@@ -10,28 +11,9 @@ export interface DeferredExecutionResult {
   readonly concludesTurn?: boolean;
 }
 
-type PipelineConstructor = new (ctx: any, source?: { get?: (name: string, scope?: any, toolSet?: any) => any }) => {
-  prepare(exec: any): Promise<any>;
-  dispatch(exec: any): Promise<any>;
-  complete(exec: any, outcome: any): Promise<any>;
-};
-
-let cachedPipelineCtor: PipelineConstructor | null | undefined;
-
-async function loadToolExecutionPipeline(): Promise<PipelineConstructor | null> {
-  if (cachedPipelineCtor !== undefined) return cachedPipelineCtor;
-  try {
-    const mod = await import('@deepseek-ai/dsh-tools/pipeline');
-    cachedPipelineCtor = typeof mod.ToolExecutionPipeline === 'function' ? (mod.ToolExecutionPipeline as PipelineConstructor) : null;
-  } catch {
-    cachedPipelineCtor = null;
-  }
-  return cachedPipelineCtor;
-}
-
 function isInvalidArgsResult(result: any): boolean {
   const code = result?.error?.info?.code ?? result?.error?.code;
-  if (code === 'INVALID_ARGS') return true;
+  if (code === 'INVALID_TOOL_ARGUMENTS') return true;
   const msg = String(result?.error?.message ?? '');
   return /\binvalid arguments?\b|\bschema\b|\brequired\b/i.test(msg);
 }
@@ -56,105 +38,69 @@ export async function executeDeferredTarget(params: {
   readonly targetInput: Record<string, unknown>;
   readonly outerExec: any;
   readonly wasDiscovered: boolean;
+  readonly resolveTarget?: () => any;
 }): Promise<DeferredExecutionResult> {
-  const { ctx, targetDef, targetSchema, targetInput, outerExec, wasDiscovered } = params;
+  const { ctx, targetDef, targetSchema, targetInput, outerExec, wasDiscovered, resolveTarget } = params;
   const nestedCallId = `${String(outerExec?.callId ?? 'deferred')}:${randomUUID().slice(0, 8)}`;
 
-  const PipelineCtor = await loadToolExecutionPipeline();
-  if (PipelineCtor && ctx?.tools && ctx?.events) {
-    const pipeline = new PipelineCtor(ctx, {
-      get: (name: string) => (name === targetDef.name ? targetDef : undefined),
-    });
-    const rawExec = {
-      callId: nestedCallId,
-      rootCallId: outerExec?.rootCallId ?? outerExec?.callId ?? nestedCallId,
-      parent: outerExec?.callId,
-      name: targetDef.name,
-      arguments: targetInput,
-      ...(outerExec?.agent !== undefined ? { agent: outerExec.agent } : {}),
-      signal: outerExec?.signal ?? new AbortController().signal,
-    };
-
-    const prepared = await pipeline.prepare(rawExec);
-    let outcome = prepared;
-    if (prepared.kind === 'dispatch') {
-      outcome = await pipeline.dispatch(prepared.exec);
-    }
-    const finalResult = await pipeline.complete(prepared.exec, outcome);
-
-    const isError = finalResult?.isError === true;
-    const rawContent: Record<string, unknown>[] = Array.isArray(finalResult?.content)
-      ? finalResult.content.map((block: any) => ({ ...block }))
-      : [];
-
-    if (isError) {
-      const baseError =
-        typeof finalResult?.error?.message === 'string' && finalResult.error.message.length > 0
-          ? finalResult.error.message
-          : extractTextFromBlocks(rawContent) || `Deferred tool "${targetDef.name}" failed.`;
-      const errorMessage =
-        !wasDiscovered && isInvalidArgsResult(finalResult)
-          ? renderValidationCorrectionHint(targetSchema, 'local', baseError)
-          : baseError;
-      return {
-        isError: true,
-        errorMessage,
-        content: [{ type: 'text', text: errorMessage }],
-        ...(Array.isArray(finalResult?.additionalContexts)
-          ? { additionalContexts: finalResult.additionalContexts }
-          : {}),
-      };
-    }
-
-    return {
-      isError: false,
-      content: rawContent.length > 0 ? rawContent : [{ type: 'text', text: 'OK' }],
-      ...(Array.isArray(finalResult?.additionalContexts)
-        ? { additionalContexts: finalResult.additionalContexts }
-        : {}),
-      ...(finalResult?.concludesTurn === true ? { concludesTurn: true } : {}),
-    };
+  if (!ctx?.tools || !ctx?.events) {
+    throw new Error('Deferred execution requires the DSH 0.3 tool pipeline.');
   }
+  const pipeline = new ToolExecutionPipeline(ctx, {
+    get: (name, _agent, toolStep) => {
+      if (name !== targetDef.name) return undefined;
+      const current = resolveTarget ? resolveTarget() : targetDef;
+      return toolStep?.declares(current) === false ? undefined : current;
+    },
+  });
+  const rawExec = {
+    callId: nestedCallId as any,
+    rootCallId: outerExec?.rootCallId ?? outerExec?.callId ?? (nestedCallId as any),
+    ...(outerExec?.token !== undefined
+      ? { parent: { token: outerExec.token, host: outerExec.host } }
+      : {}),
+    name: targetDef.name,
+    arguments: targetInput,
+    ...(outerExec?.agent !== undefined ? { agent: outerExec.agent } : {}),
+    signal: outerExec?.signal ?? new AbortController().signal,
+  };
 
-  // Lightweight fallback for minimal test harnesses without @deepseek-ai/dsh-tools/pipeline.
-  const deferredContexts: unknown[] = [];
-  let concluded = false;
-  try {
-    const childExec = {
-      ...outerExec,
-      callId: nestedCallId,
-      name: targetDef.name,
-      arguments: targetInput,
-      deferContext(context: unknown) {
-        deferredContexts.push(context);
-      },
-      concludeTurn() {
-        concluded = true;
-      },
-    };
-    const returned = await targetDef.execute(targetInput, childExec);
-    const rendered =
-      typeof targetDef?.output?.render === 'function'
-        ? targetDef.output.render(targetInput, returned)
-        : [{ type: 'text', text: typeof returned === 'string' ? returned : JSON.stringify(returned) }];
-    return {
-      isError: false,
-      content: Array.isArray(rendered) ? rendered : [{ type: 'text', text: String(rendered ?? '') }],
-      ...(deferredContexts.length > 0 ? { additionalContexts: deferredContexts } : {}),
-      ...(concluded ? { concludesTurn: true } : {}),
-    };
-  } catch (error) {
-    const baseError = error instanceof Error ? error.message : String(error);
-    const invalidArgs = (error as any)?.code === 'INVALID_ARGS' || /\binvalid arguments?\b/i.test(baseError);
+  const prepared = await pipeline.prepare(rawExec);
+  const outcome = prepared.kind === 'dispatch'
+    ? await pipeline.dispatch(prepared.exec)
+    : prepared;
+  const finalResult = await pipeline.complete(prepared.exec, outcome);
+
+  const isError = finalResult?.isError === true;
+  const rawContent: Record<string, unknown>[] = Array.isArray(finalResult?.content)
+    ? finalResult.content.map((block: any) => ({ ...block }))
+    : [];
+
+  if (isError) {
+    const baseError =
+      typeof finalResult?.error?.message === 'string' && finalResult.error.message.length > 0
+        ? finalResult.error.message
+        : extractTextFromBlocks(rawContent) || `Deferred tool "${targetDef.name}" failed.`;
     const errorMessage =
-      !wasDiscovered && invalidArgs
+      !wasDiscovered && isInvalidArgsResult(finalResult)
         ? renderValidationCorrectionHint(targetSchema, 'local', baseError)
         : baseError;
     return {
       isError: true,
       errorMessage,
       content: [{ type: 'text', text: errorMessage }],
-      ...(deferredContexts.length > 0 ? { additionalContexts: deferredContexts } : {}),
+      ...(Array.isArray(finalResult?.additionalContexts)
+        ? { additionalContexts: finalResult.additionalContexts }
+        : {}),
     };
   }
+
+  return {
+    isError: false,
+    content: rawContent.length > 0 ? rawContent : [{ type: 'text', text: 'OK' }],
+    ...(Array.isArray(finalResult?.additionalContexts)
+      ? { additionalContexts: finalResult.additionalContexts }
+      : {}),
+    ...(finalResult?.concludesTurn === true ? { concludesTurn: true } : {}),
+  };
 }

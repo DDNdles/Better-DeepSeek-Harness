@@ -21,7 +21,7 @@ export interface ToolSearchSettings {
 export type ToolSearchSettingsPatch = Partial<ToolSearchSettings>;
 
 export const DEFAULT_TOOLSEARCH_SETTINGS: ToolSearchSettings = {
-  mode: 'auto',
+  mode: 'off',
   deferPolicy: 'core-resident',
   maxResults: TOOL_SEARCH_DEFAULT_RESULTS,
   applyToSubagents: true,

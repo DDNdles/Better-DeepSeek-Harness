@@ -7,7 +7,7 @@
   "settings": {
     "nav": "Búsqueda de herramientas",
     "title": "Ajustes de búsqueda de herramientas",
-    "subtitle": "Descubrimiento diferido al estilo ZCode: solo nombres al inicio y esquemas completos bajo demanda con ToolSearch",
+    "subtitle": "La búsqueda de herramientas está desactivada inicialmente. DSH controla la carga de MCP con toolLoading.",
     "saved": "Guardado",
     "refresh": "Actualizar",
     "loading": "Cargando catálogo…",
