@@ -9,7 +9,9 @@ import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
 import { flattenDictionary, type LocaleRuntime } from './locale.js';
 import { attachSideContext, type RpcContext } from './rpc.js';
-import { captureSelectedMessageExcerpt, SelectionPill, type SelectionPillProps } from './SelectionPill.js';
+import { captureSelectedMessageExcerpt } from './SelectionPill.js';
+import { registerSideQuestionResources, sideQuestionAddress } from './SidebarTab.js';
+import { SideQuestionSelectionAction, type SideQuestionSelectionActionProps } from './SelectionAction.js';
 import { SIDE_QUESTION_CSS } from './styles.js';
 
 export const PLUGIN_ID = 'dsh-side-question';
@@ -89,22 +91,9 @@ interface ConversationServiceLike {
   };
 }
 
-export interface DshSidebarChatService {
-  readonly version?: string;
-  readonly kind: string;
-  readonly protocol: string;
-  openSession(options: {
-    sessionId: string;
-    parentSessionId?: string;
-    title?: string;
-    mode?: string;
-    interactive?: boolean;
-    preferNewPane?: boolean;
-  }): string;
-}
-
 interface SidebarRightController {
   commandTarget?(element: Element | null): { sessionId?: string } | undefined;
+  openResource(address: string, options: { kind: string; preferNewPane?: boolean }): void;
 }
 
 interface ShortcutRegistry {
@@ -130,8 +119,9 @@ export interface ClientContext extends RpcContext {
   locale: LocaleRuntime;
   sessions: SessionsServiceLike;
   conversation: ConversationServiceLike;
-  dshSidebarChat: DshSidebarChatService;
   sidebarRight?: SidebarRightController;
+  resources: { register(provider: unknown): Dispose };
+  sidebarRightTabs: { register(definition: unknown): Dispose };
   uiConversation?: {
     interactions?: {
       register(definition: { id: string; onInteraction: (request: TextInteractionRequest) => void }): Dispose;
@@ -159,8 +149,7 @@ export interface ClientContext extends RpcContext {
 }
 
 /**
- * Mandatory dependency on `dshSidebarChat` (provided by `dsh-sidebar-chat`),
- * plus DSH native sessions & conversation services.
+ * Uses native DSH sessions, selection-action slots, and an isolated right-sidebar resource.
  */
 export const inject = [
   'connection',
@@ -169,8 +158,9 @@ export const inject = [
   'sessions',
   'uiConversation',
   'conversation',
-  'dshSidebarChat',
   'sidebarRight',
+  'sidebarRightTabs',
+  'resources',
 ] as const;
 
 function scheduleFrame(callback: () => void): void {
@@ -293,6 +283,10 @@ export function apply(ctx: ClientContext): void {
   );
 
   const t = ctx.locale.bind(NS);
+  ctx.effect(
+    () => registerSideQuestionResources(ctx, t),
+    `${PLUGIN_ID}: isolated right-sidebar tab`,
+  );
   const activeSideSessions = new Map<string, string>();
   const pendingOpens = new Map<string, Promise<void>>();
   const activeReleases = new Set<Dispose>();
@@ -421,7 +415,7 @@ export function apply(ctx: ClientContext): void {
     const check = () => {
       if (closed || disposed) return;
       const info = retainStore.getSnapshot();
-      const sidebarCount = info?.retainedBy?.sidebarChat ?? 0;
+      const sidebarCount = info?.retainedBy?.sideQuestionTab ?? 0;
       if (sidebarCount > 0) {
         sawSidebarRetain = true;
         return;
@@ -447,7 +441,7 @@ export function apply(ctx: ClientContext): void {
     const reconcileNow = () => {
       if (disposed) return;
       for (const sessionId of [...hiddenSideSessions]) {
-        const sidebarCount = ctx.sessions.retainInfo?.(sessionId)?.getSnapshot?.()?.retainedBy?.sidebarChat ?? 0;
+        const sidebarCount = ctx.sessions.retainInfo?.(sessionId)?.getSnapshot?.()?.retainedBy?.sideQuestionTab ?? 0;
         if (sidebarCount > 0) {
           watchSideSessionClose(sessionId, true);
         } else {
@@ -548,7 +542,7 @@ export function apply(ctx: ClientContext): void {
     const retainStore = ctx.sessions.retainInfo?.(sideSessionId);
     const check = () => {
       const info = retainStore?.getSnapshot?.();
-      if (info && (info.retainedBy?.sidebarChat ?? 0) > 0) {
+      if (info && (info.retainedBy?.sideQuestionTab ?? 0) > 0) {
         handedOver = true;
         scheduleFrame(onMounted);
         cleanup();
@@ -614,10 +608,8 @@ export function apply(ctx: ClientContext): void {
         input.focus();
       }
 
-      ctx.dshSidebarChat.openSession({
-        sessionId: sideSessionId,
-        title: t('tab.title'),
-        interactive: true,
+      ctx.sidebarRight?.openResource(sideQuestionAddress(sideSessionId), {
+        kind: 'dshSideQuestion',
         preferNewPane: false,
       });
 
@@ -654,63 +646,24 @@ export function apply(ctx: ClientContext): void {
     pendingOpens.set(parentSessionId, run);
   };
 
-  // Shadow native `quote` selection pill at priority -10 so both Quote (Ctrl+L)
-  // and Side Question (Ctrl+E) appear together cleanly, restoring native Quote on unload.
-  const selectionInject = (sessionId: string): Partial<SelectionPillProps> => ({
-    sessionId,
-    onSideQuestion: triggerSideQuestion,
-    t,
-  });
-
   ctx.effect(
     () =>
-      ctx.slots.inject('conversation.chat.text-interaction', () =>
-        ctx.slots.register<SelectionPillProps>(
+      ctx.slots.inject('conversation.chat.selection-actions', () =>
+        ctx.slots.register(
           {
-            name: 'conversation.chat.text-interaction',
-            key: 'quote',
-            priority: -10,
+            name: 'conversation.chat.selection-actions',
+            id: 'side-question.selection',
+            order: 200,
             locale: NS,
-            inject: selectionInject,
-          },
-          SelectionPill,
+            inject: (sessionId: string) => ({
+              onSideQuestion: (quote: string, excerpt?: string) => triggerSideQuestion(sessionId, quote, excerpt),
+            }),
+          } as any,
+          SideQuestionSelectionAction as any,
         ),
       ),
-    `${PLUGIN_ID}: selection pill (quote shadow)`,
+    `${PLUGIN_ID}: native selection action`,
   );
-
-  // Fallback interaction when dsh-message-quotes is absent or does not open (e.g. read-only subagent)
-  if (ctx.uiConversation?.interactions?.register) {
-    ctx.effect(
-      () =>
-        ctx.uiConversation!.interactions!.register({
-          id: PLUGIN_ID,
-          onInteraction(request) {
-            if (request.trigger !== 'selection' || request.readText() === null) return;
-            const binding = ctx.sessions?.binding?.(request.sessionId);
-            if (binding && binding.session.getSnapshot().removed) return;
-            request.open();
-          },
-        }),
-      `${PLUGIN_ID}: selection fallback interaction`,
-    );
-
-    ctx.effect(
-      () =>
-        ctx.slots.inject('conversation.chat.text-interaction', () =>
-          ctx.slots.register<SelectionPillProps>(
-            {
-              name: 'conversation.chat.text-interaction',
-              key: PLUGIN_ID,
-              locale: NS,
-              inject: selectionInject,
-            },
-            SelectionPill,
-          ),
-        ),
-      `${PLUGIN_ID}: selection pill (fallback)`,
-    );
-  }
 
   // Optional Ctrl+E / Cmd+E shortcut to open Side Question directly
   if (typeof ctx.inject === 'function') {

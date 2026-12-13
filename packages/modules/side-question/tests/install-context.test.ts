@@ -20,8 +20,8 @@ function runCommand(cmd: string, args: string[], cwd: string): string {
   });
 }
 
-describe('tarball install & mandatory dsh-sidebar-chat activation', () => {
-  it('refuses activation when dshSidebarChatHost is absent and activates cleanly when provided', async () => {
+describe('tarball install & independent right-sidebar activation', () => {
+  it('activates without dshSidebarChatHost and provides its own bounded-context RPC', async () => {
     const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-side-question-pack-'));
     try {
       const packOutput = runCommand('npm', ['pack', '--pack-destination', tempDir], ROOT).trim();
@@ -33,46 +33,25 @@ describe('tarball install & mandatory dsh-sidebar-chat activation', () => {
 
       const pkgDir = path.join(extractDir, 'package');
       const manifest = JSON.parse(await fs.readFile(path.join(pkgDir, 'package.json'), 'utf8'));
-      expect(manifest.peerDependencies['dsh-sidebar-chat']).toBeDefined();
-      expect(manifest.dsh.client.inject).toContain('dsh-sidebar-chat');
+      expect(manifest.peerDependencies['dsh-sidebar-chat']).toBeUndefined();
+      expect(manifest.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-sidechat');
+      expect(manifest.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-sidebar-right');
 
       const hostMod = await import(pathToFileURL(path.join(pkgDir, 'dist/host/index.js')).href);
-      expect(hostMod.inject).toContain('dshSidebarChatHost');
+      expect(hostMod.inject).not.toContain('dshSidebarChatHost');
 
-      // 1. Without dshSidebarChatHost, plugin does NOT activate
-      const ctxMissing = new Context();
-      const registeredSections: Array<{ name: string; text: (c: { agent?: { session?: { id?: string } } }) => string }> = [];
-      ctxMissing.reflect.provide('remoteAccess' as never, { decide: () => ({ kind: 'allow' }) } as never);
-      ctxMissing.reflect.provide('systemPrompt' as never, {
-        section(sec: { name: string; text: (c: { agent?: { session?: { id?: string } } }) => string }) {
-          registeredSections.push(sec);
-          return () => {};
-        },
-      } as never);
-      ctxMissing.plugin(TypertRegistry);
-      ctxMissing.plugin(TypertGatewayService);
-      ctxMissing.plugin(hostMod);
-      await new Promise((r) => setTimeout(r, 40));
-      expect(registeredSections).toHaveLength(0);
-      await ctxMissing.fiber.dispose();
-
-      // 2. With real dsh-sidebar-chat host plugin active, dsh-side-question activates and handles attachContext RPC
-      const sidebarChatHostPath = path.resolve(ROOT, '..', 'dsh-sidebar-chat', 'index.js');
-      const sidebarChatHost = await import(pathToFileURL(sidebarChatHostPath).href);
       const ctx = new Context();
-      const sections: Array<{ name: string; text: (c: { agent?: { session?: { id?: string } } }) => string }> = [];
+      const sections: Array<{ name: string; text: (context: { session?: { id?: string } }) => string }> = [];
       ctx.reflect.provide('remoteAccess' as never, { decide: () => ({ kind: 'allow' }) } as never);
       ctx.reflect.provide('systemPrompt' as never, {
-        section(sec: { name: string; text: (c: { agent?: { session?: { id?: string } } }) => string }) {
+        section(sec: { name: string; text: (context: { session?: { id?: string } }) => string }) {
           sections.push(sec);
           return () => {};
         },
       } as never);
-      ctx.plugin(TypertRegistry);
-      ctx.plugin(TypertGatewayService);
-      ctx.plugin(sidebarChatHost);
-      ctx.plugin(hostMod);
-      await new Promise((r) => setTimeout(r, 40));
+      await ctx.plugin(TypertRegistry);
+      await ctx.plugin(TypertGatewayService);
+      await ctx.plugin(hostMod);
 
       expect(sections).toHaveLength(1);
       expect(sections[0].name).toBe('dsh-side-question:context');
@@ -100,8 +79,9 @@ describe('tarball install & mandatory dsh-sidebar-chat activation', () => {
       });
 
       expect(result).toEqual({ attached: true, inheritedModel: false });
-      expect(sections[0].text({ agent: { session: { id: 'side-live-1' } } })).toContain('native sidebar');
-      expect(sections[0].text({ agent: { session: { id: 'parent-live-1' } } })).toBe('');
+      expect(sections[0].text({ session: { id: 'side-live-1' } })).toContain('native sidebar');
+      expect(sections[0].text({ session: { id: 'parent-live-1' } })).toBe('');
+      expect(sections[0].text({})).toBe('');
 
       await ctx.fiber.dispose();
     } finally {

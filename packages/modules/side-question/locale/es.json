@@ -1,18 +1,18 @@
 {
   "meta": {
-    "title": "Pregunta lateral",
-    "description": "Requiere dsh-sidebar-chat. Selecciona texto y pulsa Ctrl+E para abrir una conversación nativa en la barra lateral con cita nativa y contexto local acotado",
+    "title": "Pregunta rápida",
+    "description": "Selecciona texto y pulsa Ctrl+E para abrir un chat lateral independiente con la selección y un breve extracto.",
     "detail": "docs/DETAIL.md"
   },
   "pill": {
     "quote": "Citar",
-    "sideQuestion": "Pregunta lateral"
+    "sideQuestion": "Pregunta rápida"
   },
   "tab": {
-    "title": "Pregunta lateral"
+    "title": "Pregunta rápida"
   },
   "shortcut": {
-    "label": "Abrir pregunta lateral",
+    "label": "Pregunta rápida",
     "noSession": "No hay ninguna conversación activa"
   }
 }
