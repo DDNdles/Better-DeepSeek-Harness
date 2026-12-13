@@ -14,7 +14,7 @@ import { MODEL_HUB_CSS } from './styles.js';
 export { RemoteCallError, rpc } from './rpc.js';
 
 const NS = 'dsh-model-hub';
-const FOOTER_SLOT = 'settings.models.footer';
+const SECTION_ID = 'models';
 
 export const inject = [
   'connection',
@@ -54,14 +54,19 @@ export function apply(ctx: any) {
   });
 
   ctx.effect(() =>
-    ctx.slots.inject(FOOTER_SLOT, () =>
+    ctx.slots.inject('settings.section', () =>
       ctx.slots.register(
         {
-          name: FOOTER_SLOT,
-          id: NS,
-          order: 100,
+          name: 'settings.section',
+          id: SECTION_ID,
+          order: 10,
+          label: () => t('settings.nav'),
           locale: NS,
-          inject: () => ({ ctx, t, embedded: true }),
+          inject: () => ({ ctx, t }),
+          children: {
+            'settings.models.provider-card': { kind: 'keyed', scope: 'root' },
+            'settings.models.footer': { kind: 'list', scope: 'root' },
+          },
         },
         ModelsHubSection,
       ),
