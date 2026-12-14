@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import {
   IconCheckOutlineRegular, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular,
-  Input, MenuGroup, MenuItemButton, Switch, observeStickyMenuGroups,
+  Input, MenuGroup, MenuItemButton, Switch, Tag, observeStickyMenuGroups,
 } from '@deepseek-ai/dsh-client-ui-primitives';
 import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search';
 import deMeta from '../../locale/de.json' with { type: 'json' };
@@ -53,19 +53,37 @@ const zh: typeof en = {
 
 type Translate = (key: keyof typeof en) => string;
 type Wire<T> = { ok: true; value: T } | { ok: false; error: { message: string } };
-interface Model { id: string; name: string; reasoning?: { efforts: { id: string; name: string }[] } }
+interface ModelBadge { tone?: any; text: unknown }
+interface Model { id: string; name: string; badge?: ModelBadge; reasoning?: { efforts: { id: string; name: string }[] } }
 interface Catalog { groups: { id: string; name: string; models: Model[] }[]; failures: unknown[] }
 interface ClientContext {
   connection: { rpc: { call<T>(path: string, method: string, body: unknown, signal?: AbortSignal): Promise<Wire<T>> } };
+}
+interface SessionStateStore {
+  get(sessionId: string): Snapshot | undefined;
+  set(sessionId: string, snapshot: Snapshot): void;
+  subscribe(sessionId: string, listener: () => void): () => void;
+  refresh(sessionId: string, signal?: AbortSignal): Promise<Snapshot>;
+  clear(): void;
 }
 interface Props {
   ctx: ClientContext;
   t: Translate;
   sessionId: string;
+  store: SessionStateStore;
+}
+interface LabelProps {
+  sessionId: string;
+  available: boolean;
+  store: SessionStateStore;
+  resolveText: (text: unknown) => string;
+  model: Model;
+  placement: 'trigger' | 'menu' | 'option';
 }
 type Role = keyof Pair;
 type Pane = { kind: 'root' | 'settings' } | { kind: 'model' | 'effort'; role: Role };
 const roles = ['planner', 'executor'] as const;
+const TRIGGER_LABEL = 'Orchestrator';
 
 function unwrap<T>(response: Wire<T>): T {
   if (!response.ok) throw new Error(response.error.message);
@@ -78,6 +96,76 @@ async function request<T>(ctx: ClientContext, method: string, args: object, sign
 
 function action(ctx: ClientContext, endpoint: string, payload: object, signal?: AbortSignal) {
   return request<Snapshot>(ctx, 'dshOrchestrator/call', { endpoint, payload }, signal);
+}
+
+function createSessionStateStore(ctx: ClientContext): SessionStateStore {
+  const snapshots = new Map<string, Snapshot>();
+  const latest = new Map<string, number>();
+  const listeners = new Map<string, Set<() => void>>();
+  let seq = 0;
+  const notify = (sessionId: string) => {
+    for (const listener of listeners.get(sessionId) ?? []) listener();
+  };
+  return {
+    get: sessionId => snapshots.get(sessionId),
+    set(sessionId, snapshot) {
+      latest.set(sessionId, ++seq);
+      snapshots.set(sessionId, snapshot);
+      notify(sessionId);
+    },
+    subscribe(sessionId, listener) {
+      let set = listeners.get(sessionId);
+      if (!set) {
+        set = new Set();
+        listeners.set(sessionId, set);
+      }
+      set.add(listener);
+      return () => {
+        set.delete(listener);
+        if (set.size === 0) listeners.delete(sessionId);
+      };
+    },
+    async refresh(sessionId, signal) {
+      const ticket = ++seq;
+      const current = await action(ctx, 'status', { sessionId }, signal);
+      if (!signal?.aborted && ticket >= (latest.get(sessionId) ?? 0)) {
+        latest.set(sessionId, ticket);
+        snapshots.set(sessionId, current);
+        notify(sessionId);
+      }
+      return current;
+    },
+    clear() {
+      snapshots.clear();
+      latest.clear();
+      listeners.clear();
+    },
+  };
+}
+
+function ModelLabel({ sessionId, available, store, resolveText, model, placement }: LabelProps) {
+  const snapshot = useSyncExternalStore(
+    listener => store.subscribe(sessionId, listener),
+    () => store.get(sessionId),
+    () => store.get(sessionId),
+  );
+  useEffect(() => {
+    if (!available || placement !== 'trigger') return;
+    const abort = new AbortController();
+    void store.refresh(sessionId, abort.signal).catch(() => {});
+    return () => abort.abort();
+  }, [available, placement, sessionId, store]);
+
+  if (available && placement === 'trigger' && (snapshot?.enabled || snapshot?.phase != null)) {
+    return <span className="dsho-trigger-label">{TRIGGER_LABEL}</span>;
+  }
+  if (!model.badge) return <>{model.name}</>;
+  const badge = <Tag className="dsho-model-badge" tone={model.badge.tone}>{resolveText(model.badge.text)}</Tag>;
+  return <span className="dsho-badged-name">
+    {placement === 'trigger' ? <>{badge}{' '}</> : null}
+    <span className="dsho-badged-name-text">{model.name}</span>
+    {placement === 'trigger' ? null : <>{' '}{badge}</>}
+  </span>;
 }
 
 export function OrchestratorIcon() {
@@ -106,10 +194,10 @@ function Choice({ label, selected, choose }: { label: string; selected: boolean;
   </MenuItemButton>;
 }
 
-function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
+function ModelMenu({ ctx, t, sessionId, store, locked }: Props & { locked: boolean }) {
   const [pane, setPane] = useState<Pane>({ kind: 'root' });
-  const [snapshot, setSnapshot] = useState<Snapshot>();
-  const [draft, setDraft] = useState<Partial<Pair>>({});
+  const [snapshot, setSnapshot] = useState<Snapshot | undefined>(() => store.get(sessionId));
+  const [draft, setDraft] = useState<Partial<Pair>>(() => store.get(sessionId)?.pair ?? {});
   const [catalog, setCatalog] = useState<Catalog>();
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
@@ -136,13 +224,13 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
   useEffect(() => {
     const abort = new AbortController();
     setLoadError('');
-    void action(ctx, 'status', { sessionId }, abort.signal).then(current => {
+    void store.refresh(sessionId, abort.signal).then(current => {
       if (abort.signal.aborted) return;
       setSnapshot(current);
       setDraft(current.pair ?? {});
     }).catch(error => { if (!abort.signal.aborted) setLoadError(String(error.message ?? error)); });
     return () => abort.abort();
-  }, [ctx, sessionId, statusAttempt]);
+  }, [ctx, sessionId, statusAttempt, store]);
   useEffect(() => {
     if (!loadCatalog) return;
     const abort = new AbortController();
@@ -175,6 +263,7 @@ function ModelMenu({ ctx, t, sessionId, locked }: Props & { locked: boolean }) {
     setSaved(false);
     try {
       const current = await action(ctx, endpoint, { sessionId, ...fields });
+      store.set(sessionId, current);
       setSnapshot(current);
       setSaved(endpoint === 'save');
     } catch (error) {
@@ -365,10 +454,22 @@ export function apply(ctx: any) {
     document.head.append(sheet);
     return () => sheet.remove();
   });
-  const name = 'conversation.input.model.options';
-  ctx.effect(() => ctx.slots.inject(name, () => ctx.slots.register({
-    name, id: NAME, locale: NAME, order: 30,
-    inject: (sessionId: string) => ({ ctx, t, sessionId, available: ctx.sessions.subagentAddress(sessionId) === undefined }),
+  const store = createSessionStateStore(ctx);
+  ctx.effect(() => () => store.clear());
+  const optionsSlot = 'conversation.input.model.options';
+  ctx.effect(() => ctx.slots.inject(optionsSlot, () => ctx.slots.register({
+    name: optionsSlot, id: NAME, locale: NAME, order: 30,
+    inject: (sessionId: string) => ({ ctx, t, sessionId, store, available: ctx.sessions.subagentAddress(sessionId) === undefined }),
   }, ({ available, ...props }: Parameters<typeof ModelMenu>[0] & { available: boolean }) =>
     available ? <ModelMenu key={props.sessionId} {...props} /> : null)));
+  const labelSlot = 'conversation.input.model.label';
+  ctx.effect(() => ctx.slots.inject(labelSlot, () => ctx.slots.register({
+    name: labelSlot, locale: NAME,
+    inject: (sessionId: string) => ({
+      sessionId,
+      store,
+      available: ctx.sessions.subagentAddress(sessionId) === undefined,
+      resolveText: (text: unknown) => typeof ctx.locale.resolveText === 'function' ? ctx.locale.resolveText(text) : String(text ?? ''),
+    }),
+  }, (props: LabelProps) => <ModelLabel {...props} />)));
 }

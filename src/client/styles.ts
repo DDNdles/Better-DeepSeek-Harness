@@ -14,4 +14,8 @@ export const css = `
 .dsho-back, .dsho-toggle { border-bottom: 1px solid color-mix(in srgb, currentColor 11%, transparent); }
 .dsho-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding-inline: 8px; font-size: 13px; line-height: 20px; }
 .dsho-options { min-height: 0; max-height: min(420px, 55vh); overflow: hidden auto; }
+.dsho-badged-name { vertical-align: baseline; white-space: nowrap; align-items: center; gap: 4px; max-width: 100%; display: inline-flex; }
+.dsho-badged-name-text { text-overflow: ellipsis; min-width: 0; overflow: hidden; }
+.dsho-model-badge { flex: none; }
+button[aria-haspopup="menu"] > span:has(.dsho-trigger-label) + span:not([data-state]) { display: none; }
 `;

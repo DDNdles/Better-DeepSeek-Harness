@@ -46,6 +46,27 @@ describe('turn boundaries', () => {
     expect(child.setControls).not.toHaveBeenCalled();
   });
 
+  it('activates orchestration for scheduled task turns and ignores internal system wakes', async () => {
+    const scheduled = setup();
+    const scheduleInput = { source: { kind: 'schedule' } };
+    scheduled.engine.claim(scheduled.agent, 1, scheduleInput, pair);
+    expect(scheduled.engine.phase(scheduled.agent.session.id)).toBe('plan');
+    expect(scheduled.agent.model.current()).toEqual(pair.planner);
+    expect(scheduled.setControls).toHaveBeenLastCalledWith(scheduled.agent, [HANDOFF]);
+    await scheduled.admit(1);
+    scheduled.control(HANDOFF, 'Run scheduled audit with executor.');
+    scheduled.end(1);
+    expect(scheduled.engine.phase(scheduled.agent.session.id)).toBe('execute');
+    expect(scheduled.agent.model.current()).toEqual(pair.executor);
+    scheduled.done();
+    await Promise.resolve();
+    expect(scheduled.agent.model.current()).toEqual(original);
+
+    const internal = setup();
+    internal.engine.claim(internal.agent, 1, { source: { kind: 'tool-jobs' } }, pair);
+    expect(internal.agent.model.select).not.toHaveBeenCalled();
+  });
+
   it('hands off before the next step, but retains isolation until the batch has settled', async () => {
     const { engine, agent, restrict, unmask, admit, exec, control, end, done, setControls } = setup();
     engine.claim(agent, 1, user, pair);
