@@ -59,7 +59,7 @@ Requires DeepSeek Harness `0.3.0-rc.1` (Desktop or Web). Building from source re
 Download a package from [Releases](https://github.com/DDNdles/dsh-orchestrator/releases) or build it from source. Add it in DSH's plugin manager and restart. For CLI installation, replace `x.y.z` with the package version:
 
 ```bash
-dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.11.tgz
+dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.12.tgz
 # Use --profile web for the Web client.
 ```
 

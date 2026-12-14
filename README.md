@@ -58,7 +58,7 @@ dsh plugin --profile desktop add @ddnoodles/dsh-orchestrator
 - 从 [GitHub Releases](https://github.com/DDNdles/dsh-orchestrator/releases) 下载发布包，或从源码构建。将包添加到 DSH「设置 → 插件」后重启；使用 CLI 时，将 `x.y.z` 替换为包的版本号：
 
 ```bash
-dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.11.tgz
+dsh plugin --profile desktop add ./ddnoodles-dsh-orchestrator-0.1.12.tgz
 # Web 版本改用 --profile web。
 ```
 
