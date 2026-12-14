@@ -310,4 +310,20 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
     expect(rootMounted).toEqual(ACTIVE_MODULES.filter(({ hasClient }) => hasClient).map(({ id }) => `bdsh:${id}`));
     expect(rootMounted).toContain('bdsh:side-question');
   });
+
+  it('uses top-level id-target override for ui-settings-models and valid names on all inserted patch entries', async () => {
+    const { parse } = await import('yaml');
+    const patchPath = path.resolve(dist, '../cordis.patch.yml');
+    const patch = parse(await fs.readFile(patchPath, 'utf8')) as Array<Record<string, unknown>>;
+    expect(patch).toContainEqual({ id: 'ui-settings-models', disabled: true });
+    const inserted = patch.flatMap((entry) =>
+      Array.isArray(entry.insert) ? (entry.insert as Array<Record<string, unknown>>) : [],
+    );
+    expect(inserted.length).toBe(ACTIVE_MODULES.length + 1);
+    for (const row of inserted) {
+      expect(typeof row.name).toBe('string');
+      expect((row.name as string).trim().length).toBeGreaterThan(0);
+    }
+    expect(inserted.some((row) => row.id === 'ui-settings-models')).toBe(false);
+  });
 });

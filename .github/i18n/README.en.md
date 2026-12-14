@@ -70,17 +70,20 @@
 
 ### Install
 
-Published on npm as [`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness). Install directly from npm:
+Published on npm as [`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness). **Pick the channel matching your DSH version**:
+
+- **DSH `0.3.x` (e.g. `0.3.0-rc.1`)**: use `@next` (`0.5.x`); installing the bare `latest` (`0.4.x`) on DSH 0.3.x will fail on `@deepseek-ai/dsh-session` API changes.
+- **DSH `0.2.x`**: use the default `better-deepseek-harness` (`latest`, `0.4.x`) or `github:DDNdles/Better-DeepSeek-Harness#dist`.
 
 ```bash
-# CLI / Web profile
+# CLI / Web profile (DSH 0.3.x)
 dsh plugin --profile web add better-deepseek-harness@next
 
-# Desktop profile (after closing Desktop)
+# Desktop profile (DSH 0.3.x, after closing Desktop)
 dsh plugin --profile desktop add better-deepseek-harness@next
 ```
 
-> **Installing from GitHub**: The `main` branch is the monorepo source root (without `dsh.bundle`), so pasting the default GitHub repo URL into DSH fails with `not-bundle`. To install from GitHub, target the CI-maintained prebuilt `dist-next` branch (`github:DDNdles/Better-DeepSeek-Harness#dist-next`). Using the npm package name `better-deepseek-harness` above is still recommended for smaller downloads and built-in auto-updates.
+> **Installing from GitHub**: The `main` branch is the monorepo source root (without `dsh.bundle`), so pasting the default GitHub repo URL into DSH fails with `not-bundle`. To install from GitHub, target the CI-maintained prebuilt `dist-next` branch (`github:DDNdles/Better-DeepSeek-Harness#dist-next`). Using `better-deepseek-harness@next` on npm above is still recommended for smaller downloads and built-in auto-updates.
 
 Or download `better-deepseek-harness-<version>.tgz` from [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases), or build and verify from source:
 

@@ -129,8 +129,17 @@ assert.equal(pkg.dsh.client.platform, 'web');
 assert.deepEqual([...pkg.dsh.client.inject].sort(), [...injections].sort(), 'Incorrect client injection union');
 assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'Runtime dependencies must be bundled');
 const patch = parse(read(path.join(bundle, pkg.dsh.bundle.patch)));
+assert(
+  patch.some((row) => row.insert === undefined && row.id === 'ui-settings-models' && row.disabled === true),
+  'Disable built-in ui-settings-models via top-level id-targeted patch (not insert)',
+);
 const inserted = patch.flatMap((row) => (Array.isArray(row.insert) ? row.insert : []));
-assert(inserted.some((row) => row.id === 'ui-settings-models' && row.disabled === true), 'Keep the original Model Hub page as the Models settings entry');
+for (const row of inserted) {
+  assert(
+    typeof row.name === 'string' && row.name.trim().length > 0,
+    `Every inserted cordis.patch.yml entry must specify a non-empty name (invalid entry: ${JSON.stringify(row)})`,
+  );
+}
 assert(
   inserted.some((row) => row.name === pkg.name && row.id === undefined),
   'Missing internal core bridge entry (without id) in cordis.patch.yml',
