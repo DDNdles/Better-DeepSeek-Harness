@@ -14,8 +14,8 @@
       "repo": "DDNdles/dsh-orchestrator",
       "branch": "main",
       "prefix": "packages/modules/orchestrator",
-      "commit": "7d4b73232a4b54d7b244288a08c6dcb73feea553",
-      "syncedAt": "2026-12-13T12:54:35.217Z"
+      "commit": "ed214acc2a044d5a95f7d60c69892f6481d3e79c",
+      "syncedAt": "2026-12-14T07:00:49.713Z"
     },
     {
       "id": "workflow",
