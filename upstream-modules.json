@@ -6,8 +6,8 @@
       "repo": "DDNdles/dsh-model-hub",
       "branch": "main",
       "prefix": "packages/modules/model-hub",
-      "commit": "db2dc5aa09d31d2591eaa1375fe34c7e8a11072d",
-      "syncedAt": "2026-12-13T12:54:27.957Z"
+      "commit": "0d366ff57e7406dcd4d692dbef745b829a482382",
+      "syncedAt": "2026-12-14T10:44:16.975Z"
     },
     {
       "id": "orchestrator",
