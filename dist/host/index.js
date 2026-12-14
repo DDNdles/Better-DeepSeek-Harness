@@ -5808,7 +5808,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.0-rc.5",
+  version: "0.5.0-rc.6",
   publishConfig: {
     access: "public"
   },
@@ -28611,7 +28611,7 @@ function sameRoute(first2, second) {
 
 // packages/modules/orchestrator/src/host/engine.ts
 import { createUserMessage as createUserMessage2 } from "@deepseek-ai/dsh-llm";
-var HANDOFF = "orchestrator_handoff", REPLAN = "orchestrator_replan", MAX_REPLANS = 2, READ_ONLY = ["read", "glob", "grep"], SHELL = /* @__PURE__ */ new Set(["bash", "pwsh"]), isPlanning = (phase) => phase === "plan" || phase === "replan", plannerInstructions = [
+var HANDOFF = "orchestrator_handoff", REPLAN = "orchestrator_replan", MAX_REPLANS = 2, TRIGGER_SOURCES = /* @__PURE__ */ new Set(["user", "schedule"]), READ_ONLY = ["read", "glob", "grep"], SHELL = /* @__PURE__ */ new Set(["bash", "pwsh"]), isPlanning = (phase) => phase === "plan" || phase === "replan", plannerInstructions = [
   "You are the read-only planner for this turn. Follow the actual user request and applicable workspace rules.",
   "This role notice applies only to the current turn and expires at hand-off or turn end.",
   "Use native read, glob or grep to inspect the project if needed. Never request writes, tests, shell or delegation.",
@@ -28640,10 +28640,9 @@ var Orchestrator = class {
     return null;
   }
   claim(agent, turn, input, pair) {
-    if (!pair || this.running.has(agent.session) || record(record(input).source).kind !== "user" || agent.session.header.origin === "subagent" || (agent.session.header.delegationDepth ?? 0) > 0) return;
-    let original = agent.model.current();
-    if (!original) return;
-    let phase = sameRoute(pair.planner, pair.executor) ? "single" : "plan", owned = phase === "single" ? pair.executor : pair.planner, state = {
+    let sourceKind = record(record(input).source).kind;
+    if (!pair || this.running.has(agent.session) || typeof sourceKind != "string" || !TRIGGER_SOURCES.has(sourceKind) || agent.session.header.origin === "subagent" || (agent.session.header.delegationDepth ?? 0) > 0) return;
+    let original = agent.model.current(), phase = sameRoute(pair.planner, pair.executor) ? "single" : "plan", owned = phase === "single" ? pair.executor : pair.planner, state = {
       agent,
       turn,
       pair,
@@ -28741,7 +28740,7 @@ ${detail2}`;
   }
   restore(state) {
     try {
-      !this.running.has(state.agent.session) && sameRoute(state.agent.model.current(), state.owned) && !sameRoute(state.owned, state.original) && state.agent.model.select(state.original);
+      !this.running.has(state.agent.session) && state.original && sameRoute(state.agent.model.current(), state.owned) && !sameRoute(state.owned, state.original) && state.agent.model.select(state.original);
     } catch {
       this.warn("Could not restore the previous selection; the session may already be closed.");
     }
@@ -28752,6 +28751,17 @@ ${detail2}`;
 import { mkdirSync as mkdirSync3, readFileSync as readFileSync5, renameSync as renameSync3, rmSync as rmSync2, writeFileSync as writeFileSync3 } from "node:fs";
 import { randomUUID as randomUUID5 } from "node:crypto";
 import { dirname as dirname4 } from "node:path";
+var MAX_ENABLED_SESSIONS = 1024;
+function writeJsonAtomic2(file, data) {
+  let temporary = `${file}.${randomUUID5()}.tmp`;
+  mkdirSync3(dirname4(file), { recursive: !0 });
+  try {
+    writeFileSync3(temporary, `${JSON.stringify(data, null, 2)}
+`, { flag: "wx" }), renameSync3(temporary, file);
+  } finally {
+    rmSync2(temporary, { force: !0 });
+  }
+}
 var PairStore = class {
   constructor(file, warn) {
     this.file = file;
@@ -28766,15 +28776,45 @@ var PairStore = class {
     return this.value;
   }
   save(input) {
-    let pair = parsePair(input), temporary = `${this.file}.${randomUUID5()}.tmp`;
-    mkdirSync3(dirname4(this.file), { recursive: !0 });
+    let pair = parsePair(input);
+    writeJsonAtomic2(this.file, pair), this.value = pair;
+  }
+};
+function validSessionId(value) {
+  return typeof value == "string" && value.length > 0 && value.length <= 256 && value.trim() === value;
+}
+var EnabledSessionStore = class {
+  constructor(file, warn) {
+    this.file = file;
     try {
-      writeFileSync3(temporary, `${JSON.stringify(pair, null, 2)}
-`, { flag: "wx" }), renameSync3(temporary, this.file);
-    } finally {
-      rmSync2(temporary, { force: !0 });
+      let parsed = JSON.parse(readFileSync5(file, "utf8"));
+      if (!Array.isArray(parsed)) throw new Error("Invalid enabled session list.");
+      for (let item of parsed) {
+        if (this.ids.size >= MAX_ENABLED_SESSIONS) break;
+        validSessionId(item) && this.ids.add(item);
+      }
+    } catch (error) {
+      error.code !== "ENOENT" && warn("Could not load saved orchestration sessions.");
     }
-    this.value = pair;
+  }
+  ids = /* @__PURE__ */ new Set();
+  has(sessionId) {
+    return this.ids.has(sessionId);
+  }
+  get size() {
+    return this.ids.size;
+  }
+  add(sessionId) {
+    if (this.ids.has(sessionId)) return;
+    if (this.ids.size >= MAX_ENABLED_SESSIONS)
+      throw new Error("Disable the mode in an old session before enabling it here.");
+    let next = [...this.ids, sessionId];
+    writeJsonAtomic2(this.file, next), this.ids.add(sessionId);
+  }
+  delete(sessionId) {
+    if (!this.ids.has(sessionId)) return;
+    let next = [...this.ids].filter((id) => id !== sessionId);
+    writeJsonAtomic2(this.file, next), this.ids.delete(sessionId);
   }
 };
 
@@ -28809,8 +28849,6 @@ var _call_dec7, _a7, _init7, OrchestratorRpc = class extends (_a7 = TypertRemote
         if (!sessionId || typeof input.enabled != "boolean") throw new Error("Invalid session toggle.");
         if (input.enabled) {
           if (!this.store.get()) throw new Error("Save both models before enabling the mode.");
-          if (this.enabled.size >= 1024 && !this.enabled.has(sessionId))
-            throw new Error("Disable the mode in an old session before enabling it here.");
           this.enabled.add(sessionId);
         } else this.enabled.delete(sessionId);
       } else if (endpoint !== "status") throw new Error("Unknown orchestration action.");
@@ -28826,7 +28864,7 @@ var _call_dec7, _a7, _init7, OrchestratorRpc = class extends (_a7 = TypertRemote
 };
 _init7 = __decoratorStart(_a7), __decorateElement(_init7, 1, "call", _call_dec7, OrchestratorRpc), __decoratorMetadata(_init7, OrchestratorRpc);
 function apply11(ctx, config = {}) {
-  let warn = (message) => ctx.logger?.warn?.(`[${NAME}] ${message}`), store = new PairStore(join8(config.dataDir ? resolve3(config.dataDir) : join8(resolveDshHome6(), NAME), "settings.json"), warn), enabled = /* @__PURE__ */ new Set(), controls = new AgentToolRegistry(), engine = new Orchestrator(
+  let warn = (message) => ctx.logger?.warn?.(`[${NAME}] ${message}`), dir = config.dataDir ? resolve3(config.dataDir) : join8(resolveDshHome6(), NAME), store = new PairStore(join8(dir, "settings.json"), warn), enabled = new EnabledSessionStore(join8(dir, "sessions.json"), warn), controls = new AgentToolRegistry(), engine = new Orchestrator(
     ctx.tools,
     (name19) => controls.get(name19),
     (agent, names) => controls.set(agent, names),

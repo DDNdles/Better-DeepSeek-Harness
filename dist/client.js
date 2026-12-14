@@ -1573,7 +1573,7 @@ var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primit
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.0-rc.5",
+  version: "0.5.0-rc.6",
   publishConfig: {
     access: "public"
   },
@@ -23215,6 +23215,10 @@ var css = `
 .dsho-back, .dsho-toggle { border-bottom: 1px solid color-mix(in srgb, currentColor 11%, transparent); }
 .dsho-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding-inline: 8px; font-size: 13px; line-height: 20px; }
 .dsho-options { min-height: 0; max-height: min(420px, 55vh); overflow: hidden auto; }
+.dsho-badged-name { vertical-align: baseline; white-space: nowrap; align-items: center; gap: 4px; max-width: 100%; display: inline-flex; }
+.dsho-badged-name-text { text-overflow: ellipsis; min-width: 0; overflow: hidden; }
+.dsho-model-badge { flex: none; }
+button[aria-haspopup="menu"] > span:has(.dsho-trigger-label) + span:not([data-state]) { display: none; }
 `;
 
 // packages/modules/orchestrator/src/client/index.tsx
@@ -23280,6 +23284,7 @@ var zh = {
   off: "\u5DF2\u5173\u95ED"
 };
 var roles = ["planner", "executor"];
+var TRIGGER_LABEL = "Orchestrator";
 function unwrap(response) {
   if (!response.ok) throw new Error(response.error.message);
   return response.value;
@@ -23289,6 +23294,80 @@ async function request(ctx, method, args, signal) {
 }
 function action(ctx, endpoint, payload, signal) {
   return request(ctx, "dshOrchestrator/call", { endpoint, payload }, signal);
+}
+function createSessionStateStore(ctx) {
+  const snapshots = /* @__PURE__ */ new Map();
+  const latest = /* @__PURE__ */ new Map();
+  const listeners = /* @__PURE__ */ new Map();
+  let seq = 0;
+  const notify = (sessionId) => {
+    for (const listener of listeners.get(sessionId) ?? []) listener();
+  };
+  return {
+    get: (sessionId) => snapshots.get(sessionId),
+    set(sessionId, snapshot2) {
+      latest.set(sessionId, ++seq);
+      snapshots.set(sessionId, snapshot2);
+      notify(sessionId);
+    },
+    subscribe(sessionId, listener) {
+      let set = listeners.get(sessionId);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        listeners.set(sessionId, set);
+      }
+      set.add(listener);
+      return () => {
+        set.delete(listener);
+        if (set.size === 0) listeners.delete(sessionId);
+      };
+    },
+    async refresh(sessionId, signal) {
+      const ticket = ++seq;
+      const current = await action(ctx, "status", { sessionId }, signal);
+      if (!signal?.aborted && ticket >= (latest.get(sessionId) ?? 0)) {
+        latest.set(sessionId, ticket);
+        snapshots.set(sessionId, current);
+        notify(sessionId);
+      }
+      return current;
+    },
+    clear() {
+      snapshots.clear();
+      latest.clear();
+      listeners.clear();
+    }
+  };
+}
+function ModelLabel({ sessionId, available, store, resolveText, model, placement }) {
+  const snapshot2 = (0, import_react19.useSyncExternalStore)(
+    (listener) => store.subscribe(sessionId, listener),
+    () => store.get(sessionId),
+    () => store.get(sessionId)
+  );
+  (0, import_react19.useEffect)(() => {
+    if (!available || placement !== "trigger") return;
+    const abort = new AbortController();
+    void store.refresh(sessionId, abort.signal).catch(() => {
+    });
+    return () => abort.abort();
+  }, [available, placement, sessionId, store]);
+  if (available && placement === "trigger" && (snapshot2?.enabled || snapshot2?.phase != null)) {
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsho-trigger-label", children: TRIGGER_LABEL });
+  }
+  if (!model.badge) return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_jsx_runtime14.Fragment, { children: model.name });
+  const badge = /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { className: "dsho-model-badge", tone: model.badge.tone, children: resolveText(model.badge.text) });
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "dsho-badged-name", children: [
+    placement === "trigger" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+      badge,
+      " "
+    ] }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsho-badged-name-text", children: model.name }),
+    placement === "trigger" ? null : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+      " ",
+      badge
+    ] })
+  ] });
 }
 function OrchestratorIcon() {
   return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
@@ -23325,10 +23404,10 @@ function Choice({ label, selected, choose }) {
     selected && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconCheckOutlineRegular, { size: 14, "aria-hidden": "true" })
   ] }) });
 }
-function ModelMenu({ ctx, t, sessionId, locked }) {
+function ModelMenu({ ctx, t, sessionId, store, locked }) {
   const [pane, setPane] = (0, import_react19.useState)({ kind: "root" });
-  const [snapshot2, setSnapshot] = (0, import_react19.useState)();
-  const [draft, setDraft] = (0, import_react19.useState)({});
+  const [snapshot2, setSnapshot] = (0, import_react19.useState)(() => store.get(sessionId));
+  const [draft, setDraft] = (0, import_react19.useState)(() => store.get(sessionId)?.pair ?? {});
   const [catalog, setCatalog] = (0, import_react19.useState)();
   const [query, setQuery] = (0, import_react19.useState)("");
   const [error, setError] = (0, import_react19.useState)("");
@@ -23353,7 +23432,7 @@ function ModelMenu({ ctx, t, sessionId, locked }) {
   (0, import_react19.useEffect)(() => {
     const abort = new AbortController();
     setLoadError("");
-    void action(ctx, "status", { sessionId }, abort.signal).then((current) => {
+    void store.refresh(sessionId, abort.signal).then((current) => {
       if (abort.signal.aborted) return;
       setSnapshot(current);
       setDraft(current.pair ?? {});
@@ -23361,7 +23440,7 @@ function ModelMenu({ ctx, t, sessionId, locked }) {
       if (!abort.signal.aborted) setLoadError(String(error2.message ?? error2));
     });
     return () => abort.abort();
-  }, [ctx, sessionId, statusAttempt]);
+  }, [ctx, sessionId, statusAttempt, store]);
   (0, import_react19.useEffect)(() => {
     if (!loadCatalog) return;
     const abort = new AbortController();
@@ -23394,6 +23473,7 @@ function ModelMenu({ ctx, t, sessionId, locked }) {
     setSaved(false);
     try {
       const current = await action(ctx, endpoint, { sessionId, ...fields });
+      store.set(sessionId, current);
       setSnapshot(current);
       setSaved(endpoint === "save");
     } catch (error2) {
@@ -23591,14 +23671,27 @@ function apply6(ctx) {
     document.head.append(sheet);
     return () => sheet.remove();
   });
-  const name = "conversation.input.model.options";
-  ctx.effect(() => ctx.slots.inject(name, () => ctx.slots.register({
-    name,
+  const store = createSessionStateStore(ctx);
+  ctx.effect(() => () => store.clear());
+  const optionsSlot = "conversation.input.model.options";
+  ctx.effect(() => ctx.slots.inject(optionsSlot, () => ctx.slots.register({
+    name: optionsSlot,
     id: NAME,
     locale: NAME,
     order: 30,
-    inject: (sessionId) => ({ ctx, t, sessionId, available: ctx.sessions.subagentAddress(sessionId) === void 0 })
+    inject: (sessionId) => ({ ctx, t, sessionId, store, available: ctx.sessions.subagentAddress(sessionId) === void 0 })
   }, ({ available, ...props }) => available ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ModelMenu, { ...props }, props.sessionId) : null)));
+  const labelSlot = "conversation.input.model.label";
+  ctx.effect(() => ctx.slots.inject(labelSlot, () => ctx.slots.register({
+    name: labelSlot,
+    locale: NAME,
+    inject: (sessionId) => ({
+      sessionId,
+      store,
+      available: ctx.sessions.subagentAddress(sessionId) === void 0,
+      resolveText: (text) => typeof ctx.locale.resolveText === "function" ? ctx.locale.resolveText(text) : String(text ?? "")
+    })
+  }, (props) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ModelLabel, { ...props }))));
 }
 
 // packages/modules/output-style/src/client/index.tsx
