@@ -10,6 +10,7 @@ declare module '@deepseek-ai/dsh-llm' {
 export const HANDOFF = 'orchestrator_handoff';
 export const REPLAN = 'orchestrator_replan';
 export const MAX_REPLANS = 2;
+const TRIGGER_SOURCES = new Set(['user', 'schedule']);
 const READ_ONLY = ['read', 'glob', 'grep'];
 const SHELL = new Set(['bash', 'pwsh']);
 
@@ -23,7 +24,7 @@ interface Turn {
   agent: Agent;
   turn: number;
   pair: Pair;
-  original: Route;
+  original?: Route;
   owned: Route;
   phase: Phase;
   next?: { phase: 'execute' | 'replan'; detail: string };
@@ -81,10 +82,10 @@ export class Orchestrator {
   }
 
   claim(agent: Agent, turn: number, input: unknown, pair: Pair | null): void {
-    if (!pair || this.running.has(agent.session) || record(record(input).source).kind !== 'user'
+    const sourceKind = record(record(input).source).kind;
+    if (!pair || this.running.has(agent.session) || typeof sourceKind !== 'string' || !TRIGGER_SOURCES.has(sourceKind)
       || agent.session.header.origin === 'subagent' || (agent.session.header.delegationDepth ?? 0) > 0) return;
     const original = agent.model.current();
-    if (!original) return;
     const phase = sameRoute(pair.planner, pair.executor) ? 'single' : 'plan';
     const owned = phase === 'single' ? pair.executor : pair.planner;
     const state: Turn = { agent, turn, pair, original, owned, phase, step: 0, replans: 0,
@@ -226,7 +227,7 @@ export class Orchestrator {
 
   private restore(state: Turn): void {
     try {
-      if (!this.running.has(state.agent.session) && sameRoute(state.agent.model.current(), state.owned)
+      if (!this.running.has(state.agent.session) && state.original && sameRoute(state.agent.model.current(), state.owned)
         && !sameRoute(state.owned, state.original)) state.agent.model.select(state.original);
     } catch {
       this.warn('Could not restore the previous selection; the session may already be closed.');
