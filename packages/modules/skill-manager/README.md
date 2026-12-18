@@ -70,14 +70,14 @@
 
 ### 安装插件
 
-DSH 0.3 兼容版使用 npm `next` 标签（[`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager)）；DSH 0.2.x 用户继续使用兼容旧版，见仓库 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 中标注的 0.2.x 版本。
+已发布至 npm（[`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager)），默认安装即为 DSH 0.3 正式版；DSH 0.2.x 用户可从仓库 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 安装对应旧版。
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-skill-manager@next
+dsh plugin --profile web add @ddnoodles/dsh-skill-manager
 
 # Desktop 客户端（退出 Desktop 后执行）
-dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager@next
+dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
 ```
 
 可从 [Releases](https://github.com/DDNdles/dsh-skill-manager/releases) 下载与 DSH 版本对应的 `.tgz` 包，或从源码自行构建打包：
