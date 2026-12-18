@@ -73,10 +73,10 @@ Published on npm as [`@ddnoodles/dsh-model-hub`](https://www.npmjs.com/package/@
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-model-hub@next
+dsh plugin --profile web add @ddnoodles/dsh-model-hub
 
 # Desktop profile (after closing Desktop)
-dsh plugin --profile desktop add @ddnoodles/dsh-model-hub@next
+dsh plugin --profile desktop add @ddnoodles/dsh-model-hub
 ```
 
 ```bash
