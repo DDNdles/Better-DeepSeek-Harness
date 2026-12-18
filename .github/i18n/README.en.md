@@ -64,20 +64,20 @@ A **Skills management plugin** for **DeepSeek Harness (DSH)**. Manage installed 
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | DSH 0.3 prerelease channel; compatible with CLI, Web, and Desktop |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Compatible with CLI, Web, and Desktop |
 | Node.js | `>= 24.0.0` | Native ESM runtime and bundling |
 | [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch) (Recommended) | — | Complements DSH's on-demand tool loading |
 
 ### Install the Plugin
 
-The DSH 0.3 build is published on npm under the `next` tag. DSH 0.2.x users should keep using the matching older release from GitHub Releases.
+Published on npm as [`@ddnoodles/dsh-skill-manager`](https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager) (DSH 0.3 stable). DSH 0.2.x users can install the matching older release from GitHub Releases.
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-skill-manager@next
+dsh plugin --profile web add @ddnoodles/dsh-skill-manager
 
 # Desktop profile (after closing Desktop)
-dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager@next
+dsh plugin --profile desktop add @ddnoodles/dsh-skill-manager
 ```
 
 Download a `.tgz` matching your DSH version from [Releases](https://github.com/DDNdles/dsh-skill-manager/releases), or build and pack from source:
