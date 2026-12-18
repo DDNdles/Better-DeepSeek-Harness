@@ -6,16 +6,16 @@
       "repo": "DDNdles/dsh-model-hub",
       "branch": "main",
       "prefix": "packages/modules/model-hub",
-      "commit": "74ed9f3d8b42ebe992d1ee84882aaa0eba1d7399",
-      "syncedAt": "2026-12-18T12:49:35.699Z"
+      "commit": "75413900ef077aa3be9c786aa890db70426f7806",
+      "syncedAt": "2026-12-18T12:54:14.933Z"
     },
     {
       "id": "orchestrator",
       "repo": "DDNdles/dsh-orchestrator",
       "branch": "main",
       "prefix": "packages/modules/orchestrator",
-      "commit": "acd1d3d83eea9caa788dd88ded7320b3b60c6b85",
-      "syncedAt": "2026-12-18T12:49:45.646Z"
+      "commit": "8c02a257a21aaae203f462cd2ccdcee8532e7564",
+      "syncedAt": "2026-12-18T12:54:24.672Z"
     },
     {
       "id": "workflow",
