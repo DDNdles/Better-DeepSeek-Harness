@@ -94,12 +94,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.5.0-rc.7.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.5.0.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-rc.7.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -107,7 +107,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.0-r
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.0-rc.7.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.0.tgz"
 ```
 
 安装重启后在 **设置 → 插件 → Better DeepSeek Harness** 详情页中即可逐个启停全部 21 个独立模块，不额外占用设置侧边栏。
