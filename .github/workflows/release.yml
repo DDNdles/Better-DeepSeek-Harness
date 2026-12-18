@@ -62,6 +62,18 @@ jobs:
               exit 1
             fi
           fi
+          echo "npm_tag=$NPM_TAG" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+          RELEASE_CHANNEL="DSH 0.3"
+          if [ "$IS_PRERELEASE" = "true" ]; then RELEASE_CHANNEL="DSH 0.3 prerelease"; fi
+          echo "release_channel=$RELEASE_CHANNEL" >> "$GITHUB_OUTPUT"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG_VER="${GITHUB_REF_NAME#v}"
+            if [ "$TAG_VER" != "$PKG_VER" ]; then
+              echo "Tag version ($TAG_VER) does not match package.json ($PKG_VER)"
+              exit 1
+            fi
+          fi
 
       - name: Run verification
         run: npm test
@@ -115,7 +127,12 @@ jobs:
               NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag add "${PKG_NAME}@${target_ver}" latest || status=$?
             fi
             if [ "$status" -eq 0 ] && [ -n "$cur_next" ]; then
-              NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag rm "${PKG_NAME}" next || status=$?
+              if ! NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag rm "${PKG_NAME}" next 2>/dev/null; then
+                if [ -n "$target_ver" ] && [ "$cur_next" != "$target_ver" ]; then
+                  NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag add "${PKG_NAME}@${target_ver}" next || true
+                fi
+                echo "Note: npm dist-tag rm next requires interactive 2FA; latest is now ${target_ver}."
+              fi
             fi
             rm -f "$npmrc_tmp"
             return "$status"
