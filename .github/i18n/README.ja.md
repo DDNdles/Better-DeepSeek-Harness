@@ -50,13 +50,13 @@ npm（[`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add better-deepseek-harness@next
+dsh plugin --profile web add better-deepseek-harness
 
 # Desktop クライアント（終了後に実行）
-dsh plugin --profile desktop add better-deepseek-harness@next
+dsh plugin --profile desktop add better-deepseek-harness
 ```
 
-> **GitHub からインストールする場合**: `main` ブランチはモノレポのソースルート（`dsh.bundle` なし）のため、デフォルト URL をそのまま指定すると `not-bundle` エラーになります。GitHub 経由でインストールする場合は CI 自動更新のビルド済み `dist-next` ブランチ（`github:DDNdles/Better-DeepSeek-Harness#dist-next`）を指定してください。通常は上記の npm パッケージ `better-deepseek-harness` を推奨します。
+> **GitHub からインストールする場合**: `main` ブランチはモノレポのソースルート（`dsh.bundle` なし）のため、デフォルト URL をそのまま指定すると `not-bundle` エラーになります。GitHub 経由でインストールする場合は CI 自動更新のビルド済み `dist` ブランチ（`github:DDNdles/Better-DeepSeek-Harness#dist`）を指定してください。通常は上記の npm パッケージ `better-deepseek-harness` を推奨します。
 
 またはソースからビルドして `.tgz` をインストールします：
 

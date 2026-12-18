@@ -46,13 +46,13 @@ Direkt über npm installieren ([`better-deepseek-harness`](https://www.npmjs.com
 
 ```bash
 # CLI / Web-Profil
-dsh plugin --profile web add better-deepseek-harness@next
+dsh plugin --profile web add better-deepseek-harness
 
 # Desktop-Profil (nach dem Beenden von Desktop)
-dsh plugin --profile desktop add better-deepseek-harness@next
+dsh plugin --profile desktop add better-deepseek-harness
 ```
 
-> **Installation über GitHub**: Der `main`-Branch ist der Monorepo-Quellstamm (ohne `dsh.bundle`) und schlägt in DSH mit `not-bundle` fehl. Verwenden Sie für GitHub-Installationen den von CI gepflegten vorgebauten Branch `dist-next` (`github:DDNdles/Better-DeepSeek-Harness#dist-next`). Für reguläre Installationen und automatische Updates wird weiterhin das npm-Paket `better-deepseek-harness` empfohlen.
+> **Installation über GitHub**: Der `main`-Branch ist der Monorepo-Quellstamm (ohne `dsh.bundle`) und schlägt in DSH mit `not-bundle` fehl. Verwenden Sie für GitHub-Installationen den von CI gepflegten vorgebauten Branch `dist` (`github:DDNdles/Better-DeepSeek-Harness#dist`). Für reguläre Installationen und automatische Updates wird weiterhin das npm-Paket `better-deepseek-harness` empfohlen.
 
 Oder aus dem Quellcode bauen und das `.tgz`-Paket installieren:
 

@@ -89,13 +89,34 @@ jobs:
           PKG_VER="$(node -p "require('./packages/bundle/package.json').version")"
           NPM_TAG=latest
           if [[ "$PKG_VER" == *-* ]]; then NPM_TAG=next; fi
+
+          cleanup_next_tag() {
+            [ "$NPM_TAG" = "latest" ] || return 0
+            [ -n "${NPM_STAGE_TOKEN:-}" ] || return 0
+            local cur_next
+            cur_next="$(npm view "${PKG_NAME}" dist-tags.next 2>/dev/null || true)"
+            [ -n "$cur_next" ] || return 0
+            local npmrc_tmp
+            npmrc_tmp="$(mktemp)"
+            printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$npmrc_tmp"
+            if ! NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag rm "${PKG_NAME}" next 2>/dev/null; then
+              if [ "$cur_next" != "$PKG_VER" ]; then
+                NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag add "${PKG_NAME}@${PKG_VER}" next || true
+              fi
+              echo "Note: npm dist-tag rm next requires interactive 2FA; latest is ${PKG_VER}."
+            fi
+            rm -f "$npmrc_tmp"
+          }
+
           if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
-            echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping."
+            echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping publish."
+            cleanup_next_tag
             exit 0
           fi
           # 1) Try OIDC Trusted Publishing directly (zero secrets, permanent)
           if npm publish .tmp-install/pack/*.tgz --tag "$NPM_TAG" --access public --provenance; then
             echo "Published ${PKG_NAME}@${PKG_VER} directly via OIDC Trusted Publishing."
+            cleanup_next_tag
             exit 0
           fi
           # 2) Fallback to staged publish with NPM_TOKEN (initial publish before OIDC is linked)
@@ -127,10 +148,10 @@ jobs:
           tag_name: ${{ steps.bump.outputs.bumped == 'true' && steps.bump.outputs.tag || github.ref_name }}
           name: ${{ steps.bump.outputs.bumped == 'true' && steps.bump.outputs.tag || github.ref_name }} · DSH 0.3
           prerelease: ${{ contains(steps.bump.outputs.tag || github.ref_name, '-') }}
-          make_latest: false
+          make_latest: ${{ !contains(steps.bump.outputs.tag || github.ref_name, '-') && 'true' || 'false' }}
           generate_release_notes: true
           body: |
-            DSH 0.3 compatibility channel. The prerelease is listed separately from DSH 0.2.x stable releases.
+            DSH 0.3 stable release channel. DSH 0.2.x users can install `better-deepseek-harness@0.4.10`.
           files: |
             .tmp-install/pack/*.tgz
             .tmp-install/pack/SHA256SUMS.txt

@@ -72,18 +72,18 @@
 
 已发布至 npm（[`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness)）。**请按当前 DSH 版本选择对应通道**：
 
-- **DSH `0.3.x`（如 `0.3.0-rc.1`）**：必须安装 `@next`（`0.5.x`）；直接装不带 `@next` 的默认 `latest`（`0.4.x`）会因 `@deepseek-ai/dsh-session` API 变更而导入失败。
-- **DSH `0.2.x`**：使用默认通道 `better-deepseek-harness`（`latest`，`0.4.x`）或 `github:DDNdles/Better-DeepSeek-Harness#dist`。
+- **DSH `0.3.x`**：直接安装默认正式版 `better-deepseek-harness`（`latest`，`0.5.x`）或 `github:DDNdles/Better-DeepSeek-Harness#dist`。
+- **DSH `0.2.x`**：请固定安装旧版 `better-deepseek-harness@0.4.10`（或从 Releases 下载 `v0.4.10` 安装包）。
 
 ```bash
-# CLI / Web profile（DSH 0.3.x）
-dsh plugin --profile web add better-deepseek-harness@next
+# CLI / Web profile
+dsh plugin --profile web add better-deepseek-harness
 
-# Desktop 客户端（DSH 0.3.x，退出 Desktop 后执行）
-dsh plugin --profile desktop add better-deepseek-harness@next
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add better-deepseek-harness
 ```
 
-> **从 GitHub 安装提示**：`main` 分支是源码 Monorepo 根目录（不含 `dsh.bundle`），直接在 DSH 中填写仓库默认地址会报「缺少组合包」（`not-bundle`）。如需通过 GitHub 安装，请使用 CI 自动维护的预编译分支 `dist-next`（`github:DDNdles/Better-DeepSeek-Harness#dist-next`）；日常更推荐直接使用上方的 npm 包名 `better-deepseek-harness@next`（体积更小且支持内置自动更新）。
+> **从 GitHub 安装提示**：`main` 分支是源码 Monorepo 根目录（不含 `dsh.bundle`），直接在 DSH 中填写仓库默认地址会报「缺少组合包」（`not-bundle`）。如需通过 GitHub 安装，请使用 CI 自动维护的预编译分支 `dist`（`github:DDNdles/Better-DeepSeek-Harness#dist`）；日常更推荐直接使用上方的 npm 包名 `better-deepseek-harness`（体积更小且支持内置自动更新）。
 
 也可直接从 [Releases](https://github.com/DDNdles/Better-DeepSeek-Harness/releases) 下载 `better-deepseek-harness-<version>.tgz` 及 `SHA256SUMS.txt`，或从源码本地验证并打包：
 

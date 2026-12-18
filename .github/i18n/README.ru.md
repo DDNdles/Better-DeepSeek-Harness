@@ -46,13 +46,13 @@
 
 ```bash
 # Профиль CLI / Web
-dsh plugin --profile web add better-deepseek-harness@next
+dsh plugin --profile web add better-deepseek-harness
 
 # Профиль Desktop (после закрытия Desktop)
-dsh plugin --profile desktop add better-deepseek-harness@next
+dsh plugin --profile desktop add better-deepseek-harness
 ```
 
-> **Установка из GitHub**: Ветка `main` — это корень исходного monorepo (без `dsh.bundle`), поэтому установка по умолчанию в DSH завершается ошибкой `not-bundle`. Для установки с GitHub используйте предсобранную ветку `dist-next` (`github:DDNdles/Better-DeepSeek-Harness#dist-next`), автоматически обновляемую в CI. Для обычной установки и автообновлений по-прежнему рекомендуется пакет npm `better-deepseek-harness`.
+> **Установка из GitHub**: Ветка `main` — это корень исходного monorepo (без `dsh.bundle`), поэтому установка по умолчанию в DSH завершается ошибкой `not-bundle`. Для установки с GitHub используйте предсобранную ветку `dist` (`github:DDNdles/Better-DeepSeek-Harness#dist`), автоматически обновляемую в CI. Для обычной установки и автообновлений по-прежнему рекомендуется пакет npm `better-deepseek-harness`.
 
 Или соберите и установите `.tgz` из исходников:
 

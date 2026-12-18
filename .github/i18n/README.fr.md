@@ -46,13 +46,13 @@ Installez directement depuis npm ([`better-deepseek-harness`](https://www.npmjs.
 
 ```bash
 # Profil CLI / Web
-dsh plugin --profile web add better-deepseek-harness@next
+dsh plugin --profile web add better-deepseek-harness
 
 # Profil Desktop (après avoir fermé Desktop)
-dsh plugin --profile desktop add better-deepseek-harness@next
+dsh plugin --profile desktop add better-deepseek-harness
 ```
 
-> **Installation depuis GitHub** : La branche `main` est la racine source du monorepo (sans `dsh.bundle`), ce qui provoque l'erreur `not-bundle` dans DSH. Pour installer depuis GitHub, utilisez la branche précompilée `dist-next` maintenue par CI (`github:DDNdles/Better-DeepSeek-Harness#dist-next`). Le paquet npm `better-deepseek-harness` reste recommandé pour des mises à jour automatiques.
+> **Installation depuis GitHub** : La branche `main` est la racine source du monorepo (sans `dsh.bundle`), ce qui provoque l'erreur `not-bundle` dans DSH. Pour installer depuis GitHub, utilisez la branche précompilée `dist` maintenue par CI (`github:DDNdles/Better-DeepSeek-Harness#dist`). Le paquet npm `better-deepseek-harness` reste recommandé pour des mises à jour automatiques.
 
 Ou compilez et installez le paquet `.tgz` depuis les sources :
 
