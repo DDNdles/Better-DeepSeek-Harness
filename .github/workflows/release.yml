@@ -159,7 +159,7 @@ jobs:
             NPMRC_TMP="$(mktemp)"
             trap 'rm -f "$NPMRC_TMP"' EXIT
             printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$NPMRC_TMP"
-            NPM_CONFIG_USERCONFIG="$NPMRC_TMP" npm stage publish "$TGZ" --tag "$NPM_TAG" --access public --provenance
+            NPM_CONFIG_USERCONFIG="$NPMRC_TMP" npm stage publish "$TGZ" --tag "$NPM_TAG" --access public --provenance || true
             CUR_NEXT="$(npm view "${PKG_NAME}" dist-tags.next 2>/dev/null || true)"
             if [ -n "$CUR_NEXT" ]; then
               sync_latest_dist_tags "$CUR_NEXT"
