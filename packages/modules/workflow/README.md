@@ -69,14 +69,14 @@
 
 ### 安装插件
 
-适配 DSH 0.3 的版本通过 npm `next` 标签发布。DSH 0.2.x 用户请继续使用 `latest` 稳定版或对应旧版 Release。
+已发布至 npm（[`@ddnoodles/dsh-workflow`](https://www.npmjs.com/package/@ddnoodles/dsh-workflow)），默认安装即为 DSH 0.3 正式版。DSH 0.2.x 用户请安装对应旧版 Release。
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-workflow@next
+dsh plugin --profile web add @ddnoodles/dsh-workflow
 
 # Desktop 客户端（退出 Desktop 后执行）
-dsh plugin --profile desktop add @ddnoodles/dsh-workflow@next
+dsh plugin --profile desktop add @ddnoodles/dsh-workflow
 ```
 
 可直接从 [Releases](https://github.com/DDNdles/dsh-workflow/releases) 下载最新 `ddnoodles-dsh-workflow-0.1.9.tgz`，或从源码自行构建打包：
