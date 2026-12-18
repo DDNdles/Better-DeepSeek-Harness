@@ -44,17 +44,28 @@ jobs:
           PKG_VER="$(node -p "require('./package.json').version")"
           echo "name=$PKG_NAME" >> "$GITHUB_OUTPUT"
           echo "version=$PKG_VER" >> "$GITHUB_OUTPUT"
-          DSH_RANGE="$(node -p "require('./package.json').engines?.dsh || ''")"
           NPM_TAG=latest
           IS_PRERELEASE=false
-          if [[ "$DSH_RANGE" == *'0.3.0-rc.1'* ]]; then
+          if [[ "$PKG_VER" == *-* ]]; then
             NPM_TAG=next
             IS_PRERELEASE=true
           fi
           echo "npm_tag=$NPM_TAG" >> "$GITHUB_OUTPUT"
           echo "prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
-          RELEASE_CHANNEL="DSH 0.2.x stable"
-          if [ "$IS_PRERELEASE" = "true" ]; then RELEASE_CHANNEL="DSH 0.3.0-rc.1 prerelease"; fi
+          RELEASE_CHANNEL="DSH 0.3"
+          if [ "$IS_PRERELEASE" = "true" ]; then RELEASE_CHANNEL="DSH 0.3 prerelease"; fi
+          echo "release_channel=$RELEASE_CHANNEL" >> "$GITHUB_OUTPUT"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG_VER="${GITHUB_REF_NAME#v}"
+            if [ "$TAG_VER" != "$PKG_VER" ]; then
+              echo "Tag version ($TAG_VER) does not match package.json ($PKG_VER)"
+              exit 1
+            fi
+          fi
+          echo "npm_tag=$NPM_TAG" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+          RELEASE_CHANNEL="DSH 0.3"
+          if [ "$IS_PRERELEASE" = "true" ]; then RELEASE_CHANNEL="DSH 0.3 prerelease"; fi
           echo "release_channel=$RELEASE_CHANNEL" >> "$GITHUB_OUTPUT"
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG_VER="${GITHUB_REF_NAME#v}"
@@ -98,16 +109,45 @@ jobs:
         run: |
           PKG_NAME="${{ steps.meta.outputs.name }}"
           PKG_VER="${{ steps.meta.outputs.version }}"
+          NPM_TAG="${{ steps.meta.outputs.npm_tag }}"
           TGZ="$(ls ./release/*.tgz | head -n 1)"
+
+          sync_latest_dist_tags() {
+            local target_ver="$1"
+            [ "$NPM_TAG" = "latest" ] || return 0
+            [ -n "${NPM_STAGE_TOKEN:-}" ] || return 0
+            local npmrc_tmp
+            npmrc_tmp="$(mktemp)"
+            printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$npmrc_tmp"
+            local cur_latest cur_next
+            cur_latest="$(npm view "${PKG_NAME}" dist-tags.latest 2>/dev/null || true)"
+            cur_next="$(npm view "${PKG_NAME}" dist-tags.next 2>/dev/null || true)"
+            local status=0
+            if [ -n "$target_ver" ] && [ "$cur_latest" != "$target_ver" ]; then
+              NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag add "${PKG_NAME}@${target_ver}" latest || status=$?
+            fi
+            if [ "$status" -eq 0 ] && [ -n "$cur_next" ]; then
+              if ! NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag rm "${PKG_NAME}" next 2>/dev/null; then
+                if [ -n "$target_ver" ] && [ "$cur_next" != "$target_ver" ]; then
+                  NPM_CONFIG_USERCONFIG="$npmrc_tmp" npm dist-tag add "${PKG_NAME}@${target_ver}" next || true
+                fi
+                echo "Note: npm dist-tag rm next requires interactive 2FA; latest is now ${target_ver}."
+              fi
+            fi
+            rm -f "$npmrc_tmp"
+            return "$status"
+          }
+
           if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
-            echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping."
-            exit 0
+            echo "${PKG_NAME}@${PKG_VER} is already published on npm."
+            sync_latest_dist_tags "${PKG_VER}"
+            exit $?
           fi
           # 1) Try OIDC Trusted Publishing directly (zero secrets, permanent)
-          NPM_TAG="${{ steps.meta.outputs.npm_tag }}"
           if npm publish "$TGZ" --tag "$NPM_TAG" --access public --provenance; then
             echo "Published ${PKG_NAME}@${PKG_VER} directly via OIDC Trusted Publishing."
-            exit 0
+            sync_latest_dist_tags "${PKG_VER}"
+            exit $?
           fi
           # 2) Fallback to staged publish with NPM_TOKEN (initial publish before OIDC is linked)
           if [ -n "${NPM_STAGE_TOKEN:-}" ]; then
@@ -116,6 +156,10 @@ jobs:
             trap 'rm -f "$NPMRC_TMP"' EXIT
             printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$NPMRC_TMP"
             NPM_CONFIG_USERCONFIG="$NPMRC_TMP" npm stage publish "$TGZ" --tag "$NPM_TAG" --access public --provenance
+            CUR_NEXT="$(npm view "${PKG_NAME}" dist-tags.next 2>/dev/null || true)"
+            if [ -n "$CUR_NEXT" ]; then
+              sync_latest_dist_tags "$CUR_NEXT"
+            fi
           else
             echo "OIDC publish failed and NPM_TOKEN is not configured."
             exit 1
@@ -127,11 +171,10 @@ jobs:
           tag_name: v${{ steps.meta.outputs.version }}
           name: v${{ steps.meta.outputs.version }} · ${{ steps.meta.outputs.release_channel }}
           prerelease: ${{ steps.meta.outputs.prerelease == 'true' }}
-          make_latest: false
+          make_latest: ${{ steps.meta.outputs.prerelease != 'true' && 'true' || 'false' }}
           generate_release_notes: true
           body: |
             Compatibility channel: ${{ steps.meta.outputs.release_channel }}.
-            DSH 0.2.x users should continue using the preserved 0.2.x-compatible release.
           files: |
             release/*.tgz
             release/SHA256SUMS.txt
