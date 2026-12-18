@@ -69,14 +69,14 @@
 
 ### 安装插件
 
-DSH 0.3 兼容版发布至 npm `next` 标签。DSH 0.2.x 用户继续从 [Releases](https://github.com/DDNdles/dsh-model-hub/releases) 安装对应稳定版。
+已发布至 npm（[`@ddnoodles/dsh-model-hub`](https://www.npmjs.com/package/@ddnoodles/dsh-model-hub)），默认安装即为 DSH 0.3 正式版。DSH 0.2.x 用户可从 [Releases](https://github.com/DDNdles/dsh-model-hub/releases) 安装对应旧版。
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-model-hub@next
+dsh plugin --profile web add @ddnoodles/dsh-model-hub
 
 # Desktop 客户端（退出 Desktop 后执行）
-dsh plugin --profile desktop add @ddnoodles/dsh-model-hub@next
+dsh plugin --profile desktop add @ddnoodles/dsh-model-hub
 ```
 
 可从 [Releases](https://github.com/DDNdles/dsh-model-hub/releases) 下载 `.tgz` 安装包。下方命令从源码构建并安装 `0.1.19`。
