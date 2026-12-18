@@ -69,14 +69,14 @@
 
 ### Install the plugin
 
-The DSH 0.3 build is published under the npm `next` tag. DSH 0.2.x users should keep using the `latest` stable version or its matching older release.
+Published on npm as [`@ddnoodles/dsh-workflow`](https://www.npmjs.com/package/@ddnoodles/dsh-workflow) (DSH 0.3 stable). DSH 0.2.x users should install the matching older release from GitHub Releases.
 
 ```bash
 # CLI / Web profile
-dsh plugin --profile web add @ddnoodles/dsh-workflow@next
+dsh plugin --profile web add @ddnoodles/dsh-workflow
 
 # Desktop profile (after closing Desktop)
-dsh plugin --profile desktop add @ddnoodles/dsh-workflow@next
+dsh plugin --profile desktop add @ddnoodles/dsh-workflow
 ```
 
 Download the latest `ddnoodles-dsh-workflow-0.1.9.tgz` from [Releases](https://github.com/DDNdles/dsh-workflow/releases), or build and pack from source:
