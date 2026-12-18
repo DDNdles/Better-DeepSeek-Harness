@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Pergunta lateral",
-    "description": "Requer dsh-sidebar-chat. Selecione texto e pressione Ctrl+E para abrir uma conversa nativa na barra lateral com citação nativa e contexto local limitado"
+    "title": "Pergunta rápida",
+    "description": "Selecione o texto e pressione Ctrl+E para abrir uma conversa lateral independente com a seleção e um trecho curto."
   }
 }

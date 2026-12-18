@@ -96,8 +96,8 @@
         "desc": "Selective turn export and native session import"
       },
       "skill-manager": {
-        "name": "Skill & MCP Manager",
-        "desc": "Per-workspace skill controls and MCP connectivity probing"
+        "name": "Skills Manager",
+        "desc": "Per-workspace skill controls and community skill discovery"
       },
       "agent-md": {
         "name": "AGENTS.md Editor",
@@ -141,5 +141,8 @@
     "copyMarkdown": "Copy Markdown",
     "copied": "Copied feedback Markdown to clipboard",
     "copyFailed": "Could not copy to clipboard"
+  },
+  "pluginSettings": {
+    "inSettings": "Manage this module's settings from the DSH Settings page."
   }
 }

@@ -96,8 +96,8 @@
         "desc": "按轮次选择导出会话记录与原生导入"
       },
       "skill-manager": {
-        "name": "Skill 与 MCP 管理",
-        "desc": "按工作区管理技能开关与 MCP 连通性探测"
+        "name": "技能管理",
+        "desc": "按工作区管理技能并浏览技能市场"
       },
       "agent-md": {
         "name": "AGENTS.md 编辑器",
@@ -141,5 +141,8 @@
     "copyMarkdown": "复制 Markdown",
     "copied": "已复制反馈 Markdown 到剪贴板",
     "copyFailed": "复制失败，请手动复制内容"
+  },
+  "pluginSettings": {
+    "inSettings": "此模块的设置仍在 DSH「设置」页面中管理。"
   }
 }

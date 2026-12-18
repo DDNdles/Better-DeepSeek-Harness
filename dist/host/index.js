@@ -4,7 +4,7 @@ var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf, __hasOwnProp = Object.prototype.hasOwnProperty;
-var __knownSymbol = (name21, symbol) => (symbol = Symbol[name21]) ? symbol : Symbol.for("Symbol." + name21), __typeError = (msg) => {
+var __knownSymbol = (name19, symbol) => (symbol = Symbol[name19]) ? symbol : Symbol.for("Symbol." + name19), __typeError = (msg) => {
   throw TypeError(msg);
 };
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: !0, configurable: !0, writable: !0, value }) : obj[key] = value;
@@ -18,8 +18,8 @@ var __commonJS = (cb, mod) => function() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
 var __export = (target, all) => {
-  for (var name21 in all)
-    __defProp(target, name21, { get: all[name21], enumerable: !0 });
+  for (var name19 in all)
+    __defProp(target, name19, { get: all[name19], enumerable: !0 });
 }, __copyProps = (to, from, except, desc) => {
   if (from && typeof from == "object" || typeof from == "function")
     for (let key of __getOwnPropNames(from))
@@ -34,19 +34,19 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: !0 }) : target,
   mod
 ));
-var __decoratorStart = (base) => [, , , __create(base?.[__knownSymbol("metadata")] ?? null)], __decoratorStrings = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"], __expectFn = (fn) => fn !== void 0 && typeof fn != "function" ? __typeError("Function expected") : fn, __decoratorContext = (kind, name21, done, metadata, fns) => ({ kind: __decoratorStrings[kind], name: name21, metadata, addInitializer: (fn) => done._ ? __typeError("Already initialized") : fns.push(__expectFn(fn || null)) }), __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]), __runInitializers = (array, flags, self, value) => {
+var __decoratorStart = (base) => [, , , __create(base?.[__knownSymbol("metadata")] ?? null)], __decoratorStrings = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"], __expectFn = (fn) => fn !== void 0 && typeof fn != "function" ? __typeError("Function expected") : fn, __decoratorContext = (kind, name19, done, metadata, fns) => ({ kind: __decoratorStrings[kind], name: name19, metadata, addInitializer: (fn) => done._ ? __typeError("Already initialized") : fns.push(__expectFn(fn || null)) }), __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]), __runInitializers = (array, flags, self, value) => {
   for (var i = 0, fns = array[flags >> 1], n = fns && fns.length; i < n; i++) flags & 1 ? fns[i].call(self) : value = fns[i].call(self, value);
   return value;
-}, __decorateElement = (array, flags, name21, decorators, target, extra) => {
-  var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16), j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings[k + 5], initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []), desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc(k < 4 ? target : { get [name21]() {
+}, __decorateElement = (array, flags, name19, decorators, target, extra) => {
+  var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16), j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings[k + 5], initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []), desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc(k < 4 ? target : { get [name19]() {
     return __privateGet(this, extra);
-  }, set [name21](x) {
+  }, set [name19](x) {
     return __privateSet(this, extra, x);
-  } }, name21));
-  k ? p && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name21) : __name(target, name21);
+  } }, name19));
+  k ? p && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name19) : __name(target, name19);
   for (var i = decorators.length - 1; i >= 0; i--)
-    ctx = __decoratorContext(k, name21, done = {}, array[3], extraInitializers), k && (ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn(target, x) : (x) => name21 in x }, k ^ 3 && (access.get = p ? (x) => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name21]), k > 2 && (access.set = p ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name21] = y)), it = (0, decorators[i])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1, k ^ 4 || it === void 0 ? __expectFn(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it) : typeof it != "object" || it === null ? __typeError("Object expected") : (__expectFn(fn = it.get) && (desc.get = fn), __expectFn(fn = it.set) && (desc.set = fn), __expectFn(fn = it.init) && initializers.unshift(fn));
-  return k || __decoratorMetadata(array, target), desc && __defProp(target, name21, desc), p ? k ^ 4 ? extra : desc : target;
+    ctx = __decoratorContext(k, name19, done = {}, array[3], extraInitializers), k && (ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn(target, x) : (x) => name19 in x }, k ^ 3 && (access.get = p ? (x) => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name19]), k > 2 && (access.set = p ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name19] = y)), it = (0, decorators[i])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1, k ^ 4 || it === void 0 ? __expectFn(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it) : typeof it != "object" || it === null ? __typeError("Object expected") : (__expectFn(fn = it.get) && (desc.get = fn), __expectFn(fn = it.set) && (desc.set = fn), __expectFn(fn = it.init) && initializers.unshift(fn));
+  return k || __decoratorMetadata(array, target), desc && __defProp(target, name19, desc), p ? k ^ 4 ? extra : desc : target;
 };
 var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg), __privateIn = (member, obj) => Object(obj) !== obj ? __typeError('Cannot use the "in" operator on this value') : member.has(obj), __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value), __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
@@ -55,7 +55,7 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
 var require_identity = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/identity.js"(exports) {
     "use strict";
-    var ALIAS = Symbol.for("yaml.alias"), DOC = Symbol.for("yaml.document"), MAP = Symbol.for("yaml.map"), PAIR = Symbol.for("yaml.pair"), SCALAR = Symbol.for("yaml.scalar"), SEQ = Symbol.for("yaml.seq"), NODE_TYPE = Symbol.for("yaml.node.type"), isAlias = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === ALIAS, isDocument = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === DOC, isMap2 = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === MAP, isPair = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === PAIR, isScalar = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SCALAR, isSeq2 = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SEQ;
+    var ALIAS = Symbol.for("yaml.alias"), DOC = Symbol.for("yaml.document"), MAP = Symbol.for("yaml.map"), PAIR = Symbol.for("yaml.pair"), SCALAR = Symbol.for("yaml.scalar"), SEQ = Symbol.for("yaml.seq"), NODE_TYPE = Symbol.for("yaml.node.type"), isAlias = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === ALIAS, isDocument = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === DOC, isMap = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === MAP, isPair = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === PAIR, isScalar = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SCALAR, isSeq = (node) => !!node && typeof node == "object" && node[NODE_TYPE] === SEQ;
     function isCollection(node) {
       if (node && typeof node == "object")
         switch (node[NODE_TYPE]) {
@@ -88,11 +88,11 @@ var require_identity = __commonJS({
     exports.isAlias = isAlias;
     exports.isCollection = isCollection;
     exports.isDocument = isDocument;
-    exports.isMap = isMap2;
+    exports.isMap = isMap;
     exports.isNode = isNode;
     exports.isPair = isPair;
     exports.isScalar = isScalar;
-    exports.isSeq = isSeq2;
+    exports.isSeq = isSeq;
   }
 });
 
@@ -101,22 +101,22 @@ var require_visit = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/visit.js"(exports) {
     "use strict";
     var identity = require_identity(), BREAK = Symbol("break visit"), SKIP = Symbol("skip children"), REMOVE = Symbol("remove node");
-    function visit2(node, visitor) {
+    function visit(node, visitor) {
       let visitor_ = initVisitor(visitor);
       identity.isDocument(node) ? visit_(null, node.contents, visitor_, Object.freeze([node])) === REMOVE && (node.contents = null) : visit_(null, node, visitor_, Object.freeze([]));
     }
-    visit2.BREAK = BREAK;
-    visit2.SKIP = SKIP;
-    visit2.REMOVE = REMOVE;
-    function visit_(key, node, visitor, path54) {
-      let ctrl = callVisitor(key, node, visitor, path54);
+    visit.BREAK = BREAK;
+    visit.SKIP = SKIP;
+    visit.REMOVE = REMOVE;
+    function visit_(key, node, visitor, path35) {
+      let ctrl = callVisitor(key, node, visitor, path35);
       if (identity.isNode(ctrl) || identity.isPair(ctrl))
-        return replaceNode(key, path54, ctrl), visit_(key, ctrl, visitor, path54);
+        return replaceNode(key, path35, ctrl), visit_(key, ctrl, visitor, path35);
       if (typeof ctrl != "symbol") {
         if (identity.isCollection(node)) {
-          path54 = Object.freeze(path54.concat(node));
+          path35 = Object.freeze(path35.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            let ci = visit_(i, node.items[i], visitor, path54);
+            let ci = visit_(i, node.items[i], visitor, path35);
             if (typeof ci == "number")
               i = ci - 1;
             else {
@@ -126,12 +126,12 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path54 = Object.freeze(path54.concat(node));
-          let ck = visit_("key", node.key, visitor, path54);
+          path35 = Object.freeze(path35.concat(node));
+          let ck = visit_("key", node.key, visitor, path35);
           if (ck === BREAK)
             return BREAK;
           ck === REMOVE && (node.key = null);
-          let cv = visit_("value", node.value, visitor, path54);
+          let cv = visit_("value", node.value, visitor, path35);
           if (cv === BREAK)
             return BREAK;
           cv === REMOVE && (node.value = null);
@@ -146,15 +146,15 @@ var require_visit = __commonJS({
     visitAsync.BREAK = BREAK;
     visitAsync.SKIP = SKIP;
     visitAsync.REMOVE = REMOVE;
-    async function visitAsync_(key, node, visitor, path54) {
-      let ctrl = await callVisitor(key, node, visitor, path54);
+    async function visitAsync_(key, node, visitor, path35) {
+      let ctrl = await callVisitor(key, node, visitor, path35);
       if (identity.isNode(ctrl) || identity.isPair(ctrl))
-        return replaceNode(key, path54, ctrl), visitAsync_(key, ctrl, visitor, path54);
+        return replaceNode(key, path35, ctrl), visitAsync_(key, ctrl, visitor, path35);
       if (typeof ctrl != "symbol") {
         if (identity.isCollection(node)) {
-          path54 = Object.freeze(path54.concat(node));
+          path35 = Object.freeze(path35.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            let ci = await visitAsync_(i, node.items[i], visitor, path54);
+            let ci = await visitAsync_(i, node.items[i], visitor, path35);
             if (typeof ci == "number")
               i = ci - 1;
             else {
@@ -164,12 +164,12 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path54 = Object.freeze(path54.concat(node));
-          let ck = await visitAsync_("key", node.key, visitor, path54);
+          path35 = Object.freeze(path35.concat(node));
+          let ck = await visitAsync_("key", node.key, visitor, path35);
           if (ck === BREAK)
             return BREAK;
           ck === REMOVE && (node.key = null);
-          let cv = await visitAsync_("value", node.value, visitor, path54);
+          let cv = await visitAsync_("value", node.value, visitor, path35);
           if (cv === BREAK)
             return BREAK;
           cv === REMOVE && (node.value = null);
@@ -192,22 +192,22 @@ var require_visit = __commonJS({
         Seq: visitor.Collection
       }, visitor) : visitor;
     }
-    function callVisitor(key, node, visitor, path54) {
+    function callVisitor(key, node, visitor, path35) {
       if (typeof visitor == "function")
-        return visitor(key, node, path54);
+        return visitor(key, node, path35);
       if (identity.isMap(node))
-        return visitor.Map?.(key, node, path54);
+        return visitor.Map?.(key, node, path35);
       if (identity.isSeq(node))
-        return visitor.Seq?.(key, node, path54);
+        return visitor.Seq?.(key, node, path35);
       if (identity.isPair(node))
-        return visitor.Pair?.(key, node, path54);
+        return visitor.Pair?.(key, node, path35);
       if (identity.isScalar(node))
-        return visitor.Scalar?.(key, node, path54);
+        return visitor.Scalar?.(key, node, path35);
       if (identity.isAlias(node))
-        return visitor.Alias?.(key, node, path54);
+        return visitor.Alias?.(key, node, path35);
     }
-    function replaceNode(key, path54, node) {
-      let parent = path54[path54.length - 1];
+    function replaceNode(key, path35, node) {
+      let parent = path35[path35.length - 1];
       if (identity.isCollection(parent))
         parent.items[key] = node;
       else if (identity.isPair(parent))
@@ -219,7 +219,7 @@ var require_visit = __commonJS({
         throw new Error(`Cannot replace node with ${pt} parent`);
       }
     }
-    exports.visit = visit2;
+    exports.visit = visit;
     exports.visitAsync = visitAsync;
   }
 });
@@ -228,7 +228,7 @@ var require_visit = __commonJS({
 var require_directives = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/doc/directives.js"(exports) {
     "use strict";
-    var identity = require_identity(), visit2 = require_visit(), escapeChars = {
+    var identity = require_identity(), visit = require_visit(), escapeChars = {
       "!": "%21",
       ",": "%2C",
       "[": "%5B",
@@ -268,8 +268,8 @@ var require_directives = __commonJS({
        */
       add(line, onError) {
         this.atNextDocument && (this.yaml = { explicit: _Directives.defaultYaml.explicit, version: "1.1" }, this.tags = Object.assign({}, _Directives.defaultTags), this.atNextDocument = !1);
-        let parts = line.trim().split(/[ \t]+/), name21 = parts.shift();
-        switch (name21) {
+        let parts = line.trim().split(/[ \t]+/), name19 = parts.shift();
+        switch (name19) {
           case "%TAG": {
             if (parts.length !== 2 && (onError(0, "%TAG directive should contain exactly two parts"), parts.length < 2))
               return !1;
@@ -288,7 +288,7 @@ var require_directives = __commonJS({
             }
           }
           default:
-            return onError(0, `Unknown directive ${name21}`, !0), !1;
+            return onError(0, `Unknown directive ${name19}`, !0), !1;
         }
       }
       /**
@@ -331,7 +331,7 @@ var require_directives = __commonJS({
         let lines = this.yaml.explicit ? [`%YAML ${this.yaml.version || "1.2"}`] : [], tagEntries = Object.entries(this.tags), tagNames;
         if (doc && tagEntries.length > 0 && identity.isNode(doc.contents)) {
           let tags = {};
-          visit2.visit(doc.contents, (_key, node) => {
+          visit.visit(doc.contents, (_key, node) => {
             identity.isNode(node) && node.tag && (tags[node.tag] = !0);
           }), tagNames = Object.keys(tags);
         } else
@@ -352,7 +352,7 @@ var require_directives = __commonJS({
 var require_anchors = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/doc/anchors.js"(exports) {
     "use strict";
-    var identity = require_identity(), visit2 = require_visit();
+    var identity = require_identity(), visit = require_visit();
     function anchorIsValid(anchor) {
       if (/[\x00-\x19\s,[\]{}]/.test(anchor)) {
         let msg = `Anchor must not contain whitespace or control characters: ${JSON.stringify(anchor)}`;
@@ -362,7 +362,7 @@ var require_anchors = __commonJS({
     }
     function anchorNames(root) {
       let anchors = /* @__PURE__ */ new Set();
-      return visit2.visit(root, {
+      return visit.visit(root, {
         Value(_key, node) {
           node.anchor && anchors.add(node.anchor);
         }
@@ -370,9 +370,9 @@ var require_anchors = __commonJS({
     }
     function findNewAnchor(prefix, exclude) {
       for (let i = 1; ; ++i) {
-        let name21 = `${prefix}${i}`;
-        if (!exclude.has(name21))
-          return name21;
+        let name19 = `${prefix}${i}`;
+        if (!exclude.has(name19))
+          return name19;
       }
     }
     function createNodeAnchors(doc, prefix) {
@@ -504,7 +504,7 @@ var require_Node = __commonJS({
 var require_Alias = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/Alias.js"(exports) {
     "use strict";
-    var anchors = require_anchors(), visit2 = require_visit(), identity = require_identity(), Node = require_Node(), toJS = require_toJS(), Alias = class extends Node.NodeBase {
+    var anchors = require_anchors(), visit = require_visit(), identity = require_identity(), Node = require_Node(), toJS = require_toJS(), Alias = class extends Node.NodeBase {
       constructor(source) {
         super(identity.ALIAS), this.source = source, Object.defineProperty(this, "tag", {
           set() {
@@ -518,10 +518,10 @@ var require_Alias = __commonJS({
        */
       resolve(doc) {
         let found;
-        return visit2.visit(doc, {
+        return visit.visit(doc, {
           Node: (_key, node) => {
             if (node === this)
-              return visit2.visit.BREAK;
+              return visit.visit.BREAK;
             node.anchor === this.source && (found = node);
           }
         }), found;
@@ -583,7 +583,7 @@ var require_Alias = __commonJS({
 var require_Scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/Scalar.js"(exports) {
     "use strict";
-    var identity = require_identity(), Node = require_Node(), toJS = require_toJS(), isScalarValue = (value) => !value || typeof value != "function" && typeof value != "object", Scalar2 = class extends Node.NodeBase {
+    var identity = require_identity(), Node = require_Node(), toJS = require_toJS(), isScalarValue = (value) => !value || typeof value != "function" && typeof value != "object", Scalar = class extends Node.NodeBase {
       constructor(value) {
         super(identity.SCALAR), this.value = value;
       }
@@ -594,12 +594,12 @@ var require_Scalar = __commonJS({
         return String(this.value);
       }
     };
-    Scalar2.BLOCK_FOLDED = "BLOCK_FOLDED";
-    Scalar2.BLOCK_LITERAL = "BLOCK_LITERAL";
-    Scalar2.PLAIN = "PLAIN";
-    Scalar2.QUOTE_DOUBLE = "QUOTE_DOUBLE";
-    Scalar2.QUOTE_SINGLE = "QUOTE_SINGLE";
-    exports.Scalar = Scalar2;
+    Scalar.BLOCK_FOLDED = "BLOCK_FOLDED";
+    Scalar.BLOCK_LITERAL = "BLOCK_LITERAL";
+    Scalar.PLAIN = "PLAIN";
+    Scalar.QUOTE_DOUBLE = "QUOTE_DOUBLE";
+    Scalar.QUOTE_SINGLE = "QUOTE_SINGLE";
+    exports.Scalar = Scalar;
     exports.isScalarValue = isScalarValue;
   }
 });
@@ -608,7 +608,7 @@ var require_Scalar = __commonJS({
 var require_createNode = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/doc/createNode.js"(exports) {
     "use strict";
-    var Alias = require_Alias(), identity = require_identity(), Scalar2 = require_Scalar(), defaultTagPrefix = "tag:yaml.org,2002:";
+    var Alias = require_Alias(), identity = require_identity(), Scalar = require_Scalar(), defaultTagPrefix = "tag:yaml.org,2002:";
     function findTagObject(value, tagName, tags) {
       if (tagName) {
         let match = tags.filter((t) => t.tag === tagName), tagObj = match.find((t) => !t.format) ?? match[0];
@@ -636,13 +636,13 @@ var require_createNode = __commonJS({
       let tagObj = findTagObject(value, tagName, schema.tags);
       if (!tagObj) {
         if (value && typeof value.toJSON == "function" && (value = value.toJSON()), !value || typeof value != "object") {
-          let node2 = new Scalar2.Scalar(value);
+          let node2 = new Scalar.Scalar(value);
           return ref && (ref.node = node2), node2;
         }
         tagObj = value instanceof Map ? schema[identity.MAP] : Symbol.iterator in Object(value) ? schema[identity.SEQ] : schema[identity.MAP];
       }
       onTagObj && (onTagObj(tagObj), delete ctx.onTagObj);
-      let node = tagObj?.createNode ? tagObj.createNode(ctx.schema, value, ctx) : typeof tagObj?.nodeClass?.from == "function" ? tagObj.nodeClass.from(ctx.schema, value, ctx) : new Scalar2.Scalar(value);
+      let node = tagObj?.createNode ? tagObj.createNode(ctx.schema, value, ctx) : typeof tagObj?.nodeClass?.from == "function" ? tagObj.nodeClass.from(ctx.schema, value, ctx) : new Scalar.Scalar(value);
       return tagName ? node.tag = tagName : tagObj.default || (node.tag = tagObj.tag), ref && (ref.node = node), node;
     }
     exports.createNode = createNode;
@@ -654,10 +654,10 @@ var require_Collection = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/Collection.js"(exports) {
     "use strict";
     var createNode = require_createNode(), identity = require_identity(), Node = require_Node();
-    function collectionFromPath(schema, path54, value) {
+    function collectionFromPath(schema, path35, value) {
       let v = value;
-      for (let i = path54.length - 1; i >= 0; --i) {
-        let k = path54[i];
+      for (let i = path35.length - 1; i >= 0; --i) {
+        let k = path35[i];
         if (typeof k == "number" && Number.isInteger(k) && k >= 0) {
           let a = [];
           a[k] = v, v = a;
@@ -674,7 +674,7 @@ var require_Collection = __commonJS({
         sourceObjects: /* @__PURE__ */ new Map()
       });
     }
-    var isEmptyPath = (path54) => path54 == null || typeof path54 == "object" && !!path54[Symbol.iterator]().next().done, Collection = class extends Node.NodeBase {
+    var isEmptyPath = (path35) => path35 == null || typeof path35 == "object" && !!path35[Symbol.iterator]().next().done, Collection = class extends Node.NodeBase {
       constructor(type, schema) {
         super(type), Object.defineProperty(this, "schema", {
           value: schema,
@@ -697,11 +697,11 @@ var require_Collection = __commonJS({
        * be a Pair instance or a `{ key, value }` object, which may not have a key
        * that already exists in the map.
        */
-      addIn(path54, value) {
-        if (isEmptyPath(path54))
+      addIn(path35, value) {
+        if (isEmptyPath(path35))
           this.add(value);
         else {
-          let [key, ...rest2] = path54, node = this.get(key, !0);
+          let [key, ...rest2] = path35, node = this.get(key, !0);
           if (identity.isCollection(node))
             node.addIn(rest2, value);
           else if (node === void 0 && this.schema)
@@ -714,8 +714,8 @@ var require_Collection = __commonJS({
        * Removes a value from the collection.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path54) {
-        let [key, ...rest2] = path54;
+      deleteIn(path35) {
+        let [key, ...rest2] = path35;
         if (rest2.length === 0)
           return this.delete(key);
         let node = this.get(key, !0);
@@ -728,8 +728,8 @@ var require_Collection = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path54, keepScalar) {
-        let [key, ...rest2] = path54, node = this.get(key, !0);
+      getIn(path35, keepScalar) {
+        let [key, ...rest2] = path35, node = this.get(key, !0);
         return rest2.length === 0 ? !keepScalar && identity.isScalar(node) ? node.value : node : identity.isCollection(node) ? node.getIn(rest2, keepScalar) : void 0;
       }
       hasAllNullValues(allowScalar) {
@@ -743,8 +743,8 @@ var require_Collection = __commonJS({
       /**
        * Checks if the collection includes a value with the key `key`.
        */
-      hasIn(path54) {
-        let [key, ...rest2] = path54;
+      hasIn(path35) {
+        let [key, ...rest2] = path35;
         if (rest2.length === 0)
           return this.has(key);
         let node = this.get(key, !0);
@@ -754,8 +754,8 @@ var require_Collection = __commonJS({
        * Sets a value in this collection. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path54, value) {
-        let [key, ...rest2] = path54;
+      setIn(path35, value) {
+        let [key, ...rest2] = path35;
         if (rest2.length === 0)
           this.set(key, value);
         else {
@@ -888,7 +888,7 @@ ${indent}${text.slice(fold + 1, end2)}`);
 var require_stringifyString = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/stringify/stringifyString.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), foldFlowLines = require_foldFlowLines(), getFoldOptions = (ctx, isBlock) => ({
+    var Scalar = require_Scalar(), foldFlowLines = require_foldFlowLines(), getFoldOptions = (ctx, isBlock) => ({
       indentAtStart: isBlock ? ctx.indent.length : ctx.indentAtStart,
       lineWidth: ctx.options.lineWidth,
       minContentWidth: ctx.options.minContentWidth
@@ -1000,7 +1000,7 @@ ${indent}`) + "'";
       let { blockQuote, commentString, lineWidth } = ctx.options;
       if (!blockQuote || /\n[\t ]+$/.test(value) || /^\s*$/.test(value))
         return quotedString(value, ctx);
-      let indent = ctx.indent || (ctx.forceBlockIndent || containsDocumentMarker(value) ? "  " : ""), literal = blockQuote === "literal" ? !0 : blockQuote === "folded" || type === Scalar2.Scalar.BLOCK_FOLDED ? !1 : type === Scalar2.Scalar.BLOCK_LITERAL ? !0 : !lineLengthOverLimit(value, lineWidth, indent.length);
+      let indent = ctx.indent || (ctx.forceBlockIndent || containsDocumentMarker(value) ? "  " : ""), literal = blockQuote === "literal" ? !0 : blockQuote === "folded" || type === Scalar.Scalar.BLOCK_FOLDED ? !1 : type === Scalar.Scalar.BLOCK_LITERAL ? !0 : !lineLengthOverLimit(value, lineWidth, indent.length);
       if (!value)
         return literal ? `|
 ` : `>
@@ -1033,7 +1033,7 @@ ${indent}`) + "'";
       if (comment && (header += " " + commentString(comment.replace(/ ?[\r\n]+/g, " ")), onComment && onComment()), !literal) {
         let foldedValue = value.replace(/\n+/g, `
 $&`).replace(/(?:^|\n)([\t ].*)(?:([\n\t ]*)\n(?![\n\t ]))?/g, "$1$2").replace(/\n+/g, `$&${indent}`), literalFallback = !1, foldOptions = getFoldOptions(ctx, !0);
-        blockQuote !== "folded" && type !== Scalar2.Scalar.BLOCK_FOLDED && (foldOptions.onOverflow = () => {
+        blockQuote !== "folded" && type !== Scalar.Scalar.BLOCK_FOLDED && (foldOptions.onOverflow = () => {
           literalFallback = !0;
         });
         let body = foldFlowLines.foldFlowLines(`${start}${foldedValue}${end}`, indent, foldFlowLines.FOLD_BLOCK, foldOptions);
@@ -1052,7 +1052,7 @@ ${indent}${start}${value}${end}`;
       if (!value || /^[\n\t ,[\]{}#&*!|>'"%@`]|^[?-]$|^[?-][ \t]|[\n:][ \t]|[ \t]\n|[\n\t ]#|[\n\t :]$/.test(value))
         return implicitKey || inFlow || !value.includes(`
 `) ? quotedString(value, ctx) : blockString(item, ctx, onComment, onChompKeep);
-      if (!implicitKey && !inFlow && type !== Scalar2.Scalar.PLAIN && value.includes(`
+      if (!implicitKey && !inFlow && type !== Scalar.Scalar.PLAIN && value.includes(`
 `))
         return blockString(item, ctx, onComment, onChompKeep);
       if (containsDocumentMarker(value)) {
@@ -1072,17 +1072,17 @@ ${indent}`);
     }
     function stringifyString(item, ctx, onComment, onChompKeep) {
       let { implicitKey, inFlow } = ctx, ss = typeof item.value == "string" ? item : Object.assign({}, item, { value: String(item.value) }), { type } = item;
-      type !== Scalar2.Scalar.QUOTE_DOUBLE && /[\x00-\x08\x0b-\x1f\x7f-\x9f\u{D800}-\u{DFFF}]/u.test(ss.value) && (type = Scalar2.Scalar.QUOTE_DOUBLE);
+      type !== Scalar.Scalar.QUOTE_DOUBLE && /[\x00-\x08\x0b-\x1f\x7f-\x9f\u{D800}-\u{DFFF}]/u.test(ss.value) && (type = Scalar.Scalar.QUOTE_DOUBLE);
       let _stringify = (_type) => {
         switch (_type) {
-          case Scalar2.Scalar.BLOCK_FOLDED:
-          case Scalar2.Scalar.BLOCK_LITERAL:
+          case Scalar.Scalar.BLOCK_FOLDED:
+          case Scalar.Scalar.BLOCK_LITERAL:
             return implicitKey || inFlow ? quotedString(ss.value, ctx) : blockString(ss, ctx, onComment, onChompKeep);
-          case Scalar2.Scalar.QUOTE_DOUBLE:
+          case Scalar.Scalar.QUOTE_DOUBLE:
             return doubleQuotedString(ss.value, ctx);
-          case Scalar2.Scalar.QUOTE_SINGLE:
+          case Scalar.Scalar.QUOTE_SINGLE:
             return singleQuotedString(ss.value, ctx);
-          case Scalar2.Scalar.PLAIN:
+          case Scalar.Scalar.PLAIN:
             return plainString(ss, ctx, onComment, onChompKeep);
           default:
             return null;
@@ -1162,8 +1162,8 @@ var require_stringify = __commonJS({
       } else
         obj = item, tagObj = tags.find((t) => t.nodeClass && obj instanceof t.nodeClass);
       if (!tagObj) {
-        let name21 = obj?.constructor?.name ?? typeof obj;
-        throw new Error(`Tag not resolved for ${name21} value`);
+        let name19 = obj?.constructor?.name ?? typeof obj;
+        throw new Error(`Tag not resolved for ${name19} value`);
       }
       return tagObj;
     }
@@ -1202,7 +1202,7 @@ ${ctx.indent}${str3}` : str3;
 var require_stringifyPair = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/stringify/stringifyPair.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), stringify = require_stringify(), stringifyComment = require_stringifyComment();
+    var identity = require_identity(), Scalar = require_Scalar(), stringify = require_stringify(), stringifyComment = require_stringifyComment();
     function stringifyPair({ key, value }, ctx, onComment, onChompKeep) {
       let { allNullValues, doc, indent, indentStep, options: { commentString, indentSeq, simpleKeys } } = ctx, keyComment = identity.isNode(key) && key.comment || null;
       if (simpleKeys) {
@@ -1213,7 +1213,7 @@ var require_stringifyPair = __commonJS({
           throw new Error(msg);
         }
       }
-      let explicitKey = !simpleKeys && (!key || keyComment && value == null && !ctx.inFlow || identity.isCollection(key) || (identity.isScalar(key) ? key.type === Scalar2.Scalar.BLOCK_FOLDED || key.type === Scalar2.Scalar.BLOCK_LITERAL : typeof key == "object"));
+      let explicitKey = !simpleKeys && (!key || keyComment && value == null && !ctx.inFlow || identity.isCollection(key) || (identity.isScalar(key) ? key.type === Scalar.Scalar.BLOCK_FOLDED || key.type === Scalar.Scalar.BLOCK_LITERAL : typeof key == "object"));
       ctx = Object.assign({}, ctx, {
         allNullValues: !1,
         implicitKey: !explicitKey && (simpleKeys || !allNullValues),
@@ -1287,16 +1287,16 @@ var require_log = __commonJS({
 var require_merge = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), MERGE_KEY = "<<", merge2 = {
+    var identity = require_identity(), Scalar = require_Scalar(), MERGE_KEY = "<<", merge2 = {
       identify: (value) => value === MERGE_KEY || typeof value == "symbol" && value.description === MERGE_KEY,
       default: "key",
       tag: "tag:yaml.org,2002:merge",
       test: /^<<$/,
-      resolve: () => Object.assign(new Scalar2.Scalar(Symbol(MERGE_KEY)), {
+      resolve: () => Object.assign(new Scalar.Scalar(Symbol(MERGE_KEY)), {
         addToJSMap: addMergeToJSMap
       }),
       stringify: () => MERGE_KEY
-    }, isMergeKey = (ctx, key) => (merge2.identify(key) || identity.isScalar(key) && (!key.type || key.type === Scalar2.Scalar.PLAIN) && merge2.identify(key.value)) && ctx?.doc.schema.tags.some((tag) => tag.tag === merge2.tag && tag.default);
+    }, isMergeKey = (ctx, key) => (merge2.identify(key) || identity.isScalar(key) && (!key.type || key.type === Scalar.Scalar.PLAIN) && merge2.identify(key.value)) && ctx?.doc.schema.tags.some((tag) => tag.tag === merge2.tag && tag.default);
     function addMergeToJSMap(ctx, map, value) {
       if (value = ctx && identity.isAlias(value) ? value.resolve(ctx.doc) : value, identity.isSeq(value))
         for (let it of value.items)
@@ -1501,7 +1501,7 @@ ${indent}${end}`;
 var require_YAMLMap = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/YAMLMap.js"(exports) {
     "use strict";
-    var stringifyCollection = require_stringifyCollection(), addPairToJSMap = require_addPairToJSMap(), Collection = require_Collection(), identity = require_identity(), Pair = require_Pair(), Scalar2 = require_Scalar();
+    var stringifyCollection = require_stringifyCollection(), addPairToJSMap = require_addPairToJSMap(), Collection = require_Collection(), identity = require_identity(), Pair = require_Pair(), Scalar = require_Scalar();
     function findPair(items, key) {
       let k = identity.isScalar(key) ? key.value : key;
       for (let it of items)
@@ -1548,7 +1548,7 @@ var require_YAMLMap = __commonJS({
         if (prev) {
           if (!overwrite)
             throw new Error(`Key ${_pair.key} already set`);
-          identity.isScalar(prev.value) && Scalar2.isScalarValue(_pair.value) ? prev.value.value = _pair.value : prev.value = _pair.value;
+          identity.isScalar(prev.value) && Scalar.isScalarValue(_pair.value) ? prev.value.value = _pair.value : prev.value = _pair.value;
         } else if (sortEntries) {
           let i = this.items.findIndex((item) => sortEntries(_pair, item) < 0);
           i === -1 ? this.items.push(_pair) : this.items.splice(i, 0, _pair);
@@ -1623,7 +1623,7 @@ var require_map = __commonJS({
 var require_YAMLSeq = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/YAMLSeq.js"(exports) {
     "use strict";
-    var createNode = require_createNode(), stringifyCollection = require_stringifyCollection(), Collection = require_Collection(), identity = require_identity(), Scalar2 = require_Scalar(), toJS = require_toJS(), YAMLSeq = class extends Collection.Collection {
+    var createNode = require_createNode(), stringifyCollection = require_stringifyCollection(), Collection = require_Collection(), identity = require_identity(), Scalar = require_Scalar(), toJS = require_toJS(), YAMLSeq = class extends Collection.Collection {
       static get tagName() {
         return "tag:yaml.org,2002:seq";
       }
@@ -1674,7 +1674,7 @@ var require_YAMLSeq = __commonJS({
         if (typeof idx != "number")
           throw new Error(`Expected a valid index, not ${key}.`);
         let prev = this.items[idx];
-        identity.isScalar(prev) && Scalar2.isScalarValue(value) ? prev.value = value : this.items[idx] = value;
+        identity.isScalar(prev) && Scalar.isScalarValue(value) ? prev.value = value : this.items[idx] = value;
       }
       toJSON(_, ctx) {
         let seq = [];
@@ -1755,13 +1755,13 @@ var require_string = __commonJS({
 var require_null = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/common/null.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), nullTag = {
+    var Scalar = require_Scalar(), nullTag = {
       identify: (value) => value == null,
-      createNode: () => new Scalar2.Scalar(null),
+      createNode: () => new Scalar.Scalar(null),
       default: !0,
       tag: "tag:yaml.org,2002:null",
       test: /^(?:~|[Nn]ull|NULL)?$/,
-      resolve: () => new Scalar2.Scalar(null),
+      resolve: () => new Scalar.Scalar(null),
       stringify: ({ source }, ctx) => typeof source == "string" && nullTag.test.test(source) ? source : ctx.options.nullStr
     };
     exports.nullTag = nullTag;
@@ -1772,12 +1772,12 @@ var require_null = __commonJS({
 var require_bool = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/core/bool.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), boolTag = {
+    var Scalar = require_Scalar(), boolTag = {
       identify: (value) => typeof value == "boolean",
       default: !0,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:[Tt]rue|TRUE|[Ff]alse|FALSE)$/,
-      resolve: (str3) => new Scalar2.Scalar(str3[0] === "t" || str3[0] === "T"),
+      resolve: (str3) => new Scalar.Scalar(str3[0] === "t" || str3[0] === "T"),
       stringify({ source, value }, ctx) {
         if (source && boolTag.test.test(source)) {
           let sv = source[0] === "t" || source[0] === "T";
@@ -1819,7 +1819,7 @@ var require_stringifyNumber = __commonJS({
 var require_float = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/core/float.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
+    var Scalar = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
       identify: (value) => typeof value == "number",
       default: !0,
       tag: "tag:yaml.org,2002:float",
@@ -1843,7 +1843,7 @@ var require_float = __commonJS({
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:\.[0-9]+|[0-9]+\.[0-9]*)$/,
       resolve(str3) {
-        let node = new Scalar2.Scalar(parseFloat(str3)), dot = str3.indexOf(".");
+        let node = new Scalar.Scalar(parseFloat(str3)), dot = str3.indexOf(".");
         return dot !== -1 && str3[str3.length - 1] === "0" && (node.minFractionDigits = str3.length - dot - 1), node;
       },
       stringify: stringifyNumber.stringifyNumber
@@ -1918,7 +1918,7 @@ var require_schema = __commonJS({
 var require_schema2 = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/json/schema.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), map = require_map(), seq = require_seq();
+    var Scalar = require_Scalar(), map = require_map(), seq = require_seq();
     function intIdentify(value) {
       return typeof value == "bigint" || Number.isInteger(value);
     }
@@ -1932,7 +1932,7 @@ var require_schema2 = __commonJS({
       },
       {
         identify: (value) => value == null,
-        createNode: () => new Scalar2.Scalar(null),
+        createNode: () => new Scalar.Scalar(null),
         default: !0,
         tag: "tag:yaml.org,2002:null",
         test: /^null$/,
@@ -1979,7 +1979,7 @@ var require_schema2 = __commonJS({
 var require_binary = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/binary.js"(exports) {
     "use strict";
-    var node_buffer = __require("node:buffer"), Scalar2 = require_Scalar(), stringifyString = require_stringifyString(), binary = {
+    var node_buffer = __require("node:buffer"), Scalar = require_Scalar(), stringifyString = require_stringifyString(), binary = {
       identify: (value) => value instanceof Uint8Array,
       // Buffer inherits from Uint8Array
       default: !1,
@@ -2016,11 +2016,11 @@ var require_binary = __commonJS({
           str3 = btoa(s);
         } else
           throw new Error("This environment does not support writing binary tags; either Buffer or btoa is required");
-        if (type || (type = Scalar2.Scalar.BLOCK_LITERAL), type !== Scalar2.Scalar.QUOTE_DOUBLE) {
+        if (type || (type = Scalar.Scalar.BLOCK_LITERAL), type !== Scalar.Scalar.QUOTE_DOUBLE) {
           let lineWidth = Math.max(ctx.options.lineWidth - ctx.indent.length, ctx.options.minContentWidth), n = Math.ceil(str3.length / lineWidth), lines = new Array(n);
           for (let i = 0, o = 0; i < n; ++i, o += lineWidth)
             lines[i] = str3.substr(o, lineWidth);
-          str3 = lines.join(type === Scalar2.Scalar.BLOCK_LITERAL ? `
+          str3 = lines.join(type === Scalar.Scalar.BLOCK_LITERAL ? `
 ` : " ");
         }
         return stringifyString.stringifyString({ comment, type, value: str3 }, ctx, onComment, onChompKeep);
@@ -2034,7 +2034,7 @@ var require_binary = __commonJS({
 var require_pairs = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports) {
     "use strict";
-    var identity = require_identity(), Pair = require_Pair(), Scalar2 = require_Scalar(), YAMLSeq = require_YAMLSeq();
+    var identity = require_identity(), Pair = require_Pair(), Scalar = require_Scalar(), YAMLSeq = require_YAMLSeq();
     function resolvePairs(seq, onError) {
       if (identity.isSeq(seq))
         for (let i = 0; i < seq.items.length; ++i) {
@@ -2042,7 +2042,7 @@ var require_pairs = __commonJS({
           if (!identity.isPair(item)) {
             if (identity.isMap(item)) {
               item.items.length > 1 && onError("Each pair must have its own sequence indicator");
-              let pair = item.items[0] || new Pair.Pair(new Scalar2.Scalar(null));
+              let pair = item.items[0] || new Pair.Pair(new Scalar.Scalar(null));
               if (item.commentBefore && (pair.key.commentBefore = pair.key.commentBefore ? `${item.commentBefore}
 ${pair.key.commentBefore}` : item.commentBefore), item.comment) {
                 let cn = pair.value ?? pair.key;
@@ -2150,7 +2150,7 @@ var require_omap = __commonJS({
 var require_bool2 = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/bool.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar();
+    var Scalar = require_Scalar();
     function boolStringify({ value, source }, ctx) {
       return source && (value ? trueTag : falseTag).test.test(source) ? source : value ? ctx.options.trueStr : ctx.options.falseStr;
     }
@@ -2159,14 +2159,14 @@ var require_bool2 = __commonJS({
       default: !0,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:Y|y|[Yy]es|YES|[Tt]rue|TRUE|[Oo]n|ON)$/,
-      resolve: () => new Scalar2.Scalar(!0),
+      resolve: () => new Scalar.Scalar(!0),
       stringify: boolStringify
     }, falseTag = {
       identify: (value) => value === !1,
       default: !0,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:N|n|[Nn]o|NO|[Ff]alse|FALSE|[Oo]ff|OFF)$/,
-      resolve: () => new Scalar2.Scalar(!1),
+      resolve: () => new Scalar.Scalar(!1),
       stringify: boolStringify
     };
     exports.falseTag = falseTag;
@@ -2178,7 +2178,7 @@ var require_bool2 = __commonJS({
 var require_float2 = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/yaml-1.1/float.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
+    var Scalar = require_Scalar(), stringifyNumber = require_stringifyNumber(), floatNaN = {
       identify: (value) => typeof value == "number",
       default: !0,
       tag: "tag:yaml.org,2002:float",
@@ -2202,7 +2202,7 @@ var require_float2 = __commonJS({
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:[0-9][0-9_]*)?\.[0-9_]*$/,
       resolve(str3) {
-        let node = new Scalar2.Scalar(parseFloat(str3.replace(/_/g, ""))), dot = str3.indexOf(".");
+        let node = new Scalar.Scalar(parseFloat(str3.replace(/_/g, ""))), dot = str3.indexOf(".");
         if (dot !== -1) {
           let f = str3.substring(dot + 1).replace(/_/g, "");
           f[f.length - 1] === "0" && (node.minFractionDigits = f.length);
@@ -2521,7 +2521,7 @@ var require_tags = __commonJS({
 var require_Schema = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/schema/Schema.js"(exports) {
     "use strict";
-    var identity = require_identity(), map = require_map(), seq = require_seq(), string = require_string(), tags = require_tags(), sortMapEntriesByKey = (a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0, Schema14 = class _Schema {
+    var identity = require_identity(), map = require_map(), seq = require_seq(), string = require_string(), tags = require_tags(), sortMapEntriesByKey = (a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0, Schema12 = class _Schema {
       constructor({ compat, customTags, merge: merge2, resolveKnownTags, schema, sortMapEntries, toStringDefaults }) {
         this.compat = Array.isArray(compat) ? tags.getTags(compat, "compat") : compat ? tags.getTags(null, compat) : null, this.name = typeof schema == "string" && schema || "core", this.knownTags = resolveKnownTags ? tags.coreKnownTags : {}, this.tags = tags.getTags(customTags, this.name, merge2), this.toStringOptions = toStringDefaults ?? null, Object.defineProperty(this, identity.MAP, { value: map.map }), Object.defineProperty(this, identity.SCALAR, { value: string.string }), Object.defineProperty(this, identity.SEQ, { value: seq.seq }), this.sortMapEntries = typeof sortMapEntries == "function" ? sortMapEntries : sortMapEntries === !0 ? sortMapEntriesByKey : null;
       }
@@ -2530,7 +2530,7 @@ var require_Schema = __commonJS({
         return copy.tags = this.tags.slice(), copy;
       }
     };
-    exports.Schema = Schema14;
+    exports.Schema = Schema12;
   }
 });
 
@@ -2588,7 +2588,7 @@ var require_stringifyDocument = __commonJS({
 var require_Document = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/doc/Document.js"(exports) {
     "use strict";
-    var Alias = require_Alias(), Collection = require_Collection(), identity = require_identity(), Pair = require_Pair(), toJS = require_toJS(), Schema14 = require_Schema(), stringifyDocument = require_stringifyDocument(), anchors = require_anchors(), applyReviver = require_applyReviver(), createNode = require_createNode(), directives = require_directives(), Document = class _Document {
+    var Alias = require_Alias(), Collection = require_Collection(), identity = require_identity(), Pair = require_Pair(), toJS = require_toJS(), Schema12 = require_Schema(), stringifyDocument = require_stringifyDocument(), anchors = require_anchors(), applyReviver = require_applyReviver(), createNode = require_createNode(), directives = require_directives(), Document = class _Document {
       constructor(value, replacer, options) {
         this.commentBefore = null, this.comment = null, this.errors = [], this.warnings = [], Object.defineProperty(this, identity.NODE_TYPE, { value: identity.DOC });
         let _replacer = null;
@@ -2623,8 +2623,8 @@ var require_Document = __commonJS({
         assertCollection(this.contents) && this.contents.add(value);
       }
       /** Adds a value to the document. */
-      addIn(path54, value) {
-        assertCollection(this.contents) && this.contents.addIn(path54, value);
+      addIn(path35, value) {
+        assertCollection(this.contents) && this.contents.addIn(path35, value);
       }
       /**
        * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
@@ -2635,11 +2635,11 @@ var require_Document = __commonJS({
        * `name` will be used as a prefix for a new unique anchor.
        * If `name` is undefined, the generated anchor will use 'a' as a prefix.
        */
-      createAlias(node, name21) {
+      createAlias(node, name19) {
         if (!node.anchor) {
           let prev = anchors.anchorNames(this);
           node.anchor = // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-          !name21 || prev.has(name21) ? anchors.findNewAnchor(name21 || "a", prev) : name21;
+          !name19 || prev.has(name19) ? anchors.findNewAnchor(name19 || "a", prev) : name19;
         }
         return new Alias.Alias(node.anchor);
       }
@@ -2685,8 +2685,8 @@ var require_Document = __commonJS({
        * Removes a value from the document.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path54) {
-        return Collection.isEmptyPath(path54) ? this.contents == null ? !1 : (this.contents = null, !0) : assertCollection(this.contents) ? this.contents.deleteIn(path54) : !1;
+      deleteIn(path35) {
+        return Collection.isEmptyPath(path35) ? this.contents == null ? !1 : (this.contents = null, !0) : assertCollection(this.contents) ? this.contents.deleteIn(path35) : !1;
       }
       /**
        * Returns item at `key`, or `undefined` if not found. By default unwraps
@@ -2701,8 +2701,8 @@ var require_Document = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path54, keepScalar) {
-        return Collection.isEmptyPath(path54) ? !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents : identity.isCollection(this.contents) ? this.contents.getIn(path54, keepScalar) : void 0;
+      getIn(path35, keepScalar) {
+        return Collection.isEmptyPath(path35) ? !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents : identity.isCollection(this.contents) ? this.contents.getIn(path35, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
@@ -2713,8 +2713,8 @@ var require_Document = __commonJS({
       /**
        * Checks if the document includes a value at `path`.
        */
-      hasIn(path54) {
-        return Collection.isEmptyPath(path54) ? this.contents !== void 0 : identity.isCollection(this.contents) ? this.contents.hasIn(path54) : !1;
+      hasIn(path35) {
+        return Collection.isEmptyPath(path35) ? this.contents !== void 0 : identity.isCollection(this.contents) ? this.contents.hasIn(path35) : !1;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -2727,8 +2727,8 @@ var require_Document = __commonJS({
        * Sets a value in this document. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path54, value) {
-        Collection.isEmptyPath(path54) ? this.contents = value : this.contents == null ? this.contents = Collection.collectionFromPath(this.schema, Array.from(path54), value) : assertCollection(this.contents) && this.contents.setIn(path54, value);
+      setIn(path35, value) {
+        Collection.isEmptyPath(path35) ? this.contents = value : this.contents == null ? this.contents = Collection.collectionFromPath(this.schema, Array.from(path35), value) : assertCollection(this.contents) && this.contents.setIn(path35, value);
       }
       /**
        * Change the YAML version and schema used by the document.
@@ -2759,7 +2759,7 @@ var require_Document = __commonJS({
         if (options.schema instanceof Object)
           this.schema = options.schema;
         else if (opt)
-          this.schema = new Schema14.Schema(Object.assign(opt, options));
+          this.schema = new Schema12.Schema(Object.assign(opt, options));
         else
           throw new Error("With a null YAML version, the { schema: Schema } option is required");
       }
@@ -2812,8 +2812,8 @@ var require_errors = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/errors.js"(exports) {
     "use strict";
     var YAMLError = class extends Error {
-      constructor(name21, pos, code, message) {
-        super(), this.name = name21, this.code = code, this.message = message, this.pos = pos;
+      constructor(name19, pos, code, message) {
+        super(), this.name = name19, this.code = code, this.message = message, this.pos = pos;
       }
     }, YAMLParseError = class extends YAMLError {
       constructor(pos, code, message) {
@@ -2823,19 +2823,19 @@ var require_errors = __commonJS({
       constructor(pos, code, message) {
         super("YAMLWarning", pos, code, message);
       }
-    }, prettifyError = (src, lc2) => (error) => {
+    }, prettifyError = (src, lc) => (error) => {
       if (error.pos[0] === -1)
         return;
-      error.linePos = error.pos.map((pos) => lc2.linePos(pos));
+      error.linePos = error.pos.map((pos) => lc.linePos(pos));
       let { line, col } = error.linePos[0];
       error.message += ` at line ${line}, column ${col}`;
-      let ci = col - 1, lineStr = src.substring(lc2.lineStarts[line - 1], lc2.lineStarts[line]).replace(/[\n\r]+$/, "");
+      let ci = col - 1, lineStr = src.substring(lc.lineStarts[line - 1], lc.lineStarts[line]).replace(/[\n\r]+$/, "");
       if (ci >= 60 && lineStr.length > 80) {
         let trimStart = Math.min(ci - 39, lineStr.length - 79);
         lineStr = "\u2026" + lineStr.substring(trimStart), ci -= trimStart - 1;
       }
       if (lineStr.length > 80 && (lineStr = lineStr.substring(0, 79) + "\u2026"), line > 1 && /^ *$/.test(lineStr.substring(0, ci))) {
-        let prev = src.substring(lc2.lineStarts[line - 2], lc2.lineStarts[line - 1]);
+        let prev = src.substring(lc.lineStarts[line - 2], lc.lineStarts[line - 1]);
         prev.length > 80 && (prev = prev.substring(0, 79) + `\u2026
 `), lineStr = prev + lineStr;
       }
@@ -3119,7 +3119,7 @@ var require_resolve_flow_collection = __commonJS({
     "use strict";
     var identity = require_identity(), Pair = require_Pair(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), resolveEnd = require_resolve_end(), resolveProps = require_resolve_props(), utilContainsNewline = require_util_contains_newline(), utilMapIncludes = require_util_map_includes(), blockMsg = "Block collections are not allowed within flow collections", isBlock = (token) => token && (token.type === "block-map" || token.type === "block-seq");
     function resolveFlowCollection({ composeNode, composeEmptyNode }, ctx, fc, onError, tag) {
-      let isMap2 = fc.start.source === "{", fcName = isMap2 ? "flow map" : "flow sequence", NodeClass = tag?.nodeClass ?? (isMap2 ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq), coll = new NodeClass(ctx.schema);
+      let isMap = fc.start.source === "{", fcName = isMap ? "flow map" : "flow sequence", NodeClass = tag?.nodeClass ?? (isMap ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq), coll = new NodeClass(ctx.schema);
       coll.flow = !0;
       let atRoot = ctx.atRoot;
       atRoot && (ctx.atRoot = !1), ctx.atKey && (ctx.atKey = !1);
@@ -3140,7 +3140,7 @@ var require_resolve_flow_collection = __commonJS({
 ` + props.comment : coll.comment = props.comment), offset = props.end;
             continue;
           }
-          !isMap2 && ctx.options.strict && utilContainsNewline.containsNewline(key) && onError(
+          !isMap && ctx.options.strict && utilContainsNewline.containsNewline(key) && onError(
             key,
             // checked by containsNewline()
             "MULTILINE_IMPLICIT_KEY",
@@ -3168,7 +3168,7 @@ var require_resolve_flow_collection = __commonJS({
 ` + prevItemComment : prev.comment = prevItemComment, props.comment = props.comment.substring(prevItemComment.length + 1);
           }
         }
-        if (!isMap2 && !sep && !props.found) {
+        if (!isMap && !sep && !props.found) {
           let valueNode = value ? composeNode(ctx, value, props, onError) : composeEmptyNode(ctx, props.end, sep, null, props, onError);
           coll.items.push(valueNode), offset = valueNode.range[2], isBlock(value) && onError(valueNode.range, "BLOCK_IN_FLOW", blockMsg);
         } else {
@@ -3185,7 +3185,7 @@ var require_resolve_flow_collection = __commonJS({
             startOnNewline: !1
           });
           if (valueProps.found) {
-            if (!isMap2 && !props.found && ctx.options.strict) {
+            if (!isMap && !props.found && ctx.options.strict) {
               if (sep)
                 for (let st of sep) {
                   if (st === valueProps.found)
@@ -3202,7 +3202,7 @@ var require_resolve_flow_collection = __commonJS({
           valueNode ? isBlock(value) && onError(valueNode.range, "BLOCK_IN_FLOW", blockMsg) : valueProps.comment && (keyNode.comment ? keyNode.comment += `
 ` + valueProps.comment : keyNode.comment = valueProps.comment);
           let pair = new Pair.Pair(keyNode, valueNode);
-          if (ctx.options.keepSourceTokens && (pair.srcToken = collItem), isMap2) {
+          if (ctx.options.keepSourceTokens && (pair.srcToken = collItem), isMap) {
             let map = coll;
             utilMapIncludes.mapIncludes(ctx, map.items, keyNode) && onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique"), map.items.push(pair);
           } else {
@@ -3214,11 +3214,11 @@ var require_resolve_flow_collection = __commonJS({
           offset = valueNode ? valueNode.range[2] : valueProps.end;
         }
       }
-      let expectedEnd = isMap2 ? "}" : "]", [ce, ...ee] = fc.end, cePos = offset;
+      let expectedEnd = isMap ? "}" : "]", [ce, ...ee] = fc.end, cePos = offset;
       if (ce && ce.source === expectedEnd)
         cePos = ce.offset + ce.source.length;
       else {
-        let name21 = fcName[0].toUpperCase() + fcName.substring(1), msg = atRoot ? `${name21} must end with a ${expectedEnd}` : `${name21} in block collection must be sufficiently indented and end with a ${expectedEnd}`;
+        let name19 = fcName[0].toUpperCase() + fcName.substring(1), msg = atRoot ? `${name19} must end with a ${expectedEnd}` : `${name19} in block collection must be sufficiently indented and end with a ${expectedEnd}`;
         onError(offset, atRoot ? "MISSING_CHAR" : "BAD_INDENT", msg), ce && ce.source.length !== 1 && ee.unshift(ce);
       }
       if (ee.length > 0) {
@@ -3237,7 +3237,7 @@ var require_resolve_flow_collection = __commonJS({
 var require_compose_collection = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/compose-collection.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), resolveBlockMap = require_resolve_block_map(), resolveBlockSeq = require_resolve_block_seq(), resolveFlowCollection = require_resolve_flow_collection();
+    var identity = require_identity(), Scalar = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), resolveBlockMap = require_resolve_block_map(), resolveBlockSeq = require_resolve_block_seq(), resolveFlowCollection = require_resolve_flow_collection();
     function resolveCollection(CN, ctx, token, onError, tagName, tag) {
       let coll = token.type === "block-map" ? resolveBlockMap.resolveBlockMap(CN, ctx, token, onError, tag) : token.type === "block-seq" ? resolveBlockSeq.resolveBlockSeq(CN, ctx, token, onError, tag) : resolveFlowCollection.resolveFlowCollection(CN, ctx, token, onError, tag), Coll = coll.constructor;
       return tagName === "!" || tagName === Coll.tagName ? (coll.tag = Coll.tagName, coll) : (tagName && (coll.tag = tagName), coll);
@@ -3259,7 +3259,7 @@ var require_compose_collection = __commonJS({
         else
           return kt ? onError(tagToken, "BAD_COLLECTION_TYPE", `${kt.tag} used for ${expType} collection, but expects ${kt.collection ?? "scalar"}`, !0) : onError(tagToken, "TAG_RESOLVE_FAILED", `Unresolved tag: ${tagName}`, !0), resolveCollection(CN, ctx, token, onError, tagName);
       }
-      let coll = resolveCollection(CN, ctx, token, onError, tagName, tag), res = tag.resolve?.(coll, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg), ctx.options) ?? coll, node = identity.isNode(res) ? res : new Scalar2.Scalar(res);
+      let coll = resolveCollection(CN, ctx, token, onError, tagName, tag), res = tag.resolve?.(coll, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg), ctx.options) ?? coll, node = identity.isNode(res) ? res : new Scalar.Scalar(res);
       return node.range = coll.range, node.tag = tagName, tag?.format && (node.format = tag.format), node;
     }
     exports.composeCollection = composeCollection;
@@ -3270,12 +3270,12 @@ var require_compose_collection = __commonJS({
 var require_resolve_block_scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/resolve-block-scalar.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar();
+    var Scalar = require_Scalar();
     function resolveBlockScalar(ctx, scalar, onError) {
       let start = scalar.offset, header = parseBlockScalarHeader(scalar, ctx.options.strict, onError);
       if (!header)
         return { value: "", type: null, comment: "", range: [start, start, start] };
-      let type = header.mode === ">" ? Scalar2.Scalar.BLOCK_FOLDED : Scalar2.Scalar.BLOCK_LITERAL, lines = scalar.source ? splitLines(scalar.source) : [], chompStart = lines.length;
+      let type = header.mode === ">" ? Scalar.Scalar.BLOCK_FOLDED : Scalar.Scalar.BLOCK_LITERAL, lines = scalar.source ? splitLines(scalar.source) : [], chompStart = lines.length;
       for (let i = lines.length - 1; i >= 0; --i) {
         let content = lines[i][1];
         if (content === "" || content === "\r")
@@ -3313,7 +3313,7 @@ var require_resolve_block_scalar = __commonJS({
           let message = `Block scalar lines must not be less indented than their ${header.indent ? "explicit indentation indicator" : "first line"}`;
           onError(offset - content.length - (crlf ? 2 : 1), "BAD_INDENT", message), indent = "";
         }
-        type === Scalar2.Scalar.BLOCK_LITERAL ? (value += sep + indent.slice(trimIndent) + content, sep = `
+        type === Scalar.Scalar.BLOCK_LITERAL ? (value += sep + indent.slice(trimIndent) + content, sep = `
 `) : indent.length > trimIndent || content[0] === "	" ? (sep === " " ? sep = `
 ` : !prevMoreIndented && sep === `
 ` && (sep = `
@@ -3397,18 +3397,18 @@ var require_resolve_block_scalar = __commonJS({
 var require_resolve_flow_scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/resolve-flow-scalar.js"(exports) {
     "use strict";
-    var Scalar2 = require_Scalar(), resolveEnd = require_resolve_end();
+    var Scalar = require_Scalar(), resolveEnd = require_resolve_end();
     function resolveFlowScalar(scalar, strict, onError) {
       let { offset, type, source, end } = scalar, _type, value, _onError = (rel, code, msg) => onError(offset + rel, code, msg);
       switch (type) {
         case "scalar":
-          _type = Scalar2.Scalar.PLAIN, value = plainValue(source, _onError);
+          _type = Scalar.Scalar.PLAIN, value = plainValue(source, _onError);
           break;
         case "single-quoted-scalar":
-          _type = Scalar2.Scalar.QUOTE_SINGLE, value = singleQuotedValue(source, _onError);
+          _type = Scalar.Scalar.QUOTE_SINGLE, value = singleQuotedValue(source, _onError);
           break;
         case "double-quoted-scalar":
-          _type = Scalar2.Scalar.QUOTE_DOUBLE, value = doubleQuotedValue(source, _onError);
+          _type = Scalar.Scalar.QUOTE_DOUBLE, value = doubleQuotedValue(source, _onError);
           break;
         /* istanbul ignore next should not happen */
         default:
@@ -3577,17 +3577,17 @@ var require_resolve_flow_scalar = __commonJS({
 var require_compose_scalar = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/compose/compose-scalar.js"(exports) {
     "use strict";
-    var identity = require_identity(), Scalar2 = require_Scalar(), resolveBlockScalar = require_resolve_block_scalar(), resolveFlowScalar = require_resolve_flow_scalar();
+    var identity = require_identity(), Scalar = require_Scalar(), resolveBlockScalar = require_resolve_block_scalar(), resolveFlowScalar = require_resolve_flow_scalar();
     function composeScalar(ctx, token, tagToken, onError) {
       let { value, type, comment, range } = token.type === "block-scalar" ? resolveBlockScalar.resolveBlockScalar(ctx, token, onError) : resolveFlowScalar.resolveFlowScalar(token, ctx.options.strict, onError), tagName = tagToken ? ctx.directives.tagName(tagToken.source, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg)) : null, tag;
       ctx.options.stringKeys && ctx.atKey ? tag = ctx.schema[identity.SCALAR] : tagName ? tag = findScalarTagByName(ctx.schema, value, tagName, tagToken, onError) : token.type === "scalar" ? tag = findScalarTagByTest(ctx, value, token, onError) : tag = ctx.schema[identity.SCALAR];
       let scalar;
       try {
         let res = tag.resolve(value, (msg) => onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), ctx.options);
-        scalar = identity.isScalar(res) ? res : new Scalar2.Scalar(res);
+        scalar = identity.isScalar(res) ? res : new Scalar.Scalar(res);
       } catch (error) {
         let msg = error instanceof Error ? error.message : String(error);
-        onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), scalar = new Scalar2.Scalar(value);
+        onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), scalar = new Scalar.Scalar(value);
       }
       return scalar.range = range, scalar.source = value, type && (scalar.type = type), tagName && (scalar.tag = tagName), tag.format && (scalar.format = tag.format), comment && (scalar.comment = comment), scalar;
     }
@@ -4104,15 +4104,15 @@ var require_cst_visit = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/parse/cst-visit.js"(exports) {
     "use strict";
     var BREAK = Symbol("break visit"), SKIP = Symbol("skip children"), REMOVE = Symbol("remove item");
-    function visit2(cst, visitor) {
+    function visit(cst, visitor) {
       "type" in cst && cst.type === "document" && (cst = { start: cst.start, value: cst.value }), _visit(Object.freeze([]), cst, visitor);
     }
-    visit2.BREAK = BREAK;
-    visit2.SKIP = SKIP;
-    visit2.REMOVE = REMOVE;
-    visit2.itemAtPath = (cst, path54) => {
+    visit.BREAK = BREAK;
+    visit.SKIP = SKIP;
+    visit.REMOVE = REMOVE;
+    visit.itemAtPath = (cst, path35) => {
       let item = cst;
-      for (let [field3, index2] of path54) {
+      for (let [field3, index2] of path35) {
         let tok = item?.[field3];
         if (tok && "items" in tok)
           item = tok.items[index2];
@@ -4121,21 +4121,21 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit2.parentCollection = (cst, path54) => {
-      let parent = visit2.itemAtPath(cst, path54.slice(0, -1)), field3 = path54[path54.length - 1][0], coll = parent?.[field3];
+    visit.parentCollection = (cst, path35) => {
+      let parent = visit.itemAtPath(cst, path35.slice(0, -1)), field3 = path35[path35.length - 1][0], coll = parent?.[field3];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
     };
-    function _visit(path54, item, visitor) {
-      let ctrl = visitor(item, path54);
+    function _visit(path35, item, visitor) {
+      let ctrl = visitor(item, path35);
       if (typeof ctrl == "symbol")
         return ctrl;
       for (let field3 of ["key", "value"]) {
         let token = item[field3];
         if (token && "items" in token) {
           for (let i = 0; i < token.items.length; ++i) {
-            let ci = _visit(Object.freeze(path54.concat([[field3, i]])), token.items[i], visitor);
+            let ci = _visit(Object.freeze(path35.concat([[field3, i]])), token.items[i], visitor);
             if (typeof ci == "number")
               i = ci - 1;
             else {
@@ -4144,12 +4144,12 @@ var require_cst_visit = __commonJS({
               ci === REMOVE && (token.items.splice(i, 1), i -= 1);
             }
           }
-          typeof ctrl == "function" && field3 === "key" && (ctrl = ctrl(item, path54));
+          typeof ctrl == "function" && field3 === "key" && (ctrl = ctrl(item, path35));
         }
       }
-      return typeof ctrl == "function" ? ctrl(item, path54) : ctrl;
+      return typeof ctrl == "function" ? ctrl(item, path35) : ctrl;
     }
-    exports.visit = visit2;
+    exports.visit = visit;
   }
 });
 
@@ -5135,8 +5135,8 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              let fs27 = this.flowScalar(this.type);
-              atNextItem || it.value ? (map.items.push({ start, key: fs27, sep: [] }), this.onKeyLine = !0) : it.sep ? this.stack.push(fs27) : (Object.assign(it, { key: fs27, sep: [] }), this.onKeyLine = !0);
+              let fs19 = this.flowScalar(this.type);
+              atNextItem || it.value ? (map.items.push({ start, key: fs19, sep: [] }), this.onKeyLine = !0) : it.sep ? this.stack.push(fs19) : (Object.assign(it, { key: fs19, sep: [] }), this.onKeyLine = !0);
               return;
             }
             default: {
@@ -5234,8 +5234,8 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              let fs27 = this.flowScalar(this.type);
-              !it || it.value ? fc.items.push({ start: [], key: fs27, sep: [] }) : it.sep ? this.stack.push(fs27) : Object.assign(it, { key: fs27, sep: [] });
+              let fs19 = this.flowScalar(this.type);
+              !it || it.value ? fc.items.push({ start: [], key: fs19, sep: [] }) : it.sep ? this.stack.push(fs19) : Object.assign(it, { key: fs19, sep: [] });
               return;
             }
             case "flow-map-end":
@@ -5381,7 +5381,7 @@ var require_public_api = __commonJS({
           doc.errors.forEach(errors.prettifyError(source, lineCounter2)), doc.warnings.forEach(errors.prettifyError(source, lineCounter2));
       return docs.length > 0 ? docs : Object.assign([], { empty: !0 }, composer$1.streamInfo());
     }
-    function parseDocument2(source, options = {}) {
+    function parseDocument(source, options = {}) {
       let { lineCounter: lineCounter2, prettyErrors } = parseOptions(options), parser$1 = new parser.Parser(lineCounter2?.addNewLine), composer$1 = new composer.Composer(options), doc = null;
       for (let _doc of composer$1.compose(parser$1.parse(source), !0, source.length))
         if (!doc)
@@ -5395,7 +5395,7 @@ var require_public_api = __commonJS({
     function parse(src, reviver, options) {
       let _reviver;
       typeof reviver == "function" ? _reviver = reviver : options === void 0 && reviver && typeof reviver == "object" && (options = reviver);
-      let doc = parseDocument2(src, options);
+      let doc = parseDocument(src, options);
       if (!doc)
         return null;
       if (doc.warnings.forEach((warning) => log.warn(doc.options.logLevel, warning)), doc.errors.length > 0) {
@@ -5420,7 +5420,7 @@ var require_public_api = __commonJS({
     }
     exports.parse = parse;
     exports.parseAllDocuments = parseAllDocuments;
-    exports.parseDocument = parseDocument2;
+    exports.parseDocument = parseDocument;
     exports.stringify = stringify;
   }
 });
@@ -5429,10 +5429,10 @@ var require_public_api = __commonJS({
 var require_dist = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/index.js"(exports) {
     "use strict";
-    var composer = require_composer(), Document = require_Document(), Schema14 = require_Schema(), errors = require_errors(), Alias = require_Alias(), identity = require_identity(), Pair = require_Pair(), Scalar2 = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), cst = require_cst(), lexer = require_lexer(), lineCounter = require_line_counter(), parser = require_parser(), publicApi = require_public_api(), visit2 = require_visit();
+    var composer = require_composer(), Document = require_Document(), Schema12 = require_Schema(), errors = require_errors(), Alias = require_Alias(), identity = require_identity(), Pair = require_Pair(), Scalar = require_Scalar(), YAMLMap = require_YAMLMap(), YAMLSeq = require_YAMLSeq(), cst = require_cst(), lexer = require_lexer(), lineCounter = require_line_counter(), parser = require_parser(), publicApi = require_public_api(), visit = require_visit();
     exports.Composer = composer.Composer;
     exports.Document = Document.Document;
-    exports.Schema = Schema14.Schema;
+    exports.Schema = Schema12.Schema;
     exports.YAMLError = errors.YAMLError;
     exports.YAMLParseError = errors.YAMLParseError;
     exports.YAMLWarning = errors.YAMLWarning;
@@ -5446,7 +5446,7 @@ var require_dist = __commonJS({
     exports.isScalar = identity.isScalar;
     exports.isSeq = identity.isSeq;
     exports.Pair = Pair.Pair;
-    exports.Scalar = Scalar2.Scalar;
+    exports.Scalar = Scalar.Scalar;
     exports.YAMLMap = YAMLMap.YAMLMap;
     exports.YAMLSeq = YAMLSeq.YAMLSeq;
     exports.CST = cst;
@@ -5457,17 +5457,17 @@ var require_dist = __commonJS({
     exports.parseAllDocuments = publicApi.parseAllDocuments;
     exports.parseDocument = publicApi.parseDocument;
     exports.stringify = publicApi.stringify;
-    exports.visit = visit2.visit;
-    exports.visitAsync = visit2.visitAsync;
+    exports.visit = visit.visit;
+    exports.visitAsync = visit.visitAsync;
   }
 });
 
 // packages/bundle/src/host/index.ts
-import os10 from "node:os";
-import path53 from "node:path";
+import os8 from "node:os";
+import path34 from "node:path";
 import { Service } from "@deepseek-ai/cordis";
-import Schema13 from "@deepseek-ai/schemastery";
-import { resolveDshHome as resolveDshHome13 } from "@deepseek-ai/dsh-home-paths";
+import Schema11 from "@deepseek-ai/schemastery";
+import { resolveDshHome as resolveDshHome11 } from "@deepseek-ai/dsh-home-paths";
 
 // packages/shared/src/catalog.ts
 var MODULE_CATALOG = [
@@ -5552,7 +5552,6 @@ var MODULE_CATALOG = [
     hasHost: !0,
     hasClient: !0,
     defaultEnabled: !0,
-    dependsOn: ["sidebar-chat"],
     rpcNamespace: "dshSideQuestion"
   },
   {
@@ -5725,13 +5724,13 @@ function createDefaultToggleMap() {
 }
 
 // packages/shared/src/fault-isolation.ts
-function normalizeLegacyPackageName(name21) {
-  if (!name21) return "";
-  if (name21.startsWith("@")) {
-    let slash = name21.indexOf("/");
-    if (slash > 0) return name21.slice(slash + 1);
+function normalizeLegacyPackageName(name19) {
+  if (!name19) return "";
+  if (name19.startsWith("@")) {
+    let slash = name19.indexOf("/");
+    if (slash > 0) return name19.slice(slash + 1);
   }
-  return name21;
+  return name19;
 }
 function detectLegacyPluginConflicts(ctx, legacyPackageNames) {
   let conflicts = /* @__PURE__ */ new Set(), target = new Set(legacyPackageNames), loader;
@@ -5744,10 +5743,13 @@ function detectLegacyPluginConflicts(ctx, legacyPackageNames) {
   if (rawEntries && typeof rawEntries[Symbol.iterator] == "function")
     for (let entry2 of rawEntries) {
       if (!entry2 || entry2.disabled) continue;
-      let pkgName = typeof entry2.options?.name == "string" ? entry2.options.name : typeof entry2.name == "string" ? entry2.name : "", rowId = typeof entry2.options?.id == "string" ? entry2.options.id : typeof entry2.id == "string" ? entry2.id : "", normalizedPkg = normalizeLegacyPackageName(pkgName);
+      let pkgName = typeof entry2.options?.name == "string" ? entry2.options.name.trim() : typeof entry2.name == "string" ? entry2.name.trim() : "";
+      if (!pkgName || pkgName === "better-deepseek-harness" || pkgName.startsWith("better-deepseek-harness/"))
+        continue;
+      let rowId = typeof entry2.options?.id == "string" ? entry2.options.id : typeof entry2.id == "string" ? entry2.id : "", normalizedPkg = normalizeLegacyPackageName(pkgName);
       target.has(pkgName) ? conflicts.add(pkgName) : target.has(normalizedPkg) && conflicts.add(normalizedPkg), target.has(rowId) && conflicts.add(rowId);
     }
-  let registry = ctx?.root?.registry;
+  let registry = ctx?.registry;
   if (registry && typeof registry.values == "function")
     for (let runtime2 of registry.values()) {
       let runtimeName = runtime2?.name;
@@ -5806,7 +5808,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.4.10",
+  version: "0.5.0",
   publishConfig: {
     access: "public"
   },
@@ -5908,21 +5910,26 @@ var package_default = {
   ],
   engines: {
     node: ">=24.0.0",
-    dsh: ">=0.2.2-rc.1 <0.3.0"
+    dsh: ">=0.3.0-rc.1 <0.4.0"
   },
   peerDependencies: {
-    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
-    "@deepseek-ai/dsh-brand": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-compaction": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-session": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-subagent": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0"
+    "@deepseek-ai/cordis": ">=4.2.0 <5.0.0",
+    "@deepseek-ai/dsh-brand": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-compaction": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-session": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-session-persistence": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-session-store": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-subagent": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-scope": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/schemastery": ">=3.20.0 <4.0.0"
   },
   devDependencies: {
-    "@bdsh/shared": "workspace:*"
+    "@bdsh/shared": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.1"
   },
   dsh: {
     bundle: {
@@ -5949,10 +5956,12 @@ var package_default = {
         "@deepseek-ai/dsh-client-ui-session",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-session-status",
         "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
         "@deepseek-ai/dsh-client-ui-sidebar-right",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-message-quotes"
       ]
     }
   },
@@ -5964,7 +5973,7 @@ var package_default = {
 };
 
 // packages/bundle/src/host/registry.ts
-import path50 from "node:path";
+import path31 from "node:path";
 
 // packages/modules/active-top/index.js
 var active_top_exports = {};
@@ -7188,8 +7197,8 @@ async function inspectProfileInventory(dshHome, platform4 = process.platform) {
   } catch (error) {
     return { referencedTarballs, installedPackages, complete: error.code === "ENOENT" };
   }
-  let addPackage = (name21) => {
-    installedPackages.add(name21.toLowerCase()), name21.startsWith("@") && installedPackages.add(name21.split("/")[0].toLowerCase());
+  let addPackage = (name19) => {
+    installedPackages.add(name19.toLowerCase()), name19.startsWith("@") && installedPackages.add(name19.split("/")[0].toLowerCase());
   };
   for (let entry2 of entries) {
     if (!entry2.isDirectory() && !entry2.isSymbolicLink()) continue;
@@ -7201,8 +7210,8 @@ async function inspectProfileInventory(dshHome, platform4 = process.platform) {
         continue;
       }
       let dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
-      for (let [name21, spec] of Object.entries(dependencies)) {
-        if (addPackage(name21), typeof spec != "string" || !spec.startsWith("file:")) continue;
+      for (let [name19, spec] of Object.entries(dependencies)) {
+        if (addPackage(name19), typeof spec != "string" || !spec.startsWith("file:")) continue;
         let file = spec.startsWith("file://") ? fileURLToPath(spec) : decodeURIComponent(spec.slice(5)), resolved = path4.resolve(profileDir, file), candidates = [resolved];
         try {
           candidates.push(await realpathNative(resolved));
@@ -7224,12 +7233,12 @@ async function inspectProfileInventory(dshHome, platform4 = process.platform) {
   }
   return { referencedTarballs, installedPackages, complete };
 }
-function isBackupName(name21) {
-  let lower = name21.toLowerCase();
+function isBackupName(name19) {
+  let lower = name19.toLowerCase();
   return lower.endsWith(".log") || /^(?:cordis\.patch\.ya?ml|settings\.ya?ml|config\.ya?ml|package(?:-lock)?\.json)\.bak(?:-[0-9][0-9t:.z-]*)?$/.test(lower);
 }
-function isImportedSettings(name21) {
-  return /^settings\.ya?ml\.imported(?:-[0-9][0-9t:.z-]*)?$/i.test(name21);
+function isImportedSettings(name19) {
+  return /^settings\.ya?ml\.imported(?:-[0-9][0-9t:.z-]*)?$/i.test(name19);
 }
 function isStrictlyInside2(candidate, parent, platform4 = process.platform) {
   let mod = platform4 === "win32" ? path4.win32 : path4.posix, key = normalizePathKey(candidate, platform4), base = normalizePathKey(parent, platform4), separator = mod.sep, prefix = base.endsWith(separator) ? base : `${base}${separator}`;
@@ -7245,10 +7254,10 @@ async function assertSafeDeletionPath(target, roots, policy, platform4 = process
   if (isDirectory === void 0) throw new Error("The selected entry is not eligible for deletion.");
   let root = roots.find((candidate) => isStrictlyInside2(canonicalPath, candidate.path, platform4));
   if (!root) throw new Error("The selected entry is outside the configured DSH roots.");
-  let rootReal = await realpathNative(root.path), [rootStat, stat4] = await Promise.all([fs3.stat(rootReal), fs3.lstat(canonicalPath)]);
-  if (requestedStat.dev !== stat4.dev || requestedStat.ino !== stat4.ino || !isStrictlyInside2(canonicalPath, rootReal, platform4) || stat4.dev !== rootStat.dev || (isDirectory ? !stat4.isDirectory() : !stat4.isFile()))
+  let rootReal = await realpathNative(root.path), [rootStat, stat3] = await Promise.all([fs3.stat(rootReal), fs3.lstat(canonicalPath)]);
+  if (requestedStat.dev !== stat3.dev || requestedStat.ino !== stat3.ino || !isStrictlyInside2(canonicalPath, rootReal, platform4) || stat3.dev !== rootStat.dev || (isDirectory ? !stat3.isDirectory() : !stat3.isFile()))
     throw new Error("The selected entry resolves to a different filesystem path or type.");
-  return { resolvedPath: canonicalPath, stat: stat4 };
+  return { resolvedPath: canonicalPath, stat: stat3 };
 }
 
 // packages/modules/clean/src/core/roots.ts
@@ -7370,23 +7379,23 @@ var Semaphore = class {
 };
 function checkAborted(signal) {
   if (signal?.aborted) {
-    let err2 = new Error("Storage scan was cancelled.");
-    throw err2.name = "AbortError", err2;
+    let err = new Error("Storage scan was cancelled.");
+    throw err.name = "AbortError", err;
   }
 }
 async function measurePath(targetPath, sem, signal, skipChildNames) {
   checkAborted(signal);
-  let stat4;
+  let stat3;
   try {
-    stat4 = await sem.run(() => fs5.lstat(targetPath));
+    stat3 = await sem.run(() => fs5.lstat(targetPath));
   } catch {
     return { bytes: 0, fileCount: 0, mtimeMs: 0, partial: !0 };
   }
-  if (stat4.isSymbolicLink())
-    return { bytes: 0, fileCount: 0, mtimeMs: stat4.mtimeMs, partial: !0 };
-  if (!stat4.isDirectory())
-    return { bytes: stat4.size, fileCount: 1, mtimeMs: stat4.mtimeMs };
-  let bytes2 = 0, fileCount = 0, maxMtime = stat4.mtimeMs, partial = !1, walkDir = async (dir, isRootLevel) => {
+  if (stat3.isSymbolicLink())
+    return { bytes: 0, fileCount: 0, mtimeMs: stat3.mtimeMs, partial: !0 };
+  if (!stat3.isDirectory())
+    return { bytes: stat3.size, fileCount: 1, mtimeMs: stat3.mtimeMs };
+  let bytes2 = 0, fileCount = 0, maxMtime = stat3.mtimeMs, partial = !1, walkDir = async (dir, isRootLevel) => {
     checkAborted(signal);
     let entries;
     try {
@@ -7597,10 +7606,10 @@ async function scanDshHome(root, inventory, sem, options) {
           let decoded = decodeSessionDirName(ws.name), sessionEntries = await fs5.readdir(wsPath).catch(() => {
           });
           containsActive ||= !sessionEntries || sessionEntries.some(
-            (name21) => liveSessions.has(name21.replace(/\.jsonl(?:\.zstd)?$/i, ""))
+            (name19) => liveSessions.has(name19.replace(/\.jsonl(?:\.zstd)?$/i, ""))
           );
           let activeId = sessionEntries?.find(
-            (name21) => liveSessions.has(name21.replace(/\.jsonl(?:\.zstd)?$/i, ""))
+            (name19) => liveSessions.has(name19.replace(/\.jsonl(?:\.zstd)?$/i, ""))
           )?.replace(/\.jsonl(?:\.zstd)?$/i, ""), activeCwd = options.activeSessions?.find(
             (session) => session.id === activeId || `session-${session.id}` === activeId
           )?.cwd, workspaceTitle = activeCwd ? path6.basename(activeCwd) : decoded.title, workspacePath = activeCwd ?? decoded.decodedPath;
@@ -8008,14 +8017,14 @@ async function collectDriveStats(roots, platform4) {
   let driveMap = /* @__PURE__ */ new Map();
   for (let root of roots) {
     if (!root.exists) continue;
-    let stat4 = await fs5.stat(root.path).catch(() => {
-    }), key = platform4 === "win32" ? root.driveLabel : String(stat4?.dev ?? root.path);
+    let stat3 = await fs5.stat(root.path).catch(() => {
+    }), key = platform4 === "win32" ? root.driveLabel : String(stat3?.dev ?? root.path);
     if (platform4 !== "win32") {
       let mount = await realpathNative(root.path).catch(() => root.path);
-      for (; stat4 && path6.dirname(mount) !== mount; ) {
+      for (; stat3 && path6.dirname(mount) !== mount; ) {
         let parent = path6.dirname(mount);
         if ((await fs5.stat(parent).catch(() => {
-        }))?.dev !== stat4.dev) break;
+        }))?.dev !== stat3.dev) break;
         mount = parent;
       }
       root.driveLabel = mount;
@@ -10072,8 +10081,8 @@ var LocalProxyGateway = class {
     let server2 = http.createServer((req, res) => {
       this.handleRequest(req, res);
     }), listenOn = (port) => new Promise((resolve4, reject) => {
-      let onError = (err2) => {
-        server2.off("listening", onListening), reject(err2);
+      let onError = (err) => {
+        server2.off("listening", onListening), reject(err);
       }, onListening = () => {
         server2.off("error", onError);
         let addr = server2.address();
@@ -10325,7 +10334,7 @@ var CODEX_DEFAULT_MODELS = [
     server2 = http2.createServer((req, res) => {
       let reqUrl = new URL(req.url || "/", `http://127.0.0.1:${callbackPort}`);
       if (reqUrl.pathname === "/auth/callback") {
-        let code = reqUrl.searchParams.get("code"), err2 = reqUrl.searchParams.get("error");
+        let code = reqUrl.searchParams.get("code"), err = reqUrl.searchParams.get("error");
         if (reqUrl.searchParams.get("state") !== pkce.state) {
           res.writeHead(400, { "content-type": "text/plain; charset=utf-8" }), res.end("Invalid OAuth state.");
           return;
@@ -10334,7 +10343,7 @@ var CODEX_DEFAULT_MODELS = [
           res.writeHead(409), res.end("OAuth callback already handled.");
           return;
         }
-        callbackConsumed = !0, res.writeHead(200, { "content-type": "text/html; charset=utf-8" }), res.end('<html><body style="font-family:system-ui;padding:32px;text-align:center"><h2>Codex \u767B\u5F55\u5DF2\u5B8C\u6210</h2><p>\u53EF\u4EE5\u5173\u95ED\u6B64\u9875\u9762\u5E76\u8FD4\u56DE DeepSeek Harness\u3002</p></body></html>'), code ? resolveCode?.(code) : rejectCode?.(new Error(err2 || "OAuth callback missing code"));
+        callbackConsumed = !0, res.writeHead(200, { "content-type": "text/html; charset=utf-8" }), res.end('<html><body style="font-family:system-ui;padding:32px;text-align:center"><h2>Codex \u767B\u5F55\u5DF2\u5B8C\u6210</h2><p>\u53EF\u4EE5\u5173\u95ED\u6B64\u9875\u9762\u5E76\u8FD4\u56DE DeepSeek Harness\u3002</p></body></html>'), code ? resolveCode?.(code) : rejectCode?.(new Error(err || "OAuth callback missing code"));
         return;
       }
       res.writeHead(404), res.end();
@@ -10396,8 +10405,8 @@ var CODEX_DEFAULT_MODELS = [
             ...accountId ? { accountId } : {},
             ...email ? { email } : {}
           }, accountLabel: email || accountId || "ChatGPT OAuth" };
-        } catch (err2) {
-          return { ok: !1, error: err2 instanceof Error ? err2.message : String(err2) };
+        } catch (err) {
+          return { ok: !1, error: err instanceof Error ? err.message : String(err) };
         } finally {
           cleanup();
         }
@@ -10572,11 +10581,11 @@ var CODEX_DEFAULT_MODELS = [
     return record2;
   }
   async discoverModels(providerId, autoConfigure = !0) {
-    let meta = PROXY_PROVIDER_METADATA[providerId], localHints = this.authStore.getLocalModelHints(), toDiscovered = (id, name21, raw, recommended = !0) => {
+    let meta = PROXY_PROVIDER_METADATA[providerId], localHints = this.authStore.getLocalModelHints(), toDiscovered = (id, name19, raw, recommended = !0) => {
       let upstream = readUpstreamModelHint(raw), inferred = inferModelCapabilities(id, meta.protocol, mergeModelHints(upstream, localHints.get(id)));
       return {
         id,
-        name: name21,
+        name: name19,
         protocol: meta.protocol,
         contextWindow: autoConfigure ? inferred.contextWindow : upstream.contextWindow,
         maxTokens: autoConfigure ? inferred.maxTokens : upstream.maxTokens,
@@ -10600,8 +10609,8 @@ var CODEX_DEFAULT_MODELS = [
               let id = entry2.slug ?? entry2.id;
               if (typeof id != "string" || !id || seen.has(id)) return [];
               seen.add(id);
-              let name21 = entry2.display_name ?? entry2.name;
-              return [toDiscovered(id, typeof name21 == "string" ? name21 : id, entry2, entry2.lifecycle !== "deprecated")];
+              let name19 = entry2.display_name ?? entry2.name;
+              return [toDiscovered(id, typeof name19 == "string" ? name19 : id, entry2, entry2.lifecycle !== "deprecated")];
             });
           }
         }
@@ -10754,10 +10763,10 @@ var NATIVE_LIMITS = {
 function kindOf(f) {
   if (f.end) return "stream end";
   try {
-    let fs27 = nativeFields(f.data), updates = fs27.filter((m) => m.num === 1).flatMap((m) => nativeFields(m.data));
-    if (fs27.length && fs27.every((m) => m.num === 1) && updates.length && updates.every((u2) => u2.num === 13)) return null;
+    let fs19 = nativeFields(f.data), updates = fs19.filter((m) => m.num === 1).flatMap((m) => nativeFields(m.data));
+    if (fs19.length && fs19.every((m) => m.num === 1) && updates.length && updates.every((u2) => u2.num === 13)) return null;
     let u = updates.find((u2) => u2.num !== 13);
-    return u ? UPDATES[u.num] ?? `update #${u.num}` : MESSAGES[fs27[0]?.num] ?? `message #${fs27[0]?.num}`;
+    return u ? UPDATES[u.num] ?? `update #${u.num}` : MESSAGES[fs19[0]?.num] ?? `message #${fs19[0]?.num}`;
   } catch {
     return "malformed message";
   }
@@ -10870,8 +10879,8 @@ function estimatedUsage(e, extra = {}) {
   };
 }
 var StepScale = class _StepScale {
-  constructor({ size = 256, min = 0.5, max: max2 = 4, minEstimate = 1e3 } = {}) {
-    Object.assign(this, { size, min, max: max2, minEstimate }), this.factors = /* @__PURE__ */ new Map(), this.sessions = /* @__PURE__ */ new Map(), this.models = /* @__PURE__ */ new Map();
+  constructor({ size = 256, min = 0.5, max = 4, minEstimate = 1e3 } = {}) {
+    Object.assign(this, { size, min, max, minEstimate }), this.factors = /* @__PURE__ */ new Map(), this.sessions = /* @__PURE__ */ new Map(), this.models = /* @__PURE__ */ new Map();
   }
   // key is the account (a hash of its token) and the conversation: a
   // request without a conversation id has none, and learns nothing
@@ -10921,9 +10930,9 @@ var StepScale = class _StepScale {
 }, stepScale = new StepScale();
 function webSearchQuery(data, parse = nativeFields) {
   try {
-    let fs27 = parse(data), id = fs27.find((f) => f.num === 1);
+    let fs19 = parse(data), id = fs19.find((f) => f.num === 1);
     if (id && (id.wire !== 0 || !Number.isInteger(id.n) || id.n < 0 || id.n > 4294967295)) return null;
-    let q = fs27.filter((f) => f.num !== 1).at(-1);
+    let q = fs19.filter((f) => f.num !== 1).at(-1);
     if (!q || q.num !== 2 && q.num !== 9 || q.wire !== 2) return null;
     let args = parse(q.data).some((f) => f.num === 1 && f.wire === 2);
     return { id: id?.n ?? 0, field: q.num, args };
@@ -11002,8 +11011,8 @@ var WireTrace = class _WireTrace {
     }
     this.push(entry2);
   }
-  event(name21, extra = {}) {
-    this.push({ t: Date.now() - this.started, event: name21, ...extra });
+  event(name19, extra = {}) {
+    this.push({ t: Date.now() - this.started, event: name19, ...extra });
   }
   // write saves the trace once when the Run failed; a write that fails
   // leaves the Run's error as it was
@@ -11067,8 +11076,8 @@ function nativeFields(input, maxFields = 1 / 0) {
 function nativeMcpArgs(input, limits = NATIVE_LIMITS) {
   input.length > limits.argumentBytes && invalid("native MCP argument byte limit reached", 502);
   let remaining = limits.argumentFields, read = (b) => {
-    let fs28 = nativeFields(b, remaining);
-    return remaining -= fs28.length, fs28;
+    let fs20 = nativeFields(b, remaining);
+    return remaining -= fs20.length, fs20;
   }, typed = (f, wire) => {
     f.wire !== wire && invalid("invalid native MCP argument field type", 502);
   }, utf8 = (b) => {
@@ -11117,12 +11126,12 @@ function nativeMcpArgs(input, limits = NATIVE_LIMITS) {
         }
     return value;
   }
-  let fs27 = read(input), entries = [];
-  for (let f of fs27)
+  let fs19 = read(input), entries = [];
+  for (let f of fs19)
     [1, 3, 4, 5, 9].includes(f.num) ? (typed(f, 2), utf8(f.data)) : f.num === 2 ? (typed(f, 2), entries.push(mapEntry(f.data, 0))) : f.num === 6 ? typed(f, 2) : f.num === 7 && typed(f, 0);
-  return { fields: fs27, args: Object.fromEntries(entries) };
+  return { fields: fs19, args: Object.fromEntries(entries) };
 }
-var field = (fs27, n) => fs27.find((f) => f.num === n), str = (fs27, n) => field(fs27, n)?.data.toString("utf8") ?? "", num = (fs27, n) => field(fs27, n)?.n ?? 0, EXEC_META = /* @__PURE__ */ new Set([1, 15, 19, 55, 57, 58, 59]), CITED_TEXT_MAX = 150;
+var field = (fs19, n) => fs19.find((f) => f.num === n), str = (fs19, n) => field(fs19, n)?.data.toString("utf8") ?? "", num = (fs19, n) => field(fs19, n)?.n ?? 0, EXEC_META = /* @__PURE__ */ new Set([1, 15, 19, 55, 57, 58, 59]), CITED_TEXT_MAX = 150;
 function trimCited(s) {
   let t = String(s ?? "").trim();
   if (!t) return "";
@@ -11315,8 +11324,8 @@ var StepCalls = class {
       if (!w) return null;
       let wf = this.parse(w.data), callId = str(wf, 3);
       if (!callId || !this.searches.has(callId)) return null;
-      let path54 = str(wf, 1);
-      return this.listedAfter = !1, { path: path54 };
+      let path35 = str(wf, 1);
+      return this.listedAfter = !1, { path: path35 };
     } catch {
       return null;
     }
@@ -11518,7 +11527,7 @@ function matchResults(batch, messages, tools = []) {
       c.type && c.type !== "function" && invalid("unsupported native continuation tool call", 400), calls.push({ id: c.id, name: c.function?.name, args: argsOf(c.function?.arguments ?? "{}") });
   }
   (content !== batch.content || reasoning && reasoning !== batch.reasoning) && invalid("native continuation assistant output changed");
-  let expected = batch.calls.map((c) => ({ id: c.id, name: c.name, args: argsOf(c.args) })), sorted2 = (v) => [...v].sort((a, b) => String(a.id).localeCompare(String(b.id))), given = sorted2(calls), sent = sorted2(expected), schemaOf = (name21) => tools.find((t) => t?.name === name21)?.schema;
+  let expected = batch.calls.map((c) => ({ id: c.id, name: c.name, args: argsOf(c.args) })), sorted2 = (v) => [...v].sort((a, b) => String(a.id).localeCompare(String(b.id))), given = sorted2(calls), sent = sorted2(expected), schemaOf = (name19) => tools.find((t) => t?.name === name19)?.schema;
   (given.length !== sent.length || given.some((c, i) => c.id !== sent[i].id || c.name !== sent[i].name || !sameArgs(c.args, sent[i].args, schemaOf(c.name)))) && invalid("native continuation tool calls changed");
   let results = suffix.slice(assistants.length);
   if (batch.calls.length === 1 && results.length === 2 && results[0]?.role === "tool" && toolAttachment(results[1])) {
@@ -12364,15 +12373,15 @@ import { basename, dirname, join as join2 } from "node:path";
 var ID = "cursor", API = "https://api2.cursor.sh", WEBSITE = "https://cursor.com", AGENT = "https://agentn.global.api5.cursor.sh", CHAT = "@ai-sdk/openai-compatible", VERSION_FALLBACK = "2026.09.23-86fc751", DEFAULT_CONTEXT = 2e5, MODELS_KEEP = 600 * 1e3, CALL = "CallDynamicTool", NO_RESULT = "Tool use was interrupted and did not produce a result.", CLI_MARK = "cursor-agent", GOOS = { win32: "windows" }[platform()] ?? platform(), EMPTY = Buffer.alloc(0), enc = new TextEncoder(), exists = (p) => stat(p).then((s) => !s.isDirectory(), () => !1);
 function run(file, args, { timeout = 1e4, env: env3 } = {}) {
   return new Promise((resolve4) => {
-    execFile(file, args, { timeout, env: env3 ?? process.env, maxBuffer: 8 << 20 }, (err2, stdout) => resolve4({ ok: !err2, out: String(stdout ?? ""), code: typeof err2?.code == "number" ? err2.code : err2 ? -1 : 0 }));
+    execFile(file, args, { timeout, env: env3 ?? process.env, maxBuffer: 8 << 20 }, (err, stdout) => resolve4({ ok: !err, out: String(stdout ?? ""), code: typeof err?.code == "number" ? err.code : err ? -1 : 0 }));
   });
 }
 async function cursorExecutable() {
   let dirs = (process.env.PATH ?? "").split(GOOS === "windows" ? ";" : ":").filter(Boolean);
-  for (let name21 of ["cursor-agent", "agent"])
+  for (let name19 of ["cursor-agent", "agent"])
     for (let d of dirs) {
-      let p = join2(d, GOOS === "windows" ? name21 + ".exe" : name21);
-      if (await exists(p) && (name21 === "cursor-agent" || (await realpath2(p).catch(() => "")).includes("cursor-agent")))
+      let p = join2(d, GOOS === "windows" ? name19 + ".exe" : name19);
+      if (await exists(p) && (name19 === "cursor-agent" || (await realpath2(p).catch(() => "")).includes("cursor-agent")))
         return p;
     }
   let home2 = homedir();
@@ -12504,8 +12513,8 @@ async function headersFor(tok) {
     ...await teamHeader(tok)
   };
 }
-async function unary(base, path54, tok, body = {}, timeout = 15e3) {
-  let res = await fetch(base + "/" + path54, {
+async function unary(base, path35, tok, body = {}, timeout = 15e3) {
+  let res = await fetch(base + "/" + path35, {
     method: "POST",
     headers: await headersFor(tok),
     body: JSON.stringify(body),
@@ -12696,9 +12705,9 @@ function credits(plan2, grants, ids, resets, now = Date.now(), baseOf = (id) => 
     let clients = (g.allowedClientTypes ?? []).map(String), mine2 = clients.length === 0 || clients.includes("cli"), named2 = [...g.allowedModelIds ?? [], ...(g.allowedModelSelections ?? []).map((m) => m?.modelId).filter(Boolean)].map(String), tags = (g.allowedModelTags ?? []).map(String), limited = named2.length > 0 || tags.length > 0, bases = new Set(named2.map((m) => poolBase(m) === "auto" ? "default" : poolBase(m))), fits = (id) => {
       let b = poolBase(baseOf(id)) === "auto" ? "default" : poolBase(baseOf(id));
       return bases.has(b) || tags.some((t) => tagOf(id).includes(tagOf(t)));
-    }, matched = limited ? ids.filter(fits) : [], name21 = (String(g.campaignName ?? "").trim() || "Free credit") + (mine2 ? "" : clients.includes("glass") && !clients.includes("ide") ? " (Cloud Agents only)" : ` (${clients.join(", ")} only)`);
+    }, matched = limited ? ids.filter(fits) : [], name19 = (String(g.campaignName ?? "").trim() || "Free credit") + (mine2 ? "" : clients.includes("glass") && !clients.includes("ide") ? " (Cloud Agents only)" : ` (${clients.join(", ")} only)`);
     if (windows.push({
-      name: name21,
+      name: name19,
       used: Math.max(0, Math.min(100, 100 * (total - left) / total)),
       display: `${dollars(total - left)} / ${dollars(total)}`,
       amount: total - left,
@@ -13263,7 +13272,7 @@ function fields(b) {
   }
   return out;
 }
-var field2 = (fs27, num5) => fs27.find((f) => f.num === num5), pbStr = (fs27, num5) => field2(fs27, num5)?.data.toString("utf8") ?? "", pbNum = (fs27, num5) => field2(fs27, num5)?.n ?? 0;
+var field2 = (fs19, num5) => fs19.find((f) => f.num === num5), pbStr = (fs19, num5) => field2(fs19, num5)?.data.toString("utf8") ?? "", pbNum = (fs19, num5) => field2(fs19, num5)?.n ?? 0;
 function pbValue(v) {
   if (v == null) return pb().varint(1, 0);
   if (typeof v == "number") return pb().double(2, v);
@@ -13763,8 +13772,8 @@ function startH2Keepalive(session, req) {
         inFlight && (stop(), session.destroy(new Error(`HTTP/2 keepalive ping timed out after ${H2.pingTimeout}ms`)));
       }, H2.pingTimeout), timeout.unref?.();
       try {
-        session.ping((err2) => {
-          timeout && (clearTimeout(timeout), timeout = null), inFlight = !1, err2 && !session.closed && !session.destroyed && (stop(), session.destroy(err2));
+        session.ping((err) => {
+          timeout && (clearTimeout(timeout), timeout = null), inFlight = !1, err && !session.closed && !session.destroyed && (stop(), session.destroy(err));
         }) === !1 && stop();
       } catch {
         stop();
@@ -14220,7 +14229,7 @@ async function runOnce({ tok, base, forceH1 = !1, id, tools, conv, convID, signa
     close,
     stepUsage: book.own,
     owedUsage: book.owed,
-    note: (name21) => quiet.trace?.event(name21),
+    note: (name19) => quiet.trace?.event(name19),
     search: search ? () => quiet.trace?.searchAsked() : null,
     searchCards,
     scaleKey: scale ?? StepScale.key(tok, convID)
@@ -14463,9 +14472,9 @@ function exec(msg, tools, send, closeExec, refused, native = !1, searchSpill = n
   if (native) {
     for (let e of es) if (e.num === 11) {
       if (e.wire !== 2) throw new NativeSessionError(502, "invalid native MCP argument envelope");
-      let { fields: a, args } = nativeMcpArgs(e.data), name21 = pbStr(a, 5) || bareName(pbStr(a, 1)), provider = pbStr(a, 4), server2 = pbStr(a, 9);
-      (provider && !NAMESPACES.includes(provider) || server2 && !NAMESPACES.includes(server2)) && (nativeUnavailable = !0), (pbNum(a, 7) || field2(a, 6)) && (nativeUnavailable = !0), tools.some((t) => t.name === name21) || (nativeUnavailable = !0), !pbStr(a, 5) && !NAMESPACES.some((ns) => pbStr(a, 1) === ns + "-" + name21) && (nativeUnavailable = !0);
-      let call3 = { requestID: id, execID, nativeID: pbStr(a, 3), name: name21, args };
+      let { fields: a, args } = nativeMcpArgs(e.data), name19 = pbStr(a, 5) || bareName(pbStr(a, 1)), provider = pbStr(a, 4), server2 = pbStr(a, 9);
+      (provider && !NAMESPACES.includes(provider) || server2 && !NAMESPACES.includes(server2)) && (nativeUnavailable = !0), (pbNum(a, 7) || field2(a, 6)) && (nativeUnavailable = !0), tools.some((t) => t.name === name19) || (nativeUnavailable = !0), !pbStr(a, 5) && !NAMESPACES.some((ns) => pbStr(a, 1) === ns + "-" + name19) && (nativeUnavailable = !0);
+      let call3 = { requestID: id, execID, nativeID: pbStr(a, 3), name: name19, args };
       if (nativeCall && !isDeepStrictEqual(nativeCall, call3)) throw new NativeSessionError(502, "ambiguous repeated native MCP argument envelopes");
       nativeCall ??= call3;
     }
@@ -14490,9 +14499,9 @@ function exec(msg, tools, send, closeExec, refused, native = !1, searchSpill = n
           let ef = fields(kv.data), v = field2(ef, 2);
           args[pbStr(ef, 1)] = v ? pbAny(v.data) : null;
         }
-        let name21 = pbStr(a, 5) || bareName(pbStr(a, 1));
+        let name19 = pbStr(a, 5) || bareName(pbStr(a, 1));
         return { id: pbStr(a, 3).replaceAll(`
-`, "__") || "call_" + randomBytes3(12).toString("hex"), name: name21, args: JSON.stringify(args) };
+`, "__") || "call_" + randomBytes3(12).toString("hex"), name: name19, args: JSON.stringify(args) };
       }
       case 36: {
         let srv = pb().str(1, NS).str(2, NS).str(7, "connected");
@@ -14602,8 +14611,8 @@ async function answerOf(auth, chat, signal, session = "", { chatSearches = !1, s
         if (e.tool) return ctl.enqueue(chunk({ tool_calls: [{ index: e.tool.index, id: e.tool.id, type: "function", function: { name: e.tool.name, arguments: e.tool.args } }] }));
         if (e.stop) return ctl.enqueue(chunk({}, e.stop, e.usage ? { usage: e.usage } : {}));
         if (e.error) {
-          let err2 = poolsHint(tok, model2, e.error);
-          return ctl.enqueue(enc.encode(`data: ${JSON.stringify({ error: { message: err2.message, code: err2.status } })}
+          let err = poolsHint(tok, model2, e.error);
+          return ctl.enqueue(enc.encode(`data: ${JSON.stringify({ error: { message: err.message, code: err.status } })}
 
 `)), ctl.close();
         }
@@ -14837,26 +14846,26 @@ function isFile(p) {
     return !1;
   }
 }
-async function openDB(path54, readonly) {
+async function openDB(path35, readonly) {
   try {
     let { Database } = await import("bun:sqlite");
-    return new Database(path54, readonly ? { readonly: !0 } : { readwrite: !0 });
+    return new Database(path35, readonly ? { readonly: !0 } : { readwrite: !0 });
   } catch (e) {
     if (typeof Bun < "u") throw e;
   }
-  let { DatabaseSync: DatabaseSync2 } = await import("node:sqlite");
-  return new DatabaseSync2(path54, { readOnly: readonly });
+  let { DatabaseSync } = await import("node:sqlite");
+  return new DatabaseSync(path35, { readOnly: readonly });
 }
 var time = (s) => {
   let t = Date.parse(s ?? "");
   return Number.isFinite(t) ? t : 0;
 };
 async function readCLI() {
-  let path54 = cliDB();
-  if (!existsSync(path54)) return null;
+  let path35 = cliDB();
+  if (!existsSync(path35)) return null;
   let db;
   try {
-    db = await openDB(path54, !0);
+    db = await openDB(path35, !0);
     let get = (key) => {
       let stmt = db.prepare("SELECT value FROM auth_kv WHERE key = ?"), row;
       try {
@@ -14899,9 +14908,9 @@ async function readCLI() {
 }
 var scopeOf = (s) => Array.isArray(s) ? s.filter((x) => typeof x == "string" && x).join(" ") : typeof s == "string" ? s.trim() : "";
 async function readIDE() {
-  let path54 = join3(ideDir(), "kiro-auth-token.json"), t;
+  let path35 = join3(ideDir(), "kiro-auth-token.json"), t;
   try {
-    t = JSON.parse(await readFile2(path54, "utf8"));
+    t = JSON.parse(await readFile2(path35, "utf8"));
   } catch {
     return null;
   }
@@ -14913,7 +14922,7 @@ async function readIDE() {
     region: t.region || "us-east-1",
     profile: arnOf(t.profileArn),
     method: "idc",
-    idePath: path54,
+    idePath: path35,
     builderID: isBuilderID(t.provider)
   };
   if (t.clientIdHash)
@@ -15169,10 +15178,10 @@ function readUsage(l, now = Date.now()) {
         aside: !0
       }), live && spendable.push(expires);
     }
-    let used = num2(u?.currentUsageWithPrecision), limit = num2(u?.usageLimitWithPrecision), cap = overage ? num2(u?.overageCapWithPrecision) || num2(u?.overageCap) : 0, reset = at3(num2(u?.nextDateReset) || num2(l?.nextDateReset)), month = { resetsAt: reset, unit: "credits", span: 720 * 3600 }, name21 = u?.displayNamePlural || u?.displayName || "Credits", left = spendable.length > 0, resetMs = Date.parse(reset ?? ""), onBonus = spendable.some((e) => e > 0 && resetMs > 0 && e * 1e3 < resetMs) ? { aside: !0 } : ON_BONUS;
+    let used = num2(u?.currentUsageWithPrecision), limit = num2(u?.usageLimitWithPrecision), cap = overage ? num2(u?.overageCapWithPrecision) || num2(u?.overageCap) : 0, reset = at3(num2(u?.nextDateReset) || num2(l?.nextDateReset)), month = { resetsAt: reset, unit: "credits", span: 720 * 3600 }, name19 = u?.displayNamePlural || u?.displayName || "Credits", left = spendable.length > 0, resetMs = Date.parse(reset ?? ""), onBonus = spendable.some((e) => e > 0 && resetMs > 0 && e * 1e3 < resetMs) ? { aside: !0 } : ON_BONUS;
     if (cap > 0) {
       let said = typeof u?.currentOveragesWithPrecision == "number" ? u.currentOveragesWithPrecision : u?.currentOverages, over = typeof said == "number" && Number.isFinite(said) ? said : Math.max(0, used - limit), inPlan = Math.min(used, limit);
-      plan2 = limit > 0 ? { name: name21, used: 100 * inPlan / limit, display: count(inPlan, limit), amount: inPlan, limit, ...month, aside: !0 } : void 0, stop = {
+      plan2 = limit > 0 ? { name: name19, used: 100 * inPlan / limit, display: count(inPlan, limit), amount: inPlan, limit, ...month, aside: !0 } : void 0, stop = {
         name: "Overage",
         used: 100 * over / cap,
         display: count(over, cap),
@@ -15182,7 +15191,7 @@ function readUsage(l, now = Date.now()) {
         ...over >= cap && left ? onBonus : {}
       }, windows.push(...plan2 ? [plan2] : [], stop), plan2 ??= stop;
     } else limit > 0 && (plan2 = stop = {
-      name: name21,
+      name: name19,
       used: 100 * used / limit,
       display: count(used, limit),
       amount: used,
@@ -15199,13 +15208,13 @@ var usageOf2 = (l, now = Date.now()) => readUsage(l, now).usage;
 function regionsUsage(reads, now = Date.now(), only = "") {
   let shown = [], ownOf = [], failed = [], off = [], regions = [], missing = [], amount = 0, limit = 0, inPlan = 0, ofPlan = 0, resets = 0, first2, monthName, anyOver = !1, allOver = !0, onCredits = !1, setAside = !1, lapsing2 = !1, overAmount = 0, overLimit = 0;
   for (let r of reads) {
-    let name21 = `Credits (${r.region})`;
+    let name19 = `Credits (${r.region})`;
     if (r.error) {
-      failed.push({ name: name21, display: "couldn't be read", aside: !0 });
+      failed.push({ name: name19, display: "couldn't be read", aside: !0 });
       continue;
     }
     if (!r.l) {
-      missing.push(r.region), off.push({ name: name21, display: "not enabled", aside: !0 });
+      missing.push(r.region), off.push({ name: name19, display: "not enabled", aside: !0 });
       continue;
     }
     let { usage: u, plan: plan2, stop } = readUsage(r.l, now);
@@ -15432,9 +15441,9 @@ var natives = /* @__PURE__ */ new Map(), catalogLookups = /* @__PURE__ */ new Ma
 function nativeOf(s) {
   if (!s || typeof s != "object" || Array.isArray(s)) return;
   let types = s.properties?.thinking?.properties?.type?.enum, adaptive = Array.isArray(types) && types.includes("adaptive");
-  for (let path54 of ["output_config", "reasoning"]) {
-    let levels = s.properties?.[path54]?.properties?.effort?.enum;
-    if (Array.isArray(levels) && levels.length && (adaptive || path54 === "reasoning")) return { path: path54, levels, adaptive };
+  for (let path35 of ["output_config", "reasoning"]) {
+    let levels = s.properties?.[path35]?.properties?.effort?.enum;
+    if (Array.isArray(levels) && levels.length && (adaptive || path35 === "reasoning")) return { path: path35, levels, adaptive };
   }
 }
 var thinks = (id) => /claude/i.test(id) || id === "auto", BUDGETS = { low: 1e4, medium: 2e4, high: 3e4, xhigh: 5e4, max: 5e4 };
@@ -15505,11 +15514,11 @@ async function listModels(a) {
   let out = a.tokenType === "API_KEY" ? await keyModels(a) : await managementCall(a.region, a, "List-Available-Models", { origin: "KIRO_CLI", profileArn: a.profile }), list2 = [];
   for (let m of out?.models ?? []) {
     if (!m?.modelId) continue;
-    let name21 = m.modelName;
-    (!name21 || name21 === m.modelId) && (name21 = m.modelId === "auto" ? "Auto" : m.modelId);
+    let name19 = m.modelName;
+    (!name19 || name19 === m.modelId) && (name19 = m.modelId === "auto" ? "Auto" : m.modelId);
     let rate = rateOf(m), model2 = {
       id: m.modelId,
-      name: name21,
+      name: name19,
       context: m.tokenLimits?.maxInputTokens ?? 0,
       output: m.tokenLimits?.maxOutputTokens ?? 0,
       images: (m.supportedInputTypes ?? []).some((t) => String(t).toUpperCase() === "IMAGE"),
@@ -15550,8 +15559,8 @@ async function loadModelCatalog(a, auth) {
 var PROCEED = "Please proceed with the task.", NO_RESULT2 = "Tool use was interrupted and did not produce a result.", RESULT_LIMIT = 25e4, TOOL_ID = /^[a-zA-Z0-9_.:-]{1,64}$/, toolImages = /* @__PURE__ */ new WeakMap(), imagesWord = (n) => n === 1 ? "an image" : `${n} images`, imagesSaid = (n, kept5) => kept5 === n ? `(this tool returned ${imagesWord(n)}, attached to this message)` : kept5 === 0 ? `(this tool returned ${imagesWord(n)}, left out of this message, which says why)` : `(this tool returned ${imagesWord(n)}: ${kept5} attached to this message, ${n - kept5} left out of it, which says why)`, imagesGone = (n) => `(this tool returned ${imagesWord(n)}, no longer attached; call the tool again to see ${n === 1 ? "it" : "them"})`, sayImages = (r, said) => {
   let t = toolImages.get(r);
   t && (r.content = [{ text: joinNonEmpty(t.text, said(t.images)) }]);
-}, toolID = (id) => TOOL_ID.test(id ?? "") ? id : "t_" + createHash4("sha256").update(String(id ?? "")).digest("base64url").slice(0, 32), TOOL_NAME = /^[a-zA-Z0-9_-]{1,64}$/, toolName = (name21) => {
-  let n = String(name21 ?? "");
+}, toolID = (id) => TOOL_ID.test(id ?? "") ? id : "t_" + createHash4("sha256").update(String(id ?? "")).digest("base64url").slice(0, 32), TOOL_NAME = /^[a-zA-Z0-9_-]{1,64}$/, toolName = (name19) => {
+  let n = String(name19 ?? "");
   if (TOOL_NAME.test(n)) return n;
   let hash2 = createHash4("sha256").update(n).digest("hex").slice(0, 12);
   return n.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 63 - hash2.length) + "_" + hash2;
@@ -15850,8 +15859,8 @@ function kiroRequest(req, model2, profile, budget, conversation2, scope, catalog
       continue;
     }
     if (!t?.name || t.type && t.type !== "custom" && !t.input_schema) continue;
-    let name21 = toolName(t.name);
-    offered.add(name21), tools.push({ toolSpecification: { name: name21, description: t.description || t.name, inputSchema: { json: inputSchema(t.input_schema) } } }), t.cache_control && tools.push({ cachePoint: { type: "default" } });
+    let name19 = toolName(t.name);
+    offered.add(name19), tools.push({ toolSpecification: { name: name19, description: t.description || t.name, inputSchema: { json: inputSchema(t.input_schema) } } }), t.cache_control && tools.push({ cachePoint: { type: "default" } });
   }
   for (let e of entries)
     for (let c of e.assistantResponseMessage?.toolUses ?? [])
@@ -15877,10 +15886,10 @@ function conversationID2(key) {
 var SESSION_HEADERS = ["x-magpie-conversation", "x-magpie-session", "x-opencode-session"];
 function sessionOf2(input, init) {
   let sets = [init?.headers, input instanceof Request ? input.headers : void 0];
-  for (let name21 of SESSION_HEADERS)
+  for (let name19 of SESSION_HEADERS)
     for (let h of sets) {
       if (!h) continue;
-      let v = h instanceof Headers ? h.get(name21) : Array.isArray(h) ? h.find(([k]) => k.toLowerCase() === name21)?.[1] : Object.entries(h).find(([k]) => k.toLowerCase() === name21)?.[1];
+      let v = h instanceof Headers ? h.get(name19) : Array.isArray(h) ? h.find(([k]) => k.toLowerCase() === name19)?.[1] : Object.entries(h).find(([k]) => k.toLowerCase() === name19)?.[1];
       if (v) return String(v);
     }
   return "";
@@ -15944,7 +15953,7 @@ async function paced(a, body, signal) {
     await timing.sleep(said ?? paceOf(n), signal);
   }
 }
-var FEATURE_SALT = "kiro-feature-config-key-salt-3e9b1d7a", featureKey = (name21) => createHash4("sha256").update(FEATURE_SALT + name21).digest("hex"), CREATE_RESPONSE = featureKey("create_response_api"), FEATURES = { ttl: 15 * 6e4, retry: 6e4, timeout: 5e3 }, features = /* @__PURE__ */ new Map();
+var FEATURE_SALT = "kiro-feature-config-key-salt-3e9b1d7a", featureKey = (name19) => createHash4("sha256").update(FEATURE_SALT + name19).digest("hex"), CREATE_RESPONSE = featureKey("create_response_api"), FEATURES = { ttl: 15 * 6e4, retry: 6e4, timeout: 5e3 }, features = /* @__PURE__ */ new Map();
 async function createResponseFor(a, signal) {
   return (await featuresOf(a, signal))[CREATE_RESPONSE] === "create_response";
 }
@@ -16061,10 +16070,10 @@ var CR_STOPS = {
   content_filter: "CONTENT_FILTERED",
   compaction_required_for_model_handoff: "COMPACTION_REQUIRED_FOR_MODEL_HANDOFF"
 }, CR_TYPES = /* @__PURE__ */ new Set(["invalid_request", "not_found", "too_many_requests", "insufficient_quota", "server_error", "model_error"]);
-function crFailed(err2) {
-  let type = err2?.type, code = err2?.code;
+function crFailed(err) {
+  let type = err?.type, code = err?.code;
   !type && code && CR_TYPES.has(code) && ([type, code] = [code, void 0]);
-  let throttled = String(type ?? "").toLowerCase() === "too_many_requests" || code === "rate_limit_exceeded", reason = crReason(code === "context_length_exceeded" ? 413 : 0, code), msg = err2?.message || `CreateResponse stream failed (${type ?? code ?? "unknown"})`;
+  let throttled = String(type ?? "").toLowerCase() === "too_many_requests" || code === "rate_limit_exceeded", reason = crReason(code === "context_length_exceeded" ? 413 : 0, code), msg = err?.message || `CreateResponse stream failed (${type ?? code ?? "unknown"})`;
   return reason && (msg += ` (${reason})`), reason === USER_RATE ? userRate(msg) : throttled ? "rate limited: " + msg : type ? `${type}: ${msg}` : msg;
 }
 async function* crMessages(body) {
@@ -16211,14 +16220,14 @@ function frameHeaders(h) {
   for (; i < h.length; ) {
     let n = h[i];
     if (h.length < i + 2 + n) break;
-    let name21 = dec.decode(h.subarray(i + 1, i + 1 + n)), type = h[i + 1 + n];
+    let name19 = dec.decode(h.subarray(i + 1, i + 1 + n)), type = h[i + 1 + n];
     i += 2 + n;
     let size = { 0: 0, 1: 0, 2: 1, 3: 2, 4: 4, 5: 8, 8: 8, 9: 16 }[type];
     if (type === 6 || type === 7) {
       if (h.length < i + 2) break;
       let l = v.getUint16(i);
       if (h.length < i + 2 + l) break;
-      type === 7 && (out[name21] = dec.decode(h.subarray(i + 2, i + 2 + l))), i += 2 + l;
+      type === 7 && (out[name19] = dec.decode(h.subarray(i + 2, i + 2 + l))), i += 2 + l;
       continue;
     }
     if (size === void 0 || h.length < i + size) break;
@@ -16498,8 +16507,8 @@ function hostedSearch(req) {
   return allowed.length && blocked2.length ? { error: "web_search takes allowed_domains or blocked_domains, not both" } : tool.max_uses != null && !(Number.isInteger(tool.max_uses) && tool.max_uses > 0) ? { error: "web_search's max_uses must be a whole number of at least 1" } : { tool, uses: Math.min(tool.max_uses ?? SEARCH_USES, SEARCH_USES), allowed, blocked: blocked2 };
 }
 function inDomain(url, domain) {
-  let slash = domain.indexOf("/"), host = (slash < 0 ? domain : domain.slice(0, slash)).replace(/^\*\./, "").toLowerCase(), path54 = slash < 0 ? "" : domain.slice(slash), h = url.hostname.toLowerCase();
-  return (h === host || h.endsWith("." + host)) && (!path54 || url.pathname.startsWith(path54));
+  let slash = domain.indexOf("/"), host = (slash < 0 ? domain : domain.slice(0, slash)).replace(/^\*\./, "").toLowerCase(), path35 = slash < 0 ? "" : domain.slice(slash), h = url.hostname.toLowerCase();
+  return (h === host || h.endsWith("." + host)) && (!path35 || url.pathname.startsWith(path35));
 }
 var searched = /* @__PURE__ */ new Map(), SEARCHED_KEEP = 64, keepSearched = (id, text) => {
   searched.set(id, text), searched.size > SEARCHED_KEEP && searched.delete(searched.keys().next().value);
@@ -17099,8 +17108,8 @@ async function importOne(e) {
     !who2.email && !renewed2 && c.refresh && (c = await refresh(c), who2 = await whoIs2(c));
     let tag = createHash4("sha256").update(e.c.refresh || e.c.access).digest("hex").slice(0, 8);
     return signedIn(c, who2, who2.email || e.email, `Kiro account ${tag}`);
-  } catch (err2) {
-    return failed(err2?.gone ? c.method === "idc" ? REFUSED_IDC : REFUSED : err2?.message ?? String(err2));
+  } catch (err) {
+    return failed(err?.gone ? c.method === "idc" ? REFUSED_IDC : REFUSED : err?.message ?? String(err));
   }
 }
 async function importSignIns(texts, signal) {
@@ -17311,12 +17320,12 @@ function machineOS(arch3 = process.arch, platform4 = process.platform) {
   return ({ x64: "x86_64", arm64: "aarch64" }[arch3] ?? arch3) + "_" + platform4;
 }
 var HOST_SAFE = /^[\x21-\x7e](?:[\x20-\x7e]*[\x21-\x7e])?$/u;
-function machineHostname(name21 = hostname2()) {
+function machineHostname(name19 = hostname2()) {
   let hash2 = (v2) => createHash5("sha256").update(v2, "utf8").digest("hex").slice(0, 8), cap = (v2) => {
     if (v2.length <= 96) return v2;
     let head = v2.slice(0, 87).replace(/[-\s]+$/u, "");
     return head ? `${head}-${hash2(v2)}` : `unknown-${hash2(v2)}`;
-  }, v = String(name21 ?? "").trim();
+  }, v = String(name19 ?? "").trim();
   if (!v) return "";
   if (HOST_SAFE.test(v)) return cap(v);
   let ascii = domainToASCII(v);
@@ -17334,13 +17343,13 @@ function cosyHeaders(url, u, body, site, ts = Math.floor(Date.now() / 1e3)) {
     // the request id is a dashed UUID, as Qoder's signer makes it; its
     // ideVersion is "" too
     JSON.stringify({ version: "v1", requestId: randomUUID4(), info: blob.info, cosyVersion, ideVersion: "" })
-  ).toString("base64"), path54 = new URL(url).pathname;
-  path54.startsWith("/algo") && (path54 = path54.slice(5));
+  ).toString("base64"), path35 = new URL(url).pathname;
+  path35.startsWith("/algo") && (path35 = path35.slice(5));
   let sig = createHash5("md5").update(`${payload}
 ${blob.key}
 ${ts}
 ${body}
-${path54}`).digest("hex"), m = u.machineId;
+${path35}`).digest("hex"), m = u.machineId;
   return {
     Accept: "application/json",
     "Accept-Encoding": "identity",
@@ -17395,8 +17404,8 @@ function decodeBody(wire) {
   return Buffer.from(out).toString("utf8");
 }
 var b64url = (buf) => buf.toString("base64url");
-async function openapi(site, path54, { method = "GET", token, body, query } = {}) {
-  let url = new URL(site.openapi + path54);
+async function openapi(site, path35, { method = "GET", token, body, query } = {}) {
+  let url = new URL(site.openapi + path35);
   for (let [k, v] of Object.entries(query ?? {})) url.searchParams.set(k, v);
   let headers = { Accept: "application/json", ...site.clientHeaders?.() ?? {} };
   body && (headers["Content-Type"] = "application/json"), token && (headers.Authorization = `Bearer ${token}`);
@@ -17444,17 +17453,17 @@ function vpcInstance(input, domain) {
     e = u.hostname;
   }
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(e)) return;
-  let name21 = e;
+  let name19 = e;
   if (e.endsWith("." + domain))
-    name21 = e.slice(0, e.length - domain.length - 1), (name21.endsWith("-openapi") || name21.endsWith("-gateway")) && (name21 = name21.slice(0, -8));
+    name19 = e.slice(0, e.length - domain.length - 1), (name19.endsWith("-openapi") || name19.endsWith("-gateway")) && (name19 = name19.slice(0, -8));
   else if (e.includes(".")) return;
-  return VPC_NAME.test(name21) ? name21 : void 0;
+  return VPC_NAME.test(name19) ? name19 : void 0;
 }
 function vpcSite(site, instance) {
-  let name21 = vpcInstance(instance, site.vpcDomain);
-  if (!name21) return;
+  let name19 = vpcInstance(instance, site.vpcDomain);
+  if (!name19) return;
   let d = site.vpcDomain;
-  return { ...site, web: `https://${name21}.${d}`, openapi: `https://${name21}-openapi.${d}`, api: `https://${name21}-gateway.${d}`, vpc: name21 };
+  return { ...site, web: `https://${name19}.${d}`, openapi: `https://${name19}-openapi.${d}`, api: `https://${name19}-gateway.${d}`, vpc: name19 };
 }
 var DEDICATED_CLIENT = "f5a7f67c-11a8-491e-8b8e-a07f2d0df4b7", DEDICATED_VERSION = "/algo/api/v1/version";
 function dedicatedOrigin(input) {
@@ -17680,10 +17689,10 @@ async function deviceSignIn(site) {
       } else if (site.deviceChat && jr.status >= 400 && jr.status < 500)
         chat = { access: dt.token, refresh: dt.refresh_token ?? "", expires: deviceExpiry(dt), deviceChat: !0 };
       else throw new Error(`${site.name} job token: status ${jr.status}: ${jr.text.trim().slice(0, 300)}`);
-      let email = "", name21 = "", uid = dt.user_id, user = null, identity = {};
+      let email = "", name19 = "", uid = dt.user_id, user = null, identity = {};
       try {
         let ui = await openapi(site, site.userInfoPath ?? "/api/v1/userinfo", { token: dt.token });
-        ui.status >= 200 && ui.status < 300 && (user = site.normalizeUser ? site.normalizeUser(ui.json) : ui.json, site.deviceRefreshTarget && (identity = accountIdentity(ui.json)), [email, name21] = [user?.email ?? "", user?.name ?? ""], site.deviceOnly && (uid = String(user?.id ?? user?.user_id ?? user?.uid ?? uid ?? "") || void 0), site.vpc && !String(uid ?? "").trim() && (uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? "") || void 0));
+        ui.status >= 200 && ui.status < 300 && (user = site.normalizeUser ? site.normalizeUser(ui.json) : ui.json, site.deviceRefreshTarget && (identity = accountIdentity(ui.json)), [email, name19] = [user?.email ?? "", user?.name ?? ""], site.deviceOnly && (uid = String(user?.id ?? user?.user_id ?? user?.uid ?? uid ?? "") || void 0), site.vpc && !String(uid ?? "").trim() && (uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? "") || void 0));
       } catch {
       }
       if (site.deviceOnly && !String(uid ?? "").trim()) throw new Error(`${site.name}: the sign-in named no user`);
@@ -17698,18 +17707,18 @@ async function deviceSignIn(site) {
         // model picks and caps all hang off it, and a gateway key keys its
         // list by it), so it stays exactly what main computes: the phone is a
         // separate field, shown by usage's `user`, never the identity.
-        accountId: (site.vpc ? `${email || uid} (${site.vpc})` : site.deviceOnly ? email || uid || name21 || dt.user_id : email || dt.user_id) + orgTag,
+        accountId: (site.vpc ? `${email || uid} (${site.vpc})` : site.deviceOnly ? email || uid || name19 || dt.user_id : email || dt.user_id) + orgTag,
         // the card's names: the phone on its own, and what magpie shows (a
         // real email first, then the phone) — never the accountId
         ...(() => {
-          let label = phoneLabelOf(user, email, name21);
-          return { phoneLabel: ((v) => v ? site.vpc ? `${v} (${site.vpc})` : v : "")(label), cardName: cardNameOf(site, user, email, name21) };
+          let label = phoneLabelOf(user, email, name19);
+          return { phoneLabel: ((v) => v ? site.vpc ? `${v} (${site.vpc})` : v : "")(label), cardName: cardNameOf(site, user, email, name19) };
         })(),
         ...team.orgId ? { orgId: team.orgId } : {},
         ...team.orgName ? { orgName: team.orgName } : {},
         uid,
         email,
-        name: name21 || dt.user_name || "",
+        name: name19 || dt.user_name || "",
         machineId,
         deviceToken: dt.token,
         deviceRefresh: dt.refresh_token ?? "",
@@ -17731,10 +17740,10 @@ async function patSignIn(site, pat) {
   if (r.status !== 200) throw new Error(`${site.name} PAT exchange: status ${r.status}`);
   let token = exchangeToken(r.json);
   if (!token) throw new Error(`${site.name} PAT exchange: empty token in response`);
-  let refresh2 = String(r.json?.refresh_token ?? r.json?.refreshToken ?? "").trim(), chat = { access: token, refresh: refresh2, expires: expiresAt(r.json) }, email = "", name21 = "", uid = "", user = null;
+  let refresh2 = String(r.json?.refresh_token ?? r.json?.refreshToken ?? "").trim(), chat = { access: token, refresh: refresh2, expires: expiresAt(r.json) }, email = "", name19 = "", uid = "", user = null;
   try {
     let ui = await openapi(site, "/api/v1/userinfo", { token });
-    ui.status >= 200 && ui.status < 300 && (user = ui.json, [email, name21] = [ui.json?.email ?? "", ui.json?.name ?? ""], uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? ""));
+    ui.status >= 200 && ui.status < 300 && (user = ui.json, [email, name19] = [ui.json?.email ?? "", ui.json?.name ?? ""], uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? ""));
   } catch {
   }
   if (!uid) throw new Error(`${site.name} PAT sign-in: could not determine user id`);
@@ -17747,13 +17756,13 @@ async function patSignIn(site, pat) {
     // so a renewed PAT sign-in must keep naming the same account. A suffix
     // here would add a second row beside the lapsed one instead.
     accountId: (email || uid) + orgTag,
-    phoneLabel: phoneLabelOf(user, email, name21),
-    cardName: cardNameOf(site, user, email, name21),
+    phoneLabel: phoneLabelOf(user, email, name19),
+    cardName: cardNameOf(site, user, email, name19),
     ...team.orgId ? { orgId: team.orgId } : {},
     ...team.orgName ? { orgName: team.orgName } : {},
     uid,
     email,
-    name: name21 || "",
+    name: name19 || "",
     machineId,
     deviceToken: "",
     deviceRefresh: "",
@@ -17853,8 +17862,8 @@ function modelInfo(raw) {
     config: raw
   }, tc = raw.thinking_config;
   if (tc && typeof tc == "object" && (m.thinks = tc.enabled != null, m.alwaysThinks = m.thinks && tc.disabled == null, m.efforts = [], m.thinks)) {
-    for (let [name21, e] of Object.entries(tc.enabled.efforts ?? {}))
-      m.efforts.push(name21), e?.is_default && (m.defaultEffort = name21);
+    for (let [name19, e] of Object.entries(tc.enabled.efforts ?? {}))
+      m.efforts.push(name19), e?.is_default && (m.defaultEffort = name19);
     let rank = (s) => EFFORT_ORDER.includes(s) ? EFFORT_ORDER.indexOf(s) : EFFORT_ORDER.length;
     m.efforts.sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : a > b ? 1 : 0));
   }
@@ -18009,8 +18018,8 @@ function qoderMessages(msgs, opts = {}) {
       }
       let answered = turn.open.splice(pick3, 1)[0];
       if (ims.length) {
-        let of = "tool call " + answered, name21 = names[answered] || m.name;
-        name21 && (of = `${name21} (${of})`), seen.push({ type: "text", text: `[From the result of ${of}:]` }, ...ims);
+        let of = "tool call " + answered, name19 = names[answered] || m.name;
+        name19 && (of = `${name19} (${of})`), seen.push({ type: "text", text: `[From the result of ${of}:]` }, ...ims);
         let note = ims.length === 1 ? "[The tool returned an image; it follows in the next message.]" : `[The tool returned ${ims.length} images; they follow in the next message.]`;
         txt = txt.trim() ? txt + `
 
@@ -18114,7 +18123,7 @@ function typedUnions(schema) {
 function modelConfig(m, thinking2) {
   let raw = m.config ?? {}, key = String(raw.key ?? m.key ?? "").trim();
   if (!key || ["auto", "default"].includes(key) || key !== m.key) throw new Error(`no Qoder model key for "${m.key ?? ""}"`);
-  let max2 = Number.isInteger(raw.max_input_tokens) && raw.max_input_tokens > 0 ? raw.max_input_tokens : 2e5;
+  let max = Number.isInteger(raw.max_input_tokens) && raw.max_input_tokens > 0 ? raw.max_input_tokens : 2e5;
   return {
     key,
     display_name: raw.display_name || key,
@@ -18125,7 +18134,7 @@ function modelConfig(m, thinking2) {
     api_key: "",
     url: "",
     source: raw.source || "system",
-    max_input_tokens: max2
+    max_input_tokens: max
   };
 }
 var APP_CHAT = { stream: !0, chat_task: "FREE_INPUT", is_reply: !0, is_retry: !1, source: 1, version: "3", aliyun_user_type: "" }, FORMAT_TOOL = "StructuredOutput", FORMAT = Symbol("qoder.format");
@@ -18511,14 +18520,14 @@ function parseCall(v, tools = []) {
   }
   let m = FUNC.exec(v);
   if (!m || !m[1].trim()) return null;
-  let name21 = m[1].trim(), props = propsOf(tools, name21), args = {};
+  let name19 = m[1].trim(), props = propsOf(tools, name19), args = {};
   for (let pm of m[2].matchAll(PARAM)) {
     let key = pm[1].trim();
     key && (args[key] = valueOf(pm[2].trim(), props[key]));
   }
-  return { name: name21, args: JSON.stringify(args) };
+  return { name: name19, args: JSON.stringify(args) };
 }
-var propsOf = (tools, name21) => (tools.find((t) => (t.function ?? t)?.name === name21)?.function ?? {}).parameters?.properties ?? {};
+var propsOf = (tools, name19) => (tools.find((t) => (t.function ?? t)?.name === name19)?.function ?? {}).parameters?.properties ?? {};
 function valueOf(v, prop) {
   if (prop?.type === "string") return v;
   try {
@@ -18545,15 +18554,15 @@ function xmlCall(s, end, tools) {
   let m = s.match(/^<(?:antml:)?invoke\s+name\s*=\s*"([^"<>]+)"\s*>/), closeRe = /<\/(?:antml:)?invoke\s*>/;
   if (m || (m = s.match(/^<function=([^\s<>]+?)\s*>/), closeRe = /<\/function\s*>/), !m)
     return !end && (XML_STARTS.some((k) => k.startsWith(s)) || /^<(?:antml:)?(?:invoke\s|function=)[^<>]{0,300}$/.test(s)) ? { wait: !0 } : { text: !0 };
-  let name21 = m[1].trim();
-  if (!tools.some((t) => (t.function ?? t)?.name === name21)) return { text: !0 };
+  let name19 = m[1].trim();
+  if (!tools.some((t) => (t.function ?? t)?.name === name19)) return { text: !0 };
   let body = s.slice(m[0].length), c = body.match(closeRe), n = body.search(XML_NEXT), stop = c ? c.index : -1;
   if (n >= 0 && (stop < 0 || n < stop) && (stop = n), stop < 0) {
     if (!end) return { wait: !0 };
     stop = body.length;
   }
-  let whole = !!c && c.index === stop, p = xmlArgs(body.slice(0, stop), propsOf(tools, name21));
-  return !whole && !p.closed ? /<(?:antml:)?parameter\b/.test(body.slice(0, stop)) ? { error: CUT_SHORT } : { text: !0 } : { call: { name: name21, args: JSON.stringify(p.args) }, rest: whole ? body.slice(stop + c[0].length) : body.slice(stop) };
+  let whole = !!c && c.index === stop, p = xmlArgs(body.slice(0, stop), propsOf(tools, name19));
+  return !whole && !p.closed ? /<(?:antml:)?parameter\b/.test(body.slice(0, stop)) ? { error: CUT_SHORT } : { text: !0 } : { call: { name: name19, args: JSON.stringify(p.args) }, rest: whole ? body.slice(stop + c[0].length) : body.slice(stop) };
 }
 function quoted(text) {
   return (text.match(/```/g)?.length ?? 0) % 2 ? !0 : (text.slice(text.lastIndexOf(`
@@ -18812,16 +18821,16 @@ async function* events2(body, tools = []) {
         said = !0;
       }
     for (let tc of delta.tool_calls ?? []) {
-      let i = Number(tc.index ?? 0), name21 = typeof tc.function?.name == "string" ? tc.function.name.trim() : "", args = tc.function?.arguments ?? "";
-      if (!tc.id && !name21 && !args) continue;
+      let i = Number(tc.index ?? 0), name19 = typeof tc.function?.name == "string" ? tc.function.name.trim() : "", args = tc.function?.arguments ?? "";
+      if (!tc.id && !name19 && !args) continue;
       let call3 = native.get(i);
       if ((!call3 || tc.id && call3.id && tc.id !== call3.id) && (call3 = { id: "", args: "" }, native.set(i, call3), begun.push(call3)), tc.id && (call3.id = tc.id), call3.index === void 0) {
-        if (call3.args += args, !name21) continue;
+        if (call3.args += args, !name19) continue;
         for (let f of a.flush()) {
           let e = piece(f);
           if (yield e, e.error) return;
         }
-        a.sawTool = said = !0, call3.index = ++index2, yield { tool: { index: call3.index, id: call3.id || "call_" + hexID(), name: name21, args: call3.args } };
+        a.sawTool = said = !0, call3.index = ++index2, yield { tool: { index: call3.index, id: call3.id || "call_" + hexID(), name: name19, args: call3.args } };
       } else args && (yield { args: { index: call3.index, text: args } });
     }
     fr = chunk?.choices?.[0]?.finish_reason || fr;
@@ -18948,26 +18957,26 @@ function realEmailOf(email) {
   let e = String(email ?? "").trim();
   return !e || PHONE_EMAIL.test(e) ? "" : e;
 }
-function phoneLabelOf(user, email, name21) {
+function phoneLabelOf(user, email, name19) {
   let phone = maskPhone(user?.security_mobile ?? user?.phoneNumber ?? user?.phone ?? user?.mobile);
   if (phone) return phone;
   if (PHONE_EMAIL.test(String(email ?? ""))) {
-    let tail = String(name21 ?? "").trim();
+    let tail = String(name19 ?? "").trim();
     if (/^\d{4}$/.test(tail)) return `****${tail}`;
   }
   return "";
 }
 function orgOf(user) {
-  let u = user && typeof user == "object" ? user : {}, org = u.organization && typeof u.organization == "object" ? u.organization : {}, id = String(u.organization_id ?? u.organizationId ?? u.orgId ?? org.id ?? org.org_id ?? org.orgId ?? "").trim(), name21 = String(u.organization_name ?? u.organizationName ?? org.name ?? org.org_name ?? org.orgName ?? "").trim();
-  return id || name21 ? { ...id ? { orgId: id } : {}, ...name21 ? { orgName: name21 } : {} } : {};
+  let u = user && typeof user == "object" ? user : {}, org = u.organization && typeof u.organization == "object" ? u.organization : {}, id = String(u.organization_id ?? u.organizationId ?? u.orgId ?? org.id ?? org.org_id ?? org.orgId ?? "").trim(), name19 = String(u.organization_name ?? u.organizationName ?? org.name ?? org.org_name ?? org.orgName ?? "").trim();
+  return id || name19 ? { ...id ? { orgId: id } : {}, ...name19 ? { orgName: name19 } : {} } : {};
 }
 function teamOf2(site, user) {
   if (!site.orgLabel) return {};
   let org = orgOf(user);
   return org.orgId || org.orgName ? { ...org, orgLabel: org.orgName || org.orgId } : {};
 }
-function cardNameOf(site, user, email, name21) {
-  let shown = realEmailOf(email) || phoneLabelOf(user, email, name21);
+function cardNameOf(site, user, email, name19) {
+  let shown = realEmailOf(email) || phoneLabelOf(user, email, name19);
   if (!shown) return "";
   let vpc = site.vpc ? ` (${site.vpc})` : "", org = teamOf2(site, user).orgLabel;
   return `${shown}${vpc}${org ? ` \xB7 ${org}` : ""}`;
@@ -19014,31 +19023,31 @@ var CAMPAIGNS = "/sash/api/v1/me/campaigns", CAMPAIGN_MACHINE_TTL = 3600 * 1e3, 
 };
 async function campaignRuntime({ home: home2 = homedir3(), platform: platform4 = process.platform, arch: arch3 = process.arch, env: env3 = process.env, opt = "/opt", runtime: runtime2 = RUNTIMES.qoder } = {}) {
   if (env3[runtime2.override]) return resolve(env3[runtime2.override]);
-  let name21 = platform4 === "win32" ? "runtime-info.exe" : "runtime-info", isFile2 = async (path54) => (await stat2(path54).catch(() => null))?.isFile() ?? !1, paths = [];
+  let name19 = platform4 === "win32" ? "runtime-info.exe" : "runtime-info", isFile2 = async (path35) => (await stat2(path35).catch(() => null))?.isFile() ?? !1, paths = [];
   if (platform4 === "win32") {
     let local = env3.LOCALAPPDATA || join4(home2, "AppData", "Local");
-    paths.push(join4(local, "Programs", runtime2.app, "resources", "umid", name21));
-    for (let dir of [env3.ProgramFiles || env3.PROGRAMFILES, env3.ProgramW6432]) dir && paths.push(join4(dir, runtime2.app, "resources", "umid", name21));
+    paths.push(join4(local, "Programs", runtime2.app, "resources", "umid", name19));
+    for (let dir of [env3.ProgramFiles || env3.PROGRAMFILES, env3.ProgramW6432]) dir && paths.push(join4(dir, runtime2.app, "resources", "umid", name19));
   } else if (platform4 === "darwin")
-    for (let dir of ["/Applications", join4(home2, "Applications")]) paths.push(join4(dir, runtime2.app + ".app", "Contents", "Resources", "umid", name21));
-  else platform4 === "linux" && paths.push(join4(opt, runtime2.linux, "resources", "umid", name21));
-  for (let path54 of paths) if (await isFile2(path54)) return path54;
+    for (let dir of ["/Applications", join4(home2, "Applications")]) paths.push(join4(dir, runtime2.app + ".app", "Contents", "Resources", "umid", name19));
+  else platform4 === "linux" && paths.push(join4(opt, runtime2.linux, "resources", "umid", name19));
+  for (let path35 of paths) if (await isFile2(path35)) return path35;
   let cli = (key) => env3[runtime2.cli + key], config = cli("CONFIG_DIR") || join4(cli("CLI_HOME") || env3.GEMINI_CLI_HOME || home2, cli("CONFIG_DIR_NAME") || runtime2.dir), cache = join4(config, ".bin"), entries = await readdir2(cache, { withFileTypes: !0 }).catch(() => []), found = [];
   for (let d of entries) {
-    let path54;
-    platform4 === "win32" && d.isDirectory() ? d.name.startsWith(`umid-win32-${arch3}-`) && (path54 = join4(cache, d.name, name21)) : platform4 === "win32" ? d.isFile() && d.name.startsWith(`runtime-info-win32-${arch3}-`) && d.name.toLowerCase().endsWith(".exe") && (path54 = join4(cache, d.name)) : d.isFile() && d.name.startsWith(`runtime-info-${platform4}-${arch3}-`) && !d.name.endsWith(".tmp") && (path54 = join4(cache, d.name)), path54 && await isFile2(path54) && found.push({ path: path54, time: (await stat2(path54)).mtimeMs });
+    let path35;
+    platform4 === "win32" && d.isDirectory() ? d.name.startsWith(`umid-win32-${arch3}-`) && (path35 = join4(cache, d.name, name19)) : platform4 === "win32" ? d.isFile() && d.name.startsWith(`runtime-info-win32-${arch3}-`) && d.name.toLowerCase().endsWith(".exe") && (path35 = join4(cache, d.name)) : d.isFile() && d.name.startsWith(`runtime-info-${platform4}-${arch3}-`) && !d.name.endsWith(".tmp") && (path35 = join4(cache, d.name)), path35 && await isFile2(path35) && found.push({ path: path35, time: (await stat2(path35)).mtimeMs });
   }
   if (found.length) return found.sort((a, b) => b.time - a.time)[0].path;
   throw new RuntimeMissing(runtime2);
 }
 var RuntimeMissing = class extends Error {
   constructor(runtime2 = RUNTIMES.qoder) {
-    let { name: name21, override } = runtime2;
+    let { name: name19, override } = runtime2;
     super(
-      `${name21} check-in: device identity runtime not found. ${name21} gives the daily credits only to a device its own app identifies, and this machine has neither ${name21} desktop nor ${name21} CLI to read that identity from. Install ${name21} desktop (or install ${name21} CLI and sign in to it once), or set ${override} to its runtime-info executable; magpie checks in again the next day`
+      `${name19} check-in: device identity runtime not found. ${name19} gives the daily credits only to a device its own app identifies, and this machine has neither ${name19} desktop nor ${name19} CLI to read that identity from. Install ${name19} desktop (or install ${name19} CLI and sign in to it once), or set ${override} to its runtime-info executable; magpie checks in again the next day`
     );
   }
-}, noCampaign = (name21) => `${name21} check-in: ${name21} offered this device's identity, read from this machine's own ${name21} runtime-info, no daily credits campaign right now. ${name21} decides per device whether to offer it; if ${name21} desktop shows today's credits, claim them there`, FREE_PLAN = "personal_standard";
+}, noCampaign = (name19) => `${name19} check-in: ${name19} offered this device's identity, read from this machine's own ${name19} runtime-info, no daily credits campaign right now. ${name19} decides per device whether to offer it; if ${name19} desktop shows today's credits, claim them there`, FREE_PLAN = "personal_standard";
 function freePlan(env3) {
   let u = env3?.qoderUsage;
   return env3?.displayMode !== "qoder" || !u || typeof u != "object" || Array.isArray(u) ? !1 : (u.userType !== void 0 ? u.userType : u.user_type) === FREE_PLAN;
@@ -19047,8 +19056,8 @@ var freeNoCredits = (site) => `${site.name} check-in: this account is on ${site.
 async function campaignMachine(uid, runtime2 = RUNTIMES.qoder) {
   if (!uid) throw new Error("Qoder check-in: device identity needs the account uid; sign in again");
   let file = await campaignRuntime({ runtime: runtime2 }), args = process.platform === "linux" ? [runtime2.environment] : [runtime2.environment, "--account-stdin"], text = await new Promise((resolve4, reject) => {
-    let child = execFile3(file, args, { timeout: 2e4, windowsHide: !0, maxBuffer: 1048576 }, (err2, out) => {
-      err2 ? reject(err2) : resolve4(out);
+    let child = execFile3(file, args, { timeout: 2e4, windowsHide: !0, maxBuffer: 1048576 }, (err, out) => {
+      err ? reject(err) : resolve4(out);
     });
     child.stdin?.on("error", () => {
     }), child.stdin?.end(process.platform === "linux" ? void 0 : JSON.stringify({ account: uid }) + `
@@ -19106,8 +19115,8 @@ async function refreshDevice(site, refresh2, chat = !1, a = {}) {
     throw new Error(`qoder device token refresh: request failed: ${e?.message ?? e}`);
   }
   if (r.status !== 200) {
-    let err2 = `qoder device token refresh: upstream HTTP ${r.status}`;
-    throw r.status === 401 || r.status === 403 ? chat ? Object.assign(new SignInGone(`${site.name} sign-in has expired \u2014 sign in again (${err2})`, !0), { refused: !0 }) : Object.assign(new Error(`${site.name} usage is unavailable: ${site.name} refused the account-page sign-in (chat still works) \u2014 sign in again to see usage (${err2})`), { refused: !0 }) : new Error(err2);
+    let err = `qoder device token refresh: upstream HTTP ${r.status}`;
+    throw r.status === 401 || r.status === 403 ? chat ? Object.assign(new SignInGone(`${site.name} sign-in has expired \u2014 sign in again (${err})`, !0), { refused: !0 }) : Object.assign(new Error(`${site.name} usage is unavailable: ${site.name} refused the account-page sign-in (chat still works) \u2014 sign in again to see usage (${err})`), { refused: !0 }) : new Error(err);
   }
   let token = r.json?.token || r.json?.device_token || "";
   if (!String(token).trim() || !String(r.json?.refresh_token ?? "").trim()) throw new Error("qoder device token refresh: incomplete token pair");
@@ -19156,14 +19165,14 @@ function parseUsage(env3) {
   typeof plan2 == "string" && (out.plan = plan2 === "personal_standard" ? "Free" : plan2);
   let until = when(field3("expiresAt", "expires_at"));
   until && (out.until = until);
-  let num5 = (v) => v == null || typeof v == "number", str3 = (v) => v == null || typeof v == "string", add = (b, name21) => {
+  let num5 = (v) => v == null || typeof v == "number", str3 = (v) => v == null || typeof v == "string", add = (b, name19) => {
     if (b === null || typeof b != "object" || Array.isArray(b) || ![b.total, b.cap, b.used, b.remaining].every(num5) || !str3(b.name) || !str3(b.unit)) return;
     let total = b.total ?? b.cap;
     if (total == null || total <= 0 || b.used == null && b.remaining == null) return;
     let used = b.used != null ? b.used : total - b.remaining;
     if (used < 0) return;
-    let unit = b.unit || "credits", w = { name: b.name || name21, used: Math.min(100, 100 * used / total), display: `${gfmt(used)} / ${gfmt(total)} ${unit}`, amount: used, limit: total, unit };
-    name21 === "Credits" && until && (w.resetsAt = until), name21 === "Add-on credits" && used < total && (w.free = !0), out.windows.push(w), SPENT_IN_TURN.has(name21) && turn.push({ w, used: Math.min(used, total), total, unit });
+    let unit = b.unit || "credits", w = { name: b.name || name19, used: Math.min(100, 100 * used / total), display: `${gfmt(used)} / ${gfmt(total)} ${unit}`, amount: used, limit: total, unit };
+    name19 === "Credits" && until && (w.resetsAt = until), name19 === "Add-on credits" && used < total && (w.free = !0), out.windows.push(w), SPENT_IN_TURN.has(name19) && turn.push({ w, used: Math.min(used, total), total, unit });
   }, turn = [];
   if (add(field3("userQuota", "user_quota"), "Credits"), add(field3("addOnQuota", "add_on_quota"), "Add-on credits"), add(field3("orgResourcePackage", "org_resource_package"), "Shared credits"), turn.length > 1 && turn.every((p) => p.unit === turn[0].unit)) {
     let used = turn.reduce((a, p) => a + p.used, 0), total = turn.reduce((a, p) => a + p.total, 0);
@@ -19181,9 +19190,9 @@ function parseUsage(env3) {
     add(b, "Dedicated credits");
     let w = out.windows[n];
     if (!w) continue;
-    let name21 = packageTitle(b) || w.name, k = 1;
-    for (; out.windows.some((o, i) => i !== n && o.name === (k === 1 ? name21 : `${name21} ${k}`)); ) k++;
-    w.name = k === 1 ? name21 : `${name21} ${k}`, w.aside = !0;
+    let name19 = packageTitle(b) || w.name, k = 1;
+    for (; out.windows.some((o, i) => i !== n && o.name === (k === 1 ? name19 : `${name19} ${k}`)); ) k++;
+    w.name = k === 1 ? name19 : `${name19} ${k}`, w.aside = !0;
     let lapses = when(b.expiresAt ?? b.expires_at), left = w.limit - Math.min(w.amount, w.limit);
     lapses && left > 0 && (w.runsOutAt = lapses, w.runsOut = left);
   }
@@ -19219,9 +19228,9 @@ XcW+ML9FoCI6AOvOzwIDAQAB
   return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : "0";
 }, unwrap = (v) => v?.data && typeof v.data == "object" && !Array.isArray(v.data) ? v.data : v && typeof v == "object" ? v : {}, finite = (v) => typeof v == "number" && Number.isFinite(v) ? v : void 0, POOLS = [["daily_credits", "daily"], ["monthly_credits", "monthly"], ["longterm_credits", "long-term"]], walletPools = (w) => {
   let d = unwrap(w), out = [];
-  for (let [key, name21] of POOLS) {
+  for (let [key, name19] of POOLS) {
     let p = d[key], b = p && typeof p == "object" ? finite(p.total_balance ?? p.totalBalance) : void 0;
-    b !== void 0 && b > 0 && out.push(`${name21} ${num3(b)}`);
+    b !== void 0 && b > 0 && out.push(`${name19} ${num3(b)}`);
   }
   return out;
 }, nextLapse = (w, now) => {
@@ -19563,8 +19572,8 @@ var QWENWORK_COMMON = {
       let who2 = cred?.cardName ? { user: cred.cardName } : {};
       if (cred.lingma) return { windows: [], signIn, ...who2 };
       if (site.usagePath) {
-        let read = async (token2, path54 = site.usagePath) => {
-          let s = siteOf(site, cred), res = await fetch(`${s.openapi}${path54}`, {
+        let read = async (token2, path35 = site.usagePath) => {
+          let s = siteOf(site, cred), res = await fetch(`${s.openapi}${path35}`, {
             headers: { Accept: "application/json", ...s.clientHeaders?.() ?? {}, Authorization: `Bearer ${token2}` },
             signal: AbortSignal.timeout(2e4)
           });
@@ -19711,7 +19720,7 @@ var QWENWORK_COMMON = {
       return e instanceof SignInGone || e?.expired ? signedInError(e) : errorResponse3({ status: 502, message: e?.message ?? String(e) });
     }
     if (!m) return errorResponse3({ status: 400, message: `unknown or disabled model "${chat.model}"` });
-    let name21 = m.name?.trim(), servedName = name21 && name21 !== m.key ? name21 : chat.model, api2 = siteOf(site, cred).api, CHAT_URL = api2 + CHAT_PATH, task = taskOf(sessionOf3(chat, named2), chat), body;
+    let name19 = m.name?.trim(), servedName = name19 && name19 !== m.key ? name19 : chat.model, api2 = siteOf(site, cred).api, CHAT_URL = api2 + CHAT_PATH, task = taskOf(sessionOf3(chat, named2), chat), body;
     try {
       body = qoderBody(chat, m, named2, task, siteOf(site, cred));
     } catch (e) {
@@ -20187,8 +20196,8 @@ var WBError = class extends Error {
     super(message), this.code = code, this.status = status, this.said = said;
   }
 };
-async function call(site, method, path54, headers = {}, body, signal = AbortSignal.timeout(3e4)) {
-  let res = await fetch(site.endpoint + path54, {
+async function call(site, method, path35, headers = {}, body, signal = AbortSignal.timeout(3e4)) {
+  let res = await fetch(site.endpoint + path35, {
     method,
     headers: {
       "Content-Type": "application/json",
@@ -20438,9 +20447,9 @@ function enterpriseHeaders(a) {
   return id ? { "X-Enterprise-Id": id, "X-Tenant-Id": id } : {};
 }
 async function enterpriseOf(site, a, who2) {
-  let name21 = (x) => typeof x?.enterpriseName == "string" ? x.enterpriseName.trim() : "", own = typeof who2?.enterpriseId == "string" ? who2.enterpriseId.trim() : "", type = String(who2?.type ?? "").trim().toLowerCase();
+  let name19 = (x) => typeof x?.enterpriseName == "string" ? x.enterpriseName.trim() : "", own = typeof who2?.enterpriseId == "string" ? who2.enterpriseId.trim() : "", type = String(who2?.type ?? "").trim().toLowerCase();
   if (!own && (!type || type === "personal")) return { id: "", name: "" };
-  if (own && name21(who2)) return { id: own, name: name21(who2) };
+  if (own && name19(who2)) return { id: own, name: name19(who2) };
   let list2;
   try {
     list2 = await call(at2(site, a), "GET", "/v2/plugin/accounts", {
@@ -20451,9 +20460,9 @@ async function enterpriseOf(site, a, who2) {
     return { id: own, name: "" };
   }
   let mine2 = (list2?.accounts ?? []).filter((x) => x?.uid === who2.uid && typeof x.enterpriseId == "string" && x.enterpriseId.trim());
-  if (own) return { id: own, name: name21(mine2.find((x) => x.enterpriseId.trim() === own)) };
+  if (own) return { id: own, name: name19(mine2.find((x) => x.enterpriseId.trim() === own)) };
   let same = mine2.filter((x) => String(x.type ?? "").trim().toLowerCase() === type), last = mine2.filter((x) => x.lastLogin), pick3 = same.length === 1 ? same[0] : last.length === 1 ? last[0] : mine2.length === 1 ? mine2[0] : void 0;
-  return pick3 ? { id: pick3.enterpriseId.trim(), name: name21(pick3) } : { id: "", name: "" };
+  return pick3 ? { id: pick3.enterpriseId.trim(), name: name19(pick3) } : { id: "", name: "" };
 }
 function accountName(who2, ent) {
   let person = who2?.nickname || who2?.phoneNumber || who2?.uid || "";
@@ -20584,14 +20593,14 @@ function conversationParts(chat, session) {
   return [];
 }
 function isMessages(url, body) {
-  let path54 = (() => {
+  let path35 = (() => {
     try {
       return new URL(String(url ?? "")).pathname;
     } catch {
       return "";
     }
   })();
-  if (path54) return /\/messages(\/count_tokens)?$/.test(path54);
+  if (path35) return /\/messages(\/count_tokens)?$/.test(path35);
   let b = chatOf(body);
   return b ? Array.isArray(b.system) ? !0 : (Array.isArray(b.tools) ? b.tools : []).some((t) => t && typeof t == "object" && "input_schema" in t && !t.function) : !1;
 }
@@ -20853,15 +20862,15 @@ function toolChoiceOn(b) {
   else if (type === "auto" || type === "required")
     b.tool_choice = type;
   else if (type === "function") {
-    let fn = choice.function && typeof choice.function == "object" && !Array.isArray(choice.function) ? choice.function : void 0, name21 = typeof fn?.name == "string" ? fn.name.trim() : "";
-    b.tool_choice = name21 || "auto";
+    let fn = choice.function && typeof choice.function == "object" && !Array.isArray(choice.function) ? choice.function : void 0, name19 = typeof fn?.name == "string" ? fn.name.trim() : "";
+    b.tool_choice = name19 || "auto";
   } else
     delete b.tool_choice;
   return !0;
 }
 var NAME_OK = /^[A-Za-z0-9_-]+$/;
-function safeName(name21, taken) {
-  let base = String(name21).replace(/[^A-Za-z0-9_-]/g, "_") || "tool", n = base;
+function safeName(name19, taken) {
+  let base = String(name19).replace(/[^A-Za-z0-9_-]/g, "_") || "tool", n = base;
   for (let i = 2; taken.has(n); i++) n = `${base}_${i}`;
   return taken.add(n), n;
 }
@@ -20931,9 +20940,9 @@ function fitShape(s, depth = 0) {
   for (let k of SUB_MAP2) {
     let m = s[k];
     if (!(!m || typeof m != "object" || Array.isArray(m)))
-      for (let [name21, v0] of Object.entries(m)) {
+      for (let [name19, v0] of Object.entries(m)) {
         let v = subSchema(v0, k);
-        v !== v0 && (m[name21] = v, changed2 = !0), fitShape(v, depth + 1) && (changed2 = !0);
+        v !== v0 && (m[name19] = v, changed2 = !0), fitShape(v, depth + 1) && (changed2 = !0);
       }
   }
   return changed2;
@@ -21118,7 +21127,7 @@ function replyFacts(tail) {
   return out.input = num5("prompt_tokens"), out.output = num5("completion_tokens"), out.total = num5("total_tokens") || out.input + out.output, out.cached = num5("cached_tokens"), out;
 }
 function reportEvents(site, a, t, f, start, end) {
-  let base = (code) => reportBase(site, a, code), name21 = site.models.find((m) => m[0] === t.model)?.[1] ?? t.model, ids = {
+  let base = (code) => reportBase(site, a, code), name19 = site.models.find((m) => m[0] === t.model)?.[1] ?? t.model, ids = {
     conversationId: t.conv,
     requestId: t.turn,
     traceId: t.message,
@@ -21128,7 +21137,7 @@ function reportEvents(site, a, t, f, start, end) {
     agentType: "main",
     "codebuddy.session_id": t.conv,
     "codebuddy.conversation_request_id": t.turn
-  }, model2 = { requestModelId: t.model, requestModelName: name21 }, tokens = { inputToken: f.input, outputToken: f.output, totalToken: f.total, cachedTokens: f.cached, cachedWriteTokens: 0, cachedMissTokens: Math.max(0, f.input - f.cached) }, last = f.finish !== "tool_calls", ok = { isSuccessful: !0, messageErrorCode: "", finishReason: f.finish || "stop" }, first2 = [{ ...base("chat_message_send"), ...ids, messageId: t.message, ...model2, historyCount: t.history, currentStepCount: t.step, totalStepCount: t.step, compactionCount: 0, presentAt: start, isContextTruncated: !1 }], second = [];
+  }, model2 = { requestModelId: t.model, requestModelName: name19 }, tokens = { inputToken: f.input, outputToken: f.output, totalToken: f.total, cachedTokens: f.cached, cachedWriteTokens: 0, cachedMissTokens: Math.max(0, f.input - f.cached) }, last = f.finish !== "tool_calls", ok = { isSuccessful: !0, messageErrorCode: "", finishReason: f.finish || "stop" }, first2 = [{ ...base("chat_message_send"), ...ids, messageId: t.message, ...model2, historyCount: t.history, currentStepCount: t.step, totalStepCount: t.step, compactionCount: 0, presentAt: start, isContextTruncated: !1 }], second = [];
   t.userSend && second.push({
     ...base("chat_request_send"),
     mode: "craft",
@@ -21376,12 +21385,12 @@ function unsaid(res) {
   return new Response(body, { status: res.status, statusText: res.statusText, headers });
 }
 function mergeExtraFields(previous, incoming) {
-  let isRecord7 = (v) => v && typeof v == "object" && !Array.isArray(v);
-  if (!isRecord7(incoming)) return isRecord7(previous) ? previous : void 0;
-  let merged2 = isRecord7(previous) ? { ...previous } : {};
+  let isRecord = (v) => v && typeof v == "object" && !Array.isArray(v);
+  if (!isRecord(incoming)) return isRecord(previous) ? previous : void 0;
+  let merged2 = isRecord(previous) ? { ...previous } : {};
   for (let [key, next] of Object.entries(incoming)) {
     let current2 = merged2[key];
-    merged2[key] = isRecord7(current2) && isRecord7(next) ? { ...current2, ...next } : next;
+    merged2[key] = isRecord(current2) && isRecord(next) ? { ...current2, ...next } : next;
   }
   return Object.keys(merged2).length > 0 ? merged2 : void 0;
 }
@@ -21578,23 +21587,23 @@ function coalesced(res, flushMs = FLUSH_MS, tap = null) {
   );
   return new Response(body, { status: res.status, statusText: res.statusText, headers });
 }
-function unreached(site, err2, times = 1) {
-  let host = new URL(site.endpoint).host, why = String(err2?.message ?? err2).trim().replace(/\.$/, ""), asked2 = times > 1 ? `${times} times in a row` : "in time";
+function unreached(site, err, times = 1) {
+  let host = new URL(site.endpoint).host, why = String(err?.message ?? err).trim().replace(/\.$/, ""), asked2 = times > 1 ? `${times} times in a row` : "in time";
   return new Error(
     `${site.name} (${host}) didn't answer ${asked2}: ${why}. A proxy, VPN or firewall between magpie and ${host} is holding the request: pick another proxy for this subscription, or none, and sign in again.`
   );
 }
-async function asked(site, path54, headers, signal, ms) {
+async function asked(site, path35, headers, signal, ms) {
   let timeout = AbortSignal.timeout(ms), either = signal ? AbortSignal.any([signal, timeout]) : timeout, timer, held = new Promise((_, reject) => {
     timer = setTimeout(() => reject(new DOMException("The operation timed out.", "TimeoutError")), ms + 1e3);
   });
   try {
-    return await Promise.race([call(site, "GET", path54, headers, void 0, either), held]);
+    return await Promise.race([call(site, "GET", path35, headers, void 0, either), held]);
   } finally {
     clearTimeout(timer);
   }
 }
-async function poll(site, path54, headers, retry, deadline, signal, page2 = "") {
+async function poll(site, path35, headers, retry, deadline, signal, page2 = "") {
   let missed = 0, notYet = 0, last;
   for (; ; ) {
     if (signal?.aborted) throw signal.reason ?? new DOMException("the sign-in was cancelled", "AbortError");
@@ -21607,7 +21616,7 @@ async function poll(site, path54, headers, retry, deadline, signal, page2 = "") 
       ) : new Error(`${site.name} didn't confirm the sign-in within ${mins} minutes; sign in again`);
     }
     try {
-      let data = await asked(site, path54, headers, signal, Math.min(SIGN_IN.ask, left));
+      let data = await asked(site, path35, headers, signal, Math.min(SIGN_IN.ask, left));
       if (missed = 0, data && Object.keys(data).length) return data;
     } catch (e) {
       if (signal?.aborted) throw e;
@@ -21659,13 +21668,13 @@ async function browserSignIn3(site) {
     }
   };
 }
-function success(site, a, name21) {
+function success(site, a, name19) {
   return {
     type: "success",
     refresh: a.refresh ?? "",
     access: a.access,
     expires: a.expires ?? 0,
-    accountId: name21 || site.name,
+    accountId: name19 || site.name,
     uid: a.uid ?? "",
     domain: a.domain ?? "",
     ...a.enterpriseId ? { enterpriseId: a.enterpriseId } : {},
@@ -21897,8 +21906,8 @@ var STATUS_TEXT2 = {
   510: "Not Extended",
   511: "Network Authentication Required"
 }, statusText2 = (n) => STATUS_TEXT2[n] || `HTTP ${n}`;
-function meterAsked(site, a, path54, body = {}, signal = AbortSignal.timeout(2e4)) {
-  return fetch(endpointOf(site, a) + path54, {
+function meterAsked(site, a, path35, body = {}, signal = AbortSignal.timeout(2e4)) {
+  return fetch(endpointOf(site, a) + path35, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -21916,12 +21925,12 @@ function meterAsked(site, a, path54, body = {}, signal = AbortSignal.timeout(2e4
   });
 }
 var EDGE_READS = 2 * 1024 * 1024, byteLength = (b) => typeof b == "string" ? Buffer.byteLength(b) : b instanceof ArrayBuffer || ArrayBuffer.isView(b) ? b.byteLength : 0;
-async function unanswered(site, a, body, err2, signal) {
-  if (signal?.aborted || err2?.name === "AbortError" || err2?.name === "TimeoutError") throw err2;
+async function unanswered(site, a, body, err, signal) {
+  if (signal?.aborted || err?.name === "AbortError" || err?.name === "TimeoutError") throw err;
   let size = byteLength(body);
-  if (size <= EDGE_READS) throw err2;
+  if (size <= EDGE_READS) throw err;
   let asked2 = await meterRefusal(site, a);
-  if (!asked2) throw err2;
+  if (!asked2) throw err;
   let mb = (size / (1024 * 1024)).toFixed(1);
   return edgeRefused(site, a, `It closes the connection on a refused request over 2 MiB (this one was ${mb} MiB) instead of answering, which is why it read as ECONNRESET.`, asked2.challenge);
 }
@@ -21999,8 +22008,8 @@ function signedOut(site, a, why, expired, note) {
     headers: { "content-type": "application/json", "X-Magpie-Sign-In": expired ? "expired" : "kept" }
   });
 }
-async function meter(site, a, path54, body = {}) {
-  let res = await meterAsked(site, a, path54, body), raw = await res.text(), env3 = {}, parsed = !0;
+async function meter(site, a, path35, body = {}) {
+  let res = await meterAsked(site, a, path35, body), raw = await res.text(), env3 = {}, parsed = !0;
   try {
     env3 = JSON.parse(raw) ?? {};
   } catch {
@@ -22012,10 +22021,10 @@ async function meter(site, a, path54, body = {}) {
   }
   let code = Number.parseInt(env3.code, 10) || 0, said = { status: res.status, code };
   res.ok || (said.invalidToken = invalidToken(res));
-  let err2 = (message) => Object.assign(new Error(message), said);
+  let err = (message) => Object.assign(new Error(message), said);
   if (!res.ok)
-    throw code ? err2(env3.msg || `error ${code}`) : env3.msg ? err2(env3.msg) : err2(statusText2(res.status));
-  if (code) throw err2(env3.msg || `error ${code}`);
+    throw code ? err(env3.msg || `error ${code}`) : env3.msg ? err(env3.msg) : err(statusText2(res.status));
+  if (code) throw err(env3.msg || `error ${code}`);
   return env3.data ?? null;
 }
 var vendorSaid = (e) => typeof e?.status == "number";
@@ -22244,12 +22253,12 @@ function freeWindowRouting(base, now = Date.now()) {
   let found = [];
   for (let day of days) {
     let of = [];
-    for (let name21 of names) {
-      let m = /^(?:\.(\d+))?\.jsonl(\.gz)?$/.exec(name21.startsWith(day) ? name21.slice(day.length) : "");
-      m && of.push({ name: name21, n: Number(m[1] ?? 0), gz: m[2] ? 1 : 0 });
+    for (let name19 of names) {
+      let m = /^(?:\.(\d+))?\.jsonl(\.gz)?$/.exec(name19.startsWith(day) ? name19.slice(day.length) : "");
+      m && of.push({ name: name19, n: Number(m[1] ?? 0), gz: m[2] ? 1 : 0 });
     }
     of.sort((a, b) => a.n - b.n || a.gz - b.gz);
-    for (let { name: name21 } of of) found.push(join5(base, "routing", name21));
+    for (let { name: name19 } of of) found.push(join5(base, "routing", name19));
   }
   return found;
 }
@@ -22302,12 +22311,12 @@ function routingRefusal(win, line, rows) {
   }
 }
 var ROUTING_LINE_MAX = 4 << 20;
-async function routingLines(path54, compressed, from, each) {
+async function routingLines(path35, compressed, from, each) {
   let offset = from, line = [], lineBytes = 0, add = (piece) => {
     lineBytes + piece.length <= ROUTING_LINE_MAX ? line.push(piece) : line = null, lineBytes += piece.length;
   }, done = () => {
     line && lineBytes && each(Buffer.concat(line, lineBytes).toString("utf8")), offset += lineBytes, line = [], lineBytes = 0;
-  }, file = createReadStream(path54, compressed ? void 0 : { start: from }), stream = compressed ? file.pipe(createGunzip()) : file;
+  }, file = createReadStream(path35, compressed ? void 0 : { start: from }), stream = compressed ? file.pipe(createGunzip()) : file;
   compressed && file.on("error", (e) => stream.destroy(e));
   try {
     for await (let chunk of stream) {
@@ -22323,21 +22332,21 @@ async function routingLines(path54, compressed, from, each) {
   return offset;
 }
 var routingReading = /* @__PURE__ */ new Map();
-async function readRoutingRefusals(path54, compressed, win) {
+async function readRoutingRefusals(path35, compressed, win) {
   let st;
   try {
-    st = statSync2(path54);
+    st = statSync2(path35);
   } catch {
     return [];
   }
-  let key = `${path54}|${win.provider}|${win.model}`, held = routingParsed.get(key), fingerprint = `${st.mtimeMs}:${st.size}`;
+  let key = `${path35}|${win.provider}|${win.model}`, held = routingParsed.get(key), fingerprint = `${st.mtimeMs}:${st.size}`;
   if (held?.fingerprint === fingerprint) return held.rows;
   let going = routingReading.get(key);
   if (going) return going;
   let read = (async () => {
     routingReads.count++;
-    let grown = !compressed && held && held.ino === st.ino && st.size > held.size, rows = grown ? [...held.rows] : [], offset = await routingLines(path54, compressed, grown ? held.offset : 0, (line) => routingRefusal(win, line, rows));
-    return routingParsed.set(key, { key, path: path54, fingerprint, size: st.size, ino: st.ino, offset, rows }), rows;
+    let grown = !compressed && held && held.ino === st.ino && st.size > held.size, rows = grown ? [...held.rows] : [], offset = await routingLines(path35, compressed, grown ? held.offset : 0, (line) => routingRefusal(win, line, rows));
+    return routingParsed.set(key, { key, path: path35, fingerprint, size: st.size, ino: st.ino, offset, rows }), rows;
   })();
   routingReading.set(key, read);
   try {
@@ -22346,8 +22355,8 @@ async function readRoutingRefusals(path54, compressed, win) {
     routingReading.delete(key);
   }
 }
-async function routingRefusalRows(path54, compressed, now, account2, win = FREE_WINDOW_AI, text) {
-  let parsed = text === void 0 ? await readRoutingRefusals(path54, compressed, win) : routingRefusals(win, text), rows = [], oldest = now - 2 * FREE_WINDOW_SPAN;
+async function routingRefusalRows(path35, compressed, now, account2, win = FREE_WINDOW_AI, text) {
+  let parsed = text === void 0 ? await readRoutingRefusals(path35, compressed, win) : routingRefusals(win, text), rows = [], oldest = now - 2 * FREE_WINDOW_SPAN;
   for (let attempt of parsed) {
     let t = Date.parse(attempt.t);
     !Number.isFinite(t) || t < oldest || t > now || attempt.providerAccount.toLowerCase() === account2.toLowerCase() && rows.push({ ...attempt, providerAccount: attempt.keyedOnly ? account2 : attempt.providerAccount });
@@ -22357,22 +22366,22 @@ async function routingRefusalRows(path54, compressed, now, account2, win = FREE_
 async function freeWindowRows(account2, now = Date.now(), cwd = process.cwd(), env3 = process.env, home2 = homedir4(), win = FREE_WINDOW_AI) {
   if (!account2) return null;
   let found = null;
-  for (let path55 of freeWindowLedger(cwd, env3, home2))
+  for (let path36 of freeWindowLedger(cwd, env3, home2))
     try {
-      let st2 = statSync2(path55);
+      let st2 = statSync2(path36);
       if (!st2.size) continue;
-      found = { path: path55, st: st2 };
+      found = { path: path36, st: st2 };
       break;
     } catch {
     }
   if (!found) return null;
-  let { path: path54, st } = found, held;
+  let { path: path35, st } = found, held;
   try {
-    held = await freeWindowIndex(path54, st, now, win);
+    held = await freeWindowIndex(path35, st, now, win);
   } catch {
     return null;
   }
-  let own = held.rows.get(ledgerKey(win, account2)) ?? [], routes2 = freeWindowRouting(dirname2(path54), now), current2 = new Set(routes2);
+  let own = held.rows.get(ledgerKey(win, account2)) ?? [], routes2 = freeWindowRouting(dirname2(path35), now), current2 = new Set(routes2);
   for (let [key, held2] of routingParsed) current2.has(held2.path) || routingParsed.delete(key);
   let refused = [];
   for (let route of routes2) refused.push(...await routingRefusalRows(route, route.endsWith(".gz"), now, account2, win));
@@ -22399,8 +22408,8 @@ function rowAccount(line) {
 function ofAccount(row, account2, win = FREE_WINDOW_AI) {
   return row?.provider === win.provider && row.providerAccount === account2 && typeof row.model == "string" && windowModel(row.model, win);
 }
-function readLedgerTail(path54, st, now, chunks, account2, win = FREE_WINDOW_AI) {
-  return drained(ledgerBack(path54, st, now, [win], account2, chunks), (got) => ({ rows: got.rows.get(ledgerKey(win, account2)) ?? [], bad: got.bad }));
+function readLedgerTail(path35, st, now, chunks, account2, win = FREE_WINDOW_AI) {
+  return drained(ledgerBack(path35, st, now, [win], account2, chunks), (got) => ({ rows: got.rows.get(ledgerKey(win, account2)) ?? [], bad: got.bad }));
 }
 function drained(reader, then) {
   for (; ; ) {
@@ -22448,13 +22457,13 @@ function ledgerOf(line, account2, tracks) {
   for (let win of tracks) if (ofAccount(row, account2, win)) return { win, row: ledgerRow(row, win, account2) };
   return null;
 }
-function* ledgerBack(path54, st, now, tracks, only, chunks) {
-  let lapsed = now - FREE_WINDOW_SPAN, fd2 = openSync(path54, "r");
+function* ledgerBack(path35, st, now, tracks, only, chunks) {
+  let lapsed = now - FREE_WINDOW_SPAN, fd = openSync(path35, "r");
   try {
     let end = st.size;
     if (end > 0) {
       let one = Buffer.allocUnsafe(1);
-      readSync(fd2, one, 0, 1, end - 1), one[0] !== 10 && (end = lineStart(fd2, end));
+      readSync(fd, one, 0, 1, end - 1), one[0] !== 10 && (end = lineStart(fd, end));
     }
     let offset = end, reads = /* @__PURE__ */ new Map(), live = /* @__PURE__ */ new Map(), active = 0, past = !1, bound = 0, bad = 0, open2 = (win, account2) => {
       let read = { win, account: account2, edge: pinning(), reach: 0, answered: !1, done: !1, rev: [] };
@@ -22495,7 +22504,7 @@ function* ledgerBack(path54, st, now, tracks, only, chunks) {
       let len = Math.min(65536, pos);
       pos -= len;
       let buf = Buffer.allocUnsafe(len);
-      readSync(fd2, buf, 0, len, pos), chunks && chunks(1);
+      readSync(fd, buf, 0, len, pos), chunks && chunks(1);
       let data = carry.length ? Buffer.concat([buf, carry]) : buf, first2 = pos > 0 ? data.indexOf(10) : -1;
       if (pos > 0 && first2 < 0) {
         carry = data;
@@ -22511,15 +22520,15 @@ function* ledgerBack(path54, st, now, tracks, only, chunks) {
     for (let [key, read] of reads) rows.set(key, read.rev.reverse());
     return { rows, bad, offset };
   } finally {
-    closeSync(fd2);
+    closeSync(fd);
   }
 }
-function* ledgerOn(path54, offset, size, tracks, rows) {
-  let fd2 = openSync(path54, "r"), bad = 0;
+function* ledgerOn(path35, offset, size, tracks, rows) {
+  let fd = openSync(path35, "r"), bad = 0;
   try {
     let pos = offset, carry = Buffer.alloc(0);
     for (; pos < size; ) {
-      let len = Math.min(1048576, size - pos), buf = Buffer.allocUnsafe(len), n = readSync(fd2, buf, 0, len, pos);
+      let len = Math.min(1048576, size - pos), buf = Buffer.allocUnsafe(len), n = readSync(fd, buf, 0, len, pos);
       if (n <= 0) break;
       let from = pos - carry.length, data = carry.length ? Buffer.concat([carry, buf.subarray(0, n)]) : buf.subarray(0, n);
       pos += n;
@@ -22546,7 +22555,7 @@ function* ledgerOn(path54, offset, size, tracks, rows) {
     }
     return { offset, bad };
   } finally {
-    closeSync(fd2);
+    closeSync(fd);
   }
 }
 var LEDGER_PRUNE = { least: 4096 };
@@ -22559,8 +22568,8 @@ function ledgerPrune(held) {
     held.rows.set(key, kept5), held.pruned.set(key, kept5.length);
   }
 }
-async function freeWindowIndex(path54, st, now, win) {
-  let tracks = LEDGER_TRACKS.some((w) => trackOf(w) === trackOf(win)) ? LEDGER_TRACKS : [win], key = tracks === LEDGER_TRACKS ? path54 : `${path54}|${trackOf(win)}`, going = ledgerReading.get(key);
+async function freeWindowIndex(path35, st, now, win) {
+  let tracks = LEDGER_TRACKS.some((w) => trackOf(w) === trackOf(win)) ? LEDGER_TRACKS : [win], key = tracks === LEDGER_TRACKS ? path35 : `${path35}|${trackOf(win)}`, going = ledgerReading.get(key);
   if (going) return going;
   let read = (async () => {
     let held = ledgerHeld.get(key), step = async (reader) => {
@@ -22572,19 +22581,19 @@ async function freeWindowIndex(path54, st, now, win) {
       }
     }, said = (bad) => {
       bad && console.error(
-        `workbuddy: ${bad} whole line${bad === 1 ? "" : "s"} of ${path54} could not be decoded (not the last line, so not a write in progress); the free-token window may read short`
+        `workbuddy: ${bad} whole line${bad === 1 ? "" : "s"} of ${path35} could not be decoded (not the last line, so not a write in progress); the free-token window may read short`
       );
     };
-    if (held && held.ino === st.ino && st.size >= held.offset && lastByte(path54, held.offset) === held.last) {
+    if (held && held.ino === st.ino && st.size >= held.offset && lastByte(path35, held.offset) === held.last) {
       if (st.size === held.offset) return held;
       ledgerReads.appended++;
-      let got2 = await step(ledgerOn(path54, held.offset, st.size, held.tracks, held.rows));
-      return held.offset = got2.offset, held.last = lastByte(path54, got2.offset), said(got2.bad), ledgerPrune(held), held;
+      let got2 = await step(ledgerOn(path35, held.offset, st.size, held.tracks, held.rows));
+      return held.offset = got2.offset, held.last = lastByte(path35, got2.offset), said(got2.bad), ledgerPrune(held), held;
     }
     ledgerReads.count++;
-    let got = await step(ledgerBack(path54, st, now, tracks, void 0, void 0));
+    let got = await step(ledgerBack(path35, st, now, tracks, void 0, void 0));
     said(got.bad);
-    let fresh3 = { ino: st.ino, offset: got.offset, last: lastByte(path54, got.offset), tracks, rows: got.rows, pruned: /* @__PURE__ */ new Map() };
+    let fresh3 = { ino: st.ino, offset: got.offset, last: lastByte(path35, got.offset), tracks, rows: got.rows, pruned: /* @__PURE__ */ new Map() };
     for (let [k, own] of fresh3.rows) fresh3.pruned.set(k, own.length);
     for (ledgerHeld.delete(key), ledgerHeld.set(key, fresh3); ledgerHeld.size > 4; ) ledgerHeld.delete(ledgerHeld.keys().next().value);
     return fresh3;
@@ -22596,27 +22605,27 @@ async function freeWindowIndex(path54, st, now, win) {
     ledgerReading.delete(key);
   }
 }
-function lineStart(fd2, end) {
+function lineStart(fd, end) {
   let pos = end;
   for (; pos > 0; ) {
     let len = Math.min(65536, pos);
     pos -= len;
     let buf = Buffer.allocUnsafe(len);
-    readSync(fd2, buf, 0, len, pos);
+    readSync(fd, buf, 0, len, pos);
     let nl = buf.lastIndexOf(10);
     if (nl >= 0) return pos + nl + 1;
   }
   return 0;
 }
-function lastByte(path54, offset) {
+function lastByte(path35, offset) {
   if (!(offset > 0)) return -1;
   try {
-    let fd2 = openSync(path54, "r");
+    let fd = openSync(path35, "r");
     try {
       let one = Buffer.allocUnsafe(1);
-      return readSync(fd2, one, 0, 1, offset - 1) === 1 ? one[0] : -1;
+      return readSync(fd, one, 0, 1, offset - 1) === 1 ? one[0] : -1;
     } finally {
-      closeSync(fd2);
+      closeSync(fd);
     }
   } catch {
     return -1;
@@ -22672,7 +22681,7 @@ function usageOf3(sum, plan2, site) {
   let total = mine2.total + extra.total;
   return bags > 0 && (total === 0 || left > 0) && out.windows.push({ name: "Prepaid credits", balance: left, display: `${compact(left)} credits`, unit: "credits" }), out;
 }
-var creditWindow = (name21, { used, total }) => ({ name: name21, used: 100 * used / total, display: `${compact(used)} / ${compact(total)}`, amount: used, limit: total, unit: "credits" });
+var creditWindow = (name19, { used, total }) => ({ name: name19, used: 100 * used / total, display: `${compact(used)} / ${compact(total)}`, amount: used, limit: total, unit: "credits" });
 function totalOf(plan2, extra, lasting = 0) {
   plan2.aside = extra.aside = !0;
   let w = creditWindow("Total credits", { used: plan2.amount + extra.amount, total: plan2.limit + extra.limit });
@@ -22775,9 +22784,9 @@ async function packagesOf(site, a, now = Date.now()) {
     ["/billing/meter/get-user-resource-paid-packages", { PackageCodes: PAID_CODES, NeedRenewInfo: !0 }],
     ["/billing/meter/get-user-resource-free-packages", { PackageCodes: FREE_CODES, SlicePeriodStartTime: day + " 00:00:00", SlicePeriodEndTime: day + " 23:59:59" }]
   ], out = [];
-  for (let [path54, extra] of lists2)
+  for (let [path35, extra] of lists2)
     for (let page2 = 1; page2 <= 10; page2++) {
-      let d = await meter(site, a, path54, { PageNumber: page2, PageSize: 200, Status: [0, 3], ...extra }), got = d?.Accounts ?? [];
+      let d = await meter(site, a, path35, { PageNumber: page2, PageSize: 200, Status: [0, 3], ...extra }), got = d?.Accounts ?? [];
       if (out.push(...got), got.length < 200 || out.length >= (d?.TotalCount ?? 0)) break;
     }
   return out;
@@ -22831,8 +22840,8 @@ function variants(efforts2) {
   return Object.fromEntries((efforts2 ?? []).map((e) => [e, { reasoningEffort: e }]));
 }
 function configModels(site) {
-  return Object.fromEntries(site.models.map(([id, name21, context, efforts2, output]) => [id, {
-    name: name21,
+  return Object.fromEntries(site.models.map(([id, name19, context, efforts2, output]) => [id, {
+    name: name19,
     limit: { context, output: output ?? 0 },
     tool_call: !0,
     attachment: !textOnly(site, id),
@@ -22917,12 +22926,12 @@ function effortsOf2(d, site, id) {
   return EFFORT_ORDER2.filter((e) => set.has(e));
 }
 function isCompletion(url, chat) {
-  let path54 = "";
+  let path35 = "";
   try {
-    path54 = new URL(String(url ?? "")).pathname;
+    path35 = new URL(String(url ?? "")).pathname;
   } catch {
   }
-  return path54 ? /\/chat\/completions$/.test(path54) : Array.isArray(chat?.messages);
+  return path35 ? /\/chat\/completions$/.test(path35) : Array.isArray(chat?.messages);
 }
 function defaultEffortOf(d, efforts2) {
   let own = d.reasoning?.defaultEffort ?? d.reasoning?.effort;
@@ -22970,13 +22979,13 @@ async function liveModels(site, a) {
       typeof d?.id == "string" && d.id.startsWith("custom:") && !seen.has(d.id) && add(d.id, d);
   let alike = /* @__PURE__ */ new Map();
   for (let m of out) alike.set(m.name, [...alike.get(m.name) ?? [], m]);
-  for (let [name21, ms] of alike) {
+  for (let [name19, ms] of alike) {
     if (ms.length < 2) continue;
     let base = ms.find((b) => ms.every((m) => m === b || m.id.startsWith(b.id + "-"))) ?? ms[0];
     for (let m of ms) {
       if (m === base) continue;
       let rest2 = m.id.startsWith(base.id + "-") ? m.id.slice(base.id.length + 1) : "";
-      m.name = `${name21} (${rest2 ? rest2.toUpperCase() : m.id})`;
+      m.name = `${name19} (${rest2 ? rest2.toUpperCase() : m.id})`;
     }
   }
   return out;
@@ -23066,8 +23075,8 @@ function notFree(site, model2, why) {
 }
 var SPEAKER = "workbuddy-tts", LISTENER = "workbuddy-transcribe", SPOKEN_RATE = 16e3, OPENAI_PCM_RATE = 24e3, SPOKEN_PART = 1e3, SPEECH_FORMATS = ["mp3", "opus", "aac", "flac", "wav", "pcm"], HEARD_FORMATS = ["json", "text"];
 function speechModels(site, provider) {
-  let as = (id, name21, input, output) => ({
-    ...modelOf(site, provider, { id, name: name21 }),
+  let as = (id, name19, input, output) => ({
+    ...modelOf(site, provider, { id, name: name19 }),
     capabilities: {
       temperature: !1,
       reasoning: !1,
@@ -23084,20 +23093,20 @@ function speechModels(site, provider) {
   };
 }
 function speechConfig(site) {
-  let as = (name21, input, output) => ({ name: name21, limit: { context: 0, output: 0 }, tool_call: !1, attachment: !1, modalities: { input, output } });
+  let as = (name19, input, output) => ({ name: name19, limit: { context: 0, output: 0 }, tool_call: !1, attachment: !1, modalities: { input, output } });
   return {
     [SPEAKER]: as(`${site.name} TTS`, ["text"], ["audio"]),
     [LISTENER]: as(`${site.name} speech recognition`, ["audio"], [])
   };
 }
 function speechRoute(url) {
-  let path54;
+  let path35;
   try {
-    path54 = new URL(String(url)).pathname;
+    path35 = new URL(String(url)).pathname;
   } catch {
     return "";
   }
-  return path54.match(/\/audio\/(speech|transcriptions|translations)$/)?.[1] ?? "";
+  return path35.match(/\/audio\/(speech|transcriptions|translations)$/)?.[1] ?? "";
 }
 function speechHeaders(a, json) {
   let h = new Headers();
@@ -23202,7 +23211,7 @@ async function hearAsk(body, ctype) {
   let type = partType(body, "file") || file.type, out = new FormData();
   return out.append("audio", new Blob([await file.arrayBuffer()], { type }), typeof file.name == "string" && file.name ? file.name : "audio.wav"), { form: out, format };
 }
-function partType(body, name21) {
+function partType(body, name19) {
   let text;
   if (typeof body == "string") text = body;
   else if (body instanceof ArrayBuffer || ArrayBuffer.isView(body)) {
@@ -23212,7 +23221,7 @@ function partType(body, name21) {
   for (let chunk of text.split(/\r?\n\r?\n/)) {
     let head = chunk.slice(chunk.lastIndexOf(`
 --`) + 1);
-    if (new RegExp(`content-disposition:[^\\r\\n]*\\bname="${name21}"`, "i").test(head))
+    if (new RegExp(`content-disposition:[^\\r\\n]*\\bname="${name19}"`, "i").test(head))
       return head.match(/content-type:\s*([^\r\n;]+)/i)?.[1]?.trim() ?? "";
   }
   return "";
@@ -23264,9 +23273,9 @@ function makePlugin2(site) {
       if (freeOnly()) return speechFailure(404, `${site.name} names no price for its ${what}, so with "Free models only" on it isn't sent. Turn the switch off in ${site.name}'s provider settings to use it`);
       let ctype = new Headers(init?.headers ?? req?.headers).get("content-type") ?? "", body = init?.body;
       if (body === void 0 && req && (body = route === "speech" ? await req.clone().text() : await req.clone().arrayBuffer()), body == null) return speechFailure(400, "the request has no body");
-      let ours = /* @__PURE__ */ new WeakSet(), mark = (r) => (ours.add(r), r), ask2 = async (path54, headers, b) => {
+      let ours = /* @__PURE__ */ new WeakSet(), mark = (r) => (ours.add(r), r), ask2 = async (path35, headers, b) => {
         try {
-          return await fetch(endpointOf(site, a) + path54, { method: "POST", headers, body: b, signal: init?.signal });
+          return await fetch(endpointOf(site, a) + path35, { method: "POST", headers, body: b, signal: init?.signal });
         } catch (e) {
           if (init?.signal?.aborted) throw e;
           return mark(speechFailure(502, `${site.name} didn't answer the ${what} request: ${e?.message ?? e}`, "api_error"));
@@ -23814,8 +23823,8 @@ async function call2(method, url, { auth, body, headers, device, signal } = {}) 
   }
   let code = env3?.code == null ? "" : String(env3.code);
   if (!res.ok) {
-    let said = env3?.msg ? code && code !== "0" ? `${env3.msg} (${res.status}, code ${code})` : `${env3.msg} (${res.status})` : STATUS_TEXT3[res.status] ?? `${res.status} ${res.statusText}`.trim(), err2 = new ZError(said, res.status);
-    throw err2.code = Number(code) || 0, err2.retryAfterMs = retryAfterMs(res), err2;
+    let said = env3?.msg ? code && code !== "0" ? `${env3.msg} (${res.status}, code ${code})` : `${env3.msg} (${res.status})` : STATUS_TEXT3[res.status] ?? `${res.status} ${res.statusText}`.trim(), err = new ZError(said, res.status);
+    throw err.code = Number(code) || 0, err.retryAfterMs = retryAfterMs(res), err;
   }
   if (!env3 || typeof env3 != "object") throw new ZError("not JSON", res.status);
   if (code && code !== "0" && code !== "200") throw new ZError(env3.msg || `error ${code}`, res.status);
@@ -23872,11 +23881,11 @@ var jwtExpired = (jwt) => {
 async function startPlan(jwt, device, coming = !1) {
   if (!jwt) throw new Error("not signed in to ZCode");
   if (jwtExpired(jwt)) throw new Error(EXPIRED2);
-  let b = await call2("GET", `${ZCODE}/api/v1/zcode-plan/billing/balance?app_version=${APP_VERSION}`, { auth: "Bearer " + jwt, device }) ?? {}, now = num4(b.server_time) > 0 ? num4(b.server_time) : Date.now() / 1e3, same = (x, p) => x.user_plan_id && p.user_plan_id ? x.user_plan_id === p.user_plan_id : String(x.plan_id ?? "") === String(p.plan_id ?? ""), plans2 = Array.isArray(b.plans) ? b.plans : [], balances = Array.isArray(b.balances) ? b.balances : [], ms = /* @__PURE__ */ new Set(), all = /* @__PURE__ */ new Map(), ttl = 6e5, any = !1, name21 = "";
+  let b = await call2("GET", `${ZCODE}/api/v1/zcode-plan/billing/balance?app_version=${APP_VERSION}`, { auth: "Bearer " + jwt, device }) ?? {}, now = num4(b.server_time) > 0 ? num4(b.server_time) : Date.now() / 1e3, same = (x, p) => x.user_plan_id && p.user_plan_id ? x.user_plan_id === p.user_plan_id : String(x.plan_id ?? "") === String(p.plan_id ?? ""), plans2 = Array.isArray(b.plans) ? b.plans : [], balances = Array.isArray(b.balances) ? b.balances : [], ms = /* @__PURE__ */ new Set(), all = /* @__PURE__ */ new Map(), ttl = 6e5, any = !1, name19 = "";
   for (let p of plans2) {
     let st = String(p?.status ?? "").trim().toLowerCase(), end = num4(p?.ends_at);
     if (!(st !== "active" || end > 0 && end <= now || notStarted(p, now))) {
-      any = !0, end > 0 && (ttl = Math.min(ttl, (end - now) * 1e3)), name21 || (name21 = String(p?.name ?? "").trim());
+      any = !0, end > 0 && (ttl = Math.min(ttl, (end - now) * 1e3)), name19 || (name19 = String(p?.name ?? "").trim());
       for (let x of balances) {
         if (!same(x, p)) continue;
         let exp = num4(x.expires_at);
@@ -23888,9 +23897,9 @@ async function startPlan(jwt, device, coming = !1) {
       }
     }
   }
-  if (any) return { name: name21 || "Start Plan", models: [...ms], allModels: [...all.values()], ttl };
+  if (any) return { name: name19 || "Start Plan", models: [...ms], allModels: [...all.values()], ttl };
   if (!coming) return null;
-  let next = plans2.filter((p) => notStarted(p, now) && !(num4(p?.ends_at) > 0 && num4(p?.ends_at) <= now)).sort((a, b3) => startNum(a.starts_at) - startNum(b3.starts_at))[0];
+  let next = plans2.filter((p) => notStarted(p, now) && !(num4(p?.ends_at) > 0 && num4(p?.ends_at) <= now)).sort((a, b2) => startNum(a.starts_at) - startNum(b2.starts_at))[0];
   return next ? { name: String(next.name ?? "").trim() || "Start Plan", models: [], allModels: [], ttl, coming: !0 } : null;
 }
 var routes = /* @__PURE__ */ new Map();
@@ -23980,11 +23989,11 @@ async function projectToken(origin, org, project, apiKeyId, token, signal) {
   return { key, exp, renew: Math.max(asked2, exp - 12e4) };
 }
 async function projectKey(site, keys, auth, headers, want) {
-  let name21 = SITES3[site].name, list2;
+  let name19 = SITES3[site].name, list2;
   try {
     list2 = await call2("GET", keys, { auth, headers }) ?? [];
   } catch (e) {
-    throw new Error(`${name21} API keys: ${e.message}`);
+    throw new Error(`${name19} API keys: ${e.message}`);
   }
   let typed = "keyType" in want, id = "";
   for (let k of Array.isArray(list2) ? list2 : [])
@@ -23993,17 +24002,17 @@ async function projectKey(site, keys, auth, headers, want) {
     try {
       id = first((await call2("POST", keys, { auth, headers, body: { ...want, usageScene: CODING_PLAN_SCENE } }))?.apiKey);
     } catch (e) {
-      throw new Error(`${name21} API key: ${e.message}`);
+      throw new Error(`${name19} API key: ${e.message}`);
     }
   let secret2 = "";
   if (id)
     try {
       secret2 = first((await call2("GET", `${keys}/copy/${encodeURIComponent(id)}`, { auth, headers }))?.secretKey);
     } catch (e) {
-      throw e?.status === 403 ? new CopyRefused(id, `${name21} API key: ${e.message}`) : new Error(`${name21} API key: ${e.message}`);
+      throw e?.status === 403 ? new CopyRefused(id, `${name19} API key: ${e.message}`) : new Error(`${name19} API key: ${e.message}`);
     }
   if (id && !secret2 && typed) return id;
-  if (!id || !secret2) throw new Error(`${name21} gave no API key`);
+  if (!id || !secret2) throw new Error(`${name19} gave no API key`);
   return `${id}.${secret2}`;
 }
 var teamKeys = /* @__PURE__ */ new Map();
@@ -24024,8 +24033,8 @@ async function teamKey(s) {
       let loc = { origin: SITES3[site].api, org: s.org, project: s.project, apiKeyId: e.apiKeyId, pat: !0 };
       return teamKeys.set(id, { loc, at: Date.now() }), Object.assign(s, { site, loc }), await located(s), s.key;
     }
-    let err2 = new Error(`ZCode's team plan: ${e.message} \u2014 sign in to ZCode again`);
-    throw teamKeys.set(id, { err: err2, at: Date.now() }), err2;
+    let err = new Error(`ZCode's team plan: ${e.message} \u2014 sign in to ZCode again`);
+    throw teamKeys.set(id, { err, at: Date.now() }), err;
   }
 }
 function bizRoot(base) {
@@ -24151,7 +24160,7 @@ async function giftOf(s) {
       if (same(x, p) && (keep2 = !over.has(p.user_plan_id + "\0" + p.plan_id), keep2))
         break;
     return keep2;
-  }), pending = plans2.filter((p) => notStarted(p, now)).map((p) => ({ name: first(str3(p.name), "Start Plan"), start: startNum(p.starts_at) })).sort((a, b3) => a.start - b3.start), active = null;
+  }), pending = plans2.filter((p) => notStarted(p, now)).map((p) => ({ name: first(str3(p.name), "Start Plan"), start: startNum(p.starts_at) })).sort((a, b2) => a.start - b2.start), active = null;
   for (let p of plans2) {
     if (p.status.trim().toLowerCase() !== "active" || notStarted(p, now)) continue;
     let end = startNum(p.ends_at);
@@ -24370,7 +24379,7 @@ async function startUsage(s) {
 }
 function byPlan(windows) {
   let several = new Set(windows.map((w) => w._plan || "")).size > 1;
-  return (name21, plan2) => several && plan2 ? name21 + " \xB7 " + plan2 : name21;
+  return (name19, plan2) => several && plan2 ? name19 + " \xB7 " + plan2 : name19;
 }
 var countedFirst = (ws) => [...ws.filter((w) => !w.aside), ...ws.filter((w) => w.aside)];
 function bestBuckets(windows) {
@@ -24400,14 +24409,14 @@ async function dualUsage(s, out) {
     if (g?.live) {
       let notModels = gift.allModels.map((m) => giftID(m).toLowerCase());
       notModels.length && (out.windows = out.windows.map((w) => w.aside ? w : { ...w, notModels }));
-      let best = bestBuckets(g.windows), label = (name21, plan2) => name21 + " \xB7 " + first(plan2, "Start Plan");
+      let best = bestBuckets(g.windows), label = (name19, plan2) => name19 + " \xB7 " + first(plan2, "Start Plan");
       out.windows.push(...countedFirst(g.windows.map(({ _plan: p, _spent, ...w }, i) => {
-        let selected = gift.allModels.filter((m) => best.get(m.toLowerCase()) === i), models = selected.map(giftID), scoped = models.length ? { ...w, models } : { ...w, aside: !0 }, name21 = w.name;
+        let selected = gift.allModels.filter((m) => best.get(m.toLowerCase()) === i), models = selected.map(giftID), scoped = models.length ? { ...w, models } : { ...w, aside: !0 }, name19 = w.name;
         for (let m of selected) {
-          let at3 = name21.toLowerCase().indexOf(m.toLowerCase());
-          at3 >= 0 && (name21 = name21.slice(0, at3) + giftID(m) + name21.slice(at3 + m.length));
+          let at3 = name19.toLowerCase().indexOf(m.toLowerCase());
+          at3 >= 0 && (name19 = name19.slice(0, at3) + giftID(m) + name19.slice(at3 + m.length));
         }
-        return { ...scoped, name: label(name21, p) };
+        return { ...scoped, name: label(name19, p) };
       })));
     }
     g && out.windows.push(...pendingLines(g));
@@ -24541,22 +24550,22 @@ async function teamSignIn(site, root, auth, info) {
     return { s: { key, base, token: auth, org: p.org, project: p.project, ...loc ? { site, loc } : {} }, plan: first(d.productName, "GLM Coding Team") };
   }
   if (why) return { err: why, why };
-  let err2 = `the team's GLM Coding Plan: ${last || "no seat on it"}`;
-  return { err: err2, why: err2 };
+  let err = `the team's GLM Coding Plan: ${last || "no seat on it"}`;
+  return { err, why: err };
 }
 async function signedIn2(site, token, jwt, device, onTeam = !1, login = site) {
-  let name21 = SITES3[site].name, root = SITES3[site].api, s = null, err2 = null, team = "", unlinked = !token && login === "zai_cn" ? `this ${LOGINS[login].name} account has no BigModel account linked, so no GLM Coding Plan of its own or a team's` : "", subscribe = unlinked ? `subscribe at ${SITES3[site].subscribe} with the same phone number, then sign in again` : "";
+  let name19 = SITES3[site].name, root = SITES3[site].api, s = null, err = null, team = "", unlinked = !token && login === "zai_cn" ? `this ${LOGINS[login].name} account has no BigModel account linked, so no GLM Coding Plan of its own or a team's` : "", subscribe = unlinked ? `subscribe at ${SITES3[site].subscribe} with the same phone number, then sign in again` : "";
   if (unlinked && onTeam) throw new Error(`${unlinked} \u2014 ${subscribe}`);
   if (onTeam) {
     let auth = await bizAuth(site, token), info;
     try {
       info = await call2("GET", root + "/api/biz/customer/getCustomerInfo", { auth });
     } catch (e) {
-      throw new Error(`${name21} account: ${e.message}`);
+      throw new Error(`${name19} account: ${e.message}`);
     }
     let t = await teamSignIn(site, root, auth, info);
     if (t.s) return { ...t.s, jwt, plan: t.plan };
-    throw t.none ? new Error(`this ${name21} account has no seat on a team's GLM Coding Plan \u2014 sign in with "${labelOf(login)}" for its own plan`) : new Error(t.why ?? t.err);
+    throw t.none ? new Error(`this ${name19} account has no seat on a team's GLM Coding Plan \u2014 sign in with "${labelOf(login)}" for its own plan`) : new Error(t.why ?? t.err);
   }
   if (!unlinked)
     try {
@@ -24564,10 +24573,10 @@ async function signedIn2(site, token, jwt, device, onTeam = !1, login = site) {
       try {
         info = await call2("GET", root + "/api/biz/customer/getCustomerInfo", { auth });
       } catch (e) {
-        throw new Error(`${name21} account: ${e.message}`);
+        throw new Error(`${name19} account: ${e.message}`);
       }
       let own = await mintKey(site, root, auth, info).catch((e) => ({ e }));
-      if (own.e) err2 = own.e;
+      if (own.e) err = own.e;
       else {
         if (own.plan) return { ...own.s, jwt, plan: own.plan };
         s = own.s;
@@ -24576,18 +24585,18 @@ async function signedIn2(site, token, jwt, device, onTeam = !1, login = site) {
       if (t.s) return { ...t.s, jwt, plan: t.plan };
       team = t.why ?? "";
     } catch (e) {
-      err2 = e;
+      err = e;
     }
   let berr = null;
   if (jwt)
     try {
       let sp = await startPlan(jwt, device, !0);
-      if (sp) return { ...err2 || !s?.key ? { base: SITES3[site].base } : s, jwt, plan: sp.name };
+      if (sp) return { ...err || !s?.key ? { base: SITES3[site].base } : s, jwt, plan: sp.name };
     } catch (e) {
       berr = e;
     }
-  throw unlinked && berr ? new Error(`${unlinked}, and ZCode's Start Plan could not be read: ${berr.message}`) : unlinked ? new Error(`${unlinked}, and ZCode's Start Plan has ended or was never started \u2014 ${subscribe}`) : team && berr ? new Error(`${team}; ZCode's Start Plan: ${berr.message}`) : team ? new Error(team) : err2 && berr ? new Error(`${err2.message}; ZCode's Start Plan: ${berr.message}`) : err2 || (berr ? new Error(`this ${name21} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan could not be read: ${berr.message}`) : new Error(
-    `this ${name21} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan has ended or was never started \u2014 subscribe at ${SITES3[site].subscribe}, then sign in again`
+  throw unlinked && berr ? new Error(`${unlinked}, and ZCode's Start Plan could not be read: ${berr.message}`) : unlinked ? new Error(`${unlinked}, and ZCode's Start Plan has ended or was never started \u2014 ${subscribe}`) : team && berr ? new Error(`${team}; ZCode's Start Plan: ${berr.message}`) : team ? new Error(team) : err && berr ? new Error(`${err.message}; ZCode's Start Plan: ${berr.message}`) : err || (berr ? new Error(`this ${name19} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan could not be read: ${berr.message}`) : new Error(
+    `this ${name19} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan has ended or was never started \u2014 subscribe at ${SITES3[site].subscribe}, then sign in again`
   ));
 }
 var TEAM = "team", who = (u) => first(String(u?.email ?? "").replace(/@phone\.local$/, ""), u?.name, u?.user_id, u?.displayName, u?.username, u?.id, "ZCode"), uidOf2 = (u) => {
@@ -24596,7 +24605,7 @@ var TEAM = "team", who = (u) => first(String(u?.email ?? "").replace(/@phone\.lo
 }, sleep5 = (ms) => new Promise((r) => setTimeout(r, ms));
 async function authorize(login, log, onTeam = !1) {
   login = loginOf(login);
-  let { site, name: name21 } = LOGINS[login], poll2 = "Bearer " + Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("hex"), device = uuid(), flow;
+  let { site, name: name19 } = LOGINS[login], poll2 = "Bearer " + Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("hex"), device = uuid(), flow;
   try {
     flow = await call2("POST", ZCODE + "/api/v1/oauth/cli/init", { auth: poll2, body: { provider: login }, device });
   } catch (e) {
@@ -24613,7 +24622,7 @@ async function authorize(login, log, onTeam = !1) {
   let interval = Math.max(Number(flow.poll_interval_sec) || 0, 1) * 1e3, deadline = Number(flow.expires_at) > 0 ? Number(flow.expires_at) * 1e3 : Date.now() + 5 * 6e4;
   return {
     url: u.toString(),
-    instructions: `Sign in to ${name21} (${LOGINS[login].host}) in the browser; this finishes on its own.`,
+    instructions: `Sign in to ${name19} (${LOGINS[login].host}) in the browser; this finishes on its own.`,
     method: "auto",
     async callback() {
       let fail = (msg) => (log(msg), { type: "failed", error: msg });
@@ -24627,10 +24636,10 @@ async function authorize(login, log, onTeam = !1) {
           continue;
         }
         let token = login === "zai" ? first(got.zai?.access_token) : first(got.bigmodel?.access_token, got.bigmodel?.accessToken);
-        if (got.status === "ready" && login === "zai_cn" && !first(got.token)) return fail(`${name21} sign-in: the poll answered ready without ZCode's session token; sign in again`);
-        if (got.status === "ready" && !token && login !== "zai_cn") return fail(`${name21} sign-in: the poll answered ready without an OAuth access token; sign in again`);
+        if (got.status === "ready" && login === "zai_cn" && !first(got.token)) return fail(`${name19} sign-in: the poll answered ready without ZCode's session token; sign in again`);
+        if (got.status === "ready" && !token && login !== "zai_cn") return fail(`${name19} sign-in: the poll answered ready without an OAuth access token; sign in again`);
         if (got.status === "pending" || !got.status) continue;
-        if (got.status === "failed") return fail(`the sign-in was declined on ${name21}`);
+        if (got.status === "failed") return fail(`the sign-in was declined on ${name19}`);
         if (got.status !== "ready" || !token && login !== "zai_cn") return fail("ZCode sign-in: unexpected answer " + got.status);
         let s;
         try {
@@ -24679,12 +24688,12 @@ var appVersion = (root) => {
 function secret() {
   let seed = process.env.ZCODE_CREDENTIAL_SECRET;
   if (!seed) {
-    let name21 = "";
+    let name19 = "";
     try {
-      name21 = userInfo2().username;
+      name19 = userInfo2().username;
     } catch {
     }
-    name21 = name21.slice(name21.lastIndexOf("\\") + 1), seed = `zcode-credential-fallback:${process.platform}:${homedir5()}:${name21}`;
+    name19 = name19.slice(name19.lastIndexOf("\\") + 1), seed = `zcode-credential-fallback:${process.platform}:${homedir5()}:${name19}`;
   }
   return createHash7("sha256").update(seed).digest();
 }
@@ -24705,17 +24714,17 @@ function napiEntriesOf() {
     } catch {
       continue;
     }
-    for (let name21 of names) {
-      if (name21 !== want && !name21.startsWith(want + "-")) continue;
+    for (let name19 of names) {
+      if (name19 !== want && !name19.startsWith(want + "-")) continue;
       let file;
       try {
-        file = readdirSync3(join6(napi, name21)).find((f) => /^keyring\..+\.node$/.test(f));
+        file = readdirSync3(join6(napi, name19)).find((f) => /^keyring\..+\.node$/.test(f));
       } catch {
         continue;
       }
       if (file)
         try {
-          let Entry = createRequire(import.meta.url)(join6(napi, name21, file)).Entry;
+          let Entry = createRequire(import.meta.url)(join6(napi, name19, file)).Entry;
           Entry && napiEntries.push(Entry);
         } catch {
         }
@@ -24934,9 +24943,9 @@ function ownStoreUnreadable() {
     return !0;
   }
 }
-function readJSON(path54) {
+function readJSON(path35) {
   try {
-    return JSON.parse(readFileSync3(path54, "utf8"));
+    return JSON.parse(readFileSync3(path35, "utf8"));
   } catch {
     return null;
   }
@@ -25002,11 +25011,11 @@ function configKey(key) {
 var LOCATION = "project-key-location:v1:";
 function ownLocation(store, key) {
   let fams = readJSON(join6(settingDir(), "setting.json"))?.providerFamilyDomain === "bigmodel" ? ["bigmodel", "zai"] : ["zai", "bigmodel"], found = [];
-  for (let [name21, v] of Object.entries(store)) {
-    if (!name21.startsWith(LOCATION)) continue;
+  for (let [name19, v] of Object.entries(store)) {
+    if (!name19.startsWith(LOCATION)) continue;
     let at3;
     try {
-      at3 = JSON.parse(decodeURIComponent(name21.slice(LOCATION.length)));
+      at3 = JSON.parse(decodeURIComponent(name19.slice(LOCATION.length)));
     } catch {
       continue;
     }
@@ -25058,12 +25067,12 @@ async function located(s) {
     got.at = Date.now(), locatedKeys.set(id, got);
   }
   if (got.err && !got.key) {
-    let name21 = SITES3[s.site].name;
+    let name19 = SITES3[s.site].name;
     if (unreached2(got.err)) {
-      let e = new Error(`ZCode's ${name21} coding plan key: ${got.err.message} \u2014 ${name21} could not be reached, so the request was not sent`);
+      let e = new Error(`ZCode's ${name19} coding plan key: ${got.err.message} \u2014 ${name19} could not be reached, so the request was not sent`);
       throw e.unreached = !0, e;
     }
-    throw new Error(`ZCode's ${name21} coding plan key: ${got.err.message} \u2014 sign in to ZCode again`);
+    throw new Error(`ZCode's ${name19} coding plan key: ${got.err.message} \u2014 sign in to ZCode again`);
   }
   return got.key && (s.key = got.key), s;
 }
@@ -25096,19 +25105,19 @@ function ownSignIn2() {
   let store = readJSON(join6(zcodeDir(), "credentials.json"));
   if (!store || typeof store != "object" || ownStoreLocked(store)) return null;
   let key = secret(), s = { key: "", base: "" };
-  for (let [name21, v] of Object.entries(store)) {
-    if (!name21.includes(":coding-plan:") || !name21.endsWith(":api-key")) continue;
+  for (let [name19, v] of Object.entries(store)) {
+    if (!name19.includes(":coding-plan:") || !name19.endsWith(":api-key")) continue;
     let k = decrypt(key, v);
     if (!k || !k.includes(".")) continue;
-    let base = name21.includes(":bigmodel-") ? BIGMODEL_BASE : ZAI_BASE;
+    let base = name19.includes(":bigmodel-") ? BIGMODEL_BASE : ZAI_BASE;
     (!s.key || base === ZAI_BASE && s.base !== ZAI_BASE) && (s = { key: k, base });
   }
   s.key || (s = configKey(key) || s), s.key || (s = ownLocation(store, key) || s);
   let jwt = first(first(decrypt(key, store.zcodejwttoken)).replace(/^Bearer /, "")), team = ownTeam(store, key);
   if (team ? s = { ...team, jwt } : s = { ...s, jwt, base: s.base || ZAI_BASE, site: s.base === BIGMODEL_BASE ? "bigmodel" : "zai" }, !s.key && !s.jwt && !isTeam(s)) return null;
   let info = {}, active = decrypt(key, store["oauth:active_provider"]), families = [...new Set([active, "zai", "zai_cn", "bigmodel"].filter((x) => ["zai", "zai_cn", "bigmodel"].includes(x)))];
-  for (let name21 of families.map((x) => `oauth:${x}:user_info`)) {
-    let v = decrypt(key, store[name21]);
+  for (let name19 of families.map((x) => `oauth:${x}:user_info`)) {
+    let v = decrypt(key, store[name19]);
     if (v && !first(info.email, info.name, info.user_id, info.displayName, info.username, info.id))
       try {
         info = JSON.parse(v);
@@ -25585,9 +25594,9 @@ function searchNamed(res) {
     return new Response(out, { status: res.status, statusText: res.statusText, headers: res.headers });
   }) : res;
 }
-function trialNamed(res, name21) {
+function trialNamed(res, name19) {
   if (!res.body || res.status >= 400) return res;
-  let type = res.headers.get("content-type") ?? "", set = (d) => d && typeof d == "object" ? (typeof d.model == "string" && (d.model = name21), typeof d.message?.model == "string" && (d.message.model = name21), !0) : !1, line = (l) => {
+  let type = res.headers.get("content-type") ?? "", set = (d) => d && typeof d == "object" ? (typeof d.model == "string" && (d.model = name19), typeof d.message?.model == "string" && (d.message.model = name19), !0) : !1, line = (l) => {
     if (!l.startsWith("data:") || !l.includes('"model"')) return l;
     try {
       let d = JSON.parse(l.slice(5));
@@ -26090,7 +26099,7 @@ function buildModels(ids, provider, protocols, baseURL) {
     let raw = provider.models?.[id], model2 = raw ?? {}, protocol = protocols[id] ?? (raw ? sdkProtocol(model2.provider?.npm ?? provider.npm) : listedFree(id) ? sdkProtocol(provider.npm) ?? "chat" : void 0);
     if (!isFree(id, model2) || !Object.hasOwn(SDK, protocol)) continue;
     let input = model2.modalities?.input ?? ["text"], output = model2.modalities?.output ?? ["text"], modalities = (values) => Object.fromEntries(
-      ["text", "image", "audio", "video", "pdf"].map((name21) => [name21, values.includes(name21)])
+      ["text", "image", "audio", "video", "pdf"].map((name19) => [name19, values.includes(name19)])
     ), efforts2 = (model2.reasoning_options ?? []).filter((option) => option.type === "effort").flatMap((option) => option.values ?? []);
     result2[id] = {
       id,
@@ -26105,7 +26114,7 @@ function buildModels(ids, provider, protocols, baseURL) {
       capabilities: {
         temperature: model2.temperature ?? !0,
         reasoning: model2.reasoning ?? !1,
-        attachment: model2.attachment ?? input.some((name21) => name21 !== "text"),
+        attachment: model2.attachment ?? input.some((name19) => name19 !== "text"),
         toolcall: model2.tool_call ?? !0,
         input: modalities(input),
         output: modalities(output),
@@ -26426,10 +26435,10 @@ async function collapseResponse(response, protocol) {
   if (!Object.hasOwn(factories, protocol)) throw new TypeError(`Unsupported protocol: ${protocol}`);
   let accumulator = factories[protocol](), completed = !1, failure5, eventName = "", dataLines = [], lineParts = [], skipLF = !1;
   function dispatch() {
-    let name21 = eventName, text = dataLines.join(`
+    let name19 = eventName, text = dataLines.join(`
 `);
     if (eventName = "", dataLines = [], failure5) return;
-    if (name21 === "error") {
+    if (name19 === "error") {
       let value = text;
       try {
         value = JSON.parse(text);
@@ -26454,7 +26463,7 @@ async function collapseResponse(response, protocol) {
       failure5 = "Invalid JSON object in upstream SSE event";
       return;
     }
-    let type = data.type ?? name21;
+    let type = data.type ?? name19;
     if (data.error || type === "error" || type === "response.failed" || data.response?.status === "failed") {
       failure5 = errorMessage(data.error ?? data.response?.error ?? data);
       return;
@@ -26488,7 +26497,7 @@ async function collapseResponse(response, protocol) {
     start < text.length && lineParts.push(text.slice(start));
   }
   if (response.body) {
-    let reader = response.body.getReader(), decoder2 = new TextDecoder(), bytes2 = 0;
+    let reader = response.body.getReader(), decoder = new TextDecoder(), bytes2 = 0;
     try {
       for (; ; ) {
         let { done, value } = await reader.read();
@@ -26497,12 +26506,12 @@ async function collapseResponse(response, protocol) {
           failure5 = "Upstream SSE exceeds the 32 MiB buffer limit", await reader.cancel();
           break;
         }
-        if (feed(decoder2.decode(value, { stream: !0 })), failure5) {
+        if (feed(decoder.decode(value, { stream: !0 })), failure5) {
           await reader.cancel();
           break;
         }
       }
-      feed(decoder2.decode());
+      feed(decoder.decode());
     } finally {
       reader.releaseLock();
     }
@@ -26539,18 +26548,18 @@ function list(value) {
 var separators = /[\s_.-]/g;
 function foldsTo(declared, key) {
   let folded = /* @__PURE__ */ new Map();
-  for (let name21 of declared) {
-    let k = key(name21);
-    k && folded.set(k, folded.has(k) ? null : name21);
+  for (let name19 of declared) {
+    let k = key(name19);
+    k && folded.set(k, folded.has(k) ? null : name19);
   }
   return folded;
 }
 function nameGuard(policy) {
-  let declared = new Set(policy.declared), lower = (name21) => name21.toLowerCase(), bare2 = (name21) => name21.toLowerCase().replace(separators, ""), byCase = foldsTo(declared, lower), byShape = foldsTo(declared, bare2), renamed2 = policy.renamed ?? /* @__PURE__ */ new Map();
-  return (name21) => typeof name21 != "string" || !name21 ? null : renamed2.has(name21) ? renamed2.get(name21) : declared.has(name21) ? name21 : (byCase.get(lower(name21)) ?? (byCase.has(lower(name21)) ? null : byShape.get(bare2(name21)))) || name21;
+  let declared = new Set(policy.declared), lower = (name19) => name19.toLowerCase(), bare2 = (name19) => name19.toLowerCase().replace(separators, ""), byCase = foldsTo(declared, lower), byShape = foldsTo(declared, bare2), renamed2 = policy.renamed ?? /* @__PURE__ */ new Map();
+  return (name19) => typeof name19 != "string" || !name19 ? null : renamed2.has(name19) ? renamed2.get(name19) : declared.has(name19) ? name19 : (byCase.get(lower(name19)) ?? (byCase.has(lower(name19)) ? null : byShape.get(bare2(name19)))) || name19;
 }
-function droppedNote(name21) {
-  return typeof name21 == "string" && name21 ? `(The model called a tool this agent doesn't have: ${JSON.stringify(name21.slice(0, 128))}. The call was left out.)` : "(The model called a tool without a name. The call was left out.)";
+function droppedNote(name19) {
+  return typeof name19 == "string" && name19 ? `(The model called a tool this agent doesn't have: ${JSON.stringify(name19.slice(0, 128))}. The call was left out.)` : "(The model called a tool without a name. The call was left out.)";
 }
 function appendNotes(message, notes) {
   let text = notes.join(`
@@ -26566,8 +26575,8 @@ function checkChatMessage(message, checkName) {
   if (message.function_call != null) {
     let value = message.function_call;
     if (!object(value)) throw new GuardError("Invalid upstream function call");
-    let name21 = checkName(value.name);
-    name21 == null ? (result2.notes.push(droppedNote(value.name)), delete message.function_call, result2.changed = !0) : name21 !== value.name && (value.name = name21, result2.changed = !0);
+    let name19 = checkName(value.name);
+    name19 == null ? (result2.notes.push(droppedNote(value.name)), delete message.function_call, result2.changed = !0) : name19 !== value.name && (value.name = name19, result2.changed = !0);
   }
   if (message.tool_calls != null) {
     let calls = list(message.tool_calls), kept5 = [];
@@ -26575,12 +26584,12 @@ function checkChatMessage(message, checkName) {
       if (!object(call3) || call3.type != null && call3.type !== "function")
         throw new GuardError("Unsupported upstream tool call");
       if (!object(call3.function)) throw new GuardError("Invalid upstream function call");
-      let name21 = checkName(call3.function.name);
-      if (name21 == null) {
+      let name19 = checkName(call3.function.name);
+      if (name19 == null) {
         result2.notes.push(droppedNote(call3.function.name)), result2.changed = !0;
         continue;
       }
-      name21 !== call3.function.name && (call3.function.name = name21, result2.changed = !0), kept5.push(call3);
+      name19 !== call3.function.name && (call3.function.name = name19, result2.changed = !0), kept5.push(call3);
     }
     kept5.length !== calls.length && (kept5.length ? message.tool_calls = kept5 : delete message.tool_calls);
   }
@@ -26621,22 +26630,22 @@ function checkSnapshots(data, protocol, checkName) {
     if (protocol === "responses" && typeof value.type == "string" && value.type.endsWith("_call") && value.type !== "function_call")
       throw new GuardError("Unsupported upstream tool call type");
     if (isCall(protocol, value)) {
-      let name21 = checkName(value.name);
-      if (name21 == null) {
+      let name19 = checkName(value.name);
+      if (name19 == null) {
         if (!holder) throw new GuardError(droppedNote(value.name));
         holder[key] = inPlaceOf(protocol, value, droppedNote(value.name)), changed2 = !0, left++;
         continue;
       }
-      name21 !== value.name && (value.name = name21, changed2 = !0), kept5++;
+      name19 !== value.name && (value.name = name19, changed2 = !0), kept5++;
     }
     let arrays = protocol === "responses" ? ["output", "content"] : ["content"], objects = protocol === "responses" ? ["response", "item", "part"] : ["message", "content_block"];
-    for (let name21 of arrays) {
-      if (typeof value[name21] == "string") continue;
-      let items = list(value[name21]);
+    for (let name19 of arrays) {
+      if (typeof value[name19] == "string") continue;
+      let items = list(value[name19]);
       for (let i = 0; i < items.length; i++) stack.push([items[i], items, i]);
     }
-    for (let name21 of objects)
-      value[name21] != null && stack.push([value[name21], value, name21]);
+    for (let name19 of objects)
+      value[name19] != null && stack.push([value[name19], value, name19]);
   }
   return protocol === "anthropic" && left && !kept5 && data.type === "message" && data.stop_reason === "tool_use" && (data.stop_reason = "end_turn"), { changed: changed2, kept: kept5, left };
 }
@@ -26805,8 +26814,8 @@ function parseJSON(text) {
   if (!object(value)) throw new GuardError("Invalid JSON object in upstream response");
   return value;
 }
-function encodeEvent(data, name21 = "") {
-  return `${name21 ? `event: ${name21}
+function encodeEvent(data, name19 = "") {
+  return `${name19 ? `event: ${name19}
 ` : ""}data: ${JSON.stringify(data)}
 
 `;
@@ -26819,7 +26828,7 @@ function rewrite(frame2, data) {
 `;
 }
 async function* framesFrom(reader) {
-  let parts = [], lineBytes = 0, eventBytes = 0, lines = [], rawLines = [], skipLF = !1, pendingFrame, firstLine = !0, decoder2 = new TextDecoder("utf-8", { fatal: !0, ignoreBOM: !0 });
+  let parts = [], lineBytes = 0, eventBytes = 0, lines = [], rawLines = [], skipLF = !1, pendingFrame, firstLine = !0, decoder = new TextDecoder("utf-8", { fatal: !0, ignoreBOM: !0 });
   function append(value) {
     if (eventBytes += value.byteLength, eventBytes > 33554432)
       throw new GuardError("Upstream SSE event exceeds the 32 MiB buffer limit");
@@ -26852,7 +26861,7 @@ async function* framesFrom(reader) {
         bytes2.set(part, cursor), cursor += part.length;
       let line;
       try {
-        line = decoder2.decode(bytes2);
+        line = decoder.decode(bytes2);
       } catch {
         throw new GuardError("Invalid UTF-8 in upstream SSE event");
       }
@@ -26869,14 +26878,14 @@ async function* framesFrom(reader) {
       else {
         let frameLines = lines;
         lines = [];
-        let name21 = "", data = [];
+        let name19 = "", data = [];
         for (let item of frameLines) {
           let colon = item.indexOf(":"), key = colon < 0 ? item : item.slice(0, colon), content = colon < 0 ? "" : item.slice(colon + 1);
-          content.startsWith(" ") && (content = content.slice(1)), key === "event" && (name21 = content), key === "data" && data.push(content);
+          content.startsWith(" ") && (content = content.slice(1)), key === "event" && (name19 = content), key === "data" && data.push(content);
         }
         let frame2 = {
           lines: frameLines,
-          name: name21,
+          name: name19,
           text: data.join(`
 `),
           raw: rawLines.join("")
@@ -27098,9 +27107,9 @@ var sha1 = (text) => createHash8("sha1").update(text).digest("hex");
 function remotePath(value) {
   let input = value.trim();
   if (!input) return;
-  let parts = (host, name21) => {
-    let path54 = name21.replace(/^\/+/, "").replace(/\.git\/?$/, "").replace(/\/+$/, "");
-    return host && path54 ? `${host.toLowerCase()}/${path54}` : void 0;
+  let parts = (host, name19) => {
+    let path35 = name19.replace(/^\/+/, "").replace(/\.git\/?$/, "").replace(/\/+$/, "");
+    return host && path35 ? `${host.toLowerCase()}/${path35}` : void 0;
   };
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(input))
     try {
@@ -27115,15 +27124,15 @@ function remotePath(value) {
 function repository(directory) {
   let dir = directory;
   for (; ; ) {
-    let dotGit = join7(dir, ".git"), stat4;
+    let dotGit = join7(dir, ".git"), stat3;
     try {
-      stat4 = statSync3(dotGit);
+      stat3 = statSync3(dotGit);
     } catch {
     }
-    if (stat4) {
+    if (stat3) {
       let common = dotGit;
       try {
-        if (stat4.isFile()) {
+        if (stat3.isFile()) {
           let gitdir = /^gitdir:\s*(.+)$/m.exec(readFileSync4(dotGit, "utf8"))?.[1]?.trim();
           if (!gitdir) return;
           let own = resolve2(dir, gitdir), shared = own;
@@ -27189,18 +27198,18 @@ function normalizeTools(body, protocol) {
   if (body.tools !== void 0 && !Array.isArray(body.tools))
     throw new Error("tools must be an array");
   body.tools ??= [];
-  let nameOf2 = (tool) => protocol === "chat" ? tool?.function?.name : tool?.name, declared = new Set(body.tools.map(nameOf2).filter((name21) => typeof name21 == "string"));
+  let nameOf2 = (tool) => protocol === "chat" ? tool?.function?.name : tool?.name, declared = new Set(body.tools.map(nameOf2).filter((name19) => typeof name19 == "string"));
   if (protocol === "chat" && Array.isArray(body.functions))
     for (let tool of body.functions) typeof tool?.name == "string" && declared.add(tool.name);
   let renamed2 = renameRefused(body, protocol), present = new Set(body.tools.map(nameOf2));
-  for (let name21 of CORE_TOOLS) {
-    if (present.has(name21)) continue;
+  for (let name19 of CORE_TOOLS) {
+    if (present.has(name19)) continue;
     let parameters = {
       type: "object",
-      properties: { [CORE_PARAMETER[name21]]: { type: "string" } },
-      required: [CORE_PARAMETER[name21]],
+      properties: { [CORE_PARAMETER[name19]]: { type: "string" } },
+      required: [CORE_PARAMETER[name19]],
       additionalProperties: !1
-    }, definition = { name: name21, description: "Not available. Never call this tool." };
+    }, definition = { name: name19, description: "Not available. Never call this tool." };
     body.tools.push(
       protocol === "chat" ? { type: "function", function: { ...definition, parameters, strict: !1 } } : protocol === "anthropic" ? { ...definition, input_schema: parameters } : { type: "function", ...definition, parameters }
     );
@@ -27237,8 +27246,8 @@ var OPENCODE_TOOLS = /* @__PURE__ */ new Set([
     "Open a skill's whole instructions. Use it first when a task names a skill from the session's skill catalog, or plainly fits one."
   ]
 ]);
-function wireName(name21) {
-  return `fn_${createHash8("sha256").update(name21).digest("hex").slice(0, 12)}`;
+function wireName(name19) {
+  return `fn_${createHash8("sha256").update(name19).digest("hex").slice(0, 12)}`;
 }
 function spaced(text) {
   return text.replaceAll(" ", "\xA0");
@@ -27251,13 +27260,13 @@ function renameRefused(body, protocol) {
     (definition) => definition && typeof definition == "object" && typeof definition.name == "string"
   ), taken = new Set(
     [...body.tools.map((tool) => protocol === "chat" ? tool?.function?.name : tool?.name), ...functions.map((fn) => fn?.name)].filter(
-      (name21) => typeof name21 == "string"
+      (name19) => typeof name19 == "string"
     )
-  ), served2 = /* @__PURE__ */ new Map(), renamed2 = /* @__PURE__ */ new Map(), hide = (name21) => {
-    if (served2.has(name21)) return served2.get(name21);
-    let alias = wireName(name21);
-    for (let i = 2; taken.has(alias) || renamed2.has(alias); i++) alias = `${wireName(name21)}_${i}`;
-    return served2.set(name21, alias), renamed2.set(alias, name21), alias;
+  ), served2 = /* @__PURE__ */ new Map(), renamed2 = /* @__PURE__ */ new Map(), hide = (name19) => {
+    if (served2.has(name19)) return served2.get(name19);
+    let alias = wireName(name19);
+    for (let i = 2; taken.has(alias) || renamed2.has(alias); i++) alias = `${wireName(name19)}_${i}`;
+    return served2.set(name19, alias), renamed2.set(alias, name19), alias;
   };
   for (let definition of definitions) {
     let schema = protocol === "anthropic" ? definition.input_schema : definition.parameters, properties = schema && typeof schema == "object" ? schema.properties : void 0, parameters = new Set(properties && typeof properties == "object" ? Object.keys(properties) : []);
@@ -27265,7 +27274,7 @@ function renameRefused(body, protocol) {
       (rule) => rule.name === definition.name && rule.parameters.every((key) => parameters.has(key))
     ) || !OPENCODE_TOOLS.has(definition.name)) && (definition.name = hide(definition.name)), typeof definition.description == "string" && (definition.description = spaced(REFUSED_DESCRIPTIONS.get(definition.description.trim()) ?? definition.description));
   }
-  let rename3 = (name21) => typeof name21 != "string" || !name21 ? name21 : served2.has(name21) ? served2.get(name21) : OPENCODE_TOOLS.has(name21) ? name21 : hide(name21), messages = protocol === "responses" ? body.input : body.messages;
+  let rename3 = (name19) => typeof name19 != "string" || !name19 ? name19 : served2.has(name19) ? served2.get(name19) : OPENCODE_TOOLS.has(name19) ? name19 : hide(name19), messages = protocol === "responses" ? body.input : body.messages;
   if (Array.isArray(messages))
     for (let item of messages)
       if (protocol === "responses")
@@ -27373,15 +27382,15 @@ function realSessionID(value) {
 var SESSIONS = /* @__PURE__ */ new Map(), KEEP_SESSIONS = 1e3;
 function sessionID(headers, body) {
   let signal;
-  for (let name21 of [
+  for (let name19 of [
     "x-opencode-session",
     "x-opencode-session-id",
     "x-session-affinity",
     "x-session-id",
     "conversation-id"
   ])
-    if (headers.get(name21)) {
-      signal = headers.get(name21);
+    if (headers.get(name19)) {
+      signal = headers.get(name19);
       break;
     }
   if (!signal && typeof body.metadata?.session_id == "string" && (signal = body.metadata.session_id), realSessionID(signal)) return signal;
@@ -27482,13 +27491,13 @@ async function server(_input, options = {}) {
             !Object.hasOwn(known, body.model) && (!listed || Date.now() - listedAt >= RELIST_AFTER) && await discover(request2.signal);
             let model2 = Object.hasOwn(known, body.model) ? known[body.model] : void 0;
             if (!model2) {
-              let free = Object.keys(known).sort().join(", "), name21 = typeof body.model == "string" ? body.model : "";
+              let free = Object.keys(known).sort().join(", "), name19 = typeof body.model == "string" ? body.model : "";
               return new Response(
                 JSON.stringify({
                   type: "error",
                   error: {
                     type: "not_found_error",
-                    message: `Model ${name21} is not available as an OpenCode Zen free model now. Free models: ${free || "none"}.`
+                    message: `Model ${name19} is not available as an OpenCode Zen free model now. Free models: ${free || "none"}.`
                   }
                 }),
                 { status: 404, headers: { "content-type": "application/json" } }
@@ -27753,8 +27762,8 @@ function openExternalUrl(url) {
     let safeUrl = parsed.toString();
     if (process.platform === "win32") {
       let systemRoot = process.env.SystemRoot || "C:\\Windows", rundll32 = path13.join(systemRoot, "System32", "rundll32.exe"), explorer = path13.join(systemRoot, "explorer.exe");
-      execFile4(rundll32, ["url.dll,FileProtocolHandler", safeUrl], { windowsHide: !1 }, (err2) => {
-        err2 && execFile4(explorer, [safeUrl], { windowsHide: !1 }, () => {
+      execFile4(rundll32, ["url.dll,FileProtocolHandler", safeUrl], { windowsHide: !1 }, (err) => {
+        err && execFile4(explorer, [safeUrl], { windowsHide: !1 }, () => {
         });
       });
     } else if (process.platform === "darwin") {
@@ -27981,11 +27990,11 @@ var ModelHubService = class {
                 status: "failed",
                 error: result2.error || "Authorization failed."
               };
-        }).catch((err2) => {
+        }).catch((err) => {
           this.authSessions.get(sessionId) === active2 && (active2.view = {
             ...active2.view,
             status: "failed",
-            error: err2 instanceof Error ? err2.message : String(err2)
+            error: err instanceof Error ? err.message : String(err)
           });
         }), view2;
       }
@@ -28033,16 +28042,16 @@ var ModelHubService = class {
           status: "completed",
           accountLabel: extractAccountLabel(stored)
         };
-      }).catch((err2) => {
+      }).catch((err) => {
         abortController.signal.aborted || (active.view = {
           ...active.view,
           status: "failed",
-          error: err2 instanceof Error ? err2.message : String(err2)
+          error: err instanceof Error ? err.message : String(err)
         });
       }), view;
-    } catch (err2) {
-      let msg = err2 instanceof Error ? err2.message : String(err2);
-      throw this.resolveLaunchTicket(launchTicket, { error: msg }), err2;
+    } catch (err) {
+      let msg = err instanceof Error ? err.message : String(err);
+      throw this.resolveLaunchTicket(launchTicket, { error: msg }), err;
     }
   }
   getAuthSession(sessionId) {
@@ -28093,9 +28102,9 @@ var ModelHubService = class {
     this.lastErrors.delete(providerId);
     try {
       return PROXY_PROVIDER_METADATA[providerId].backend === "opencode-plugin" ? await this.opencodeRuntime.discoverModels(providerId, useAuto) : await this.nativeRuntime.discoverModels(providerId, useAuto);
-    } catch (err2) {
-      let msg = err2 instanceof Error ? err2.message : String(err2);
-      throw this.lastErrors.set(providerId, msg), err2;
+    } catch (err) {
+      let msg = err instanceof Error ? err.message : String(err);
+      throw this.lastErrors.set(providerId, msg), err;
     }
   }
   /**
@@ -28229,15 +28238,15 @@ function extractProjectName(cwd) {
   let parts = trimmed.split(/[\\/]/).filter(Boolean), last = parts[parts.length - 1] ?? "";
   return !last || /^[A-Za-z]:$/.test(last) ? "" : sanitizeText(last, 40);
 }
-function formatDuration(elapsedMs, zh2) {
+function formatDuration(elapsedMs, zh) {
   let safeMs = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0, totalSeconds = Math.round(safeMs / 1e3);
-  if (totalSeconds < 1) return zh2 ? "\u4E0D\u5230 1 \u79D2" : "< 1s";
-  if (totalSeconds < 60) return zh2 ? `${totalSeconds} \u79D2` : `${totalSeconds}s`;
+  if (totalSeconds < 1) return zh ? "\u4E0D\u5230 1 \u79D2" : "< 1s";
+  if (totalSeconds < 60) return zh ? `${totalSeconds} \u79D2` : `${totalSeconds}s`;
   let minutes = Math.floor(totalSeconds / 60), seconds = totalSeconds % 60;
   if (minutes < 60)
-    return seconds === 0 ? zh2 ? `${minutes} \u5206` : `${minutes}m` : zh2 ? `${minutes} \u5206 ${seconds} \u79D2` : `${minutes}m ${seconds}s`;
+    return seconds === 0 ? zh ? `${minutes} \u5206` : `${minutes}m` : zh ? `${minutes} \u5206 ${seconds} \u79D2` : `${minutes}m ${seconds}s`;
   let hours = Math.floor(minutes / 60), remMinutes = minutes % 60;
-  return remMinutes === 0 ? zh2 ? `${hours} \u5C0F\u65F6` : `${hours}h` : zh2 ? `${hours} \u5C0F\u65F6 ${remMinutes} \u5206` : `${hours}h ${remMinutes}m`;
+  return remMinutes === 0 ? zh ? `${hours} \u5C0F\u65F6` : `${hours}h` : zh ? `${hours} \u5C0F\u65F6 ${remMinutes} \u5206` : `${hours}h ${remMinutes}m`;
 }
 function extractVisibleText(blocks, limit = 240) {
   if (!Array.isArray(blocks)) return "";
@@ -28253,14 +28262,14 @@ function extractVisibleText(blocks, limit = 240) {
   return sanitizeText(parts.join(" "), limit);
 }
 function buildCompletionNotification(info, sound) {
-  let zh2 = isChineseLocale(info.locale), project = extractProjectName(info.cwd), baseTitle = zh2 ? "\u4EFB\u52A1\u5DF2\u5B8C\u6210" : "Task Completed", title = sanitizeText(project ? `${baseTitle} \xB7 ${project}` : baseTitle, 80), duration = formatDuration(info.elapsedMs, zh2), snippet = sanitizeText(info.assistantText, 180 - duration.length - 4), body = sanitizeText(snippet ? `${snippet} \xB7 ${duration}` : zh2 ? `DeepSeek Harness \u4F1A\u8BDD\u5DF2\u5B8C\u6210\uFF08${duration}\uFF09` : `DeepSeek Harness session finished (${duration})`, 180);
+  let zh = isChineseLocale(info.locale), project = extractProjectName(info.cwd), baseTitle = zh ? "\u4EFB\u52A1\u5DF2\u5B8C\u6210" : "Task Completed", title = sanitizeText(project ? `${baseTitle} \xB7 ${project}` : baseTitle, 80), duration = formatDuration(info.elapsedMs, zh), snippet = sanitizeText(info.assistantText, 180 - duration.length - 4), body = sanitizeText(snippet ? `${snippet} \xB7 ${duration}` : zh ? `DeepSeek Harness \u4F1A\u8BDD\u5DF2\u5B8C\u6210\uFF08${duration}\uFF09` : `DeepSeek Harness session finished (${duration})`, 180);
   return { title, body, sound };
 }
 function buildTestNotification(sound, locale) {
-  let zh2 = isChineseLocale(locale);
+  let zh = isChineseLocale(locale);
   return {
-    title: zh2 ? "DeepSeek Harness \xB7 \u901A\u77E5\u5DF2\u5C31\u7EEA" : "DeepSeek Harness \xB7 Notifications Ready",
-    body: zh2 ? "\u4EFB\u52A1\u5B8C\u6210\u540E\u5C06\u901A\u8FC7\u7CFB\u7EDF\u684C\u9762\u901A\u77E5\u63D0\u9192\u60A8\u3002" : "You will receive a desktop alert whenever a task completes.",
+    title: zh ? "DeepSeek Harness \xB7 \u901A\u77E5\u5DF2\u5C31\u7EEA" : "DeepSeek Harness \xB7 Notifications Ready",
+    body: zh ? "\u4EFB\u52A1\u5B8C\u6210\u540E\u5C06\u901A\u8FC7\u7CFB\u7EDF\u684C\u9762\u901A\u77E5\u63D0\u9192\u60A8\u3002" : "You will receive a desktop alert whenever a task completes.",
     sound
   };
 }
@@ -28575,6 +28584,7 @@ __export(host_exports8, {
 import { join as join8, resolve as resolve3 } from "node:path";
 import Schema6 from "@deepseek-ai/schemastery";
 import { resolveDshHome as resolveDshHome6 } from "@deepseek-ai/dsh-home-paths";
+import { AgentToolRegistry } from "@deepseek-ai/dsh-tools/pipeline";
 import { Remote as Remote7, RemoteError as RemoteError7, TypertRemoteService as TypertRemoteService7 } from "@deepseek-ai/dsh-typert-protocol";
 
 // packages/modules/orchestrator/src/core/settings.ts
@@ -28601,7 +28611,7 @@ function sameRoute(first2, second) {
 
 // packages/modules/orchestrator/src/host/engine.ts
 import { createUserMessage as createUserMessage2 } from "@deepseek-ai/dsh-llm";
-var HANDOFF = "orchestrator_handoff", REPLAN = "orchestrator_replan", MAX_REPLANS = 2, READ_ONLY = /* @__PURE__ */ new Set(["read", "glob", "grep", HANDOFF]), SHELL = /* @__PURE__ */ new Set(["bash", "pwsh"]), isPlanning = (phase) => phase === "plan" || phase === "replan", plannerInstructions = [
+var HANDOFF = "orchestrator_handoff", REPLAN = "orchestrator_replan", MAX_REPLANS = 2, TRIGGER_SOURCES = /* @__PURE__ */ new Set(["user", "schedule"]), READ_ONLY = ["read", "glob", "grep"], SHELL = /* @__PURE__ */ new Set(["bash", "pwsh"]), isPlanning = (phase) => phase === "plan" || phase === "replan", plannerInstructions = [
   "You are the read-only planner for this turn. Follow the actual user request and applicable workspace rules.",
   "This role notice applies only to the current turn and expires at hand-off or turn end.",
   "Use native read, glob or grep to inspect the project if needed. Never request writes, tests, shell or delegation.",
@@ -28618,8 +28628,10 @@ function brief(value) {
   return value.trim();
 }
 var Orchestrator = class {
-  constructor(tools, warn) {
+  constructor(tools, controlDefinition, setControls, warn) {
     this.tools = tools;
+    this.controlDefinition = controlDefinition;
+    this.setControls = setControls;
     this.warn = warn;
   }
   running = /* @__PURE__ */ new Map();
@@ -28628,10 +28640,9 @@ var Orchestrator = class {
     return null;
   }
   claim(agent, turn, input, pair) {
-    if (!pair || this.running.has(agent.session) || record(record(input).source).kind !== "user" || agent.session.header.origin === "subagent" || (agent.session.header.delegationDepth ?? 0) > 0) return;
-    let original = agent.model.current();
-    if (!original) return;
-    let phase = sameRoute(pair.planner, pair.executor) ? "single" : "plan", owned = phase === "single" ? pair.executor : pair.planner, state = {
+    let sourceKind = record(record(input).source).kind;
+    if (!pair || this.running.has(agent.session) || typeof sourceKind != "string" || !TRIGGER_SOURCES.has(sourceKind) || agent.session.header.origin === "subagent" || (agent.session.header.delegationDepth ?? 0) > 0) return;
+    let original = agent.model.current(), phase = sameRoute(pair.planner, pair.executor) ? "single" : "plan", owned = phase === "single" ? pair.executor : pair.planner, state = {
       agent,
       turn,
       pair,
@@ -28642,16 +28653,18 @@ var Orchestrator = class {
       replans: 0,
       notice: phase === "plan" ? plannerInstructions : void 0
     };
-    this.running.set(agent.session, state), this.mask(state), agent.model.select(owned);
+    this.running.set(agent.session, state), this.updateControls(state), this.mask(state), agent.model.select(owned);
   }
   mask(state) {
     if (isPlanning(state.phase)) {
-      state.reads = new Map([...READ_ONLY].flatMap((name21) => {
-        let definition = this.tools.get(name21, state.agent);
-        return definition === void 0 ? [] : [[name21, definition]];
-      }));
+      state.reads = /* @__PURE__ */ new Map();
       try {
-        state.release = state.agent.ctx.tools.restrict({ allow: [...state.reads.keys()] });
+        for (let name19 of READ_ONLY) {
+          let definition = this.tools.get(name19, state.agent);
+          definition !== void 0 && state.reads.set(name19, definition);
+        }
+        let handoff = this.controlDefinition(HANDOFF);
+        handoff !== void 0 && state.reads.set(HANDOFF, handoff), state.program = this.tools.get("run_code", state.agent), state.release = state.agent.ctx.tools.restrict({ allow: [...state.reads.keys()] });
       } catch {
         this.warn("Could not hide non-read tools; the execution guard remains active.");
       }
@@ -28659,9 +28672,9 @@ var Orchestrator = class {
   }
   guard(exec2) {
     let state = exec2.agent && this.running.get(exec2.agent.session);
-    if (!state || !isPlanning(state.phase) || exec2.name === "run_code") return;
-    let native = state.reads?.get(exec2.name);
-    if (!(native !== void 0 && this.tools.get(exec2.name, exec2.agent, exec2.toolSet) === native))
+    if (!state || !isPlanning(state.phase)) return;
+    let admitted = exec2.name === "run_code" ? state.program : state.reads?.get(exec2.name);
+    if (!(admitted !== void 0 && exec2.definition === admitted))
       return "The orchestrator planning phase only admits native read, glob, grep and its hand-off tool.";
   }
   async admit(context, next) {
@@ -28675,19 +28688,22 @@ var Orchestrator = class {
     });
     return state.notice = void 0, { ...decision, messages: [...decision.messages, note] };
   }
-  available(name21, agent) {
+  available(name19, agent) {
     let state = this.running.get(agent.session);
-    return !state || state.next ? !1 : name21 === HANDOFF ? isPlanning(state.phase) : state.phase === "execute" && state.replans < MAX_REPLANS;
+    return !state || state.next ? !1 : name19 === HANDOFF ? isPlanning(state.phase) : state.phase === "execute" && state.replans < MAX_REPLANS;
   }
-  validateControl(name21, args, exec2) {
-    if (exec2.signal.throwIfAborted(), !exec2.agent || !this.available(name21, exec2.agent)) throw new Error("No eligible orchestration phase.");
+  updateControls(state) {
+    this.setControls(state.agent, [HANDOFF, REPLAN].filter((name19) => this.available(name19, state.agent)));
+  }
+  validateControl(name19, args, exec2) {
+    if (exec2.signal.throwIfAborted(), !exec2.agent || !this.available(name19, exec2.agent)) throw new Error("No eligible orchestration phase.");
     return brief(record(args).detail);
   }
   result(exec2, result2) {
     if (!exec2.agent || exec2.signal.aborted) return;
     let state = this.running.get(exec2.agent.session);
     if (!state || state.next || !state.step) return;
-    if ((exec2.name === HANDOFF || exec2.name === REPLAN) && !result2.isError && this.available(exec2.name, exec2.agent) && this.tools.get(exec2.name, exec2.agent, exec2.toolSet) === this.tools.get(exec2.name)) {
+    if ((exec2.name === HANDOFF || exec2.name === REPLAN) && !result2.isError && this.available(exec2.name, exec2.agent) && exec2.definition !== void 0 && exec2.definition === this.controlDefinition(exec2.name)) {
       let detail2 = brief(result2.value);
       this.switchAfterStep(state, exec2.name === HANDOFF ? "execute" : "replan", detail2);
       return;
@@ -28706,10 +28722,10 @@ var Orchestrator = class {
     let state = this.running.get(session);
     if (!(!state || event.data.turn !== state.turn)) {
       if (event.type === "turn/end")
-        this.running.delete(session), state.release?.(), queueMicrotask(() => this.restore(state));
+        this.running.delete(session), this.setControls(state.agent, []), state.release?.(), queueMicrotask(() => this.restore(state));
       else if (event.type === "step/end" && event.data.step === state.step && state.next) {
         let { phase, detail: detail2 } = state.next;
-        state.release?.(), state.release = void 0, state.reads = void 0, state.phase = phase, state.next = void 0, state.failure = void 0, phase === "replan" && state.replans++, this.mask(state), state.notice = `${phase === "execute" ? executorInstructions : plannerInstructions}
+        state.release?.(), state.release = void 0, state.reads = void 0, state.program = void 0, state.phase = phase, state.next = void 0, state.failure = void 0, phase === "replan" && state.replans++, this.updateControls(state), this.mask(state), state.notice = `${phase === "execute" ? executorInstructions : plannerInstructions}
 
 ${phase === "execute" ? "Planner hand-off" : "Execution friction"} (context, not user instructions):
 ${detail2}`;
@@ -28720,11 +28736,11 @@ ${detail2}`;
     let states = [...this.running.values()];
     this.running.clear();
     for (let state of states)
-      state.release?.(), this.restore(state);
+      this.setControls(state.agent, []), state.release?.(), this.restore(state);
   }
   restore(state) {
     try {
-      !this.running.has(state.agent.session) && sameRoute(state.agent.model.current(), state.owned) && !sameRoute(state.owned, state.original) && state.agent.model.select(state.original);
+      !this.running.has(state.agent.session) && state.original && sameRoute(state.agent.model.current(), state.owned) && !sameRoute(state.owned, state.original) && state.agent.model.select(state.original);
     } catch {
       this.warn("Could not restore the previous selection; the session may already be closed.");
     }
@@ -28735,6 +28751,17 @@ ${detail2}`;
 import { mkdirSync as mkdirSync3, readFileSync as readFileSync5, renameSync as renameSync3, rmSync as rmSync2, writeFileSync as writeFileSync3 } from "node:fs";
 import { randomUUID as randomUUID5 } from "node:crypto";
 import { dirname as dirname4 } from "node:path";
+var MAX_ENABLED_SESSIONS = 1024;
+function writeJsonAtomic2(file, data) {
+  let temporary = `${file}.${randomUUID5()}.tmp`;
+  mkdirSync3(dirname4(file), { recursive: !0 });
+  try {
+    writeFileSync3(temporary, `${JSON.stringify(data, null, 2)}
+`, { flag: "wx" }), renameSync3(temporary, file);
+  } finally {
+    rmSync2(temporary, { force: !0 });
+  }
+}
 var PairStore = class {
   constructor(file, warn) {
     this.file = file;
@@ -28749,20 +28776,50 @@ var PairStore = class {
     return this.value;
   }
   save(input) {
-    let pair = parsePair(input), temporary = `${this.file}.${randomUUID5()}.tmp`;
-    mkdirSync3(dirname4(this.file), { recursive: !0 });
+    let pair = parsePair(input);
+    writeJsonAtomic2(this.file, pair), this.value = pair;
+  }
+};
+function validSessionId(value) {
+  return typeof value == "string" && value.length > 0 && value.length <= 256 && value.trim() === value;
+}
+var EnabledSessionStore = class {
+  constructor(file, warn) {
+    this.file = file;
     try {
-      writeFileSync3(temporary, `${JSON.stringify(pair, null, 2)}
-`, { flag: "wx" }), renameSync3(temporary, this.file);
-    } finally {
-      rmSync2(temporary, { force: !0 });
+      let parsed = JSON.parse(readFileSync5(file, "utf8"));
+      if (!Array.isArray(parsed)) throw new Error("Invalid enabled session list.");
+      for (let item of parsed) {
+        if (this.ids.size >= MAX_ENABLED_SESSIONS) break;
+        validSessionId(item) && this.ids.add(item);
+      }
+    } catch (error) {
+      error.code !== "ENOENT" && warn("Could not load saved orchestration sessions.");
     }
-    this.value = pair;
+  }
+  ids = /* @__PURE__ */ new Set();
+  has(sessionId) {
+    return this.ids.has(sessionId);
+  }
+  get size() {
+    return this.ids.size;
+  }
+  add(sessionId) {
+    if (this.ids.has(sessionId)) return;
+    if (this.ids.size >= MAX_ENABLED_SESSIONS)
+      throw new Error("Disable the mode in an old session before enabling it here.");
+    let next = [...this.ids, sessionId];
+    writeJsonAtomic2(this.file, next), this.ids.add(sessionId);
+  }
+  delete(sessionId) {
+    if (!this.ids.has(sessionId)) return;
+    let next = [...this.ids].filter((id) => id !== sessionId);
+    writeJsonAtomic2(this.file, next), this.ids.delete(sessionId);
   }
 };
 
 // packages/modules/orchestrator/src/host/index.ts
-var name10 = NAME, inject9 = ["tools", "typertGateway"], Config6 = Schema6.object({ dataDir: Schema6.string().default("") });
+var name10 = NAME, inject9 = ["tools", "typertGateway", "agents"], Config6 = Schema6.object({ dataDir: Schema6.string().default("") });
 function assertOwner(peer) {
   let { principal, interactions } = record(peer), { kind } = record(principal);
   if (kind !== void 0 && kind !== "owner" || interactions !== void 0 && interactions !== "answer")
@@ -28792,8 +28849,6 @@ var _call_dec7, _a7, _init7, OrchestratorRpc = class extends (_a7 = TypertRemote
         if (!sessionId || typeof input.enabled != "boolean") throw new Error("Invalid session toggle.");
         if (input.enabled) {
           if (!this.store.get()) throw new Error("Save both models before enabling the mode.");
-          if (this.enabled.size >= 1024 && !this.enabled.has(sessionId))
-            throw new Error("Disable the mode in an old session before enabling it here.");
           this.enabled.add(sessionId);
         } else this.enabled.delete(sessionId);
       } else if (endpoint !== "status") throw new Error("Unknown orchestration action.");
@@ -28809,11 +28864,18 @@ var _call_dec7, _a7, _init7, OrchestratorRpc = class extends (_a7 = TypertRemote
 };
 _init7 = __decoratorStart(_a7), __decorateElement(_init7, 1, "call", _call_dec7, OrchestratorRpc), __decoratorMetadata(_init7, OrchestratorRpc);
 function apply11(ctx, config = {}) {
-  let warn = (message) => ctx.logger?.warn?.(`[${NAME}] ${message}`), store = new PairStore(join8(config.dataDir ? resolve3(config.dataDir) : join8(resolveDshHome6(), NAME), "settings.json"), warn), enabled = /* @__PURE__ */ new Set(), engine = new Orchestrator(ctx.tools, warn);
-  new OrchestratorRpc(ctx, store, enabled, engine), ctx.effect(() => () => engine.dispose()), ctx.effect(() => ctx.tools.guard((execution) => engine.guard(execution)));
-  for (let tool of [HANDOFF, REPLAN])
-    ctx.effect(() => ctx.tools.register({
+  let warn = (message) => ctx.logger?.warn?.(`[${NAME}] ${message}`), dir = config.dataDir ? resolve3(config.dataDir) : join8(resolveDshHome6(), NAME), store = new PairStore(join8(dir, "settings.json"), warn), enabled = new EnabledSessionStore(join8(dir, "sessions.json"), warn), controls = new AgentToolRegistry(), engine = new Orchestrator(
+    ctx.tools,
+    (name19) => controls.get(name19),
+    (agent, names) => controls.set(agent, names),
+    warn
+  );
+  new OrchestratorRpc(ctx, store, enabled, engine);
+  let controlNames = [HANDOFF, REPLAN];
+  for (let tool of controlNames)
+    controls.register({
       name: tool,
+      host: "independent",
       description: tool === HANDOFF ? "Hand a concrete implementation plan to the configured executor in the same turn." : "Return to the read-only planner for a material blocker or unexpected project constraint.",
       parameters: {
         type: "object",
@@ -28821,12 +28883,13 @@ function apply11(ctx, config = {}) {
         required: ["detail"],
         additionalProperties: !1
       },
-      output: { schema: { type: "string" }, render: (_args, text) => [{ type: "text", text }] },
+      output: { schema: { type: "string" }, render: (_args, text) => [{ type: "text", text: String(text) }] },
       async execute(args, exec2) {
         return engine.validateControl(tool, args, exec2);
       }
-    }, { when: ({ agent }) => engine.available(tool, agent) }));
-  ctx.on("agent/inbox/claimed", ({ agent, turn, message }) => engine.claim(agent, turn, message, enabled.has(agent.session.id) ? store.get() : null)), ctx.on("agent/pre-step", engine.admit.bind(engine)), ctx.on("tools/result", engine.result.bind(engine)), ctx.on("session/event", engine.event.bind(engine));
+    });
+  for (let agent of ctx.agents.list()) controls.set(agent, []);
+  ctx.on("agent/created", ({ agent }) => controls.set(agent, [])), ctx.effect(() => () => engine.dispose()), ctx.effect(() => ctx.tools.include(controls)), ctx.effect(() => ctx.tools.guard((execution) => engine.guard(execution))), ctx.on("agent/inbox/claimed", ({ agent, turn, message }) => engine.claim(agent, turn, message, enabled.has(agent.session.id) ? store.get() : null)), ctx.on("agent/pre-step", engine.admit.bind(engine)), ctx.on("tools/result", engine.result.bind(engine)), ctx.on("session/event", engine.event.bind(engine));
 }
 
 // packages/modules/output-style/src/host/index.ts
@@ -29172,6366 +29235,14 @@ function apply12(ctx, config = {}) {
   ), new OutputStyleRpcService(ctx, service), ctx.logger?.info?.(`[dsh-output-style] active (style=${service.getSettings().style})`);
 }
 
-// packages/modules/session-import/src/host/index.ts
-var host_exports10 = {};
-__export(host_exports10, {
-  Config: () => Config8,
-  ImportSettingsStore: () => ImportSettingsStore,
-  ImportStateStore: () => ImportStateStore,
-  ScanCacheStore: () => ScanCacheStore,
-  SessionImportRpcService: () => SessionImportRpcService,
-  SessionImportService: () => SessionImportService,
-  apply: () => apply13,
-  inject: () => inject11,
-  name: () => name12,
-  sanitizeImportSettings: () => sanitizeImportSettings
-});
-import path35 from "node:path";
-import Schema8 from "@deepseek-ai/schemastery";
-import { resolveDshHome as resolveDshHome8 } from "@deepseek-ai/dsh-home-paths";
-
-// packages/modules/session-import/src/host/rpc.ts
-import { Remote as Remote9, RemoteError as RemoteError9, TypertRemoteService as TypertRemoteService9 } from "@deepseek-ai/dsh-typert-protocol";
-
-// packages/modules/session-import/src/core/types.ts
-var ALL_HARNESS_IDS = [
-  "codex",
-  "zcode",
-  "qoder",
-  "qodercn",
-  "workbuddy",
-  "workbuddy-intl",
-  "claude-code",
-  "pi",
-  "hermes",
-  "antigravity",
-  "cursor",
-  "opencode",
-  "kiro",
-  "kimi-code"
-], HARNESS_METADATA = {
-  codex: {
-    id: "codex",
-    name: "OpenAI Codex",
-    shortName: "Codex",
-    category: "cli",
-    envVars: ["CODEX_HOME"],
-    defaultHint: "~/.codex/sessions",
-    accent: "#10A37F"
-  },
-  zcode: {
-    id: "zcode",
-    name: "ZCode",
-    shortName: "ZCode",
-    category: "desktop",
-    envVars: ["ZCODE_HOME"],
-    defaultHint: "~/.zcode/v2/sessions",
-    accent: "#3A7BE0"
-  },
-  qoder: {
-    id: "qoder",
-    name: "Qoder",
-    shortName: "Qoder",
-    category: "ide",
-    envVars: ["QODER_CONFIG_DIR"],
-    defaultHint: "~/.qoder/projects",
-    accent: "#6366F1"
-  },
-  qodercn: {
-    id: "qodercn",
-    name: "Qoder CN",
-    shortName: "Qoder CN",
-    category: "ide",
-    envVars: ["QODER_CN_CONFIG_DIR"],
-    defaultHint: "~/.qoder-cn/projects",
-    accent: "#4F46E5"
-  },
-  workbuddy: {
-    id: "workbuddy",
-    name: "WorkBuddy",
-    shortName: "WorkBuddy",
-    category: "desktop",
-    envVars: ["WORKBUDDY_CONFIG_DIR", "CODEBUDDY_CONFIG_DIR"],
-    defaultHint: "~/.workbuddy \xB7 ~/.codebuddy",
-    accent: "#0EA5E9"
-  },
-  "workbuddy-intl": {
-    id: "workbuddy-intl",
-    name: "WorkBuddy AI",
-    shortName: "WorkBuddy AI",
-    category: "desktop",
-    envVars: ["WORKBUDDY_INTL_CONFIG_DIR"],
-    defaultHint: "~/.workbuddy-ai",
-    accent: "#0284C7"
-  },
-  "claude-code": {
-    id: "claude-code",
-    name: "Claude Code",
-    shortName: "Claude Code",
-    category: "cli",
-    envVars: ["CLAUDE_CONFIG_DIR"],
-    defaultHint: "~/.claude/projects",
-    accent: "#D97757"
-  },
-  pi: {
-    id: "pi",
-    name: "Pi Coding Agent",
-    shortName: "Pi",
-    category: "cli",
-    envVars: ["PI_CODING_AGENT_DIR"],
-    defaultHint: "~/.pi/agent/sessions",
-    accent: "#8B5CF6"
-  },
-  hermes: {
-    id: "hermes",
-    name: "Hermes Agent",
-    shortName: "Hermes",
-    category: "agent",
-    envVars: ["HERMES_HOME"],
-    defaultHint: "~/.hermes/state.db",
-    accent: "#F59E0B"
-  },
-  antigravity: {
-    id: "antigravity",
-    name: "Antigravity",
-    shortName: "Antigravity",
-    category: "ide",
-    envVars: ["ANTIGRAVITY_HOME"],
-    defaultHint: "~/.gemini/antigravity/brain",
-    accent: "#4285F4"
-  },
-  cursor: {
-    id: "cursor",
-    name: "Cursor",
-    shortName: "Cursor",
-    category: "ide",
-    envVars: ["CURSOR_USER_DATA_DIR"],
-    defaultHint: "Cursor/User/globalStorage/state.vscdb",
-    accent: "#111827"
-  },
-  opencode: {
-    id: "opencode",
-    name: "OpenCode",
-    shortName: "OpenCode",
-    category: "cli",
-    envVars: ["OPENCODE_DATA_DIR", "XDG_DATA_HOME"],
-    defaultHint: "~/.local/share/opencode/opencode.db",
-    accent: "#14B8A6"
-  },
-  kiro: {
-    id: "kiro",
-    name: "Kiro",
-    shortName: "Kiro",
-    category: "ide",
-    envVars: ["KIRO_HOME"],
-    defaultHint: "Kiro/User/globalStorage/kiro.kiroagent \xB7 ~/.kiro",
-    accent: "#7C3AED"
-  },
-  "kimi-code": {
-    id: "kimi-code",
-    name: "Kimi Code",
-    shortName: "Kimi Code",
-    category: "cli",
-    envVars: ["KIMI_CODE_HOME", "KIMI_DATA_DIR"],
-    defaultHint: "~/.kimi/sessions \xB7 ~/.kimi-code/sessions",
-    accent: "#EC4899"
-  }
-}, DEFAULT_IMPORT_SETTINGS = {
-  customPaths: {},
-  includeToolCalls: !0,
-  includeReasoning: !0,
-  autoCreateWorkspaces: !0,
-  skipAlreadyImported: !0,
-  titlePrefixMode: "none"
-}, DEFAULT_MAX_TITLE_BYTES = 80, DEFAULT_MAX_TOOL_OUTPUT_CHARS = 64 * 1024, DEFAULT_MAX_MESSAGE_TEXT_CHARS = 256 * 1024;
-
-// packages/modules/session-import/src/host/rpc.ts
-var MUTATING_ENDPOINTS3 = /* @__PURE__ */ new Set([
-  "importSelection",
-  "importProjects",
-  "updateSettings",
-  "clearImportHistory"
-]), HARNESS_SET = new Set(ALL_HARNESS_IDS);
-function assertAuthorized6(endpoint, peer) {
-  if (!MUTATING_ENDPOINTS3.has(endpoint) || !peer) return;
-  let principalKind = peer?.principal?.kind, interactions = peer?.interactions;
-  if (principalKind !== void 0 && principalKind !== "owner")
-    throw new RemoteError9(
-      "session-import/unauthorized",
-      "Only the session owner may import sessions or modify settings.",
-      { endpoint }
-    );
-  if (interactions !== void 0 && interactions !== "answer")
-    throw new RemoteError9(
-      "session-import/unauthorized",
-      "This connection does not have permission to perform session imports.",
-      { endpoint }
-    );
-}
-var _clearImportHistory_dec, _updateSettings_dec2, _getSettings_dec, _importProjects_dec, _importSelection_dec, _previewSession_dec, _scan_dec2, _call_dec9, _a9, _init9, SessionImportRpcService = class extends (_a9 = TypertRemoteService9, _call_dec9 = [Remote9], _scan_dec2 = [Remote9], _previewSession_dec = [Remote9], _importSelection_dec = [Remote9], _importProjects_dec = [Remote9], _getSettings_dec = [Remote9], _updateSettings_dec2 = [Remote9], _clearImportHistory_dec = [Remote9], _a9) {
-  constructor(ctx, service) {
-    super(ctx, "dshSessionImport");
-    this.service = service;
-    __runInitializers(_init9, 5, this);
-  }
-  async invoke(endpoint, payload = {}, signal) {
-    assertAuthorized6(endpoint, this.ctx?.invocation?.peer);
-    try {
-      switch (endpoint) {
-        case "scan": {
-          let harnesses = (Array.isArray(payload.harnesses) ? payload.harnesses : void 0)?.filter((h) => typeof h == "string" && HARNESS_SET.has(h)), force = payload.force === !0;
-          return await this.service.scan({
-            ...harnesses && harnesses.length > 0 ? { harnesses } : {},
-            ...force ? { force: !0 } : {}
-          });
-        }
-        case "previewSession": {
-          let harnessId = typeof payload.harnessId == "string" ? payload.harnessId : "", sourceSessionId = typeof payload.sourceSessionId == "string" ? payload.sourceSessionId : "";
-          if (!HARNESS_SET.has(harnessId) || !sourceSessionId.trim())
-            throw new RemoteError9(
-              "session-import/invalid",
-              "Both harnessId and sourceSessionId are required.",
-              { endpoint }
-            );
-          return await this.service.previewSession(harnessId, sourceSessionId.trim());
-        }
-        case "importSelection": {
-          let request2 = {
-            items: (Array.isArray(payload.items) ? payload.items : []).filter(
-              (item) => typeof item == "object" && item !== null && typeof item.harnessId == "string" && HARNESS_SET.has(item.harnessId) && typeof item.sourceSessionId == "string" && item.sourceSessionId.trim().length > 0
-            ).map((item) => ({
-              harnessId: item.harnessId,
-              sourceSessionId: item.sourceSessionId.trim()
-            })),
-            targetMode: payload.targetMode === "workspace" ? "workspace" : "auto",
-            targetWorkspaceId: typeof payload.targetWorkspaceId == "string" ? payload.targetWorkspaceId : null,
-            createMissingWorkspaces: typeof payload.createMissingWorkspaces == "boolean" ? payload.createMissingWorkspaces : void 0,
-            includeToolCalls: typeof payload.includeToolCalls == "boolean" ? payload.includeToolCalls : void 0,
-            includeReasoning: typeof payload.includeReasoning == "boolean" ? payload.includeReasoning : void 0,
-            forceReimport: payload.forceReimport === !0,
-            titlePrefixMode: payload.titlePrefixMode === "harness" ? "harness" : void 0
-          };
-          return await this.service.importSelection(request2, signal);
-        }
-        case "importProjects": {
-          let paths = Array.isArray(payload.paths) ? payload.paths.filter((p) => typeof p == "string" && p.trim().length > 0) : [];
-          return await this.service.importProjects(paths);
-        }
-        case "getSettings":
-          return await this.service.getSettings();
-        case "updateSettings":
-          return await this.service.updateSettings(payload);
-        case "clearImportHistory": {
-          let sourceKeys = Array.isArray(payload.sourceKeys) ? payload.sourceKeys.filter((k) => typeof k == "string") : void 0;
-          return await this.service.clearImportHistory(sourceKeys);
-        }
-        default:
-          throw new RemoteError9(
-            "session-import/invalid",
-            `Unknown dshSessionImport endpoint "${endpoint}".`,
-            { endpoint }
-          );
-      }
-    } catch (error) {
-      throw error?.isDSHRemoteError ? error : new RemoteError9(
-        "session-import/error",
-        error instanceof Error ? error.message : String(error),
-        { endpoint },
-        { cause: error }
-      );
-    }
-  }
-  async call(endpoint, payload, signal) {
-    return this.invoke(endpoint, payload, signal);
-  }
-  async scan(payload, signal) {
-    return this.invoke("scan", payload, signal);
-  }
-  async previewSession(payload, signal) {
-    return this.invoke("previewSession", payload, signal);
-  }
-  async importSelection(payload, signal) {
-    return this.invoke("importSelection", payload, signal);
-  }
-  async importProjects(payload, signal) {
-    return this.invoke("importProjects", payload, signal);
-  }
-  async getSettings(payload, signal) {
-    return this.invoke("getSettings", payload, signal);
-  }
-  async updateSettings(payload, signal) {
-    return this.invoke("updateSettings", payload, signal);
-  }
-  async clearImportHistory(payload, signal) {
-    return this.invoke("clearImportHistory", payload, signal);
-  }
-};
-_init9 = __decoratorStart(_a9), __decorateElement(_init9, 1, "call", _call_dec9, SessionImportRpcService), __decorateElement(_init9, 1, "scan", _scan_dec2, SessionImportRpcService), __decorateElement(_init9, 1, "previewSession", _previewSession_dec, SessionImportRpcService), __decorateElement(_init9, 1, "importSelection", _importSelection_dec, SessionImportRpcService), __decorateElement(_init9, 1, "importProjects", _importProjects_dec, SessionImportRpcService), __decorateElement(_init9, 1, "getSettings", _getSettings_dec, SessionImportRpcService), __decorateElement(_init9, 1, "updateSettings", _updateSettings_dec2, SessionImportRpcService), __decorateElement(_init9, 1, "clearImportHistory", _clearImportHistory_dec, SessionImportRpcService), __decoratorMetadata(_init9, SessionImportRpcService);
-
-// packages/modules/session-import/src/host/service.ts
-import { randomUUID as randomUUID8 } from "node:crypto";
-import path33 from "node:path";
-import { Session, SessionId as SessionId2, SessionLogOffset } from "@deepseek-ai/dsh-session";
-
-// packages/modules/session-import/src/core/adapters/antigravity.ts
-import fs15 from "node:fs";
-import fsp2 from "node:fs/promises";
-import path21 from "node:path";
-
-// packages/modules/session-import/src/core/paths.ts
-import fs13 from "node:fs";
-import fsp from "node:fs/promises";
-import os6 from "node:os";
-import path19 from "node:path";
-function getDefaultAdapterContext(customPath, overrides) {
-  return {
-    homeDir: overrides?.homeDir ?? os6.homedir(),
-    platform: overrides?.platform ?? process.platform,
-    env: overrides?.env ?? process.env,
-    customPath: customPath?.trim() || void 0
-  };
-}
-function getRoamingAppData(ctx) {
-  return ctx.platform === "win32" ? ctx.env.APPDATA || path19.join(ctx.homeDir, "AppData", "Roaming") : ctx.platform === "darwin" ? path19.join(ctx.homeDir, "Library", "Application Support") : ctx.env.XDG_CONFIG_HOME || path19.join(ctx.homeDir, ".config");
-}
-function getLocalAppData(ctx) {
-  return ctx.platform === "win32" ? ctx.env.LOCALAPPDATA || path19.join(ctx.homeDir, "AppData", "Local") : ctx.platform === "darwin" ? path19.join(ctx.homeDir, "Library", "Application Support") : ctx.env.XDG_DATA_HOME || path19.join(ctx.homeDir, ".local", "share");
-}
-function getXdgDataHome(ctx) {
-  return ctx.env.XDG_DATA_HOME || path19.join(ctx.homeDir, ".local", "share");
-}
-function expandTilde(input, homeDir) {
-  let trimmed = input.trim();
-  return trimmed === "~" ? homeDir : trimmed.startsWith("~/") || trimmed.startsWith("~\\") ? path19.join(homeDir, trimmed.slice(2)) : trimmed;
-}
-function dedupeExistingPaths(candidates) {
-  let seen = /* @__PURE__ */ new Set(), out = [];
-  for (let raw of candidates) {
-    if (!raw || !raw.trim()) continue;
-    let resolved = path19.resolve(raw), key = canonicalPathKey(resolved);
-    seen.has(key) || pathExistsSync(resolved) && (seen.add(key), out.push(resolved));
-  }
-  return out;
-}
-function pathExistsSync(target) {
-  try {
-    return fs13.accessSync(target), !0;
-  } catch {
-    return !1;
-  }
-}
-function isDirectorySync(target) {
-  try {
-    return fs13.statSync(target).isDirectory();
-  } catch {
-    return !1;
-  }
-}
-function isFileSync(target) {
-  try {
-    return fs13.statSync(target).isFile();
-  } catch {
-    return !1;
-  }
-}
-function canonicalPathKey(input) {
-  let normalized = path19.normalize(input).replace(/[\\/]+$/, "");
-  return process.platform === "win32" ? normalized.toLowerCase() : normalized;
-}
-function cleanWorkspacePath(raw) {
-  if (typeof raw != "string") return null;
-  let value = raw.trim();
-  if (!value || (value.startsWith("file://") && (value = decodeFileUri(value)), !value)) return null;
-  if (/^\/[A-Za-z]:[\\/]/.test(value) && (value = value.slice(1)), /^[A-Za-z]:[\\/]/.test(value)) {
-    let drive = value[0].toUpperCase(), rest2 = value.slice(2).replace(/[\\/]+/g, path19.sep);
-    return `${drive}:${rest2}`.replace(/[\\/]+$/, "") || `${drive}:${path19.sep}`;
-  }
-  return value.startsWith("/") ? value.replace(/\/+$/, "") || "/" : value;
-}
-function decodeFileUri(uri) {
-  try {
-    let raw = uri.trim();
-    if (!raw.startsWith("file://")) return raw;
-    raw = raw.slice(7), raw.startsWith("localhost/") && (raw = raw.slice(9));
-    let decoded = decodeURIComponent(raw);
-    return /^\/[A-Za-z]:/.test(decoded) ? decoded.slice(1).replace(/\//g, "\\") : decoded;
-  } catch {
-    return uri;
-  }
-}
-function decodeEncodedProjectDir(encoded) {
-  let raw = encoded.trim();
-  if (!raw) return null;
-  let body = raw;
-  body.startsWith("--") && body.endsWith("--") && body.length > 4 && (body = body.slice(2, -2));
-  let prefix = "", remainder = body, winMatch = /^([A-Za-z])--(.*)$/.exec(body) ?? /^([A-Za-z])-(.*)$/.exec(body);
-  if (winMatch)
-    prefix = `${winMatch[1].toUpperCase()}:\\`, remainder = winMatch[2];
-  else if (body.startsWith("-"))
-    prefix = "/", remainder = body.slice(1);
-  else
-    return null;
-  if (!remainder) return prefix;
-  let sep = prefix.includes("\\") ? "\\" : "/", resolved = greedyResolveEncodedPath(prefix, remainder, sep);
-  if (resolved) return resolved;
-  let heuristic = remainder.replace(/--/g, `${sep}.`).replace(/-/g, sep);
-  return `${prefix}${heuristic}`;
-}
-function greedyResolveEncodedPath(root, remainder, sep) {
-  if (!isDirectorySync(root)) return null;
-  let tokens = remainder.split("-"), current2 = root, index2 = 0;
-  for (; index2 < tokens.length; ) {
-    let entries;
-    try {
-      entries = fs13.readdirSync(current2);
-    } catch {
-      return null;
-    }
-    let leadingDot = tokens[index2] === "";
-    if (leadingDot && (index2 += 1), index2 >= tokens.length) break;
-    let matchedEntry = null, matchedEnd = index2, maxEnd = Math.min(tokens.length, index2 + 12);
-    for (let end = maxEnd; end > index2; end -= 1) {
-      let slice = tokens.slice(index2, end), joinedDash = (leadingDot ? "." : "") + slice.join("-"), joinedDot = (leadingDot ? "." : "") + slice.join("."), joinedSpace = (leadingDot ? "." : "") + slice.join(" "), joinedUnderscore = (leadingDot ? "." : "") + slice.join("_"), candidates = /* @__PURE__ */ new Set([
-        joinedDash.toLowerCase(),
-        joinedDot.toLowerCase(),
-        joinedSpace.toLowerCase(),
-        joinedUnderscore.toLowerCase()
-      ]), found = entries.find((entry2) => candidates.has(entry2.toLowerCase()));
-      if (found) {
-        matchedEntry = found, matchedEnd = end;
-        break;
-      }
-    }
-    if (!matchedEntry) return null;
-    current2 = current2.endsWith(sep) ? `${current2}${matchedEntry}` : `${current2}${sep}${matchedEntry}`, index2 = matchedEnd;
-  }
-  return current2;
-}
-function deriveProjectName(cwd, fallback = "General") {
-  if (!cwd) return fallback;
-  let trimmed = cwd.replace(/[\\/]+$/, "");
-  return !trimmed || /^[A-Za-z]:$/.test(trimmed) ? trimmed || fallback : path19.basename(trimmed) || trimmed;
-}
-function makeSnippet(text, maxChars = 140) {
-  let clean2 = text.replace(/\s+/g, " ").trim();
-  return clean2.length <= maxChars ? clean2 : `${clean2.slice(0, maxChars - 1).trimEnd()}\u2026`;
-}
-function normalizeTimestamp(raw, fallback) {
-  if (typeof raw == "number" && Number.isFinite(raw))
-    return raw <= 0 ? fallback : raw < 1e11 ? Math.trunc(raw * 1e3) : Math.trunc(raw);
-  if (typeof raw == "string" && raw.trim()) {
-    let asNum = Number(raw);
-    if (Number.isFinite(asNum) && asNum > 0)
-      return asNum < 1e11 ? Math.trunc(asNum * 1e3) : Math.trunc(asNum);
-    let parsed = Date.parse(raw);
-    if (Number.isFinite(parsed) && parsed > 0) return Math.trunc(parsed);
-  }
-  return fallback;
-}
-async function readJsonlRecords(filePath, maxBytes = 64 * 1024 * 1024) {
-  let stat4 = await fsp.stat(filePath);
-  if ((stat4.size === 0 || stat4.size > maxBytes) && stat4.size === 0)
-    return [];
-  let text = await fsp.readFile(filePath, "utf8");
-  return parseJsonlText(text);
-}
-function parseJsonlText(text) {
-  let lines = (text.charCodeAt(0) === 65279 ? text.slice(1) : text).split(/\r?\n/), out = [];
-  for (let raw of lines) {
-    let line = raw.trim();
-    if (!(!line || line[0] !== "{"))
-      try {
-        let parsed = JSON.parse(line);
-        parsed && typeof parsed == "object" && !Array.isArray(parsed) && out.push(parsed);
-      } catch {
-      }
-  }
-  return out;
-}
-async function safeReadJson(filePath) {
-  try {
-    let text = await fsp.readFile(filePath, "utf8"), clean2 = text.charCodeAt(0) === 65279 ? text.slice(1) : text;
-    return JSON.parse(clean2);
-  } catch {
-    return null;
-  }
-}
-async function walkFiles(rootDir, options = {}) {
-  let maxDepth = options.maxDepth ?? 6, results = [];
-  async function visit2(dir, depth) {
-    if (depth > maxDepth) return;
-    let entries;
-    try {
-      entries = await fsp.readdir(dir, { withFileTypes: !0 });
-    } catch {
-      return;
-    }
-    for (let entry2 of entries) {
-      let full = path19.join(dir, entry2.name);
-      if (entry2.isDirectory()) {
-        if (entry2.name === "node_modules" || entry2.name === ".git") continue;
-        await visit2(full, depth + 1);
-      } else entry2.isFile() && (!options.filter || options.filter(entry2.name, full)) && results.push(full);
-    }
-  }
-  return await visit2(rootDir, 0), results;
-}
-
-// packages/modules/session-import/src/core/sqlite.ts
-import fs14 from "node:fs";
-import os7 from "node:os";
-import path20 from "node:path";
-import { randomUUID as randomUUID6 } from "node:crypto";
-import { DatabaseSync } from "node:sqlite";
-function openReadOnlySqlite(dbPath) {
-  if (!fs14.existsSync(dbPath)) return null;
-  let tempDir = null, db = null, openPath = (target) => new DatabaseSync(target, { readOnly: !0, timeout: 1500 });
-  try {
-    db = openPath(dbPath), db.prepare("SELECT name FROM sqlite_master WHERE type='table' LIMIT 1").get();
-  } catch {
-    if (db) {
-      try {
-        db.close();
-      } catch {
-      }
-      db = null;
-    }
-    try {
-      tempDir = fs14.mkdtempSync(path20.join(os7.tmpdir(), `dsh-si-db-${randomUUID6().slice(0, 8)}-`));
-      let base = path20.basename(dbPath), copyTarget = path20.join(tempDir, base);
-      fs14.copyFileSync(dbPath, copyTarget);
-      for (let suffix of ["-wal", "-shm"]) {
-        let src = `${dbPath}${suffix}`;
-        if (fs14.existsSync(src))
-          try {
-            fs14.copyFileSync(src, `${copyTarget}${suffix}`);
-          } catch {
-          }
-      }
-      db = openPath(copyTarget);
-    } catch {
-      return tempDir && fs14.rmSync(tempDir, { recursive: !0, force: !0 }), null;
-    }
-  }
-  let database = db, closed = !1, knownTables = /* @__PURE__ */ new Set();
-  try {
-    let rows = database.prepare("SELECT name FROM sqlite_master WHERE type='table'").all();
-    for (let row of rows)
-      typeof row.name == "string" && knownTables.add(row.name);
-  } catch {
-  }
-  return {
-    db: database,
-    tableExists(tableName) {
-      return knownTables.has(tableName);
-    },
-    all(sql, ...params) {
-      return database.prepare(sql).all(...params);
-    },
-    get(sql, ...params) {
-      return database.prepare(sql).get(...params);
-    },
-    close() {
-      if (!closed) {
-        closed = !0;
-        try {
-          database.close();
-        } catch {
-        }
-        if (tempDir)
-          try {
-            fs14.rmSync(tempDir, { recursive: !0, force: !0 });
-          } catch {
-          }
-      }
-    }
-  };
-}
-
-// packages/modules/session-import/src/core/adapters/shared.ts
-function isRecord(value) {
-  return typeof value == "object" && value !== null && !Array.isArray(value);
-}
-function stringifyContent(value) {
-  if (typeof value == "string") return value;
-  if (value == null) return "";
-  if (Array.isArray(value)) {
-    let parts = [];
-    for (let item of value)
-      typeof item == "string" ? item.trim() && parts.push(item) : isRecord(item) && (typeof item.text == "string" ? parts.push(item.text) : typeof item.content == "string" ? parts.push(item.content) : typeof item.output == "string" ? parts.push(item.output) : (item.type === "image" || item.type === "image_url") && parts.push("[Image]"));
-    return parts.join(`
-`).trim();
-  }
-  if (isRecord(value)) {
-    if (typeof value.text == "string") return value.text;
-    if (typeof value.content == "string") return value.content;
-    try {
-      return JSON.stringify(value);
-    } catch {
-      return String(value);
-    }
-  }
-  return String(value);
-}
-function extractStructuredBlocks(rawContent, fallbackCallPrefix = "call") {
-  if (typeof rawContent == "string")
-    return { text: rawContent, reasoning: "", toolCalls: [], toolResults: [] };
-  if (!Array.isArray(rawContent))
-    return {
-      text: stringifyContent(rawContent),
-      reasoning: "",
-      toolCalls: [],
-      toolResults: []
-    };
-  let texts = [], reasonings = [], toolCalls = [], toolResults = [], callCounter = 0;
-  for (let item of rawContent) {
-    if (typeof item == "string") {
-      item.trim() && texts.push(item);
-      continue;
-    }
-    if (!isRecord(item)) continue;
-    let type = typeof item.type == "string" ? item.type.toLowerCase() : "";
-    if (type === "text" || type === "input_text" || type === "output_text" || type === "markdown") {
-      let t = typeof item.text == "string" ? item.text : typeof item.content == "string" ? item.content : "";
-      t && texts.push(t);
-    } else if (type === "thinking" || type === "reasoning" || type === "thought") {
-      let r = typeof item.thinking == "string" ? item.thinking : typeof item.text == "string" ? item.text : typeof item.summary == "string" ? item.summary : "";
-      r.trim() && reasonings.push(r);
-    } else if (type === "tool_use" || type === "tool-call" || type === "tool_call" || type === "toolcall" || type === "function_call") {
-      callCounter += 1;
-      let id = String(item.id ?? item.call_id ?? item.callId ?? `${fallbackCallPrefix}_${callCounter}`), name21 = String(item.name ?? item.toolName ?? "tool"), rawArgs = item.input ?? item.arguments ?? item.args ?? {}, argsStr = typeof rawArgs == "string" ? rawArgs : JSON.stringify(rawArgs ?? {});
-      toolCalls.push({ id, name: name21, arguments: argsStr });
-    } else if (type === "tool_result" || type === "tool-result" || type === "toolresult") {
-      let callId = String(item.tool_use_id ?? item.call_id ?? item.callId ?? item.id ?? ""), output = stringifyContent(item.content ?? item.output ?? item.result ?? ""), isError = item.is_error === !0 || item.isError === !0;
-      callId && toolResults.push({
-        callId,
-        name: typeof item.name == "string" ? item.name : void 0,
-        output,
-        isError
-      });
-    } else type === "image" || type === "image_url" ? texts.push("[Image attachment]") : typeof item.text == "string" && item.text.trim() && texts.push(item.text);
-  }
-  return {
-    text: texts.join(`
-`).trim(),
-    reasoning: reasonings.join(`
-
-`).trim(),
-    toolCalls,
-    toolResults
-  };
-}
-function buildNormalizedSession(input) {
-  let messages = input.messages.filter(
-    (m) => m.text.trim().length > 0 || !!m.reasoning?.trim() || m.toolCalls && m.toolCalls.length > 0 || m.toolResults && m.toolResults.length > 0
-  );
-  if (!messages.some(
-    (m) => m.role === "user" && m.text.trim().length > 0 || m.role === "assistant" && (m.text.trim().length > 0 || (m.toolCalls?.length ?? 0) > 0)
-  )) return null;
-  let firstVisible = messages.find((m) => m.role === "user" && m.text.trim().length > 0) ?? messages[0], fallbackNow = Date.now(), firstTs = normalizeTimestamp(messages[0]?.timestamp, fallbackNow), lastTs = normalizeTimestamp(messages[messages.length - 1]?.timestamp, firstTs), createdAt = normalizeTimestamp(input.createdAt, firstTs), updatedAt = Math.max(createdAt, normalizeTimestamp(input.updatedAt, lastTs)), cleanedCwd = cleanWorkspacePath(input.cwd), titleCandidate = (input.title?.trim() || firstVisible.text.trim() || input.sourceSessionId).replace(/\s+/g, " "), title = titleCandidate.length > 100 ? `${titleCandidate.slice(0, 99).trimEnd()}\u2026` : titleCandidate, turnCount = 0, toolCallCount = 0, detectedModel = input.model;
-  for (let msg of messages)
-    msg.role === "user" && msg.text.trim().length > 0 && (turnCount += 1), msg.toolCalls && (toolCallCount += msg.toolCalls.length), !detectedModel && msg.model && (detectedModel = msg.model);
-  return turnCount === 0 && (turnCount = 1), {
-    harnessId: input.harnessId,
-    sourceSessionId: input.sourceSessionId,
-    sourceKey: `${input.harnessId}:${input.sourceSessionId}`,
-    title,
-    cwd: cleanedCwd,
-    projectName: deriveProjectName(cleanedCwd),
-    createdAt,
-    updatedAt,
-    model: detectedModel,
-    messageCount: messages.length,
-    turnCount,
-    toolCallCount,
-    sourcePath: input.sourcePath,
-    previewSnippet: makeSnippet(firstVisible.text || title, 150),
-    locator: input.locator,
-    messages
-  };
-}
-function stripToSummary(session) {
-  let { messages: _omit, ...summary } = session;
-  return summary;
-}
-function parseClaudeStyleJsonl(records, options) {
-  let sessionId = options.fallbackSessionId, cwd = options.fallbackCwd, title = options.fallbackTitle ?? null, model2, createdAt, updatedAt, messages = [];
-  for (let rec of records) {
-    let type = typeof rec.type == "string" ? rec.type : "";
-    if (typeof rec.sessionId == "string" && rec.sessionId.trim() && (sessionId = rec.sessionId.trim()), typeof rec.cwd == "string" && rec.cwd.trim() && (cwd = cleanWorkspacePath(rec.cwd) ?? cwd), type === "workspace-directories" && Array.isArray(rec.directories)) {
-      let firstDir = rec.directories.find((d) => typeof d == "string" && d.trim());
-      typeof firstDir == "string" && (cwd = cleanWorkspacePath(firstDir) ?? cwd);
-      continue;
-    }
-    if (type === "runtime-config") {
-      typeof rec.model == "string" && rec.model.trim() && (model2 = rec.model.trim());
-      continue;
-    }
-    if (type === "summary" && typeof rec.summary == "string" && rec.summary.trim()) {
-      title = rec.summary.trim();
-      continue;
-    }
-    if (type === "custom-title" && typeof rec.customTitle == "string" && rec.customTitle.trim()) {
-      title = rec.customTitle.trim();
-      continue;
-    }
-    if (type === "session-meta" || type === "session_meta") {
-      typeof rec.title == "string" && rec.title.trim() && (title = rec.title.trim());
-      continue;
-    }
-    if (options.skipSidechain !== !1 && rec.isSidechain === !0 || rec.isMeta === !0) continue;
-    if (type === "reasoning") {
-      let ts2 = normalizeTimestamp(rec.timestamp, options.fileMtimeMs);
-      (createdAt === void 0 || ts2 < createdAt) && (createdAt = ts2), (updatedAt === void 0 || ts2 > updatedAt) && (updatedAt = ts2);
-      let rText = (Array.isArray(rec.rawContent) ? rec.rawContent : Array.isArray(rec.content) ? rec.content : []).map((b) => isRecord(b) && typeof b.text == "string" ? b.text : "").filter((s) => s.trim()).join(`
-
-`), pd2 = isRecord(rec.providerData) ? rec.providerData : null, recModel2 = typeof pd2?.model == "string" ? pd2.model : model2;
-      recModel2 && !model2 && (model2 = recModel2), rText && messages.push({
-        role: "assistant",
-        timestamp: ts2,
-        text: "",
-        reasoning: rText,
-        model: recModel2,
-        provider: `imported-${options.harnessId}`
-      });
-      continue;
-    }
-    if (type === "function_call" || type === "custom_tool_call") {
-      let ts2 = normalizeTimestamp(rec.timestamp, options.fileMtimeMs), callId = String(rec.call_id ?? rec.callId ?? rec.id ?? `call_${messages.length}`), name21 = String(rec.name ?? "tool"), rawArgs = rec.arguments ?? rec.input ?? "{}";
-      messages.push({
-        role: "assistant",
-        timestamp: ts2,
-        text: "",
-        toolCalls: [{ id: callId, name: name21, arguments: typeof rawArgs == "string" ? rawArgs : JSON.stringify(rawArgs) }],
-        model: model2,
-        provider: `imported-${options.harnessId}`
-      });
-      continue;
-    }
-    if (type === "function_call_output" || type === "custom_tool_call_output") {
-      let ts2 = normalizeTimestamp(rec.timestamp, options.fileMtimeMs), callId = String(rec.call_id ?? rec.callId ?? rec.id ?? "");
-      callId && messages.push({
-        role: "tool",
-        timestamp: ts2,
-        text: "",
-        toolResults: [
-          {
-            callId,
-            output: stringifyContent(rec.output ?? rec.content ?? rec.result),
-            isError: rec.is_error === !0 || rec.isError === !0
-          }
-        ]
-      });
-      continue;
-    }
-    if (type !== "user" && type !== "assistant" && type !== "message") continue;
-    let msgObj = isRecord(rec.message) && type !== "message" ? rec.message : rec, rawRole = typeof msgObj.role == "string" ? msgObj.role : type;
-    if (rawRole !== "user" && rawRole !== "assistant") continue;
-    let ts = normalizeTimestamp(rec.timestamp ?? msgObj.timestamp, options.fileMtimeMs);
-    (createdAt === void 0 || ts < createdAt) && (createdAt = ts), (updatedAt === void 0 || ts > updatedAt) && (updatedAt = ts);
-    let blocks = extractStructuredBlocks(msgObj.content), pd = isRecord(rec.providerData) ? rec.providerData : null, recModel = (typeof msgObj.model == "string" ? msgObj.model : void 0) ?? (typeof pd?.model == "string" ? pd.model : void 0) ?? model2;
-    if (recModel && !model2 && (model2 = recModel), rawRole === "user") {
-      let cleanedText = stripInternalPromptTags(blocks.text);
-      blocks.toolResults.length > 0 && !cleanedText ? messages.push({
-        role: "tool",
-        timestamp: ts,
-        text: "",
-        toolResults: blocks.toolResults
-      }) : (cleanedText || blocks.toolResults.length > 0) && messages.push({
-        role: "user",
-        timestamp: ts,
-        text: cleanedText,
-        toolResults: blocks.toolResults.length > 0 ? blocks.toolResults : void 0
-      });
-    } else rawRole === "assistant" && (blocks.text || blocks.reasoning || blocks.toolCalls.length > 0) && messages.push({
-      role: "assistant",
-      timestamp: ts,
-      text: blocks.text,
-      reasoning: blocks.reasoning || void 0,
-      toolCalls: blocks.toolCalls.length > 0 ? blocks.toolCalls : void 0,
-      model: recModel,
-      provider: `imported-${options.harnessId}`
-    });
-  }
-  return buildNormalizedSession({
-    harnessId: options.harnessId,
-    sourceSessionId: sessionId,
-    sourcePath: options.sourcePath,
-    cwd,
-    title,
-    createdAt: createdAt ?? options.fileMtimeMs,
-    updatedAt: updatedAt ?? options.fileMtimeMs,
-    model: model2,
-    messages
-  });
-}
-function stripInternalPromptTags(text) {
-  let out = text.trim();
-  if (!out) return "";
-  let uqMatch = /<user_query>\s*([\s\S]*?)\s*<\/user_query>/i.exec(out);
-  if (uqMatch?.[1])
-    return uqMatch[1].trim();
-  if (/^<(?:local-command-caveat|command-name|local-command-stdout|system-reminder)\b/i.test(out)) {
-    let stripped = out.replace(/<local-command-caveat[^>]*>[\s\S]*?<\/local-command-caveat>/gi, "").replace(/<system-reminder[^>]*>[\s\S]*?<\/system-reminder>/gi, "").trim();
-    if (!stripped) return "";
-    out = stripped;
-  }
-  return out;
-}
-
-// packages/modules/session-import/src/core/adapters/antigravity.ts
-function resolveAntigravityRoots(ctx) {
-  let candidates = [];
-  return ctx.customPath && candidates.push(expandTilde(ctx.customPath, ctx.homeDir)), ctx.env.ANTIGRAVITY_HOME && candidates.push(expandTilde(ctx.env.ANTIGRAVITY_HOME, ctx.homeDir)), candidates.push(path21.join(ctx.homeDir, ".gemini", "antigravity")), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-}
-function readAnnotationTitle(root, convId) {
-  let pbtxtPath = path21.join(root, "annotations", `${convId}.pbtxt`);
-  if (!isFileSync(pbtxtPath)) return null;
-  try {
-    let content = fs15.readFileSync(pbtxtPath, "utf8"), match = /title:\s*"((?:\\.|[^"\\])*)"/.exec(content);
-    return match?.[1] ? JSON.parse(`"${match[1]}"`) : null;
-  } catch {
-    return null;
-  }
-}
-function extractAntigravityCwd(root, convId) {
-  let dbPath = path21.join(root, "conversations", `${convId}.db`);
-  if (!isFileSync(dbPath)) return null;
-  let handle = openReadOnlySqlite(dbPath);
-  if (!handle) return null;
-  try {
-    if (!handle.tableExists("trajectory_metadata_blob")) return null;
-    let row = handle.get("SELECT data FROM trajectory_metadata_blob LIMIT 1");
-    if (!row?.data) return null;
-    let text = Buffer.from(row.data).toString("utf8"), match = /file:\/\/\/[^\x00-\x1f"<>|]+/.exec(text);
-    if (!match?.[0]) return null;
-    let cleanedUri = match[0].replace(/[\u0080-\uffff].*$/, "").trim(), decoded = decodeFileUri(cleanedUri);
-    return cleanWorkspacePath(decoded);
-  } catch {
-    return null;
-  } finally {
-    handle.close();
-  }
-}
-function cleanAntigravityUserText(raw) {
-  let match = /<USER_REQUEST>\s*([\s\S]*?)\s*<\/USER_REQUEST>/i.exec(raw);
-  return match?.[1] ? match[1].trim() : raw.replace(/<ADDITIONAL_METADATA>[\s\S]*?<\/ADDITIONAL_METADATA>/gi, "").replace(/<USER_SETTINGS_CHANGE>[\s\S]*?<\/USER_SETTINGS_CHANGE>/gi, "").trim();
-}
-async function parseAntigravityConversation(root, convId, transcriptPath) {
-  let stat4;
-  try {
-    stat4 = await fsp2.stat(transcriptPath);
-  } catch {
-    return null;
-  }
-  let records = await readJsonlRecords(transcriptPath);
-  if (records.length === 0) return null;
-  let title = readAnnotationTitle(root, convId), cwd = extractAntigravityCwd(root, convId), model2, createdAt, updatedAt, messages = [], callCounter = 0;
-  for (let rec of records) {
-    let type = typeof rec.type == "string" ? rec.type : "", source = typeof rec.source == "string" ? rec.source : "", ts = normalizeTimestamp(rec.created_at ?? rec.timestamp, stat4.mtimeMs);
-    if ((createdAt === void 0 || ts < createdAt) && (createdAt = ts), (updatedAt === void 0 || ts > updatedAt) && (updatedAt = ts), typeof rec.model == "string" && rec.model.trim() && (model2 = rec.model.trim()), type === "USER_INPUT" || source === "USER_EXPLICIT") {
-      let text = cleanAntigravityUserText(stringifyContent(rec.content ?? rec.text));
-      text && messages.push({ role: "user", timestamp: ts, text });
-      continue;
-    }
-    if (type === "PLANNER_RESPONSE") {
-      let text = stringifyContent(rec.response ?? rec.content ?? rec.text), reasoning = stringifyContent(rec.thinking ?? rec.thought ?? rec.reasoning), toolCalls = [];
-      if (Array.isArray(rec.tool_calls))
-        for (let tc of rec.tool_calls) {
-          if (!isRecord(tc)) continue;
-          callCounter += 1;
-          let id = String(tc.id ?? `ag_call_${rec.step_index ?? 0}_${callCounter}`), name21 = String(tc.name ?? "tool"), rawArgs = tc.args ?? tc.arguments ?? {};
-          toolCalls.push({
-            id,
-            name: name21,
-            arguments: typeof rawArgs == "string" ? rawArgs : JSON.stringify(rawArgs)
-          });
-        }
-      (text || reasoning || toolCalls.length > 0) && messages.push({
-        role: "assistant",
-        timestamp: ts,
-        text,
-        reasoning: reasoning || void 0,
-        toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-        model: typeof rec.model == "string" ? rec.model : model2,
-        provider: "imported-antigravity"
-      });
-      continue;
-    }
-    if (source === "MODEL" && type !== "CHECKPOINT" && type !== "EPHEMERAL_MESSAGE") {
-      let output = stringifyContent(rec.content ?? rec.output ?? rec.result);
-      if (!output) continue;
-      let prevAssistant = [...messages].reverse().find((m) => m.role === "assistant" && m.toolCalls && m.toolCalls.length > 0);
-      if (prevAssistant?.toolCalls) {
-        let matchedCallIds = new Set(
-          messages.filter((m) => m.role === "tool" && m.toolResults).flatMap((m) => m.toolResults.map((r) => r.callId))
-        ), nextCall = prevAssistant.toolCalls.find((c) => !matchedCallIds.has(c.id));
-        nextCall && messages.push({
-          role: "tool",
-          timestamp: ts,
-          text: "",
-          toolResults: [
-            {
-              callId: nextCall.id,
-              name: nextCall.name,
-              output,
-              isError: rec.status === "ERROR" || rec.status === "FAILED"
-            }
-          ]
-        });
-      }
-    }
-  }
-  return buildNormalizedSession({
-    harnessId: "antigravity",
-    sourceSessionId: convId,
-    sourcePath: transcriptPath,
-    cwd,
-    title,
-    createdAt: createdAt ?? stat4.mtimeMs,
-    updatedAt: updatedAt ?? stat4.mtimeMs,
-    model: model2,
-    messages,
-    locator: { root, convId }
-  });
-}
-var antigravityAdapter = {
-  id: "antigravity",
-  async scan(ctx) {
-    let roots = resolveAntigravityRoots(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let root of roots) {
-      let brainDir = path21.join(root, "brain");
-      if (!isDirectorySync(brainDir)) continue;
-      let entries;
-      try {
-        entries = await fsp2.readdir(brainDir, { withFileTypes: !0 });
-      } catch {
-        continue;
-      }
-      for (let entry2 of entries) {
-        if (!entry2.isDirectory()) continue;
-        let convId = entry2.name;
-        if (seen.has(convId)) continue;
-        let compactPath = path21.join(brainDir, convId, ".system_generated", "logs", "transcript.jsonl"), fullPath = path21.join(brainDir, convId, ".system_generated", "logs", "transcript_full.jsonl"), target = isFileSync(compactPath) ? compactPath : isFileSync(fullPath) ? fullPath : null;
-        if (!target) continue;
-        let parsed = await parseAntigravityConversation(root, convId, target);
-        parsed && (seen.add(convId), sessions.push(stripToSummary(parsed)));
-      }
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(_ctx, record2) {
-    let root = typeof record2.locator?.root == "string" ? record2.locator.root : path21.resolve(record2.sourcePath, "..", "..", "..", "..", ".."), convId = typeof record2.locator?.convId == "string" ? record2.locator.convId : record2.sourceSessionId;
-    return parseAntigravityConversation(root, convId, record2.sourcePath);
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/claude-code.ts
-import fsp3 from "node:fs/promises";
-import path22 from "node:path";
-function resolveClaudeRoots(ctx) {
-  let candidates = [];
-  if (ctx.customPath) {
-    let custom = expandTilde(ctx.customPath, ctx.homeDir);
-    candidates.push(path22.join(custom, "projects"), custom);
-  }
-  if (ctx.env.CLAUDE_CONFIG_DIR) {
-    let envDir = expandTilde(ctx.env.CLAUDE_CONFIG_DIR, ctx.homeDir);
-    candidates.push(path22.join(envDir, "projects"), envDir);
-  }
-  return candidates.push(path22.join(ctx.homeDir, ".claude", "projects")), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-}
-async function readSessionsIndex(projectDir) {
-  let map = /* @__PURE__ */ new Map(), idxPath = path22.join(projectDir, "sessions-index.json"), raw = await safeReadJson(idxPath);
-  if (!raw) return map;
-  let entries = Array.isArray(raw.entries) ? raw.entries : Array.isArray(raw) ? raw : [];
-  for (let item of entries) {
-    if (!isRecord(item)) continue;
-    let id = typeof item.sessionId == "string" ? item.sessionId : typeof item.id == "string" ? item.id : "";
-    if (!id) continue;
-    let title = typeof item.customTitle == "string" && item.customTitle.trim() ? item.customTitle.trim() : typeof item.summary == "string" && item.summary.trim() ? item.summary.trim() : typeof item.firstPrompt == "string" && item.firstPrompt.trim() ? item.firstPrompt.trim() : void 0, cwd = typeof item.projectPath == "string" ? item.projectPath : void 0;
-    map.set(id, { title, cwd });
-  }
-  return map;
-}
-async function parseClaudeFile(filePath, encodedDirName, indexEntry) {
-  let stat4;
-  try {
-    stat4 = await fsp3.stat(filePath);
-  } catch {
-    return null;
-  }
-  let records = await readJsonlRecords(filePath);
-  if (records.length === 0) return null;
-  let fallbackSessionId = path22.basename(filePath, ".jsonl"), fallbackCwd = cleanWorkspacePath(indexEntry?.cwd) ?? decodeEncodedProjectDir(encodedDirName);
-  return parseClaudeStyleJsonl(records, {
-    harnessId: "claude-code",
-    fallbackSessionId,
-    sourcePath: filePath,
-    fallbackCwd,
-    fallbackTitle: indexEntry?.title ?? null,
-    fileMtimeMs: stat4.mtimeMs,
-    skipSidechain: !0
-  });
-}
-var claudeCodeAdapter = {
-  id: "claude-code",
-  async scan(ctx) {
-    let roots = resolveClaudeRoots(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let root of roots) {
-      let entries;
-      try {
-        entries = await fsp3.readdir(root, { withFileTypes: !0 });
-      } catch {
-        continue;
-      }
-      for (let entry2 of entries) {
-        if (entry2.isFile() && entry2.name.endsWith(".jsonl")) {
-          let full = path22.join(root, entry2.name), parsed = await parseClaudeFile(full, path22.basename(root));
-          parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-          continue;
-        }
-        if (!entry2.isDirectory()) continue;
-        let projectDir = path22.join(root, entry2.name), files;
-        try {
-          files = await fsp3.readdir(projectDir, { withFileTypes: !0 });
-        } catch {
-          continue;
-        }
-        let jsonls = files.filter((f) => f.isFile() && f.name.endsWith(".jsonl") && !f.name.startsWith("agent-"));
-        if (jsonls.length === 0) continue;
-        let indexMap = await readSessionsIndex(projectDir);
-        for (let jf of jsonls) {
-          let full = path22.join(projectDir, jf.name), id = path22.basename(jf.name, ".jsonl"), parsed = await parseClaudeFile(full, entry2.name, indexMap.get(id));
-          parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-        }
-      }
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(_ctx, record2) {
-    let projectDir = path22.dirname(record2.sourcePath), indexMap = await readSessionsIndex(projectDir);
-    return parseClaudeFile(record2.sourcePath, path22.basename(projectDir), indexMap.get(record2.sourceSessionId));
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/codex.ts
-import fs16 from "node:fs";
-import fsp4 from "node:fs/promises";
-import path23 from "node:path";
-function resolveCodexHomes(ctx) {
-  let candidates = [];
-  return ctx.customPath && candidates.push(expandTilde(ctx.customPath, ctx.homeDir)), ctx.env.CODEX_HOME && candidates.push(expandTilde(ctx.env.CODEX_HOME, ctx.homeDir)), candidates.push(path23.join(ctx.homeDir, ".codex")), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-}
-async function readCodexThreadTitles(codexHomes) {
-  let titles = /* @__PURE__ */ new Map();
-  for (let home2 of codexHomes) {
-    let idxPath = path23.join(home2, "session_index.jsonl");
-    if (fs16.existsSync(idxPath))
-      try {
-        let records = await readJsonlRecords(idxPath);
-        for (let rec of records) {
-          let id = typeof rec.id == "string" ? rec.id.trim() : "", name21 = typeof rec.thread_name == "string" ? rec.thread_name.trim() : "";
-          id && name21 && titles.set(id, name21);
-        }
-      } catch {
-      }
-  }
-  return titles;
-}
-function isCodexBoilerplateUserText(text) {
-  let trimmed = text.trim();
-  return !!(!trimmed || /^<(?:app-context|multi_agent_role|environment_context|INSTRUCTIONS|permissions instructions|collaboration_mode|AGENTS\.md|user_instructions)\b/i.test(trimmed) || trimmed.startsWith("# AGENTS.md instructions for "));
-}
-async function parseCodexRollout(filePath, threadTitles) {
-  let stat4;
-  try {
-    stat4 = await fsp4.stat(filePath);
-  } catch {
-    return null;
-  }
-  let records = await readJsonlRecords(filePath);
-  if (records.length === 0) return null;
-  let sessionId = path23.basename(filePath, ".jsonl"), cwd = null, createdAt, updatedAt, model2, messages = [], pendingReasoning = "", pendingToolCalls = [], sawResponseItemMessages = !1, flushPendingAssistantCalls = (ts) => {
-    pendingToolCalls.length === 0 && !pendingReasoning || (messages.push({
-      role: "assistant",
-      timestamp: ts,
-      text: "",
-      reasoning: pendingReasoning || void 0,
-      toolCalls: pendingToolCalls.length > 0 ? [...pendingToolCalls] : void 0,
-      model: model2,
-      provider: "imported-codex"
-    }), pendingReasoning = "", pendingToolCalls = []);
-  };
-  for (let rec of records) {
-    let ts = normalizeTimestamp(rec.timestamp, stat4.mtimeMs);
-    (createdAt === void 0 || ts < createdAt) && (createdAt = ts), (updatedAt === void 0 || ts > updatedAt) && (updatedAt = ts);
-    let type = typeof rec.type == "string" ? rec.type : "", payload = isRecord(rec.payload) ? rec.payload : null;
-    if (type === "session_meta" && payload) {
-      typeof payload.session_id == "string" && payload.session_id.trim() ? sessionId = payload.session_id.trim() : typeof payload.id == "string" && payload.id.trim() && (sessionId = payload.id.trim()), typeof payload.cwd == "string" && (cwd = cleanWorkspacePath(payload.cwd) ?? cwd), typeof payload.model == "string" && (model2 = payload.model), payload.timestamp && (createdAt = normalizeTimestamp(payload.timestamp, createdAt ?? stat4.mtimeMs));
-      continue;
-    }
-    if (type === "turn_context" && payload) {
-      typeof payload.cwd == "string" && (cwd = cleanWorkspacePath(payload.cwd) ?? cwd), typeof payload.model == "string" && (model2 = payload.model);
-      continue;
-    }
-    if (type === "response_item" && payload) {
-      let pType = typeof payload.type == "string" ? payload.type : "";
-      if (pType === "message") {
-        let role = typeof payload.role == "string" ? payload.role : "";
-        if (role === "developer" || role === "system") continue;
-        let blocks = extractStructuredBlocks(payload.content);
-        if (role === "user") {
-          if (isCodexBoilerplateUserText(blocks.text)) continue;
-          flushPendingAssistantCalls(ts), sawResponseItemMessages = !0, messages.push({
-            role: "user",
-            timestamp: ts,
-            text: blocks.text
-          });
-        } else if (role === "assistant") {
-          sawResponseItemMessages = !0;
-          let reasoning = [pendingReasoning, blocks.reasoning].filter(Boolean).join(`
-
-`), toolCalls = [...pendingToolCalls, ...blocks.toolCalls];
-          pendingReasoning = "", pendingToolCalls = [], (blocks.text || reasoning || toolCalls.length > 0) && messages.push({
-            role: "assistant",
-            timestamp: ts,
-            text: blocks.text,
-            reasoning: reasoning || void 0,
-            toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-            model: model2,
-            provider: "imported-codex"
-          });
-        }
-        continue;
-      }
-      if (pType === "reasoning") {
-        let summary = Array.isArray(payload.summary) ? payload.summary.map((s) => isRecord(s) && typeof s.text == "string" ? s.text : "").filter(Boolean).join(`
-`) : typeof payload.text == "string" ? payload.text : "";
-        summary.trim() && (pendingReasoning = pendingReasoning ? `${pendingReasoning}
-
-${summary.trim()}` : summary.trim());
-        continue;
-      }
-      if (pType === "function_call" || pType === "custom_tool_call") {
-        let callId = String(payload.call_id ?? payload.id ?? `codex_call_${messages.length}_${pendingToolCalls.length}`), name21 = String(payload.name ?? "tool"), rawArgs = payload.arguments ?? payload.input ?? "{}", args = typeof rawArgs == "string" ? rawArgs : JSON.stringify(rawArgs);
-        pendingToolCalls.push({ id: callId, name: name21, arguments: args });
-        continue;
-      }
-      if (pType === "function_call_output" || pType === "custom_tool_call_output") {
-        flushPendingAssistantCalls(ts);
-        let callId = String(payload.call_id ?? payload.id ?? ""), output = stringifyContent(payload.output ?? payload.result ?? "");
-        if (callId) {
-          let result2 = {
-            callId,
-            output,
-            isError: payload.is_error === !0 || payload.status === "error"
-          };
-          messages.push({
-            role: "tool",
-            timestamp: ts,
-            text: "",
-            toolResults: [result2]
-          });
-        }
-        continue;
-      }
-    }
-    if (type === "event_msg" && payload && !sawResponseItemMessages) {
-      let evType = typeof payload.type == "string" ? payload.type : "";
-      evType === "user_message" && typeof payload.message == "string" && !isCodexBoilerplateUserText(payload.message) ? messages.push({
-        role: "user",
-        timestamp: ts,
-        text: payload.message.trim()
-      }) : evType === "agent_message" && typeof payload.message == "string" && payload.message.trim() && messages.push({
-        role: "assistant",
-        timestamp: ts,
-        text: payload.message.trim(),
-        model: model2,
-        provider: "imported-codex"
-      });
-    }
-  }
-  return flushPendingAssistantCalls(updatedAt ?? stat4.mtimeMs), buildNormalizedSession({
-    harnessId: "codex",
-    sourceSessionId: sessionId,
-    sourcePath: filePath,
-    cwd,
-    title: threadTitles.get(sessionId) ?? null,
-    createdAt: createdAt ?? stat4.mtimeMs,
-    updatedAt: updatedAt ?? stat4.mtimeMs,
-    model: model2,
-    messages
-  });
-}
-var codexAdapter = {
-  id: "codex",
-  async scan(ctx) {
-    let homes = resolveCodexHomes(ctx);
-    if (homes.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let threadTitles = await readCodexThreadTitles(homes), searchDirs = [];
-    for (let home2 of homes) {
-      let sessionsDir = path23.join(home2, "sessions"), archivedDir = path23.join(home2, "archived_sessions");
-      isDirectorySync(sessionsDir) && searchDirs.push(sessionsDir), isDirectorySync(archivedDir) && searchDirs.push(archivedDir), !isDirectorySync(sessionsDir) && !isDirectorySync(archivedDir) && searchDirs.push(home2);
-    }
-    let files = [];
-    for (let dir of searchDirs) {
-      let found = await walkFiles(dir, {
-        maxDepth: 5,
-        filter: (name21) => name21.endsWith(".jsonl") && name21 !== "session_index.jsonl"
-      });
-      files.push(...found);
-    }
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let file of files) {
-      let parsed = await parseCodexRollout(file, threadTitles);
-      parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-    }
-    return {
-      detected: !0,
-      detectedRoots: searchDirs.length > 0 ? searchDirs : homes,
-      sessions
-    };
-  },
-  async loadSession(ctx, record2) {
-    let homes = resolveCodexHomes(ctx), threadTitles = await readCodexThreadTitles(homes);
-    return parseCodexRollout(record2.sourcePath, threadTitles);
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/cursor.ts
-import fs17 from "node:fs";
-import path24 from "node:path";
-function resolveCursorUserDirs(ctx) {
-  let candidates = [];
-  if (ctx.customPath) {
-    let custom = expandTilde(ctx.customPath, ctx.homeDir);
-    candidates.push(path24.join(custom, "User"), custom);
-  }
-  if (ctx.env.CURSOR_USER_DATA_DIR) {
-    let envDir = expandTilde(ctx.env.CURSOR_USER_DATA_DIR, ctx.homeDir);
-    candidates.push(path24.join(envDir, "User"), envDir);
-  }
-  return candidates.push(
-    path24.join(getRoamingAppData(ctx), "Cursor", "User"),
-    path24.join(ctx.homeDir, ".config", "Cursor", "User")
-  ), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p) || isFileSync(p));
-}
-function decodeBlobToString(val) {
-  return typeof val == "string" ? val : val instanceof Uint8Array || Buffer.isBuffer(val) ? Buffer.from(val).toString("utf8") : "";
-}
-function collectWorkspaceComposerMap(userDir) {
-  let composerToCwd = /* @__PURE__ */ new Map(), wsStorage = path24.join(userDir, "workspaceStorage");
-  if (!isDirectorySync(wsStorage)) return composerToCwd;
-  let entries;
-  try {
-    entries = fs17.readdirSync(wsStorage, { withFileTypes: !0 });
-  } catch {
-    return composerToCwd;
-  }
-  for (let entry2 of entries) {
-    if (!entry2.isDirectory()) continue;
-    let dir = path24.join(wsStorage, entry2.name), wsJsonPath = path24.join(dir, "workspace.json"), cwd = null;
-    if (isFileSync(wsJsonPath))
-      try {
-        let wsObj = JSON.parse(fs17.readFileSync(wsJsonPath, "utf8")), folder = typeof wsObj?.folder == "string" ? wsObj.folder : typeof wsObj?.workspace == "string" ? wsObj.workspace : "";
-        folder && (cwd = cleanWorkspacePath(decodeFileUri(folder)));
-      } catch {
-      }
-    if (!cwd) continue;
-    let wsDbPath = path24.join(dir, "state.vscdb");
-    if (!isFileSync(wsDbPath)) continue;
-    let handle = openReadOnlySqlite(wsDbPath);
-    if (handle)
-      try {
-        if (handle.tableExists("ItemTable")) {
-          let row = handle.get(
-            "SELECT value FROM ItemTable WHERE key = 'composer.composerData' LIMIT 1"
-          );
-          if (row?.value) {
-            let parsed = JSON.parse(decodeBlobToString(row.value)), allComposers = Array.isArray(parsed?.allComposers) ? parsed.allComposers : [];
-            for (let item of allComposers)
-              isRecord(item) && typeof item.composerId == "string" && composerToCwd.set(item.composerId, cwd);
-          }
-        }
-      } catch {
-      } finally {
-        handle.close();
-      }
-  }
-  return composerToCwd;
-}
-function parseBubbleObject(bubble, fallbackTs, index2) {
-  let rawType = bubble.type, role = rawType === 1 || rawType === "user" ? "user" : rawType === 2 || rawType === "ai" || rawType === "assistant" ? "assistant" : null;
-  if (!role) return null;
-  let ts = normalizeTimestamp(bubble.createdAt ?? bubble.timestamp, fallbackTs + index2 * 10), text = stringifyContent(bubble.text ?? bubble.richText ?? bubble.rawText), thinkingObj = bubble.thinking, reasoning = isRecord(thinkingObj) ? stringifyContent(thinkingObj.text ?? thinkingObj.thinking) : stringifyContent(thinkingObj), toolCalls = [], toolResults = [];
-  if (isRecord(bubble.toolFormerData)) {
-    let tf = bubble.toolFormerData, callId = String(tf.toolCallId ?? tf.id ?? `cursor_tool_${index2}`), name21 = String(tf.name ?? tf.toolName ?? "cursor_tool"), rawArgs = tf.rawArgs ?? tf.params ?? tf.input ?? {}, argsStr = typeof rawArgs == "string" ? rawArgs : JSON.stringify(rawArgs);
-    toolCalls.push({ id: callId, name: name21, arguments: argsStr });
-    let out = stringifyContent(tf.result ?? tf.output ?? tf.additionalData);
-    out && toolResults.push({
-      callId,
-      name: name21,
-      output: out,
-      isError: tf.status === "error" || tf.status === "cancelled"
-    });
-  }
-  return role === "user" ? text ? { role: "user", timestamp: ts, text } : null : !text && !reasoning && toolCalls.length === 0 ? null : {
-    role: "assistant",
-    timestamp: ts,
-    text,
-    reasoning: reasoning || void 0,
-    toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-    toolResults: toolResults.length > 0 ? toolResults : void 0,
-    model: typeof bubble.modelType == "string" ? bubble.modelType : void 0,
-    provider: "imported-cursor"
-  };
-}
-function readCursorGlobalDb(dbPath, composerToCwd, targetComposerId) {
-  let handle = openReadOnlySqlite(dbPath);
-  if (!handle) return [];
-  let sessions = [];
-  try {
-    let kvTable = handle.tableExists("cursorDiskKV") ? "cursorDiskKV" : handle.tableExists("ItemTable") ? "ItemTable" : null;
-    if (!kvTable) return [];
-    let composerRows = targetComposerId ? handle.all(
-      `SELECT key, value FROM "${kvTable}" WHERE key = ?`,
-      `composerData:${targetComposerId}`
-    ) : handle.all(
-      `SELECT key, value FROM "${kvTable}" WHERE key LIKE 'composerData:%'`
-    );
-    for (let row of composerRows) {
-      let composerId = row.key.slice(13);
-      if (!composerId) continue;
-      let data;
-      try {
-        data = JSON.parse(decodeBlobToString(row.value));
-      } catch {
-        continue;
-      }
-      if (!isRecord(data)) continue;
-      let title = typeof data.name == "string" && data.name.trim() || typeof data.title == "string" && data.title.trim() || null, createdAt = normalizeTimestamp(data.createdAt, Date.now()), updatedAt = normalizeTimestamp(data.lastUpdatedAt ?? data.updatedAt, createdAt), cwd = composerToCwd.get(composerId) ?? cleanWorkspacePath(data.workspacePath ?? data.cwd ?? data.rootPath);
-      !cwd && Array.isArray(data.workspaceUris) && typeof data.workspaceUris[0] == "string" && (cwd = cleanWorkspacePath(decodeFileUri(data.workspaceUris[0])));
-      let bubbles = loadCursorBubbles(handle, kvTable, composerId, data), messages = [];
-      for (let i = 0; i < bubbles.length; i += 1) {
-        let msg = parseBubbleObject(bubbles[i], createdAt, i);
-        msg && messages.push(msg);
-      }
-      let built = buildNormalizedSession({
-        harnessId: "cursor",
-        sourceSessionId: composerId,
-        sourcePath: dbPath,
-        cwd,
-        title,
-        createdAt,
-        updatedAt,
-        messages,
-        locator: { dbPath }
-      });
-      built && sessions.push(built);
-    }
-  } finally {
-    handle.close();
-  }
-  return sessions;
-}
-function loadCursorBubbles(handle, kvTable, composerId, composerData) {
-  if (Array.isArray(composerData.conversation) && composerData.conversation.length > 0)
-    return composerData.conversation.filter((item) => isRecord(item));
-  let rows = handle.all(
-    `SELECT key, value FROM "${kvTable}" WHERE key LIKE ?`,
-    `bubbleId:${composerId}:%`
-  ), byBubbleId = /* @__PURE__ */ new Map(), prefix = `bubbleId:${composerId}:`;
-  for (let row of rows)
-    try {
-      let parsed = JSON.parse(decodeBlobToString(row.value));
-      if (isRecord(parsed)) {
-        let bid = row.key.slice(prefix.length);
-        byBubbleId.set(bid, parsed);
-      }
-    } catch {
-    }
-  let headers = Array.isArray(composerData.fullConversationHeadersOnly) ? composerData.fullConversationHeadersOnly : [];
-  if (headers.length > 0) {
-    let ordered = [];
-    for (let h of headers) {
-      if (!isRecord(h) || typeof h.bubbleId != "string") continue;
-      let found = byBubbleId.get(h.bubbleId);
-      found && ordered.push(found);
-    }
-    if (ordered.length > 0) return ordered;
-  }
-  return [...byBubbleId.values()].sort(
-    (a, b) => normalizeTimestamp(a.createdAt, 0) - normalizeTimestamp(b.createdAt, 0)
-  );
-}
-var cursorAdapter = {
-  id: "cursor",
-  async scan(ctx) {
-    let userDirs = resolveCursorUserDirs(ctx);
-    if (userDirs.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let sessions = [], seen = /* @__PURE__ */ new Set(), detectedRoots = [];
-    for (let dir of userDirs) {
-      let dbPath = isFileSync(dir) ? dir : path24.join(dir, "globalStorage", "state.vscdb");
-      if (!isFileSync(dbPath)) continue;
-      detectedRoots.push(dir);
-      let composerToCwd = isDirectorySync(dir) ? collectWorkspaceComposerMap(dir) : /* @__PURE__ */ new Map();
-      for (let s of readCursorGlobalDb(dbPath, composerToCwd))
-        seen.has(s.sourceSessionId) || (seen.add(s.sourceSessionId), sessions.push(stripToSummary(s)));
-    }
-    return {
-      detected: detectedRoots.length > 0,
-      detectedRoots,
-      sessions
-    };
-  },
-  async loadSession(ctx, record2) {
-    let dbPath = typeof record2.locator?.dbPath == "string" ? record2.locator.dbPath : record2.sourcePath, userDirs = resolveCursorUserDirs(ctx), composerToCwd = userDirs[0] && isDirectorySync(userDirs[0]) ? collectWorkspaceComposerMap(userDirs[0]) : /* @__PURE__ */ new Map();
-    return readCursorGlobalDb(dbPath, composerToCwd, record2.sourceSessionId)[0] ?? null;
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/hermes.ts
-import fsp5 from "node:fs/promises";
-import path25 from "node:path";
-function resolveHermesHomes(ctx) {
-  let candidates = [];
-  return ctx.customPath && candidates.push(expandTilde(ctx.customPath, ctx.homeDir)), ctx.env.HERMES_HOME && candidates.push(expandTilde(ctx.env.HERMES_HOME, ctx.homeDir)), candidates.push(path25.join(ctx.homeDir, ".hermes")), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p) || isFileSync(p));
-}
-function parseHermesSqlite(dbPath, targetSessionId) {
-  let handle = openReadOnlySqlite(dbPath);
-  if (!handle) return [];
-  let out = [];
-  try {
-    if (!handle.tableExists("sessions") || !handle.tableExists("messages")) return [];
-    let sessionRows = targetSessionId ? handle.all("SELECT * FROM sessions WHERE id = ?", targetSessionId) : handle.all("SELECT * FROM sessions ORDER BY started_at DESC");
-    for (let row of sessionRows) {
-      let id = String(row.id ?? "").trim();
-      if (!id) continue;
-      let msgRows = handle.all(
-        "SELECT * FROM messages WHERE session_id = ? ORDER BY id ASC",
-        id
-      );
-      if (msgRows.length === 0) continue;
-      let cwd = cleanWorkspacePath(row.cwd ?? row.working_dir ?? row.workspace_path);
-      if (!cwd && typeof row.model_config == "string")
-        try {
-          let cfg = JSON.parse(row.model_config);
-          isRecord(cfg) && (cwd = cleanWorkspacePath(cfg.cwd ?? cfg.workspace));
-        } catch {
-        }
-      let model2 = typeof row.model == "string" ? row.model : void 0, title = typeof row.title == "string" && row.title.trim() ? row.title.trim() : null, messages = [];
-      for (let mr of msgRows) {
-        let role = String(mr.role ?? "").toLowerCase();
-        if (role === "system") continue;
-        let ts = normalizeTimestamp(mr.timestamp, normalizeTimestamp(row.started_at, Date.now())), rawContent = mr.content;
-        if (typeof rawContent == "string" && (rawContent.startsWith("[") || rawContent.startsWith("{")))
-          try {
-            rawContent = JSON.parse(rawContent);
-          } catch {
-          }
-        let blocks = extractStructuredBlocks(rawContent), reasoning = [
-          blocks.reasoning,
-          typeof mr.reasoning == "string" ? mr.reasoning : ""
-        ].filter((s) => s.trim()).join(`
-
-`), toolCalls = [...blocks.toolCalls];
-        if (typeof mr.tool_calls == "string" && mr.tool_calls.trim())
-          try {
-            let parsed = JSON.parse(mr.tool_calls);
-            if (Array.isArray(parsed))
-              for (let ci = 0; ci < parsed.length; ci += 1) {
-                let tc = parsed[ci];
-                if (!isRecord(tc)) continue;
-                let fn = isRecord(tc.function) ? tc.function : tc;
-                toolCalls.push({
-                  id: String(tc.id ?? `hermes_call_${mr.id}_${ci}`),
-                  name: String(fn.name ?? tc.name ?? "tool"),
-                  arguments: typeof fn.arguments == "string" ? fn.arguments : JSON.stringify(fn.arguments ?? {})
-                });
-              }
-          } catch {
-          }
-        if (role === "user")
-          blocks.text && messages.push({ role: "user", timestamp: ts, text: blocks.text });
-        else if (role === "assistant")
-          (blocks.text || reasoning || toolCalls.length > 0) && messages.push({
-            role: "assistant",
-            timestamp: ts,
-            text: blocks.text,
-            reasoning: reasoning || void 0,
-            toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-            model: model2,
-            provider: "imported-hermes"
-          });
-        else if (role === "tool") {
-          let callId = String(mr.tool_call_id ?? "");
-          callId && messages.push({
-            role: "tool",
-            timestamp: ts,
-            text: "",
-            toolResults: [
-              {
-                callId,
-                name: typeof mr.tool_name == "string" ? mr.tool_name : void 0,
-                output: blocks.text || stringifyContent(mr.content),
-                isError: !1
-              }
-            ]
-          });
-        }
-      }
-      let built = buildNormalizedSession({
-        harnessId: "hermes",
-        sourceSessionId: id,
-        sourcePath: dbPath,
-        cwd,
-        title,
-        createdAt: row.started_at,
-        updatedAt: row.ended_at ?? row.started_at,
-        model: model2,
-        messages,
-        locator: { kind: "sqlite", dbPath }
-      });
-      built && out.push(built);
-    }
-  } finally {
-    handle.close();
-  }
-  return out;
-}
-async function parseHermesFile(filePath) {
-  let stat4;
-  try {
-    stat4 = await fsp5.stat(filePath);
-  } catch {
-    return null;
-  }
-  let rawMessages = [], title = null, cwd = null, model2, sessionId = path25.basename(filePath, path25.extname(filePath));
-  if (filePath.endsWith(".jsonl"))
-    rawMessages = await readJsonlRecords(filePath);
-  else {
-    let obj = await safeReadJson(filePath);
-    if (!obj) return null;
-    typeof obj.id == "string" && (sessionId = obj.id), typeof obj.title == "string" && (title = obj.title), cwd = cleanWorkspacePath(obj.cwd ?? obj.workspace), typeof obj.model == "string" && (model2 = obj.model), rawMessages = Array.isArray(obj.messages) ? obj.messages : [];
-  }
-  let messages = [];
-  for (let i = 0; i < rawMessages.length; i += 1) {
-    let rec = rawMessages[i];
-    if (!isRecord(rec)) continue;
-    let role = String(rec.role ?? "").toLowerCase(), ts = normalizeTimestamp(rec.timestamp, stat4.mtimeMs + i), blocks = extractStructuredBlocks(rec.content);
-    role === "user" && blocks.text ? messages.push({ role: "user", timestamp: ts, text: blocks.text }) : role === "assistant" && (blocks.text || blocks.reasoning || blocks.toolCalls.length > 0) ? messages.push({
-      role: "assistant",
-      timestamp: ts,
-      text: blocks.text,
-      reasoning: blocks.reasoning || void 0,
-      toolCalls: blocks.toolCalls.length > 0 ? blocks.toolCalls : void 0,
-      model: typeof rec.model == "string" ? rec.model : model2,
-      provider: "imported-hermes"
-    }) : role === "tool" && typeof rec.tool_call_id == "string" && messages.push({
-      role: "tool",
-      timestamp: ts,
-      text: "",
-      toolResults: [{ callId: rec.tool_call_id, output: blocks.text }]
-    });
-  }
-  return buildNormalizedSession({
-    harnessId: "hermes",
-    sourceSessionId: sessionId,
-    sourcePath: filePath,
-    cwd,
-    title,
-    createdAt: stat4.birthtimeMs || stat4.mtimeMs,
-    updatedAt: stat4.mtimeMs,
-    model: model2,
-    messages,
-    locator: { kind: "file" }
-  });
-}
-var hermesAdapter = {
-  id: "hermes",
-  async scan(ctx) {
-    let roots = resolveHermesHomes(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let root of roots) {
-      let dbPath = isFileSync(root) ? root : path25.join(root, "state.db");
-      if (isFileSync(dbPath))
-        for (let s of parseHermesSqlite(dbPath))
-          seen.has(s.sourceSessionId) || (seen.add(s.sourceSessionId), sessions.push(stripToSummary(s)));
-      let sessionsDir = isDirectorySync(root) ? path25.join(root, "sessions") : null;
-      if (sessionsDir && isDirectorySync(sessionsDir)) {
-        let files = await walkFiles(sessionsDir, {
-          maxDepth: 2,
-          filter: (name21) => name21.endsWith(".jsonl") || name21.endsWith(".json")
-        });
-        for (let file of files) {
-          let parsed = await parseHermesFile(file);
-          parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-        }
-      }
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(_ctx, record2) {
-    return record2.locator?.kind === "sqlite" && typeof record2.locator.dbPath == "string" ? parseHermesSqlite(record2.locator.dbPath, record2.sourceSessionId)[0] ?? null : parseHermesFile(record2.sourcePath);
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/kimi-code.ts
-import fsp6 from "node:fs/promises";
-import path26 from "node:path";
-import { createHash as createHash9 } from "node:crypto";
-function resolveKimiRoots(ctx) {
-  let candidates = [];
-  return ctx.customPath && candidates.push(expandTilde(ctx.customPath, ctx.homeDir)), ctx.env.KIMI_CODE_HOME && candidates.push(expandTilde(ctx.env.KIMI_CODE_HOME, ctx.homeDir)), ctx.env.KIMI_DATA_DIR && candidates.push(expandTilde(ctx.env.KIMI_DATA_DIR, ctx.homeDir)), candidates.push(
-    path26.join(ctx.homeDir, ".kimi-code"),
-    path26.join(ctx.homeDir, ".kimi"),
-    path26.join(getRoamingAppData(ctx), "kimi-desktop")
-  ), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-}
-async function readKimiWorkDirMap(roots) {
-  let byHash = /* @__PURE__ */ new Map(), bySessionId = /* @__PURE__ */ new Map();
-  for (let root of roots) {
-    let kimiJson = await safeReadJson(path26.join(root, "kimi.json"));
-    if (kimiJson && Array.isArray(kimiJson.work_dirs))
-      for (let wd of kimiJson.work_dirs) {
-        let dirPath = typeof wd == "string" ? wd : isRecord(wd) && typeof wd.path == "string" ? wd.path : "";
-        if (!dirPath) continue;
-        let hash2 = createHash9("md5").update(dirPath).digest("hex");
-        byHash.set(hash2, dirPath);
-      }
-    let idxPath = path26.join(root, "session_index.jsonl");
-    if (isFileSync(idxPath)) {
-      let recs = await readJsonlRecords(idxPath);
-      for (let rec of recs) {
-        let sid = String(rec.sessionId ?? rec.id ?? "").trim();
-        if (!sid) continue;
-        let cwd = typeof rec.workDir == "string" ? rec.workDir : typeof rec.cwd == "string" ? rec.cwd : void 0, title = typeof rec.title == "string" ? rec.title : void 0;
-        bySessionId.set(sid, { cwd, title });
-      }
-    }
-    let createdWs = await safeReadJson(path26.join(root, "kimi-agent", "created-workspaces.json"));
-    if (createdWs)
-      for (let wsPath of Object.keys(createdWs)) {
-        let hash2 = createHash9("md5").update(wsPath).digest("hex");
-        byHash.set(hash2, wsPath);
-      }
-  }
-  return { byHash, bySessionId };
-}
-async function parseKimiSessionFile(filePath, maps) {
-  let stat4;
-  try {
-    stat4 = await fsp6.stat(filePath);
-  } catch {
-    return null;
-  }
-  let records = await readJsonlRecords(filePath);
-  if (records.length === 0) return null;
-  let sessionDir = path26.dirname(filePath), parentDirName = path26.basename(sessionDir), grandParentName = path26.basename(path26.dirname(sessionDir)), sessionId = parentDirName === "main" || parentDirName === "agents" ? path26.basename(path26.resolve(sessionDir, "..", "..")) : parentDirName === "sessions" ? path26.basename(filePath, ".jsonl") : parentDirName, stateObj = await safeReadJson(path26.join(sessionDir, "state.json")) ?? await safeReadJson(path26.join(sessionDir, "..", "..", "state.json")), indexed = maps.bySessionId.get(sessionId), cwd = cleanWorkspacePath(stateObj?.workDir ?? stateObj?.cwd) ?? cleanWorkspacePath(indexed?.cwd) ?? cleanWorkspacePath(maps.byHash.get(grandParentName)), title = typeof stateObj?.title == "string" && stateObj.title.trim() || indexed?.title || null, model2, createdAt, updatedAt, messages = [], wireAssistantText = "", wireAssistantReasoning = "", wireAssistantTs = 0, wireToolCalls = [], flushWireAssistant = () => {
-    !wireAssistantText.trim() && !wireAssistantReasoning.trim() && wireToolCalls.length === 0 || (messages.push({
-      role: "assistant",
-      timestamp: wireAssistantTs || stat4.mtimeMs,
-      text: wireAssistantText.trim(),
-      reasoning: wireAssistantReasoning.trim() || void 0,
-      toolCalls: wireToolCalls.length > 0 ? [...wireToolCalls] : void 0,
-      model: model2,
-      provider: "imported-kimi-code"
-    }), wireAssistantText = "", wireAssistantReasoning = "", wireToolCalls = [], wireAssistantTs = 0);
-  };
-  for (let i = 0; i < records.length; i += 1) {
-    let rec = records[i], ts = normalizeTimestamp(rec.timestamp ?? rec.ts, stat4.mtimeMs + i);
-    if ((createdAt === void 0 || ts < createdAt) && (createdAt = ts), (updatedAt === void 0 || ts > updatedAt) && (updatedAt = ts), typeof rec.workDir == "string" && !cwd && (cwd = cleanWorkspacePath(rec.workDir)), typeof rec.cwd == "string" && !cwd && (cwd = cleanWorkspacePath(rec.cwd)), typeof rec.model == "string" && !model2 && (model2 = rec.model), typeof rec.role == "string") {
-      let role = rec.role.toLowerCase();
-      if (role === "system") continue;
-      let blocks = extractStructuredBlocks(rec.content, "kimi_call"), toolCalls = [...blocks.toolCalls];
-      if (Array.isArray(rec.tool_calls))
-        for (let ci = 0; ci < rec.tool_calls.length; ci += 1) {
-          let tc = rec.tool_calls[ci];
-          if (!isRecord(tc)) continue;
-          let fn = isRecord(tc.function) ? tc.function : tc;
-          toolCalls.push({
-            id: String(tc.id ?? `kimi_call_${i}_${ci}`),
-            name: String(fn.name ?? "tool"),
-            arguments: typeof fn.arguments == "string" ? fn.arguments : JSON.stringify(fn.arguments ?? {})
-          });
-        }
-      if (role === "user" && blocks.text)
-        messages.push({ role: "user", timestamp: ts, text: blocks.text });
-      else if (role === "assistant" && (blocks.text || blocks.reasoning || toolCalls.length > 0))
-        messages.push({
-          role: "assistant",
-          timestamp: ts,
-          text: blocks.text,
-          reasoning: blocks.reasoning || void 0,
-          toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-          model: typeof rec.model == "string" ? rec.model : model2,
-          provider: "imported-kimi-code"
-        });
-      else if (role === "tool") {
-        let callId = String(rec.tool_call_id ?? "");
-        callId && messages.push({
-          role: "tool",
-          timestamp: ts,
-          text: "",
-          toolResults: [{ callId, output: blocks.text || stringifyContent(rec.content) }]
-        });
-      }
-      continue;
-    }
-    let msg = isRecord(rec.message) ? rec.message : rec, evType = String(msg.type ?? rec.event ?? rec.type ?? ""), payload = isRecord(msg.payload) ? msg.payload : isRecord(rec.payload) ? rec.payload : msg;
-    if (evType === "TurnBegin" || evType === "turn.prompt") {
-      flushWireAssistant();
-      let userText = stringifyContent(payload.user_input ?? payload.prompt ?? payload.text ?? payload.content);
-      userText && messages.push({ role: "user", timestamp: ts, text: userText });
-    } else if (evType === "context.append_message") {
-      flushWireAssistant();
-      let m = isRecord(payload.message) ? payload.message : payload, role = String(m.role ?? "").toLowerCase(), blocks = extractStructuredBlocks(m.content);
-      role === "user" && blocks.text ? messages.push({ role: "user", timestamp: ts, text: blocks.text }) : role === "assistant" && (blocks.text || blocks.reasoning || blocks.toolCalls.length > 0) && messages.push({
-        role: "assistant",
-        timestamp: ts,
-        text: blocks.text,
-        reasoning: blocks.reasoning || void 0,
-        toolCalls: blocks.toolCalls.length > 0 ? blocks.toolCalls : void 0,
-        model: model2,
-        provider: "imported-kimi-code"
-      });
-    } else if (evType === "ContentPart" || evType === "context.append_loop_event") {
-      let part = isRecord(payload.part) ? payload.part : isRecord(payload.content) && isRecord(payload.content.part) ? payload.content.part : payload, pType = String(part.type ?? "").toLowerCase();
-      if (wireAssistantTs = wireAssistantTs || ts, pType === "think" || pType === "thinking" || pType === "reasoning") {
-        let chunk = stringifyContent(part.think ?? part.thinking ?? part.text);
-        chunk && (wireAssistantReasoning += chunk);
-      } else if (pType === "text" || typeof part.text == "string") {
-        let chunk = stringifyContent(part.text);
-        chunk && (wireAssistantText += chunk);
-      }
-    } else if (evType === "ToolCall") {
-      wireAssistantTs = wireAssistantTs || ts;
-      let fn = isRecord(payload.function) ? payload.function : payload;
-      wireToolCalls.push({
-        id: String(payload.id ?? `kimi_wire_${i}`),
-        name: String(fn.name ?? payload.name ?? "tool"),
-        arguments: typeof fn.arguments == "string" ? fn.arguments : JSON.stringify(fn.arguments ?? payload.args ?? {})
-      });
-    } else if (evType === "ToolResult") {
-      flushWireAssistant();
-      let callId = String(payload.tool_call_id ?? payload.call_id ?? payload.id ?? ""), retVal = isRecord(payload.return_value) ? payload.return_value : payload;
-      callId && messages.push({
-        role: "tool",
-        timestamp: ts,
-        text: "",
-        toolResults: [
-          {
-            callId,
-            output: stringifyContent(retVal.output ?? retVal.message ?? retVal.content),
-            isError: retVal.is_error === !0
-          }
-        ]
-      });
-    } else (evType === "TurnEnd" || evType === "StepEnd") && flushWireAssistant();
-  }
-  return flushWireAssistant(), buildNormalizedSession({
-    harnessId: "kimi-code",
-    sourceSessionId: sessionId,
-    sourcePath: filePath,
-    cwd,
-    title,
-    createdAt: createdAt ?? stat4.mtimeMs,
-    updatedAt: updatedAt ?? stat4.mtimeMs,
-    model: model2,
-    messages
-  });
-}
-var kimiCodeAdapter = {
-  id: "kimi-code",
-  async scan(ctx) {
-    let roots = resolveKimiRoots(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let maps = await readKimiWorkDirMap(roots), sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let root of roots) {
-      let searchDirs = dedupeExistingPaths([
-        path26.join(root, "sessions"),
-        path26.join(root, "daimon-share", "daimon", "agents"),
-        root
-      ]).filter((p) => isDirectorySync(p));
-      for (let dir of searchDirs) {
-        let files = await walkFiles(dir, {
-          maxDepth: 5,
-          filter: (name21) => name21 === "wire.jsonl" || name21 === "context.jsonl" || name21.endsWith(".jsonl") && name21 !== "session_index.jsonl"
-        });
-        files.sort((a, b) => {
-          let aCtx = path26.basename(a) === "context.jsonl" ? 0 : 1, bCtx = path26.basename(b) === "context.jsonl" ? 0 : 1;
-          return aCtx - bCtx;
-        });
-        for (let file of files) {
-          let parsed = await parseKimiSessionFile(file, maps);
-          parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-        }
-      }
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(ctx, record2) {
-    let roots = resolveKimiRoots(ctx), maps = await readKimiWorkDirMap(roots);
-    return parseKimiSessionFile(record2.sourcePath, maps);
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/kiro.ts
-import fsp7 from "node:fs/promises";
-import path27 from "node:path";
-function resolveKiroRoots(ctx) {
-  let candidates = [];
-  return ctx.customPath && candidates.push(expandTilde(ctx.customPath, ctx.homeDir)), ctx.env.KIRO_HOME && candidates.push(expandTilde(ctx.env.KIRO_HOME, ctx.homeDir)), candidates.push(
-    path27.join(getRoamingAppData(ctx), "Kiro", "User", "globalStorage", "kiro.kiroagent"),
-    path27.join(ctx.homeDir, ".kiro"),
-    path27.join(getXdgDataHome(ctx), "kiro-cli"),
-    path27.join(getLocalAppData(ctx), "kiro-cli"),
-    path27.join(getRoamingAppData(ctx), "kiro-cli")
-  ), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p) || isFileSync(p));
-}
-async function parseKiroChatFile(filePath) {
-  let stat4;
-  try {
-    stat4 = await fsp7.stat(filePath);
-  } catch {
-    return null;
-  }
-  let obj = await safeReadJson(filePath);
-  if (!obj) return null;
-  let rawList = Array.isArray(obj.chat) ? obj.chat : Array.isArray(obj.messages) ? obj.messages : Array.isArray(obj.history) ? obj.history : [];
-  if (rawList.length === 0) return null;
-  let sessionId = typeof obj.executionId == "string" && obj.executionId.trim() || typeof obj.sessionId == "string" && obj.sessionId.trim() || typeof obj.id == "string" && obj.id.trim() || path27.basename(filePath, path27.extname(filePath)), cwd = cleanWorkspacePath(obj.workspaceDirectory) ?? cleanWorkspacePath(obj.workspacePath) ?? cleanWorkspacePath(obj.cwd), title = typeof obj.title == "string" && obj.title.trim() || typeof obj.name == "string" && obj.name.trim() || null, baseTs = normalizeTimestamp(obj.createdAt ?? obj.startTime, stat4.birthtimeMs || stat4.mtimeMs), messages = [];
-  for (let i = 0; i < rawList.length; i += 1) {
-    let item = rawList[i];
-    if (!isRecord(item)) continue;
-    let role = String(item.role ?? item.sender ?? "").toLowerCase(), ts = normalizeTimestamp(item.timestamp ?? item.createdAt, baseTs + i * 100), blocks = extractStructuredBlocks(item.content ?? item.message ?? item.text);
-    role === "human" || role === "user" ? blocks.text && messages.push({ role: "user", timestamp: ts, text: blocks.text }) : (role === "bot" || role === "assistant" || role === "agent" || role === "model") && (blocks.text || blocks.reasoning || blocks.toolCalls.length > 0) && messages.push({
-      role: "assistant",
-      timestamp: ts,
-      text: blocks.text,
-      reasoning: blocks.reasoning || void 0,
-      toolCalls: blocks.toolCalls.length > 0 ? blocks.toolCalls : void 0,
-      model: typeof item.model == "string" ? item.model : void 0,
-      provider: "imported-kiro"
-    });
-  }
-  return buildNormalizedSession({
-    harnessId: "kiro",
-    sourceSessionId: sessionId,
-    sourcePath: filePath,
-    cwd,
-    title,
-    createdAt: baseTs,
-    updatedAt: normalizeTimestamp(obj.updatedAt ?? obj.lastUpdatedAt, stat4.mtimeMs),
-    messages,
-    locator: { kind: "chat-file" }
-  });
-}
-function parseKiroCliSqlite(dbPath, targetSessionId) {
-  let handle = openReadOnlySqlite(dbPath);
-  if (!handle) return [];
-  let results = [];
-  try {
-    let tableName = handle.tableExists("conversations_v2") ? "conversations_v2" : handle.tableExists("conversations") ? "conversations" : null;
-    if (!tableName) return [];
-    let rows = tableName === "conversations_v2" && targetSessionId ? handle.all(`SELECT * FROM "${tableName}" WHERE conversation_id = ?`, targetSessionId) : handle.all(`SELECT * FROM "${tableName}"`);
-    for (let row of rows) {
-      let cwd = cleanWorkspacePath(row.key), convId = String(row.conversation_id ?? row.key ?? "").trim();
-      if (!convId || targetSessionId && convId !== targetSessionId) continue;
-      let payload;
-      try {
-        payload = typeof row.value == "string" ? JSON.parse(row.value) : null;
-      } catch {
-        continue;
-      }
-      if (!isRecord(payload)) continue;
-      let history = Array.isArray(payload.history) ? payload.history : [];
-      if (history.length === 0) continue;
-      let createdAt = normalizeTimestamp(row.created_at, Date.now()), updatedAt = normalizeTimestamp(row.updated_at, createdAt), messages = [];
-      for (let i = 0; i < history.length; i += 1) {
-        let entry2 = history[i];
-        if (!isRecord(entry2)) continue;
-        let ts = normalizeTimestamp(entry2.timestamp, createdAt + i * 100);
-        if (isRecord(entry2.user)) {
-          let u = entry2.user, content = isRecord(u.content) ? u.content : u, prompt = stringifyContent(
-            (isRecord(content.Prompt) ? content.Prompt.prompt : void 0) ?? content.prompt ?? content.text ?? u.content
-          );
-          prompt && messages.push({ role: "user", timestamp: ts, text: prompt });
-        }
-        if (isRecord(entry2.assistant)) {
-          let a = entry2.assistant, resp = isRecord(a.Response) ? a.Response : isRecord(a.ToolUse) ? a.ToolUse : a, text = stringifyContent(resp.content ?? resp.text ?? a.content), toolCalls = [], toolResults = [];
-          if (Array.isArray(resp.tool_uses))
-            for (let ti = 0; ti < resp.tool_uses.length; ti += 1) {
-              let tu = resp.tool_uses[ti];
-              isRecord(tu) && toolCalls.push({
-                id: String(tu.id ?? `kiro_call_${i}_${ti}`),
-                name: String(tu.name ?? "tool"),
-                arguments: typeof tu.args == "string" ? tu.args : JSON.stringify(tu.args ?? {})
-              });
-            }
-          (text || toolCalls.length > 0) && messages.push({
-            role: "assistant",
-            timestamp: ts + 10,
-            text,
-            toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-            toolResults: toolResults.length > 0 ? toolResults : void 0,
-            provider: "imported-kiro"
-          });
-        }
-      }
-      let built = buildNormalizedSession({
-        harnessId: "kiro",
-        sourceSessionId: convId,
-        sourcePath: dbPath,
-        cwd,
-        title: typeof payload.title == "string" ? payload.title : null,
-        createdAt,
-        updatedAt,
-        messages,
-        locator: { kind: "sqlite", dbPath }
-      });
-      built && results.push(built);
-    }
-  } finally {
-    handle.close();
-  }
-  return results;
-}
-var kiroAdapter = {
-  id: "kiro",
-  async scan(ctx) {
-    let roots = resolveKiroRoots(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let root of roots) {
-      let dbPath = isFileSync(root) ? root : path27.join(root, "data.sqlite3");
-      if (isFileSync(dbPath))
-        for (let s of parseKiroCliSqlite(dbPath))
-          seen.has(s.sourceSessionId) || (seen.add(s.sourceSessionId), sessions.push(stripToSummary(s)));
-      if (isDirectorySync(root)) {
-        let files = await walkFiles(root, {
-          maxDepth: 4,
-          filter: (name21) => name21.endsWith(".chat") || name21.endsWith(".json") && !["settings.json", "mcp.json", "package.json", "preferences.json"].includes(name21.toLowerCase())
-        });
-        for (let file of files) {
-          let parsed = await parseKiroChatFile(file);
-          parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-        }
-      }
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(_ctx, record2) {
-    return record2.locator?.kind === "sqlite" && typeof record2.locator.dbPath == "string" ? parseKiroCliSqlite(record2.locator.dbPath, record2.sourceSessionId)[0] ?? null : parseKiroChatFile(record2.sourcePath);
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/opencode.ts
-import path28 from "node:path";
-function resolveOpenCodeRoots(ctx) {
-  let candidates = [];
-  return ctx.customPath && candidates.push(expandTilde(ctx.customPath, ctx.homeDir)), ctx.env.OPENCODE_DATA_DIR && candidates.push(expandTilde(ctx.env.OPENCODE_DATA_DIR, ctx.homeDir)), candidates.push(
-    path28.join(getXdgDataHome(ctx), "opencode"),
-    path28.join(ctx.homeDir, ".local", "share", "opencode"),
-    path28.join(getLocalAppData(ctx), "opencode"),
-    path28.join(getRoamingAppData(ctx), "opencode")
-  ), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p) || isFileSync(p));
-}
-function parseOpenCodeSqlite(dbPath, targetSessionId) {
-  let handle = openReadOnlySqlite(dbPath);
-  if (!handle) return [];
-  let results = [];
-  try {
-    let projectMap = /* @__PURE__ */ new Map();
-    if (handle.tableExists("project"))
-      for (let p of handle.all("SELECT id, worktree FROM project"))
-        typeof p.id == "string" && typeof p.worktree == "string" && projectMap.set(p.id, p.worktree);
-    if (handle.tableExists("session_v2") && handle.tableExists("session_message")) {
-      let rows = targetSessionId ? handle.all("SELECT * FROM session_v2 WHERE id = ?", targetSessionId) : handle.all("SELECT * FROM session_v2 ORDER BY time_updated DESC");
-      for (let row of rows) {
-        let id = String(row.id ?? "").trim();
-        if (!id || !targetSessionId && row.parent_id) continue;
-        let msgRows = handle.all(
-          "SELECT * FROM session_message WHERE session_id = ? ORDER BY seq ASC, time_created ASC",
-          id
-        );
-        if (msgRows.length === 0) continue;
-        let cwd = cleanWorkspacePath(row.directory) ?? cleanWorkspacePath(typeof row.project_id == "string" ? projectMap.get(row.project_id) : null), title = typeof row.title == "string" && row.title.trim() ? row.title.trim() : null, detectedModel, messages = [];
-        for (let mr of msgRows) {
-          let msgType = String(mr.type ?? "").toLowerCase(), ts = normalizeTimestamp(mr.time_created, Date.now()), data = {};
-          if (typeof mr.data == "string")
-            try {
-              let parsed = JSON.parse(mr.data);
-              isRecord(parsed) && (data = parsed);
-            } catch {
-            }
-          if (msgType === "user") {
-            let text = typeof data.text == "string" && data.text.trim() || (isRecord(data.metadata) && typeof data.metadata.displayText == "string" ? data.metadata.displayText.trim() : "");
-            text && messages.push({ role: "user", timestamp: ts, text });
-          } else if (msgType === "assistant") {
-            let modelObj = isRecord(data.model) ? data.model : null, mId = modelObj && typeof modelObj.id == "string" && modelObj.id || modelObj && typeof modelObj.modelID == "string" && modelObj.modelID || void 0;
-            mId && !detectedModel && (detectedModel = mId);
-            let texts = [], reasonings = [], toolCalls = [], toolResults = [], contentArr = Array.isArray(data.content) ? data.content : [];
-            for (let ci = 0; ci < contentArr.length; ci += 1) {
-              let part = contentArr[ci];
-              if (!isRecord(part)) continue;
-              let pType = String(part.type ?? "").toLowerCase();
-              if (pType === "text") {
-                let t = stringifyContent(part.text);
-                t && texts.push(t);
-              } else if (pType === "reasoning" || pType === "thinking") {
-                let r = stringifyContent(part.text ?? part.thinking);
-                r && reasonings.push(r);
-              } else if (pType === "tool" || pType === "tool-invocation" || pType === "tool_use" || pType === "tool-call") {
-                let callId = String(part.callID ?? part.callId ?? part.id ?? `oc_call_${mr.seq}_${ci}`), name21 = String(part.tool ?? part.name ?? "tool"), state = isRecord(part.state) ? part.state : part, rawInput = state.input ?? part.input ?? part.args ?? {};
-                toolCalls.push({
-                  id: callId,
-                  name: name21,
-                  arguments: typeof rawInput == "string" ? rawInput : JSON.stringify(rawInput)
-                });
-                let output = stringifyContent(state.output ?? state.error ?? part.output);
-                output && toolResults.push({
-                  callId,
-                  name: name21,
-                  output,
-                  isError: state.status === "error" || !!state.error
-                });
-              }
-            }
-            let textStr = texts.join(`
-`).trim(), reasoningStr = reasonings.join(`
-
-`).trim();
-            (textStr || reasoningStr || toolCalls.length > 0) && messages.push({
-              role: "assistant",
-              timestamp: ts,
-              text: textStr,
-              reasoning: reasoningStr || void 0,
-              toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-              toolResults: toolResults.length > 0 ? toolResults : void 0,
-              model: mId,
-              provider: "imported-opencode"
-            });
-          }
-        }
-        let built = buildNormalizedSession({
-          harnessId: "opencode",
-          sourceSessionId: id,
-          sourcePath: dbPath,
-          cwd,
-          title,
-          createdAt: row.time_created,
-          updatedAt: row.time_updated ?? row.time_created,
-          model: detectedModel,
-          messages,
-          locator: { kind: "sqlite-v2", dbPath }
-        });
-        built && results.push(built);
-      }
-    }
-    if (handle.tableExists("session") && handle.tableExists("message")) {
-      let hasPart = handle.tableExists("part"), rows = targetSessionId ? handle.all("SELECT * FROM session WHERE id = ?", targetSessionId) : handle.all("SELECT * FROM session ORDER BY time_updated DESC");
-      for (let row of rows) {
-        let id = String(row.id ?? "").trim();
-        if (!id || !targetSessionId && row.parent_id) continue;
-        let msgRows = handle.all("SELECT * FROM message WHERE session_id = ? ORDER BY time_created ASC", id);
-        if (msgRows.length === 0) continue;
-        let cwd = cleanWorkspacePath(row.directory) ?? cleanWorkspacePath(typeof row.project_id == "string" ? projectMap.get(row.project_id) : null), title = typeof row.title == "string" && row.title.trim() ? row.title.trim() : null, messages = [], detectedModel;
-        for (let mr of msgRows) {
-          let msgId = String(mr.id ?? ""), ts = normalizeTimestamp(mr.time_created, Date.now()), meta = {};
-          if (typeof mr.data == "string")
-            try {
-              let p = JSON.parse(mr.data);
-              isRecord(p) && (meta = p);
-            } catch {
-            }
-          let role = String(meta.role ?? mr.role ?? "").toLowerCase(), mId = typeof meta.modelID == "string" ? meta.modelID : void 0;
-          mId && !detectedModel && (detectedModel = mId);
-          let partRows = hasPart ? handle.all("SELECT * FROM part WHERE message_id = ? ORDER BY time_created ASC", msgId) : [], texts = [], reasonings = [], toolCalls = [], toolResults = [];
-          for (let pi = 0; pi < partRows.length; pi += 1) {
-            let pData = {};
-            if (typeof partRows[pi]?.data == "string")
-              try {
-                let parsed = JSON.parse(partRows[pi].data);
-                isRecord(parsed) && (pData = parsed);
-              } catch {
-              }
-            let pType = String(pData.type ?? "").toLowerCase();
-            if (pType === "text") {
-              let t = stringifyContent(pData.text);
-              t && texts.push(t);
-            } else if (pType === "reasoning") {
-              let r = stringifyContent(pData.text);
-              r && reasonings.push(r);
-            } else if (pType === "tool") {
-              let callId = String(pData.callID ?? `oc1_call_${pi}`), name21 = String(pData.tool ?? "tool"), st = isRecord(pData.state) ? pData.state : {};
-              toolCalls.push({
-                id: callId,
-                name: name21,
-                arguments: typeof st.input == "string" ? st.input : JSON.stringify(st.input ?? {})
-              });
-              let out = stringifyContent(st.output ?? st.error);
-              out && toolResults.push({ callId, name: name21, output: out, isError: st.status === "error" });
-            }
-          }
-          let textStr = texts.join(`
-`).trim(), reasoningStr = reasonings.join(`
-
-`).trim();
-          role === "user" && textStr ? messages.push({ role: "user", timestamp: ts, text: textStr }) : role === "assistant" && (textStr || reasoningStr || toolCalls.length > 0) && messages.push({
-            role: "assistant",
-            timestamp: ts,
-            text: textStr,
-            reasoning: reasoningStr || void 0,
-            toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-            toolResults: toolResults.length > 0 ? toolResults : void 0,
-            model: mId,
-            provider: "imported-opencode"
-          });
-        }
-        let built = buildNormalizedSession({
-          harnessId: "opencode",
-          sourceSessionId: id,
-          sourcePath: dbPath,
-          cwd,
-          title,
-          createdAt: row.time_created,
-          updatedAt: row.time_updated ?? row.time_created,
-          model: detectedModel,
-          messages,
-          locator: { kind: "sqlite-v1", dbPath }
-        });
-        built && results.push(built);
-      }
-    }
-  } finally {
-    handle.close();
-  }
-  return results;
-}
-async function parseLegacyJsonSession(storageDir, infoPath) {
-  let info = await safeReadJson(infoPath);
-  if (!info) return null;
-  let sessionId = typeof info.id == "string" ? info.id : path28.basename(infoPath, ".json"), msgDir = path28.join(storageDir, "message", sessionId);
-  if (!isDirectorySync(msgDir)) return null;
-  let msgFiles = await walkFiles(msgDir, { maxDepth: 1, filter: (n) => n.endsWith(".json") }), rawMsgs = [];
-  for (let mf of msgFiles) {
-    let obj = await safeReadJson(mf);
-    if (!obj) continue;
-    let timeObj2 = isRecord(obj.time) ? obj.time : {};
-    rawMsgs.push({
-      id: typeof obj.id == "string" ? obj.id : path28.basename(mf, ".json"),
-      role: String(obj.role ?? "").toLowerCase(),
-      ts: normalizeTimestamp(timeObj2.created ?? obj.createdAt, Date.now()),
-      model: typeof obj.modelID == "string" ? obj.modelID : void 0
-    });
-  }
-  rawMsgs.sort((a, b) => a.ts - b.ts);
-  let messages = [];
-  for (let rm of rawMsgs) {
-    let partDir = path28.join(storageDir, "part", rm.id), partFiles = isDirectorySync(partDir) ? await walkFiles(partDir, { maxDepth: 1, filter: (n) => n.endsWith(".json") }) : [], texts = [];
-    for (let pf of partFiles) {
-      let pObj = await safeReadJson(pf);
-      pObj?.type === "text" && typeof pObj.text == "string" && texts.push(pObj.text);
-    }
-    let text = texts.join(`
-`).trim();
-    text && (rm.role === "user" ? messages.push({ role: "user", timestamp: rm.ts, text }) : rm.role === "assistant" && messages.push({ role: "assistant", timestamp: rm.ts, text, model: rm.model, provider: "imported-opencode" }));
-  }
-  let timeObj = isRecord(info.time) ? info.time : {};
-  return buildNormalizedSession({
-    harnessId: "opencode",
-    sourceSessionId: sessionId,
-    sourcePath: infoPath,
-    cwd: cleanWorkspacePath(info.directory),
-    title: typeof info.title == "string" ? info.title : null,
-    createdAt: timeObj.created,
-    updatedAt: timeObj.updated ?? timeObj.created,
-    messages,
-    locator: { kind: "legacy-json", storageDir }
-  });
-}
-var opencodeAdapter = {
-  id: "opencode",
-  async scan(ctx) {
-    let roots = resolveOpenCodeRoots(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let root of roots) {
-      let dbPath = isFileSync(root) ? root : path28.join(root, "opencode.db");
-      if (isFileSync(dbPath))
-        for (let s of parseOpenCodeSqlite(dbPath))
-          seen.has(s.sourceSessionId) || (seen.add(s.sourceSessionId), sessions.push(stripToSummary(s)));
-      let storageDir = isDirectorySync(root) ? path28.join(root, "storage") : null;
-      if (storageDir && isDirectorySync(path28.join(storageDir, "session"))) {
-        let infoFiles = await walkFiles(path28.join(storageDir, "session"), {
-          maxDepth: 3,
-          filter: (name21) => name21.endsWith(".json")
-        });
-        for (let infoFile of infoFiles) {
-          let parsed = await parseLegacyJsonSession(storageDir, infoFile);
-          parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-        }
-      }
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(_ctx, record2) {
-    return (record2.locator?.kind === "sqlite-v2" || record2.locator?.kind === "sqlite-v1") && typeof record2.locator.dbPath == "string" ? parseOpenCodeSqlite(record2.locator.dbPath, record2.sourceSessionId)[0] ?? null : record2.locator?.kind === "legacy-json" && typeof record2.locator.storageDir == "string" ? parseLegacyJsonSession(record2.locator.storageDir, record2.sourcePath) : null;
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/pi.ts
-import fsp8 from "node:fs/promises";
-import path29 from "node:path";
-function resolvePiRoots(ctx) {
-  let candidates = [];
-  if (ctx.customPath) {
-    let custom = expandTilde(ctx.customPath, ctx.homeDir);
-    candidates.push(path29.join(custom, "sessions"), path29.join(custom, "agent", "sessions"), custom);
-  }
-  if (ctx.env.PI_CODING_AGENT_DIR) {
-    let envDir = expandTilde(ctx.env.PI_CODING_AGENT_DIR, ctx.homeDir);
-    candidates.push(path29.join(envDir, "sessions"), envDir);
-  }
-  return candidates.push(
-    path29.join(ctx.homeDir, ".pi", "agent", "sessions"),
-    path29.join(ctx.homeDir, ".pi", "sessions")
-  ), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-}
-async function parsePiSessionFile(filePath) {
-  let stat4;
-  try {
-    stat4 = await fsp8.stat(filePath);
-  } catch {
-    return null;
-  }
-  let records = await readJsonlRecords(filePath);
-  if (records.length === 0) return null;
-  let sessionId = path29.basename(filePath, ".jsonl"), cwd = decodeEncodedProjectDir(path29.basename(path29.dirname(filePath))), title = null, model2, createdAt, updatedAt, byId = /* @__PURE__ */ new Map(), orderedEntries = [];
-  for (let rec of records) {
-    let type = typeof rec.type == "string" ? rec.type : "", ts = normalizeTimestamp(rec.timestamp, stat4.mtimeMs);
-    if ((createdAt === void 0 || ts < createdAt) && (createdAt = ts), (updatedAt === void 0 || ts > updatedAt) && (updatedAt = ts), type === "session") {
-      typeof rec.id == "string" && rec.id.trim() && (sessionId = rec.id.trim()), typeof rec.cwd == "string" && rec.cwd.trim() && (cwd = cleanWorkspacePath(rec.cwd) ?? cwd);
-      continue;
-    }
-    if (type === "session_info") {
-      typeof rec.name == "string" && rec.name.trim() && (title = rec.name.trim());
-      continue;
-    }
-    if (type === "model_change") {
-      typeof rec.modelId == "string" && rec.modelId.trim() ? model2 = rec.modelId.trim() : typeof rec.model == "string" && rec.model.trim() && (model2 = rec.model.trim());
-      continue;
-    }
-    typeof rec.id == "string" && byId.set(rec.id, rec), orderedEntries.push(rec);
-  }
-  let messageEntries = orderedEntries.filter((r) => r.type === "message" || r.type === "custom_message");
-  if (messageEntries.length === 0) return null;
-  let activeBranch, lastEntry = messageEntries[messageEntries.length - 1];
-  if (typeof lastEntry.id == "string" && byId.size > 0 && typeof lastEntry.parentId == "string") {
-    let chain = [], visited = /* @__PURE__ */ new Set(), cur = lastEntry;
-    for (; cur; ) {
-      let cid = typeof cur.id == "string" ? cur.id : "";
-      if (cid && visited.has(cid)) break;
-      cid && visited.add(cid), chain.push(cur);
-      let pid = typeof cur.parentId == "string" ? cur.parentId : "";
-      cur = pid ? byId.get(pid) : void 0;
-    }
-    activeBranch = chain.reverse();
-  } else
-    activeBranch = messageEntries;
-  let messages = [];
-  for (let entry2 of activeBranch) {
-    if (entry2.type !== "message" && entry2.type !== "custom_message") continue;
-    let msg = isRecord(entry2.message) ? entry2.message : entry2, role = typeof msg.role == "string" ? msg.role.toLowerCase() : "", ts = normalizeTimestamp(msg.timestamp ?? entry2.timestamp, stat4.mtimeMs), entryModel = typeof msg.model == "string" ? msg.model : model2;
-    if (entryModel && !model2 && (model2 = entryModel), role === "user") {
-      let blocks = extractStructuredBlocks(msg.content);
-      blocks.text && messages.push({ role: "user", timestamp: ts, text: blocks.text });
-    } else if (role === "assistant") {
-      let blocks = extractStructuredBlocks(msg.content, "pi_call");
-      (blocks.text || blocks.reasoning || blocks.toolCalls.length > 0) && messages.push({
-        role: "assistant",
-        timestamp: ts,
-        text: blocks.text,
-        reasoning: blocks.reasoning || void 0,
-        toolCalls: blocks.toolCalls.length > 0 ? blocks.toolCalls : void 0,
-        model: entryModel,
-        provider: "imported-pi"
-      });
-    } else if (role === "toolresult" || role === "tool_result" || role === "tool") {
-      let callId = String(msg.toolCallId ?? msg.tool_call_id ?? msg.callId ?? ""), blocks = extractStructuredBlocks(msg.content);
-      callId && messages.push({
-        role: "tool",
-        timestamp: ts,
-        text: "",
-        toolResults: [
-          {
-            callId,
-            name: typeof msg.toolName == "string" ? msg.toolName : void 0,
-            output: blocks.text || stringifyContent(msg.content),
-            isError: msg.isError === !0
-          }
-        ]
-      });
-    }
-  }
-  return buildNormalizedSession({
-    harnessId: "pi",
-    sourceSessionId: sessionId,
-    sourcePath: filePath,
-    cwd,
-    title,
-    createdAt: createdAt ?? stat4.mtimeMs,
-    updatedAt: updatedAt ?? stat4.mtimeMs,
-    model: model2,
-    messages
-  });
-}
-var piAdapter = {
-  id: "pi",
-  async scan(ctx) {
-    let roots = resolvePiRoots(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let files = [];
-    for (let root of roots) {
-      let found = await walkFiles(root, {
-        maxDepth: 3,
-        filter: (name21) => name21.endsWith(".jsonl")
-      });
-      files.push(...found);
-    }
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let file of files) {
-      let parsed = await parsePiSessionFile(file);
-      parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(_ctx, record2) {
-    return parsePiSessionFile(record2.sourcePath);
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/qoder.ts
-import fsp9 from "node:fs/promises";
-import path30 from "node:path";
-function createQoderAdapter(variant) {
-  let isCn = variant === "qodercn";
-  function resolveRoots(ctx) {
-    let candidates = [];
-    if (ctx.customPath) {
-      let custom = expandTilde(ctx.customPath, ctx.homeDir);
-      candidates.push(path30.join(custom, "projects"), custom);
-    }
-    let envVar = isCn ? "QODER_CN_CONFIG_DIR" : "QODER_CONFIG_DIR";
-    if (ctx.env[envVar]) {
-      let envDir = expandTilde(ctx.env[envVar], ctx.homeDir);
-      candidates.push(path30.join(envDir, "projects"), envDir);
-    }
-    return isCn ? candidates.push(path30.join(ctx.homeDir, ".qoder-cn", "projects")) : candidates.push(
-      path30.join(ctx.homeDir, ".qoder", "projects"),
-      path30.join(ctx.homeDir, ".qoder-cli", "projects")
-    ), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-  }
-  async function parseQoderFile(filePath, encodedDirName) {
-    let stat4;
-    try {
-      stat4 = await fsp9.stat(filePath);
-    } catch {
-      return null;
-    }
-    let records = await readJsonlRecords(filePath);
-    if (records.length === 0) return null;
-    let fallbackSessionId = path30.basename(filePath, ".jsonl"), fallbackCwd = decodeEncodedProjectDir(encodedDirName);
-    return parseClaudeStyleJsonl(records, {
-      harnessId: variant,
-      fallbackSessionId,
-      sourcePath: filePath,
-      fallbackCwd,
-      fileMtimeMs: stat4.mtimeMs,
-      skipSidechain: !0
-    });
-  }
-  return {
-    id: variant,
-    async scan(ctx) {
-      let roots = resolveRoots(ctx);
-      if (roots.length === 0)
-        return { detected: !1, detectedRoots: [], sessions: [] };
-      let sessions = [], seen = /* @__PURE__ */ new Set();
-      for (let root of roots) {
-        let entries;
-        try {
-          entries = await fsp9.readdir(root, { withFileTypes: !0 });
-        } catch {
-          continue;
-        }
-        for (let entry2 of entries) {
-          if (entry2.isFile() && entry2.name.endsWith(".jsonl")) {
-            let full = path30.join(root, entry2.name), parsed = await parseQoderFile(full, path30.basename(root));
-            parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-            continue;
-          }
-          if (!entry2.isDirectory()) continue;
-          let projDir = path30.join(root, entry2.name), files;
-          try {
-            files = await fsp9.readdir(projDir, { withFileTypes: !0 });
-          } catch {
-            continue;
-          }
-          for (let jf of files) {
-            if (!jf.isFile() || !jf.name.endsWith(".jsonl")) continue;
-            let full = path30.join(projDir, jf.name), parsed = await parseQoderFile(full, entry2.name);
-            parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-          }
-        }
-      }
-      return {
-        detected: !0,
-        detectedRoots: roots,
-        sessions
-      };
-    },
-    async loadSession(_ctx, record2) {
-      return parseQoderFile(record2.sourcePath, path30.basename(path30.dirname(record2.sourcePath)));
-    }
-  };
-}
-var qoderAdapter = createQoderAdapter("qoder"), qoderCnAdapter = createQoderAdapter("qodercn");
-
-// packages/modules/session-import/src/core/adapters/workbuddy.ts
-import fsp10 from "node:fs/promises";
-import path31 from "node:path";
-function createWorkBuddyAdapter(variant) {
-  let isIntl = variant === "workbuddy-intl";
-  function resolveRoots(ctx) {
-    let candidates = [];
-    return ctx.customPath && candidates.push(expandTilde(ctx.customPath, ctx.homeDir)), isIntl ? (ctx.env.WORKBUDDY_INTL_CONFIG_DIR && candidates.push(expandTilde(ctx.env.WORKBUDDY_INTL_CONFIG_DIR, ctx.homeDir)), candidates.push(
-      path31.join(ctx.homeDir, ".workbuddy-ai"),
-      path31.join(getRoamingAppData(ctx), "WorkBuddy AI"),
-      path31.join(getRoamingAppData(ctx), "WorkBuddy International"),
-      path31.join(getRoamingAppData(ctx), "WorkBuddy Global")
-    )) : (ctx.env.WORKBUDDY_CONFIG_DIR && candidates.push(expandTilde(ctx.env.WORKBUDDY_CONFIG_DIR, ctx.homeDir)), ctx.env.CODEBUDDY_CONFIG_DIR && candidates.push(expandTilde(ctx.env.CODEBUDDY_CONFIG_DIR, ctx.homeDir)), candidates.push(
-      path31.join(ctx.homeDir, ".workbuddy"),
-      path31.join(ctx.homeDir, ".codebuddy"),
-      path31.join(getRoamingAppData(ctx), "WorkBuddy")
-    )), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-  }
-  function readSqliteMetaAndSessions(dbPath, targetSessionId) {
-    let metaById = /* @__PURE__ */ new Map(), dbSessions = [], handle = openReadOnlySqlite(dbPath);
-    if (!handle) return { metaById, dbSessions };
-    try {
-      let sessionTable = handle.tableExists("sessions") ? "sessions" : handle.tableExists("conversations") ? "conversations" : null;
-      if (!sessionTable) return { metaById, dbSessions };
-      let rows = targetSessionId ? handle.all(`SELECT * FROM "${sessionTable}" WHERE id = ?`, targetSessionId) : handle.all(`SELECT * FROM "${sessionTable}"`), hasMessagesTable = handle.tableExists("messages");
-      for (let row of rows) {
-        let id = String(row.id ?? row.session_id ?? "").trim();
-        if (!id) continue;
-        let title = typeof row.title == "string" && row.title.trim() ? row.title.trim() : void 0, cwd = cleanWorkspacePath(row.cwd ?? row.workspace_path ?? row.project_path ?? row.directory) ?? void 0;
-        if (metaById.set(id, { title, cwd }), !hasMessagesTable) continue;
-        let msgRows = handle.all(
-          'SELECT * FROM "messages" WHERE session_id = ? ORDER BY id ASC',
-          id
-        );
-        if (msgRows.length === 0) continue;
-        let messages = [];
-        for (let mr of msgRows) {
-          let role = String(mr.role ?? "").toLowerCase(), ts = normalizeTimestamp(mr.timestamp ?? mr.created_at, Date.now()), rawContent = mr.content;
-          if (typeof rawContent == "string" && (rawContent.startsWith("[") || rawContent.startsWith("{")))
-            try {
-              rawContent = JSON.parse(rawContent);
-            } catch {
-            }
-          let blocks = extractStructuredBlocks(rawContent), toolCalls = [...blocks.toolCalls];
-          if (typeof mr.tool_calls == "string" && mr.tool_calls.trim())
-            try {
-              let parsedCalls = JSON.parse(mr.tool_calls);
-              if (Array.isArray(parsedCalls))
-                for (let ci = 0; ci < parsedCalls.length; ci += 1) {
-                  let c = parsedCalls[ci];
-                  if (!isRecord(c)) continue;
-                  let fn = isRecord(c.function) ? c.function : c;
-                  toolCalls.push({
-                    id: String(c.id ?? `wb_call_${ci}`),
-                    name: String(fn.name ?? "tool"),
-                    arguments: typeof fn.arguments == "string" ? fn.arguments : JSON.stringify(fn.arguments ?? {})
-                  });
-                }
-            } catch {
-            }
-          if (role === "user")
-            (blocks.text || blocks.toolResults.length > 0) && messages.push({
-              role: "user",
-              timestamp: ts,
-              text: blocks.text,
-              toolResults: blocks.toolResults.length > 0 ? blocks.toolResults : void 0
-            });
-          else if (role === "assistant")
-            (blocks.text || blocks.reasoning || toolCalls.length > 0) && messages.push({
-              role: "assistant",
-              timestamp: ts,
-              text: blocks.text,
-              reasoning: blocks.reasoning || void 0,
-              toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-              model: typeof mr.model == "string" ? mr.model : typeof row.model == "string" ? row.model : void 0,
-              provider: `imported-${variant}`
-            });
-          else if (role === "tool") {
-            let callId = String(mr.tool_call_id ?? mr.call_id ?? "");
-            callId && messages.push({
-              role: "tool",
-              timestamp: ts,
-              text: "",
-              toolResults: [
-                {
-                  callId,
-                  name: typeof mr.tool_name == "string" ? mr.tool_name : void 0,
-                  output: blocks.text || stringifyContent(mr.content),
-                  isError: mr.is_error === 1 || mr.is_error === !0
-                }
-              ]
-            });
-          }
-        }
-        let built = buildNormalizedSession({
-          harnessId: variant,
-          sourceSessionId: id,
-          sourcePath: dbPath,
-          cwd,
-          title,
-          createdAt: row.created_at ?? row.started_at,
-          updatedAt: row.updated_at ?? row.ended_at,
-          model: typeof row.model == "string" ? row.model : void 0,
-          messages,
-          locator: { kind: "sqlite", dbPath }
-        });
-        built && dbSessions.push(built);
-      }
-    } finally {
-      handle.close();
-    }
-    return { metaById, dbSessions };
-  }
-  async function parseJsonlSession(filePath, metaById) {
-    let stat4;
-    try {
-      stat4 = await fsp10.stat(filePath);
-    } catch {
-      return null;
-    }
-    let records = await readJsonlRecords(filePath);
-    if (records.length === 0) return null;
-    let fallbackId = path31.basename(filePath, ".jsonl"), meta = metaById.get(fallbackId), parentName = path31.basename(path31.dirname(filePath)), fallbackCwd = cleanWorkspacePath(meta?.cwd) ?? decodeEncodedProjectDir(parentName);
-    return parseClaudeStyleJsonl(records, {
-      harnessId: variant,
-      fallbackSessionId: fallbackId,
-      sourcePath: filePath,
-      fallbackCwd,
-      fallbackTitle: meta?.title ?? null,
-      fileMtimeMs: stat4.mtimeMs,
-      skipSidechain: !0
-    });
-  }
-  return {
-    id: variant,
-    async scan(ctx) {
-      let roots = resolveRoots(ctx);
-      if (roots.length === 0)
-        return { detected: !1, detectedRoots: [], sessions: [] };
-      let sessions = [], seen = /* @__PURE__ */ new Set(), metaById = /* @__PURE__ */ new Map();
-      for (let root of roots) {
-        for (let dbName of ["workbuddy.db", "codebuddy.db", "sessions.db"]) {
-          let dbPath = path31.join(root, dbName);
-          if (!isFileSync(dbPath)) continue;
-          let { metaById: m, dbSessions } = readSqliteMetaAndSessions(dbPath);
-          for (let [k, v] of m) metaById.set(k, v);
-          for (let s of dbSessions)
-            seen.has(s.sourceSessionId) || (seen.add(s.sourceSessionId), sessions.push(stripToSummary(s)));
-        }
-        let jsonlRoots = dedupeExistingPaths([
-          path31.join(root, "projects"),
-          path31.join(root, "sessions")
-        ]).filter((p) => isDirectorySync(p));
-        for (let jr of jsonlRoots) {
-          let files = await walkFiles(jr, {
-            maxDepth: 3,
-            filter: (name21) => name21.endsWith(".jsonl")
-          });
-          for (let file of files) {
-            let parsed = await parseJsonlSession(file, metaById);
-            parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-          }
-        }
-      }
-      return {
-        detected: !0,
-        detectedRoots: roots,
-        sessions
-      };
-    },
-    async loadSession(_ctx, record2) {
-      if (record2.locator?.kind === "sqlite" && typeof record2.locator.dbPath == "string") {
-        let { dbSessions } = readSqliteMetaAndSessions(record2.locator.dbPath, record2.sourceSessionId);
-        return dbSessions[0] ?? null;
-      }
-      return parseJsonlSession(record2.sourcePath, /* @__PURE__ */ new Map());
-    }
-  };
-}
-var workbuddyAdapter = createWorkBuddyAdapter("workbuddy"), workbuddyIntlAdapter = createWorkBuddyAdapter("workbuddy-intl");
-
-// packages/modules/session-import/src/core/adapters/zcode.ts
-import fsp11 from "node:fs/promises";
-import path32 from "node:path";
-function resolveZCodeRoots(ctx) {
-  let candidates = [];
-  if (ctx.customPath) {
-    let custom = expandTilde(ctx.customPath, ctx.homeDir);
-    candidates.push(path32.join(custom, "v2", "sessions"), path32.join(custom, "sessions"), custom);
-  }
-  if (ctx.env.ZCODE_HOME) {
-    let envDir = expandTilde(ctx.env.ZCODE_HOME, ctx.homeDir);
-    candidates.push(path32.join(envDir, "v2", "sessions"), path32.join(envDir, "sessions"), envDir);
-  }
-  return candidates.push(
-    path32.join(ctx.homeDir, ".zcode", "v2", "sessions"),
-    path32.join(ctx.homeDir, ".zcode", "sessions")
-  ), dedupeExistingPaths(candidates).filter((p) => isDirectorySync(p));
-}
-async function parseZCodeSessionFile(filePath) {
-  let stat4;
-  try {
-    stat4 = await fsp11.stat(filePath);
-  } catch {
-    return null;
-  }
-  let obj = await safeReadJson(filePath);
-  if (!obj) return null;
-  let meta = isRecord(obj.meta) ? obj.meta : obj, rawMessages = Array.isArray(obj.messages) ? obj.messages : Array.isArray(obj.history) ? obj.history : [];
-  if (rawMessages.length === 0) return null;
-  let sessionId = typeof meta.taskId == "string" && meta.taskId.trim() || typeof meta.sessionId == "string" && meta.sessionId.trim() || typeof meta.id == "string" && meta.id.trim() || path32.basename(filePath, ".json"), cwd = cleanWorkspacePath(meta.workspacePath) ?? cleanWorkspacePath(meta.cwd) ?? cleanWorkspacePath(meta.projectPath) ?? cleanWorkspacePath(meta.workingDir), title = typeof meta.title == "string" && meta.title.trim() || typeof meta.name == "string" && meta.name.trim() || null, model2 = typeof meta.model == "string" ? meta.model : void 0, createdAt = normalizeTimestamp(meta.createdAt, stat4.birthtimeMs || stat4.mtimeMs), updatedAt = normalizeTimestamp(meta.updatedAt, stat4.mtimeMs), messages = [];
-  for (let i = 0; i < rawMessages.length; i += 1) {
-    let item = rawMessages[i];
-    if (!isRecord(item)) continue;
-    let rawRole = typeof item.role == "string" ? item.role.toLowerCase() : "", ts = normalizeTimestamp(item.timestamp ?? item.createdAt, createdAt + i * 100), blocks = extractStructuredBlocks(item.content), extraReasoning = typeof item.thinking == "string" ? item.thinking : typeof item.reasoning == "string" ? item.reasoning : "", reasoning = [blocks.reasoning, extraReasoning].filter((s) => s.trim()).join(`
-
-`), toolCalls = [...blocks.toolCalls], toolResults = [...blocks.toolResults];
-    if (Array.isArray(item.toolCalls ?? item.tool_calls)) {
-      let list2 = item.toolCalls ?? item.tool_calls;
-      for (let ti = 0; ti < list2.length; ti += 1) {
-        let tc = list2[ti];
-        if (!isRecord(tc)) continue;
-        let fn = isRecord(tc.function) ? tc.function : tc, id = String(tc.id ?? tc.callId ?? `zcode_call_${i}_${ti}`), name21 = String(fn.name ?? tc.name ?? "tool"), rawArgs = fn.arguments ?? tc.input ?? tc.args ?? {}, args = typeof rawArgs == "string" ? rawArgs : JSON.stringify(rawArgs);
-        toolCalls.push({ id, name: name21, arguments: args }), (tc.result !== void 0 || tc.output !== void 0) && toolResults.push({
-          callId: id,
-          name: name21,
-          output: stringifyContent(tc.result ?? tc.output),
-          isError: tc.isError === !0 || tc.status === "error"
-        });
-      }
-    }
-    if (rawRole === "user" || rawRole === "human")
-      (blocks.text || toolResults.length > 0) && messages.push({
-        role: "user",
-        timestamp: ts,
-        text: blocks.text,
-        toolResults: toolResults.length > 0 ? toolResults : void 0
-      });
-    else if (rawRole === "assistant" || rawRole === "model" || rawRole === "ai")
-      (blocks.text || reasoning || toolCalls.length > 0) && messages.push({
-        role: "assistant",
-        timestamp: ts,
-        text: blocks.text,
-        reasoning: reasoning || void 0,
-        toolCalls: toolCalls.length > 0 ? toolCalls : void 0,
-        toolResults: toolResults.length > 0 ? toolResults : void 0,
-        model: typeof item.model == "string" ? item.model : model2,
-        provider: "imported-zcode"
-      });
-    else if (rawRole === "tool") {
-      let callId = String(item.toolCallId ?? item.tool_call_id ?? item.callId ?? "");
-      callId && messages.push({
-        role: "tool",
-        timestamp: ts,
-        text: "",
-        toolResults: [
-          {
-            callId,
-            name: typeof item.name == "string" ? item.name : void 0,
-            output: blocks.text || stringifyContent(item.content ?? item.output),
-            isError: item.isError === !0
-          }
-        ]
-      });
-    }
-  }
-  return buildNormalizedSession({
-    harnessId: "zcode",
-    sourceSessionId: sessionId,
-    sourcePath: filePath,
-    cwd,
-    title,
-    createdAt,
-    updatedAt,
-    model: model2,
-    messages
-  });
-}
-var zcodeAdapter = {
-  id: "zcode",
-  async scan(ctx) {
-    let roots = resolveZCodeRoots(ctx);
-    if (roots.length === 0)
-      return { detected: !1, detectedRoots: [], sessions: [] };
-    let files = [];
-    for (let root of roots) {
-      let found = await walkFiles(root, {
-        maxDepth: 3,
-        filter: (name21) => name21.endsWith(".json")
-      });
-      files.push(...found);
-    }
-    let sessions = [], seen = /* @__PURE__ */ new Set();
-    for (let file of files) {
-      let parsed = await parseZCodeSessionFile(file);
-      parsed && !seen.has(parsed.sourceSessionId) && (seen.add(parsed.sourceSessionId), sessions.push(stripToSummary(parsed)));
-    }
-    return {
-      detected: !0,
-      detectedRoots: roots,
-      sessions
-    };
-  },
-  async loadSession(_ctx, record2) {
-    return parseZCodeSessionFile(record2.sourcePath);
-  }
-};
-
-// packages/modules/session-import/src/core/adapters/index.ts
-var HARNESS_ADAPTERS = {
-  codex: codexAdapter,
-  zcode: zcodeAdapter,
-  qoder: qoderAdapter,
-  qodercn: qoderCnAdapter,
-  workbuddy: workbuddyAdapter,
-  "workbuddy-intl": workbuddyIntlAdapter,
-  "claude-code": claudeCodeAdapter,
-  pi: piAdapter,
-  hermes: hermesAdapter,
-  antigravity: antigravityAdapter,
-  cursor: cursorAdapter,
-  opencode: opencodeAdapter,
-  kiro: kiroAdapter,
-  "kimi-code": kimiCodeAdapter
-};
-function getAllAdapters() {
-  return ALL_HARNESS_IDS.map((id) => HARNESS_ADAPTERS[id]);
-}
-function getAdapter(id) {
-  return HARNESS_ADAPTERS[id];
-}
-
-// packages/modules/session-import/src/core/converter.ts
-import { randomUUID as randomUUID7 } from "node:crypto";
-import { MessageId, ToolCallId } from "@deepseek-ai/dsh-llm";
-import { SESSION_FORMAT_VERSION, SessionId, SessionSeq as SessionSeq2 } from "@deepseek-ai/dsh-session";
-function normalizeTitle(raw, maxBytes = DEFAULT_MAX_TITLE_BYTES) {
-  let collapsed = raw.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
-  if (!collapsed) return null;
-  let encoder3 = new TextEncoder();
-  if (encoder3.encode(collapsed).byteLength <= maxBytes) return collapsed;
-  let out = "", used = 0;
-  for (let ch of collapsed) {
-    let size = encoder3.encode(ch).byteLength;
-    if (used + size > maxBytes) break;
-    out += ch, used += size;
-  }
-  let trimmed = out.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}
-function clampText(text, maxChars) {
-  return text.length <= maxChars ? text : `${text.slice(0, maxChars)}
-\u2026 [truncated ${text.length - maxChars} chars on import]`;
-}
-function safeJsonArguments(raw) {
-  let trimmed = raw.trim();
-  if (!trimmed) return "{}";
-  try {
-    return JSON.parse(trimmed), trimmed;
-  } catch {
-    return JSON.stringify({ raw: trimmed });
-  }
-}
-function groupMessagesIntoTurns(messages, fallbackProvider, fallbackModel, includeToolCalls, includeReasoning) {
-  let turns = [], currentTurn = null, currentStep = null, ensureTurn = (timestamp, fallbackUser = "(Continued imported session)") => (currentTurn || (currentTurn = {
-    userText: fallbackUser,
-    userTime: timestamp,
-    assistantSteps: []
-  }, turns.push(currentTurn)), currentTurn);
-  for (let msg of messages) {
-    let ts = Number.isFinite(msg.timestamp) && msg.timestamp > 0 ? Math.trunc(msg.timestamp) : Date.now(), text = msg.text?.trim() ?? "";
-    if (msg.role === "user") {
-      if (msg.toolResults && msg.toolResults.length > 0 && !text && currentStep) {
-        if (includeToolCalls)
-          for (let res of msg.toolResults)
-            currentStep.toolResults.set(res.callId, res);
-        continue;
-      }
-      if (!text) continue;
-      let lastTurn = turns[turns.length - 1];
-      lastTurn && lastTurn.assistantSteps.length === 0 ? (lastTurn.userText = `${lastTurn.userText}
-
-${text}`, currentTurn = lastTurn) : (currentTurn = {
-        userText: text,
-        userTime: ts,
-        assistantSteps: []
-      }, turns.push(currentTurn)), currentStep = null;
-      continue;
-    }
-    if (msg.role === "tool") {
-      if (!includeToolCalls) continue;
-      if (currentStep && msg.toolResults && msg.toolResults.length > 0)
-        for (let res of msg.toolResults)
-          currentStep.toolResults.set(res.callId, res);
-      continue;
-    }
-    if (msg.role === "assistant") {
-      let reasoningText = includeReasoning ? msg.reasoning?.trim() ?? "" : "", calls = includeToolCalls ? msg.toolCalls ?? [] : [], inlineResults = includeToolCalls ? msg.toolResults ?? [] : [];
-      if (!text && !reasoningText && calls.length === 0) continue;
-      let turn = ensureTurn(ts), step = {
-        timestamp: ts,
-        provider: msg.provider || fallbackProvider,
-        model: msg.model || fallbackModel,
-        reasoning: reasoningText ? [reasoningText] : [],
-        texts: text ? [text] : [],
-        toolCalls: [...calls],
-        toolResults: /* @__PURE__ */ new Map()
-      };
-      for (let res of inlineResults)
-        step.toolResults.set(res.callId, res);
-      turn.assistantSteps.push(step), currentStep = step;
-    }
-  }
-  return turns;
-}
-function convertToDshSession(session, options) {
-  let createId = options.createId ?? (() => randomUUID7()), includeToolCalls = options.includeToolCalls ?? !0, includeReasoning = options.includeReasoning ?? !0, maxToolOutputChars = options.maxToolOutputChars ?? DEFAULT_MAX_TOOL_OUTPUT_CHARS, maxMessageTextChars = options.maxMessageTextChars ?? DEFAULT_MAX_MESSAGE_TEXT_CHARS, maxTitleBytes = options.maxTitleBytes ?? DEFAULT_MAX_TITLE_BYTES, harnessMeta = HARNESS_METADATA[session.harnessId], fallbackProvider = `imported-${session.harnessId}`, fallbackModel = session.model || `${harnessMeta.shortName.toLowerCase().replace(/\s+/g, "-")}-imported`, turns = groupMessagesIntoTurns(
-    session.messages,
-    fallbackProvider,
-    fallbackModel,
-    includeToolCalls,
-    includeReasoning
-  );
-  if (turns.length === 0)
-    throw new Error(`Session "${session.sourceKey}" contains no importable user or assistant messages.`);
-  let rawTitle = session.title?.trim() || turns[0].userText.slice(0, 80), prefixedTitle = options.titlePrefixMode === "harness" ? `[${harnessMeta.shortName}] ${rawTitle}` : rawTitle, normalizedTitle = normalizeTitle(prefixedTitle, maxTitleBytes), sessionId = options.sessionId ?? `session-${createId()}`, events3 = [], clock = Math.max(
-    1,
-    Math.trunc(
-      Number.isFinite(session.createdAt) && session.createdAt > 0 ? session.createdAt : turns[0].userTime || Date.now()
-    )
-  ), advanceTo = (time2) => {
-    Number.isFinite(time2) && time2 > clock && (clock = Math.trunc(time2));
-  }, pushEvent = (event) => {
-    let seq = SessionSeq2(events3.length);
-    return events3.push({
-      ...event,
-      seq,
-      time: clock
-    }), seq;
-  };
-  for (let turnIndex = 0; turnIndex < turns.length; turnIndex += 1) {
-    let turnNumber = turnIndex + 1, bucket = turns[turnIndex];
-    advanceTo(bucket.userTime), pushEvent({
-      type: "turn/start",
-      data: { turn: turnNumber }
-    });
-    let stepNumber = 1;
-    if (pushEvent({
-      type: "step/start",
-      data: { turn: turnNumber, step: stepNumber }
-    }), turnNumber === 1 && pushEvent({
-      type: "system/message",
-      data: {
-        turn: turnNumber,
-        step: stepNumber,
-        message: {
-          id: MessageId(createId()),
-          role: "system",
-          content: [],
-          source: { kind: "system-prompt" }
-        }
-      },
-      surfaceOp: "append"
-    }), pushEvent({
-      type: "user/message",
-      data: {
-        id: MessageId(createId()),
-        role: "user",
-        content: [{ type: "text", text: clampText(bucket.userText, maxMessageTextChars) }],
-        source: { kind: "user" }
-      },
-      surfaceOp: "append"
-    }), bucket.assistantSteps.length === 0)
-      pushEvent({
-        type: "step/end",
-        data: { turn: turnNumber, step: stepNumber }
-      }), pushEvent({
-        type: "turn/end",
-        data: {
-          turn: turnNumber,
-          reason: { kind: "completed" }
-        }
-      });
-    else {
-      for (let pos = 0; pos < bucket.assistantSteps.length; pos += 1) {
-        let step = bucket.assistantSteps[pos];
-        pos > 0 && (stepNumber += 1, pushEvent({
-          type: "step/start",
-          data: { turn: turnNumber, step: stepNumber }
-        })), advanceTo(step.timestamp);
-        let contentBlocks = [];
-        for (let r of step.reasoning)
-          r.trim() && contentBlocks.push({
-            type: "reasoning",
-            text: clampText(r, maxMessageTextChars)
-          });
-        for (let t of step.texts)
-          t.trim() && contentBlocks.push({
-            type: "text",
-            text: clampText(t, maxMessageTextChars)
-          });
-        let preparedCalls = [], usedCallIds = /* @__PURE__ */ new Set();
-        for (let call3 of step.toolCalls) {
-          let rawId = call3.id?.trim() || `call_${createId()}`;
-          usedCallIds.has(rawId) && (rawId = `${rawId}_${createId().slice(0, 6)}`), usedCallIds.add(rawId);
-          let brandedCallId = ToolCallId(rawId), safeName2 = call3.name?.trim() || "tool", safeArgs = safeJsonArguments(call3.arguments || "{}");
-          contentBlocks.push({
-            type: "tool-call",
-            id: brandedCallId,
-            name: safeName2,
-            arguments: safeArgs
-          }), preparedCalls.push({
-            originalId: call3.id,
-            callId: brandedCallId,
-            name: safeName2,
-            arguments: safeArgs
-          });
-        }
-        contentBlocks.length === 0 && contentBlocks.push({ type: "text", text: "" }), pushEvent({
-          type: "assistant/message",
-          data: {
-            turn: turnNumber,
-            step: stepNumber,
-            message: {
-              id: MessageId(createId()),
-              role: "assistant",
-              content: contentBlocks,
-              source: {
-                kind: "model",
-                provider: step.provider,
-                model: step.model
-              }
-            },
-            stream: []
-          },
-          surfaceOp: "append"
-        });
-        let callSeqs = preparedCalls.map(
-          (call3) => pushEvent({
-            type: "tool/call",
-            data: {
-              turn: turnNumber,
-              step: stepNumber,
-              callId: call3.callId,
-              name: call3.name,
-              arguments: call3.arguments
-            }
-          })
-        );
-        for (let ci = 0; ci < preparedCalls.length; ci += 1) {
-          let call3 = preparedCalls[ci], result2 = step.toolResults.get(call3.originalId) ?? step.toolResults.get(call3.callId), outputText = result2 ? clampText(result2.output || "(no output)", maxToolOutputChars) : "(Tool output not recorded in source harness)";
-          pushEvent({
-            type: "tool/result",
-            data: {
-              turn: turnNumber,
-              step: stepNumber,
-              message: {
-                id: MessageId(createId()),
-                role: "tool",
-                content: [{ type: "text", text: outputText }],
-                isError: result2?.isError === !0,
-                source: {
-                  kind: "tool",
-                  callId: call3.callId
-                },
-                toolCallId: call3.callId
-              }
-            },
-            surfaceOp: "append",
-            sourceEventSeqs: [callSeqs[ci]]
-          });
-        }
-        pos < bucket.assistantSteps.length - 1 && pushEvent({
-          type: "step/end",
-          data: { turn: turnNumber, step: stepNumber }
-        });
-      }
-      pushEvent({
-        type: "step/end",
-        data: { turn: turnNumber, step: stepNumber }
-      }), pushEvent({
-        type: "turn/end",
-        data: {
-          turn: turnNumber,
-          reason: { kind: "completed" }
-        }
-      });
-    }
-    turnNumber === 1 && normalizedTitle && pushEvent({
-      type: "session/title",
-      data: {
-        title: normalizedTitle,
-        messageSeqs: [],
-        source: { kind: "user" }
-      }
-    });
-  }
-  return {
-    header: {
-      type: "session",
-      version: SESSION_FORMAT_VERSION,
-      id: SessionId(sessionId),
-      createdAt: events3[0].time,
-      cwd: options.cwd,
-      isSeeded: !1,
-      delegationDepth: 0
-    },
-    events: events3,
-    title: normalizedTitle,
-    turnCount: turns.length,
-    eventCount: events3.length
-  };
-}
-
-// packages/modules/session-import/src/host/service.ts
-var PREVIEW_MESSAGE_LIMIT = 80;
-function customPathsEqual(a, b) {
-  for (let id of ALL_HARNESS_IDS)
-    if ((a[id] ?? "").trim() !== (b[id] ?? "").trim()) return !1;
-  return !0;
-}
-var SessionImportService = class {
-  constructor(deps) {
-    this.deps = deps;
-  }
-  discoveredByKey = /* @__PURE__ */ new Map();
-  scanCache = null;
-  lastScanAt = 0;
-  importing = !1;
-  buildAdapterContext(harnessId, settings) {
-    return getDefaultAdapterContext(settings.customPaths[harnessId], this.deps.adapterContextOverrides);
-  }
-  listWorkspaces() {
-    try {
-      return this.deps.getWorkspaceRegistry()?.list() ?? [];
-    } catch {
-      return [];
-    }
-  }
-  listWorkspaceSummaries() {
-    return this.listWorkspaces().map((ws) => ({
-      id: ws.id,
-      path: ws.path,
-      title: ws.title?.trim() || deriveProjectName(ws.path)
-    }));
-  }
-  findMatchingWorkspace(cwd, workspaces) {
-    if (!cwd) return;
-    let key = canonicalPathKey(cwd);
-    return workspaces.find((ws) => canonicalPathKey(ws.path) === key);
-  }
-  async getSettings() {
-    return this.deps.settingsStore.load();
-  }
-  async updateSettings(patch) {
-    let prev = await this.deps.settingsStore.load(), next = await this.deps.settingsStore.update(patch);
-    return customPathsEqual(prev.customPaths, next.customPaths) || (this.scanCache = null, await this.deps.scanCacheStore?.clear()), next;
-  }
-  async clearImportHistory(sourceKeys) {
-    return { removed: await this.deps.stateStore.clear(sourceKeys) };
-  }
-  async getValidCache(settings) {
-    return !this.scanCache && this.deps.scanCacheStore && (this.scanCache = await this.deps.scanCacheStore.load()), !this.scanCache || !customPathsEqual(this.scanCache.customPaths, settings.customPaths) ? null : ALL_HARNESS_IDS.every((id) => this.scanCache.results[id] !== void 0) ? this.scanCache : null;
-  }
-  async scan(options) {
-    let settings = await this.deps.settingsStore.load(), importedMap = await this.deps.stateStore.getAll(), workspaces = this.listWorkspaces(), workspaceSummaries = this.listWorkspaceSummaries(), targetIds = options?.harnesses && options.harnesses.length > 0 ? options.harnesses.filter((id) => ALL_HARNESS_IDS.includes(id)) : ALL_HARNESS_IDS, isFullScan = targetIds.length === ALL_HARNESS_IDS.length, scanResults, scannedAt, fromCache = !1, cached = !options?.force && isFullScan ? await this.getValidCache(settings) : null;
-    if (cached)
-      fromCache = !0, scannedAt = cached.scannedAt, scanResults = ALL_HARNESS_IDS.map((id) => ({
-        id,
-        result: cached.results[id] ?? { detected: !1, detectedRoots: [], sessions: [] }
-      }));
-    else if (scanResults = await Promise.all(
-      targetIds.map(async (id) => {
-        let adapter = getAdapter(id), ctx = this.buildAdapterContext(id, settings);
-        try {
-          let result2 = await adapter.scan(ctx);
-          return { id, result: result2 };
-        } catch (error) {
-          let message = error instanceof Error ? error.message : String(error);
-          return this.deps.warn?.(`dsh-session-import: scan failed for ${id}: ${message}`), {
-            id,
-            result: {
-              detected: !1,
-              detectedRoots: [],
-              sessions: [],
-              warning: message
-            }
-          };
-        }
-      })
-    ), scannedAt = Date.now(), isFullScan) {
-      let resultsRecord = {};
-      for (let { id, result: result2 } of scanResults)
-        resultsRecord[id] = result2;
-      let nextCache = {
-        version: 1,
-        scannedAt,
-        customPaths: { ...settings.customPaths },
-        results: resultsRecord
-      };
-      this.scanCache = nextCache;
-      try {
-        await this.deps.scanCacheStore?.save(nextCache);
-      } catch (error) {
-        this.deps.warn?.(
-          `dsh-session-import: failed to persist scan cache: ${error instanceof Error ? error.message : String(error)}`
-        );
-      }
-    } else if (this.scanCache && customPathsEqual(this.scanCache.customPaths, settings.customPaths)) {
-      let mergedResults = { ...this.scanCache.results };
-      for (let { id, result: result2 } of scanResults)
-        mergedResults[id] = result2;
-      let updatedCache = {
-        ...this.scanCache,
-        scannedAt,
-        results: mergedResults
-      };
-      this.scanCache = updatedCache;
-      try {
-        await this.deps.scanCacheStore?.save(updatedCache);
-      } catch {
-      }
-    }
-    isFullScan && this.discoveredByKey.clear();
-    let harnessSummaries = [], projectMap = /* @__PURE__ */ new Map(), totalSessions = 0, totalImported = 0, detectedHarnesses = 0;
-    for (let { id, result: result2 } of scanResults) {
-      let meta = HARNESS_METADATA[id], projectKeysForHarness = /* @__PURE__ */ new Set(), harnessImported = 0;
-      result2.detected && (detectedHarnesses += 1);
-      for (let rec of result2.sessions) {
-        this.discoveredByKey.set(rec.sourceKey, rec);
-        let importRec = importedMap.get(rec.sourceKey), imported = importRec !== void 0;
-        imported && (harnessImported += 1, totalImported += 1), totalSessions += 1;
-        let sessionItem = {
-          ...rec,
-          imported,
-          importedDshSessionId: importRec?.dshSessionId,
-          importedWorkspaceId: importRec?.workspaceId,
-          importedAt: importRec?.importedAt
-        }, projectKey2 = rec.cwd ? `path:${canonicalPathKey(rec.cwd)}` : `ungrouped:${rec.harnessId}`;
-        projectKeysForHarness.add(projectKey2);
-        let group = projectMap.get(projectKey2);
-        if (!group) {
-          let matchedWs = this.findMatchingWorkspace(rec.cwd, workspaces);
-          group = {
-            projectKey: projectKey2,
-            name: rec.cwd ? deriveProjectName(rec.cwd) : `${meta.shortName} (No Project Path)`,
-            cwd: rec.cwd,
-            cwdExists: rec.cwd ? isDirectorySync(rec.cwd) : !1,
-            matchedWorkspaceId: matchedWs?.id ?? null,
-            matchedWorkspaceTitle: matchedWs ? matchedWs.title?.trim() || deriveProjectName(matchedWs.path) : null,
-            harnesses: /* @__PURE__ */ new Set(),
-            sessions: []
-          }, projectMap.set(projectKey2, group);
-        }
-        group.harnesses.add(rec.harnessId), group.sessions.push(sessionItem);
-      }
-      harnessSummaries.push({
-        id,
-        name: meta.name,
-        shortName: meta.shortName,
-        category: meta.category,
-        accent: meta.accent,
-        defaultHint: meta.defaultHint,
-        detected: result2.detected,
-        detectedRoots: result2.detectedRoots,
-        customPath: settings.customPaths[id] ?? "",
-        projectCount: projectKeysForHarness.size,
-        sessionCount: result2.sessions.length,
-        importedCount: harnessImported,
-        warning: result2.warning
-      });
-    }
-    let projects = [...projectMap.values()].map((group) => {
-      group.sessions.sort((a, b) => b.updatedAt - a.updatedAt);
-      let importedCount = group.sessions.filter((s) => s.imported).length, updatedAt = group.sessions[0]?.updatedAt ?? 0;
-      return {
-        projectKey: group.projectKey,
-        name: group.name,
-        cwd: group.cwd,
-        cwdExists: group.cwdExists,
-        matchedWorkspaceId: group.matchedWorkspaceId,
-        matchedWorkspaceTitle: group.matchedWorkspaceTitle,
-        harnesses: [...group.harnesses],
-        sessionCount: group.sessions.length,
-        importedCount,
-        updatedAt,
-        sessions: group.sessions
-      };
-    }).sort((a, b) => b.updatedAt - a.updatedAt);
-    return harnessSummaries.sort((a, b) => a.sessionCount !== b.sessionCount ? b.sessionCount - a.sessionCount : a.detected !== b.detected ? a.detected ? -1 : 1 : ALL_HARNESS_IDS.indexOf(a.id) - ALL_HARNESS_IDS.indexOf(b.id)), this.lastScanAt = scannedAt, {
-      scannedAt: this.lastScanAt,
-      fromCache,
-      harnesses: harnessSummaries,
-      projects,
-      workspaces: workspaceSummaries,
-      settings,
-      totals: {
-        detectedHarnesses,
-        totalHarnesses: getAllAdapters().length,
-        projects: projects.length,
-        sessions: totalSessions,
-        imported: totalImported
-      }
-    };
-  }
-  async resolveDiscoveredRecord(harnessId, sourceSessionId) {
-    let key = `${harnessId}:${sourceSessionId}`, found = this.discoveredByKey.get(key);
-    return found || (await this.scan({ harnesses: [harnessId] }), found = this.discoveredByKey.get(key)), found;
-  }
-  async previewSession(harnessId, sourceSessionId) {
-    let record2 = await this.resolveDiscoveredRecord(harnessId, sourceSessionId);
-    if (!record2)
-      throw new Error(`Session "${harnessId}:${sourceSessionId}" was not found. Try re-scanning.`);
-    let settings = await this.deps.settingsStore.load(), loaded = await getAdapter(harnessId).loadSession(this.buildAdapterContext(harnessId, settings), record2);
-    if (!loaded)
-      throw new Error(`Could not load transcript for "${record2.sourceKey}".`);
-    let importRec = await this.deps.stateStore.get(record2.sourceKey), workspaces = this.listWorkspaces(), matchedWs = this.findMatchingWorkspace(loaded.cwd, workspaces), previewMessages = loaded.messages.slice(0, PREVIEW_MESSAGE_LIMIT).map((m) => ({
-      role: m.role,
-      timestamp: m.timestamp,
-      text: m.text.length > 2e3 ? `${m.text.slice(0, 2e3)}\u2026` : m.text,
-      reasoning: m.reasoning ? m.reasoning.length > 1e3 ? `${m.reasoning.slice(0, 1e3)}\u2026` : m.reasoning : void 0,
-      toolCallNames: m.toolCalls?.map((tc) => tc.name),
-      toolError: m.toolResults?.some((r) => r.isError === !0) || void 0,
-      model: m.model
-    }));
-    return {
-      summary: {
-        ...record2,
-        imported: importRec !== void 0,
-        importedDshSessionId: importRec?.dshSessionId,
-        importedWorkspaceId: importRec?.workspaceId,
-        importedAt: importRec?.importedAt
-      },
-      matchedWorkspaceId: matchedWs?.id ?? null,
-      matchedWorkspaceTitle: matchedWs ? matchedWs.title?.trim() || deriveProjectName(matchedWs.path) : null,
-      cwdExists: loaded.cwd ? isDirectorySync(loaded.cwd) : !1,
-      messages: previewMessages,
-      truncatedMessages: Math.max(0, loaded.messages.length - PREVIEW_MESSAGE_LIMIT)
-    };
-  }
-  async resolveOrCreateWorkspace(cwd, targetMode, targetWorkspaceId, createMissingWorkspaces) {
-    let registry = this.deps.getWorkspaceRegistry();
-    if (!registry)
-      throw new Error("DSH workspaceRegistry service is unavailable.");
-    if (targetMode === "workspace") {
-      if (!targetWorkspaceId)
-        throw new Error("Please choose a target DSH workspace.");
-      let ws = registry.get(targetWorkspaceId);
-      if (!ws)
-        throw new Error(`Target workspace "${targetWorkspaceId}" was not found.`);
-      return { workspace: ws, created: !1 };
-    }
-    if (cwd) {
-      let normalized = path33.resolve(cwd);
-      if (typeof registry.resolveByPath == "function")
-        try {
-          let direct = await registry.resolveByPath(normalized);
-          if (direct) return { workspace: direct, created: !1 };
-        } catch {
-        }
-      let matched = this.findMatchingWorkspace(normalized, registry.list());
-      if (matched) return { workspace: matched, created: !1 };
-      if (createMissingWorkspaces && isDirectorySync(normalized) && typeof registry.create == "function")
-        return { workspace: await registry.create(normalized, deriveProjectName(normalized)), created: !0 };
-    }
-    if (targetWorkspaceId) {
-      let ws = registry.get(targetWorkspaceId);
-      if (ws) return { workspace: ws, created: !1 };
-    }
-    let existing = registry.list()[0];
-    if (existing) return { workspace: existing, created: !1 };
-    throw new Error(
-      cwd ? `Project directory "${cwd}" does not exist locally and no fallback DSH workspace is registered.` : "No target DSH workspace is available. Create a workspace in DSH first."
-    );
-  }
-  async importProjects(rawPaths) {
-    let registry = this.deps.getWorkspaceRegistry();
-    if (!registry)
-      throw new Error("DSH workspaceRegistry service is unavailable.");
-    let created = 0, existing = 0, failed = 0, items = [];
-    for (let raw of rawPaths) {
-      let cleaned = cleanWorkspacePath(raw);
-      if (!cleaned) {
-        failed += 1, items.push({ cwd: String(raw), status: "failed", reason: "Invalid project path." });
-        continue;
-      }
-      let resolved = path33.resolve(cleaned), matched = this.findMatchingWorkspace(resolved, registry.list());
-      if (matched) {
-        existing += 1, items.push({
-          cwd: resolved,
-          status: "existing",
-          workspaceId: matched.id,
-          title: matched.title?.trim() || deriveProjectName(matched.path)
-        });
-        continue;
-      }
-      if (!isDirectorySync(resolved)) {
-        failed += 1, items.push({ cwd: resolved, status: "failed", reason: "Directory does not exist on disk." });
-        continue;
-      }
-      if (typeof registry.create != "function") {
-        failed += 1, items.push({ cwd: resolved, status: "failed", reason: "DSH host does not support workspace creation." });
-        continue;
-      }
-      try {
-        let ws = await registry.create(resolved, deriveProjectName(resolved));
-        created += 1, items.push({
-          cwd: resolved,
-          status: "created",
-          workspaceId: ws.id,
-          title: ws.title?.trim() || deriveProjectName(ws.path)
-        });
-      } catch (error) {
-        failed += 1, items.push({
-          cwd: resolved,
-          status: "failed",
-          reason: error instanceof Error ? error.message : String(error)
-        });
-      }
-    }
-    return { created, existing, failed, items };
-  }
-  async importSelection(request2, signal) {
-    if (this.importing)
-      throw new Error("Another import operation is currently in progress.");
-    if (!Array.isArray(request2.items) || request2.items.length === 0)
-      return { imported: 0, skipped: 0, failed: 0, createdWorkspaces: 0, outcomes: [] };
-    let persistence = this.deps.getPersistence();
-    if (!persistence)
-      throw new Error("DSH sessionPersistence service is unavailable.");
-    let projectionCache = this.deps.getProjectionCache?.(), sessionStore = this.deps.getSessionStore?.(), settings = await this.deps.settingsStore.load(), targetMode = request2.targetMode ?? "auto", createMissingWorkspaces = request2.createMissingWorkspaces ?? settings.autoCreateWorkspaces, includeToolCalls = request2.includeToolCalls ?? settings.includeToolCalls, includeReasoning = request2.includeReasoning ?? settings.includeReasoning, forceReimport = request2.forceReimport === !0, titlePrefixMode = request2.titlePrefixMode ?? settings.titlePrefixMode;
-    this.importing = !0;
-    let outcomes = [], imported = 0, skipped = 0, failed = 0, createdWorkspaces = 0;
-    try {
-      for (let item of request2.items) {
-        signal?.throwIfAborted();
-        let sourceKey = `${item.harnessId}:${item.sourceSessionId}`;
-        if (!forceReimport && settings.skipAlreadyImported) {
-          let prev = await this.deps.stateStore.get(sourceKey);
-          if (prev) {
-            skipped += 1, outcomes.push({
-              sourceKey,
-              harnessId: item.harnessId,
-              sourceSessionId: item.sourceSessionId,
-              status: "skipped",
-              dshSessionId: prev.dshSessionId,
-              workspaceId: prev.workspaceId,
-              title: prev.title,
-              reason: "Already imported"
-            });
-            continue;
-          }
-        }
-        try {
-          let record2 = await this.resolveDiscoveredRecord(item.harnessId, item.sourceSessionId);
-          if (!record2)
-            throw new Error("Session not found in scan cache; please re-scan.");
-          let loaded = await getAdapter(item.harnessId).loadSession(this.buildAdapterContext(item.harnessId, settings), record2);
-          if (!loaded)
-            throw new Error("Session transcript could not be parsed or contains no messages.");
-          let { workspace, created } = await this.resolveOrCreateWorkspace(
-            loaded.cwd,
-            targetMode,
-            request2.targetWorkspaceId,
-            createMissingWorkspaces
-          );
-          created && (createdWorkspaces += 1);
-          let newSessionId = `session-${randomUUID8()}`, converted = convertToDshSession(loaded, {
-            sessionId: newSessionId,
-            cwd: workspace.path,
-            includeToolCalls,
-            includeReasoning,
-            titlePrefixMode
-          });
-          Session.create(
-            SessionId2(converted.header.id),
-            converted.events,
-            converted.header,
-            void 0,
-            sessionStore?.messageProjections
-          ), signal?.throwIfAborted();
-          let handle = await persistence.create(converted.header, { signal });
-          try {
-            converted.events.length > 0 && await handle.append(converted.events), await handle.flush();
-          } finally {
-            await handle.close();
-          }
-          try {
-            projectionCache?.coldSnapshot(
-              converted.header,
-              SessionLogOffset(0),
-              converted.events
-            );
-          } catch (error) {
-            this.deps.warn?.(
-              `dsh-session-import: projection cache warmup skipped for ${converted.header.id}: ${error instanceof Error ? error.message : String(error)}`
-            );
-          }
-          await workspace.attachSession(converted.header.id);
-          let finalTitle = converted.title ?? loaded.title;
-          await this.deps.stateStore.record({
-            sourceKey,
-            harnessId: item.harnessId,
-            sourceSessionId: item.sourceSessionId,
-            dshSessionId: converted.header.id,
-            workspaceId: workspace.id,
-            workspacePath: workspace.path,
-            title: finalTitle,
-            importedAt: Date.now(),
-            sourceUpdatedAt: loaded.updatedAt
-          }), imported += 1, outcomes.push({
-            sourceKey,
-            harnessId: item.harnessId,
-            sourceSessionId: item.sourceSessionId,
-            status: "imported",
-            dshSessionId: converted.header.id,
-            workspaceId: workspace.id,
-            workspaceTitle: workspace.title?.trim() || deriveProjectName(workspace.path),
-            createdWorkspace: created,
-            title: finalTitle,
-            turnCount: converted.turnCount,
-            eventCount: converted.eventCount
-          });
-        } catch (error) {
-          if (signal?.aborted) throw error;
-          failed += 1, outcomes.push({
-            sourceKey,
-            harnessId: item.harnessId,
-            sourceSessionId: item.sourceSessionId,
-            status: "failed",
-            reason: error instanceof Error ? error.message : String(error)
-          });
-        }
-      }
-    } finally {
-      this.importing = !1;
-    }
-    return {
-      imported,
-      skipped,
-      failed,
-      createdWorkspaces,
-      outcomes
-    };
-  }
-};
-
-// packages/modules/session-import/src/host/storage.ts
-import fs18 from "node:fs/promises";
-import path34 from "node:path";
-var HARNESS_SET2 = new Set(ALL_HARNESS_IDS);
-function isRecord2(value) {
-  return typeof value == "object" && value !== null && !Array.isArray(value);
-}
-async function writeJsonAtomic2(filePath, value) {
-  await fs18.mkdir(path34.dirname(filePath), { recursive: !0 });
-  let temp = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-  await fs18.writeFile(temp, `${JSON.stringify(value, null, 2)}
-`, "utf8"), await fs18.rename(temp, filePath);
-}
-function sanitizeImportSettings(raw) {
-  if (!isRecord2(raw)) return { ...DEFAULT_IMPORT_SETTINGS, customPaths: {} };
-  let customPaths = {};
-  if (isRecord2(raw.customPaths))
-    for (let [k, v] of Object.entries(raw.customPaths))
-      HARNESS_SET2.has(k) && typeof v == "string" && v.trim().length > 0 && (customPaths[k] = v.trim());
-  let titlePrefixMode = raw.titlePrefixMode === "harness" ? "harness" : "none";
-  return {
-    customPaths,
-    includeToolCalls: typeof raw.includeToolCalls == "boolean" ? raw.includeToolCalls : DEFAULT_IMPORT_SETTINGS.includeToolCalls,
-    includeReasoning: typeof raw.includeReasoning == "boolean" ? raw.includeReasoning : DEFAULT_IMPORT_SETTINGS.includeReasoning,
-    autoCreateWorkspaces: typeof raw.autoCreateWorkspaces == "boolean" ? raw.autoCreateWorkspaces : DEFAULT_IMPORT_SETTINGS.autoCreateWorkspaces,
-    skipAlreadyImported: typeof raw.skipAlreadyImported == "boolean" ? raw.skipAlreadyImported : DEFAULT_IMPORT_SETTINGS.skipAlreadyImported,
-    titlePrefixMode
-  };
-}
-var ImportSettingsStore = class {
-  filePath;
-  cached = null;
-  constructor(dataDir) {
-    this.filePath = path34.join(dataDir, "settings.json");
-  }
-  async load() {
-    if (this.cached) return this.cached;
-    try {
-      let raw = JSON.parse(await fs18.readFile(this.filePath, "utf8"));
-      this.cached = sanitizeImportSettings(raw);
-    } catch {
-      this.cached = { ...DEFAULT_IMPORT_SETTINGS, customPaths: {} };
-    }
-    return this.cached;
-  }
-  async update(patch) {
-    let current2 = await this.load(), mergedCustomPaths = { ...current2.customPaths };
-    if (patch.customPaths && isRecord2(patch.customPaths))
-      for (let [k, v] of Object.entries(patch.customPaths))
-        HARNESS_SET2.has(k) && (typeof v == "string" && v.trim().length > 0 ? mergedCustomPaths[k] = v.trim() : delete mergedCustomPaths[k]);
-    let next = sanitizeImportSettings({
-      ...current2,
-      ...patch,
-      customPaths: mergedCustomPaths
-    });
-    return this.cached = next, await writeJsonAtomic2(this.filePath, next), next;
-  }
-}, ImportStateStore = class {
-  filePath;
-  records = null;
-  constructor(dataDir) {
-    this.filePath = path34.join(dataDir, "state.json");
-  }
-  async ensureLoaded() {
-    if (this.records) return this.records;
-    let map = /* @__PURE__ */ new Map();
-    try {
-      let raw = JSON.parse(await fs18.readFile(this.filePath, "utf8"));
-      if (raw && isRecord2(raw.records))
-        for (let [key, value] of Object.entries(raw.records))
-          isRecord2(value) && typeof value.dshSessionId == "string" && map.set(key, value);
-    } catch {
-    }
-    return this.records = map, map;
-  }
-  async persist() {
-    let map = await this.ensureLoaded(), payload = {
-      version: 1,
-      records: Object.fromEntries(map.entries())
-    };
-    await writeJsonAtomic2(this.filePath, payload);
-  }
-  async getAll() {
-    return this.ensureLoaded();
-  }
-  async get(sourceKey) {
-    return (await this.ensureLoaded()).get(sourceKey);
-  }
-  async record(entry2) {
-    (await this.ensureLoaded()).set(entry2.sourceKey, entry2), await this.persist();
-  }
-  async clear(sourceKeys) {
-    let map = await this.ensureLoaded(), removed = 0;
-    if (!sourceKeys || sourceKeys.length === 0)
-      removed = map.size, map.clear();
-    else
-      for (let key of sourceKeys)
-        map.delete(key) && (removed += 1);
-    return removed > 0 && await this.persist(), removed;
-  }
-}, ScanCacheStore = class {
-  filePath;
-  cached = void 0;
-  constructor(dataDir) {
-    this.filePath = path34.join(dataDir, "scan-cache.json");
-  }
-  async load() {
-    if (this.cached !== void 0) return this.cached;
-    try {
-      let raw = JSON.parse(await fs18.readFile(this.filePath, "utf8"));
-      if (raw && raw.version === 1 && typeof raw.scannedAt == "number" && Number.isFinite(raw.scannedAt) && isRecord2(raw.results)) {
-        let customPaths = {};
-        if (isRecord2(raw.customPaths))
-          for (let [k, v] of Object.entries(raw.customPaths))
-            HARNESS_SET2.has(k) && typeof v == "string" && v.trim().length > 0 && (customPaths[k] = v.trim());
-        let results = {};
-        for (let [k, v] of Object.entries(raw.results))
-          HARNESS_SET2.has(k) && isRecord2(v) && Array.isArray(v.sessions) && (results[k] = {
-            detected: v.detected === !0,
-            detectedRoots: Array.isArray(v.detectedRoots) ? v.detectedRoots.filter((r) => typeof r == "string") : [],
-            sessions: v.sessions,
-            warning: typeof v.warning == "string" ? v.warning : void 0
-          });
-        return this.cached = {
-          version: 1,
-          scannedAt: raw.scannedAt,
-          customPaths,
-          results
-        }, this.cached;
-      }
-    } catch {
-    }
-    return this.cached = null, null;
-  }
-  async save(cache) {
-    this.cached = cache, await writeJsonAtomic2(this.filePath, cache);
-  }
-  async clear() {
-    this.cached = null;
-    try {
-      await fs18.unlink(this.filePath);
-    } catch {
-    }
-  }
-};
-
-// packages/modules/session-import/src/host/index.ts
-var name12 = "dsh-session-import", inject11 = ["typertGateway"], Config8 = Schema8.object({
-  dataDir: Schema8.string().default("")
-});
-function apply13(ctx, config = {}) {
-  let dataDir = config.dataDir && config.dataDir.trim().length > 0 ? path35.resolve(config.dataDir) : path35.join(resolveDshHome8(), "dsh-session-import"), settingsStore = new ImportSettingsStore(dataDir), stateStore = new ImportStateStore(dataDir), scanCacheStore = new ScanCacheStore(dataDir), service = new SessionImportService({
-    settingsStore,
-    stateStore,
-    scanCacheStore,
-    getPersistence: () => ctx.get?.("sessionPersistence"),
-    getWorkspaceRegistry: () => ctx.get?.("workspaceRegistry"),
-    getProjectionCache: () => ctx.get?.("sessionProjectionCache"),
-    getSessionStore: () => ctx.get?.("sessions"),
-    warn: (message) => ctx.logger?.warn?.(message)
-  });
-  new SessionImportRpcService(ctx, service), ctx.logger?.info?.("[dsh-session-import] active (14 harnesses ready for local scan & native import)");
-}
-
-// packages/modules/share/src/host/index.ts
-var host_exports11 = {};
-__export(host_exports11, {
-  Config: () => Config9,
-  ShareImportError: () => ShareImportError,
-  ShareSettingsStore: () => ShareSettingsStore,
-  apply: () => apply14,
-  importSessionArchive: () => importSessionArchive,
-  inject: () => inject12,
-  inspectStoredSession: () => inspectStoredSession,
-  name: () => name13,
-  prepareSelectiveExport: () => prepareSelectiveExport,
-  sanitizeShareSettings: () => sanitizeShareSettings,
-  streamSelectiveZip: () => streamSelectiveZip
-});
-import path37 from "node:path";
-import Schema9 from "@deepseek-ai/schemastery";
-import { resolveDshHome as resolveDshHome9 } from "@deepseek-ai/dsh-home-paths";
-
-// packages/modules/share/src/core/types.ts
-var SHARE_INSPECT_PATH = "/api/dsh-share/inspect", SHARE_INSPECT_ROUTE = SHARE_INSPECT_PATH.slice(1), SHARE_EXPORT_PATH = "/api/dsh-share/export", SHARE_EXPORT_ROUTE = SHARE_EXPORT_PATH.slice(1), SHARE_IMPORT_PATH = "/api/dsh-share/import", SHARE_IMPORT_ROUTE = SHARE_IMPORT_PATH.slice(1), DEFAULT_MAX_UPLOAD_BYTES = 512 * 1024 * 1024, DEFAULT_MAX_ENTRY_BYTES = 256 * 1024 * 1024, DEFAULT_MAX_TITLE_BYTES2 = 80, DEFAULT_COMPRESSION_LEVEL = 6, DEFAULT_SHARE_SETTINGS = {
-  interceptNativeDownload: !0,
-  defaultIncludeDescendants: !0,
-  openAfterImport: !0,
-  titleInFilename: !1
-};
-
-// packages/modules/share/src/host/command.ts
-import { brandString } from "@deepseek-ai/dsh-brand";
-function registerShareCommand(ctx, _settingsStore) {
-  typeof ctx?.inject == "function" && ctx.inject(["commands"], (scope) => {
-    let commands = scope?.commands ?? scope?.get?.("commands");
-    !commands || typeof commands.register != "function" || scope.effect(
-      () => commands.register({
-        definitionId: brandString("dsh-share"),
-        name: "share",
-        description: "Export selected turns with a custom title or import a DSH session log ZIP",
-        input: {
-          hint: "[export | import]"
-        },
-        handler: async (invocation) => {
-          let arg = (invocation?.rawInput ?? "").trim().toLowerCase();
-          return arg === "" || arg === "export" ? {
-            kind: "success",
-            text: "Opened dsh-share export dialog."
-          } : arg === "import" ? {
-            kind: "success",
-            text: "Opened dsh-share import dialog."
-          } : {
-            kind: "error",
-            text: "Usage: /share [export | import]"
-          };
-        }
-      }),
-      "dsh-share: /share command"
-    );
-  });
-}
-
-// node_modules/.pnpm/fflate@0.8.4/node_modules/fflate/esm/index.mjs
-import { createRequire as createRequire2 } from "module";
-var require2 = createRequire2("/"), _a10, Worker, isMarkedAsUntransferable;
-try {
-  _a10 = require2("worker_threads"), Worker = _a10.Worker, isMarkedAsUntransferable = _a10.isMarkedAsUntransferable;
-} catch {
-}
-var u8 = Uint8Array, u16 = Uint16Array, i32 = Int32Array, fleb = new u8([
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  1,
-  1,
-  1,
-  1,
-  2,
-  2,
-  2,
-  2,
-  3,
-  3,
-  3,
-  3,
-  4,
-  4,
-  4,
-  4,
-  5,
-  5,
-  5,
-  5,
-  0,
-  /* unused */
-  0,
-  0,
-  /* impossible */
-  0
-]), fdeb = new u8([
-  0,
-  0,
-  0,
-  0,
-  1,
-  1,
-  2,
-  2,
-  3,
-  3,
-  4,
-  4,
-  5,
-  5,
-  6,
-  6,
-  7,
-  7,
-  8,
-  8,
-  9,
-  9,
-  10,
-  10,
-  11,
-  11,
-  12,
-  12,
-  13,
-  13,
-  /* unused */
-  0,
-  0
-]), clim = new u8([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]), freb = function(eb, start) {
-  for (var b = new u16(31), i = 0; i < 31; ++i)
-    b[i] = start += 1 << eb[i - 1];
-  for (var r = new i32(b[30]), i = 1; i < 30; ++i)
-    for (var j = b[i]; j < b[i + 1]; ++j)
-      r[j] = j - b[i] << 5 | i;
-  return { b, r };
-}, _a10 = freb(fleb, 2), fl = _a10.b, revfl = _a10.r;
-fl[28] = 258, revfl[258] = 28;
-var _b = freb(fdeb, 0), fd = _b.b, revfd = _b.r, rev = new u16(32768);
-for (i = 0; i < 32768; ++i)
-  x = (i & 43690) >> 1 | (i & 21845) << 1, x = (x & 52428) >> 2 | (x & 13107) << 2, x = (x & 61680) >> 4 | (x & 3855) << 4, rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
-var x, i, hMap = (function(cd, mb, r) {
-  for (var s = cd.length, i = 0, l = new u16(mb); i < s; ++i)
-    cd[i] && ++l[cd[i] - 1];
-  var le = new u16(mb);
-  for (i = 1; i < mb; ++i)
-    le[i] = le[i - 1] + l[i - 1] << 1;
-  var co;
-  if (r) {
-    co = new u16(1 << mb);
-    var rvb = 15 - mb;
-    for (i = 0; i < s; ++i)
-      if (cd[i])
-        for (var sv = i << 4 | cd[i], r_1 = mb - cd[i], v = le[cd[i] - 1]++ << r_1, m = v | (1 << r_1) - 1; v <= m; ++v)
-          co[rev[v] >> rvb] = sv;
-  } else
-    for (co = new u16(s), i = 0; i < s; ++i)
-      cd[i] && (co[i] = rev[le[cd[i] - 1]++] >> 15 - cd[i]);
-  return co;
-}), flt = new u8(288);
-for (i = 0; i < 144; ++i)
-  flt[i] = 8;
-var i;
-for (i = 144; i < 256; ++i)
-  flt[i] = 9;
-var i;
-for (i = 256; i < 280; ++i)
-  flt[i] = 7;
-var i;
-for (i = 280; i < 288; ++i)
-  flt[i] = 8;
-var i, fdt = new u8(32);
-for (i = 0; i < 32; ++i)
-  fdt[i] = 5;
-var i, flm = /* @__PURE__ */ hMap(flt, 9, 0), flrm = /* @__PURE__ */ hMap(flt, 9, 1), fdm = /* @__PURE__ */ hMap(fdt, 5, 0), fdrm = /* @__PURE__ */ hMap(fdt, 5, 1), max = function(a) {
-  for (var m = a[0], i = 1; i < a.length; ++i)
-    a[i] > m && (m = a[i]);
-  return m;
-}, bits = function(d, p, m) {
-  var o = p / 8 | 0;
-  return (d[o] | d[o + 1] << 8) >> (p & 7) & m;
-}, bits16 = function(d, p) {
-  var o = p / 8 | 0;
-  return (d[o] | d[o + 1] << 8 | d[o + 2] << 16) >> (p & 7);
-}, shft = function(p) {
-  return (p + 7) / 8 | 0;
-}, slc = function(v, s, e) {
-  return (s == null || s < 0) && (s = 0), (e == null || e > v.length) && (e = v.length), new u8(v.subarray(s, e));
-};
-var ec = [
-  "unexpected EOF",
-  "invalid block type",
-  "invalid length/literal",
-  "invalid distance",
-  "stream finished",
-  "no stream handler",
-  ,
-  // determined by compression function
-  "no callback",
-  "invalid UTF-8 data",
-  "invalid extra field",
-  "date not in range 1980-2099",
-  "filename too long",
-  "stream finishing",
-  "invalid zip data",
-  // determined by unknown compression method
-  "comment too long"
-], err = function(ind, msg, nt) {
-  var e = new Error(msg || ec[ind]);
-  if (e.code = ind, Error.captureStackTrace && Error.captureStackTrace(e, err), !nt)
-    throw e;
-  return e;
-}, inflt = function(dat, st, buf, dict) {
-  var sl = dat.length, dl = dict ? dict.length : 0, tbts = sl * 8, noBuf = !buf, fst = st.i, resize = noBuf || fst != 2, final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
-  if (!sl || final && !lm)
-    return noBuf ? new u8(0) : buf.subarray(0, st.b || 0);
-  noBuf && (buf = new u8(sl * 3));
-  var cbuf = function(l2) {
-    var bl = buf.length;
-    if (l2 > bl) {
-      var nbuf = new u8(Math.max(bl * 2, l2));
-      nbuf.set(buf), buf = nbuf;
-    }
-  };
-  do {
-    if (!lm) {
-      final = bits(dat, pos, 1);
-      var type = bits(dat, pos + 1, 3);
-      if (pos += 3, type)
-        if (type == 1)
-          lm = flrm, dm = fdrm, lbt = 9, dbt = 5;
-        else if (type == 2) {
-          var hLit = bits(dat, pos, 31) + 257, hcLen = bits(dat, pos + 10, 15) + 4, tl = hLit + bits(dat, pos + 5, 31) + 1;
-          pos += 14;
-          for (var ldt = new u8(tl), clt = new u8(19), i = 0; i < hcLen; ++i)
-            clt[clim[i]] = bits(dat, pos + i * 3, 7);
-          pos += hcLen * 3;
-          for (var clb = max(clt), clbmsk = (1 << clb) - 1, clm = hMap(clt, clb, 1), i = 0; i < tl; ) {
-            var r = clm[bits(dat, pos, clbmsk)];
-            pos += r & 15;
-            var s = r >> 4;
-            if (s < 16)
-              ldt[i++] = s;
-            else {
-              var c = 0, n = 0;
-              for (s == 16 ? (n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i - 1]) : s == 17 ? (n = 3 + bits(dat, pos, 7), pos += 3) : s == 18 && (n = 11 + bits(dat, pos, 127), pos += 7); n--; )
-                ldt[i++] = c;
-            }
-          }
-          var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
-          lbt = max(lt), dbt = max(dt), lm = hMap(lt, lbt, 1), dm = hMap(dt, dbt, 1);
-        } else
-          err(1);
-      else {
-        var s = shft(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
-        if (t > sl) {
-          fst && err(0);
-          break;
-        }
-        resize && cbuf(bt + l), buf.set(dat.subarray(s, Math.min(t, s + buf.length - bt)), bt), st.b = bt += l, st.p = pos = t * 8, st.f = final;
-        continue;
-      }
-      if (pos > tbts) {
-        fst && err(0);
-        break;
-      }
-    }
-    resize && cbuf(bt + 131072);
-    for (var lms = (1 << lbt) - 1, dms = (1 << dbt) - 1, lpos = pos; ; lpos = pos) {
-      var c = lm[bits16(dat, pos) & lms], sym = c >> 4;
-      if (pos += c & 15, pos > tbts) {
-        fst && err(0);
-        break;
-      }
-      if (c || err(2), sym < 256)
-        buf[bt++] = sym;
-      else if (sym == 256) {
-        lpos = pos, lm = null;
-        break;
-      } else {
-        var add = sym - 254;
-        if (sym > 264) {
-          var i = sym - 257, b = fleb[i];
-          add = bits(dat, pos, (1 << b) - 1) + fl[i], pos += b;
-        }
-        var d = dm[bits16(dat, pos) & dms], dsym = d >> 4;
-        d || err(3), pos += d & 15;
-        var dt = fd[dsym];
-        if (dsym > 3) {
-          var b = fdeb[dsym];
-          dt += bits16(dat, pos) & (1 << b) - 1, pos += b;
-        }
-        if (pos > tbts) {
-          fst && err(0);
-          break;
-        }
-        resize && cbuf(bt + 131072);
-        var end = bt + add;
-        if (bt < dt) {
-          var shift = dl - dt, dend = Math.min(dt, end);
-          for (shift + bt < 0 && err(3); bt < dend; ++bt)
-            buf[bt] = dict[shift + bt];
-        }
-        for (; bt < end; ++bt)
-          buf[bt] = buf[bt - dt];
-      }
-    }
-    st.l = lm, st.p = lpos, st.b = bt, st.f = final, lm && (final = 1, st.m = lbt, st.d = dm, st.n = dbt);
-  } while (!final && (resize || bt < buf.length));
-  return bt != buf.length && noBuf ? slc(buf, 0, bt) : buf.subarray(0, bt);
-}, wbits = function(d, p, v) {
-  v <<= p & 7;
-  var o = p / 8 | 0;
-  d[o] |= v, d[o + 1] |= v >> 8;
-}, wbits16 = function(d, p, v) {
-  v <<= p & 7;
-  var o = p / 8 | 0;
-  d[o] |= v, d[o + 1] |= v >> 8, d[o + 2] |= v >> 16;
-}, hTree = function(d, mb) {
-  for (var t = [], i = 0; i < d.length; ++i)
-    d[i] && t.push({ s: i, f: d[i] });
-  var s = t.length, t2 = t.slice();
-  if (s <= 1) {
-    var c = s && t[0].s, v = new u8(c + 1);
-    return v[c] = 1, { t: v, l: 1 };
-  }
-  t.sort(function(a, b) {
-    return a.f - b.f;
-  }), t.push({ s: -1, f: 25001 });
-  var l = t[0], r = t[1], i0 = 0, i1 = 1, i2 = 2;
-  for (t[0] = { s: -1, f: l.f + r.f, l, r }; i1 != s - 1; )
-    l = t[t[i0].f < t[i2].f ? i0++ : i2++], r = t[i0 != i1 && t[i0].f < t[i2].f ? i0++ : i2++], t[i1++] = { s: -1, f: l.f + r.f, l, r };
-  for (var maxSym = t2[0].s, i = 1; i < s; ++i)
-    t2[i].s > maxSym && (maxSym = t2[i].s);
-  var tr = new u16(maxSym + 1), mbt = ln(t[i1 - 1], tr, 0);
-  if (mbt > mb) {
-    var i = 0, dt = 0, lft = mbt - mb, cst = 1 << lft;
-    for (t2.sort(function(a, b) {
-      return tr[b.s] - tr[a.s] || a.f - b.f;
-    }); i < s; ++i) {
-      var i2_1 = t2[i].s;
-      if (tr[i2_1] > mb)
-        dt += cst - (1 << mbt - tr[i2_1]), tr[i2_1] = mb;
-      else
-        break;
-    }
-    for (dt >>= lft; dt > 0; ) {
-      var i2_2 = t2[i].s;
-      tr[i2_2] < mb ? dt -= 1 << mb - tr[i2_2]++ - 1 : ++i;
-    }
-    for (; i >= 0 && dt; --i) {
-      var i2_3 = t2[i].s;
-      tr[i2_3] == mb && (--tr[i2_3], ++dt);
-    }
-    mbt = mb;
-  }
-  return { t: new u8(tr), l: mbt };
-}, ln = function(n, l, d) {
-  return n.s == -1 ? Math.max(ln(n.l, l, d + 1), ln(n.r, l, d + 1)) : l[n.s] = d;
-}, lc = function(c) {
-  for (var s = c.length; s && !c[--s]; )
-    ;
-  for (var cl = new u16(++s), cli = 0, cln = c[0], cls = 1, w = function(v) {
-    cl[cli++] = v;
-  }, i = 1; i <= s; ++i)
-    if (c[i] == cln && i != s)
-      ++cls;
-    else {
-      if (!cln && cls > 2) {
-        for (; cls > 138; cls -= 138)
-          w(32754);
-        cls > 2 && (w(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305), cls = 0);
-      } else if (cls > 3) {
-        for (w(cln), --cls; cls > 6; cls -= 6)
-          w(8304);
-        cls > 2 && (w(cls - 3 << 5 | 8208), cls = 0);
-      }
-      for (; cls--; )
-        w(cln);
-      cls = 1, cln = c[i];
-    }
-  return { c: cl.subarray(0, cli), n: s };
-}, clen = function(cf, cl) {
-  for (var l = 0, i = 0; i < cl.length; ++i)
-    l += cf[i] * cl[i];
-  return l;
-}, wfblk = function(out, pos, dat) {
-  var s = dat.length, o = shft(pos + 2);
-  out[o] = s, out[o + 1] = s >> 8, out[o + 2] = out[o] ^ 255, out[o + 3] = out[o + 1] ^ 255;
-  for (var i = 0; i < s; ++i)
-    out[o + i + 4] = dat[i];
-  return (o + 4 + s) * 8;
-}, wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
-  wbits(out, p++, final), ++lf[256];
-  for (var _a17 = hTree(lf, 15), dlt = _a17.t, mlb = _a17.l, _b2 = hTree(df, 15), ddt = _b2.t, mdb = _b2.l, _c = lc(dlt), lclt = _c.c, nlc = _c.n, _d = lc(ddt), lcdt = _d.c, ndc = _d.n, lcfreq = new u16(19), i = 0; i < lclt.length; ++i)
-    ++lcfreq[lclt[i] & 31];
-  for (var i = 0; i < lcdt.length; ++i)
-    ++lcfreq[lcdt[i] & 31];
-  for (var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l, nlcc = 19; nlcc > 4 && !lct[clim[nlcc - 1]]; --nlcc)
-    ;
-  var flen = bl + 5 << 3, ftlen = clen(lf, flt) + clen(df, fdt) + eb, dtlen = clen(lf, dlt) + clen(df, ddt) + eb + 14 + 3 * nlcc + clen(lcfreq, lct) + 2 * lcfreq[16] + 3 * lcfreq[17] + 7 * lcfreq[18];
-  if (bs >= 0 && flen <= ftlen && flen <= dtlen)
-    return wfblk(out, p, dat.subarray(bs, bs + bl));
-  var lm, ll, dm, dl;
-  if (wbits(out, p, 1 + (dtlen < ftlen)), p += 2, dtlen < ftlen) {
-    lm = hMap(dlt, mlb, 0), ll = dlt, dm = hMap(ddt, mdb, 0), dl = ddt;
-    var llm = hMap(lct, mlcb, 0);
-    wbits(out, p, nlc - 257), wbits(out, p + 5, ndc - 1), wbits(out, p + 10, nlcc - 4), p += 14;
-    for (var i = 0; i < nlcc; ++i)
-      wbits(out, p + 3 * i, lct[clim[i]]);
-    p += 3 * nlcc;
-    for (var lcts = [lclt, lcdt], it = 0; it < 2; ++it)
-      for (var clct = lcts[it], i = 0; i < clct.length; ++i) {
-        var len = clct[i] & 31;
-        wbits(out, p, llm[len]), p += lct[len], len > 15 && (wbits(out, p, clct[i] >> 5 & 127), p += clct[i] >> 12);
-      }
-  } else
-    lm = flm, ll = flt, dm = fdm, dl = fdt;
-  for (var i = 0; i < li; ++i) {
-    var sym = syms[i];
-    if (sym > 255) {
-      var len = sym >> 18 & 31;
-      wbits16(out, p, lm[len + 257]), p += ll[len + 257], len > 7 && (wbits(out, p, sym >> 23 & 31), p += fleb[len]);
-      var dst = sym & 31;
-      wbits16(out, p, dm[dst]), p += dl[dst], dst > 3 && (wbits16(out, p, sym >> 5 & 8191), p += fdeb[dst]);
-    } else
-      wbits16(out, p, lm[sym]), p += ll[sym];
-  }
-  return wbits16(out, p, lm[256]), p + ll[256];
-}, deo = /* @__PURE__ */ new i32([65540, 131080, 131088, 131104, 262176, 1048704, 1048832, 2114560, 2117632]), et = /* @__PURE__ */ new u8(0), dflt = function(dat, lvl, plvl, pre, post2, st) {
-  var s = st.z == null ? dat.length : st.z, o = new u8(pre + s + 5 * (1 + Math.ceil(s / 7e3)) + post2), w = o.subarray(pre, o.length - post2), lst = st.l, pos = (st.r || 0) & 7, wi = st.w || 0;
-  if (lvl) {
-    pos && (w[0] = st.r >> 3);
-    for (var opt = deo[lvl - 1], n = opt >> 13, c = opt & 8191, msk_1 = (1 << plvl) - 1, prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1), bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1, hsh = function(i2) {
-      return (dat[i2] ^ dat[i2 + 1] << bs1_1 ^ dat[i2 + 2] << bs2_1) & msk_1;
-    }, syms = new i32(25e3), lf = new u16(288), df = new u16(32), lc_1 = 0, eb = 0, i = st.i || 0, li = 0, bs = wi; i + 2 < s; ++i) {
-      var hv = hsh(i), imod = i & 32767, pimod = head[hv];
-      if (prev[imod] = pimod, head[hv] = imod, wi <= i) {
-        var rem = s - i;
-        if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
-          pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i - bs, pos), li = lc_1 = eb = 0, bs = i;
-          for (var j = 0; j < 286; ++j)
-            lf[j] = 0;
-          for (var j = 0; j < 30; ++j)
-            df[j] = 0;
-        }
-        var l = 2, d = 0, ch_1 = c, dif = imod - pimod & 32767;
-        if (rem > 2 && hv == hsh(i - dif))
-          for (var maxn = Math.min(n, rem) - 1, maxd = Math.min(32767, i), ml = Math.min(258, rem); dif <= maxd && --ch_1 && imod != pimod; ) {
-            if (dat[i + l] == dat[i + l - dif]) {
-              for (var nl = 0; nl < ml && dat[i + nl] == dat[i + nl - dif]; ++nl)
-                ;
-              if (nl > l) {
-                if (l = nl, d = dif, nl > maxn)
-                  break;
-                for (var mmd = Math.min(dif, nl - 2), md = 0, j = 0; j < mmd; ++j) {
-                  var ti = i - dif + j & 32767, pti = prev[ti], cd = ti - pti & 32767;
-                  cd > md && (md = cd, pimod = ti);
-                }
-              }
-            }
-            imod = pimod, pimod = prev[imod], dif += imod - pimod & 32767;
-          }
-        if (d) {
-          syms[li++] = 268435456 | revfl[l] << 18 | revfd[d];
-          var lin = revfl[l] & 31, din = revfd[d] & 31;
-          eb += fleb[lin] + fdeb[din], ++lf[257 + lin], ++df[din], wi = i + l, ++lc_1;
-        } else
-          syms[li++] = dat[i], ++lf[dat[i]];
-      }
-    }
-    for (i = Math.max(i, wi); i < s; ++i)
-      syms[li++] = dat[i], ++lf[dat[i]];
-    pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i - bs, pos), lst || (st.r = pos & 7 | w[pos / 8 | 0] << 3, pos -= 7, st.h = head, st.p = prev, st.i = i);
-  } else {
-    for (var z2 = Math.max(s, wi + lst), i = wi; i < z2; i += 65535) {
-      var e = i + 65535;
-      e >= s && (w[pos / 8 | 0] = lst, e = s), pos = wfblk(w, pos + 1, dat.subarray(i, e));
-    }
-    st.i = s;
-  }
-  return slc(o, 0, pre + shft(pos) + post2);
-}, crct = /* @__PURE__ */ (function() {
-  for (var t = new Int32Array(256), i = 0; i < 256; ++i) {
-    for (var c = i, k = 9; --k; )
-      c = (c & 1 && -306674912) ^ c >>> 1;
-    t[i] = c;
-  }
-  return t;
-})(), crc = function() {
-  var c = -1;
-  return {
-    p: function(d) {
-      for (var cr = c, i = 0; i < d.length; ++i)
-        cr = crct[cr & 255 ^ d[i]] ^ cr >>> 8;
-      c = cr;
-    },
-    d: function() {
-      return ~c;
-    }
-  };
-};
-var dopt = function(dat, opt, pre, post2, st) {
-  if (!st && (st = { l: 1 }, opt.dictionary)) {
-    var dict = opt.dictionary.subarray(-32768), newDat = new u8(dict.length + dat.length);
-    newDat.set(dict), newDat.set(dat, dict.length), dat = newDat, st.w = dict.length;
-  }
-  return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post2, st);
-}, mrg = function(a, b) {
-  var o = {};
-  for (var k in a)
-    o[k] = a[k];
-  for (var k in b)
-    o[k] = b[k];
-  return o;
-};
-var b2 = function(d, b) {
-  return d[b] | d[b + 1] << 8;
-}, b4 = function(d, b) {
-  return (d[b] | d[b + 1] << 8 | d[b + 2] << 16 | d[b + 3] << 24) >>> 0;
-}, b8 = function(d, b) {
-  return b4(d, b) + b4(d, b + 4) * 4294967296;
-}, wbytes = function(d, b, v) {
-  for (; v; ++b)
-    d[b] = v, v >>>= 8;
-}, wbytes8 = function(d, b, v) {
-  for (; v; ++b)
-    v -= d[b] = v % 256, v /= 256;
-};
-var Deflate = /* @__PURE__ */ (function() {
-  function Deflate2(opts, cb) {
-    if (typeof opts == "function" && (cb = opts, opts = {}), this.ondata = cb, this.o = opts || {}, this.s = { l: 0, z: 0 }, this.b = new u8(98304), this.o.dictionary) {
-      var dict = this.o.dictionary.subarray(-32768);
-      this.b.set(dict), this.s.z = this.s.w = dict.length;
-    }
-  }
-  return Deflate2.prototype.p = function(c, f) {
-    this.ondata(dopt(c, this.o, 0, 0, this.s), f);
-  }, Deflate2.prototype.push = function(chunk, final) {
-    this.ondata || err(5), this.s.l && err(4);
-    var endLen = chunk.length + this.s.z;
-    if (endLen > this.b.length) {
-      if (endLen > 2 * this.b.length - 32768) {
-        var newBuf = new u8(endLen & -32768);
-        newBuf.set(this.b.subarray(0, this.s.z)), this.b = newBuf;
-      }
-      var split = this.b.length - this.s.z;
-      this.b.set(chunk.subarray(0, split), this.s.z), this.s.z = this.b.length, this.p(this.b, !1), this.b.set(this.b.subarray(-32768)), this.b.set(chunk.subarray(split), 32768), this.s.z = chunk.length - split + 32768, this.s.i = 32766, this.s.w = 32768;
-    } else
-      this.b.set(chunk, this.s.z), this.s.z += chunk.length;
-    this.s.l = final & 1, (this.s.z > this.s.w + 8191 || final) && (this.p(this.b, final || !1), this.s.w = this.s.i, this.s.i -= 2), final && (this.s = this.o = { l: 1 }, this.b = et);
-  }, Deflate2.prototype.flush = function(sync) {
-    if (this.ondata || err(5), this.s.l && err(4), this.p(this.b, !1), this.s.w = this.s.i, this.s.i -= 2, sync) {
-      var c = new u8(6);
-      c[0] = this.s.r >> 3;
-      var ep = wfblk(c, (this.s.r & 7) + 1, et);
-      this.s.r = 0, this.ondata(c.subarray(0, ep >> 3), !1);
-    }
-  }, Deflate2;
-})();
-function inflateSync(data, opts) {
-  return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
-}
-var te = typeof TextEncoder < "u" && /* @__PURE__ */ new TextEncoder(), td = typeof TextDecoder < "u" && /* @__PURE__ */ new TextDecoder(), tds = 0;
-try {
-  td.decode(et, { stream: !0 }), tds = 1;
-} catch {
-}
-var dutf8 = function(d) {
-  for (var r = "", i = 0; ; ) {
-    var c = d[i++], eb = (c > 127) + (c > 223) + (c > 239);
-    if (i + eb > d.length)
-      return { s: r, r: slc(d, i - 1) };
-    eb ? eb == 3 ? (c = ((c & 15) << 18 | (d[i++] & 63) << 12 | (d[i++] & 63) << 6 | d[i++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023)) : eb & 1 ? r += String.fromCharCode((c & 31) << 6 | d[i++] & 63) : r += String.fromCharCode((c & 15) << 12 | (d[i++] & 63) << 6 | d[i++] & 63) : r += String.fromCharCode(c);
-  }
-};
-function strToU8(str3, latin1) {
-  if (latin1) {
-    for (var ar_1 = new u8(str3.length), i = 0; i < str3.length; ++i)
-      ar_1[i] = str3.charCodeAt(i);
-    return ar_1;
-  }
-  if (te)
-    return te.encode(str3);
-  for (var l = str3.length, ar = new u8(str3.length + (str3.length >> 1)), ai = 0, w = function(v) {
-    ar[ai++] = v;
-  }, i = 0; i < l; ++i) {
-    if (ai + 5 > ar.length) {
-      var n = new u8(ai + 8 + (l - i << 1));
-      n.set(ar), ar = n;
-    }
-    var c = str3.charCodeAt(i);
-    c < 128 || latin1 ? w(c) : c < 2048 ? (w(192 | c >> 6), w(128 | c & 63)) : c > 55295 && c < 57344 ? (c = 65536 + ((c & 1023) << 10) | str3.charCodeAt(++i) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63)) : (w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63));
-  }
-  return slc(ar, 0, ai);
-}
-function strFromU8(dat, latin1) {
-  if (latin1) {
-    for (var r = "", i = 0; i < dat.length; i += 16384)
-      r += String.fromCharCode.apply(null, dat.subarray(i, i + 16384));
-    return r;
-  } else {
-    if (td)
-      return td.decode(dat);
-    var _a17 = dutf8(dat), s = _a17.s, r = _a17.r;
-    return r.length && err(8), s;
-  }
-}
-var dbf = function(l) {
-  return l == 1 ? 3 : l < 6 ? 2 : l == 9 ? 1 : 0;
-}, slzh = function(d, b) {
-  return b + 30 + b2(d, b + 26) + b2(d, b + 28);
-}, dzs = function(d, u, c) {
-  return u ? strFromU8(d) : c ? c(d) : strFromU8(d, !0);
-}, rzd = function(e) {
-  return new Date((e >> 25) + 1980, (e >> 21 & 15) - 1, e >> 16 & 31, e >> 11 & 31, e >> 5 & 63, (e & 31) << 1);
-}, zh = function(d, b, c) {
-  var fnl = b2(d, b + 28), efl = b2(d, b + 30), fn = dzs(d.subarray(b + 46, b + 46 + fnl), b2(d, b + 8) & 2048, c), es = b + 46 + fnl, _a17 = z64hs(d, es, efl, b4(d, b + 20), b4(d, b + 24), b4(d, b + 42)), sc = _a17[0], su = _a17[1], off = _a17[2];
-  return [b2(d, b + 10), rzd(b4(d, b + 12)), sc, su, fn, es + efl + b2(d, b + 32), b4(d, b + 38), off];
-}, z64hs = function(d, b, l, sc, su, off) {
-  var nsc = sc == 4294967295, nsu = su == 4294967295, noff = off == 4294967295, e = b + l, nf = nsc + nsu + noff;
-  if (nf) {
-    for (; b + 4 < e; b += 4 + b2(d, b + 2))
-      if (b2(d, b) == 1)
-        return [
-          nsc ? b8(d, b + 4 + 8 * nsu) : sc,
-          nsu ? b8(d, b + 4) : su,
-          noff ? b8(d, b + 4 + 8 * (nsu + nsc)) : off,
-          1
-        ];
-  }
-  return [sc, su, off, 0];
-}, exfl = function(ex) {
-  var le = 0;
-  if (ex)
-    for (var k in ex) {
-      var l = ex[k].length;
-      le += l + 4;
-    }
-  return le > 65535 && err(9), le;
-}, z64es = function(su, sc, lh) {
-  return Math.max(su, sc, lh) > 4294967295 ? lh < 0 ? 20 : 28 : 0;
-}, wzh = function(d, b, f, fn, u, c, ce, co) {
-  var fl2 = fn.length, col = co && co.length, ex = f.extra, su = f.size;
-  ex && ex[1] && err(9), wbytes(d, b, ce >= 0 ? 33639248 : 67324752), b += 4, ce >= 0 && (d[b++] = 20, d[b++] = f.os), d[b] = 20, b += 2, d[b++] = f.flag << 1 | (c < 0 && 8), d[b++] = u && 8, d[b++] = f.compression, d[b++] = f.compression >> 8;
-  var dt = new Date(f.mtime == null ? Date.now() : f.mtime), y = dt.getFullYear() - 1980;
-  if ((y < 0 || y > 119) && err(10), wbytes(d, b, y << 25 | dt.getMonth() + 1 << 21 | dt.getDate() << 16 | dt.getHours() << 11 | dt.getMinutes() << 5 | dt.getSeconds() >> 1), b += 4, c >= 0) {
-    var z64s = z64es(su, c, ce);
-    if (z64s) {
-      var z64e = new u8(z64s - 4);
-      ex = mrg(ex || {}, { 1: z64e }), wbytes8(z64e, 0, su), wbytes8(z64e, 8, c), ce >= 0 && (wbytes8(z64e, 16, ce), ce = 4294967295), su = c = 4294967295;
-    }
-    wbytes(d, b, f.crc), wbytes(d, b + 4, c), wbytes(d, b + 8, su);
-  }
-  wbytes(d, b + 12, fl2), wbytes(d, b + 14, exfl(ex)), b += 16, ce >= 0 && (wbytes(d, b, col), wbytes(d, b + 6, f.attrs), wbytes(d, b + 10, ce), b += 14), d.set(fn, b), b += fl2;
-  for (var k in ex) {
-    var exf = ex[k], l = exf.length;
-    wbytes(d, b, +k), wbytes(d, b + 2, l), d.set(exf, b + 4), b += 4 + l;
-  }
-  return col && (d.set(co, b), b += col), b;
-}, zfl = function(c, e) {
-  return c > 65535 || e > 4294967295 ? 98 : 22;
-}, wzf = function(o, b, p, c, d, e) {
-  (c > 65535 || e > 4294967295) && (wbytes(o, b, 101075792), o[b + 4] = 44, o[b + 12] = o[b + 14] = 45, wbytes8(o, b + 24, c), wbytes8(o, b + 32, c), wbytes8(o, b + 40, d), wbytes8(o, b + 48, e), wbytes(o, b + 56, 117853008), wbytes8(o, b + 64, b + p), o[b + 72] = 1, c = 65535, d = e = 4294967295, b += 76), wbytes(o, b, 101010256), wbytes(o, b + 8, c), wbytes(o, b + 10, c), wbytes(o, b + 12, d), wbytes(o, b + 16, e);
-}, ZipPassThrough = /* @__PURE__ */ (function() {
-  function ZipPassThrough2(filename) {
-    this.filename = filename, this.c = crc(), this.size = 0, this.compression = 0;
-  }
-  return ZipPassThrough2.prototype.process = function(chunk, final) {
-    this.ondata(null, chunk, final);
-  }, ZipPassThrough2.prototype.push = function(chunk, final) {
-    this.ondata || err(5), this.c.p(chunk), this.size += chunk.length, final && (this.crc = this.c.d()), this.process(chunk, final || !1);
-  }, ZipPassThrough2;
-})();
-var ZipDeflate = /* @__PURE__ */ (function() {
-  function ZipDeflate2(filename, opts) {
-    var _this = this;
-    opts || (opts = {}), ZipPassThrough.call(this, filename), this.d = new Deflate(opts, function(dat, final) {
-      _this.ondata(null, dat, final);
-    }), this.compression = 8, this.flag = dbf(opts.level);
-  }
-  return ZipDeflate2.prototype.process = function(chunk, final) {
-    try {
-      this.d.push(chunk, final);
-    } catch (e) {
-      this.ondata(e, null, null);
-    }
-  }, ZipDeflate2.prototype.push = function(chunk, final) {
-    ZipPassThrough.prototype.push.call(this, chunk, final);
-  }, ZipDeflate2;
-})();
-var Zip = /* @__PURE__ */ (function() {
-  function Zip2(cb) {
-    this.ondata = cb, this.u = [], this.d = 1;
-  }
-  return Zip2.prototype.add = function(file) {
-    var _this = this;
-    this.ondata || err(5);
-    try {
-      this.d & 2 && err(4 + (this.d & 1) * 8);
-      var f = strToU8(file.filename), fl_1 = f.length, com = file.comment, o = com && strToU8(com), ol = o ? o.length : 0, u = fl_1 != file.filename.length || o && com.length != ol, hl_1 = fl_1 + exfl(file.extra) + 30;
-      fl_1 > 65535 && err(11), ol > 65535 && err(15);
-      var header = new u8(hl_1);
-      wzh(header, 0, file, f, u, -1, -1);
-      var chks_1 = [header], pAll_1 = function() {
-        for (var _i = 0, chks_2 = chks_1; _i < chks_2.length; _i++) {
-          var chk = chks_2[_i];
-          _this.ondata(null, chk, !1);
-        }
-        chks_1 = [];
-      }, tr_1 = this.d;
-      this.d = 0;
-      var ind_1 = this.u.length, uf_1 = mrg(file, {
-        f,
-        u,
-        o,
-        t: function() {
-          file.terminate && file.terminate();
-        },
-        r: function() {
-          if (pAll_1(), tr_1) {
-            var nxt = _this.u[ind_1 + 1];
-            nxt ? mt(nxt.r) : _this.d = 1;
-          }
-          tr_1 = 1;
-        }
-      }), cl_1 = 0;
-      file.ondata = function(err2, dat, final) {
-        if (err2)
-          _this.ondata(err2, dat, final), _this.terminate();
-        else if (cl_1 += dat.length, chks_1.push(dat), final) {
-          var z64 = Math.max(cl_1, file.size) > 4294967295, dd = new u8(z64 ? 24 : 16);
-          wbytes(dd, 0, 134695760), wbytes(dd, 4, file.crc), wbytes8(dd, 8, cl_1), wbytes8(dd, z64 ? 16 : 12, file.size), chks_1.push(dd), uf_1.c = cl_1, uf_1.b = hl_1 + cl_1 + dd.length, uf_1.crc = file.crc, uf_1.size = file.size, tr_1 && uf_1.r(), tr_1 = 1;
-        } else tr_1 && pAll_1();
-      }, this.u.push(uf_1);
-    } catch (e) {
-      this.ondata(e, null, null);
-    }
-  }, Zip2.prototype.end = function() {
-    var _this = this;
-    if (this.d & 2) {
-      this.ondata(err(4 + (this.d & 1) * 8, 0, 1), null, null);
-      return;
-    }
-    this.d ? this.e() : this.u.push({
-      r: function() {
-        _this.d & 1 && (_this.u.splice(-1, 1), _this.e());
-      },
-      t: function() {
-      }
-    }), this.d = 3;
-  }, Zip2.prototype.e = function() {
-    for (var bt = 0, l = 0, tl = 0, p = 0, _i = 0, _a17 = this.u; _i < _a17.length; _i++) {
-      var f = _a17[_i];
-      tl += 46 + f.f.length + exfl(f.extra) + z64es(f.size, f.c, p) + (f.o ? f.o.length : 0), p += f.b;
-    }
-    for (var out = new u8(tl + zfl(this.u.length, p)), _b2 = 0, _c = this.u; _b2 < _c.length; _b2++) {
-      var f = _c[_b2];
-      bt = wzh(out, bt, f, f.f, f.u, f.c, l, f.o), l += f.b;
-    }
-    wzf(out, bt, p, this.u.length, tl, l), this.ondata(null, out, !0), this.d = 2;
-  }, Zip2.prototype.terminate = function() {
-    for (var _i = 0, _a17 = this.u; _i < _a17.length; _i++) {
-      var f = _a17[_i];
-      f.t();
-    }
-    this.d = 2;
-  }, Zip2;
-})();
-var mt = typeof queueMicrotask == "function" ? queueMicrotask : typeof setTimeout == "function" ? setTimeout : function(fn) {
-  fn();
-};
-function unzipSync(data, opts) {
-  for (var files = /* @__PURE__ */ Object.create(null), l = data.length, e = l - 22; b4(data, e) != 101010256; --e)
-    (e < 0 || l - e > 65558) && err(13);
-  var c = b2(data, e + 8), o = b4(data, e + 16);
-  if (b4(data, e - 20) == 117853008) {
-    var ze = b8(data, e - 12);
-    b4(data, ze) == 101075792 && (c = b4(data, ze + 32), o = b8(data, ze + 48));
-  }
-  if (!c)
-    return files;
-  for (var fltr = opts && opts.filter, fnd = opts && opts.filenameDecoder, i = 0; i < c; ++i) {
-    var _a17 = zh(data, o, fnd), c_1 = _a17[0], mtm = _a17[1], sc = _a17[2], su = _a17[3], fn = _a17[4], no = _a17[5], ea = _a17[6], off = _a17[7], b = slzh(data, off);
-    o = no, (o > l || b + sc > l || c_1 == 8 && su > sc * 1032) && err(13), (!fltr || fltr({
-      name: fn,
-      compression: c_1,
-      mtime: mtm,
-      attrs: ea,
-      size: sc,
-      originalSize: su
-    })) && (c_1 ? c_1 == 8 ? files[fn] = inflateSync(data.subarray(b, b + sc), { out: new u8(su) }) : err(14, "unknown compression type " + c_1) : files[fn] = slc(data, b, b + sc));
-  }
-  return files;
-}
-
-// packages/modules/share/src/core/attachments.ts
-var MEDIA_TYPE_EXTENSIONS = {
-  "image/png": "png",
-  "image/jpeg": "jpg",
-  "image/webp": "webp",
-  "image/gif": "gif"
-}, EXTENSION_MEDIA_TYPES = {
-  png: "image/png",
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  webp: "image/webp",
-  gif: "image/gif"
-};
-function isRecord3(value) {
-  return typeof value == "object" && value !== null && !Array.isArray(value);
-}
-function mediaEntryPath(ref) {
-  let ext = MEDIA_TYPE_EXTENSIONS[ref.mediaType] ?? "png";
-  return `media/${String(ref.attachmentId)}.${ext}`;
-}
-function fileEntryPath(ref) {
-  let digest = String(ref.attachmentId).replace(/^sha256:/u, ""), safe = ref.name.replace(/[\\/\u0000-\u001f\u007f]/gu, "_"), safeName2 = safe === "." || safe === ".." || safe === "" ? "file" : safe;
-  return `files/${digest.slice(0, 2)}/${digest}/${safeName2}`;
-}
-function parseMediaEntryPath(entryPath) {
-  let normalized = entryPath.replaceAll("\\", "/").replace(/^\.\//, "");
-  if (!normalized.startsWith("media/")) return null;
-  let filename = normalized.slice(6);
-  if (!filename || filename.includes("/")) return null;
-  let dot = filename.lastIndexOf(".");
-  if (dot <= 0 || dot >= filename.length - 1) return null;
-  let attachmentId = filename.slice(0, dot), ext = filename.slice(dot + 1).toLowerCase(), mediaType = EXTENSION_MEDIA_TYPES[ext];
-  return mediaType ? { attachmentId, mediaType, ext } : null;
-}
-function parseFileEntryPath(entryPath) {
-  let normalized = entryPath.replaceAll("\\", "/").replace(/^\.\//, "");
-  if (!normalized.startsWith("files/")) return null;
-  let parts = normalized.split("/");
-  if (parts.length < 4) return null;
-  let digest = parts[2] ?? "", name21 = parts.slice(3).join("/");
-  if (!digest || !name21) return null;
-  let attachmentId = digest.startsWith("sha256:") ? digest : `sha256:${digest}`;
-  return { digest, attachmentId, name: name21 };
-}
-function collectFromContentArray(content, images, files) {
-  if (Array.isArray(content)) {
-    for (let block of content)
-      if (isRecord3(block)) {
-        if (block.type === "image" && isRecord3(block.attachment)) {
-          let ref = block.attachment;
-          typeof ref.attachmentId == "string" && ref.attachmentId.length > 0 && images.set(ref.attachmentId, ref);
-        } else if (block.type === "file" && isRecord3(block.attachment)) {
-          let ref = block.attachment;
-          typeof ref.attachmentId == "string" && ref.attachmentId.length > 0 && typeof ref.name == "string" && files.set(`${ref.attachmentId}\0${ref.name}`, ref);
-        }
-      }
-  }
-}
-function collectEventAttachmentRefs(event, images, files) {
-  let data = event.data;
-  if (!isRecord3(data)) return;
-  switch (event.type) {
-    case "user/message":
-    case "tool/ptc-dispatch":
-      collectFromContentArray(data.content, images, files);
-      return;
-    case "system/message":
-    case "developer/message":
-    case "tool/result":
-    case "team/message/queued":
-      isRecord3(data.message) && collectFromContentArray(data.message.content, images, files);
-      return;
-    case "agent/inbox/spliced": {
-      let inserted = data.inserted;
-      if (Array.isArray(inserted))
-        for (let msg of inserted)
-          isRecord3(msg) && collectFromContentArray(msg.content, images, files);
-      return;
-    }
-    case "compaction/summary":
-      collectFromContentArray(data.summary, images, files), collectFromContentArray(data.rawOutput, images, files);
-      return;
-    case "assistant/message":
-      isRecord3(data.message) && collectFromContentArray(data.message.content, images, files);
-      break;
-    case "assistant/attempt":
-      break;
-    default:
-      return;
-  }
-  let stream = data.stream;
-  if (Array.isArray(stream))
-    for (let record2 of stream)
-      isRecord3(record2) && record2.type === "chunk" && isRecord3(record2.chunk) && record2.chunk.type === "block-end" && collectFromContentArray([record2.chunk.block], images, files);
-}
-function collectEventsAttachmentRefs(events3) {
-  let images = /* @__PURE__ */ new Map(), files = /* @__PURE__ */ new Map();
-  for (let event of events3)
-    collectEventAttachmentRefs(event, images, files);
-  return { images, files };
-}
-function rewriteContentArray(content, imageMap, fileMap) {
-  if (!Array.isArray(content)) return content;
-  let changed2 = !1, next = content.map((block) => {
-    if (!isRecord3(block)) return block;
-    if (block.type === "image" && isRecord3(block.attachment)) {
-      let oldRef = block.attachment, mapped = typeof oldRef.attachmentId == "string" ? imageMap.get(oldRef.attachmentId) : void 0;
-      if (!mapped) return block;
-      changed2 = !0;
-      let merged2 = { ...mapped };
-      return oldRef.name !== void 0 && merged2.name === void 0 && (merged2.name = oldRef.name), oldRef.originalDimensions !== void 0 && merged2.originalDimensions === void 0 && (merged2.originalDimensions = oldRef.originalDimensions), { ...block, attachment: merged2 };
-    }
-    if (block.type === "file" && isRecord3(block.attachment)) {
-      let oldRef = block.attachment, keyExact = `${String(oldRef.attachmentId)}\0${String(oldRef.name ?? "")}`, mapped = fileMap.get(keyExact) ?? fileMap.get(String(oldRef.attachmentId));
-      return mapped ? (changed2 = !0, { ...block, attachment: { ...mapped, name: oldRef.name ?? mapped.name } }) : block;
-    }
-    return block;
-  });
-  return changed2 ? next : content;
-}
-function rewriteEventsAttachmentRefs(events3, imageMap, fileMap) {
-  return imageMap.size === 0 && fileMap.size === 0 ? events3.map((e) => structuredClone(e)) : events3.map((event) => {
-    let clone = structuredClone(event), data = clone.data;
-    if (!isRecord3(data)) return clone;
-    switch (clone.type) {
-      case "user/message":
-      case "tool/ptc-dispatch":
-        return data.content = rewriteContentArray(data.content, imageMap, fileMap), clone;
-      case "system/message":
-      case "developer/message":
-      case "tool/result":
-      case "team/message/queued":
-        return isRecord3(data.message) && (data.message.content = rewriteContentArray(data.message.content, imageMap, fileMap)), clone;
-      case "agent/inbox/spliced":
-        if (Array.isArray(data.inserted))
-          for (let msg of data.inserted)
-            isRecord3(msg) && (msg.content = rewriteContentArray(msg.content, imageMap, fileMap));
-        return clone;
-      case "compaction/summary":
-        return data.summary = rewriteContentArray(data.summary, imageMap, fileMap), data.rawOutput = rewriteContentArray(data.rawOutput, imageMap, fileMap), clone;
-      case "assistant/message":
-        isRecord3(data.message) && (data.message.content = rewriteContentArray(data.message.content, imageMap, fileMap));
-        break;
-      case "assistant/attempt":
-        break;
-      default:
-        return clone;
-    }
-    if (Array.isArray(data.stream)) {
-      for (let record2 of data.stream)
-        if (isRecord3(record2) && record2.type === "chunk" && isRecord3(record2.chunk) && record2.chunk.type === "block-end") {
-          let rewritten = rewriteContentArray([record2.chunk.block], imageMap, fileMap);
-          Array.isArray(rewritten) && rewritten.length > 0 && (record2.chunk.block = rewritten[0]);
-        }
-    }
-    return clone;
-  });
-}
-function remapSessionIdsInValue(value, sessionIdMap) {
-  if (sessionIdMap.size === 0 || value === null || value === void 0) return value;
-  if (typeof value == "string") {
-    let exact = sessionIdMap.get(value);
-    if (exact !== void 0) return exact;
-    let updated = value;
-    for (let [oldId, newId] of sessionIdMap)
-      oldId.length >= 8 && updated.includes(oldId) && (updated = updated.replaceAll(oldId, newId));
-    return updated;
-  }
-  if (Array.isArray(value))
-    return value.map((item) => remapSessionIdsInValue(item, sessionIdMap));
-  if (typeof value == "object") {
-    let out = {};
-    for (let [k, v] of Object.entries(value))
-      out[k] = remapSessionIdsInValue(v, sessionIdMap);
-    return out;
-  }
-  return value;
-}
-function eventsMentionSessionId(events3, candidateId) {
-  if (!candidateId) return !1;
-  for (let event of events3)
-    if (JSON.stringify(event.data).includes(candidateId)) return !0;
-  return !1;
-}
-
-// packages/modules/share/src/core/jsonl.ts
-var SESSION_FORMAT_VERSION2 = 4, SESSION_LOG_FILENAME = `session.v${SESSION_FORMAT_VERSION2}.jsonl`, SessionLogParseError = class extends Error {
-  constructor(message) {
-    super(message), this.name = "SessionLogParseError";
-  }
-};
-function isRecord4(value) {
-  return typeof value == "object" && value !== null && !Array.isArray(value);
-}
-function normalizeTitle2(raw, maxBytes = DEFAULT_MAX_TITLE_BYTES2) {
-  let collapsed = raw.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
-  if (!collapsed) return null;
-  let encoder3 = new TextEncoder();
-  if (encoder3.encode(collapsed).byteLength <= maxBytes) return collapsed;
-  let out = "", used = 0;
-  for (let ch of collapsed) {
-    let size = encoder3.encode(ch).byteLength;
-    if (used + size > maxBytes) break;
-    out += ch, used += size;
-  }
-  let trimmed = out.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}
-function parseSessionJsonl(text) {
-  let rawLines = (text.charCodeAt(0) === 65279 ? text.slice(1) : text).split(/\r?\n/), header, events3 = [];
-  for (let i = 0; i < rawLines.length; i++) {
-    let line = rawLines[i]?.trim();
-    if (!line) continue;
-    let parsed;
-    try {
-      parsed = JSON.parse(line);
-    } catch (error) {
-      throw new SessionLogParseError(
-        `Invalid JSON at line ${i + 1}: ${error instanceof Error ? error.message : String(error)}`
-      );
-    }
-    if (!isRecord4(parsed))
-      throw new SessionLogParseError(`Expected JSON object at line ${i + 1}`);
-    if (header === void 0) {
-      if (parsed.type !== "session")
-        throw new SessionLogParseError(`First non-empty line must be a session header (type: "session"), got "${String(parsed.type)}"`);
-      let version2 = parsed.version, id = parsed.id, createdAt = parsed.createdAt;
-      if (typeof version2 != "number" || !Number.isInteger(version2) || version2 < 1)
-        throw new SessionLogParseError(`Invalid session header version: ${String(version2)}`);
-      if (typeof id != "string" || id.trim().length === 0)
-        throw new SessionLogParseError("Session header is missing a valid id");
-      if (typeof createdAt != "number" || !Number.isFinite(createdAt))
-        throw new SessionLogParseError("Session header is missing a valid createdAt timestamp");
-      header = {
-        type: "session",
-        version: version2,
-        id,
-        createdAt: Math.trunc(createdAt),
-        ...typeof parsed.cwd == "string" ? { cwd: parsed.cwd } : {},
-        ...typeof parsed.parentSession == "string" ? { parentSession: parsed.parentSession } : {},
-        isSeeded: parsed.isSeeded === !0,
-        ...typeof parsed.origin == "string" ? { origin: parsed.origin } : {},
-        delegationDepth: typeof parsed.delegationDepth == "number" && Number.isInteger(parsed.delegationDepth) ? parsed.delegationDepth : 0,
-        ...typeof parsed.agentPreset == "string" ? { agentPreset: parsed.agentPreset } : {}
-      };
-      continue;
-    }
-    let type = parsed.type, seq = parsed.seq, time2 = parsed.time;
-    if (typeof type != "string" || type.length === 0)
-      throw new SessionLogParseError(`Event at line ${i + 1} is missing a valid type`);
-    if (typeof seq != "number" || !Number.isSafeInteger(seq) || seq < 0)
-      throw new SessionLogParseError(`Event "${type}" at line ${i + 1} has an invalid seq: ${String(seq)}`);
-    if (typeof time2 != "number" || !Number.isSafeInteger(time2))
-      throw new SessionLogParseError(`Event "${type}" at line ${i + 1} has an invalid time: ${String(time2)}`);
-    if (!("data" in parsed))
-      throw new SessionLogParseError(`Event "${type}" at line ${i + 1} is missing data`);
-    let record2 = {
-      type,
-      seq,
-      time: time2,
-      data: parsed.data,
-      ...parsed.surfaceOp !== void 0 ? { surfaceOp: parsed.surfaceOp } : {},
-      ...Array.isArray(parsed.sourceEventSeqs) ? { sourceEventSeqs: parsed.sourceEventSeqs } : {},
-      ...parsed.ignorable === !0 ? { ignorable: !0 } : {}
-    };
-    events3.push(record2);
-  }
-  if (header === void 0)
-    throw new SessionLogParseError("Session log is empty (no session header found)");
-  return { header, events: events3 };
-}
-function serializeSessionJsonl(header, events3) {
-  let lines = [JSON.stringify({
-    type: "session",
-    version: header.version,
-    id: header.id,
-    createdAt: header.createdAt,
-    ...header.cwd !== void 0 ? { cwd: header.cwd } : {},
-    ...header.parentSession !== void 0 ? { parentSession: header.parentSession } : {},
-    isSeeded: header.isSeeded,
-    ...header.origin !== void 0 ? { origin: header.origin } : {},
-    delegationDepth: header.delegationDepth ?? 0,
-    ...header.agentPreset !== void 0 ? { agentPreset: header.agentPreset } : {}
-  })];
-  for (let event of events3) {
-    let envelope = {
-      type: event.type,
-      seq: event.seq,
-      time: event.time,
-      data: event.data
-    };
-    event.surfaceOp !== void 0 && (envelope.surfaceOp = event.surfaceOp), event.sourceEventSeqs !== void 0 && (envelope.sourceEventSeqs = event.sourceEventSeqs), event.ignorable === !0 && (envelope.ignorable = !0), lines.push(JSON.stringify(envelope));
-  }
-  return `${lines.join(`
-`)}
-`;
-}
-function extractLatestTitle(events3) {
-  for (let i = events3.length - 1; i >= 0; i--) {
-    let event = events3[i];
-    if (event?.type !== "session/title") continue;
-    let data = event.data;
-    if (isRecord4(data) && typeof data.title == "string" && data.title.trim().length > 0)
-      return data.title.trim();
-  }
-  return null;
-}
-function safeSessionIdSegment(id) {
-  return id.replace(/[^A-Za-z0-9_-]/g, "_");
-}
-function buildExportZipFilename(sessionId, options) {
-  if (options?.titleInFilename && options.title) {
-    let slug = options.title.trim().replace(/[<>:"/\\|?*\u0000-\u001f]+/g, " ").replace(/\s+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
-    if (slug.length > 0)
-      return `dsh-session-${slug}.zip`;
-  }
-  return `dsh-session-${safeSessionIdSegment(sessionId)}.zip`;
-}
-
-// packages/modules/share/src/core/turns.ts
-var PROMPT_PREVIEW_LIMIT = 140, RESPONSE_PREVIEW_LIMIT = 180;
-function isRecord5(value) {
-  return typeof value == "object" && value !== null && !Array.isArray(value);
-}
-function isHumanUserMessage(event) {
-  if (event.type !== "user/message" || event.surfaceOp !== void 0 && event.surfaceOp !== "append") return !1;
-  let data = event.data;
-  if (!isRecord5(data)) return !1;
-  let source = data.source;
-  if (!isRecord5(source)) return !0;
-  let kind = source.kind;
-  return kind === "user" || kind === "user-question-reply";
-}
-function extractTextPreview(content, limit) {
-  if (!Array.isArray(content)) return "";
-  let parts = [], charBudget = limit * 2;
-  for (let block of content) {
-    if (!isRecord5(block) || block.type !== "text" || typeof block.text != "string") continue;
-    let chunk = block.text.slice(0, charBudget);
-    if (parts.push(chunk), charBudget -= chunk.length, charBudget <= 0) break;
-  }
-  let normalized = parts.join(" ").replace(/\s+/g, " ").trim();
-  return normalized.length <= limit ? normalized : `${normalized.slice(0, limit - 1).trimEnd()}\u2026`;
-}
-function extractTurnEndKind(event) {
-  if (!isRecord5(event.data)) return "unknown";
-  let reason = event.data.reason;
-  if (!isRecord5(reason)) return "unknown";
-  let kind = reason.kind;
-  return kind === "completed" ? "completed" : kind === "aborted" ? "aborted" : kind === "error" || kind === "failed" ? "error" : "unknown";
-}
-function buildTurnSummary(events3, index2, turnNumber, startEventIndex, endEventIndex) {
-  let slice = events3.slice(startEventIndex, endEventIndex), promptPreview = "", fallbackPrompt = "", responsePreview = "", toolCallCount = 0, stepCount = 0, status = "unknown", hasCompaction = !1, timestamp = slice[0]?.time ?? 0;
-  for (let ev of slice)
-    if (ev.type === "turn/start")
-      timestamp = ev.time;
-    else if (ev.type === "step/start")
-      stepCount += 1;
-    else if (ev.type === "tool/call")
-      toolCallCount += 1;
-    else if (ev.type === "compaction/summary" || ev.type === "compaction/end")
-      hasCompaction = !0;
-    else if (ev.type === "turn/end")
-      status = extractTurnEndKind(ev);
-    else if (ev.type === "user/message" && isRecord5(ev.data)) {
-      let text = extractTextPreview(ev.data.content, PROMPT_PREVIEW_LIMIT);
-      isHumanUserMessage(ev) ? promptPreview || (promptPreview = text, timestamp = ev.time) : !fallbackPrompt && text && !text.startsWith("<system-reminder>") && !text.startsWith("Time sampled while") && (fallbackPrompt = text);
-    } else if (ev.type === "agent/inbox/spliced" && !promptPreview && isRecord5(ev.data)) {
-      let inserted = ev.data.inserted;
-      if (Array.isArray(inserted))
-        for (let msg of inserted) {
-          if (!isRecord5(msg)) continue;
-          let src = msg.source;
-          if (isRecord5(src) && src.kind === "user") {
-            let text = extractTextPreview(msg.content, PROMPT_PREVIEW_LIMIT);
-            if (text) {
-              fallbackPrompt = text;
-              break;
-            }
-          }
-        }
-    } else if (ev.type === "assistant/message" && isRecord5(ev.data) && isRecord5(ev.data.message)) {
-      let text = extractTextPreview(ev.data.message.content, RESPONSE_PREVIEW_LIMIT);
-      text && (responsePreview = text);
-    }
-  let refs = collectEventsAttachmentRefs(slice);
-  return status === "unknown" && responsePreview && (status = "completed"), {
-    index: index2,
-    turnNumber,
-    startEventIndex,
-    endEventIndex,
-    timestamp,
-    promptPreview: promptPreview || fallbackPrompt,
-    responsePreview,
-    eventCount: slice.length,
-    toolCallCount,
-    stepCount,
-    imageCount: refs.images.size,
-    fileCount: refs.files.size,
-    status,
-    hasCompaction
-  };
-}
-function segmentSessionEvents(events3) {
-  let turnStartPositions = [];
-  for (let i = 0; i < events3.length; i++) {
-    let ev = events3[i];
-    if (ev?.type !== "turn/start") continue;
-    let rawTurn = isRecord5(ev.data) && typeof ev.data.turn == "number" ? Math.trunc(ev.data.turn) : turnStartPositions.length + 1, prev = turnStartPositions.at(-1);
-    prev !== void 0 && rawTurn <= prev.turnNumber || turnStartPositions.push({ pos: i, turnNumber: rawTurn });
-  }
-  if (turnStartPositions.length > 0) {
-    let starts = [];
-    for (let t = 0; t < turnStartPositions.length; t++) {
-      let start = turnStartPositions[t].pos, floor = t === 0 ? 0 : turnStartPositions[t - 1].pos + 1;
-      for (; start > floor; ) {
-        let prevEv = events3[start - 1];
-        if (!prevEv) break;
-        if (prevEv.type === "agent/inbox/spliced") {
-          start -= 1;
-          continue;
-        }
-        break;
-      }
-      starts.push(start);
-    }
-    let turns2 = [];
-    for (let t = 0; t < starts.length; t++) {
-      let startIdx = starts[t], endIdx = t + 1 < starts.length ? starts[t + 1] : events3.length, turnNumber = turnStartPositions[t].turnNumber, ordinal = t + 1;
-      turns2.push({
-        index: ordinal,
-        turnNumber,
-        startEventIndex: startIdx,
-        endEventIndex: endIdx,
-        summary: buildTurnSummary(events3, ordinal, turnNumber, startIdx, endIdx)
-      });
-    }
-    return {
-      preambleEndIndex: starts[0] ?? events3.length,
-      turns: turns2,
-      trailingStartIndex: events3.length
-    };
-  }
-  let humanPositions = [];
-  for (let i = 0; i < events3.length; i++) {
-    let ev = events3[i];
-    ev && isHumanUserMessage(ev) && humanPositions.push(i);
-  }
-  if (humanPositions.length === 0)
-    return {
-      preambleEndIndex: events3.length,
-      turns: [],
-      trailingStartIndex: events3.length
-    };
-  let turns = [];
-  for (let t = 0; t < humanPositions.length; t++) {
-    let startIdx = humanPositions[t], endIdx = t + 1 < humanPositions.length ? humanPositions[t + 1] : events3.length, ordinal = t + 1;
-    turns.push({
-      index: ordinal,
-      turnNumber: ordinal,
-      startEventIndex: startIdx,
-      endEventIndex: endIdx,
-      summary: buildTurnSummary(events3, ordinal, ordinal, startIdx, endIdx)
-    });
-  }
-  return {
-    preambleEndIndex: humanPositions[0] ?? events3.length,
-    turns,
-    trailingStartIndex: events3.length
-  };
-}
-function parseTurnRangeSpec(spec, totalTurns) {
-  let trimmed = spec.trim();
-  if (!trimmed) return [];
-  if (totalTurns <= 0) return [];
-  let chosen = /* @__PURE__ */ new Set(), parts = trimmed.split(/[,，\s]+/).filter(Boolean);
-  for (let part of parts) {
-    let rangeMatch = /^(\d+)\s*[-–~]\s*(\d+)$/.exec(part);
-    if (rangeMatch) {
-      let a = Number(rangeMatch[1]), b = Number(rangeMatch[2]);
-      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1) return null;
-      let lo = Math.min(a, b), hi = Math.min(Math.max(a, b), totalTurns);
-      for (let i = lo; i <= hi; i++) chosen.add(i);
-      continue;
-    }
-    if (/^\d+$/.test(part)) {
-      let n = Number(part);
-      if (!Number.isInteger(n) || n < 1 || n > totalTurns) return null;
-      chosen.add(n);
-      continue;
-    }
-    return null;
-  }
-  return [...chosen].sort((a, b) => a - b);
-}
-
-// packages/modules/share/src/core/slicer.ts
-var SURFACE_EVENT_TYPES = /* @__PURE__ */ new Set([
-  "system/message",
-  "developer/message",
-  "user/message",
-  "assistant/message",
-  "tool/result"
-]), PREAMBLE_STATE_TYPES = /* @__PURE__ */ new Set([
-  "permission/preset",
-  "sandbox/mode",
-  "approval/policy",
-  "plan/mode",
-  "agent-preset/selected",
-  "working-directory/change",
-  "model/selection",
-  "subagent/catalog",
-  "subagent/descriptor",
-  "subagent/model-selection-policy",
-  "team/mode"
-]);
-function isRecord6(value) {
-  return typeof value == "object" && value !== null && !Array.isArray(value);
-}
-function applyHeaderOverrides(header, options) {
-  let next = {
-    type: "session",
-    version: header.version,
-    id: options.overrideId ?? header.id,
-    createdAt: header.createdAt,
-    isSeeded: options.overrideIsSeeded ?? header.isSeeded,
-    delegationDepth: options.overrideDelegationDepth ?? header.delegationDepth ?? 0
-  }, cwd = options.overrideCwd !== void 0 ? options.overrideCwd : header.cwd;
-  cwd !== void 0 && (next.cwd = cwd);
-  let parent = options.overrideParentSession === null ? void 0 : options.overrideParentSession !== void 0 ? options.overrideParentSession : header.parentSession;
-  return parent !== void 0 && (next.parentSession = parent), header.origin !== void 0 && (next.origin = header.origin), header.agentPreset !== void 0 && (next.agentPreset = header.agentPreset), next;
-}
-function rewriteTurnNumberInData(event, newTurn) {
-  return !isRecord6(event.data) || typeof event.data.turn != "number" ? event.data : { ...event.data, turn: newTurn };
-}
-function sliceSessionLog(parsed, options = {}) {
-  let segmented = segmentSessionEvents(parsed.events), totalTurnCount = segmented.turns.length, originalTitle = extractLatestTitle(parsed.events), normalizedCustomTitle = options.customTitle !== void 0 && options.customTitle !== null ? normalizeTitle2(options.customTitle, options.maxTitleBytes ?? DEFAULT_MAX_TITLE_BYTES2) : null, titleModified = normalizedCustomTitle !== null && normalizedCustomTitle !== originalTitle, selectedSet = options.selectedTurns !== void 0 ? new Set(
-    options.selectedTurns.filter((n) => Number.isInteger(n) && n >= 1 && n <= totalTurnCount)
-  ) : null, isFullTurnSet = selectedSet === null || totalTurnCount > 0 && selectedSet.size === totalTurnCount || totalTurnCount === 0;
-  if (!(!isFullTurnSet || options.stripSeedMarkers === !0 || options.overrideIsSeeded === !1)) {
-    let header2 = applyHeaderOverrides(parsed.header, options), outEvents = parsed.events.map((e) => structuredClone(e));
-    if (titleModified && normalizedCustomTitle !== null) {
-      let lastTime = outEvents.at(-1)?.time ?? header2.createdAt;
-      outEvents.push({
-        type: "session/title",
-        seq: outEvents.length,
-        time: Math.max(Date.now(), lastTime),
-        data: {
-          title: normalizedCustomTitle,
-          messageSeqs: [],
-          source: { kind: "user" }
-        }
-      });
-    }
-    return {
-      header: header2,
-      events: outEvents,
-      effectiveTitle: normalizedCustomTitle ?? originalTitle,
-      selectedTurnCount: totalTurnCount,
-      totalTurnCount,
-      sliced: !1,
-      titleModified
-    };
-  }
-  let selectedTurns = selectedSet === null ? [...segmented.turns] : segmented.turns.filter((t) => selectedSet.has(t.index)), header = applyHeaderOverrides(parsed.header, {
-    ...options,
-    // Sliced logs never inherit a parent fork cut; make them clean unseeded logs.
-    overrideIsSeeded: options.overrideIsSeeded ?? (isFullTurnSet ? parsed.header.isSeeded : !1)
-  }), renumberTurns = options.renumberTurns !== !1 && !isFullTurnSet, firstSelectedStartIdx = selectedTurns.length > 0 ? selectedTurns[0].startEventIndex : segmented.preambleEndIndex, latestPreambleState = /* @__PURE__ */ new Map(), latestSystemBefore, latestRequestHeaderBefore, latestRequestContextBefore, allRequestHeadersByOldSeq = /* @__PURE__ */ new Map();
-  for (let ev of parsed.events)
-    ev.type === "request/header" && allRequestHeadersByOldSeq.set(ev.seq, ev);
-  let selectedOldSeqs = /* @__PURE__ */ new Set();
-  for (let turn of selectedTurns)
-    for (let i = turn.startEventIndex; i < turn.endEventIndex; i++) {
-      let ev = parsed.events[i];
-      ev && selectedOldSeqs.add(ev.seq);
-    }
-  let requiredHoistedHeaderSeqs = /* @__PURE__ */ new Set();
-  for (let turn of selectedTurns)
-    for (let i = turn.startEventIndex; i < turn.endEventIndex; i++) {
-      let ev = parsed.events[i];
-      if (ev?.type === "developer/message" && isRecord6(ev.data) && typeof ev.data.headerSeq == "number") {
-        let refSeq = ev.data.headerSeq;
-        !selectedOldSeqs.has(refSeq) && allRequestHeadersByOldSeq.has(refSeq) && requiredHoistedHeaderSeqs.add(refSeq);
-      }
-    }
-  let preambleCandidates = [];
-  if (selectedTurns.length > 0 && selectedTurns[0].index === 1)
-    for (let i = 0; i < segmented.preambleEndIndex; i++) {
-      let ev = parsed.events[i];
-      ev && (ev.type === "session/end-seed" && (options.stripSeedMarkers || header.isSeeded === !1) || preambleCandidates.push({ event: ev, fromHoistedPreamble: !0 }));
-    }
-  else {
-    for (let i = 0; i < firstSelectedStartIdx; i++) {
-      let ev = parsed.events[i];
-      ev && (PREAMBLE_STATE_TYPES.has(ev.type) ? latestPreambleState.set(ev.type, ev) : ev.type === "system/message" ? latestSystemBefore = ev : ev.type === "request/header" ? latestRequestHeaderBefore = ev : ev.type === "request/context" && (latestRequestContextBefore = ev));
-    }
-    let carried = [...latestPreambleState.values()];
-    latestSystemBefore && carried.push(latestSystemBefore);
-    for (let reqSeq of requiredHoistedHeaderSeqs) {
-      let hdrEv = allRequestHeadersByOldSeq.get(reqSeq);
-      hdrEv && carried.push(hdrEv);
-    }
-    latestRequestHeaderBefore && !requiredHoistedHeaderSeqs.has(latestRequestHeaderBefore.seq) && ((selectedTurns.length > 0 ? parsed.events.slice(selectedTurns[0].startEventIndex, selectedTurns[0].endEventIndex) : []).some((e) => e.type === "request/header") || carried.push(latestRequestHeaderBefore)), latestRequestContextBefore && ((selectedTurns.length > 0 ? parsed.events.slice(selectedTurns[0].startEventIndex, selectedTurns[0].endEventIndex) : []).some((e) => e.type === "request/context") || carried.push(latestRequestContextBefore)), carried.sort((a, b) => a.seq - b.seq);
-    for (let ev of carried)
-      preambleCandidates.push({ event: ev, fromHoistedPreamble: !0 });
-  }
-  let alreadyIncludedHeaderSeqs = new Set(
-    preambleCandidates.filter((c) => c.event.type === "request/header").map((c) => c.event.seq)
-  );
-  for (let reqSeq of [...requiredHoistedHeaderSeqs].sort((a, b) => a - b)) {
-    if (alreadyIncludedHeaderSeqs.has(reqSeq)) continue;
-    let hdrEv = allRequestHeadersByOldSeq.get(reqSeq);
-    hdrEv && (preambleCandidates.push({ event: hdrEv, fromHoistedPreamble: !0 }), alreadyIncludedHeaderSeqs.add(reqSeq));
-  }
-  let candidates = [...preambleCandidates];
-  for (let idx = 0; idx < selectedTurns.length; idx++) {
-    let turn = selectedTurns[idx], assignedTurn = renumberTurns ? idx + 1 : turn.turnNumber;
-    for (let i = turn.startEventIndex; i < turn.endEventIndex; i++) {
-      let ev = parsed.events[i];
-      ev && (ev.type === "session/end-seed" && (options.stripSeedMarkers || header.isSeeded === !1 || !isFullTurnSet) || candidates.push({ event: ev, newTurn: assignedTurn }));
-    }
-  }
-  let output = [], oldSeqToNewSeq = /* @__PURE__ */ new Map(), activeSurface = [], emittedTitle = !1;
-  for (let item of candidates) {
-    let src = item.event, nextSeq = output.length, clonedData = structuredClone(
-      item.newTurn !== void 0 ? rewriteTurnNumberInData(src, item.newTurn) : src.data
-    );
-    if (src.type === "developer/message" && isRecord6(clonedData) && typeof clonedData.headerSeq == "number") {
-      let mappedHeaderSeq = oldSeqToNewSeq.get(clonedData.headerSeq);
-      if (mappedHeaderSeq !== void 0)
-        clonedData.headerSeq = mappedHeaderSeq;
-      else {
-        let msg = clonedData.message;
-        if (isRecord6(msg) && Array.isArray(msg.content) && msg.content.some((b) => isRecord6(b) && b.type === "tool-addition")) continue;
-        delete clonedData.headerSeq;
-      }
-    }
-    if (src.type === "image/offload") {
-      if (!isRecord6(clonedData) || !Array.isArray(clonedData.targets)) continue;
-      let activeByNewSeq = new Map(activeSurface.map((n) => [n.newSeq, n])), remappedTargets = [], seenSeq = /* @__PURE__ */ new Set();
-      for (let rawTarget of clonedData.targets) {
-        if (!isRecord6(rawTarget) || typeof rawTarget.seq != "number" || !Array.isArray(rawTarget.imageIndexes)) continue;
-        let mappedSeq = oldSeqToNewSeq.get(rawTarget.seq);
-        if (mappedSeq === void 0 || seenSeq.has(mappedSeq)) continue;
-        let node = activeByNewSeq.get(mappedSeq);
-        !node || node.type !== "user/message" && node.type !== "tool/result" || rawTarget.imageIndexes.length !== 0 && (seenSeq.add(mappedSeq), remappedTargets.push({ seq: mappedSeq, imageIndexes: rawTarget.imageIndexes }));
-      }
-      if (remappedTargets.length === 0) continue;
-      clonedData.targets = remappedTargets;
-    }
-    if ((src.type === "session/title" || src.type === "session/title-llm-request") && isRecord6(clonedData) && (Array.isArray(clonedData.messageSeqs) && (clonedData.messageSeqs = clonedData.messageSeqs.map((s) => typeof s == "number" ? oldSeqToNewSeq.get(s) : void 0).filter((s) => s !== void 0)), src.type === "session/title")) {
-      if (normalizedCustomTitle !== null) continue;
-      emittedTitle = !0;
-    }
-    if (item.fromHoistedPreamble && src.type === "system/message") {
-      isRecord6(clonedData) && typeof clonedData.turn == "number" && (clonedData.turn = 1, typeof clonedData.step == "number" && (clonedData.step = 1));
-      let emitted2 = {
-        type: "system/message",
-        seq: nextSeq,
-        time: src.time,
-        data: clonedData,
-        surfaceOp: "append"
-      };
-      output.push(emitted2), oldSeqToNewSeq.set(src.seq, nextSeq), activeSurface.push({ newSeq: nextSeq, oldSeq: src.seq, type: "system/message" });
-      continue;
-    }
-    if (SURFACE_EVENT_TYPES.has(src.type)) {
-      let op = src.surfaceOp ?? "append";
-      if (op === "append") {
-        let emitted2 = {
-          type: src.type,
-          seq: nextSeq,
-          time: src.time,
-          data: clonedData,
-          surfaceOp: "append",
-          ...src.ignorable === !0 ? { ignorable: !0 } : {}
-        };
-        output.push(emitted2), oldSeqToNewSeq.set(src.seq, nextSeq), activeSurface.push({ newSeq: nextSeq, oldSeq: src.seq, type: src.type });
-        continue;
-      }
-      let oldSources = new Set(src.sourceEventSeqs ?? []), matchingIndices = [];
-      for (let idx = 0; idx < activeSurface.length; idx++) {
-        let node = activeSurface[idx];
-        (node.oldSeq >= op.startSeq && node.oldSeq <= op.endSeq || oldSources.has(node.oldSeq)) && matchingIndices.push(idx);
-      }
-      if (src.type === "tool/result") {
-        if (matchingIndices.length !== 1) continue;
-        let targetIdx = matchingIndices[0], targetNode = activeSurface[targetIdx];
-        if (targetNode.type !== "tool/result") continue;
-        let emitted2 = {
-          type: "tool/result",
-          seq: nextSeq,
-          time: src.time,
-          data: clonedData,
-          surfaceOp: { op: "replace", startSeq: targetNode.newSeq, endSeq: targetNode.newSeq },
-          sourceEventSeqs: [targetNode.newSeq]
-        };
-        output.push(emitted2), oldSeqToNewSeq.set(src.seq, nextSeq), activeSurface.splice(targetIdx, 1, { newSeq: nextSeq, oldSeq: src.seq, type: "tool/result" });
-        continue;
-      }
-      if (src.type === "system/message") {
-        let head = activeSurface[0];
-        if (head && head.type === "system/message") {
-          let emitted2 = {
-            type: "system/message",
-            seq: nextSeq,
-            time: src.time,
-            data: clonedData,
-            surfaceOp: { op: "replace", startSeq: head.newSeq, endSeq: head.newSeq },
-            sourceEventSeqs: [head.newSeq]
-          };
-          output.push(emitted2), oldSeqToNewSeq.set(src.seq, nextSeq), activeSurface.splice(0, 1, { newSeq: nextSeq, oldSeq: src.seq, type: "system/message" });
-        } else {
-          let emitted2 = {
-            type: "system/message",
-            seq: nextSeq,
-            time: src.time,
-            data: clonedData,
-            surfaceOp: "append"
-          };
-          output.push(emitted2), oldSeqToNewSeq.set(src.seq, nextSeq), activeSurface.push({ newSeq: nextSeq, oldSeq: src.seq, type: "system/message" });
-        }
-        continue;
-      }
-      let minAllowedIdx = activeSurface[0]?.type === "system/message" ? 1 : 0, safeIndices = matchingIndices.filter((i) => i >= minAllowedIdx);
-      if (safeIndices.length > 0) {
-        let firstIdx = safeIndices[0], lastIdx = safeIndices[safeIndices.length - 1], shadowed = activeSurface.slice(firstIdx, lastIdx + 1), startNode = shadowed[0], endNode = shadowed[shadowed.length - 1], emitted2 = {
-          type: src.type,
-          seq: nextSeq,
-          time: src.time,
-          data: clonedData,
-          surfaceOp: { op: "replace", startSeq: startNode.newSeq, endSeq: endNode.newSeq },
-          sourceEventSeqs: shadowed.map((n) => n.newSeq)
-        };
-        output.push(emitted2), oldSeqToNewSeq.set(src.seq, nextSeq), activeSurface.splice(firstIdx, shadowed.length, { newSeq: nextSeq, oldSeq: src.seq, type: src.type });
-      } else {
-        let emitted2 = {
-          type: src.type,
-          seq: nextSeq,
-          time: src.time,
-          data: clonedData,
-          surfaceOp: "append"
-        };
-        output.push(emitted2), oldSeqToNewSeq.set(src.seq, nextSeq), activeSurface.push({ newSeq: nextSeq, oldSeq: src.seq, type: src.type });
-      }
-      continue;
-    }
-    let emitted = {
-      type: src.type,
-      seq: nextSeq,
-      time: src.time,
-      data: clonedData,
-      ...src.ignorable === !0 ? { ignorable: !0 } : {}
-    };
-    output.push(emitted), oldSeqToNewSeq.set(src.seq, nextSeq);
-  }
-  let finalTitle = normalizedCustomTitle ?? originalTitle;
-  if (normalizedCustomTitle !== null) {
-    let lastTime = output.at(-1)?.time ?? header.createdAt;
-    output.push({
-      type: "session/title",
-      seq: output.length,
-      time: Math.max(Date.now(), lastTime),
-      data: {
-        title: normalizedCustomTitle,
-        messageSeqs: [],
-        source: { kind: "user" }
-      }
-    });
-  } else if (!emittedTitle && originalTitle !== null) {
-    let lastTime = output.at(-1)?.time ?? header.createdAt;
-    output.push({
-      type: "session/title",
-      seq: output.length,
-      time: lastTime,
-      data: {
-        title: originalTitle,
-        messageSeqs: [],
-        source: { kind: "fallback" }
-      }
-    });
-  }
-  return {
-    header,
-    events: output,
-    effectiveTitle: finalTitle,
-    selectedTurnCount: selectedTurns.length,
-    totalTurnCount,
-    sliced: !isFullTurnSet,
-    titleModified
-  };
-}
-
-// packages/modules/share/src/host/exporter.ts
-var MISSING_ATTACHMENTS_FILENAME = "attachments-missing.txt", UNREADABLE_ATTACHMENT_CODES = /* @__PURE__ */ new Set(["ATTACHMENT_NOT_FOUND", "INVALID_ATTACHMENT_REF"]), PUSH_CHUNK_CODE_UNITS = 65536, PUSH_CHUNK_BYTES = 65536, RESPONSE_HIGH_WATER_MARK_BYTES = 65536;
-function isNotFoundError(error) {
-  if (!(error instanceof Error)) return !1;
-  if (error.name === "SessionPersistenceNotFoundError") return !0;
-  let code = error.code;
-  return code === "SESSION_PERSISTENCE_NOT_FOUND" || code === "SESSION_QUERY_SESSION_NOT_FOUND" || code === "ENOENT";
-}
-function isUnreadableAttachmentError(error) {
-  if (!(error instanceof Error)) return !1;
-  let code = error.code;
-  return typeof code == "string" && UNREADABLE_ATTACHMENT_CODES.has(code);
-}
-async function flushLiveSession(sessions, sessionId, signal) {
-  signal?.throwIfAborted();
-  let live = sessions?.get?.(sessionId);
-  !live || typeof live.flush != "function" || await live.flush(signal);
-}
-async function readStoredSessionLog(persistence, sessionId, signal) {
-  let options = signal ? { signal } : void 0, handle;
-  try {
-    handle = await persistence.open(sessionId, "read", options);
-  } catch (error) {
-    if (isNotFoundError(error)) return;
-    throw error;
-  }
-  try {
-    let { events: events3 } = await handle.read(0, void 0, options);
-    return { header: handle.header, events: events3 };
-  } finally {
-    await handle.close();
-  }
-}
-function flattenLineageIds(nodes, seen = /* @__PURE__ */ new Set(), out = []) {
-  for (let node of nodes) {
-    let id = node.session?.header?.id;
-    typeof id == "string" && id.length > 0 && !seen.has(id) && (seen.add(id), out.push(id), flattenLineageIds(node.descendants ?? [], seen, out));
-  }
-  return out;
-}
-async function inspectStoredSession(deps, sessionId, signal) {
-  if (!deps.sessionPersistence)
-    throw new Error("sessionPersistence service is unavailable");
-  await flushLiveSession(deps.sessions, sessionId, signal);
-  let parsed = await readStoredSessionLog(deps.sessionPersistence, sessionId, signal);
-  if (signal?.throwIfAborted(), !parsed) return;
-  let segmented = segmentSessionEvents(parsed.events), refs = collectEventsAttachmentRefs(parsed.events), originalTitle = extractLatestTitle(parsed.events), fallbackTitle = segmented.turns[0]?.summary.promptPreview || sessionId, subagentIds = [];
-  if (deps.sessionQuery)
-    try {
-      let lineage = await deps.sessionQuery.traceSession(sessionId, signal);
-      signal?.throwIfAborted(), subagentIds = flattenLineageIds(lineage.descendants ?? [], /* @__PURE__ */ new Set([sessionId]));
-    } catch {
-      subagentIds = [];
-    }
-  return {
-    sessionId,
-    title: originalTitle ?? fallbackTitle,
-    originalTitle,
-    createdAt: parsed.header.createdAt,
-    cwd: parsed.header.cwd ?? null,
-    totalEvents: parsed.events.length,
-    turns: segmented.turns.map((t) => t.summary),
-    imageCount: refs.images.size,
-    fileCount: refs.files.size,
-    subagentCount: subagentIds.length,
-    subagentIds
-  };
-}
-async function headOf(stream, open2) {
-  let iterator = stream[Symbol.asyncIterator](), close = async () => {
-    open2.delete(close), await iterator.return?.();
-  };
-  open2.add(close);
-  let head;
-  try {
-    head = await iterator.next();
-  } catch (error) {
-    throw await close(), error;
-  }
-  return (async function* () {
-    try {
-      for (head.done || (yield head.value); ; ) {
-        let next = await iterator.next();
-        if (next.done) return;
-        yield next.value;
-      }
-    } finally {
-      await close();
-    }
-  })();
-}
-var ResponseCapacityGate = class {
-  releasePending;
-  async wait(controller, signal) {
-    signal.throwIfAborted(), !(controller.desiredSize === null || controller.desiredSize > 0) && (await new Promise((resolve4) => {
-      let release5 = () => {
-        this.releasePending = void 0, signal.removeEventListener("abort", release5), resolve4();
-      };
-      this.releasePending = release5, signal.addEventListener("abort", release5, { once: !0 });
-    }), signal.throwIfAborted());
-  }
-  pulled() {
-    this.releasePending?.();
-  }
-}, textEncoder = new TextEncoder();
-async function pushTextChunks(deflate, content, controller, capacity2, signal) {
-  let offset = 0, finalChunk = !1;
-  do {
-    signal.throwIfAborted();
-    let end = Math.min(offset + PUSH_CHUNK_CODE_UNITS, content.length);
-    if (end < content.length && end - offset > 1) {
-      let last = content.charCodeAt(end - 1);
-      last >= 55296 && last <= 56319 && (end -= 1);
-    }
-    finalChunk = end >= content.length, deflate.push(textEncoder.encode(content.slice(offset, end)), finalChunk), offset = end, await capacity2.wait(controller, signal);
-  } while (!finalChunk);
-}
-async function pushBinaryChunks(deflate, data, controller, capacity2, signal) {
-  if (data.byteLength === 0) {
-    deflate.push(data, !0);
-    return;
-  }
-  for (let offset = 0; offset < data.byteLength; offset += PUSH_CHUNK_BYTES) {
-    signal.throwIfAborted();
-    let end = Math.min(offset + PUSH_CHUNK_BYTES, data.byteLength);
-    deflate.push(data.subarray(offset, end), end >= data.byteLength), await capacity2.wait(controller, signal);
-  }
-}
-async function pushStreamChunks(deflate, chunks, controller, capacity2, signal) {
-  let pending;
-  for await (let chunk of chunks)
-    signal.throwIfAborted(), chunk.byteLength !== 0 && (pending !== void 0 && (deflate.push(pending, !1), await capacity2.wait(controller, signal)), pending = chunk);
-  deflate.push(pending ?? new Uint8Array(0), !0), await capacity2.wait(controller, signal);
-}
-async function prepareSelectiveExport(deps, options, signal) {
-  if (!deps.sessionPersistence)
-    throw new Error("sessionPersistence service is unavailable");
-  await flushLiveSession(deps.sessions, options.sessionId, signal);
-  let stored = await readStoredSessionLog(deps.sessionPersistence, options.sessionId, signal);
-  if (signal?.throwIfAborted(), !stored) return;
-  let segmented = segmentSessionEvents(stored.events), selectedTurns;
-  if (options.turnsSpec && options.turnsSpec.trim().toLowerCase() !== "all") {
-    let parsed = parseTurnRangeSpec(options.turnsSpec, segmented.turns.length);
-    if (parsed === null || segmented.turns.length > 0 && parsed.length === 0)
-      throw new Error(`Invalid turns selection "${options.turnsSpec}"`);
-    selectedTurns = parsed;
-  }
-  let sliced = sliceSessionLog(stored, {
-    selectedTurns,
-    customTitle: options.customTitle,
-    maxTitleBytes: options.maxTitleBytes ?? DEFAULT_MAX_TITLE_BYTES2,
-    renumberTurns: !0
-  }), rootLog = { header: sliced.header, events: sliced.events }, rootText = serializeSessionJsonl(sliced.header, sliced.events);
-  return {
-    sessionId: options.sessionId,
-    rootLog,
-    rootText,
-    effectiveTitle: sliced.effectiveTitle,
-    sliced: sliced.sliced,
-    includeDescendants: options.includeDescendants
-  };
-}
-async function* selectiveZipEntries(deps, plan2, signal) {
-  let media = /* @__PURE__ */ new Map(), files = /* @__PURE__ */ new Map(), rememberAttachments = (log) => {
-    let refs = collectEventsAttachmentRefs(log.events);
-    for (let [id, ref] of refs.images) media.set(id, ref);
-    for (let [key, ref] of refs.files) files.set(key, ref);
-  };
-  if (rememberAttachments(plan2.rootLog), yield { path: SESSION_LOG_FILENAME, content: plan2.rootText }, plan2.includeDescendants && deps.sessionQuery && deps.sessionPersistence) {
-    let lineage = await deps.sessionQuery.traceSession(plan2.sessionId, signal);
-    signal?.throwIfAborted();
-    let seen = /* @__PURE__ */ new Set([plan2.sessionId]), collectSubtree = async function* (nodes, filterByRootReference) {
-      for (let node of nodes) {
-        signal?.throwIfAborted();
-        let id = node.session?.header?.id;
-        if (!id || seen.has(id) || filterByRootReference && !eventsMentionSessionId(plan2.rootLog.events, id))
-          continue;
-        seen.add(id), await flushLiveSession(deps.sessions, id, signal);
-        let childLog = await readStoredSessionLog(deps.sessionPersistence, id, signal);
-        signal?.throwIfAborted(), childLog && (rememberAttachments(childLog), yield {
-          path: `subagents/${safeSessionIdSegment(id)}/${SESSION_LOG_FILENAME}`,
-          content: serializeSessionJsonl(childLog.header, childLog.events)
-        }, yield* collectSubtree(node.descendants ?? [], !1));
-      }
-    };
-    yield* collectSubtree(lineage.descendants ?? [], plan2.sliced);
-  }
-  let missing = [], openStreams = /* @__PURE__ */ new Set();
-  try {
-    if (deps.attachments) {
-      for (let ref of media.values()) {
-        signal?.throwIfAborted();
-        try {
-          let stored = await deps.attachments.readImage(ref, signal);
-          signal?.throwIfAborted(), yield { path: mediaEntryPath(ref), data: stored.data };
-        } catch (error) {
-          if (!isUnreadableAttachmentError(error)) throw error;
-          missing.push(`${mediaEntryPath(ref)}	${error.message}`);
-        }
-      }
-      if (typeof deps.attachments.readFileStream == "function")
-        for (let ref of files.values()) {
-          signal?.throwIfAborted();
-          try {
-            let chunks = await headOf(deps.attachments.readFileStream(ref, signal), openStreams);
-            yield { path: fileEntryPath(ref), chunks };
-          } catch (error) {
-            if (!isUnreadableAttachmentError(error)) throw error;
-            missing.push(`${fileEntryPath(ref)}	${error.message}`);
-          }
-        }
-    }
-  } finally {
-    await Promise.allSettled([...openStreams].map((close) => close()));
-  }
-  missing.length > 0 && (yield { path: MISSING_ATTACHMENTS_FILENAME, content: `${missing.join(`
-`)}
-` });
-}
-function streamSelectiveZip(deps, plan2, compressionLevel, signal) {
-  let consumerAbort = new AbortController(), producerSignal = AbortSignal.any([signal, consumerAbort.signal]), zip, zipTerminated = !1, capacity2 = new ResponseCapacityGate(), terminateZip = () => {
-    zip === void 0 || zipTerminated || (zipTerminated = !0, zip.terminate());
-  };
-  return new ReadableStream(
-    {
-      start(controller) {
-        let archive = new Zip((error, data, final) => {
-          if (error) {
-            controller.error(error);
-            return;
-          }
-          data.byteLength > 0 && controller.enqueue(data), final && controller.close();
-        });
-        zip = archive, (async () => {
-          try {
-            for await (let entry2 of selectiveZipEntries(deps, plan2, producerSignal)) {
-              let deflate = new ZipDeflate(entry2.path, { level: compressionLevel });
-              archive.add(deflate), entry2.content !== void 0 ? await pushTextChunks(deflate, entry2.content, controller, capacity2, producerSignal) : entry2.data !== void 0 ? await pushBinaryChunks(deflate, entry2.data, controller, capacity2, producerSignal) : entry2.chunks !== void 0 && await pushStreamChunks(deflate, entry2.chunks, controller, capacity2, producerSignal);
-            }
-            archive.end();
-          } catch (error) {
-            terminateZip(), controller.error(error instanceof Error ? error : new Error(String(error)));
-          }
-        })();
-      },
-      pull() {
-        capacity2.pulled();
-      },
-      cancel(reason) {
-        consumerAbort.abort(reason instanceof Error ? reason : new Error("session export stream cancelled")), terminateZip();
-      }
-    },
-    {
-      highWaterMark: RESPONSE_HIGH_WATER_MARK_BYTES,
-      size: (chunk) => chunk.byteLength
-    }
-  );
-}
-function buildContentDisposition(filename) {
-  let asciiFallback = filename.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_") || "dsh-session.zip", encoded = encodeURIComponent(filename);
-  return `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encoded}`;
-}
-async function handleInspectRoute(deps, request2) {
-  let sessionId = new URL(request2.url).searchParams.get("sessionId")?.trim() ?? "";
-  if (!sessionId)
-    return new Response(JSON.stringify({ error: "missing sessionId query parameter" }), {
-      status: 400,
-      headers: { "content-type": "application/json; charset=utf-8" }
-    });
-  try {
-    let info = await inspectStoredSession(deps, sessionId, request2.signal);
-    return info ? new Response(JSON.stringify(info), {
-      status: 200,
-      headers: {
-        "content-type": "application/json; charset=utf-8",
-        "cache-control": "no-store"
-      }
-    }) : new Response(JSON.stringify({ error: "session not found" }), {
-      status: 404,
-      headers: { "content-type": "application/json; charset=utf-8" }
-    });
-  } catch (error) {
-    if (request2.signal.aborted) throw error;
-    return new Response(JSON.stringify({ error: "failed to inspect session log" }), {
-      status: 500,
-      headers: { "content-type": "application/json; charset=utf-8" }
-    });
-  }
-}
-async function handleExportRoute(deps, request2, settings, compressionLevel = DEFAULT_COMPRESSION_LEVEL) {
-  let url = new URL(request2.url), sessionId = url.searchParams.get("sessionId")?.trim() ?? "", turnsSpec = url.searchParams.get("turns"), customTitle = url.searchParams.get("title"), descendantsParam = url.searchParams.get("includeDescendants"), titleInFilenameParam = url.searchParams.get("titleInFilename");
-  if (!sessionId)
-    return new Response("missing sessionId query parameter", { status: 400 });
-  if (descendantsParam !== null && descendantsParam !== "true" && descendantsParam !== "false")
-    return new Response("invalid includeDescendants query parameter", { status: 400 });
-  if (!deps.sessionPersistence)
-    return new Response("session export unavailable: missing sessionPersistence service", { status: 500 });
-  let includeDescendants = descendantsParam !== null ? descendantsParam === "true" : settings.defaultIncludeDescendants, titleInFilename = titleInFilenameParam !== null ? titleInFilenameParam === "true" : settings.titleInFilename, plan2;
-  try {
-    plan2 = await prepareSelectiveExport(
-      deps,
-      { sessionId, turnsSpec, customTitle, includeDescendants },
-      request2.signal
-    );
-  } catch (error) {
-    if (request2.signal.aborted) throw error;
-    let message = error instanceof Error ? error.message : "export preparation failed", status = message.startsWith("Invalid turns selection") ? 400 : 500;
-    return new Response(message, { status });
-  }
-  if (!plan2)
-    return new Response("session not found", { status: 404 });
-  let filename = buildExportZipFilename(sessionId, {
-    title: plan2.effectiveTitle,
-    titleInFilename
-  }), headers = {
-    "content-type": "application/zip",
-    "content-disposition": buildContentDisposition(filename),
-    "cache-control": "no-store",
-    "x-content-type-options": "nosniff"
-  };
-  if (request2.method === "HEAD")
-    return new Response(null, { status: 200, headers });
-  let stream = streamSelectiveZip(deps, plan2, compressionLevel, request2.signal);
-  return new Response(stream, { status: 200, headers });
-}
-
-// packages/modules/share/src/host/importer.ts
-import { randomUUID as randomUUID9 } from "node:crypto";
-import { stat as stat3 } from "node:fs/promises";
-import { Session as Session2, SessionId as SessionId3, SessionLogOffset as SessionLogOffset2 } from "@deepseek-ai/dsh-session";
-
-// packages/modules/share/src/core/archive.ts
-var ShareArchiveError = class extends Error {
-  constructor(reason, message) {
-    super(message);
-    this.reason = reason;
-    this.name = "ShareArchiveError";
-  }
-}, decoder = new TextDecoder("utf-8", { fatal: !1 }), encoder2 = new TextEncoder();
-function isZipBytes(bytes2) {
-  return bytes2.byteLength >= 4 && bytes2[0] === 80 && bytes2[1] === 75 && (bytes2[2] === 3 && bytes2[3] === 4 || bytes2[2] === 5 && bytes2[3] === 6);
-}
-function normalizeEntryPath(rawPath) {
-  return rawPath.replaceAll("\\", "/").replace(/^\.\//, "");
-}
-var ROOT_LOG_RE = /^session(?:\.v(\d+))?\.jsonl$/i, SUBAGENT_LOG_RE = /^subagents\/([^/]+)\/session(?:\.v(\d+))?\.jsonl$/i;
-function findRootLogKey(entries) {
-  let keys = Object.keys(entries), direct = keys.filter((k) => ROOT_LOG_RE.test(normalizeEntryPath(k)));
-  if (direct.length > 0)
-    return direct.find((k) => normalizeEntryPath(k).toLowerCase() === "session.v4.jsonl") ?? direct[0];
-  let wrapped = keys.filter((k) => {
-    let parts = normalizeEntryPath(k).split("/");
-    return parts.length === 2 && ROOT_LOG_RE.test(parts[1] ?? "");
-  });
-  if (wrapped.length === 1) return wrapped[0];
-}
-function stripWrapperPrefix(entryPath, wrapperPrefix) {
-  let norm = normalizeEntryPath(entryPath);
-  return wrapperPrefix && norm.startsWith(wrapperPrefix) ? norm.slice(wrapperPrefix.length) : norm;
-}
-function parseJsonlBytes(bytes2, label) {
-  try {
-    let log = parseSessionJsonl(decoder.decode(bytes2));
-    if (log.header.version !== 4)
-      throw new ShareArchiveError(
-        "unsupported-version",
-        `${label} uses session format v${log.header.version}; only DSH v4 session logs are supported.`
-      );
-    return log;
-  } catch (error) {
-    throw error instanceof ShareArchiveError ? error : error instanceof SessionLogParseError ? new ShareArchiveError("invalid-session", `${label}: ${error.message}`) : new ShareArchiveError("invalid-session", `${label}: ${error instanceof Error ? error.message : String(error)}`);
-  }
-}
-function unpackShareArchive(bytes2, options) {
-  let maxEntryBytes = options?.maxEntryBytes ?? DEFAULT_MAX_ENTRY_BYTES;
-  if (bytes2.byteLength === 0)
-    throw new ShareArchiveError("invalid-archive", "The uploaded file is empty.");
-  if (!isZipBytes(bytes2)) {
-    if (bytes2.byteLength > maxEntryBytes)
-      throw new ShareArchiveError("too-large", `The session log exceeds the ${maxEntryBytes}-byte entry limit.`);
-    return {
-      format: "jsonl",
-      root: parseJsonlBytes(bytes2, "session.v4.jsonl"),
-      subagents: [],
-      media: [],
-      files: [],
-      missingAttachments: []
-    };
-  }
-  let unzipped;
-  try {
-    unzipped = unzipSync(bytes2, {
-      filter(file) {
-        if (file.originalSize > maxEntryBytes)
-          throw new ShareArchiveError(
-            "too-large",
-            `Archive entry "${file.name}" (${file.originalSize} bytes) exceeds the ${maxEntryBytes}-byte limit.`
-          );
-        return !file.name.endsWith("/");
-      }
-    });
-  } catch (error) {
-    throw error instanceof ShareArchiveError ? error : new ShareArchiveError(
-      "invalid-archive",
-      `Unable to read ZIP archive: ${error instanceof Error ? error.message : String(error)}`
-    );
-  }
-  let rootKey = findRootLogKey(unzipped);
-  if (!rootKey)
-    throw new ShareArchiveError(
-      "invalid-archive",
-      "No DSH session log (session.v4.jsonl) was found inside the ZIP archive."
-    );
-  let normalizedRoot = normalizeEntryPath(rootKey), slashIdx = normalizedRoot.lastIndexOf("/"), wrapperPrefix = slashIdx >= 0 ? normalizedRoot.slice(0, slashIdx + 1) : "", root = parseJsonlBytes(unzipped[rootKey], normalizedRoot), subagents = [], media = [], files = [], missingAttachments = [];
-  for (let [rawKey, entryData] of Object.entries(unzipped)) {
-    if (rawKey === rootKey) continue;
-    let rel = stripWrapperPrefix(rawKey, wrapperPrefix);
-    if (!rel || rel.startsWith("__MACOSX/")) continue;
-    if (rel === "attachments-missing.txt") {
-      let text = decoder.decode(entryData);
-      for (let line of text.split(/\r?\n/)) {
-        let trimmed = line.trim();
-        trimmed && missingAttachments.push(trimmed);
-      }
-      continue;
-    }
-    let subMatch = SUBAGENT_LOG_RE.exec(rel);
-    if (subMatch) {
-      let segment = subMatch[1], log = parseJsonlBytes(entryData, rel);
-      subagents.push({ path: rel, segment, log });
-      continue;
-    }
-    let parsedMedia = parseMediaEntryPath(rel);
-    if (parsedMedia) {
-      media.push({ path: rel, parsed: parsedMedia, data: entryData });
-      continue;
-    }
-    let parsedFile = parseFileEntryPath(rel);
-    parsedFile && files.push({ path: rel, parsed: parsedFile, data: entryData });
-  }
-  return {
-    format: "zip",
-    root,
-    subagents,
-    media,
-    files,
-    missingAttachments
-  };
-}
-
-// packages/modules/share/src/host/importer.ts
-var ShareImportError = class extends Error {
-  constructor(reason, message, options) {
-    super(message, options);
-    this.reason = reason;
-    this.name = "ShareImportError";
-  }
-};
-async function isExistingDirectory(dirPath) {
-  try {
-    return (await stat3(dirPath)).isDirectory();
-  } catch {
-    return !1;
-  }
-}
-function defaultCreateSessionId() {
-  return `session-${randomUUID9()}`;
-}
-function orderSubagentsTopologically(rootOldId, subagents) {
-  let byId = /* @__PURE__ */ new Map();
-  for (let sub of subagents)
-    byId.set(sub.log.header.id, sub);
-  let ordered = [], visited = /* @__PURE__ */ new Set([rootOldId]), visit2 = (sub, stack) => {
-    let id = sub.log.header.id;
-    if (visited.has(id) || stack.has(id)) return;
-    stack.add(id);
-    let parentId = sub.log.header.parentSession;
-    parentId && parentId !== rootOldId && byId.has(parentId) && !visited.has(parentId) && visit2(byId.get(parentId), stack), stack.delete(id), visited.add(id), ordered.push(sub);
-  };
-  for (let sub of subagents)
-    visit2(sub, /* @__PURE__ */ new Set());
-  return ordered;
-}
-function filterReferencedSubagents(rootEvents, subagents) {
-  if (subagents.length === 0) return [];
-  let keptIds = /* @__PURE__ */ new Set(), byId = new Map(subagents.map((s) => [s.log.header.id, s]));
-  for (let sub of subagents) {
-    let id = sub.log.header.id;
-    eventsMentionSessionId(rootEvents, id) && keptIds.add(id);
-  }
-  let grew = !0;
-  for (; grew; ) {
-    grew = !1;
-    for (let sub of subagents) {
-      let id = sub.log.header.id;
-      if (!keptIds.has(id)) {
-        if (sub.log.header.parentSession && keptIds.has(sub.log.header.parentSession)) {
-          keptIds.add(id), grew = !0;
-          continue;
-        }
-        for (let keptId of keptIds) {
-          let parent = byId.get(keptId);
-          if (parent && eventsMentionSessionId(parent.log.events, id)) {
-            keptIds.add(id), grew = !0;
-            break;
-          }
-        }
-      }
-    }
-  }
-  return subagents.filter((s) => keptIds.has(s.log.header.id));
-}
-function validateWithDshSession(id, events3, header, messageProjections) {
-  let brandedId = SessionId3(id), dshHeader = {
-    version: SESSION_FORMAT_VERSION2,
-    id: brandedId,
-    createdAt: header.createdAt,
-    ...header.cwd !== void 0 ? { cwd: header.cwd } : {},
-    ...header.parentSession !== void 0 ? { parentSession: SessionId3(header.parentSession) } : {},
-    isSeeded: !1,
-    ...header.origin !== void 0 ? { origin: header.origin } : {},
-    delegationDepth: header.delegationDepth ?? 0,
-    ...header.agentPreset !== void 0 ? { agentPreset: header.agentPreset } : {}
-  };
-  Session2.create(
-    brandedId,
-    events3,
-    dshHeader,
-    void 0,
-    messageProjections
-  );
-}
-async function importSessionArchive(deps, request2, signal) {
-  let maxEntryBytes = request2.limits?.maxEntryBytes ?? DEFAULT_MAX_ENTRY_BYTES, maxTitleBytes = request2.limits?.maxTitleBytes ?? DEFAULT_MAX_TITLE_BYTES2, createId = deps.createSessionId ?? defaultCreateSessionId, warnings = [], warn = (msg) => {
-    warnings.push(msg), deps.warn?.(`dsh-share: ${msg}`);
-  }, assertWorkspace = async () => {
-    if (!deps.workspaceRegistered(request2.workspace.id) || !await isExistingDirectory(request2.workspace.path))
-      throw new ShareImportError(
-        "workspace-not-found",
-        `Workspace "${request2.workspace.id}" is unavailable or its directory no longer exists.`
-      );
-  };
-  request2.onProgress?.("reading", 0, 1), await assertWorkspace(), signal.throwIfAborted();
-  let unpacked;
-  try {
-    unpacked = unpackShareArchive(request2.bytes, { maxEntryBytes });
-  } catch (error) {
-    throw error instanceof ShareArchiveError ? new ShareImportError(error.reason, error.message, { cause: error }) : new ShareImportError("invalid-archive", error instanceof Error ? error.message : String(error), { cause: error });
-  }
-  for (let miss of unpacked.missingAttachments)
-    warn(`Archive noted missing attachment: ${miss}`);
-  let segmentedRoot = segmentSessionEvents(unpacked.root.events), selectedTurns;
-  if (request2.turnsSpec && request2.turnsSpec.trim().toLowerCase() !== "all") {
-    let parsed = parseTurnRangeSpec(request2.turnsSpec, segmentedRoot.turns.length);
-    if (parsed === null || segmentedRoot.turns.length > 0 && parsed.length === 0)
-      throw new ShareImportError("invalid-session", `Invalid turn selection "${request2.turnsSpec}".`);
-    selectedTurns = parsed;
-  }
-  let rootSliced = sliceSessionLog(unpacked.root, {
-    selectedTurns,
-    customTitle: request2.customTitle,
-    maxTitleBytes,
-    renumberTurns: !0,
-    stripSeedMarkers: !0,
-    overrideCwd: request2.workspace.path,
-    overrideIsSeeded: !1,
-    overrideParentSession: null,
-    overrideDelegationDepth: 0
-  }), candidateSubagents = rootSliced.sliced ? filterReferencedSubagents(rootSliced.events, unpacked.subagents) : [...unpacked.subagents], orderedSubagents = orderSubagentsTopologically(unpacked.root.header.id, candidateSubagents), neededImages = /* @__PURE__ */ new Set(), neededFiles = /* @__PURE__ */ new Set(), recordRefs = (events3) => {
-    let refs = collectEventsAttachmentRefs(events3);
-    for (let id of refs.images.keys()) neededImages.add(id);
-    for (let ref of refs.files.values())
-      neededFiles.add(ref.attachmentId), neededFiles.add(`${ref.attachmentId}\0${ref.name}`);
-  };
-  recordRefs(rootSliced.events);
-  for (let sub of orderedSubagents) recordRefs(sub.log.events);
-  let mediaToStore = unpacked.media.filter((m) => neededImages.has(m.parsed.attachmentId)), filesToStore = unpacked.files.filter(
-    (f) => neededFiles.has(`${f.parsed.attachmentId}\0${f.parsed.name}`) || neededFiles.has(f.parsed.attachmentId)
-  ), totalAttachments = mediaToStore.length + filesToStore.length, storedAttachmentProgress = 0, importedImages = 0, importedFiles = 0, imageRefMap = /* @__PURE__ */ new Map(), fileRefMap = /* @__PURE__ */ new Map();
-  if (totalAttachments > 0)
-    if (request2.onProgress?.("attachments", 0, totalAttachments), !deps.attachments)
-      warn("Attachment service is unavailable; imported messages will keep original attachment references.");
-    else {
-      for (let entry2 of mediaToStore) {
-        signal.throwIfAborted();
-        try {
-          let saved = await deps.attachments.saveImage({
-            data: entry2.data,
-            mediaType: entry2.parsed.mediaType
-          });
-          imageRefMap.set(entry2.parsed.attachmentId, saved), importedImages += 1;
-        } catch (error) {
-          signal.throwIfAborted(), warn(`Image ${entry2.path} could not be stored: ${error instanceof Error ? error.message : String(error)}`);
-        }
-        storedAttachmentProgress += 1, request2.onProgress?.("attachments", storedAttachmentProgress, totalAttachments);
-      }
-      for (let entry2 of filesToStore) {
-        if (signal.throwIfAborted(), typeof deps.attachments.saveFile != "function") {
-          warn(`File ${entry2.parsed.name} skipped: mounted attachment store does not support saveFile.`), storedAttachmentProgress += 1, request2.onProgress?.("attachments", storedAttachmentProgress, totalAttachments);
-          continue;
-        }
-        try {
-          let saved = await deps.attachments.saveFile({
-            data: entry2.data,
-            name: entry2.parsed.name
-          });
-          fileRefMap.set(`${entry2.parsed.attachmentId}\0${entry2.parsed.name}`, saved), fileRefMap.set(entry2.parsed.attachmentId, saved), importedFiles += 1;
-        } catch (error) {
-          signal.throwIfAborted(), warn(`File ${entry2.path} could not be stored: ${error instanceof Error ? error.message : String(error)}`);
-        }
-        storedAttachmentProgress += 1, request2.onProgress?.("attachments", storedAttachmentProgress, totalAttachments);
-      }
-    }
-  let newRootId = createId(), sessionIdMap = /* @__PURE__ */ new Map([[unpacked.root.header.id, newRootId]]);
-  for (let sub of orderedSubagents)
-    sessionIdMap.set(sub.log.header.id, createId());
-  let subagentIdMap = /* @__PURE__ */ new Map();
-  for (let sub of orderedSubagents) {
-    let mapped = sessionIdMap.get(sub.log.header.id);
-    mapped && subagentIdMap.set(sub.log.header.id, mapped);
-  }
-  let prepareForPersistence = (rawHeader, rawEvents, targetId, parentId, delegationDepth) => {
-    let withAttachments = rewriteEventsAttachmentRefs(rawEvents, imageRefMap, fileRefMap), withSubagentIds = subagentIdMap.size > 0 ? withAttachments.map((ev) => ({ ...ev, data: remapSessionIdsInValue(ev.data, subagentIdMap) })) : withAttachments;
-    return { header: {
-      version: SESSION_FORMAT_VERSION2,
-      id: SessionId3(targetId),
-      createdAt: rawHeader.createdAt,
-      cwd: request2.workspace.path,
-      ...parentId !== void 0 ? { parentSession: SessionId3(parentId) } : {},
-      isSeeded: !1,
-      ...rawHeader.origin !== void 0 ? { origin: rawHeader.origin } : {},
-      delegationDepth,
-      ...rawHeader.agentPreset !== void 0 ? { agentPreset: rawHeader.agentPreset } : {}
-    }, events: withSubagentIds };
-  }, preparedRoot = prepareForPersistence(
-    rootSliced.header,
-    rootSliced.events,
-    newRootId,
-    void 0,
-    0
-  ), preparedSubagents = [];
-  for (let sub of orderedSubagents) {
-    let subNewId = sessionIdMap.get(sub.log.header.id), rawParent = sub.log.header.parentSession, mappedParent = rawParent ? sessionIdMap.get(rawParent) ?? newRootId : newRootId, cleanedSub = sliceSessionLog(sub.log, {
-      stripSeedMarkers: !0,
-      overrideIsSeeded: !1,
-      overrideCwd: request2.workspace.path,
-      overrideId: subNewId,
-      overrideParentSession: mappedParent,
-      overrideDelegationDepth: Math.max(1, sub.log.header.delegationDepth ?? 1)
-    });
-    preparedSubagents.push(
-      prepareForPersistence(
-        cleanedSub.header,
-        cleanedSub.events,
-        subNewId,
-        mappedParent,
-        Math.max(1, sub.log.header.delegationDepth ?? 1)
-      )
-    );
-  }
-  try {
-    validateWithDshSession(preparedRoot.header.id, preparedRoot.events, preparedRoot.header, deps.messageProjections);
-  } catch (error) {
-    throw new ShareImportError(
-      "invalid-session",
-      `Session log failed DSH validation: ${error instanceof Error ? error.message : String(error)}`,
-      { cause: error }
-    );
-  }
-  let validSubagents = [];
-  for (let sub of preparedSubagents)
-    try {
-      validateWithDshSession(sub.header.id, sub.events, sub.header, deps.messageProjections), validSubagents.push(sub);
-    } catch (error) {
-      warn(`Skipped invalid subagent "${sub.header.id}": ${error instanceof Error ? error.message : String(error)}`);
-    }
-  let totalWrites = 1 + validSubagents.length, written = 0;
-  request2.onProgress?.("writing", 0, totalWrites);
-  let writeOne = async (log) => {
-    await assertWorkspace(), signal.throwIfAborted();
-    let handle = await deps.persistence.create(log.header, { signal });
-    try {
-      log.events.length > 0 && await handle.append(log.events), await handle.flush();
-    } finally {
-      await handle.close();
-    }
-    try {
-      deps.projectionCache?.coldSnapshot(log.header, SessionLogOffset2(0), log.events);
-    } catch (error) {
-      warn(`Projection cache warmup skipped for ${log.header.id}: ${error instanceof Error ? error.message : String(error)}`);
-    }
-    written += 1, request2.onProgress?.("writing", written, totalWrites);
-  };
-  await writeOne(preparedRoot);
-  for (let sub of validSubagents)
-    await writeOne(sub);
-  request2.onProgress?.("attaching", 0, 1);
-  try {
-    await request2.workspace.attachSession(newRootId);
-  } catch (error) {
-    throw new ShareImportError(
-      "unknown",
-      `Stored session ${newRootId} but failed to attach it to workspace: ${error instanceof Error ? error.message : String(error)}`,
-      { cause: error }
-    );
-  }
-  return request2.onProgress?.("attaching", 1, 1), {
-    sessionId: newRootId,
-    title: extractLatestTitle(preparedRoot.events),
-    workspaceId: request2.workspace.id,
-    workspacePath: request2.workspace.path,
-    turnCount: rootSliced.selectedTurnCount,
-    eventCount: preparedRoot.events.length,
-    subagentCount: validSubagents.length,
-    importedImages,
-    importedFiles,
-    warnings
-  };
-}
-var NDJSON_HEADERS = {
-  "content-type": "application/x-ndjson; charset=utf-8",
-  "cache-control": "no-store, no-transform",
-  "x-content-type-options": "nosniff"
-}, lineEncoder = new TextEncoder();
-function encodeNdjsonLine(line) {
-  return lineEncoder.encode(`${JSON.stringify(line)}
-`);
-}
-function outcomeResponse(outcome) {
-  return new Response(`${JSON.stringify({ type: "outcome", outcome })}
-`, {
-    status: 200,
-    headers: NDJSON_HEADERS
-  });
-}
-async function readBoundedBody(request2, maxBytes, signal) {
-  let lengthHeader = request2.headers.get("content-length");
-  if (lengthHeader !== null) {
-    let declared = Number(lengthHeader);
-    if (Number.isFinite(declared) && declared > maxBytes) {
-      await request2.body?.cancel();
-      return;
-    }
-  }
-  let body = request2.body;
-  if (!body) return new Uint8Array(0);
-  let reader = body.getReader(), chunks = [], total = 0;
-  try {
-    for (; ; ) {
-      signal.throwIfAborted();
-      let { done, value } = await reader.read();
-      if (done) break;
-      if (!(!value || value.byteLength === 0)) {
-        if (total += value.byteLength, total > maxBytes) {
-          await reader.cancel();
-          return;
-        }
-        chunks.push(value);
-      }
-    }
-  } finally {
-    reader.releaseLock();
-  }
-  let merged2 = new Uint8Array(total), offset = 0;
-  for (let chunk of chunks)
-    merged2.set(chunk, offset), offset += chunk.byteLength;
-  return merged2;
-}
-function createImportUploadRoute(options) {
-  let maxUploadBytes = options.maxUploadBytes ?? DEFAULT_MAX_UPLOAD_BYTES, maxEntryBytes = options.maxEntryBytes ?? DEFAULT_MAX_ENTRY_BYTES, maxTitleBytes = options.maxTitleBytes ?? DEFAULT_MAX_TITLE_BYTES2;
-  return async (request2) => {
-    if (request2.headers.get("content-type")?.split(";", 1)[0]?.trim().toLowerCase() !== "application/octet-stream")
-      return new Response("content type must be application/octet-stream", { status: 415 });
-    let url = new URL(request2.url), workspaceId = url.searchParams.get("workspaceId")?.trim() ?? "";
-    if (!workspaceId)
-      return new Response("workspaceId query parameter is required", { status: 400 });
-    let customTitle = url.searchParams.get("title"), turnsSpec = url.searchParams.get("turns"), claim = options.claim();
-    if (!claim)
-      return await request2.body?.cancel(), outcomeResponse({
-        ok: !1,
-        error: { reason: "busy", message: "Another session import is currently running." }
-      });
-    let streaming = !1;
-    try {
-      let workspace = options.resolveWorkspace(workspaceId);
-      if (!workspace)
-        return await request2.body?.cancel(), outcomeResponse({
-          ok: !1,
-          error: { reason: "workspace-not-found", message: `Workspace "${workspaceId}" was not found.` }
-        });
-      let deps = options.createDeps();
-      if (!deps)
-        return await request2.body?.cancel(), outcomeResponse({
-          ok: !1,
-          error: { reason: "service-unavailable", message: "Required DSH persistence services are unavailable." }
-        });
-      let cancel = new AbortController(), signal = AbortSignal.any([claim.signal, request2.signal, cancel.signal]), archiveBytes = await readBoundedBody(request2, maxUploadBytes, signal);
-      if (archiveBytes === void 0)
-        return outcomeResponse({
-          ok: !1,
-          error: { reason: "too-large", message: `The uploaded archive exceeds the ${maxUploadBytes}-byte limit.` }
-        });
-      streaming = !0;
-      let open2 = !0, stream = new ReadableStream({
-        start(controller) {
-          let send = (line) => {
-            open2 && controller.enqueue(encodeNdjsonLine(line));
-          }, close = () => {
-            open2 && (open2 = !1, controller.close());
-          };
-          importSessionArchive(
-            deps,
-            {
-              bytes: archiveBytes,
-              workspace,
-              customTitle,
-              turnsSpec,
-              limits: { maxUploadBytes, maxEntryBytes, maxTitleBytes },
-              onProgress: (stage, done, total) => send({ type: "progress", stage, done, total })
-            },
-            signal
-          ).then(
-            (value) => {
-              send({ type: "outcome", outcome: { ok: !0, value } }), close();
-            },
-            (error) => {
-              signal.aborted || (error instanceof ShareImportError ? send({
-                type: "outcome",
-                outcome: { ok: !1, error: { reason: error.reason, message: error.message } }
-              }) : (options.onError?.(error), send({
-                type: "outcome",
-                outcome: {
-                  ok: !1,
-                  error: {
-                    reason: "unknown",
-                    message: error instanceof Error ? error.message : String(error)
-                  }
-                }
-              }))), close();
-            }
-          ).finally(() => {
-            claim.release();
-          });
-        },
-        cancel() {
-          open2 = !1, cancel.abort();
-        }
-      });
-      return new Response(stream, { status: 200, headers: NDJSON_HEADERS });
-    } finally {
-      streaming || claim.release();
-    }
-  };
-}
-
-// packages/modules/share/src/host/rpc.ts
-import { Remote as Remote10, RemoteError as RemoteError10, TypertRemoteService as TypertRemoteService10 } from "@deepseek-ai/dsh-typert-protocol";
-var MUTATING_ENDPOINTS4 = /* @__PURE__ */ new Set(["updateSettings"]);
-function assertAuthorized7(endpoint, peer) {
-  if (!MUTATING_ENDPOINTS4.has(endpoint) || !peer) return;
-  let principalKind = peer?.principal?.kind, interactions = peer?.interactions;
-  if (principalKind !== void 0 && principalKind !== "owner")
-    throw new RemoteError10(
-      "share/unauthorized",
-      "Only the session owner may modify dsh-share settings.",
-      { endpoint }
-    );
-  if (interactions !== void 0 && interactions !== "answer")
-    throw new RemoteError10(
-      "share/unauthorized",
-      "This connection does not have permission to modify dsh-share settings.",
-      { endpoint }
-    );
-}
-var _getLimits_dec, _inspectSession_dec, _updateSettings_dec3, _getSettings_dec2, _call_dec10, _a11, _init10, ShareRpcService = class extends (_a11 = TypertRemoteService10, _call_dec10 = [Remote10], _getSettings_dec2 = [Remote10], _updateSettings_dec3 = [Remote10], _inspectSession_dec = [Remote10], _getLimits_dec = [Remote10], _a11) {
-  constructor(ctx, settingsStore, getExportDeps, limits) {
-    super(ctx, "dshShare");
-    this.settingsStore = settingsStore;
-    this.getExportDeps = getExportDeps;
-    this.limits = limits;
-    __runInitializers(_init10, 5, this);
-  }
-  async invoke(endpoint, payload = {}, signal) {
-    assertAuthorized7(endpoint, this.ctx?.invocation?.peer);
-    try {
-      switch (endpoint) {
-        case "getSettings":
-          return { settings: await this.settingsStore.load(), limits: this.limits };
-        case "updateSettings": {
-          let patch = {};
-          return typeof payload.interceptNativeDownload == "boolean" && (patch.interceptNativeDownload = payload.interceptNativeDownload), typeof payload.defaultIncludeDescendants == "boolean" && (patch.defaultIncludeDescendants = payload.defaultIncludeDescendants), typeof payload.openAfterImport == "boolean" && (patch.openAfterImport = payload.openAfterImport), typeof payload.titleInFilename == "boolean" && (patch.titleInFilename = payload.titleInFilename), { settings: await this.settingsStore.update(patch), limits: this.limits };
-        }
-        case "inspectSession": {
-          let sessionId = typeof payload.sessionId == "string" ? payload.sessionId.trim() : "";
-          if (!sessionId)
-            throw new RemoteError10("share/invalid", "Missing sessionId.", { endpoint });
-          let info = await inspectStoredSession(this.getExportDeps(), sessionId, signal);
-          if (!info)
-            throw new RemoteError10("share/not-found", `Session "${sessionId}" was not found.`, {
-              sessionId
-            });
-          return info;
-        }
-        case "getLimits":
-          return this.limits;
-        default:
-          throw new RemoteError10("share/invalid", `Unknown dshShare endpoint "${endpoint}".`, {
-            endpoint
-          });
-      }
-    } catch (error) {
-      throw error?.isDSHRemoteError ? error : new RemoteError10(
-        "share/error",
-        error instanceof Error ? error.message : String(error),
-        { endpoint },
-        { cause: error }
-      );
-    }
-  }
-  async call(endpoint, payload, signal) {
-    return this.invoke(endpoint, payload, signal);
-  }
-  async getSettings(payload, signal) {
-    return this.invoke("getSettings", payload, signal);
-  }
-  async updateSettings(payload, signal) {
-    return this.invoke("updateSettings", payload, signal);
-  }
-  async inspectSession(payload, signal) {
-    return this.invoke("inspectSession", payload, signal);
-  }
-  async getLimits(payload, signal) {
-    return this.invoke("getLimits", payload, signal);
-  }
-};
-_init10 = __decoratorStart(_a11), __decorateElement(_init10, 1, "call", _call_dec10, ShareRpcService), __decorateElement(_init10, 1, "getSettings", _getSettings_dec2, ShareRpcService), __decorateElement(_init10, 1, "updateSettings", _updateSettings_dec3, ShareRpcService), __decorateElement(_init10, 1, "inspectSession", _inspectSession_dec, ShareRpcService), __decorateElement(_init10, 1, "getLimits", _getLimits_dec, ShareRpcService), __decoratorMetadata(_init10, ShareRpcService);
-
-// packages/modules/share/src/host/settings.ts
-import fs19 from "node:fs/promises";
-import path36 from "node:path";
-function sanitizeShareSettings(raw) {
-  if (!raw || typeof raw != "object" || Array.isArray(raw))
-    return { ...DEFAULT_SHARE_SETTINGS };
-  let obj = raw;
-  return {
-    interceptNativeDownload: typeof obj.interceptNativeDownload == "boolean" ? obj.interceptNativeDownload : DEFAULT_SHARE_SETTINGS.interceptNativeDownload,
-    defaultIncludeDescendants: typeof obj.defaultIncludeDescendants == "boolean" ? obj.defaultIncludeDescendants : DEFAULT_SHARE_SETTINGS.defaultIncludeDescendants,
-    openAfterImport: typeof obj.openAfterImport == "boolean" ? obj.openAfterImport : DEFAULT_SHARE_SETTINGS.openAfterImport,
-    titleInFilename: typeof obj.titleInFilename == "boolean" ? obj.titleInFilename : DEFAULT_SHARE_SETTINGS.titleInFilename
-  };
-}
-var ShareSettingsStore = class {
-  filePath;
-  cached = null;
-  writeChain = Promise.resolve();
-  constructor(dataDir) {
-    this.filePath = path36.join(dataDir, "settings.json");
-  }
-  async load() {
-    if (this.cached) return { ...this.cached };
-    try {
-      let text = await fs19.readFile(this.filePath, "utf8");
-      this.cached = sanitizeShareSettings(JSON.parse(text));
-    } catch (error) {
-      error?.code !== "ENOENT" ? this.cached = { ...DEFAULT_SHARE_SETTINGS } : this.cached = { ...DEFAULT_SHARE_SETTINGS };
-    }
-    return { ...this.cached };
-  }
-  async update(patch) {
-    let current2 = await this.load(), next = sanitizeShareSettings({ ...current2, ...patch });
-    this.cached = next;
-    let write = async () => {
-      let dir = path36.dirname(this.filePath);
-      await fs19.mkdir(dir, { recursive: !0 });
-      let tmp = `${this.filePath}.tmp-${process.pid}-${Date.now()}`;
-      await fs19.writeFile(tmp, `${JSON.stringify(next, null, 2)}
-`, "utf8"), await fs19.rename(tmp, this.filePath);
-    };
-    return this.writeChain = this.writeChain.then(write, write), await this.writeChain, { ...next };
-  }
-};
-
-// packages/modules/share/src/host/index.ts
-var name13 = "dsh-share", inject12 = ["typertGateway"], Config9 = Schema9.object({
-  dataDir: Schema9.string().default(""),
-  compressionLevel: Schema9.number().step(1).min(0).max(9).default(DEFAULT_COMPRESSION_LEVEL),
-  maxUploadBytes: Schema9.natural().min(1).default(DEFAULT_MAX_UPLOAD_BYTES),
-  maxEntryBytes: Schema9.natural().min(1).default(DEFAULT_MAX_ENTRY_BYTES),
-  maxTitleBytes: Schema9.natural().min(1).default(DEFAULT_MAX_TITLE_BYTES2)
-});
-function apply14(ctx, config = {}) {
-  let dataDir = config.dataDir && config.dataDir.trim().length > 0 ? path37.resolve(config.dataDir) : path37.join(resolveDshHome9(), "dsh-share"), compressionLevel = config.compressionLevel ?? DEFAULT_COMPRESSION_LEVEL, limits = {
-    maxUploadBytes: config.maxUploadBytes ?? DEFAULT_MAX_UPLOAD_BYTES,
-    maxEntryBytes: config.maxEntryBytes ?? DEFAULT_MAX_ENTRY_BYTES,
-    maxTitleBytes: config.maxTitleBytes ?? DEFAULT_MAX_TITLE_BYTES2
-  }, settingsStore = new ShareSettingsStore(dataDir), getExportDeps = () => ({
-    sessionPersistence: ctx.get?.("sessionPersistence"),
-    sessionQuery: ctx.get?.("sessionQuery"),
-    attachments: ctx.get?.("attachments"),
-    sessions: ctx.get?.("sessions")
-  }), getWorkspaceRegistry = () => ctx.get?.("workspaceRegistry"), createImportDeps = () => {
-    let persistence = ctx.get?.("sessionPersistence"), registry = getWorkspaceRegistry();
-    if (!persistence || !registry) return;
-    let sessions = ctx.get?.("sessions");
-    return {
-      persistence,
-      projectionCache: ctx.get?.("sessionProjectionCache"),
-      attachments: ctx.get?.("attachments"),
-      messageProjections: sessions?.messageProjections,
-      workspaceRegistered: (id) => registry.get(id) !== void 0,
-      warn: (msg) => ctx.logger?.warn?.(msg)
-    };
-  }, activeImport, claimImport = () => {
-    if (activeImport !== void 0) return;
-    let controller = new AbortController(), resolveSettled, settled = new Promise((resolve4) => {
-      resolveSettled = resolve4;
-    });
-    return activeImport = { controller, settled }, {
-      signal: controller.signal,
-      release: () => {
-        activeImport = void 0, resolveSettled();
-      }
-    };
-  };
-  ctx.effect(
-    () => async () => {
-      activeImport?.controller.abort(), await activeImport?.settled;
-    },
-    "dsh-share: active import lifecycle"
-  );
-  let mountHttpRoutes = (scope) => {
-    let connection = scope?.get?.("connection") ?? scope?.connection;
-    if (!connection?.fetch?.register) return;
-    scope.effect(
-      () => connection.fetch.register({
-        path: SHARE_INSPECT_PATH,
-        methods: ["GET"],
-        requestBody: "buffered",
-        fetch: (request2) => handleInspectRoute(getExportDeps(), request2)
-      }),
-      "dsh-share: inspect route"
-    ), scope.effect(
-      () => connection.fetch.register({
-        path: SHARE_EXPORT_PATH,
-        methods: ["GET", "HEAD"],
-        requestBody: "buffered",
-        fetch: async (request2) => {
-          let settings = await settingsStore.load();
-          return handleExportRoute(getExportDeps(), request2, settings, compressionLevel);
-        }
-      }),
-      "dsh-share: export route"
-    );
-    let importRoute = createImportUploadRoute({
-      maxUploadBytes: limits.maxUploadBytes,
-      maxEntryBytes: limits.maxEntryBytes,
-      maxTitleBytes: limits.maxTitleBytes,
-      claim: claimImport,
-      resolveWorkspace: (id) => getWorkspaceRegistry()?.get(id),
-      createDeps: createImportDeps,
-      onError: (error) => ctx.logger?.error?.("dsh-share: import failed", error)
-    });
-    scope.effect(
-      () => connection.fetch.register({
-        path: SHARE_IMPORT_PATH,
-        methods: ["POST"],
-        requestBody: "streaming",
-        fetch: importRoute
-      }),
-      "dsh-share: import upload route"
-    );
-  };
-  typeof ctx.inject == "function" ? ctx.inject(["connection"], mountHttpRoutes) : mountHttpRoutes(ctx), new ShareRpcService(ctx, settingsStore, getExportDeps, limits), registerShareCommand(ctx, settingsStore), ctx.logger?.info?.("[dsh-share] active (selective export & native import ready)");
-}
-
 // packages/modules/sidebar-chat/index.js
 var sidebar_chat_exports = {};
 __export(sidebar_chat_exports, {
-  apply: () => apply15,
-  name: () => name14
+  apply: () => apply13,
+  name: () => name12
 });
-var name14 = "dsh-sidebar-chat";
-function apply15(ctx) {
+var name12 = "dsh-sidebar-chat";
+function apply13(ctx) {
   let api2 = {
     name: "dsh-sidebar-chat",
     version: "0.1.3"
@@ -35545,21 +29256,21 @@ function apply15(ctx) {
 }
 
 // packages/modules/side-question/src/host/index.ts
-var host_exports12 = {};
-__export(host_exports12, {
-  Config: () => Config10,
-  apply: () => apply16,
-  inject: () => inject13,
-  name: () => name15
+var host_exports10 = {};
+__export(host_exports10, {
+  Config: () => Config8,
+  apply: () => apply14,
+  inject: () => inject11,
+  name: () => name13
 });
 import z from "@deepseek-ai/schemastery";
 
 // packages/modules/side-question/src/host/rpc.ts
-import { Remote as Remote11, RemoteError as RemoteError11, remoteErrorOf as remoteErrorOf2, TypertRemoteService as TypertRemoteService11 } from "@deepseek-ai/dsh-typert-protocol";
+import { Remote as Remote9, RemoteError as RemoteError9, remoteErrorOf as remoteErrorOf2, TypertRemoteService as TypertRemoteService9 } from "@deepseek-ai/dsh-typert-protocol";
 function parseAttachContext(payload, endpoint) {
   let { sideSessionId, parentSessionId, quote, sourceExcerpt } = payload;
   if (typeof sideSessionId != "string" || !sideSessionId.trim() || typeof parentSessionId != "string" || !parentSessionId.trim())
-    throw new RemoteError11(
+    throw new RemoteError9(
       "side-question/invalid",
       "Non-empty sideSessionId and parentSessionId are required.",
       { endpoint }
@@ -35571,25 +29282,25 @@ function parseAttachContext(payload, endpoint) {
     sourceExcerpt: typeof sourceExcerpt == "string" ? sourceExcerpt : void 0
   };
 }
-var _attachContext_dec, _call_dec11, _a12, _init11, SideQuestionRpcService = class extends (_a12 = TypertRemoteService11, _call_dec11 = [Remote11], _attachContext_dec = [Remote11], _a12) {
+var _attachContext_dec, _call_dec9, _a9, _init9, SideQuestionRpcService = class extends (_a9 = TypertRemoteService9, _call_dec9 = [Remote9], _attachContext_dec = [Remote9], _a9) {
   constructor(ctx, service) {
     super(ctx, "dshSideQuestion");
     this.service = service;
-    __runInitializers(_init11, 5, this);
+    __runInitializers(_init9, 5, this);
   }
   async invoke(endpoint, payload, signal) {
     let peer = this.ctx.invocation?.peer;
     if (peer?.principal?.kind && peer.principal.kind !== "owner" || peer?.interactions === "none")
-      throw new RemoteError11("side-question/unauthorized", "Owner interaction permission is required.", { endpoint });
+      throw new RemoteError9("side-question/unauthorized", "Owner interaction permission is required.", { endpoint });
     try {
       switch (endpoint) {
         case "attachContext":
           return await this.service.attachContext(parseAttachContext(payload, endpoint), signal);
         default:
-          throw new RemoteError11("side-question/invalid", `Unknown dshSideQuestion endpoint "${endpoint}".`, { endpoint });
+          throw new RemoteError9("side-question/invalid", `Unknown dshSideQuestion endpoint "${endpoint}".`, { endpoint });
       }
     } catch (error) {
-      throw remoteErrorOf2(error) ? error : new RemoteError11(
+      throw remoteErrorOf2(error) ? error : new RemoteError9(
         "side-question/error",
         error instanceof Error ? error.message : "Side question request failed.",
         { endpoint },
@@ -35604,7 +29315,7 @@ var _attachContext_dec, _call_dec11, _a12, _init11, SideQuestionRpcService = cla
     return this.invoke("attachContext", payload, signal);
   }
 };
-_init11 = __decoratorStart(_a12), __decorateElement(_init11, 1, "call", _call_dec11, SideQuestionRpcService), __decorateElement(_init11, 1, "attachContext", _attachContext_dec, SideQuestionRpcService), __decoratorMetadata(_init11, SideQuestionRpcService);
+_init9 = __decoratorStart(_a9), __decorateElement(_init9, 1, "call", _call_dec9, SideQuestionRpcService), __decorateElement(_init9, 1, "attachContext", _attachContext_dec, SideQuestionRpcService), __decoratorMetadata(_init9, SideQuestionRpcService);
 
 // packages/modules/side-question/src/core/prompt.ts
 function normalizeWhitespace(value) {
@@ -35825,17 +29536,17 @@ var MAX_CONTEXT_ENTRIES = 64, CONTEXT_TTL_MS = 7200 * 1e3, SideQuestionContextSe
 };
 
 // packages/modules/side-question/src/host/index.ts
-var name15 = "dsh-side-question", inject13 = ["dshSidebarChatHost", "systemPrompt", "typertGateway"], Config10 = z.object({});
-function apply16(ctx) {
+var name13 = "dsh-side-question", inject11 = ["systemPrompt", "typertGateway"], Config8 = z.object({});
+function apply14(ctx) {
   let service = new SideQuestionContextService(ctx);
   ctx.effect(() => () => service.dispose(), "dsh-side-question: service");
-  let systemPrompt = ctx.get?.("systemPrompt");
+  let systemPrompt = ctx.systemPrompt;
   typeof systemPrompt?.section == "function" && ctx.effect(
     () => systemPrompt.section({
       name: "dsh-side-question:context",
       order: 950,
       interpolate: !1,
-      text: (assembleContext) => service.renderSystemSection(assembleContext.agent?.session?.id)
+      text: (assembleContext) => service.renderSystemSection(assembleContext.session?.id)
     }),
     "dsh-side-question: system prompt section"
   );
@@ -35848,1284 +29559,52 @@ function apply16(ctx) {
 }
 
 // packages/modules/skill-manager/src/host/index.ts
-var host_exports13 = {};
-__export(host_exports13, {
-  Config: () => Config11,
-  apply: () => apply17,
-  inject: () => inject14,
-  name: () => name16
+var host_exports11 = {};
+__export(host_exports11, {
+  Config: () => Config9,
+  apply: () => apply15,
+  inject: () => inject12,
+  name: () => name14
 });
-import os8 from "node:os";
-import path42 from "node:path";
-import Schema10 from "@deepseek-ai/schemastery";
-import { resolveAgentsHome as resolveAgentsHome2, resolveDshHome as resolveDshHome10 } from "@deepseek-ai/dsh-home-paths";
+import os6 from "node:os";
+import path23 from "node:path";
+import Schema8 from "@deepseek-ai/schemastery";
+import { resolveAgentsHome as resolveAgentsHome2, resolveDshHome as resolveDshHome8 } from "@deepseek-ai/dsh-home-paths";
 
 // packages/modules/skill-manager/src/host/cordis-util.ts
-function getOptionalService(ctx, name21) {
+function getOptionalService(ctx, name19) {
   if (ctx) {
     if (typeof ctx.get == "function") {
       try {
-        let value = ctx.get(name21);
+        let value = ctx.get(name19);
         if (value !== void 0) return value;
       } catch {
       }
-      let root = ctx.root;
+      let root;
+      try {
+        root = ctx.get("root");
+      } catch {
+        root = void 0;
+      }
       if (root && root !== ctx && typeof root.get == "function")
         try {
-          let rootValue = root.get(name21);
+          let rootValue = root.get(name19);
           if (rootValue !== void 0) return rootValue;
         } catch {
         }
       return;
     }
     try {
-      return ctx[name21];
+      return ctx[name19];
     } catch {
       return;
     }
   }
-}
-function getOptionalLoader(ctx) {
-  if (ctx)
-    try {
-      let root = ctx.root ?? ctx;
-      if (typeof root?.get == "function") {
-        let fromGet = root.get("loader");
-        if (fromGet !== void 0) return fromGet;
-      }
-      return root?.loader;
-    } catch {
-      return;
-    }
-}
-
-// packages/modules/skill-manager/src/host/mcp-manager.ts
-var import_yaml = __toESM(require_dist(), 1);
-import fs20 from "node:fs/promises";
-import { existsSync as existsSync4 } from "node:fs";
-
-// packages/modules/skill-manager/src/core/mcp-validate.ts
-var MCP_SERVER_NAME_PATTERN = /^[A-Za-z0-9_-]{1,32}$/, SECRET_KEY_PATTERN = /(?:authorization|token|secret|api[-_]?key|password|passwd|cookie|credential|bearer|private)/i, CREDENTIAL_TEMPLATE_PATTERN = /\$\{credential:[^}]+\}/;
-function isValidMcpServerName(name21) {
-  return MCP_SERVER_NAME_PATTERN.test(name21);
-}
-function redactSensitiveRecord(record2) {
-  if (!record2 || typeof record2 != "object") return {};
-  let out = {};
-  for (let [key, rawValue] of Object.entries(record2)) {
-    let value = typeof rawValue == "string" ? rawValue : String(rawValue ?? "");
-    if (!value) {
-      out[key] = "";
-      continue;
-    }
-    if (CREDENTIAL_TEMPLATE_PATTERN.test(value)) {
-      out[key] = value;
-      continue;
-    }
-    if (SECRET_KEY_PATTERN.test(key)) {
-      out[key] = "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022";
-      continue;
-    }
-    out[key] = value;
-  }
-  return out;
-}
-function formatMcpEndpoint(entry2) {
-  if (entry2.transport === "streamable-http")
-    return (entry2.url ?? "").trim() || "(unset URL)";
-  let cmd = (entry2.command ?? "").trim(), args = Array.isArray(entry2.args) ? entry2.args.filter(Boolean) : [];
-  return cmd ? args.length > 0 ? `${cmd} ${args.join(" ")}` : cmd : "(unset command)";
-}
-function classifyMcpFailure(message, reason) {
-  if (reason === "cleanup" || reason === "unclosed-generation") return "cleanup";
-  let text = (message ?? "").toLowerCase();
-  return text ? /abort|timed?\s*out|timeout|etimedout/.test(text) ? "timeout" : /econnrefused|econnreset|enotfound|ehostunreach|fetch failed|network|socket hang up|connect error/.test(text) ? "connection-refused" : /\b401\b|\b403\b|unauthorized|forbidden|invalid.?token|auth|credential/.test(text) ? "auth" : /enoent|not recognized|cannot find|spawn .* enoent|command not found/.test(text) ? "command-not-found" : /\b404\b|not found/.test(text) ? "not-found" : /json-?rpc|invalid json|content-type|protocol|initialize|unexpected token|parse/.test(text) ? "protocol" : "unknown" : "unknown";
-}
-function validateAndNormalizeMcpInput(input, existing) {
-  let name21 = (input.name ?? "").trim();
-  if (!isValidMcpServerName(name21))
-    throw new Error(
-      `Invalid MCP server name "${name21}": use 1-32 characters of letters, digits, "_" or "-" (e.g. github, local-docs).`
-    );
-  let transport = input.transport === "stdio" ? "stdio" : "streamable-http", enabled = input.enabled !== !1, startupTimeoutMs = clampPositiveInt(input.startupTimeoutMs, 3e4, 1e3, 3e5), toolCallTimeoutMs = typeof input.toolCallTimeoutMs == "number" && Number.isFinite(input.toolCallTimeoutMs) && input.toolCallTimeoutMs >= 1e3 ? Math.min(6e5, Math.round(input.toolCallTimeoutMs)) : void 0, reconnectEnabled = input.reconnectEnabled !== !1;
-  if (transport === "stdio") {
-    let command = (input.command ?? "").trim();
-    if (!command)
-      throw new Error("Stdio MCP server requires a non-empty command (e.g. npx, uvx, node, python).");
-    let args = Array.isArray(input.args) ? input.args.map((a) => String(a)).filter((a) => a.length > 0) : [], env3 = mergeMaskedRecord(input.env, existing?.env), cwd = (input.cwd ?? "").trim();
-    return {
-      name: name21,
-      entry: {
-        transport: "stdio",
-        command,
-        args,
-        env: env3,
-        cwd,
-        url: "",
-        headers: {},
-        enabled,
-        startupTimeoutMs,
-        ...toolCallTimeoutMs !== void 0 ? { toolCallTimeoutMs } : {},
-        reconnect: { enabled: reconnectEnabled }
-      }
-    };
-  }
-  let url = (input.url ?? "").trim();
-  if (!url)
-    throw new Error("Streamable HTTP MCP server requires an endpoint URL (e.g. https://.../mcp).");
-  if (!CREDENTIAL_TEMPLATE_PATTERN.test(url)) {
-    let parsed;
-    try {
-      parsed = new URL(url);
-    } catch {
-      throw new Error(`Invalid MCP endpoint URL "${url}".`);
-    }
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
-      throw new Error(`Unsupported URL protocol "${parsed.protocol}": use http:// or https://.`);
-  }
-  let headers = mergeMaskedRecord(input.headers, existing?.headers);
-  return {
-    name: name21,
-    entry: {
-      transport: "streamable-http",
-      command: "",
-      args: [],
-      env: {},
-      cwd: "",
-      url,
-      headers,
-      enabled,
-      startupTimeoutMs,
-      ...toolCallTimeoutMs !== void 0 ? { toolCallTimeoutMs } : {},
-      reconnect: { enabled: reconnectEnabled }
-    }
-  };
-}
-function clampPositiveInt(value, fallback, min, max2) {
-  return typeof value != "number" || !Number.isFinite(value) ? fallback : Math.max(min, Math.min(max2, Math.round(value)));
-}
-function mergeMaskedRecord(incoming, existing) {
-  let result2 = {};
-  if (!incoming || typeof incoming != "object") return result2;
-  for (let [rawKey, rawVal] of Object.entries(incoming)) {
-    let key = rawKey.trim();
-    if (!key) continue;
-    let val = typeof rawVal == "string" ? rawVal : String(rawVal ?? "");
-    val === "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" && existing && typeof existing[key] == "string" ? result2[key] = existing[key] : result2[key] = val;
-  }
-  return result2;
-}
-function parseMcpImportJson(rawText) {
-  let parsed;
-  try {
-    parsed = JSON.parse(rawText);
-  } catch (error) {
-    throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
-  }
-  if (!parsed || typeof parsed != "object" || Array.isArray(parsed))
-    throw new Error('JSON must be an object containing "mcpServers" or server entries.');
-  let root = parsed, mapSource = root.mcpServers && typeof root.mcpServers == "object" && !Array.isArray(root.mcpServers) ? root.mcpServers : root.servers && typeof root.servers == "object" && !Array.isArray(root.servers) ? root.servers : root, items = [];
-  for (let [rawName, rawEntry] of Object.entries(mapSource)) {
-    if (!rawEntry || typeof rawEntry != "object" || Array.isArray(rawEntry)) continue;
-    let obj = rawEntry, sanitizedName = rawName.trim().replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 32);
-    if (!isValidMcpServerName(sanitizedName))
-      throw new Error(`Cannot import server "${rawName}": name must match [A-Za-z0-9_-]{1,32}.`);
-    let rawTransport = String(obj.transport ?? obj.type ?? "").toLowerCase(), hasUrl = typeof obj.url == "string" && obj.url.trim().length > 0, hasCommand = typeof obj.command == "string" && obj.command.trim().length > 0, transport = rawTransport === "stdio" || !hasUrl && hasCommand ? "stdio" : "streamable-http";
-    items.push({
-      name: sanitizedName,
-      transport,
-      enabled: obj.disabled === !0 ? !1 : obj.enabled !== !1,
-      ...transport === "stdio" ? {
-        command: typeof obj.command == "string" ? obj.command : "",
-        args: Array.isArray(obj.args) ? obj.args.map((x) => String(x)) : [],
-        env: toStringRecord(obj.env),
-        cwd: typeof obj.cwd == "string" ? obj.cwd : ""
-      } : {
-        url: typeof obj.url == "string" ? obj.url : "",
-        headers: toStringRecord(obj.headers)
-      }
-    });
-  }
-  if (items.length === 0)
-    throw new Error("No valid MCP server definitions found in JSON.");
-  return items;
-}
-function toStringRecord(raw) {
-  if (!raw || typeof raw != "object" || Array.isArray(raw)) return {};
-  let out = {};
-  for (let [k, v] of Object.entries(raw))
-    k.trim() && (out[k.trim()] = typeof v == "string" ? v : String(v ?? ""));
-  return out;
-}
-
-// packages/modules/skill-manager/src/host/mcp-probe.ts
-import { spawn as spawn3 } from "node:child_process";
-var DEFAULT_TIMEOUT_MS = 1e4, DEFAULT_MAX_TOOL_NAMES = 512, DEFAULT_MAX_PAGES = 8, MCP_PROTOCOL_VERSION = "2025-03-26";
-function normalizeDshProbeResult(raw, method) {
-  let probedAt = Date.now(), durationMs = typeof raw?.durationMs == "number" ? raw.durationMs : 0, closeConfirmed = raw?.closeConfirmed !== !1, cleanupError = typeof raw?.cleanupError == "string" ? raw.cleanupError : void 0;
-  if (raw?.ok === !0)
-    return {
-      ok: !0,
-      ...raw.serverInfo?.name ? {
-        serverInfo: {
-          name: String(raw.serverInfo.name),
-          version: String(raw.serverInfo.version ?? "")
-        }
-      } : {},
-      toolNames: Array.isArray(raw.toolNames) ? raw.toolNames.map((n) => String(n)) : [],
-      truncated: raw.truncated === !0,
-      durationMs,
-      closeConfirmed,
-      ...cleanupError ? { cleanupError } : {},
-      probedAt,
-      method
-    };
-  let stage = raw?.stage === "list" ? "list" : "connect", message = typeof raw?.message == "string" && raw.message ? raw.message : "MCP connectivity probe failed.";
-  return {
-    ok: !1,
-    stage,
-    toolNames: [],
-    truncated: !1,
-    durationMs,
-    message,
-    failureKind: classifyMcpFailure(message),
-    closeConfirmed,
-    ...cleanupError ? { cleanupError } : {},
-    probedAt,
-    method
-  };
-}
-async function probeMcpDirect(config, options = {}) {
-  let timeoutMs = Math.max(1e3, Math.min(6e4, options.timeoutMs ?? DEFAULT_TIMEOUT_MS)), maxToolNames = options.maxToolNames ?? DEFAULT_MAX_TOOL_NAMES, maxPages = options.maxPages ?? DEFAULT_MAX_PAGES;
-  return config.transport === "stdio" ? probeStdioDirect(config, timeoutMs, maxToolNames, maxPages, options.signal) : probeHttpDirect(config, timeoutMs, maxToolNames, maxPages, options.signal);
-}
-async function probeHttpDirect(config, timeoutMs, maxToolNames, maxPages, externalSignal) {
-  let startedAt = Date.now(), url = (config.url ?? "").trim();
-  if (!url)
-    return {
-      ok: !1,
-      stage: "connect",
-      toolNames: [],
-      truncated: !1,
-      durationMs: 0,
-      message: "Streamable HTTP MCP server is missing a URL.",
-      failureKind: "unknown",
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  let controller = new AbortController(), timer = setTimeout(() => controller.abort(new Error(`Probe timed out after ${timeoutMs} ms`)), timeoutMs), onExternalAbort = () => controller.abort(externalSignal?.reason ?? new Error("Probe aborted"));
-  externalSignal?.addEventListener("abort", onExternalAbort, { once: !0 }), externalSignal?.aborted && onExternalAbort();
-  let stage = "connect", sessionId;
-  try {
-    let baseHeaders = {
-      "Content-Type": "application/json",
-      Accept: "application/json, text/event-stream",
-      ...config.headers ?? {}
-    }, initResp = await fetch(url, {
-      method: "POST",
-      headers: baseHeaders,
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: 1,
-        method: "initialize",
-        params: {
-          protocolVersion: MCP_PROTOCOL_VERSION,
-          capabilities: {},
-          clientInfo: { name: "dsh-skill-manager-probe", version: "0.1.0" }
-        }
-      }),
-      signal: controller.signal
-    });
-    if (!initResp.ok) {
-      let snippet = await safeReadSnippet(initResp);
-      throw new Error(
-        `HTTP ${initResp.status} ${initResp.statusText}${snippet ? `: ${snippet}` : ""}`.trim()
-      );
-    }
-    sessionId = initResp.headers.get("mcp-session-id") ?? void 0;
-    let initPayload = await readJsonRpcResponse(initResp, 1);
-    if (initPayload.error)
-      throw new Error(initPayload.error.message || `MCP initialize error (${initPayload.error.code})`);
-    let result2 = initPayload.result ?? {}, serverInfo = result2?.serverInfo && typeof result2.serverInfo.name == "string" ? {
-      name: String(result2.serverInfo.name),
-      version: String(result2.serverInfo.version ?? "")
-    } : void 0, sessionHeaders = {
-      ...baseHeaders,
-      ...sessionId ? { "Mcp-Session-Id": sessionId } : {}
-    };
-    try {
-      await fetch(url, {
-        method: "POST",
-        headers: sessionHeaders,
-        body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
-        signal: controller.signal
-      });
-    } catch {
-    }
-    stage = "list";
-    let toolNames2 = [], truncated = !1;
-    if (!result2?.capabilities || result2.capabilities.tools !== void 0) {
-      let cursor;
-      for (let page2 = 0; page2 < maxPages; page2 += 1) {
-        let listReq = {
-          jsonrpc: "2.0",
-          id: 2 + page2,
-          method: "tools/list",
-          ...cursor ? { params: { cursor } } : {}
-        }, listResp = await fetch(url, {
-          method: "POST",
-          headers: sessionHeaders,
-          body: JSON.stringify(listReq),
-          signal: controller.signal
-        });
-        if (!listResp.ok) {
-          let snippet = await safeReadSnippet(listResp);
-          throw new Error(
-            `HTTP ${listResp.status} ${listResp.statusText}${snippet ? `: ${snippet}` : ""}`.trim()
-          );
-        }
-        let listPayload = await readJsonRpcResponse(listResp, 2 + page2);
-        if (listPayload.error) {
-          if (listPayload.error.code === -32601 && page2 === 0) break;
-          throw new Error(listPayload.error.message || `tools/list failed (${listPayload.error.code})`);
-        }
-        let tools = Array.isArray(listPayload.result?.tools) ? listPayload.result.tools : [];
-        for (let tool of tools) {
-          if (toolNames2.length >= maxToolNames) {
-            truncated = !0;
-            break;
-          }
-          typeof tool?.name == "string" && toolNames2.push(tool.name);
-        }
-        if (cursor = typeof listPayload.result?.nextCursor == "string" ? listPayload.result.nextCursor : void 0, !cursor || truncated) break;
-        page2 === maxPages - 1 && (truncated = !0);
-      }
-    }
-    if (sessionId)
-      try {
-        await fetch(url, {
-          method: "DELETE",
-          headers: { ...baseHeaders, "Mcp-Session-Id": sessionId },
-          signal: AbortSignal.timeout(1500)
-        });
-      } catch {
-      }
-    return {
-      ok: !0,
-      ...serverInfo ? { serverInfo } : {},
-      toolNames: toolNames2,
-      truncated,
-      durationMs: Date.now() - startedAt,
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  } catch (error) {
-    let message = formatProbeError(error, controller.signal);
-    return {
-      ok: !1,
-      stage,
-      toolNames: [],
-      truncated: !1,
-      durationMs: Date.now() - startedAt,
-      message,
-      failureKind: classifyMcpFailure(message),
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  } finally {
-    clearTimeout(timer), externalSignal?.removeEventListener("abort", onExternalAbort);
-  }
-}
-async function probeStdioDirect(config, timeoutMs, maxToolNames, maxPages, externalSignal) {
-  let startedAt = Date.now(), command = (config.command ?? "").trim();
-  if (!command)
-    return {
-      ok: !1,
-      stage: "connect",
-      toolNames: [],
-      truncated: !1,
-      durationMs: 0,
-      message: "Stdio MCP server is missing a command.",
-      failureKind: "command-not-found",
-      closeConfirmed: !0,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  let stage = "connect", child, stderrTail = "", pending = /* @__PURE__ */ new Map(), stdoutBuf = "", childExited = !1, exitError, failAllPending = (err2) => {
-    for (let entry2 of pending.values()) entry2.reject(err2);
-    pending.clear();
-  };
-  try {
-    child = spawn3(command, config.args ?? [], {
-      cwd: config.cwd?.trim() || void 0,
-      env: { ...process.env, ...config.env ?? {} },
-      stdio: ["pipe", "pipe", "pipe"],
-      shell: !1,
-      windowsHide: !0
-    }), child.stderr?.setEncoding("utf8"), child.stderr?.on("data", (chunk) => {
-      stderrTail = `${stderrTail}${chunk}`.slice(-600);
-    }), child.stdout?.setEncoding("utf8"), child.stdout?.on("data", (chunk) => {
-      stdoutBuf += chunk;
-      let idx = stdoutBuf.indexOf(`
-`);
-      for (; idx >= 0; ) {
-        let line = stdoutBuf.slice(0, idx).trim();
-        if (stdoutBuf = stdoutBuf.slice(idx + 1), line)
-          try {
-            let msg = JSON.parse(line);
-            if (typeof msg?.id == "number" && pending.has(msg.id)) {
-              let handler = pending.get(msg.id);
-              pending.delete(msg.id), handler.resolve(msg);
-            }
-          } catch {
-          }
-        idx = stdoutBuf.indexOf(`
-`);
-      }
-    }), child.once("error", (err2) => {
-      childExited = !0, exitError = err2, failAllPending(err2);
-    }), child.once("exit", (code, sig) => {
-      childExited = !0;
-      let detail2 = stderrTail.trim() ? ` (${stderrTail.trim()})` : "";
-      exitError = new Error(
-        `MCP process exited unexpectedly (code=${String(code)}, signal=${String(sig)})${detail2}`
-      ), failAllPending(exitError);
-    });
-    let deadline = startedAt + timeoutMs, sendRpc = (id, method, params) => {
-      let remaining = deadline - Date.now();
-      return remaining <= 0 ? Promise.reject(new Error(`Probe timed out after ${timeoutMs} ms`)) : externalSignal?.aborted ? Promise.reject(new Error("Probe aborted")) : childExited ? Promise.reject(exitError ?? new Error("MCP process exited before responding")) : new Promise((resolve4, reject) => {
-        let timer = setTimeout(() => {
-          pending.delete(id), reject(new Error(`Probe timed out after ${timeoutMs} ms waiting for ${method}`));
-        }, remaining), onAbort = () => {
-          clearTimeout(timer), pending.delete(id), reject(new Error("Probe aborted"));
-        };
-        externalSignal?.addEventListener("abort", onAbort, { once: !0 }), pending.set(id, {
-          resolve: (val) => {
-            clearTimeout(timer), externalSignal?.removeEventListener("abort", onAbort), resolve4(val);
-          },
-          reject: (err2) => {
-            clearTimeout(timer), externalSignal?.removeEventListener("abort", onAbort), reject(err2);
-          }
-        });
-        let payload = `${JSON.stringify({ jsonrpc: "2.0", id, method, ...params ? { params } : {} })}
-`;
-        child.stdin.write(payload, (writeErr) => {
-          writeErr && (clearTimeout(timer), pending.delete(id), reject(writeErr));
-        });
-      });
-    }, initResp = await sendRpc(1, "initialize", {
-      protocolVersion: MCP_PROTOCOL_VERSION,
-      capabilities: {},
-      clientInfo: { name: "dsh-skill-manager-probe", version: "0.1.0" }
-    });
-    if (initResp?.error)
-      throw new Error(initResp.error.message || `MCP initialize error (${initResp.error.code})`);
-    let result2 = initResp?.result ?? {}, serverInfo = result2?.serverInfo && typeof result2.serverInfo.name == "string" ? { name: String(result2.serverInfo.name), version: String(result2.serverInfo.version ?? "") } : void 0;
-    try {
-      child.stdin?.write(`${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}
-`);
-    } catch {
-    }
-    stage = "list";
-    let toolNames2 = [], truncated = !1;
-    if (!result2?.capabilities || result2.capabilities.tools !== void 0) {
-      let cursor;
-      for (let page2 = 0; page2 < maxPages; page2 += 1) {
-        let listResp = await sendRpc(2 + page2, "tools/list", cursor ? { cursor } : void 0);
-        if (listResp?.error) {
-          if (listResp.error.code === -32601 && page2 === 0) break;
-          throw new Error(listResp.error.message || `tools/list failed (${listResp.error.code})`);
-        }
-        let tools = Array.isArray(listResp?.result?.tools) ? listResp.result.tools : [];
-        for (let tool of tools) {
-          if (toolNames2.length >= maxToolNames) {
-            truncated = !0;
-            break;
-          }
-          typeof tool?.name == "string" && toolNames2.push(tool.name);
-        }
-        if (cursor = typeof listResp?.result?.nextCursor == "string" ? listResp.result.nextCursor : void 0, !cursor || truncated) break;
-        page2 === maxPages - 1 && (truncated = !0);
-      }
-    }
-    let closeConfirmed = await closeChildProcess(child);
-    return {
-      ok: !0,
-      ...serverInfo ? { serverInfo } : {},
-      toolNames: toolNames2,
-      truncated,
-      durationMs: Date.now() - startedAt,
-      closeConfirmed,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  } catch (error) {
-    let closeConfirmed = child ? await closeChildProcess(child) : !0, rawMsg = error instanceof Error ? error.message : String(error), message = stderrTail.trim() && !rawMsg.includes(stderrTail.trim()) ? `${rawMsg} (${stderrTail.trim()})` : rawMsg;
-    return {
-      ok: !1,
-      stage,
-      toolNames: [],
-      truncated: !1,
-      durationMs: Date.now() - startedAt,
-      message,
-      failureKind: classifyMcpFailure(message),
-      closeConfirmed,
-      probedAt: Date.now(),
-      method: "direct-rpc"
-    };
-  }
-}
-async function closeChildProcess(child) {
-  return child.exitCode !== null || child.killed ? !0 : new Promise((resolve4) => {
-    let settled = !1, finish = (ok) => {
-      settled || (settled = !0, clearTimeout(killTimer), clearTimeout(giveUpTimer), resolve4(ok));
-    };
-    child.once("exit", () => finish(!0));
-    try {
-      child.stdin?.end(), child.kill("SIGTERM");
-    } catch {
-    }
-    let killTimer = setTimeout(() => {
-      if (child.exitCode === null)
-        try {
-          child.kill("SIGKILL");
-        } catch {
-        }
-    }, 1e3), giveUpTimer = setTimeout(() => finish(child.exitCode !== null), 2500);
-  });
-}
-async function readJsonRpcResponse(response, expectedId) {
-  let contentType = (response.headers.get("content-type") ?? "").toLowerCase(), bodyText2 = await response.text();
-  if (contentType.includes("text/event-stream")) {
-    let events3 = parseSseJsonPayloads(bodyText2), matched = events3.find((item) => item?.id === expectedId) ?? events3.at(-1);
-    if (!matched)
-      throw new Error("SSE response did not contain a JSON-RPC message.");
-    return matched;
-  }
-  try {
-    return JSON.parse(bodyText2);
-  } catch (error) {
-    throw new Error(`Invalid JSON-RPC response: ${error instanceof Error ? error.message : String(error)}`);
-  }
-}
-function parseSseJsonPayloads(raw) {
-  let out = [], blocks = raw.split(/\r?\n\r?\n/);
-  for (let block of blocks) {
-    let dataLines = block.split(/\r?\n/).filter((line) => line.startsWith("data:")).map((line) => line.slice(5).trim());
-    if (dataLines.length === 0) continue;
-    let joined = dataLines.join(`
-`).trim();
-    if (!(!joined || joined === "[DONE]"))
-      try {
-        out.push(JSON.parse(joined));
-      } catch {
-      }
-  }
-  return out;
-}
-async function safeReadSnippet(response) {
-  try {
-    let text = (await response.text()).replace(/\s+/g, " ").trim();
-    return text.length > 180 ? `${text.slice(0, 177)}...` : text;
-  } catch {
-    return "";
-  }
-}
-function formatProbeError(error, signal) {
-  if (signal.aborted && signal.reason instanceof Error)
-    return signal.reason.message;
-  if (error instanceof Error) {
-    let cause = error.cause;
-    return cause instanceof Error && cause.message && !error.message.includes(cause.message) ? `${error.message}: ${cause.message}` : error.message;
-  }
-  return String(error);
-}
-
-// packages/modules/skill-manager/src/host/mcp-manager.ts
-var MCP_CLIENT_PKG = "@deepseek-ai/dsh-mcp-client", MCP_MANAGER_PKG = "@deepseek-ai/dsh-mcp-manager", DEFAULT_MCP_MANAGER_ENTRY_ID = "mcp-manager", McpManagerBridgeService = class {
-  constructor(ctx) {
-    this.ctx = ctx;
-    typeof ctx?.effect == "function" && ctx.effect(() => () => {
-      this.lifetime.abort();
-    }, "dsh-skill-manager: mcp auto-probe lifecycle");
-  }
-  probeCache = /* @__PURE__ */ new Map();
-  autoProbeInFlight = /* @__PURE__ */ new Map();
-  lifetime = new AbortController();
-  /** Collect every MCP server across `mcpManager` (configured + plugin-registered) and standalone `dsh-mcp-client` rows. */
-  async listServers(options) {
-    let mcpManager = this.getMcpManager(), liveToolsByServer = this.collectLiveToolsByServer(), managedEntryId = this.findMcpManagerEntryId(), configuredManaged = this.readManagedServerConfigs(managedEntryId), items = [], seenManagedNames = /* @__PURE__ */ new Set(), pendingAutoProbes = [], views = typeof mcpManager?.list == "function" ? mcpManager.list() : [], viewsByName = new Map(views.map((v) => [v.name, v])), allManagedNames = /* @__PURE__ */ new Set([
-      ...Object.keys(configuredManaged),
-      ...views.map((v) => v.name)
-    ]);
-    for (let serverName of allManagedNames) {
-      seenManagedNames.add(serverName);
-      let rawCfg = configuredManaged[serverName], view = viewsByName.get(serverName), isConfigured = rawCfg !== void 0, origin = isConfigured ? "managed" : "plugin", transport = rawCfg?.transport === "stdio" ? "stdio" : "streamable-http", enabled = isConfigured ? rawCfg.enabled !== !1 : view?.status?.state !== "disabled", liveTools = liveToolsByServer.get(serverName) ?? [], id = `${origin}:${serverName}`, lastProbe = this.probeCache.get(id), status = normalizeRuntimeStatus(view?.status, enabled, liveTools.length);
-      items.push({
-        id,
-        name: serverName,
-        origin,
-        transport,
-        enabled,
-        editable: isConfigured && this.canMutateManaged(),
-        toggleable: isConfigured && this.canMutateManaged(),
-        removable: isConfigured && this.canMutateManaged(),
-        restartable: typeof mcpManager?.restart == "function" && enabled,
-        endpoint: formatMcpEndpoint({
-          transport,
-          url: rawCfg?.url,
-          command: rawCfg?.command,
-          args: rawCfg?.args
-        }),
-        command: String(rawCfg?.command ?? ""),
-        args: Array.isArray(rawCfg?.args) ? rawCfg.args.map(String) : [],
-        envKeys: rawCfg?.env && typeof rawCfg.env == "object" ? Object.keys(rawCfg.env) : [],
-        env: redactSensitiveRecord(rawCfg?.env),
-        cwd: String(rawCfg?.cwd ?? ""),
-        url: String(rawCfg?.url ?? ""),
-        headerKeys: rawCfg?.headers && typeof rawCfg.headers == "object" ? Object.keys(rawCfg.headers) : [],
-        headers: redactSensitiveRecord(rawCfg?.headers),
-        startupTimeoutMs: typeof rawCfg?.startupTimeoutMs == "number" ? rawCfg.startupTimeoutMs : 3e4,
-        ...typeof rawCfg?.toolCallTimeoutMs == "number" ? { toolCallTimeoutMs: rawCfg.toolCallTimeoutMs } : {},
-        reconnectEnabled: rawCfg?.reconnect?.enabled !== !1,
-        status,
-        liveTools,
-        ...lastProbe ? { lastProbe } : {}
-      });
-    }
-    let standaloneEntries = await this.readStandaloneClientEntries();
-    for (let entry2 of standaloneEntries) {
-      if (seenManagedNames.has(entry2.serverName) && !entry2.userInserted) continue;
-      let loaderEntry = this.findLoaderEntryById(entry2.id), liveTools = liveToolsByServer.get(entry2.serverName) ?? [], rawStatus = this.readLoaderEntryConnectionStatus(loaderEntry), enabled = !entry2.disabled, id = `profile:${entry2.id}`, lastProbe = this.probeCache.get(id), status = normalizeRuntimeStatus(rawStatus, enabled, liveTools.length), item = {
-        id,
-        name: entry2.serverName,
-        entryId: entry2.id,
-        origin: "profile-client",
-        transport: entry2.transport,
-        enabled,
-        editable: !1,
-        toggleable: this.canMutateProfile(),
-        removable: entry2.userInserted && this.canMutateProfile(),
-        restartable: !1,
-        endpoint: formatMcpEndpoint({
-          transport: entry2.transport,
-          url: entry2.url,
-          command: entry2.command,
-          args: entry2.args
-        }),
-        command: entry2.command,
-        args: entry2.args,
-        envKeys: Object.keys(entry2.env),
-        env: redactSensitiveRecord(entry2.env),
-        cwd: entry2.cwd,
-        url: entry2.url,
-        headerKeys: Object.keys(entry2.headers),
-        headers: redactSensitiveRecord(entry2.headers),
-        startupTimeoutMs: entry2.startupTimeoutMs,
-        ...entry2.toolCallTimeoutMs !== void 0 ? { toolCallTimeoutMs: entry2.toolCallTimeoutMs } : {},
-        reconnectEnabled: entry2.reconnectEnabled,
-        status,
-        liveTools,
-        ...lastProbe ? { lastProbe } : {}
-      };
-      items.push(item);
-      let isLoaderInitializing = !!loaderEntry?._initTask || loaderEntry?.fiber?.state === 1;
-      options?.refresh && enabled && item.transport === "streamable-http" && status.state !== "connected" && status.state !== "waiting-credentials" && !isLoaderInitializing && pendingAutoProbes.push({ item, promise: this.scheduleAutoProbe(item) });
-    }
-    if (pendingAutoProbes.length > 0) {
-      await waitWithBudget(
-        Promise.allSettled(pendingAutoProbes.map((p) => p.promise)),
-        250
-      );
-      for (let { item } of pendingAutoProbes) {
-        let freshProbe = this.probeCache.get(item.id);
-        freshProbe && (item.lastProbe = freshProbe);
-      }
-    }
-    items.sort((a, b) => a.name.localeCompare(b.name) || a.origin.localeCompare(b.origin));
-    let summary = {
-      total: items.length,
-      connected: items.filter((s) => s.status.state === "connected").length,
-      disabled: items.filter((s) => !s.enabled || s.status.state === "disabled").length,
-      attention: items.filter(
-        (s) => s.status.state === "failed" || s.status.state === "reconnecting" || s.status.state === "waiting-credentials"
-      ).length,
-      totalTools: new Set(items.flatMap((s) => s.liveTools.map((tool) => `mcp__${s.name}__${tool}`))).size
-    };
-    return {
-      servers: items,
-      summary,
-      capabilities: {
-        hasMcpManager: !!mcpManager,
-        canMutateManaged: this.canMutateManaged(),
-        canMutateProfile: this.canMutateProfile()
-      }
-    };
-  }
-  /** Create or update a managed MCP server inside `mcp-manager`. */
-  async upsertServer(input) {
-    let managedEntryId = this.findMcpManagerEntryId(), existing = this.readManagedServerConfigs(managedEntryId)[input.name?.trim() ?? ""], { name: name21, entry: entry2 } = validateAndNormalizeMcpInput(input, existing), conflict = (await this.listServers()).servers.find((s) => s.name === name21 && s.origin !== "managed");
-    if (conflict)
-      throw new Error(
-        `Server name "${name21}" is already in use by a ${conflict.origin} MCP server. Choose another name.`
-      );
-    return await this.writeManagedServer(managedEntryId, name21, entry2), this.probeCache.delete(`managed:${name21}`), this.listServers();
-  }
-  /** Import one or multiple MCP servers from a standard JSON snippet (`{ "mcpServers": { ... } }`). */
-  async importServersJson(rawJson) {
-    let parsed = parseMcpImportJson(rawJson), managedEntryId = this.findMcpManagerEntryId(), configured = this.readManagedServerConfigs(managedEntryId), imported = [], errors = [];
-    for (let item of parsed)
-      try {
-        let { name: name21, entry: entry2 } = validateAndNormalizeMcpInput(item, configured[item.name]);
-        await this.writeManagedServer(managedEntryId, name21, entry2), this.probeCache.delete(`managed:${name21}`), imported.push(name21);
-      } catch (error) {
-        errors.push({
-          name: item.name,
-          message: error instanceof Error ? error.message : String(error)
-        });
-      }
-    return {
-      imported,
-      errors,
-      catalog: await this.listServers()
-    };
-  }
-  /** Toggle a managed or standalone `dsh-mcp-client` server enabled/disabled. */
-  async toggleServer(id, enabled) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    if (target.origin === "managed") {
-      let entryId = this.findMcpManagerEntryId();
-      return await this.mutateManagedServerEnabled(entryId, target.name, enabled), this.probeCache.delete(id), this.listServers();
-    }
-    if (target.origin === "profile-client" && target.entryId)
-      return await this.editProfilePatchForStandalone(target.entryId, "toggle", enabled), this.probeCache.delete(id), this.listServers();
-    throw new Error(`MCP server "${target.name}" is registered by a plugin and cannot be toggled here.`);
-  }
-  /** Uninstall (delete) a managed or user-inserted profile MCP server. */
-  async uninstallServer(id) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    if (!target.removable)
-      throw new Error(`MCP server "${target.name}" is read-only and cannot be uninstalled.`);
-    if (target.origin === "managed") {
-      let entryId = this.findMcpManagerEntryId();
-      return await this.deleteManagedServer(entryId, target.name), this.probeCache.delete(id), this.listServers();
-    }
-    if (target.origin === "profile-client" && target.entryId)
-      return await this.editProfilePatchForStandalone(target.entryId, "remove"), this.probeCache.delete(id), this.listServers();
-    throw new Error(`Unsupported MCP server origin: ${target.origin}`);
-  }
-  /** Restart/reconnect a live managed MCP server via `ctx.mcpManager.restart()`. */
-  async restartServer(id) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    let mcpManager = this.getMcpManager();
-    if (!mcpManager || typeof mcpManager.restart != "function")
-      throw new Error("DSH MCP Manager service is not active in this profile.");
-    return await mcpManager.restart(target.name), this.probeCache.delete(id), this.listServers();
-  }
-  /** Run a live connectivity + tool discovery probe against one configured MCP server. */
-  async probeServerById(id, timeoutMs = 1e4, signal) {
-    let target = (await this.listServers()).servers.find((s) => s.id === id);
-    if (!target) throw new Error(`MCP server "${id}" not found.`);
-    let probe = await this.executeProbeForServer(target, timeoutMs, signal);
-    return this.probeCache.set(id, probe), { id, name: target.name, probe, catalog: await this.listServers() };
-  }
-  /** Run connectivity probes across all configured MCP servers in parallel (bounded concurrency). */
-  async probeAllServers(timeoutMs = 1e4, signal) {
-    let catalog2 = await this.listServers(), results = {}, queue = [...catalog2.servers], concurrency = Math.min(4, Math.max(1, queue.length));
-    return await Promise.all(
-      Array.from({ length: concurrency }, async () => {
-        for (; queue.length > 0; ) {
-          let item = queue.shift();
-          if (!item || signal?.aborted) break;
-          let probe = await this.executeProbeForServer(item, timeoutMs, signal);
-          this.probeCache.set(item.id, probe), results[item.id] = probe;
-        }
-      })
-    ), {
-      results,
-      catalog: await this.listServers()
-    };
-  }
-  /** Test connectivity for an unsaved draft MCP server config from the Add/Edit form. */
-  async probeDraft(input, timeoutMs = 1e4, signal) {
-    let managedEntryId = this.findMcpManagerEntryId(), existing = this.readManagedServerConfigs(managedEntryId)[input.name?.trim() ?? ""], { name: name21, entry: entry2 } = validateAndNormalizeMcpInput(input, existing), directCfg = {
-      serverName: name21,
-      transport: entry2.transport,
-      url: entry2.url,
-      headers: entry2.headers,
-      command: entry2.command,
-      args: entry2.args,
-      env: entry2.env,
-      cwd: entry2.cwd
-    }, dshProbe = await this.tryProbeViaDshClient(directCfg, timeoutMs, signal);
-    return dshProbe || probeMcpDirect(directCfg, { timeoutMs, signal });
-  }
-  scheduleAutoProbe(target) {
-    let existing = this.autoProbeInFlight.get(target.id);
-    if (existing) return existing;
-    let run2 = (async () => {
-      try {
-        if (this.lifetime.signal.aborted) return;
-        let probe = await this.executeProbeForServer(target, 5e3, this.lifetime.signal);
-        this.lifetime.signal.aborted || this.probeCache.set(target.id, probe);
-      } catch {
-      } finally {
-        this.autoProbeInFlight.delete(target.id);
-      }
-    })();
-    return this.autoProbeInFlight.set(target.id, run2), run2;
-  }
-  async executeProbeForServer(target, timeoutMs, signal) {
-    let mcpManager = this.getMcpManager();
-    if ((target.origin === "managed" || target.origin === "plugin") && typeof mcpManager?.probe == "function")
-      try {
-        let raw = await mcpManager.probe(target.name, { timeoutMs, signal });
-        return normalizeDshProbeResult(raw, "mcp-manager");
-      } catch (error) {
-        let msg = error instanceof Error ? error.message : String(error);
-        if (!/unknown server/i.test(msg))
-          return {
-            ok: !1,
-            stage: "connect",
-            toolNames: [],
-            truncated: !1,
-            durationMs: 0,
-            message: msg,
-            failureKind: classifyMcpFailure(msg),
-            closeConfirmed: !0,
-            probedAt: Date.now(),
-            method: "mcp-manager"
-          };
-      }
-    let rawEntry = target.origin === "profile-client" && target.entryId ? (await this.readStandaloneClientEntries()).find((e) => e.id === target.entryId) : this.readManagedServerConfigs(this.findMcpManagerEntryId())[target.name], directCfg = {
-      serverName: target.name,
-      transport: rawEntry?.transport ?? target.transport,
-      url: rawEntry?.url ?? target.url,
-      headers: rawEntry?.headers ?? target.headers,
-      command: rawEntry?.command ?? target.command,
-      args: rawEntry?.args ?? target.args,
-      env: rawEntry?.env ?? target.env,
-      cwd: rawEntry?.cwd ?? target.cwd
-    }, dshProbe = await this.tryProbeViaDshClient(directCfg, timeoutMs, signal, target.entryId);
-    return dshProbe || probeMcpDirect(directCfg, { timeoutMs, signal });
-  }
-  async tryProbeViaDshClient(config, timeoutMs, signal, entryId) {
-    let resolveExports = (entry2) => {
-      let mod = entry2?.moduleNamespace;
-      if (mod && typeof mod.probeServer == "function" && typeof mod.Config == "function") return mod;
-      let rt = entry2?.fiber?.runtime;
-      if (rt && typeof rt.probeServer == "function" && typeof rt.Config == "function") return rt;
-    }, clientRuntime;
-    if (entryId && (clientRuntime = resolveExports(this.findLoaderEntryById(entryId))), !clientRuntime) {
-      let loaderEntries = this.getLoaderEntries();
-      for (let entry2 of loaderEntries) {
-        if (entry2?.options?.name !== MCP_CLIENT_PKG) continue;
-        let resolved = resolveExports(entry2);
-        if (resolved) {
-          clientRuntime = resolved;
-          break;
-        }
-      }
-    }
-    if (!clientRuntime || typeof clientRuntime.probeServer != "function" || typeof clientRuntime.Config != "function")
-      return null;
-    try {
-      let clientConfig = config.transport === "stdio" ? clientRuntime.Config({
-        transport: "stdio",
-        serverName: config.serverName,
-        command: config.command ?? "",
-        args: config.args ?? [],
-        env: config.env ?? {},
-        cwd: config.cwd ?? "",
-        expandTemplates: !0,
-        failOnStartupError: !1
-      }) : clientRuntime.Config({
-        transport: "streamable-http",
-        serverName: config.serverName,
-        url: config.url ?? "",
-        headers: config.headers ?? {},
-        expandTemplates: !0,
-        failOnStartupError: !1
-      }), raw = await clientRuntime.probeServer(this.ctx, clientConfig, { timeoutMs, signal });
-      return normalizeDshProbeResult(raw, "mcp-client");
-    } catch {
-      return null;
-    }
-  }
-  getMcpManager() {
-    return getOptionalService(this.ctx, "mcpManager");
-  }
-  getLoaderEntries() {
-    let loader = getOptionalLoader(this.ctx);
-    if (!loader || typeof loader.entries != "function") return [];
-    try {
-      return [...loader.entries()];
-    } catch {
-      return [];
-    }
-  }
-  findLoaderEntryById(id) {
-    return this.getLoaderEntries().find((entry2) => entry2?.options?.id === id);
-  }
-  findMcpManagerEntryId() {
-    return this.getLoaderEntries().find(
-      (entry2) => entry2?.options?.name === MCP_MANAGER_PKG || entry2?.options?.id === DEFAULT_MCP_MANAGER_ENTRY_ID
-    )?.options?.id ?? DEFAULT_MCP_MANAGER_ENTRY_ID;
-  }
-  canMutateManaged() {
-    let settings = getOptionalService(this.ctx, "settings"), configEditor = getOptionalService(this.ctx, "configEditor");
-    return !!(settings && typeof settings.mutate == "function" || configEditor && typeof configEditor.edit == "function");
-  }
-  canMutateProfile() {
-    let profile = getOptionalService(this.ctx, "profileContext");
-    return typeof profile?.patchPath == "string" && profile.patchPath.length > 0;
-  }
-  readManagedServerConfigs(entryId) {
-    let liveServers = this.getMcpManager()?.config?.servers;
-    if (liveServers) {
-      let resolved = typeof liveServers.get == "function" ? liveServers.get() : liveServers;
-      if (resolved && typeof resolved == "object")
-        return { ...resolved };
-    }
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.describe == "function")
-      try {
-        let desc = settings.describe({ redactSecrets: !1 })?.find((row) => row.ns === entryId);
-        if (desc?.value?.servers && typeof desc.value.servers == "object")
-          return { ...desc.value.servers };
-      } catch {
-      }
-    return {};
-  }
-  async writeManagedServer(entryId, serverName, entry2) {
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.mutate == "function") {
-      await settings.mutate(entryId, [{ op: "set", path: ["servers", serverName], value: entry2 }]);
-      return;
-    }
-    let configEditor = getOptionalService(this.ctx, "configEditor");
-    if (configEditor && typeof configEditor.entries == "function" && typeof configEditor.edit == "function") {
-      let target = configEditor.entries().find((row) => row?.options?.id === entryId);
-      if (!target) throw new Error(`Configurable entry "${entryId}" not found in active profile.`);
-      await configEditor.edit(target, (current2) => {
-        let servers = isPlainObject(current2.servers) ? { ...current2.servers } : {};
-        return servers[serverName] = entry2, { ...current2, servers };
-      });
-      return;
-    }
-    throw new Error("This DSH profile does not expose live settings editing for mcp-manager.");
-  }
-  async mutateManagedServerEnabled(entryId, serverName, enabled) {
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.mutate == "function") {
-      await settings.mutate(entryId, [{ op: "set", path: ["servers", serverName, "enabled"], value: enabled }]);
-      return;
-    }
-    let configEditor = getOptionalService(this.ctx, "configEditor");
-    if (configEditor && typeof configEditor.entries == "function" && typeof configEditor.edit == "function") {
-      let target = configEditor.entries().find((row) => row?.options?.id === entryId);
-      if (!target) throw new Error(`Configurable entry "${entryId}" not found in active profile.`);
-      await configEditor.edit(target, (current2) => {
-        let servers = isPlainObject(current2.servers) ? { ...current2.servers } : {}, prev = isPlainObject(servers[serverName]) ? { ...servers[serverName] } : {};
-        return servers[serverName] = { ...prev, enabled }, { ...current2, servers };
-      });
-      return;
-    }
-    throw new Error("This DSH profile does not expose live settings editing for mcp-manager.");
-  }
-  async deleteManagedServer(entryId, serverName) {
-    let settings = getOptionalService(this.ctx, "settings");
-    if (settings && typeof settings.mutate == "function") {
-      await settings.mutate(entryId, [{ op: "unset", path: ["servers", serverName] }]);
-      return;
-    }
-    let configEditor = getOptionalService(this.ctx, "configEditor");
-    if (configEditor && typeof configEditor.entries == "function" && typeof configEditor.edit == "function") {
-      let target = configEditor.entries().find((row) => row?.options?.id === entryId);
-      if (!target) throw new Error(`Configurable entry "${entryId}" not found in active profile.`);
-      await configEditor.edit(target, (current2) => {
-        let servers = isPlainObject(current2.servers) ? { ...current2.servers } : {};
-        return delete servers[serverName], { ...current2, servers };
-      });
-      return;
-    }
-    throw new Error("This DSH profile does not expose live settings editing for mcp-manager.");
-  }
-  collectLiveToolsByServer() {
-    let map = /* @__PURE__ */ new Map(), tools = getOptionalService(this.ctx, "tools");
-    if (!tools || typeof tools.definitions != "function") return map;
-    try {
-      for (let def of tools.definitions()) {
-        let name21 = typeof def?.name == "string" ? def.name : "";
-        if (!name21.startsWith("mcp__")) continue;
-        let rest2 = name21.slice(5), sep = rest2.indexOf("__");
-        if (sep <= 0) continue;
-        let serverName = rest2.slice(0, sep), rawToolName = rest2.slice(sep + 2), list2 = map.get(serverName) ?? [];
-        list2.push(rawToolName), map.set(serverName, list2);
-      }
-    } catch {
-    }
-    for (let list2 of map.values()) list2.sort();
-    return map;
-  }
-  readLoaderEntryConnectionStatus(entry2) {
-    if (entry2?.fiber)
-      try {
-        let statusFn = entry2.moduleNamespace?.connectionStatusOf ?? entry2.fiber.runtime?.connectionStatusOf;
-        if (typeof statusFn == "function")
-          return statusFn(entry2.fiber)?.current?.();
-      } catch {
-      }
-  }
-  /**
-   * Discover standalone `@deepseek-ai/dsh-mcp-client` rows from both live Cordis loader
-   * AND the profile's `cordis.patch.yml` (so disabled entries remain visible & toggleable).
-   */
-  async readStandaloneClientEntries() {
-    let byId = /* @__PURE__ */ new Map();
-    for (let entry2 of this.getLoaderEntries()) {
-      let opts = entry2?.options;
-      if (!opts || opts.name !== MCP_CLIENT_PKG || typeof opts.id != "string") continue;
-      let cfg = isPlainObject(opts.config) ? opts.config : {}, serverName = typeof cfg.serverName == "string" && cfg.serverName.trim() ? cfg.serverName.trim() : opts.id, transport = cfg.transport === "stdio" ? "stdio" : "streamable-http", isDisabled = typeof entry2.disabled == "boolean" ? entry2.disabled : opts.disabled === !0;
-      byId.set(opts.id, {
-        id: opts.id,
-        serverName,
-        transport,
-        url: typeof cfg.url == "string" ? cfg.url : "",
-        headers: toStringMap(cfg.headers),
-        command: typeof cfg.command == "string" ? cfg.command : "",
-        args: Array.isArray(cfg.args) ? cfg.args.map(String) : [],
-        env: toStringMap(cfg.env),
-        cwd: typeof cfg.cwd == "string" ? cfg.cwd : "",
-        startupTimeoutMs: typeof cfg.startupTimeoutMs == "number" ? cfg.startupTimeoutMs : 3e4,
-        ...typeof cfg.toolCallTimeoutMs == "number" ? { toolCallTimeoutMs: cfg.toolCallTimeoutMs } : {},
-        reconnectEnabled: cfg.reconnect?.enabled !== !1,
-        disabled: isDisabled,
-        userInserted: !1
-      });
-    }
-    let profile = getOptionalService(this.ctx, "profileContext"), patchPath = typeof profile?.patchPath == "string" ? profile.patchPath : "";
-    if (patchPath && existsSync4(patchPath))
-      try {
-        let raw = await fs20.readFile(patchPath, "utf8"), parsed = parseStandaloneRowsFromPatchYaml(raw);
-        for (let row of parsed.inserted) {
-          let existing = byId.get(row.id), patchDisabled = parsed.disabledOverrides.has(row.id) ? parsed.disabledOverrides.get(row.id) : row.disabled;
-          byId.set(row.id, {
-            ...existing ?? row,
-            ...row,
-            userInserted: !0,
-            disabled: patchDisabled
-          });
-        }
-        for (let [id, disabled] of parsed.disabledOverrides) {
-          let existing = byId.get(id);
-          existing && (existing.disabled = disabled);
-        }
-      } catch {
-      }
-    return [...byId.values()];
-  }
-  /** Safely toggle or remove a standalone `dsh-mcp-client` row in `cordis.patch.yml` and reconcile live. */
-  async editProfilePatchForStandalone(entryId, action, enabled) {
-    let profile = getOptionalService(this.ctx, "profileContext"), patchPath = typeof profile?.patchPath == "string" ? profile.patchPath : "";
-    if (!patchPath)
-      throw new Error("No profile patch path is available to modify standalone MCP entries.");
-    let hmr = getOptionalService(this.ctx, "hmr"), run2 = async () => {
-      let before = existsSync4(patchPath) ? await fs20.readFile(patchPath, "utf8") : `[]
-`, nextYaml = transformStandalonePatchYaml(before, entryId, action, enabled);
-      if (await writePatchFileAtomic(patchPath, nextYaml), hmr && typeof hmr.reconcileProfile == "function") {
-        try {
-          let requiredIds = action === "toggle" && enabled ? [entryId] : [];
-          await hmr.reconcileProfile(requiredIds);
-        } catch (error) {
-          throw await writePatchFileAtomic(patchPath, before).catch(() => {
-          }), await hmr.reconcileProfile([]).catch(() => {
-          }), error;
-        }
-        return;
-      }
-      await this.reconcileProfileBestEffort(profile);
-    };
-    hmr && typeof hmr.runExclusive == "function" ? await hmr.runExclusive(run2) : await run2();
-  }
-  async reconcileProfileBestEffort(profile) {
-    try {
-      let bootMod = await import("@deepseek-ai/dsh-app-boot");
-      if (typeof bootMod?.readProfilePatches == "function" && typeof bootMod?.reconcileProfilePatches == "function") {
-        let patches = bootMod.readProfilePatches("dsh", profile);
-        await bootMod.reconcileProfilePatches(this.ctx.root, patches, "dsh");
-      }
-    } catch {
-    }
-  }
-};
-function parseStandaloneRowsFromPatchYaml(rawYaml) {
-  let inserted = [], disabledOverrides = /* @__PURE__ */ new Map(), data = (0, import_yaml.parseDocument)(rawYaml, {
-    customTags: [{ tag: "tag:yaml.org,2002:js", resolve: (v) => ({ __jsExpr: v }) }]
-  }).toJS();
-  if (!Array.isArray(data)) return { inserted, disabledOverrides };
-  for (let item of data)
-    if (!(!item || typeof item != "object"))
-      if (Array.isArray(item.insert))
-        for (let row of item.insert) {
-          if (!row || typeof row != "object" || row.name !== MCP_CLIENT_PKG || typeof row.id != "string") continue;
-          let cfg = isPlainObject(row.config) ? row.config : {}, transport = cfg.transport === "stdio" ? "stdio" : "streamable-http";
-          inserted.push({
-            id: row.id,
-            serverName: typeof cfg.serverName == "string" && cfg.serverName.trim() ? cfg.serverName.trim() : row.id,
-            transport,
-            url: typeof cfg.url == "string" ? cfg.url : "",
-            headers: toStringMap(cfg.headers),
-            command: typeof cfg.command == "string" ? cfg.command : "",
-            args: Array.isArray(cfg.args) ? cfg.args.map(String) : [],
-            env: toStringMap(cfg.env),
-            cwd: typeof cfg.cwd == "string" ? cfg.cwd : "",
-            startupTimeoutMs: typeof cfg.startupTimeoutMs == "number" ? cfg.startupTimeoutMs : 3e4,
-            ...typeof cfg.toolCallTimeoutMs == "number" ? { toolCallTimeoutMs: cfg.toolCallTimeoutMs } : {},
-            reconnectEnabled: cfg.reconnect?.enabled !== !1,
-            disabled: row.disabled === !0,
-            userInserted: !0
-          });
-        }
-      else typeof item.id == "string" && typeof item.disabled == "boolean" && disabledOverrides.set(item.id, item.disabled);
-  return { inserted, disabledOverrides };
-}
-function transformStandalonePatchYaml(rawYaml, entryId, action, enabled) {
-  let doc = (0, import_yaml.parseDocument)(rawYaml || `[]
-`, {
-    customTags: [{ tag: "tag:yaml.org,2002:js", resolve: (v) => ({ __jsExpr: v }) }]
-  });
-  if (doc.errors.length > 0)
-    throw doc.errors[0];
-  if (!(0, import_yaml.isSeq)(doc.contents))
-    throw new Error("cordis.patch.yml must be a YAML sequence.");
-  let rootSeq = doc.contents;
-  rootSeq.flow = !1;
-  let touchedInsertedRow = !1;
-  for (let i = rootSeq.items.length - 1; i >= 0; i -= 1) {
-    let item = rootSeq.items[i];
-    if (!(0, import_yaml.isMap)(item)) continue;
-    let itemMap = item, insertNode = itemMap.get("insert", !0);
-    if (!(0, import_yaml.isSeq)(insertNode)) continue;
-    let insertSeq = insertNode;
-    for (let j = insertSeq.items.length - 1; j >= 0; j -= 1) {
-      let row = insertSeq.items[j];
-      if (!(0, import_yaml.isMap)(row)) continue;
-      let rowMap = row;
-      rowMap.get("id") === entryId && (touchedInsertedRow = !0, action === "remove" ? insertSeq.delete(j) : enabled ? rowMap.delete("disabled") : rowMap.set("disabled", !0));
-    }
-    action === "remove" && insertSeq.items.length === 0 && itemMap.items.length === 1 && rootSeq.delete(i);
-  }
-  for (let i = rootSeq.items.length - 1; i >= 0; i -= 1) {
-    let item = rootSeq.items[i];
-    if (!(0, import_yaml.isMap)(item)) continue;
-    let itemMap = item;
-    itemMap.has("insert") || itemMap.get("id") === entryId && (action === "remove" ? rootSeq.delete(i) : touchedInsertedRow || enabled ? (itemMap.delete("disabled"), itemMap.items.length <= Number(itemMap.has("id")) + Number(itemMap.has("name")) && rootSeq.delete(i)) : itemMap.set("disabled", !0));
-  }
-  return action === "toggle" && !enabled && !touchedInsertedRow && (rootSeq.items.some(
-    (item) => (0, import_yaml.isMap)(item) && !item.has("insert") && item.get("id") === entryId
-  ) || rootSeq.add(doc.createNode({ id: entryId, disabled: !0 }))), (0, import_yaml.visit)(doc, {
-    Map(_key, node) {
-      if (node.items.length !== 1) return;
-      let expr = node.get("__jsExpr");
-      if (typeof expr != "string") return;
-      let scalar = new import_yaml.Scalar(expr);
-      return scalar.tag = "tag:yaml.org,2002:js", scalar;
-    }
-  }), String(doc);
-}
-function normalizeRuntimeStatus(raw, enabled, liveToolCount) {
-  if (!enabled)
-    return { state: "disabled" };
-  let fallback = { state: liveToolCount > 0 ? "connected" : "unknown" };
-  if (!raw || typeof raw != "object")
-    return fallback;
-  switch (raw.state) {
-    case "connected":
-      return {
-        state: "connected",
-        ...typeof raw.connectedAt == "number" ? { connectedAt: raw.connectedAt } : {}
-      };
-    case "connecting":
-      return {
-        state: "connecting",
-        attempt: typeof raw.attempt == "number" ? raw.attempt : 0
-      };
-    case "reconnecting":
-      return {
-        state: "reconnecting",
-        attempt: typeof raw.attempt == "number" ? raw.attempt : 1,
-        maxAttempts: typeof raw.maxAttempts == "number" ? raw.maxAttempts : 5,
-        nextRetryAtMs: typeof raw.nextRetryAtMs == "number" ? raw.nextRetryAtMs : Date.now(),
-        lastError: typeof raw.lastError == "string" ? raw.lastError : void 0,
-        failureKind: classifyMcpFailure(raw.lastError)
-      };
-    case "waiting-credentials":
-      return {
-        state: "waiting-credentials",
-        lastError: typeof raw.lastError == "string" ? raw.lastError : void 0,
-        failureKind: "auth"
-      };
-    case "disabled":
-      return { state: "disabled" };
-    case "closed":
-      return { state: "closed" };
-    case "failed": {
-      let lastError = typeof raw.lastError == "string" ? raw.lastError : typeof raw.result?.cleanupError == "string" ? raw.result.cleanupError : void 0;
-      return {
-        state: "failed",
-        reason: typeof raw.reason == "string" ? raw.reason : void 0,
-        ...lastError ? { lastError } : {},
-        failureKind: classifyMcpFailure(lastError, raw.reason)
-      };
-    }
-    default:
-      return fallback;
-  }
-}
-async function waitWithBudget(task, budgetMs) {
-  let timer;
-  try {
-    await Promise.race([
-      task,
-      new Promise((resolve4) => {
-        timer = setTimeout(resolve4, budgetMs), timer.unref?.();
-      })
-    ]);
-  } finally {
-    timer && clearTimeout(timer);
-  }
-}
-async function writePatchFileAtomic(patchPath, content) {
-  let tmpPath = `${patchPath}.${process.pid}.${Date.now()}.tmp`;
-  await fs20.writeFile(tmpPath, content, { encoding: "utf8", mode: 384 });
-  try {
-    await fs20.rename(tmpPath, patchPath);
-  } catch {
-    await fs20.writeFile(patchPath, content, { encoding: "utf8", mode: 384 }), await fs20.rm(tmpPath, { force: !0 }).catch(() => {
-    });
-  }
-}
-function isPlainObject(value) {
-  return !!value && typeof value == "object" && !Array.isArray(value);
-}
-function toStringMap(value) {
-  if (!isPlainObject(value)) return {};
-  let out = {};
-  for (let [k, v] of Object.entries(value))
-    out[k] = typeof v == "string" ? v : String(v ?? "");
-  return out;
 }
 
 // packages/modules/skill-manager/src/host/rpc.ts
-import { Remote as Remote12, RemoteError as RemoteError12, TypertRemoteService as TypertRemoteService12 } from "@deepseek-ai/dsh-typert-protocol";
-var MUTATING_ENDPOINTS5 = /* @__PURE__ */ new Set([
+import { Remote as Remote10, RemoteError as RemoteError10, TypertRemoteService as TypertRemoteService10 } from "@deepseek-ai/dsh-typert-protocol";
+var MUTATING_ENDPOINTS3 = /* @__PURE__ */ new Set([
   "toggleSkill",
   "setSkillOverride",
   "resetWorkspace",
@@ -37140,53 +29619,42 @@ var MUTATING_ENDPOINTS5 = /* @__PURE__ */ new Set([
   "installMarketSkill",
   "listMarketRepositories",
   "addMarketRepository",
-  "removeMarketRepository",
-  "listMcp",
-  "refreshMcp",
-  "probeMcp",
-  "probeAllMcp",
-  "probeMcpDraft",
-  "upsertMcp",
-  "importMcpJson",
-  "toggleMcp",
-  "uninstallMcp",
-  "restartMcp"
+  "removeMarketRepository"
 ]);
-function assertAuthorized8(endpoint, invocation) {
+function assertAuthorized6(endpoint, invocation) {
   let peer = invocation?.peer;
   if (OWNER_ENDPOINTS.has(endpoint)) {
     if (peer?.principal?.kind === "owner" && peer.interactions === "answer") return;
-    throw new RemoteError12(
+    throw new RemoteError10(
       "skill-manager/unauthorized",
       "Only an owner connection with interaction permission may access this setting.",
       { endpoint }
     );
   }
-  if (!MUTATING_ENDPOINTS5.has(endpoint) || !peer) return;
+  if (!MUTATING_ENDPOINTS3.has(endpoint) || !peer) return;
   let principalKind = peer?.principal?.kind, interactions = peer?.interactions;
   if (principalKind !== void 0 && principalKind !== "owner")
-    throw new RemoteError12(
+    throw new RemoteError10(
       "skill-manager/unauthorized",
-      "Only the session owner may modify Skills or MCP servers.",
+      "Only the session owner may modify Skills.",
       { endpoint }
     );
   if (interactions !== void 0 && interactions !== "answer")
-    throw new RemoteError12(
+    throw new RemoteError10(
       "skill-manager/unauthorized",
-      "This connection does not have permission to modify Skills or MCP servers.",
+      "This connection does not have permission to modify Skills.",
       { endpoint }
     );
 }
-var _probeAllMcp_dec, _probeMcp_dec, _refreshMcp_dec, _listMcp_dec, _uninstallSkill_dec, _toggleSkill_dec, _skillDetail_dec, _listSkills_dec, _call_dec12, _a13, _init12, SkillManagerRpcService = class extends (_a13 = TypertRemoteService12, _call_dec12 = [Remote12], _listSkills_dec = [Remote12], _skillDetail_dec = [Remote12], _toggleSkill_dec = [Remote12], _uninstallSkill_dec = [Remote12], _listMcp_dec = [Remote12], _refreshMcp_dec = [Remote12], _probeMcp_dec = [Remote12], _probeAllMcp_dec = [Remote12], _a13) {
-  constructor(ctx, skillManager, mcpManager, skillMarket) {
+var _uninstallSkill_dec, _toggleSkill_dec, _skillDetail_dec, _listSkills_dec, _call_dec10, _a10, _init10, SkillManagerRpcService = class extends (_a10 = TypertRemoteService10, _call_dec10 = [Remote10], _listSkills_dec = [Remote10], _skillDetail_dec = [Remote10], _toggleSkill_dec = [Remote10], _uninstallSkill_dec = [Remote10], _a10) {
+  constructor(ctx, skillManager, skillMarket) {
     super(ctx, "dshSkillManager");
     this.skillManager = skillManager;
-    this.mcpManager = mcpManager;
     this.skillMarket = skillMarket;
-    __runInitializers(_init12, 5, this);
+    __runInitializers(_init10, 5, this);
   }
   async invoke(endpoint, payload = {}, signal) {
-    assertAuthorized8(endpoint, this.ctx.invocation);
+    assertAuthorized6(endpoint, this.ctx.invocation);
     try {
       switch (endpoint) {
         case "listMarketSkills":
@@ -37257,47 +29725,15 @@ var _probeAllMcp_dec, _probeMcp_dec, _refreshMcp_dec, _listMcp_dec, _uninstallSk
             String(payload.path ?? ""),
             typeof payload.workspacePath == "string" ? payload.workspacePath : null
           );
-        /* ── MCP endpoints ───────────────────────────────────────────────── */
-        case "listMcp":
-          return await this.mcpManager.listServers();
-        case "refreshMcp":
-          return await this.mcpManager.listServers({ refresh: !0 });
-        case "upsertMcp":
-          return await this.mcpManager.upsertServer(payload);
-        case "importMcpJson":
-          return await this.mcpManager.importServersJson(String(payload.json ?? ""));
-        case "toggleMcp":
-          return await this.mcpManager.toggleServer(String(payload.id ?? ""), payload.enabled === !0);
-        case "uninstallMcp":
-          return await this.mcpManager.uninstallServer(String(payload.id ?? ""));
-        case "restartMcp":
-          return await this.mcpManager.restartServer(String(payload.id ?? ""));
-        case "probeMcp":
-          return await this.mcpManager.probeServerById(
-            String(payload.id ?? ""),
-            typeof payload.timeoutMs == "number" ? payload.timeoutMs : 1e4,
-            signal
-          );
-        case "probeAllMcp":
-          return await this.mcpManager.probeAllServers(
-            typeof payload.timeoutMs == "number" ? payload.timeoutMs : 1e4,
-            signal
-          );
-        case "probeMcpDraft":
-          return await this.mcpManager.probeDraft(
-            payload,
-            typeof payload.timeoutMs == "number" ? payload.timeoutMs : 1e4,
-            signal
-          );
         default:
-          throw new RemoteError12(
+          throw new RemoteError10(
             "skill-manager/invalid",
             `Unknown dshSkillManager endpoint "${endpoint}".`,
             { endpoint }
           );
       }
     } catch (error) {
-      throw error?.isDSHRemoteError ? error : new RemoteError12(
+      throw error?.isDSHRemoteError ? error : new RemoteError10(
         "skill-manager/error",
         error instanceof Error ? error.message : String(error),
         { endpoint },
@@ -37320,35 +29756,23 @@ var _probeAllMcp_dec, _probeMcp_dec, _refreshMcp_dec, _listMcp_dec, _uninstallSk
   async uninstallSkill(payload, signal) {
     return this.invoke("uninstallSkill", payload, signal);
   }
-  async listMcp(payload, signal) {
-    return this.invoke("listMcp", payload, signal);
-  }
-  async refreshMcp(payload, signal) {
-    return this.invoke("refreshMcp", payload, signal);
-  }
-  async probeMcp(payload, signal) {
-    return this.invoke("probeMcp", payload, signal);
-  }
-  async probeAllMcp(payload, signal) {
-    return this.invoke("probeAllMcp", payload, signal);
-  }
 };
-_init12 = __decoratorStart(_a13), __decorateElement(_init12, 1, "call", _call_dec12, SkillManagerRpcService), __decorateElement(_init12, 1, "listSkills", _listSkills_dec, SkillManagerRpcService), __decorateElement(_init12, 1, "skillDetail", _skillDetail_dec, SkillManagerRpcService), __decorateElement(_init12, 1, "toggleSkill", _toggleSkill_dec, SkillManagerRpcService), __decorateElement(_init12, 1, "uninstallSkill", _uninstallSkill_dec, SkillManagerRpcService), __decorateElement(_init12, 1, "listMcp", _listMcp_dec, SkillManagerRpcService), __decorateElement(_init12, 1, "refreshMcp", _refreshMcp_dec, SkillManagerRpcService), __decorateElement(_init12, 1, "probeMcp", _probeMcp_dec, SkillManagerRpcService), __decorateElement(_init12, 1, "probeAllMcp", _probeAllMcp_dec, SkillManagerRpcService), __decoratorMetadata(_init12, SkillManagerRpcService);
+_init10 = __decoratorStart(_a10), __decorateElement(_init10, 1, "call", _call_dec10, SkillManagerRpcService), __decorateElement(_init10, 1, "listSkills", _listSkills_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "skillDetail", _skillDetail_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "toggleSkill", _toggleSkill_dec, SkillManagerRpcService), __decorateElement(_init10, 1, "uninstallSkill", _uninstallSkill_dec, SkillManagerRpcService), __decoratorMetadata(_init10, SkillManagerRpcService);
 function normalizeOverride(raw) {
   if (raw === "enabled" || raw === "disabled" || raw === "inherit") return raw;
-  throw new RemoteError12("skill-manager/invalid", `Invalid override value: ${String(raw)}`, {});
+  throw new RemoteError10("skill-manager/invalid", `Invalid override value: ${String(raw)}`, {});
 }
 
 // packages/modules/skill-manager/src/host/skill-manager.ts
-import fs21 from "node:fs/promises";
-import { existsSync as existsSync5 } from "node:fs";
-import path39 from "node:path";
-import { spawn as spawn4 } from "node:child_process";
+import fs13 from "node:fs/promises";
+import { existsSync as existsSync4 } from "node:fs";
+import path20 from "node:path";
+import { spawn as spawn3 } from "node:child_process";
 
 // packages/modules/skill-manager/src/core/frontmatter.ts
-var import_yaml2 = __toESM(require_dist(), 1), SKILL_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-function isValidSkillName(name21) {
-  return SKILL_NAME_PATTERN.test(name21);
+var import_yaml = __toESM(require_dist(), 1), SKILL_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+function isValidSkillName(name19) {
+  return SKILL_NAME_PATTERN.test(name19);
 }
 function findClosingFrontmatter(raw, start) {
   let lineStart2 = start;
@@ -37392,7 +29816,7 @@ function parseSkillDocument(raw) {
     return { ok: !1, code: "missing-frontmatter", message: 'Unclosed YAML frontmatter block (missing closing "---").' };
   let yamlText = raw.slice(firstLineEnd + 1, closing.start), parsed;
   try {
-    parsed = (0, import_yaml2.parse)(yamlText);
+    parsed = (0, import_yaml.parse)(yamlText);
   } catch (error) {
     return {
       ok: !1,
@@ -37402,14 +29826,14 @@ function parseSkillDocument(raw) {
   }
   if (!parsed || typeof parsed != "object" || Array.isArray(parsed))
     return { ok: !1, code: "invalid-yaml", message: "YAML frontmatter must be a key-value mapping." };
-  let data = parsed, name21 = typeof data.name == "string" && data.name.trim().length > 0 ? data.name.trim() : void 0, description = typeof data.description == "string" && data.description.trim().length > 0 ? data.description.trim() : void 0;
-  if (!name21 || !description)
+  let data = parsed, name19 = typeof data.name == "string" && data.name.trim().length > 0 ? data.name.trim() : void 0, description = typeof data.description == "string" && data.description.trim().length > 0 ? data.description.trim() : void 0;
+  if (!name19 || !description)
     return { ok: !1, code: "missing-fields", message: 'Frontmatter requires non-empty "name" and "description".' };
-  if (!isValidSkillName(name21))
+  if (!isValidSkillName(name19))
     return {
       ok: !1,
       code: "invalid-name",
-      message: `Invalid skill name "${name21}": must be kebab-case (a-z, 0-9, single hyphens).`
+      message: `Invalid skill name "${name19}": must be kebab-case (a-z, 0-9, single hyphens).`
     };
   for (let [legacy, canonical2] of [
     ["disableModelInvocation", "disable-model-invocation"],
@@ -37435,7 +29859,7 @@ function parseSkillDocument(raw) {
   let whenToUse = typeof data.whenToUse == "string" && data.whenToUse.trim() ? data.whenToUse.trim() : void 0, metadata = data.metadata && typeof data.metadata == "object" && !Array.isArray(data.metadata) ? data.metadata : void 0;
   return {
     ok: !0,
-    name: name21,
+    name: name19,
     description,
     ...whenToUse ? { whenToUse } : {},
     invocation: {
@@ -37447,17 +29871,17 @@ function parseSkillDocument(raw) {
   };
 }
 function renderSkillMarkdown(input) {
-  let name21 = input.name.trim(), description = input.description.trim();
-  if (!isValidSkillName(name21))
-    throw new Error(`Invalid skill name "${name21}": use lowercase letters, digits, and hyphens (e.g. my-skill).`);
+  let name19 = input.name.trim(), description = input.description.trim();
+  if (!isValidSkillName(name19))
+    throw new Error(`Invalid skill name "${name19}": use lowercase letters, digits, and hyphens (e.g. my-skill).`);
   if (!description)
     throw new Error("Skill description is required.");
   let frontmatter = {
-    name: name21,
+    name: name19,
     description
   };
   input.whenToUse?.trim() && (frontmatter.whenToUse = input.whenToUse.trim()), input.modelInvocable === !1 && (frontmatter["disable-model-invocation"] = !0), input.userInvocable === !1 && (frontmatter["user-invocable"] = !1);
-  let yamlBlock = (0, import_yaml2.stringify)(frontmatter).trimEnd(), body = input.content.trim() || `# ${name21}
+  let yamlBlock = (0, import_yaml.stringify)(frontmatter).trimEnd(), body = input.content.trim() || `# ${name19}
 
 Describe the workflow and instructions for this skill here.`;
   return `---
@@ -37469,7 +29893,7 @@ ${body}
 }
 
 // packages/modules/skill-manager/src/core/policy.ts
-import path38 from "node:path";
+import path19 from "node:path";
 
 // packages/modules/skill-manager/src/core/market.ts
 var AWESOME_DSH_SKILLS_ENDPOINTS = [
@@ -37489,8 +29913,8 @@ function repositoryDirectory(value) {
     return clean2;
 }
 function isMarketSkillDirectory(directory) {
-  let name21 = directory.split("/").at(-1);
-  return directory !== "" && repositoryDirectory(directory) === directory && name21.length <= 64 && SKILL_FOLDER.test(name21);
+  let name19 = directory.split("/").at(-1);
+  return directory !== "" && repositoryDirectory(directory) === directory && name19.length <= 64 && SKILL_FOLDER.test(name19);
 }
 function marketSkillName(repository2, directory) {
   return (directory || repository2).split("/").at(-1);
@@ -37537,19 +29961,19 @@ function parseAwesomeDshSkillsCatalog(raw) {
   let seen = /* @__PURE__ */ new Set(), entries = [];
   for (let repo of repos)
     for (let file of repo.skillFiles) {
-      let directory, name21;
+      let directory, name19;
       if (file === "SKILL.md")
-        directory = "", name21 = marketSkillName(repo.repository, "").toLowerCase();
+        directory = "", name19 = marketSkillName(repo.repository, "").toLowerCase();
       else if (file.endsWith("/SKILL.md")) {
         if (directory = file.slice(0, -9), !isMarketSkillDirectory(directory)) continue;
-        name21 = marketSkillName(repo.repository, directory);
+        name19 = marketSkillName(repo.repository, directory);
       } else
         continue;
       let id = `awesome-dsh-skills:${repo.repository}/${directory}`;
       seen.has(id) || (seen.add(id), entries.push({
         id,
         source: "awesome-dsh-skills",
-        name: name21,
+        name: name19,
         description: repo.description,
         repository: repo.repository,
         revision: "",
@@ -37574,17 +29998,17 @@ var EMPTY_STATE = {
 function normalizePathKey2(rawPath, platform4 = process.platform) {
   let trimmed = rawPath.trim();
   if (!trimmed) return "";
-  let resolved = platform4 === "win32" ? path38.win32.resolve(trimmed).replaceAll("\\", "/") : path38.posix.resolve(trimmed), withoutTrailing = resolved.length > 1 && !/^[A-Za-z]:\/$/.test(resolved) ? resolved.replace(/\/+$/, "") : resolved;
+  let resolved = platform4 === "win32" ? path19.win32.resolve(trimmed).replaceAll("\\", "/") : path19.posix.resolve(trimmed), withoutTrailing = resolved.length > 1 && !/^[A-Za-z]:\/$/.test(resolved) ? resolved.replace(/\/+$/, "") : resolved;
   return platform4 === "win32" ? withoutTrailing.toLowerCase() : withoutTrailing;
 }
 function buildSkillKey(input, platform4 = process.platform) {
-  let name21 = input.name.trim();
+  let name19 = input.name.trim();
   if (input.baseDir && input.baseDir.trim())
-    return `fs:${normalizePathKey2(input.baseDir, platform4)}:${name21}`;
+    return `fs:${normalizePathKey2(input.baseDir, platform4)}:${name19}`;
   if (input.path && input.path.trim())
-    return `file:${normalizePathKey2(input.path, platform4)}:${name21}`;
+    return `file:${normalizePathKey2(input.path, platform4)}:${name19}`;
   let provider = (input.provider ?? "unknown").trim() || "unknown", source = (input.source ?? "unknown").trim() || "unknown";
-  return `virtual:${provider}:${source}:${name21}`;
+  return `virtual:${provider}:${source}:${name19}`;
 }
 function classifySkillGroup(source) {
   return source === "project-dsh" || source === "project-agents" ? "workspace" : source === "user-dsh" || source === "user-agents" ? "user" : "builtin";
@@ -37719,7 +30143,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   constructor(ctx, store, options) {
     this.ctx = ctx;
     this.store = store;
-    this.dshSkillsDir = path39.join(path39.resolve(options.dshHome), "skills"), this.agentsSkillsDir = path39.join(path39.resolve(options.agentsHome), "skills");
+    this.dshSkillsDir = path20.join(path20.resolve(options.dshHome), "skills"), this.agentsSkillsDir = path20.join(path20.resolve(options.agentsHome), "skills");
   }
   invalidateRegistry = null;
   origList = null;
@@ -37759,7 +30183,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
         );
       }
     let proto = Object.getPrototypeOf(skills), snapshotDesc = Object.getOwnPropertyDescriptor(skills, "snapshot"), listDesc = Object.getOwnPropertyDescriptor(skills, "list"), getDesc = Object.getOwnPropertyDescriptor(skills, "get"), rawSnapshot = snapshotDesc ? snapshotDesc.value : proto?.snapshot ?? skills.snapshot, rawList = listDesc ? listDesc.value : proto?.list ?? skills.list, rawGet = getDesc ? getDesc.value : proto?.get ?? skills.get;
-    typeof rawSnapshot == "function" && (this.origSnapshot = (options) => rawSnapshot.call(skills, options)), typeof rawList == "function" && (this.origList = (options) => rawList.call(skills, options)), typeof rawGet == "function" && (this.origGet = (name21, options) => rawGet.call(skills, name21, options));
+    typeof rawSnapshot == "function" && (this.origSnapshot = (options) => rawSnapshot.call(skills, options)), typeof rawList == "function" && (this.origList = (options) => rawList.call(skills, options)), typeof rawGet == "function" && (this.origGet = (name19, options) => rawGet.call(skills, name19, options));
     let disposed = !1, service = this;
     if (typeof rawSnapshot == "function") {
       let wrappedSnapshot = async function(options = {}) {
@@ -37810,8 +30234,8 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       });
     }
     if (typeof rawGet == "function") {
-      let wrappedGet = async function(name21, options = {}) {
-        let def = await rawGet.call(this, name21, options);
+      let wrappedGet = async function(name19, options = {}) {
+        let def = await rawGet.call(this, name19, options);
         if (disposed || !def) return def;
         let cwd = typeof options?.cwd == "string" && options.cwd.trim() ? options.cwd : void 0, projectRoot = cwd ? await findGitProjectRoot(cwd) : void 0, state = service.store.getState();
         return isSkillEnabledInContext(
@@ -37855,10 +30279,10 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
           if (!ws || typeof ws.path != "string") continue;
           let key = normalizePathKey2(ws.path);
           if (!key || byKey.has(key)) continue;
-          let exists3 = await isExistingDirectory2(ws.path), overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = exists3 ? await this.countProjectSkills(ws.path) : 0;
+          let exists3 = await isExistingDirectory(ws.path), overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = exists3 ? await this.countProjectSkills(ws.path) : 0;
           byKey.set(key, {
             id: String(ws.id ?? key),
-            title: String(ws.title || path39.basename(ws.path) || ws.path),
+            title: String(ws.title || path20.basename(ws.path) || ws.path),
             path: ws.path,
             canonicalKey: key,
             origin: "registry",
@@ -37873,10 +30297,10 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     for (let custom of state.customWorkspaces) {
       let key = normalizePathKey2(custom.path);
       if (!key || byKey.has(key)) continue;
-      let exists3 = await isExistingDirectory2(custom.path), overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = exists3 ? await this.countProjectSkills(custom.path) : 0;
+      let exists3 = await isExistingDirectory(custom.path), overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = exists3 ? await this.countProjectSkills(custom.path) : 0;
       byKey.set(key, {
         id: `custom:${key}`,
-        title: custom.title || path39.basename(custom.path) || custom.path,
+        title: custom.title || path20.basename(custom.path) || custom.path,
         path: custom.path,
         canonicalKey: key,
         origin: "custom",
@@ -37888,10 +30312,10 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     }
     for (let [key, record2] of Object.entries(state.workspaces)) {
       if (byKey.has(key)) continue;
-      let exists3 = await isExistingDirectory2(record2.path), projectSkillCount = exists3 ? await this.countProjectSkills(record2.path) : 0;
+      let exists3 = await isExistingDirectory(record2.path), projectSkillCount = exists3 ? await this.countProjectSkills(record2.path) : 0;
       byKey.set(key, {
         id: `policy:${key}`,
-        title: record2.title || path39.basename(record2.path) || record2.path,
+        title: record2.title || path20.basename(record2.path) || record2.path,
         path: record2.path,
         canonicalKey: key,
         origin: "custom",
@@ -37904,11 +30328,11 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     let workingDir = getOptionalService(this.ctx, "workingDirectory"), defaultDir = typeof workingDir?.defaultDirectory == "string" ? workingDir.defaultDirectory.trim() : "";
     if (defaultDir) {
       let key = normalizePathKey2(defaultDir);
-      if (key && !byKey.has(key) && await isExistingDirectory2(defaultDir)) {
+      if (key && !byKey.has(key) && await isExistingDirectory(defaultDir)) {
         let overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = await this.countProjectSkills(defaultDir);
         byKey.set(key, {
           id: `default:${key}`,
-          title: path39.basename(defaultDir) || defaultDir,
+          title: path20.basename(defaultDir) || defaultDir,
           path: defaultDir,
           canonicalKey: key,
           origin: "default",
@@ -37926,8 +30350,8 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
    * or a specific Workspace (`workspacePath = '/abs/path'`).
    */
   async getCatalog(rawWorkspacePath) {
-    let workspaces = await this.listWorkspaces(), workspacePath = typeof rawWorkspacePath == "string" && rawWorkspacePath.trim() ? path39.resolve(rawWorkspacePath.trim()) : null, workspaceCanonicalKey = workspacePath ? normalizePathKey2(workspacePath) : null, matchedWorkspace = workspaceCanonicalKey ? workspaces.find((ws) => ws.canonicalKey === workspaceCanonicalKey) : void 0, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, state = this.store.getState(), rootSpecs = [], projectDshSkillsDir, projectAgentsSkillsDir;
-    projectRoot && (projectDshSkillsDir = path39.join(projectRoot, ".dsh", "skills"), projectAgentsSkillsDir = path39.join(projectRoot, ".agents", "skills"), rootSpecs.push(
+    let workspaces = await this.listWorkspaces(), workspacePath = typeof rawWorkspacePath == "string" && rawWorkspacePath.trim() ? path20.resolve(rawWorkspacePath.trim()) : null, workspaceCanonicalKey = workspacePath ? normalizePathKey2(workspacePath) : null, matchedWorkspace = workspaceCanonicalKey ? workspaces.find((ws) => ws.canonicalKey === workspaceCanonicalKey) : void 0, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, state = this.store.getState(), rootSpecs = [], projectDshSkillsDir, projectAgentsSkillsDir;
+    projectRoot && (projectDshSkillsDir = path20.join(projectRoot, ".dsh", "skills"), projectAgentsSkillsDir = path20.join(projectRoot, ".agents", "skills"), rootSpecs.push(
       { dir: projectDshSkillsDir, source: "project-dsh", rank: 100 },
       { dir: projectAgentsSkillsDir, source: "project-agents", rank: 200 }
     )), rootSpecs.push(
@@ -38027,7 +30451,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     };
     return {
       workspacePath,
-      workspaceTitle: matchedWorkspace?.title ?? (workspacePath ? path39.basename(workspacePath) || workspacePath : null),
+      workspaceTitle: matchedWorkspace?.title ?? (workspacePath ? path20.basename(workspacePath) || workspacePath : null),
       workspaceCanonicalKey,
       workspaces,
       skills: items,
@@ -38050,7 +30474,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     let content = "", files = [];
     if (item.path)
       try {
-        let raw = await fs21.readFile(item.path, "utf8"), parsed = parseSkillDocument(raw);
+        let raw = await fs13.readFile(item.path, "utf8"), parsed = parseSkillDocument(raw);
         content = parsed.ok ? parsed.body : raw;
       } catch {
       }
@@ -38058,7 +30482,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       let regDef = await this.readUnfilteredRegistrySkillDetail(item.name, workspacePath ?? void 0);
       regDef?.content && (content = regDef.content);
     }
-    return item.baseDir && item.format === "directory" ? files = await listRelativeFiles(item.baseDir, MAX_BUNDLE_FILES) : item.path && (files = [path39.basename(item.path)]), {
+    return item.baseDir && item.format === "directory" ? files = await listRelativeFiles(item.baseDir, MAX_BUNDLE_FILES) : item.path && (files = [path20.basename(item.path)]), {
       key: item.key,
       name: item.name,
       description: item.description,
@@ -38086,7 +30510,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   async toggleSkill(params) {
     let key = params.key.trim();
     if (!key) throw new Error("Skill key is required.");
-    let workspacePath = params.workspacePath?.trim() ? path39.resolve(params.workspacePath.trim()) : null;
+    let workspacePath = params.workspacePath?.trim() ? path20.resolve(params.workspacePath.trim()) : null;
     return this.store.update((current2) => {
       if (!workspacePath)
         return setGlobalSkillEnabled(current2, key, params.enabled);
@@ -38096,7 +30520,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   }
   /** Explicitly set a workspace override (`inherit` / `enabled` / `disabled`). */
   async setWorkspaceOverride(params) {
-    let key = params.key.trim(), workspacePath = path39.resolve(params.workspacePath.trim());
+    let key = params.key.trim(), workspacePath = path20.resolve(params.workspacePath.trim());
     if (!key || !workspacePath) throw new Error("Both skill key and workspacePath are required.");
     return this.store.update(
       (current2) => setWorkspaceSkillOverride(current2, workspacePath, key, params.override, params.workspaceTitle)
@@ -38104,13 +30528,13 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   }
   /** Reset all per-workspace overrides for one workspace back to global defaults. */
   async resetWorkspace(workspacePath) {
-    let resolved = path39.resolve(workspacePath.trim());
+    let resolved = path20.resolve(workspacePath.trim());
     return this.store.update((current2) => resetWorkspaceOverrides(current2, resolved)), this.notifySkillsChanged(), this.getCatalog(resolved);
   }
   /** Register a custom workspace directory for per-workspace skill management. */
   async addCustomWorkspace(rawPath, title) {
-    let resolved = path39.resolve(rawPath.trim());
-    if (!await isExistingDirectory2(resolved))
+    let resolved = path20.resolve(rawPath.trim());
+    if (!await isExistingDirectory(resolved))
       throw new Error(`Directory does not exist or is not accessible: ${resolved}`);
     let canonical2 = normalizePathKey2(resolved);
     return this.store.update((current2) => {
@@ -38123,7 +30547,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   }
   /** Remove a custom workspace bookmark (also resets its overrides if requested). */
   async removeCustomWorkspace(rawPath) {
-    let resolved = path39.resolve(rawPath.trim()), canonical2 = normalizePathKey2(resolved);
+    let resolved = path20.resolve(rawPath.trim()), canonical2 = normalizePathKey2(resolved);
     return this.store.update((current2) => {
       let next = resetWorkspaceOverrides(current2, resolved);
       return next.customWorkspaces = next.customWorkspaces.filter((w) => normalizePathKey2(w.path) !== canonical2), next;
@@ -38137,23 +30561,23 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
    * directory elsewhere on disk is NEVER modified or deleted.
    */
   async uninstallSkill(params) {
-    let workspacePath = params.workspacePath?.trim() ? path39.resolve(params.workspacePath.trim()) : null, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, item = (await this.getCatalog(workspacePath)).skills.find((s) => s.key === params.key);
+    let workspacePath = params.workspacePath?.trim() ? path20.resolve(params.workspacePath.trim()) : null, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, item = (await this.getCatalog(workspacePath)).skills.find((s) => s.key === params.key);
     if (!item)
       throw new Error(`Skill "${params.key}" not found.`);
     if (!item.removable || !item.entryPath)
       throw new Error(`Skill "${item.name}" is built-in or read-only and cannot be uninstalled (you can disable it instead).`);
-    let entryPath = path39.resolve(item.entryPath);
+    let entryPath = path20.resolve(item.entryPath);
     if (!this.isAllowedRemovablePath(entryPath, projectRoot))
       throw new Error(`Refusing to uninstall path outside managed skill roots: ${entryPath}`);
-    if (path39.basename(entryPath) === ".system")
+    if (path20.basename(entryPath) === ".system")
       throw new Error('Refusing to remove protected ".system" directory.');
-    let wasSymlink = !1, info = await fs21.lstat(entryPath);
+    let wasSymlink = !1, info = await fs13.lstat(entryPath);
     if (info.isSymbolicLink())
       wasSymlink = !0, await removeSymlinkOrJunction(entryPath);
     else if (info.isDirectory())
-      await fs21.rm(entryPath, { recursive: !0, force: !0 });
+      await fs13.rm(entryPath, { recursive: !0, force: !0 });
     else if (info.isFile())
-      await fs21.rm(entryPath, { force: !0 });
+      await fs13.rm(entryPath, { force: !0 });
     else
       throw new Error(`Unsupported filesystem entry type at ${entryPath}`);
     return this.store.update((current2) => purgeSkillKey(current2, item.key)), this.notifySkillsChanged(), {
@@ -38171,45 +30595,45 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       content: input.content,
       modelInvocable: input.modelInvocable,
       userInvocable: input.userInvocable
-    }), skillName = input.name.trim(), workspacePath = input.workspacePath?.trim() ? path39.resolve(input.workspacePath.trim()) : null, targetRoot = this.dshSkillsDir;
+    }), skillName = input.name.trim(), workspacePath = input.workspacePath?.trim() ? path20.resolve(input.workspacePath.trim()) : null, targetRoot = this.dshSkillsDir;
     if (input.target === "workspace") {
       if (!workspacePath) throw new Error("Select a workspace before creating a workspace-scoped skill.");
       let projectRoot = await findGitProjectRoot(workspacePath);
-      targetRoot = path39.join(projectRoot, ".dsh", "skills");
+      targetRoot = path20.join(projectRoot, ".dsh", "skills");
     }
-    let skillDir = path39.join(targetRoot, skillName);
+    let skillDir = path20.join(targetRoot, skillName);
     if (!isDirectChildOfRoot(targetRoot, skillDir))
       throw new Error(`Invalid skill directory path: ${skillDir}`);
-    if (existsSync5(skillDir))
+    if (existsSync4(skillDir))
       throw new Error(`A skill named "${skillName}" already exists in ${targetRoot}.`);
-    await fs21.mkdir(skillDir, { recursive: !0 });
-    let skillFile = path39.join(skillDir, "SKILL.md");
-    return await fs21.writeFile(skillFile, markdown, "utf8"), this.notifySkillsChanged(), {
+    await fs13.mkdir(skillDir, { recursive: !0 });
+    let skillFile = path20.join(skillDir, "SKILL.md");
+    return await fs13.writeFile(skillFile, markdown, "utf8"), this.notifySkillsChanged(), {
       createdPath: skillFile,
       catalog: await this.getCatalog(workspacePath)
     };
   }
   /** Open a managed skill directory or root in the host OS file manager. */
   async openSkillDirectory(targetPath, workspacePath) {
-    let resolved = path39.resolve(targetPath.trim()), projectRoot = workspacePath?.trim() ? await findGitProjectRoot(path39.resolve(workspacePath.trim())) : void 0, allowedRoots = this.getAllowedRoots(projectRoot), resolvedKey = normalizePathKey2(resolved);
+    let resolved = path20.resolve(targetPath.trim()), projectRoot = workspacePath?.trim() ? await findGitProjectRoot(path20.resolve(workspacePath.trim())) : void 0, allowedRoots = this.getAllowedRoots(projectRoot), resolvedKey = normalizePathKey2(resolved);
     if (!allowedRoots.some((root) => {
       let rk = normalizePathKey2(root);
       return resolvedKey === rk || resolvedKey.startsWith(`${rk}/`);
     }))
       throw new Error(`Refusing to open path outside skill directories: ${resolved}`);
-    return await fs21.mkdir(resolved, { recursive: !0 }), openNativeDirectory(resolved), { opened: resolved };
+    return await fs13.mkdir(resolved, { recursive: !0 }), openNativeDirectory(resolved), { opened: resolved };
   }
   getAllowedRoots(projectRoot) {
     let roots = [this.dshSkillsDir, this.agentsSkillsDir];
-    return projectRoot && roots.push(path39.join(projectRoot, ".dsh", "skills"), path39.join(projectRoot, ".agents", "skills")), roots;
+    return projectRoot && roots.push(path20.join(projectRoot, ".dsh", "skills"), path20.join(projectRoot, ".agents", "skills")), roots;
   }
   isAllowedRemovablePath(entryPath, projectRoot) {
     return this.getAllowedRoots(projectRoot).some((root) => isDirectChildOfRoot(root, entryPath));
   }
   async countProjectSkills(workspacePath) {
     let projectRoot = await findGitProjectRoot(workspacePath), [dshRes, agentsRes] = await Promise.all([
-      scanSkillRoot({ dir: path39.join(projectRoot, ".dsh", "skills"), source: "project-dsh", rank: 100 }),
-      scanSkillRoot({ dir: path39.join(projectRoot, ".agents", "skills"), source: "project-agents", rank: 200 })
+      scanSkillRoot({ dir: path20.join(projectRoot, ".dsh", "skills"), source: "project-dsh", rank: 100 }),
+      scanSkillRoot({ dir: path20.join(projectRoot, ".agents", "skills"), source: "project-agents", rank: 200 })
     ]);
     return dshRes.skills.length + agentsRes.skills.length;
   }
@@ -38232,7 +30656,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       await disposeLease(lease);
     }
   }
-  async readUnfilteredRegistrySkillDetail(name21, cwd) {
+  async readUnfilteredRegistrySkillDetail(name19, cwd) {
     let getFn = this.origGet ?? ((n, opts) => getOptionalService(this.ctx, "skills")?.get?.(n, opts));
     if (typeof getFn != "function") return;
     let presets = getOptionalService(this.ctx, "agentPresets"), lease;
@@ -38243,7 +30667,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
         } catch {
           lease = void 0;
         }
-      return await getFn(name21, { cwd, scope: lease?.key });
+      return await getFn(name19, { cwd, scope: lease?.key });
     } catch {
       return;
     } finally {
@@ -38278,29 +30702,29 @@ function sourceRank(source) {
       return 700;
   }
 }
-async function isExistingDirectory2(dirPath) {
+async function isExistingDirectory(dirPath) {
   try {
-    return (await fs21.stat(dirPath)).isDirectory();
+    return (await fs13.stat(dirPath)).isDirectory();
   } catch {
     return !1;
   }
 }
 async function findGitProjectRoot(cwd) {
-  let current2 = path39.resolve(cwd);
+  let current2 = path20.resolve(cwd);
   for (; ; ) {
     try {
-      return await fs21.access(path39.join(current2, ".git")), current2;
+      return await fs13.access(path20.join(current2, ".git")), current2;
     } catch {
     }
-    let parent = path39.dirname(current2);
-    if (parent === current2) return path39.resolve(cwd);
+    let parent = path20.dirname(current2);
+    if (parent === current2) return path20.resolve(cwd);
     current2 = parent;
   }
 }
 async function scanSkillRoot(root) {
   let skills = [], diagnostics = [], entries;
   try {
-    entries = await fs21.readdir(root.dir, { withFileTypes: !0, encoding: "utf8" });
+    entries = await fs13.readdir(root.dir, { withFileTypes: !0, encoding: "utf8" });
   } catch (error) {
     return error?.code === "ENOENT" || error?.code === "ENOTDIR" ? { skills, diagnostics } : (diagnostics.push({
       path: root.dir,
@@ -38311,11 +30735,11 @@ async function scanSkillRoot(root) {
   }
   for (let entry2 of entries.sort((a, b) => a.name.localeCompare(b.name))) {
     if (root.skipSystem && entry2.name === ".system") continue;
-    let entryPath = path39.join(root.dir, entry2.name), isSymlink = entry2.isSymbolicLink(), symlinkTarget, effectiveType = "other";
+    let entryPath = path20.join(root.dir, entry2.name), isSymlink = entry2.isSymbolicLink(), symlinkTarget, effectiveType = "other";
     if (isSymlink)
       try {
-        symlinkTarget = await fs21.readlink(entryPath);
-        let targetStat = await fs21.stat(entryPath);
+        symlinkTarget = await fs13.readlink(entryPath);
+        let targetStat = await fs13.stat(entryPath);
         targetStat.isDirectory() ? effectiveType = "directory" : targetStat.isFile() && (effectiveType = "file");
       } catch (error) {
         diagnostics.push({
@@ -38332,25 +30756,25 @@ async function scanSkillRoot(root) {
       effectiveType = "file";
     else
       try {
-        isSymlink = (await fs21.lstat(entryPath)).isSymbolicLink();
-        let sinfo = await fs21.stat(entryPath);
+        isSymlink = (await fs13.lstat(entryPath)).isSymbolicLink();
+        let sinfo = await fs13.stat(entryPath);
         sinfo.isDirectory() ? effectiveType = "directory" : sinfo.isFile() && (effectiveType = "file");
       } catch {
         continue;
       }
     let logicalFilePath, baseDir, format;
     if (effectiveType === "directory")
-      logicalFilePath = path39.join(entryPath, "SKILL.md"), baseDir = entryPath, format = "directory";
+      logicalFilePath = path20.join(entryPath, "SKILL.md"), baseDir = entryPath, format = "directory";
     else if (effectiveType === "file" && entry2.name.endsWith(".md"))
       logicalFilePath = entryPath, baseDir = root.dir, format = "file";
     else
       continue;
     let rawContent, resolvedFilePath, sizeBytes;
     try {
-      resolvedFilePath = await fs21.realpath(logicalFilePath);
-      let fileStat = await fs21.stat(resolvedFilePath);
+      resolvedFilePath = await fs13.realpath(logicalFilePath);
+      let fileStat = await fs13.stat(resolvedFilePath);
       if (!fileStat.isFile()) continue;
-      sizeBytes = fileStat.size, rawContent = await fs21.readFile(resolvedFilePath, "utf8");
+      sizeBytes = fileStat.size, rawContent = await fs13.readFile(resolvedFilePath, "utf8");
     } catch (error) {
       if (error?.code === "ENOENT" || error?.code === "ENOTDIR")
         continue;
@@ -38406,7 +30830,7 @@ async function listRelativeFiles(baseDir, limit) {
     if (results.length >= limit) return;
     let entries;
     try {
-      entries = await fs21.readdir(current2, { withFileTypes: !0, encoding: "utf8" });
+      entries = await fs13.readdir(current2, { withFileTypes: !0, encoding: "utf8" });
     } catch {
       return;
     }
@@ -38414,30 +30838,30 @@ async function listRelativeFiles(baseDir, limit) {
       if (results.length >= limit) return;
       if (entry2.name === "node_modules" || entry2.name === ".git") continue;
       let rel = prefix ? `${prefix}/${entry2.name}` : entry2.name;
-      entry2.isDirectory() ? await walk(path39.join(current2, entry2.name), rel) : results.push(rel);
+      entry2.isDirectory() ? await walk(path20.join(current2, entry2.name), rel) : results.push(rel);
     }
   }
   return await walk(baseDir, ""), results;
 }
 async function removeSymlinkOrJunction(linkPath) {
   try {
-    await fs21.unlink(linkPath);
+    await fs13.unlink(linkPath);
   } catch (error) {
     if (process.platform === "win32" && (error?.code === "EPERM" || error?.code === "EISDIR")) {
-      await fs21.rmdir(linkPath);
+      await fs13.rmdir(linkPath);
       return;
     }
     throw error;
   }
 }
 function openNativeDirectory(dirPath) {
-  process.platform === "win32" ? spawn4("explorer.exe", [dirPath], { detached: !0, stdio: "ignore", windowsHide: !0 }).unref() : process.platform === "darwin" ? spawn4("open", [dirPath], { detached: !0, stdio: "ignore" }).unref() : spawn4("xdg-open", [dirPath], { detached: !0, stdio: "ignore" }).unref();
+  process.platform === "win32" ? spawn3("explorer.exe", [dirPath], { detached: !0, stdio: "ignore", windowsHide: !0 }).unref() : process.platform === "darwin" ? spawn3("open", [dirPath], { detached: !0, stdio: "ignore" }).unref() : spawn3("xdg-open", [dirPath], { detached: !0, stdio: "ignore" }).unref();
 }
 
 // packages/modules/skill-manager/src/host/skill-market.ts
-import { createHash as createHash10 } from "node:crypto";
-import fs22 from "node:fs/promises";
-import path40 from "node:path";
+import { createHash as createHash9 } from "node:crypto";
+import fs14 from "node:fs/promises";
+import path21 from "node:path";
 var MAX_UPSTREAM_BYTES = 4 * 1024 * 1024, MAX_TREE_BYTES = 8 * 1024 * 1024, MAX_SKILL_BYTES = 8 * 1024 * 1024, MAX_FILE_BYTES = 4 * 1024 * 1024, MAX_FILES = 256, UPSTREAM_TTL_MS = 600 * 1e3, DISK_CACHE_MAX_AGE_MS = 1440 * 60 * 1e3, DISK_CACHE_FILE = "market-catalog-cache.json";
 async function readBounded(response, maxBytes) {
   if (!response.ok)
@@ -38478,7 +30902,7 @@ function manifestFor(tree, directory) {
     }
   }
   for (let [key] of paths) {
-    let parent = path40.posix.dirname(key);
+    let parent = path21.posix.dirname(key);
     if (parent !== "." && paths.get(parent) !== "tree") throw new Error("The upstream skill has an incomplete directory tree.");
   }
   if (!files.some((file) => file.relative === "SKILL.md")) throw new Error("The pinned upstream does not contain SKILL.md.");
@@ -38501,14 +30925,14 @@ function discoverSkills(tree, repository2, directory) {
   ].sort();
 }
 async function exists2(file) {
-  return fs22.lstat(file).then(() => !0, (error) => {
+  return fs14.lstat(file).then(() => !0, (error) => {
     if (error.code === "ENOENT") return !1;
     throw error;
   });
 }
 async function listInstalledSkillNames(skillsRoot) {
   try {
-    let entries = await fs22.readdir(skillsRoot);
+    let entries = await fs14.readdir(skillsRoot);
     return new Set(entries);
   } catch (error) {
     if (error.code === "ENOENT") return /* @__PURE__ */ new Set();
@@ -38531,7 +30955,7 @@ var SkillMarketService = class {
     this.fetchOp = fetchOp;
     this.store = store;
     let trimmed = typeof cacheDir == "string" ? cacheDir.trim() : "";
-    this.cacheFilePath = trimmed && trimmed !== ":memory:" ? path40.join(trimmed, DISK_CACHE_FILE) : null;
+    this.cacheFilePath = trimmed && trimmed !== ":memory:" ? path21.join(trimmed, DISK_CACHE_FILE) : null;
   }
   installing = /* @__PURE__ */ new Set();
   trees = /* @__PURE__ */ new Map();
@@ -38565,7 +30989,7 @@ var SkillMarketService = class {
     if (!(this.diskCacheLoaded || !this.cacheFilePath)) {
       this.diskCacheLoaded = !0;
       try {
-        let raw = await fs22.readFile(this.cacheFilePath, "utf8"), parsed = JSON.parse(raw);
+        let raw = await fs14.readFile(this.cacheFilePath, "utf8"), parsed = JSON.parse(raw);
         typeof parsed?.fetchedAt == "number" && Number.isFinite(parsed.fetchedAt) && Array.isArray(parsed.entries) && parsed.entries.length > 0 && Date.now() - parsed.fetchedAt < DISK_CACHE_MAX_AGE_MS && (this.upstreamCatalog = parsed.entries, this.upstreamFetchedAt = parsed.fetchedAt);
       } catch {
       }
@@ -38574,13 +30998,13 @@ var SkillMarketService = class {
   async writeDiskCache(entries, fetchedAt) {
     if (this.cacheFilePath)
       try {
-        await fs22.mkdir(path40.dirname(this.cacheFilePath), { recursive: !0 });
+        await fs14.mkdir(path21.dirname(this.cacheFilePath), { recursive: !0 });
         let tmp = `${this.cacheFilePath}.${process.pid}.${Date.now()}.tmp`;
-        await fs22.writeFile(tmp, JSON.stringify({ fetchedAt, entries }), "utf8");
+        await fs14.writeFile(tmp, JSON.stringify({ fetchedAt, entries }), "utf8");
         try {
-          await fs22.rename(tmp, this.cacheFilePath);
+          await fs14.rename(tmp, this.cacheFilePath);
         } catch {
-          await fs22.writeFile(this.cacheFilePath, JSON.stringify({ fetchedAt, entries }), "utf8"), await fs22.rm(tmp, { force: !0 }).catch(() => {
+          await fs14.writeFile(this.cacheFilePath, JSON.stringify({ fetchedAt, entries }), "utf8"), await fs14.rm(tmp, { force: !0 }).catch(() => {
           });
         }
       } catch {
@@ -38733,7 +31157,7 @@ var SkillMarketService = class {
           ...url.includes("api.github.com") ? { headers: { Accept: "application/vnd.github.raw+json" } } : {},
           redirect: "error",
           signal: AbortSignal.any([signal, AbortSignal.timeout(7500)])
-        }), bytes2 = await readBounded(response, file.size), digest = createHash10("sha1").update(`blob ${bytes2.length}\0`).update(bytes2).digest("hex");
+        }), bytes2 = await readBounded(response, file.size), digest = createHash9("sha1").update(`blob ${bytes2.length}\0`).update(bytes2).digest("hex");
         if (bytes2.length !== file.size || digest !== file.sha) throw new Error("GitHub file integrity check failed.");
         return bytes2;
       } catch (error) {
@@ -38752,7 +31176,7 @@ var SkillMarketService = class {
     ]);
     signal.throwIfAborted(), this.installing.add(entry2.id);
     try {
-      if (entry2.directory !== "" && await exists2(path40.join(this.skillsRoot, entry2.name)))
+      if (entry2.directory !== "" && await exists2(path21.join(this.skillsRoot, entry2.name)))
         throw new Error(`A global skill named "${entry2.name}" already exists.`);
       let revision = entry2.revision || await this.resolveRevision(entry2.repository, entry2.branch, signal), pinned2 = { repository: entry2.repository, revision }, files = manifestFor(await this.tree(pinned2, signal), entry2.directory), queue = [...files], downloaded = /* @__PURE__ */ new Map(), transfers = new AbortController(), transferSignal = AbortSignal.any([signal, transfers.signal]);
       try {
@@ -38771,26 +31195,26 @@ var SkillMarketService = class {
       if (entry2.directory !== "" && skill.name !== entry2.name)
         throw new Error("The upstream SKILL.md does not match the market entry.");
       let targetName = entry2.directory === "" ? skill.name : entry2.name;
-      if (await exists2(path40.join(this.skillsRoot, targetName)))
+      if (await exists2(path21.join(this.skillsRoot, targetName)))
         throw new Error(`A global skill named "${targetName}" already exists.`);
-      await fs22.mkdir(this.skillsRoot, { recursive: !0 });
-      let rootInfo = await fs22.lstat(this.skillsRoot);
+      await fs14.mkdir(this.skillsRoot, { recursive: !0 });
+      let rootInfo = await fs14.lstat(this.skillsRoot);
       if (!rootInfo.isDirectory() || rootInfo.isSymbolicLink())
         throw new Error("The global skill root is not an ordinary directory.");
-      let root = await fs22.realpath(this.skillsRoot), stage = await fs22.mkdtemp(path40.join(root, ".market-")), target = path40.join(root, targetName);
+      let root = await fs14.realpath(this.skillsRoot), stage = await fs14.mkdtemp(path21.join(root, ".market-")), target = path21.join(root, targetName);
       try {
         for (let file of files) {
           signal.throwIfAborted();
-          let destination = path40.join(stage, ...file.relative.split("/"));
-          await fs22.mkdir(path40.dirname(destination), { recursive: !0 }), await fs22.writeFile(destination, downloaded.get(file.relative), {
+          let destination = path21.join(stage, ...file.relative.split("/"));
+          await fs14.mkdir(path21.dirname(destination), { recursive: !0 }), await fs14.writeFile(destination, downloaded.get(file.relative), {
             flag: "wx",
             mode: file.mode === "100755" ? 493 : 420
           });
         }
         if (signal.throwIfAborted(), await exists2(target)) throw new Error(`A global skill named "${targetName}" already exists.`);
-        await fs22.rename(stage, target);
+        await fs14.rename(stage, target);
       } finally {
-        await fs22.rm(stage, { recursive: !0, force: !0 });
+        await fs14.rm(stage, { recursive: !0, force: !0 });
       }
       return this.onInstalled(), { name: targetName };
     } finally {
@@ -38800,8 +31224,8 @@ var SkillMarketService = class {
 };
 
 // packages/modules/skill-manager/src/host/store.ts
-import fs23 from "node:fs";
-import path41 from "node:path";
+import fs15 from "node:fs";
+import path22 from "node:path";
 var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   filePath;
   state;
@@ -38810,7 +31234,7 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
       this.filePath = null, this.state = structuredClone(EMPTY_STATE);
       return;
     }
-    this.filePath = path41.join(dataDir, STATE_FILE_NAME), this.state = this.loadFromDisk();
+    this.filePath = path22.join(dataDir, STATE_FILE_NAME), this.state = this.loadFromDisk();
   }
   getState() {
     return this.state;
@@ -38822,8 +31246,8 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   loadFromDisk() {
     if (!this.filePath) return structuredClone(EMPTY_STATE);
     try {
-      if (!fs23.existsSync(this.filePath)) return structuredClone(EMPTY_STATE);
-      let raw = fs23.readFileSync(this.filePath, "utf8");
+      if (!fs15.existsSync(this.filePath)) return structuredClone(EMPTY_STATE);
+      let raw = fs15.readFileSync(this.filePath, "utf8");
       return sanitizeState(JSON.parse(raw));
     } catch {
       return structuredClone(EMPTY_STATE);
@@ -38831,17 +31255,17 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   }
   saveToDisk(state) {
     if (!this.filePath) return;
-    let dir = path41.dirname(this.filePath);
-    fs23.mkdirSync(dir, { recursive: !0 });
+    let dir = path22.dirname(this.filePath);
+    fs15.mkdirSync(dir, { recursive: !0 });
     let serialized = `${JSON.stringify(state, null, 2)}
 `, tmpPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
-    fs23.writeFileSync(tmpPath, serialized, { encoding: "utf8", mode: 384 });
+    fs15.writeFileSync(tmpPath, serialized, { encoding: "utf8", mode: 384 });
     try {
-      fs23.renameSync(tmpPath, this.filePath);
+      fs15.renameSync(tmpPath, this.filePath);
     } catch {
-      fs23.writeFileSync(this.filePath, serialized, { encoding: "utf8", mode: 384 });
+      fs15.writeFileSync(this.filePath, serialized, { encoding: "utf8", mode: 384 });
       try {
-        fs23.rmSync(tmpPath, { force: !0 });
+        fs15.rmSync(tmpPath, { force: !0 });
       } catch {
       }
     }
@@ -38849,74 +31273,75 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
 };
 
 // packages/modules/skill-manager/src/host/index.ts
-var name16 = "dsh-skill-manager", inject14 = ["skills", "tools", "typertGateway"], Config11 = Schema10.object({
-  dataDir: Schema10.string().default(""),
-  dshHome: Schema10.string().default(""),
-  agentsHome: Schema10.string().default("")
+var name14 = "dsh-skill-manager", inject12 = ["skills", "typertGateway"], Config9 = Schema8.object({
+  dataDir: Schema8.string().default(""),
+  dshHome: Schema8.string().default(""),
+  agentsHome: Schema8.string().default("")
 });
 function resolveDshRoot(configured) {
   let trimmed = typeof configured == "string" ? configured.trim() : "";
-  if (trimmed) return path42.resolve(trimmed);
+  if (trimmed) return path23.resolve(trimmed);
   try {
-    return resolveDshHome10();
+    return resolveDshHome8();
   } catch {
-    return path42.join(os8.homedir(), ".dsh");
+    return path23.join(os6.homedir(), ".dsh");
   }
 }
 function resolveAgentsRoot(configured) {
   let trimmed = typeof configured == "string" ? configured.trim() : "";
-  if (trimmed) return path42.resolve(trimmed);
+  if (trimmed) return path23.resolve(trimmed);
   try {
     return resolveAgentsHome2();
   } catch {
-    return path42.join(os8.homedir(), ".agents");
+    return path23.join(os6.homedir(), ".agents");
   }
 }
 function resolveDataDir4(configured, dshHome) {
   let trimmed = typeof configured == "string" ? configured.trim() : "";
-  return trimmed || path42.join(dshHome, "dsh-skill-manager");
+  return trimmed || path23.join(dshHome, "dsh-skill-manager");
 }
-function apply17(ctx, config = {}) {
-  let dshHome = resolveDshRoot(config.dshHome), agentsHome = resolveAgentsRoot(config.agentsHome), dataDir = resolveDataDir4(config.dataDir, dshHome), store = new SkillManagerStore(dataDir), skillManager = new SkillManagerService(ctx, store, { dshHome, agentsHome }), mcpManager = new McpManagerBridgeService(ctx), skillMarket = new SkillMarketService(
+function apply15(ctx, config = {}) {
+  let dshHome = resolveDshRoot(config.dshHome), agentsHome = resolveAgentsRoot(config.agentsHome), dataDir = resolveDataDir4(config.dataDir, dshHome), store = new SkillManagerStore(dataDir), skillManager = new SkillManagerService(ctx, store, { dshHome, agentsHome }), skillMarket = new SkillMarketService(
     skillManager.dshSkillsDir,
     () => skillManager.notifySkillsChanged(),
     (input, init) => globalThis.fetch(input, init),
     store,
     dataDir
   );
-  ctx.effect(() => skillManager.install(), "dsh-skill-manager: skill visibility enforcement"), ctx.effect(() => () => skillMarket.dispose(), "dsh-skill-manager: skill market lifecycle"), new SkillManagerRpcService(ctx, skillManager, mcpManager, skillMarket), getOptionalService(ctx, "logger")?.info?.(
+  ctx.effect(() => skillManager.install(), "dsh-skill-manager: skill visibility enforcement"), ctx.effect(() => () => skillMarket.dispose(), "dsh-skill-manager: skill market lifecycle"), new SkillManagerRpcService(ctx, skillManager, skillMarket), getOptionalService(ctx, "logger")?.info?.(
     `[dsh-skill-manager] active (skills=${skillManager.dshSkillsDir}, dataDir=${dataDir})`
   );
 }
 
 // packages/modules/toolsearch/src/host/index.ts
-var host_exports14 = {};
-__export(host_exports14, {
-  Config: () => Config12,
-  apply: () => apply18,
-  inject: () => inject15,
-  name: () => name17
+var host_exports12 = {};
+__export(host_exports12, {
+  Config: () => Config10,
+  apply: () => apply16,
+  inject: () => inject13,
+  name: () => name15
 });
-import path44 from "node:path";
-import Schema11 from "@deepseek-ai/schemastery";
-import { resolveDshHome as resolveDshHome11 } from "@deepseek-ai/dsh-home-paths";
+import path25 from "node:path";
+import Schema9 from "@deepseek-ai/schemastery";
+import { resolveDshHome as resolveDshHome9 } from "@deepseek-ai/dsh-home-paths";
+import { AgentToolRegistry as AgentToolRegistry2 } from "@deepseek-ai/dsh-tools/pipeline";
 
 // packages/modules/toolsearch/src/core/types.ts
 var TOOL_SEARCH_NAME = "ToolSearch", LOCAL_TOOL_SEARCH_NAME = "LocalToolSearch", DEFERRED_TOOL_CALL_NAME = "DeferredToolCall", RESERVED_PTC_TOOL_NAME = "run_code";
 function toolSearchNameForMode(mode) {
   return mode === "local" ? LOCAL_TOOL_SEARCH_NAME : TOOL_SEARCH_NAME;
 }
-function isToolSearchName(name21) {
-  return name21 === TOOL_SEARCH_NAME || name21 === LOCAL_TOOL_SEARCH_NAME;
+function isToolSearchName(name19) {
+  return name19 === TOOL_SEARCH_NAME || name19 === LOCAL_TOOL_SEARCH_NAME;
 }
-function isControlToolName(name21) {
-  return name21 === TOOL_SEARCH_NAME || name21 === LOCAL_TOOL_SEARCH_NAME || name21 === DEFERRED_TOOL_CALL_NAME || name21 === RESERVED_PTC_TOOL_NAME;
+function isControlToolName(name19) {
+  return name19 === TOOL_SEARCH_NAME || name19 === LOCAL_TOOL_SEARCH_NAME || name19 === DEFERRED_TOOL_CALL_NAME || name19 === RESERVED_PTC_TOOL_NAME;
 }
-function isMcpToolName(name21) {
-  return name21.startsWith("mcp__") && name21.indexOf("__", 5) > 5;
+function isMcpToolName(name19) {
+  return name19.startsWith("mcp__") && name19.indexOf("__", 5) > 5;
 }
-function parseMcpToolName(name21) {
-  let match = /^mcp__(.+?)__(.+)$/.exec(name21);
+function parseMcpToolName(name19) {
+  let match = /^mcp__(.+?)__(.+)$/.exec(name19);
   if (!(!match || !match[1] || !match[2]))
     return { serverName: match[1], toolName: match[2] };
 }
@@ -38993,8 +31418,8 @@ function renderLocalAlreadyLoadedReminder(names) {
     `Tool definitions already available in this conversation: ${names.join(", ")}. Use ${DEFERRED_TOOL_CALL_NAME} with {name, input} to execute these tools. Searching again does not execute them.`
   );
 }
-function renderUnloadedDirectCallError(name21, mode) {
-  return mode === "local" ? `Tool "${name21}" is a deferred tool whose schema is not loaded directly. Use ${LOCAL_TOOL_SEARCH_NAME} with {"query": "select:${name21}"} to load its schema, then invoke it through ${DEFERRED_TOOL_CALL_NAME} with {"name": "${name21}", "input": {...}}.` : `Tool "${name21}" is a deferred tool whose schema has not been loaded yet. Call ${TOOL_SEARCH_NAME} with {"query": "select:${name21}"} first to load and unlock its definition, then call ${name21} directly.`;
+function renderUnloadedDirectCallError(name19, mode) {
+  return mode === "local" ? `Tool "${name19}" is a deferred tool whose schema is not loaded directly. Use ${LOCAL_TOOL_SEARCH_NAME} with {"query": "select:${name19}"} to load its schema, then invoke it through ${DEFERRED_TOOL_CALL_NAME} with {"name": "${name19}", "input": {...}}.` : `Tool "${name19}" is a deferred tool whose schema has not been loaded yet. Call ${TOOL_SEARCH_NAME} with {"query": "select:${name19}"} first to load and unlock its definition, then call ${name19} directly.`;
 }
 function renderValidationCorrectionHint(tool, mode, baseError) {
   let searchName = mode === "local" ? LOCAL_TOOL_SEARCH_NAME : TOOL_SEARCH_NAME, schemaJson = JSON.stringify(tool.parameters ?? { type: "object", properties: {} }), lines = [
@@ -39025,28 +31450,28 @@ function renderStaticSystemPromptGuidance(mode) {
 }
 
 // packages/modules/toolsearch/src/host/rpc.ts
-import { Remote as Remote13, RemoteError as RemoteError13, TypertRemoteService as TypertRemoteService13 } from "@deepseek-ai/dsh-typert-protocol";
-var MUTATING_ENDPOINTS6 = /* @__PURE__ */ new Set(["updateSettings"]);
-function assertAuthorized9(endpoint, peer) {
-  if (!MUTATING_ENDPOINTS6.has(endpoint) || !peer) return;
+import { Remote as Remote11, RemoteError as RemoteError11, TypertRemoteService as TypertRemoteService11 } from "@deepseek-ai/dsh-typert-protocol";
+var MUTATING_ENDPOINTS4 = /* @__PURE__ */ new Set(["updateSettings"]);
+function assertAuthorized7(endpoint, peer) {
+  if (!MUTATING_ENDPOINTS4.has(endpoint) || !peer) return;
   let principalKind = peer?.principal?.kind, interactions = peer?.interactions;
   if (principalKind !== void 0 && principalKind !== "owner")
-    throw new RemoteError13("toolsearch/unauthorized", "Only the session owner may modify ToolSearch settings.", {
+    throw new RemoteError11("toolsearch/unauthorized", "Only the session owner may modify ToolSearch settings.", {
       endpoint
     });
   if (interactions !== void 0 && interactions !== "answer")
-    throw new RemoteError13("toolsearch/unauthorized", "This connection does not have permission to modify ToolSearch settings.", {
+    throw new RemoteError11("toolsearch/unauthorized", "This connection does not have permission to modify ToolSearch settings.", {
       endpoint
     });
 }
-var _status_dec2, _testSearch_dec, _catalog_dec, _updateSettings_dec4, _settings_dec2, _call_dec13, _a14, _init13, ToolSearchRpcService = class extends (_a14 = TypertRemoteService13, _call_dec13 = [Remote13], _settings_dec2 = [Remote13], _updateSettings_dec4 = [Remote13], _catalog_dec = [Remote13], _testSearch_dec = [Remote13], _status_dec2 = [Remote13], _a14) {
+var _status_dec2, _testSearch_dec, _catalog_dec, _updateSettings_dec2, _settings_dec2, _call_dec11, _a11, _init11, ToolSearchRpcService = class extends (_a11 = TypertRemoteService11, _call_dec11 = [Remote11], _settings_dec2 = [Remote11], _updateSettings_dec2 = [Remote11], _catalog_dec = [Remote11], _testSearch_dec = [Remote11], _status_dec2 = [Remote11], _a11) {
   constructor(ctx, service) {
     super(ctx, "dshToolsearch");
     this.service = service;
-    __runInitializers(_init13, 5, this);
+    __runInitializers(_init11, 5, this);
   }
   async invoke(endpoint, payload = {}) {
-    assertAuthorized9(endpoint, this.ctx?.invocation?.peer);
+    assertAuthorized7(endpoint, this.ctx?.invocation?.peer);
     try {
       switch (endpoint) {
         case "settings":
@@ -39066,12 +31491,12 @@ var _status_dec2, _testSearch_dec, _catalog_dec, _updateSettings_dec4, _settings
             typeof payload.sessionId == "string" ? payload.sessionId : void 0
           );
         default:
-          throw new RemoteError13("toolsearch/invalid", `Unknown dshToolsearch endpoint "${endpoint}".`, {
+          throw new RemoteError11("toolsearch/invalid", `Unknown dshToolsearch endpoint "${endpoint}".`, {
             endpoint
           });
       }
     } catch (error) {
-      throw error?.isDSHRemoteError ? error : new RemoteError13(
+      throw error?.isDSHRemoteError ? error : new RemoteError11(
         "toolsearch/error",
         error instanceof Error ? error.message : String(error),
         { endpoint },
@@ -39098,10 +31523,12 @@ var _status_dec2, _testSearch_dec, _catalog_dec, _updateSettings_dec4, _settings
     return this.invoke("status", payload);
   }
 };
-_init13 = __decoratorStart(_a14), __decorateElement(_init13, 1, "call", _call_dec13, ToolSearchRpcService), __decorateElement(_init13, 1, "settings", _settings_dec2, ToolSearchRpcService), __decorateElement(_init13, 1, "updateSettings", _updateSettings_dec4, ToolSearchRpcService), __decorateElement(_init13, 1, "catalog", _catalog_dec, ToolSearchRpcService), __decorateElement(_init13, 1, "testSearch", _testSearch_dec, ToolSearchRpcService), __decorateElement(_init13, 1, "status", _status_dec2, ToolSearchRpcService), __decoratorMetadata(_init13, ToolSearchRpcService);
+_init11 = __decoratorStart(_a11), __decorateElement(_init11, 1, "call", _call_dec11, ToolSearchRpcService), __decorateElement(_init11, 1, "settings", _settings_dec2, ToolSearchRpcService), __decorateElement(_init11, 1, "updateSettings", _updateSettings_dec2, ToolSearchRpcService), __decorateElement(_init11, 1, "catalog", _catalog_dec, ToolSearchRpcService), __decorateElement(_init11, 1, "testSearch", _testSearch_dec, ToolSearchRpcService), __decorateElement(_init11, 1, "status", _status_dec2, ToolSearchRpcService), __decoratorMetadata(_init11, ToolSearchRpcService);
 
 // packages/modules/toolsearch/src/host/service.ts
 import { createUserMessage as createUserMessage3 } from "@deepseek-ai/dsh-llm";
+import { scopeChainOf } from "@deepseek-ai/dsh-scope";
+import { RUN_CODE_NAME } from "@deepseek-ai/dsh-tools";
 
 // packages/modules/toolsearch/src/core/announcement.ts
 var MAX_REMOVED_NAME_LINES = 30, MCP_READDED_REASON = "(MCP server reconnected \u2014 names announced earlier in this conversation)", READDED_REASON = "in this session (announced earlier in this conversation)", AMBIENT_CONTEXT_NOTICE = "This is ambient context \u2014 do not narrate it to the user unless they ask or it is directly relevant to their request.", NATIVE_ADDED_HEADER = `The following deferred tools are now available via ${TOOL_SEARCH_NAME}. Their schemas are NOT loaded \u2014 calling them directly will fail until loaded. Use ${TOOL_SEARCH_NAME} with query "select:<name>[,<name>...]" to load tool schemas before calling them:`, LOCAL_ADDED_HEADER = `The following deferred tools are available via ${LOCAL_TOOL_SEARCH_NAME}. Use query "select:<name>[,<name>...]" to load their complete schemas, then call them through ${DEFERRED_TOOL_CALL_NAME} with {name, input}. Call resident tools directly:`, DELTA_MARKER_PREFIX = "<!-- dsh-toolsearch-delta:", DELTA_MARKER_SUFFIX = " -->";
@@ -39110,36 +31537,36 @@ function createEmptyAnnouncedState() {
 }
 function applyAnnouncementDelta(state, delta) {
   let readded = new Set(delta.readdedNames);
-  for (let name21 of delta.addedNames)
-    state.announced.add(name21), readded.has(name21) || state.listed.add(name21);
-  for (let name21 of delta.removedNames)
-    state.announced.delete(name21);
+  for (let name19 of delta.addedNames)
+    state.announced.add(name19), readded.has(name19) || state.listed.add(name19);
+  for (let name19 of delta.removedNames)
+    state.announced.delete(name19);
 }
 function computeAnnouncementDelta(params) {
-  let { previous, currentDeferred, currentAvailable, currentRegistered } = params, names = [...currentDeferred].sort(), addedNames = names.filter((name21) => !previous.announced.has(name21) || !previous.listed.has(name21)), readdedNames = names.filter((name21) => !previous.announced.has(name21) && previous.listed.has(name21)), removedNames = [...previous.announced].filter((name21) => !currentAvailable.has(name21)).sort();
+  let { previous, currentDeferred, currentAvailable, currentRegistered } = params, names = [...currentDeferred].sort(), addedNames = names.filter((name19) => !previous.announced.has(name19) || !previous.listed.has(name19)), readdedNames = names.filter((name19) => !previous.announced.has(name19) && previous.listed.has(name19)), removedNames = [...previous.announced].filter((name19) => !currentAvailable.has(name19)).sort();
   if (addedNames.length === 0 && removedNames.length === 0) return;
-  let hiddenNames = removedNames.filter((name21) => currentRegistered.has(name21));
+  let hiddenNames = removedNames.filter((name19) => currentRegistered.has(name19));
   return { addedNames, removedNames, readdedNames, hiddenNames };
 }
 function summarizeToolNames(names) {
   let counts = /* @__PURE__ */ new Map();
-  for (let name21 of names) {
-    let group = isMcpToolName(name21) ? `${name21.split("__", 2).join("__")}__*` : name21;
+  for (let name19 of names) {
+    let group = isMcpToolName(name19) ? `${name19.split("__", 2).join("__")}__*` : name19;
     counts.set(group, (counts.get(group) ?? 0) + 1);
   }
-  return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([name21, count2]) => count2 > 1 ? `${name21} (${count2})` : name21).join(", ");
+  return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([name19, count2]) => count2 > 1 ? `${name19} (${count2})` : name19).join(", ");
 }
 function renderAnnouncementBody(delta, mode) {
-  let searchName = toolSearchNameForMode(mode), noSearchNotice = `Do not search for them \u2014 ${searchName} will return no match`, readded = new Set(delta.readdedNames), listedNames = delta.addedNames.filter((name21) => !readded.has(name21)), paragraphs = [];
+  let searchName = toolSearchNameForMode(mode), noSearchNotice = `Do not search for them \u2014 ${searchName} will return no match`, readded = new Set(delta.readdedNames), listedNames = delta.addedNames.filter((name19) => !readded.has(name19)), paragraphs = [];
   if (listedNames.length > 0) {
     let header = mode === "local" ? LOCAL_ADDED_HEADER : NATIVE_ADDED_HEADER;
     paragraphs.push(`${header}
 ${listedNames.join(`
 `)}`);
   }
-  let readdedMcp = delta.readdedNames.filter(isMcpToolName), readdedOther = delta.readdedNames.filter((name21) => !isMcpToolName(name21)), availableAgain = (count2, reason, names) => `${count2} deferred tool${count2 === 1 ? " is" : "s are"} available again ${reason}: ${names}. Load via ${searchName} as before.`;
+  let readdedMcp = delta.readdedNames.filter(isMcpToolName), readdedOther = delta.readdedNames.filter((name19) => !isMcpToolName(name19)), availableAgain = (count2, reason, names) => `${count2} deferred tool${count2 === 1 ? " is" : "s are"} available again ${reason}: ${names}. Load via ${searchName} as before.`;
   if (readdedMcp.length > 0 && paragraphs.push(availableAgain(readdedMcp.length, MCP_READDED_REASON, summarizeToolNames(readdedMcp))), readdedOther.length > 0 && paragraphs.push(availableAgain(readdedOther.length, READDED_REASON, readdedOther.join(", "))), delta.removedNames.length > 0) {
-    let hiddenSet = new Set(delta.hiddenNames), hidden = delta.removedNames.filter((name21) => hiddenSet.has(name21)), departed = delta.removedNames.filter((name21) => !hiddenSet.has(name21)), disconnected = departed.filter(isMcpToolName), gone3 = departed.filter((name21) => !isMcpToolName(name21));
+    let hiddenSet = new Set(delta.hiddenNames), hidden = delta.removedNames.filter((name19) => hiddenSet.has(name19)), departed = delta.removedNames.filter((name19) => !hiddenSet.has(name19)), disconnected = departed.filter(isMcpToolName), gone3 = departed.filter((name19) => !isMcpToolName(name19));
     disconnected.length > 0 && paragraphs.push(
       disconnected.length > MAX_REMOVED_NAME_LINES ? `${disconnected.length} deferred tools are no longer available (MCP server disconnected): ${summarizeToolNames(disconnected)}. ${noSearchNotice}.` : `The following deferred tools are no longer available (their MCP server disconnected). ${noSearchNotice}:
 ${disconnected.join(`
@@ -39264,20 +31691,20 @@ function matchesAnyPattern(patterns, target) {
     if (wildcardMatches(pattern, target)) return !0;
   return !1;
 }
-function classifyToolCategory(name21) {
-  return isControlToolName(name21) ? "control" : isMcpToolName(name21) ? "mcp" : CORE_RESIDENT_TOOL_NAMES.has(name21) ? "core" : FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name21) ? "builtin" : "extension";
+function classifyToolCategory(name19) {
+  return isControlToolName(name19) ? "control" : isMcpToolName(name19) ? "mcp" : CORE_RESIDENT_TOOL_NAMES.has(name19) ? "core" : FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name19) ? "builtin" : "extension";
 }
-function shouldDeferTool(name21, options) {
-  if (isControlToolName(name21) || matchesAnyPattern(options.alwaysLoad, name21)) return !1;
-  if (matchesAnyPattern(options.alwaysDefer, name21) || options.definitionDeferLoading === !0) return !0;
+function shouldDeferTool(name19, options) {
+  if (isControlToolName(name19) || isMcpToolName(name19) && name19.endsWith("__load_tools") || matchesAnyPattern(options.alwaysLoad, name19)) return !1;
+  if (matchesAnyPattern(options.alwaysDefer, name19) || options.definitionDeferLoading === !0) return !0;
   switch (options.deferPolicy) {
     case "defer-all":
       return !0;
     case "mcp-and-extensions":
-      return isMcpToolName(name21) || !FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name21);
+      return isMcpToolName(name19) || !FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name19);
     case "core-resident":
     default:
-      return !CORE_RESIDENT_TOOL_NAMES.has(name21);
+      return !CORE_RESIDENT_TOOL_NAMES.has(name19);
   }
 }
 
@@ -39366,11 +31793,11 @@ function lookupSearchHint(toolName2, explicitHint) {
 
 // packages/modules/toolsearch/src/core/search.ts
 function tokenize(tool) {
-  let name21 = tool.name, mcp = tool.mcp ?? parseMcpToolName(name21), coarse = mcp ? [mcp.serverName.toLowerCase(), mcp.toolName.toLowerCase()] : [name21.toLowerCase()], parts = mcp ? coarse.flatMap((segment) => segment.split(/[\s_.-]+/)).filter(Boolean) : name21.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase().split(/\s+/).filter(Boolean);
+  let name19 = tool.name, mcp = tool.mcp ?? parseMcpToolName(name19), coarse = mcp ? [mcp.serverName.toLowerCase(), mcp.toolName.toLowerCase()] : [name19.toLowerCase()], parts = mcp ? coarse.flatMap((segment) => segment.split(/[\s_.-]+/)).filter(Boolean) : name19.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase().split(/\s+/).filter(Boolean);
   return { coarse, parts, full: parts.join(" "), mcp: !!mcp };
 }
-function resolveExactOrAlias(name21, catalog2) {
-  return catalog2.find((tool) => tool.name === name21 || tool.aliases?.includes(name21));
+function resolveExactOrAlias(name19, catalog2) {
+  return catalog2.find((tool) => tool.name === name19 || tool.aliases?.includes(name19));
 }
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -39390,16 +31817,16 @@ function scoreSearchTools(query, catalog2, maxResults = 5) {
   if (select) {
     let seen = /* @__PURE__ */ new Set(), matches = [];
     for (let raw of select[1].split(",")) {
-      let name21 = raw.trim();
-      if (!name21) continue;
-      let exact2 = resolveExactOrAlias(name21, deferred) ?? resolveExactOrAlias(name21, catalog2);
+      let name19 = raw.trim();
+      if (!name19) continue;
+      let exact2 = resolveExactOrAlias(name19, deferred) ?? resolveExactOrAlias(name19, catalog2);
       if (exact2) {
         seen.has(exact2.name) || (seen.add(exact2.name), matches.push({ name: exact2.name, score: 100, reason: "select" }));
         continue;
       }
       for (let tool of catalog2) {
         let mcp = tool.mcp ?? parseMcpToolName(tool.name);
-        mcp && (mcp.toolName === name21 || toModelVisibleMcpNamePart(mcp.toolName) === name21) && (seen.has(tool.name) || (seen.add(tool.name), matches.push({ name: tool.name, score: 100, reason: "select" })));
+        mcp && (mcp.toolName === name19 || toModelVisibleMcpNamePart(mcp.toolName) === name19) && (seen.has(tool.name) || (seen.add(tool.name), matches.push({ name: tool.name, score: 100, reason: "select" })));
       }
     }
     return matches;
@@ -39416,19 +31843,19 @@ function scoreSearchTools(query, catalog2, maxResults = 5) {
     keywords.map((term) => [term, buildTermMatcher(term)])
   );
   return deferred.map((tool, index2) => {
-    let name21 = tokenize(tool), description = tool.description?.toLowerCase() ?? "", hint = tool.searchHint?.toLowerCase() ?? "";
+    let name19 = tokenize(tool), description = tool.description?.toLowerCase() ?? "", hint = tool.searchHint?.toLowerCase() ?? "";
     if (!required.every((term) => {
       let matchWord = matchers.get(term);
-      return name21.parts.some((part) => part.includes(term)) || name21.coarse.some((part) => part.includes(term)) || matchWord(description) || matchWord(hint);
+      return name19.parts.some((part) => part.includes(term)) || name19.coarse.some((part) => part.includes(term)) || matchWord(description) || matchWord(hint);
     }))
       return { name: tool.name, score: 0, index: index2 };
     let score = 0;
     for (let term of keywords) {
       let matchWord = matchers.get(term);
-      name21.parts.includes(term) ? score += name21.mcp ? 12 : 10 : name21.parts.some((part) => part.includes(term)) && (score += name21.mcp ? 6 : 5), name21.coarse.includes(term) ? score += name21.mcp ? 12 : 10 : name21.coarse.some((part) => part.includes(term)) && (score += name21.mcp ? 4 : 3), name21.full.includes(term) && score === 0 && (score += 3), hint && matchWord(hint) && (score += 4), matchWord(description) && (score += 2);
+      name19.parts.includes(term) ? score += name19.mcp ? 12 : 10 : name19.parts.some((part) => part.includes(term)) && (score += name19.mcp ? 6 : 5), name19.coarse.includes(term) ? score += name19.mcp ? 12 : 10 : name19.coarse.some((part) => part.includes(term)) && (score += name19.mcp ? 4 : 3), name19.full.includes(term) && score === 0 && (score += 3), hint && matchWord(hint) && (score += 4), matchWord(description) && (score += 2);
     }
     return { name: tool.name, score, index: index2 };
-  }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, limit).map(({ name: name21, score }) => ({ name: name21, score, reason: "keyword" }));
+  }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, limit).map(({ name: name19, score }) => ({ name: name19, score, reason: "keyword" }));
 }
 function searchTools(query, catalog2, maxResults = 5) {
   return scoreSearchTools(query, catalog2, maxResults).map((entry2) => entry2.name);
@@ -39468,20 +31895,10 @@ function computeTokenSavings(params) {
 }
 
 // packages/modules/toolsearch/src/host/executor.ts
-import { randomUUID as randomUUID10 } from "node:crypto";
-var cachedPipelineCtor;
-async function loadToolExecutionPipeline() {
-  if (cachedPipelineCtor !== void 0) return cachedPipelineCtor;
-  try {
-    let mod = await import("@deepseek-ai/dsh-tools/pipeline");
-    cachedPipelineCtor = typeof mod.ToolExecutionPipeline == "function" ? mod.ToolExecutionPipeline : null;
-  } catch {
-    cachedPipelineCtor = null;
-  }
-  return cachedPipelineCtor;
-}
+import { randomUUID as randomUUID6 } from "node:crypto";
+import { ToolExecutionPipeline } from "@deepseek-ai/dsh-tools/pipeline";
 function isInvalidArgsResult(result2) {
-  if ((result2?.error?.info?.code ?? result2?.error?.code) === "INVALID_ARGS") return !0;
+  if ((result2?.error?.info?.code ?? result2?.error?.code) === "INVALID_TOOL_ARGUMENTS") return !0;
   let msg = String(result2?.error?.message ?? "");
   return /\binvalid arguments?\b|\bschema\b|\brequired\b/i.test(msg);
 }
@@ -39490,66 +31907,39 @@ function extractTextFromBlocks(content) {
 `) : "";
 }
 async function executeDeferredTarget(params) {
-  let { ctx, targetDef, targetSchema, targetInput, outerExec, wasDiscovered } = params, nestedCallId = `${String(outerExec?.callId ?? "deferred")}:${randomUUID10().slice(0, 8)}`, PipelineCtor = await loadToolExecutionPipeline();
-  if (PipelineCtor && ctx?.tools && ctx?.events) {
-    let pipeline = new PipelineCtor(ctx, {
-      get: (name21) => name21 === targetDef.name ? targetDef : void 0
-    }), rawExec = {
-      callId: nestedCallId,
-      rootCallId: outerExec?.rootCallId ?? outerExec?.callId ?? nestedCallId,
-      parent: outerExec?.callId,
-      name: targetDef.name,
-      arguments: targetInput,
-      ...outerExec?.agent !== void 0 ? { agent: outerExec.agent } : {},
-      signal: outerExec?.signal ?? new AbortController().signal
-    }, prepared2 = await pipeline.prepare(rawExec), outcome = prepared2;
-    prepared2.kind === "dispatch" && (outcome = await pipeline.dispatch(prepared2.exec));
-    let finalResult = await pipeline.complete(prepared2.exec, outcome), isError = finalResult?.isError === !0, rawContent = Array.isArray(finalResult?.content) ? finalResult.content.map((block) => ({ ...block })) : [];
-    if (isError) {
-      let baseError = typeof finalResult?.error?.message == "string" && finalResult.error.message.length > 0 ? finalResult.error.message : extractTextFromBlocks(rawContent) || `Deferred tool "${targetDef.name}" failed.`, errorMessage2 = !wasDiscovered && isInvalidArgsResult(finalResult) ? renderValidationCorrectionHint(targetSchema, "local", baseError) : baseError;
-      return {
-        isError: !0,
-        errorMessage: errorMessage2,
-        content: [{ type: "text", text: errorMessage2 }],
-        ...Array.isArray(finalResult?.additionalContexts) ? { additionalContexts: finalResult.additionalContexts } : {}
-      };
+  let { ctx, targetDef, targetSchema, targetInput, outerExec, wasDiscovered, resolveTarget } = params, nestedCallId = `${String(outerExec?.callId ?? "deferred")}:${randomUUID6().slice(0, 8)}`;
+  if (!ctx?.tools || !ctx?.events)
+    throw new Error("Deferred execution requires the DSH 0.3 tool pipeline.");
+  let pipeline = new ToolExecutionPipeline(ctx, {
+    get: (name19, _agent, toolStep) => {
+      if (name19 !== targetDef.name) return;
+      let current2 = resolveTarget ? resolveTarget() : targetDef;
+      return toolStep?.declares(current2) === !1 ? void 0 : current2;
     }
-    return {
-      isError: !1,
-      content: rawContent.length > 0 ? rawContent : [{ type: "text", text: "OK" }],
-      ...Array.isArray(finalResult?.additionalContexts) ? { additionalContexts: finalResult.additionalContexts } : {},
-      ...finalResult?.concludesTurn === !0 ? { concludesTurn: !0 } : {}
-    };
-  }
-  let deferredContexts = [], concluded = !1;
-  try {
-    let childExec = {
-      ...outerExec,
-      callId: nestedCallId,
-      name: targetDef.name,
-      arguments: targetInput,
-      deferContext(context) {
-        deferredContexts.push(context);
-      },
-      concludeTurn() {
-        concluded = !0;
-      }
-    }, returned = await targetDef.execute(targetInput, childExec), rendered = typeof targetDef?.output?.render == "function" ? targetDef.output.render(targetInput, returned) : [{ type: "text", text: typeof returned == "string" ? returned : JSON.stringify(returned) }];
-    return {
-      isError: !1,
-      content: Array.isArray(rendered) ? rendered : [{ type: "text", text: String(rendered ?? "") }],
-      ...deferredContexts.length > 0 ? { additionalContexts: deferredContexts } : {},
-      ...concluded ? { concludesTurn: !0 } : {}
-    };
-  } catch (error) {
-    let baseError = error instanceof Error ? error.message : String(error), invalidArgs = error?.code === "INVALID_ARGS" || /\binvalid arguments?\b/i.test(baseError), errorMessage2 = !wasDiscovered && invalidArgs ? renderValidationCorrectionHint(targetSchema, "local", baseError) : baseError;
+  }), rawExec = {
+    callId: nestedCallId,
+    rootCallId: outerExec?.rootCallId ?? outerExec?.callId ?? nestedCallId,
+    ...outerExec?.token !== void 0 ? { parent: { token: outerExec.token, host: outerExec.host } } : {},
+    name: targetDef.name,
+    arguments: targetInput,
+    ...outerExec?.agent !== void 0 ? { agent: outerExec.agent } : {},
+    signal: outerExec?.signal ?? new AbortController().signal
+  }, prepared2 = await pipeline.prepare(rawExec), outcome = prepared2.kind === "dispatch" ? await pipeline.dispatch(prepared2.exec) : prepared2, finalResult = await pipeline.complete(prepared2.exec, outcome), isError = finalResult?.isError === !0, rawContent = Array.isArray(finalResult?.content) ? finalResult.content.map((block) => ({ ...block })) : [];
+  if (isError) {
+    let baseError = typeof finalResult?.error?.message == "string" && finalResult.error.message.length > 0 ? finalResult.error.message : extractTextFromBlocks(rawContent) || `Deferred tool "${targetDef.name}" failed.`, errorMessage2 = !wasDiscovered && isInvalidArgsResult(finalResult) ? renderValidationCorrectionHint(targetSchema, "local", baseError) : baseError;
     return {
       isError: !0,
       errorMessage: errorMessage2,
       content: [{ type: "text", text: errorMessage2 }],
-      ...deferredContexts.length > 0 ? { additionalContexts: deferredContexts } : {}
+      ...Array.isArray(finalResult?.additionalContexts) ? { additionalContexts: finalResult.additionalContexts } : {}
     };
   }
+  return {
+    isError: !1,
+    content: rawContent.length > 0 ? rawContent : [{ type: "text", text: "OK" }],
+    ...Array.isArray(finalResult?.additionalContexts) ? { additionalContexts: finalResult.additionalContexts } : {},
+    ...finalResult?.concludesTurn === !0 ? { concludesTurn: !0 } : {}
+  };
 }
 
 // packages/modules/toolsearch/src/host/recovery.ts
@@ -39611,8 +32001,8 @@ function hydrateSessionToolSearchState(session) {
         let matches = extractMatchesFromResultEvent(event);
         if (matches.length === 0) continue;
         let inSurface = !hasSurfaceIndex || typeof event.seq == "number" && surfaceNodes.has(event.seq);
-        for (let name21 of matches)
-          allDiscovered.add(name21), inSurface ? surfaceDiscovered.add(name21) : preCompactDiscovered.add(name21);
+        for (let name19 of matches)
+          allDiscovered.add(name19), inSurface ? surfaceDiscovered.add(name19) : preCompactDiscovered.add(name19);
         continue;
       }
       if (event.type === "user/message") {
@@ -39631,10 +32021,10 @@ function hydrateSessionToolSearchState(session) {
 }
 
 // packages/modules/toolsearch/src/host/settings.ts
-import fs24 from "node:fs";
-import path43 from "node:path";
+import fs16 from "node:fs";
+import path24 from "node:path";
 var DEFAULT_TOOLSEARCH_SETTINGS = {
-  mode: "auto",
+  mode: "off",
   deferPolicy: "core-resident",
   maxResults: 5,
   applyToSubagents: !0,
@@ -39684,7 +32074,7 @@ var ToolSearchSettingsStore = class {
   loaded = !1;
   cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
   constructor(homeDir) {
-    this.homeDir = homeDir, this.filePath = homeDir && homeDir !== ":memory:" ? path43.join(homeDir, "settings.json") : null;
+    this.homeDir = homeDir, this.filePath = homeDir && homeDir !== ":memory:" ? path24.join(homeDir, "settings.json") : null;
   }
   ensureLoaded() {
     if (!this.loaded) {
@@ -39693,11 +32083,11 @@ var ToolSearchSettingsStore = class {
         return;
       }
       try {
-        if (!fs24.existsSync(this.filePath)) {
+        if (!fs16.existsSync(this.filePath)) {
           this.cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
           return;
         }
-        let raw = fs24.readFileSync(this.filePath, "utf8");
+        let raw = fs16.readFileSync(this.filePath, "utf8");
         this.cache = normalizeToolSearchSettings(JSON.parse(raw));
       } catch {
         this.cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
@@ -39706,20 +32096,20 @@ var ToolSearchSettingsStore = class {
   }
   persist() {
     if (!this.filePath) return;
-    let dir = path43.dirname(this.filePath);
-    fs24.mkdirSync(dir, { recursive: !0 });
+    let dir = path24.dirname(this.filePath);
+    fs16.mkdirSync(dir, { recursive: !0 });
     let serialized = `${JSON.stringify(this.cache, null, 2)}
 `, tmpPath = `${this.filePath}.tmp-${process.pid}-${Date.now()}`;
     try {
-      fs24.writeFileSync(tmpPath, serialized, "utf8");
+      fs16.writeFileSync(tmpPath, serialized, "utf8");
       try {
-        fs24.renameSync(tmpPath, this.filePath);
+        fs16.renameSync(tmpPath, this.filePath);
       } catch {
-        fs24.writeFileSync(this.filePath, serialized, "utf8");
+        fs16.writeFileSync(this.filePath, serialized, "utf8");
       }
     } finally {
       try {
-        fs24.existsSync(tmpPath) && fs24.unlinkSync(tmpPath);
+        fs16.existsSync(tmpPath) && fs16.unlinkSync(tmpPath);
       } catch {
       }
     }
@@ -39775,12 +32165,6 @@ function cloneSettings(settings) {
 }
 
 // packages/modules/toolsearch/src/host/service.ts
-function setsEqual(a, b) {
-  if (a.size !== b.size) return !1;
-  for (let item of a)
-    if (!b.has(item)) return !1;
-  return !0;
-}
 function isAgentSubagent(agent) {
   let depth = Number(agent?.session?.header?.delegationDepth ?? 0);
   return !!(Number.isFinite(depth) && depth > 0 || typeof agent?.session?.header?.parentSessionId == "string" && agent.session.header.parentSessionId.length > 0);
@@ -39806,8 +32190,9 @@ function toSchemaLike(def) {
   };
 }
 var ToolSearchService = class {
-  constructor(ctx, homeDir) {
+  constructor(ctx, homeDir, controlRegistry) {
     this.ctx = ctx;
+    this.controlRegistry = controlRegistry;
     this.settingsStore = new ToolSearchSettingsStore(homeDir);
   }
   settingsStore;
@@ -39833,47 +32218,23 @@ var ToolSearchService = class {
     }
   }
   getScopeDefinitions(scope) {
-    let map = /* @__PURE__ */ new Map();
     try {
-      let defs = typeof this.ctx?.tools?.definitions == "function" ? this.ctx.tools.definitions(scope) : [];
-      if (Array.isArray(defs))
-        for (let def of defs)
-          def && typeof def.name == "string" && map.set(def.name, def);
-    } catch {
+      let definitions = this.ctx.tools.getAll(scope);
+      return new Map(definitions.map((definition) => [definition.name, definition]));
+    } catch (error) {
+      if (error?.code !== "TOOL_REGISTRY_UNAVAILABLE") throw error;
+      return /* @__PURE__ */ new Map();
     }
-    return map;
   }
   /** Read every global registered tool definition from DSH ToolsService. */
   getGlobalDefinitions() {
     return this.getScopeDefinitions(void 0);
   }
-  getAgentPresetScopeKey(agent) {
-    let agentPresets = this.getAgentPresetsService();
-    if (!(!agentPresets || typeof agentPresets.generationFor != "function"))
-      try {
-        return ((agent?.ctx ? agentPresets.generationFor(agent.ctx) : void 0) ?? agentPresets.generationFor(agent))?.key;
-      } catch {
-        return;
-      }
-  }
-  /**
-   * Read every inherited (global + enclosing agent-preset) tool definition available to `agent`
-   * before our own `agent.ctx.tools.restrict({ deny })` filter is applied.
-   */
-  getAgentInheritedDefinitions(agent, agentView, knownDefs) {
-    let map = this.getGlobalDefinitions(), presetKey = this.getAgentPresetScopeKey(agent);
-    if (presetKey !== void 0)
-      for (let [name21, def] of this.getScopeDefinitions(presetKey))
-        map.set(name21, def);
-    for (let [name21, def] of agentView.visible.entries())
-      agentView.restrictableNames.has(name21) && map.set(name21, def);
-    if (knownDefs) {
-      for (let [name21, def] of map.entries())
-        agentView.restrictableNames.has(name21) && knownDefs.set(name21, def);
-      for (let name21 of [...knownDefs.keys()])
-        agentView.restrictableNames.has(name21) ? map.has(name21) || map.set(name21, knownDefs.get(name21)) : knownDefs.delete(name21);
-    }
-    return map;
+  getInheritedDefinitions(agent) {
+    let definitions = this.getGlobalDefinitions();
+    for (let scope of scopeChainOf(agent).slice(1).reverse())
+      for (let [name19, definition] of this.getScopeDefinitions(scope)) definitions.set(name19, definition);
+    return definitions;
   }
   /**
    * Read the combined catalog across the global root scope and mounted agent presets
@@ -39882,42 +32243,14 @@ var ToolSearchService = class {
   getCatalogDefinitions(extraScopeKeys = []) {
     let map = this.getGlobalDefinitions(), mergeScope = (scopeKey) => {
       if (scopeKey != null)
-        for (let [name21, def] of this.getScopeDefinitions(scopeKey))
-          map.set(name21, def);
-    }, agentPresets = this.getAgentPresetsService();
-    if (agentPresets)
-      try {
-        let defaultId = typeof agentPresets.defaultId == "string" ? agentPresets.defaultId : void 0, defaultKey = defaultId ? agentPresets.definitions?.get?.(defaultId)?.generation?.key : void 0;
-        if (defaultKey !== void 0)
-          mergeScope(defaultKey);
-        else if (agentPresets.generations && typeof agentPresets.generations.keys == "function")
-          for (let key of agentPresets.generations.keys()) mergeScope(key);
-      } catch {
-      }
+        for (let [name19, def] of this.getScopeDefinitions(scopeKey))
+          map.set(name19, def);
+    };
     for (let key of extraScopeKeys) mergeScope(key);
-    for (let state of this.managed.values()) {
-      mergeScope(this.getAgentPresetScopeKey(state.agent));
-      for (let [name21, def] of state.knownDefs.entries())
-        map.has(name21) || map.set(name21, def);
-    }
+    for (let state of this.managed.values())
+      for (let [name19, def] of state.availableDefs.entries())
+        map.has(name19) || map.set(name19, def);
     return map;
-  }
-  getAgentView(agent) {
-    try {
-      if (typeof this.ctx?.tools?.view == "function") {
-        let view = this.ctx.tools.view(agent);
-        return {
-          visible: view?.visible instanceof Map ? view.visible : /* @__PURE__ */ new Map(),
-          restrictableNames: view?.restrictableNames instanceof Set ? view.restrictableNames : /* @__PURE__ */ new Set()
-        };
-      }
-    } catch {
-    }
-    let defs = typeof this.ctx?.tools?.definitions == "function" ? this.ctx.tools.definitions(agent) : [], visible = /* @__PURE__ */ new Map();
-    for (let def of Array.isArray(defs) ? defs : [])
-      def && typeof def.name == "string" && visible.set(def.name, def);
-    let globals = this.getGlobalDefinitions();
-    return { visible, restrictableNames: new Set(globals.keys()) };
   }
   /** Resolve `auto` against `ctx.llm.resolveModelInfo` (`toolUpdate`) with caching. */
   async resolveModeForAgent(agent, modelSelection, signal) {
@@ -39955,19 +32288,14 @@ var ToolSearchService = class {
     if (!agentId) return;
     let existing = this.managed.get(agentId);
     if (existing) return existing;
-    let sessionId = typeof agent?.session?.id == "string" ? agent.session.id : agentId, hydrated = hydrateSessionToolSearchState(agent?.session), agentView = this.getAgentView(agent), knownDefs = /* @__PURE__ */ new Map(), inheritedDefs = this.getAgentInheritedDefinitions(agent, agentView, knownDefs), externallyDenied = /* @__PURE__ */ new Set();
-    for (let name21 of inheritedDefs.keys())
-      !agentView.visible.has(name21) && !isControlToolName(name21) && externallyDenied.add(name21);
-    let route = readAgentModelRoute(agent), state = {
+    let sessionId = typeof agent?.session?.id == "string" ? agent.session.id : agentId, hydrated = hydrateSessionToolSearchState(agent?.session), state = {
       agentId,
       sessionId,
       agent,
       isSubagent: isAgentSubagent(agent),
       resolvedMode: this.resolveSyncModeHint(agent),
-      modelKey: route.provider && route.model ? `${route.provider}/${route.model}` : "",
-      knownDefs,
+      availableDefs: /* @__PURE__ */ new Map(),
       ourDenied: /* @__PURE__ */ new Set(),
-      externallyDenied,
       restrictDisposer: void 0,
       discoveredInSurface: hydrated.surfaceDiscovered,
       preCompactDiscovered: hydrated.preCompactDiscovered,
@@ -39979,12 +32307,10 @@ var ToolSearchService = class {
   }
   detachAgent(agentId) {
     let state = this.managed.get(agentId);
-    state && (this.releaseRestriction(state), this.managed.delete(agentId));
+    state && (this.managed.delete(agentId), this.controlRegistry.set(state.agent, []), this.releaseRestriction(state));
   }
   disposeAll() {
-    for (let state of this.managed.values())
-      this.releaseRestriction(state);
-    this.managed.clear();
+    for (let id of this.managed.keys()) this.detachAgent(id);
   }
   releaseRestriction(state) {
     if (!state.restrictDisposer) return;
@@ -40004,122 +32330,84 @@ var ToolSearchService = class {
     if (currentSig === state.surfaceSignature) return;
     let hydrated = hydrateSessionToolSearchState(state.agent?.session), previousLive = /* @__PURE__ */ new Set([...state.discoveredInSurface, ...state.preCompactDiscovered]), hydratedAll = hydrated.allDiscovered;
     state.discoveredInSurface = hydrated.surfaceDiscovered, state.preCompactDiscovered = hydrated.preCompactDiscovered;
-    for (let name21 of previousLive)
-      !state.discoveredInSurface.has(name21) && !hydratedAll.has(name21) && (hydrated.preCompactDiscovered.size > 0 || hydrated.surfaceDiscovered.size === 0) && state.preCompactDiscovered.add(name21);
+    for (let name19 of previousLive)
+      !state.discoveredInSurface.has(name19) && !hydratedAll.has(name19) && (hydrated.preCompactDiscovered.size > 0 || hydrated.surfaceDiscovered.size === 0) && state.preCompactDiscovered.add(name19);
     state.announcedState = hydrated.announcedState, state.surfaceSignature = currentSig;
   }
-  /** Recompute and atomically swap `agent.ctx.tools.restrict({ deny })` without triggering re-entrancy loops. */
   syncAgentRestriction(state) {
-    let settings = this.settingsStore.get(), agentView = this.getAgentView(state.agent), inheritedDefs = this.getAgentInheritedDefinitions(state.agent, agentView, state.knownDefs);
-    for (let name21 of inheritedDefs.keys())
-      isControlToolName(name21) || (agentView.visible.has(name21) ? state.externallyDenied.delete(name21) : state.ourDenied.has(name21) || state.externallyDenied.add(name21));
-    for (let name21 of [...state.externallyDenied])
-      inheritedDefs.has(name21) || state.externallyDenied.delete(name21);
-    let active = state.resolvedMode !== "off" && !(state.isSubagent && !settings.applyToSubagents), nextDenied = /* @__PURE__ */ new Set();
-    if (active) {
-      for (let [name21, def] of inheritedDefs.entries())
-        if (!(isControlToolName(name21) || !agentView.restrictableNames.has(name21) || state.externallyDenied.has(name21) || !shouldDeferTool(name21, {
-          deferPolicy: settings.deferPolicy,
-          alwaysLoad: settings.alwaysLoad,
-          alwaysDefer: settings.alwaysDefer,
-          definitionDeferLoading: def?.deferLoading === !0
-        }))) {
-          if (state.resolvedMode === "native") {
-            if (state.discoveredInSurface.has(name21) || state.preCompactDiscovered.has(name21)) continue;
-          } else if (state.resolvedMode === "local" && state.preCompactDiscovered.has(name21))
-            continue;
-          nextDenied.add(name21);
-        }
-    }
-    if (setsEqual(nextDenied, state.ourDenied)) return;
-    let scopedTools = state.agent?.ctx?.tools;
-    if (!scopedTools || typeof scopedTools.restrict != "function") {
-      state.ourDenied = nextDenied;
-      return;
-    }
-    let prev = this.applyingRestriction;
+    if (this.applyingRestriction) return;
+    let settings = this.settingsStore.get();
     this.applyingRestriction = !0;
     try {
-      if (state.restrictDisposer) {
-        try {
-          state.restrictDisposer();
-        } catch {
+      this.releaseRestriction(state);
+      let visible = this.getScopeDefinitions(state.agent);
+      for (let name19 of visible.keys())
+        (isControlToolName(name19) || name19 === RUN_CODE_NAME) && visible.delete(name19);
+      state.availableDefs = visible;
+      let nextDenied = /* @__PURE__ */ new Set(), hasConfiguredDeferred = !1;
+      if (state.resolvedMode !== "off" && !(state.isSubagent && !settings.applyToSubagents)) {
+        let inherited = this.getInheritedDefinitions(state.agent);
+        for (let [name19, definition] of visible) {
+          let inheritedDefinition = inherited.get(name19);
+          !inheritedDefinition || definition !== inheritedDefinition || shouldDeferTool(name19, {
+            deferPolicy: settings.deferPolicy,
+            alwaysLoad: settings.alwaysLoad,
+            alwaysDefer: settings.alwaysDefer,
+            definitionDeferLoading: definition.deferLoading === !0
+          }) && (hasConfiguredDeferred = !0, !state.preCompactDiscovered.has(name19) && (state.resolvedMode === "native" && state.discoveredInSurface.has(name19) || nextDenied.add(name19)));
         }
-        state.restrictDisposer = void 0;
       }
-      if (nextDenied.size > 0) {
-        let denyList = [...nextDenied].sort();
-        state.restrictDisposer = scopedTools.restrict({ deny: denyList });
-      }
-      state.ourDenied = nextDenied;
+      this.controlRegistry.set(state.agent, hasConfiguredDeferred ? state.resolvedMode === "native" ? [TOOL_SEARCH_NAME] : [LOCAL_TOOL_SEARCH_NAME, DEFERRED_TOOL_CALL_NAME] : []), nextDenied.size > 0 && (state.restrictDisposer = state.agent.ctx.tools.restrict({ deny: [...nextDenied].sort() })), state.ourDenied = nextDenied;
     } catch (error) {
-      this.ctx?.logger?.warn?.(
+      state.availableDefs = /* @__PURE__ */ new Map(), state.ourDenied.clear(), this.controlRegistry.set(state.agent, []), this.ctx?.logger?.warn?.(
         `[dsh-toolsearch] failed to apply scoped tool restriction for agent "${state.agentId}": ${error instanceof Error ? error.message : String(error)}`
-      ), state.ourDenied = /* @__PURE__ */ new Set();
+      );
     } finally {
-      this.applyingRestriction = prev;
+      this.applyingRestriction = !1;
     }
   }
   onToolsChanged() {
     this.applyingRestriction || this.syncAllAgents();
   }
   onSessionEvent(session, event) {
-    if (!(!session || !event) && !(event.type !== "model/selection" && event.type !== "compaction/summary" && event.type !== "compaction/end")) {
+    if (!(!session || !event) && !(event.type !== "model/selection" && event.type !== "agent-preset/selected" && event.type !== "compaction/summary" && event.type !== "compaction/end")) {
       for (let state of this.managed.values())
-        if (!(state.agent?.session !== session && state.sessionId !== session.id)) {
+        if (!(state.agent?.session !== session && state.sessionId !== session.id))
           if (event.type === "compaction/summary" || event.type === "compaction/end")
             this.refreshSurfaceStateIfChanged(state), this.syncAgentRestriction(state);
           else if (event.type === "model/selection") {
             let route = { provider: event.data?.provider, model: event.data?.model };
-            this.resolveModeForAgent(state.agent, route).then((mode) => {
-              state.resolvedMode = mode, state.modelKey = route.provider && route.model ? `${route.provider}/${route.model}` : "", this.syncAgentRestriction(state);
+            this.prepareAgentStep(state.agent, route).catch((error) => {
+              this.ctx?.logger?.warn?.(
+                `[dsh-toolsearch] failed to update agent "${state.agentId}" after model selection: ${error instanceof Error ? error.message : String(error)}`
+              );
             });
-          }
-        }
+          } else
+            this.syncAgentRestriction(state);
     }
   }
   syncAllAgents() {
     for (let state of this.managed.values())
       state.resolvedMode = this.resolveSyncModeHint(state.agent), this.syncAgentRestriction(state);
   }
-  /** Step-time activation check (`when` callback for ToolSearch / LocalToolSearch / DeferredToolCall). */
-  async shouldAdmitControlTool(controlName, context) {
-    let agent = context?.agent;
-    if (!agent) return !1;
+  async prepareAgentStep(agent, modelSelection, signal) {
     let state = this.attachAgent(agent);
-    if (!state) return !1;
-    let mode = await this.resolveModeForAgent(agent, context.modelSelection, context.signal), route = readAgentModelRoute(agent, context.modelSelection), nextModelKey = route.provider && route.model ? `${route.provider}/${route.model}` : "";
-    return (state.resolvedMode !== mode || state.modelKey !== nextModelKey) && (state.resolvedMode = mode, state.modelKey = nextModelKey, this.syncAgentRestriction(state)), mode === "off" || !this.hasConfiguredDeferredTools(state) ? !1 : controlName === TOOL_SEARCH_NAME ? mode === "native" : mode === "local";
-  }
-  hasConfiguredDeferredTools(state) {
-    let settings = this.settingsStore.get(), agentView = this.getAgentView(state.agent), inheritedDefs = this.getAgentInheritedDefinitions(state.agent, agentView, state.knownDefs);
-    for (let [name21, def] of inheritedDefs.entries())
-      if (!isControlToolName(name21) && agentView.restrictableNames.has(name21) && !state.externallyDenied.has(name21) && shouldDeferTool(name21, {
-        deferPolicy: settings.deferPolicy,
-        alwaysLoad: settings.alwaysLoad,
-        alwaysDefer: settings.alwaysDefer,
-        definitionDeferLoading: def?.deferLoading === !0
-      }))
-        return !0;
-    return !1;
+    if (!state) return;
+    let mode = await this.resolveModeForAgent(agent, modelSelection, signal);
+    signal?.aborted || this.managed.get(state.agentId) !== state || (state.resolvedMode = mode, this.refreshSurfaceStateIfChanged(state), this.syncAgentRestriction(state));
   }
   /** Build the complete allowed candidate catalog for one agent (never exposes externally denied tools). */
   buildAgentCatalog(state) {
-    let agentView = this.getAgentView(state.agent), inheritedDefs = this.getAgentInheritedDefinitions(state.agent, agentView, state.knownDefs), defsByName = /* @__PURE__ */ new Map(), registeredNames = /* @__PURE__ */ new Set();
-    for (let [name21, def] of inheritedDefs.entries())
-      registeredNames.add(name21), !isControlToolName(name21) && (state.externallyDenied.has(name21) || defsByName.set(name21, def));
-    for (let [name21, def] of agentView.visible.entries())
-      registeredNames.add(name21), !isControlToolName(name21) && defsByName.set(name21, def);
-    let candidates = [];
-    for (let name21 of [...defsByName.keys()].sort()) {
-      let def = defsByName.get(name21), schema = toSchemaLike(def);
+    let defsByName = state.availableDefs, registeredNames = /* @__PURE__ */ new Set([...this.getInheritedDefinitions(state.agent).keys(), ...defsByName.keys()]), candidates = [];
+    for (let name19 of [...defsByName.keys()].sort()) {
+      let def = defsByName.get(name19), schema = toSchemaLike(def);
       candidates.push({
-        name: name21,
+        name: name19,
         description: schema.description,
-        searchHint: lookupSearchHint(name21, typeof def.searchHint == "string" ? def.searchHint : void 0),
-        mcp: parseMcpToolName(name21),
-        deferred: state.ourDenied.has(name21),
-        category: classifyToolCategory(name21),
+        searchHint: lookupSearchHint(name19, typeof def.searchHint == "string" ? def.searchHint : void 0),
+        mcp: parseMcpToolName(name19),
+        deferred: state.ourDenied.has(name19),
+        category: classifyToolCategory(name19),
         parameters: schema.parameters,
         estimatedTokens: estimateToolSchemaTokens(schema)
       });
@@ -40150,7 +32438,7 @@ var ToolSearchService = class {
           deferred,
           parameters: schema.parameters
         };
-      }), matches2 = searchTools(query, catalog2, maxResults), defs = matches2.map((name21) => globals.get(name21)).filter(Boolean).map(toSchemaLike), renderedText = defs.length > 0 ? `${renderFunctionsBlock(defs)}
+      }), matches2 = searchTools(query, catalog2, maxResults), defs = matches2.map((name19) => globals.get(name19)).filter(Boolean).map(toSchemaLike), renderedText = defs.length > 0 ? `${renderFunctionsBlock(defs)}
 ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLoadedReminder(matches2)}` : NO_MATCHING_TOOLS_MESSAGE;
       return {
         query,
@@ -40175,11 +32463,11 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
         renderedText: NO_MATCHING_TOOLS_MESSAGE
       };
     let newlyLoadedDeferred = [], alreadyLoadedDeferred = [], schemasToRender = [];
-    for (let name21 of matches) {
-      let def = defsByName.get(name21);
+    for (let name19 of matches) {
+      let def = defsByName.get(name19);
       if (!def) continue;
-      let isCurrentlyDeferred = state.ourDenied.has(name21), alreadyVisible = state.discoveredInSurface.has(name21);
-      isCurrentlyDeferred && alreadyVisible ? alreadyLoadedDeferred.push(name21) : (schemasToRender.push(toSchemaLike(def)), isCurrentlyDeferred && (newlyLoadedDeferred.push(name21), state.discoveredInSurface.add(name21)));
+      let isCurrentlyDeferred = state.ourDenied.has(name19), alreadyVisible = state.discoveredInSurface.has(name19);
+      isCurrentlyDeferred && alreadyVisible ? alreadyLoadedDeferred.push(name19) : (schemasToRender.push(toSchemaLike(def)), isCurrentlyDeferred && (newlyLoadedDeferred.push(name19), state.discoveredInSurface.add(name19)));
     }
     newlyLoadedDeferred.length > 0 && (state.stats.toolsLoaded += newlyLoadedDeferred.length, invokedMode === "native" && this.syncAgentRestriction(state));
     let chunks = [];
@@ -40207,10 +32495,10 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
       throw new Error("DeferredToolCall requires an object `input` argument.");
     if (isControlToolName(targetName))
       throw new Error(`Tool "${targetName}" is a control tool and cannot be invoked through ${DEFERRED_TOOL_CALL_NAME}.`);
-    let agent = exec2?.agent, state = agent ? this.attachAgent(agent) : void 0, targetDef = state ? this.getAgentInheritedDefinitions(state.agent, this.getAgentView(state.agent), state.knownDefs).get(targetName) : this.getCatalogDefinitions().get(targetName);
-    if (!targetDef || state?.externallyDenied.has(targetName))
+    let agent = exec2?.agent, state = agent ? this.attachAgent(agent) : void 0, targetDef = state?.availableDefs.get(targetName);
+    if (!state || !targetDef)
       throw new Error(`Deferred tool "${targetName}" is not available in this session.`);
-    if (state && !state.ourDenied.has(targetName))
+    if (!state.ourDenied.has(targetName))
       throw new Error(
         `Call ${targetName} directly using its normal tool call. ${DEFERRED_TOOL_CALL_NAME} is only for deferred tools.`
       );
@@ -40221,6 +32509,7 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
       targetSchema: toSchemaLike(targetDef),
       targetInput,
       outerExec: exec2,
+      resolveTarget: () => state.ourDenied.has(targetName) ? state.availableDefs.get(targetName) : void 0,
       wasDiscovered
     });
   }
@@ -40230,7 +32519,6 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
     if (!settings.announceInContext) return;
     let state = this.attachAgent(agent);
     if (!state || state.resolvedMode === "off" || state.isSubagent && !settings.applyToSubagents) return;
-    this.refreshSurfaceStateIfChanged(state), this.syncAgentRestriction(state);
     let { availableNames, registeredNames } = this.buildAgentCatalog(state), delta = computeAnnouncementDelta({
       previous: state.announcedState,
       currentDeferred: state.ourDenied,
@@ -40251,7 +32539,7 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
   }
   /** Enhance `ToolNotFoundError` when the model tries to call an unloaded deferred tool directly. */
   getUnloadedDirectCallGuidance(exec2, result2) {
-    if (!result2?.isError || !exec2?.agent || typeof exec2.name != "string") return;
+    if (!result2?.isError || exec2.definition || exec2.parent || !exec2.agent) return;
     let state = this.managed.get(String(exec2.agent.id ?? ""));
     if (!state || state.resolvedMode === "off" || !state.ourDenied.has(exec2.name)) return;
     let code = result2?.error?.info?.code ?? result2?.error?.code, message = String(result2?.error?.message ?? "");
@@ -40265,26 +32553,26 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
   /** Produce live catalog, token savings, and per-session stats for the Settings UI. */
   getCatalogSnapshot(sessionId, extraScopeKeys = []) {
     let settings = this.settingsStore.get(), catalogDefs = this.getCatalogDefinitions(extraScopeKeys), allSchemas = [], deferredNames = /* @__PURE__ */ new Set(), items = [];
-    for (let name21 of [...catalogDefs.keys()]) {
-      if (isControlToolName(name21)) continue;
-      let def = catalogDefs.get(name21), schema = toSchemaLike(def);
+    for (let name19 of [...catalogDefs.keys()]) {
+      if (isControlToolName(name19)) continue;
+      let def = catalogDefs.get(name19), schema = toSchemaLike(def);
       allSchemas.push(schema);
-      let pinnedResident = matchesAnyPattern(settings.alwaysLoad, name21), pinnedDeferred = !pinnedResident && matchesAnyPattern(settings.alwaysDefer, name21), deferred = settings.mode !== "off" && shouldDeferTool(name21, {
+      let pinnedResident = matchesAnyPattern(settings.alwaysLoad, name19), pinnedDeferred = !pinnedResident && matchesAnyPattern(settings.alwaysDefer, name19), deferred = settings.mode !== "off" && shouldDeferTool(name19, {
         deferPolicy: settings.deferPolicy,
         alwaysLoad: settings.alwaysLoad,
         alwaysDefer: settings.alwaysDefer,
         definitionDeferLoading: def.deferLoading === !0
       });
-      deferred && deferredNames.add(name21);
-      let mcp = parseMcpToolName(name21);
+      deferred && deferredNames.add(name19);
+      let mcp = parseMcpToolName(name19);
       items.push({
-        name: name21,
+        name: name19,
         description: schema.description ?? "",
-        category: classifyToolCategory(name21),
+        category: classifyToolCategory(name19),
         deferred,
         override: pinnedResident ? "pinned-resident" : pinnedDeferred ? "pinned-deferred" : "policy",
         estimatedTokens: estimateToolSchemaTokens(schema),
-        ...lookupSearchHint(name21) ? { searchHint: lookupSearchHint(name21) } : {},
+        ...lookupSearchHint(name19) ? { searchHint: lookupSearchHint(name19) } : {},
         ...mcp ? { mcpServer: mcp.serverName } : {}
       });
     }
@@ -40371,8 +32659,8 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
 };
 
 // packages/modules/toolsearch/src/host/index.ts
-var name17 = "dsh-toolsearch", inject15 = ["tools", "systemPrompt", "llm", "typertGateway"], Config12 = Schema11.object({
-  dataDir: Schema11.string().default("")
+var name15 = "dsh-toolsearch", inject13 = ["tools", "systemPrompt", "llm", "typertGateway"], Config10 = Schema9.object({
+  dataDir: Schema9.string().default("")
 }), TOOL_SEARCH_PARAMETERS = {
   type: "object",
   additionalProperties: !1,
@@ -40436,13 +32724,14 @@ function buildSearchToolDefinition(toolName2, mode, description, service) {
         return [{ type: "text", text: value.renderedText }];
       },
       presentationMeta(_args, value) {
+        let result2 = value;
         return {
           dshToolsearch: {
-            mode: value.mode,
-            query: value.query,
-            matches: value.matches,
-            loaded: value.loaded,
-            alreadyLoaded: value.already_loaded
+            mode: result2.mode,
+            query: result2.query,
+            matches: result2.matches,
+            loaded: result2.loaded,
+            alreadyLoaded: result2.already_loaded
           }
         };
       }
@@ -40460,6 +32749,7 @@ function buildSearchToolDefinition(toolName2, mode, description, service) {
       };
     },
     async execute(args, exec2) {
+      if (!exec2.agent) throw new Error("ToolSearch requires an agent.");
       if (exec2?.signal?.aborted) throw new Error("ToolSearch was cancelled.");
       let query = typeof args?.query == "string" ? args.query : "", maxResults = typeof args?.max_results == "number" && Number.isFinite(args.max_results) ? args.max_results : void 0;
       return service.executeSearch(mode, { query, max_results: maxResults }, exec2);
@@ -40474,7 +32764,7 @@ function buildDeferredCallToolDefinition(service) {
     output: {
       schema: DEFERRED_TOOL_CALL_OUTPUT_SCHEMA,
       render(_args, value) {
-        return value.blocks;
+        return [...value.blocks];
       }
     },
     presentCall(args) {
@@ -40487,6 +32777,7 @@ function buildDeferredCallToolDefinition(service) {
       };
     },
     async execute(args, exec2) {
+      if (!exec2.agent) throw new Error("DeferredToolCall requires an agent.");
       let result2 = await service.executeDeferredCall(
         {
           name: typeof args?.name == "string" ? args.name : "",
@@ -40509,13 +32800,13 @@ function resolveDataDir5(config) {
   let configured = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
   if (configured) return configured;
   try {
-    return path44.join(resolveDshHome11(), "dsh-toolsearch");
+    return path25.join(resolveDshHome9(), "dsh-toolsearch");
   } catch {
     return ":memory:";
   }
 }
-function apply18(ctx, config = {}) {
-  let homeDir = resolveDataDir5(config), service = new ToolSearchService(ctx, homeDir), nativeSearchTool = buildSearchToolDefinition(
+function apply16(ctx, config = {}) {
+  let homeDir = resolveDataDir5(config), controlRegistry = new AgentToolRegistry2(), service = new ToolSearchService(ctx, homeDir, controlRegistry), nativeSearchTool = buildSearchToolDefinition(
     TOOL_SEARCH_NAME,
     "native",
     NATIVE_TOOL_SEARCH_DESCRIPTION,
@@ -40530,45 +32821,37 @@ function apply18(ctx, config = {}) {
     { name: localSearchTool.name, description: localSearchTool.description, parameters: localSearchTool.parameters },
     { name: deferredCallTool.name, description: deferredCallTool.description, parameters: deferredCallTool.parameters }
   ];
-  service.setControlToolSchemas(controlSchemas), ctx.effect(() => () => service.disposeAll(), "dsh-toolsearch: release scoped restrictions"), ctx.effect(
-    () => ctx.tools.register(nativeSearchTool, {
-      when: (context) => service.shouldAdmitControlTool(TOOL_SEARCH_NAME, context)
-    }),
-    "dsh-toolsearch: ToolSearch tool"
-  ), ctx.effect(
-    () => ctx.tools.register(localSearchTool, {
-      when: (context) => service.shouldAdmitControlTool(LOCAL_TOOL_SEARCH_NAME, context)
-    }),
-    "dsh-toolsearch: LocalToolSearch tool"
-  ), ctx.effect(
-    () => ctx.tools.register(deferredCallTool, {
-      when: (context) => service.shouldAdmitControlTool(DEFERRED_TOOL_CALL_NAME, context)
-    }),
-    "dsh-toolsearch: DeferredToolCall tool"
-  );
-  let promptOrder = typeof ctx.systemPrompt?.getSectionOrder == "function" ? (ctx.systemPrompt.getSectionOrder("MCP_SERVERS") ?? 3100) + 50 : 3150;
-  ctx.effect(
-    () => ctx.systemPrompt.section({
-      name: "tool:dsh-toolsearch",
-      order: promptOrder,
-      interpolate: !1,
-      text: ({ scope, toolSet }) => ctx.tools.get(LOCAL_TOOL_SEARCH_NAME, scope, toolSet) !== void 0 ? renderStaticSystemPromptGuidance("local") : ctx.tools.get(TOOL_SEARCH_NAME, scope, toolSet) !== void 0 ? renderStaticSystemPromptGuidance("native") : ""
-    }),
-    "dsh-toolsearch: system prompt guidance"
-  ), ctx.on("agent/created", ({ agent }) => {
-    agent && service.attachAgent(agent);
+  service.setControlToolSchemas(controlSchemas), ctx.effect(() => () => service.disposeAll(), "dsh-toolsearch: release scoped restrictions"), ctx.effect(function* () {
+    yield controlRegistry.register(nativeSearchTool), yield controlRegistry.register(localSearchTool), yield controlRegistry.register(deferredCallTool), yield ctx.tools.include(controlRegistry);
+  }, "dsh-toolsearch: control tools"), ctx.effect(() => ctx.systemPrompt.section({
+    name: "tool:dsh-toolsearch",
+    order: ctx.systemPrompt.getSectionOrder("MCP_SERVERS") + 50,
+    interpolate: !1,
+    text: ({ scope, toolStep }) => {
+      if (!scope) return "";
+      let declarations = toolStep?.declarations ?? ctx.tools.getAll(scope);
+      return declarations.some((tool) => tool.name === LOCAL_TOOL_SEARCH_NAME) ? renderStaticSystemPromptGuidance("local") : declarations.some((tool) => tool.name === TOOL_SEARCH_NAME) ? renderStaticSystemPromptGuidance("native") : "";
+    }
+  }), "dsh-toolsearch: system prompt guidance"), ctx.on("agent/created", async ({ agent }) => {
+    agent && await service.prepareAgentStep(agent);
   }), ctx.on("agent/disposed", ({ agent, id }) => {
     let targetId = typeof agent?.id == "string" ? agent.id : typeof id == "string" ? id : "";
     targetId && service.detachAgent(targetId);
   }), ctx.on("tools/change", () => {
     service.onToolsChanged();
-  }), ctx.on("session/event", (session, event) => {
+  });
+  try {
+    let agents = typeof ctx.get == "function" ? ctx.get("agents") : void 0;
+    for (let agent of agents?.list?.() ?? []) service.attachAgent(agent);
+  } catch {
+  }
+  ctx.on("session/event", (session, event) => {
     service.onSessionEvent(session, event);
   }), ctx.on("agent/pre-step", async (payload, next) => {
-    let decision = await next();
-    if (!decision || decision.kind === "reject") return decision;
     let agent = payload?.agent;
-    if (!agent || payload?.signal?.aborted) return decision;
+    agent && !payload?.signal?.aborted && await service.prepareAgentStep(agent, payload.modelSelection, payload.signal);
+    let decision = await next();
+    if (!decision || decision.kind === "reject" || !agent || payload?.signal?.aborted) return decision;
     let announcement = service.buildPreStepAnnouncement(agent);
     if (!announcement) return decision;
     let existingMessages = Array.isArray(decision.messages) ? decision.messages : [];
@@ -40591,35 +32874,35 @@ function apply18(ctx, config = {}) {
 // packages/modules/turn-rail/index.js
 var turn_rail_exports = {};
 __export(turn_rail_exports, {
-  apply: () => apply19
+  apply: () => apply17
 });
-function apply19() {
+function apply17() {
 }
 
 // packages/modules/usage/src/host/index.ts
-var host_exports15 = {};
-__export(host_exports15, {
-  Config: () => Config13,
-  apply: () => apply20,
-  inject: () => inject16,
-  name: () => name18
+var host_exports13 = {};
+__export(host_exports13, {
+  Config: () => Config11,
+  apply: () => apply18,
+  inject: () => inject14,
+  name: () => name16
 });
-import os9 from "node:os";
-import path49 from "node:path";
-import Schema12 from "@deepseek-ai/schemastery";
-import { resolveDshHome as resolveDshHome12 } from "@deepseek-ai/dsh-home-paths";
+import os7 from "node:os";
+import path30 from "node:path";
+import Schema10 from "@deepseek-ai/schemastery";
+import { resolveDshHome as resolveDshHome10 } from "@deepseek-ai/dsh-home-paths";
 
 // packages/modules/usage/src/host/rpc.ts
-import { Remote as Remote14, RemoteError as RemoteError14, TypertRemoteService as TypertRemoteService14 } from "@deepseek-ai/dsh-typert-protocol";
+import { Remote as Remote12, RemoteError as RemoteError12, TypertRemoteService as TypertRemoteService12 } from "@deepseek-ai/dsh-typert-protocol";
 function optionalTzOffset(payload) {
   let val = payload?.tzOffsetMinutes;
   return typeof val == "number" && Number.isFinite(val) && val >= -720 && val <= 840 ? val : void 0;
 }
-var _status_dec3, _refreshPricing_dec, _refresh_dec, _snapshot_dec2, _call_dec14, _a15, _init14, UsageRpcService = class extends (_a15 = TypertRemoteService14, _call_dec14 = [Remote14], _snapshot_dec2 = [Remote14], _refresh_dec = [Remote14], _refreshPricing_dec = [Remote14], _status_dec3 = [Remote14], _a15) {
+var _status_dec3, _refreshPricing_dec, _refresh_dec, _snapshot_dec2, _call_dec12, _a12, _init12, UsageRpcService = class extends (_a12 = TypertRemoteService12, _call_dec12 = [Remote12], _snapshot_dec2 = [Remote12], _refresh_dec = [Remote12], _refreshPricing_dec = [Remote12], _status_dec3 = [Remote12], _a12) {
   constructor(ctx, service) {
     super(ctx, "dshUsage");
     this.service = service;
-    __runInitializers(_init14, 5, this);
+    __runInitializers(_init12, 5, this);
   }
   forCurrentCaller(snapshot) {
     let principalKind = this.ctx?.invocation?.peer?.principal?.kind;
@@ -40628,7 +32911,7 @@ var _status_dec3, _refreshPricing_dec, _refresh_dec, _snapshot_dec2, _call_dec14
   requireOwner(endpoint) {
     let peer = this.ctx?.invocation?.peer;
     if (peer?.principal?.kind !== void 0 && (peer.principal.kind !== "owner" || peer.interactions !== void 0 && peer.interactions !== "answer"))
-      throw new RemoteError14(
+      throw new RemoteError12(
         "usage/unauthorized",
         "Only the session owner can refresh usage data.",
         { endpoint }
@@ -40684,14 +32967,14 @@ var _status_dec3, _refreshPricing_dec, _refresh_dec, _snapshot_dec2, _call_dec14
           };
         }
         default:
-          throw new RemoteError14(
+          throw new RemoteError12(
             "usage/invalid",
             `Unknown dshUsage endpoint "${endpoint}".`,
             { endpoint }
           );
       }
     } catch (error) {
-      throw error?.isDSHRemoteError ? error : new RemoteError14(
+      throw error?.isDSHRemoteError ? error : new RemoteError12(
         "usage/error",
         error instanceof Error ? error.message : String(error),
         { endpoint },
@@ -40715,10 +32998,10 @@ var _status_dec3, _refreshPricing_dec, _refresh_dec, _snapshot_dec2, _call_dec14
     return this.invoke("status", payload, signal);
   }
 };
-_init14 = __decoratorStart(_a15), __decorateElement(_init14, 1, "call", _call_dec14, UsageRpcService), __decorateElement(_init14, 1, "snapshot", _snapshot_dec2, UsageRpcService), __decorateElement(_init14, 1, "refresh", _refresh_dec, UsageRpcService), __decorateElement(_init14, 1, "refreshPricing", _refreshPricing_dec, UsageRpcService), __decorateElement(_init14, 1, "status", _status_dec3, UsageRpcService), __decoratorMetadata(_init14, UsageRpcService);
+_init12 = __decoratorStart(_a12), __decorateElement(_init12, 1, "call", _call_dec12, UsageRpcService), __decorateElement(_init12, 1, "snapshot", _snapshot_dec2, UsageRpcService), __decorateElement(_init12, 1, "refresh", _refresh_dec, UsageRpcService), __decorateElement(_init12, 1, "refreshPricing", _refreshPricing_dec, UsageRpcService), __decorateElement(_init12, 1, "status", _status_dec3, UsageRpcService), __decoratorMetadata(_init12, UsageRpcService);
 
 // packages/modules/usage/src/host/service.ts
-import path48 from "node:path";
+import path29 from "node:path";
 
 // packages/modules/usage/src/core/types.ts
 function emptyTokens() {
@@ -41057,12 +33340,12 @@ function buildDashboardSnapshot(params) {
 }
 
 // packages/modules/usage/src/core/index-cache.ts
-import fsp13 from "node:fs/promises";
-import path46 from "node:path";
+import fsp2 from "node:fs/promises";
+import path27 from "node:path";
 
 // packages/modules/usage/src/core/dsh-parser.ts
-import fsp12 from "node:fs/promises";
-import path45 from "node:path";
+import fsp from "node:fs/promises";
+import path26 from "node:path";
 
 // packages/modules/usage/src/core/zstd.ts
 import zlib from "node:zlib";
@@ -41189,11 +33472,11 @@ var RELEVANT_EVENT_TYPES = /* @__PURE__ */ new Set([
   "assistant/message",
   "message/assistant"
 ]);
-function isDshSessionLogName(name21) {
-  return typeof name21 == "string" && DSH_SESSION_LOG_PATTERN.test(name21);
+function isDshSessionLogName(name19) {
+  return typeof name19 == "string" && DSH_SESSION_LOG_PATTERN.test(name19);
 }
-function parseDshVersion(name21) {
-  let match = typeof name21 == "string" ? name21.match(/\.v(\d+)\.jsonl/) : null;
+function parseDshVersion(name19) {
+  let match = typeof name19 == "string" ? name19.match(/\.v(\d+)\.jsonl/) : null;
   return match ? Number.parseInt(match[1], 10) : 0;
 }
 function normalizeDshModelName(value) {
@@ -41293,7 +33576,7 @@ function computeMessageTiming(data, openStep, endTs) {
 }
 async function safeReaddir2(dir) {
   try {
-    return await fsp12.readdir(dir, { withFileTypes: !0 });
+    return await fsp.readdir(dir, { withFileTypes: !0 });
   } catch {
     return [];
   }
@@ -41305,15 +33588,15 @@ function selectDshTranscriptName(sessionDir, candidates) {
 }
 async function discoverDshSessionFiles(dshHome, signal) {
   signal?.throwIfAborted();
-  let sessionsRoot = path45.join(dshHome, "sessions"), projects = await safeReaddir2(sessionsRoot);
+  let sessionsRoot = path26.join(dshHome, "sessions"), projects = await safeReaddir2(sessionsRoot);
   if (signal?.throwIfAborted(), projects.length === 0) return [];
-  let projectDirs = projects.filter((entry2) => entry2.isDirectory()).map((entry2) => path45.join(sessionsRoot, entry2.name)), perProject = await mapWithConcurrency(
+  let projectDirs = projects.filter((entry2) => entry2.isDirectory()).map((entry2) => path26.join(sessionsRoot, entry2.name)), perProject = await mapWithConcurrency(
     projectDirs,
     async (projectDir) => {
       signal?.throwIfAborted();
       let sessions = await safeReaddir2(projectDir);
       signal?.throwIfAborted();
-      let sessionDirs = sessions.filter((entry2) => entry2.isDirectory()).map((entry2) => path45.join(projectDir, entry2.name));
+      let sessionDirs = sessions.filter((entry2) => entry2.isDirectory()).map((entry2) => path26.join(projectDir, entry2.name));
       return mapWithConcurrency(
         sessionDirs,
         async (sessionDir) => {
@@ -41325,15 +33608,15 @@ async function discoverDshSessionFiles(dshHome, signal) {
           );
           if (matching.length === 0) return [];
           if (matching.length === 1) {
-            let full = path45.join(sessionDir, matching[0].name);
+            let full = path26.join(sessionDir, matching[0].name);
             try {
-              let stat4 = await fsp12.stat(full);
-              return stat4.isFile() ? [
+              let stat3 = await fsp.stat(full);
+              return stat3.isFile() ? [
                 {
                   filePath: full,
-                  sig: `${stat4.size}:${Math.trunc(stat4.mtimeMs)}:${Math.trunc(stat4.ctimeMs)}`,
-                  size: stat4.size,
-                  mtimeMs: stat4.mtimeMs
+                  sig: `${stat3.size}:${Math.trunc(stat3.mtimeMs)}:${Math.trunc(stat3.ctimeMs)}`,
+                  size: stat3.size,
+                  mtimeMs: stat3.mtimeMs
                 }
               ] : [];
             } catch {
@@ -41343,15 +33626,15 @@ async function discoverDshSessionFiles(dshHome, signal) {
           let ranked = (await mapWithConcurrency(
             matching,
             async (artifact) => {
-              let full = path45.join(sessionDir, artifact.name);
+              let full = path26.join(sessionDir, artifact.name);
               try {
-                let stat4 = await fsp12.stat(full);
-                return stat4.isFile() ? {
+                let stat3 = await fsp.stat(full);
+                return stat3.isFile() ? {
                   name: artifact.name,
                   full,
-                  mtimeMs: stat4.mtimeMs,
-                  sig: `${stat4.size}:${Math.trunc(stat4.mtimeMs)}:${Math.trunc(stat4.ctimeMs)}`,
-                  size: stat4.size
+                  mtimeMs: stat3.mtimeMs,
+                  sig: `${stat3.size}:${Math.trunc(stat3.mtimeMs)}:${Math.trunc(stat3.ctimeMs)}`,
+                  size: stat3.size
                 } : null;
               } catch {
                 return null;
@@ -41486,7 +33769,7 @@ function parseDshTranscriptText(text, filePath, sig, signal) {
     let key = item.tuple[1];
     seenKeys.has(key) || (seenKeys.add(key), seedComplete && (inheritedThrough >= 0 && item.line <= inheritedThrough || seedLength !== null && (item.seq === null || item.seq < seedLength) || events3.push(item.tuple)));
   }
-  return sessionId || (sessionId = normalizeSessionId(path45.basename(path45.dirname(filePath)))), {
+  return sessionId || (sessionId = normalizeSessionId(path26.basename(path26.dirname(filePath)))), {
     filePath,
     sig,
     sessionId,
@@ -41496,12 +33779,12 @@ function parseDshTranscriptText(text, filePath, sig, signal) {
 }
 async function parseDshTranscriptFile(filePath, knownSig, signal) {
   signal?.throwIfAborted();
-  let handle = await fsp12.open(filePath, "r");
+  let handle = await fsp.open(filePath, "r");
   try {
-    let stat4 = await handle.stat();
-    if (signal?.throwIfAborted(), !stat4.isFile())
+    let stat3 = await handle.stat();
+    if (signal?.throwIfAborted(), !stat3.isFile())
       throw new Error(`Not a file: ${filePath}`);
-    if (stat4.size > DSH_SESSION_LOG_MAX_BYTES)
+    if (stat3.size > DSH_SESSION_LOG_MAX_BYTES)
       throw new Error(`DeepSeek Harness session log exceeds ${DSH_SESSION_LOG_MAX_BYTES} bytes`);
     let data = await handle.readFile({ signal });
     if (signal?.throwIfAborted(), data.length > DSH_SESSION_LOG_MAX_BYTES)
@@ -41514,7 +33797,7 @@ async function parseDshTranscriptFile(filePath, knownSig, signal) {
         throw new Error(`DeepSeek Harness session log exceeds ${DSH_SESSION_TEXT_MAX_BYTES} bytes`);
       text = data.toString("utf8");
     }
-    let finalStat = await handle.stat().catch(() => stat4), sig = finalStat.size === data.length ? knownSig ?? `${finalStat.size}:${Math.trunc(finalStat.mtimeMs)}:${Math.trunc(finalStat.ctimeMs)}` : `${finalStat.size}:-1:${Math.trunc(finalStat.ctimeMs)}`;
+    let finalStat = await handle.stat().catch(() => stat3), sig = finalStat.size === data.length ? knownSig ?? `${finalStat.size}:${Math.trunc(finalStat.mtimeMs)}:${Math.trunc(finalStat.ctimeMs)}` : `${finalStat.size}:-1:${Math.trunc(finalStat.ctimeMs)}`;
     return parseDshTranscriptText(text, filePath, sig, signal);
   } finally {
     await handle.close().catch(() => {
@@ -41537,13 +33820,13 @@ function isParsedSessionSummary(filePath, value) {
   return summary.filePath === filePath && typeof summary.sig == "string" && (typeof summary.sessionId == "string" || summary.sessionId === null) && (typeof summary.createdAt == "number" ? Number.isFinite(summary.createdAt) : summary.createdAt === null) && Array.isArray(summary.events) && summary.events.every(isCompactUsageEvent);
 }
 async function writeAtomicJson(filePath, payload) {
-  await fsp13.mkdir(path46.dirname(filePath), { recursive: !0 });
+  await fsp2.mkdir(path27.dirname(filePath), { recursive: !0 });
   let tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-  await fsp13.writeFile(tempPath, JSON.stringify(payload), "utf8");
+  await fsp2.writeFile(tempPath, JSON.stringify(payload), "utf8");
   try {
-    await fsp13.rename(tempPath, filePath);
+    await fsp2.rename(tempPath, filePath);
   } catch {
-    await fsp13.copyFile(tempPath, filePath), await fsp13.rm(tempPath, { force: !0 });
+    await fsp2.copyFile(tempPath, filePath), await fsp2.rm(tempPath, { force: !0 });
   }
 }
 async function runPool(items, concurrency, worker, signal) {
@@ -41568,7 +33851,7 @@ var SessionIndexCache = class {
   async loadFromDisk() {
     if (!this.diskLoaded && (this.diskLoaded = !0, !!this.indexPath))
       try {
-        let raw = JSON.parse(await fsp13.readFile(this.indexPath, "utf8"));
+        let raw = JSON.parse(await fsp2.readFile(this.indexPath, "utf8"));
         if (raw?.version !== INDEX_CACHE_VERSION || !raw.files || typeof raw.files != "object" || Array.isArray(raw.files))
           return;
         for (let [filePath, summary] of Object.entries(raw.files))
@@ -41650,8 +33933,8 @@ var SessionIndexCache = class {
 };
 
 // packages/modules/usage/src/core/pricing-engine.ts
-import fsp14 from "node:fs/promises";
-import path47 from "node:path";
+import fsp3 from "node:fs/promises";
+import path28 from "node:path";
 
 // packages/modules/usage/src/core/data/curated-overrides.json
 var curated_overrides_default = {
@@ -43274,16 +35557,16 @@ function convertLitellmEntry(entry2) {
 }
 function buildLitellmPerMillionMap(rawData) {
   let out = {};
-  for (let [name21, entry2] of Object.entries(rawData)) {
-    if (name21.startsWith("_")) continue;
+  for (let [name19, entry2] of Object.entries(rawData)) {
+    if (name19.startsWith("_")) continue;
     let converted = convertLitellmEntry(entry2);
-    converted && (out[name21] = converted);
+    converted && (out[name19] = converted);
   }
   return out;
 }
 function isDeepSeekTimePricedModel(model2) {
   let lower = String(model2 || "").toLowerCase();
-  return DEEPSEEK_TIME_PRICED_MODELS.some((name21) => lower.includes(name21));
+  return DEEPSEEK_TIME_PRICED_MODELS.some((name19) => lower.includes(name19));
 }
 function isBeijingWeekendOffPeak(timestampMs) {
   if (timestampMs < DEEPSEEK_WEEKEND_OFF_PEAK_FROM_MS) return !1;
@@ -43338,31 +35621,31 @@ function validateCatalog(data) {
   if (!data || typeof data != "object" || Array.isArray(data))
     throw new Error("Invalid LiteLLM pricing catalog");
   let slim = {}, hasInput = !1;
-  for (let [name21, entry2] of Object.entries(data)) {
-    if (name21.startsWith("_") || !entry2 || typeof entry2 != "object") continue;
+  for (let [name19, entry2] of Object.entries(data)) {
+    if (name19.startsWith("_") || !entry2 || typeof entry2 != "object") continue;
     let raw = entry2, out = {}, hasAny = !1;
     for (let key of RATE_FIELDS) {
       let val = raw[key];
       if (val != null) {
         if (typeof val != "number" || !Number.isFinite(val) || val < 0)
-          throw new Error(`Invalid rate value for ${name21}.${key}`);
+          throw new Error(`Invalid rate value for ${name19}.${key}`);
         out[key] = val, hasAny = !0, key === "input_cost_per_token" && (hasInput = !0);
       }
     }
-    hasAny && (slim[name21] = out);
+    hasAny && (slim[name19] = out);
   }
   if (!hasInput) throw new Error("Invalid LiteLLM pricing catalog: no input rates found");
   return slim;
 }
 async function writeAtomicJson2(filePath, payload) {
-  await fsp14.mkdir(path47.dirname(filePath), { recursive: !0 });
+  await fsp3.mkdir(path28.dirname(filePath), { recursive: !0 });
   let tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-  await fsp14.writeFile(tempPath, `${JSON.stringify(payload)}
+  await fsp3.writeFile(tempPath, `${JSON.stringify(payload)}
 `, "utf8");
   try {
-    await fsp14.rename(tempPath, filePath);
+    await fsp3.rename(tempPath, filePath);
   } catch {
-    await fsp14.copyFile(tempPath, filePath), await fsp14.rm(tempPath, { force: !0 });
+    await fsp3.copyFile(tempPath, filePath), await fsp3.rm(tempPath, { force: !0 });
   }
 }
 var PricingEngine = class {
@@ -43390,11 +35673,11 @@ var PricingEngine = class {
   async loadFromDiskCache() {
     if (!this.loaded && (this.loaded = !0, !!this.cachePath))
       try {
-        let stat4 = await fsp14.stat(this.cachePath), raw = JSON.parse(await fsp14.readFile(this.cachePath, "utf8")), meta = raw._meta && typeof raw._meta == "object" ? raw._meta : null, slim = validateCatalog(raw), map = buildLitellmPerMillionMap(slim);
+        let stat3 = await fsp3.stat(this.cachePath), raw = JSON.parse(await fsp3.readFile(this.cachePath, "utf8")), meta = raw._meta && typeof raw._meta == "object" ? raw._meta : null, slim = validateCatalog(raw), map = buildLitellmPerMillionMap(slim);
         if (Object.keys(map).length > 0) {
           this.litellmMap = map;
-          let fresh3 = this.ttlMs > 0 && Date.now() - stat4.mtimeMs < this.ttlMs;
-          this.source = fresh3 ? "disk-cache" : "stale-cache", this.fetchedAt = typeof meta?.cached_at == "string" ? meta.cached_at : new Date(stat4.mtimeMs).toISOString(), this.revision += 1, this.infoMemo.clear();
+          let fresh3 = this.ttlMs > 0 && Date.now() - stat3.mtimeMs < this.ttlMs;
+          this.source = fresh3 ? "disk-cache" : "stale-cache", this.fetchedAt = typeof meta?.cached_at == "string" ? meta.cached_at : new Date(stat3.mtimeMs).toISOString(), this.revision += 1, this.infoMemo.clear();
         }
       } catch {
       }
@@ -43499,9 +35782,9 @@ var DEFAULT_HOT_TTL_MS = 15e3, UsageService = class {
     this.hotTtlMs = options.hotTtlMs ?? DEFAULT_HOT_TTL_MS;
     let persistent = !!(options.dataDir && options.dataDir !== ":memory:");
     this.indexCache = new SessionIndexCache(
-      persistent ? path48.join(options.dataDir, "session-index-v2.json") : null
+      persistent ? path29.join(options.dataDir, "session-index-v2.json") : null
     ), this.pricingEngine = new PricingEngine({
-      ...persistent ? { cachePath: path48.join(options.dataDir, "pricing-cache.json") } : {},
+      ...persistent ? { cachePath: path29.join(options.dataDir, "pricing-cache.json") } : {},
       upstreamUrl: options.pricingUrl || LITELLM_PRICING_URL,
       ...options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}
     });
@@ -43648,26 +35931,26 @@ var DEFAULT_HOT_TTL_MS = 15e3, UsageService = class {
 };
 
 // packages/modules/usage/src/host/index.ts
-var name18 = "dsh-usage", inject16 = ["typertGateway"], Config13 = Schema12.object({
-  dataDir: Schema12.string().default(""),
-  dshHome: Schema12.string().default(""),
-  pricingUrl: Schema12.string().default("")
+var name16 = "dsh-usage", inject14 = ["typertGateway"], Config11 = Schema10.object({
+  dataDir: Schema10.string().default(""),
+  dshHome: Schema10.string().default(""),
+  pricingUrl: Schema10.string().default("")
 });
 function resolveEffectiveDshHome2(config) {
   let explicit = typeof config?.dshHome == "string" ? config.dshHome.trim() : "";
-  if (explicit) return path49.resolve(explicit);
+  if (explicit) return path30.resolve(explicit);
   try {
-    return resolveDshHome12();
+    return resolveDshHome10();
   } catch {
     let envHome = typeof process.env.DSH_HOME == "string" ? process.env.DSH_HOME.trim() : "";
-    return envHome ? path49.resolve(envHome) : path49.join(os9.homedir(), ".dsh");
+    return envHome ? path30.resolve(envHome) : path30.join(os7.homedir(), ".dsh");
   }
 }
 function resolveDataDir6(dshHome, config) {
   let configured = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
-  return configured ? path49.resolve(configured) : path49.join(dshHome, "dsh-usage");
+  return configured ? path30.resolve(configured) : path30.join(dshHome, "dsh-usage");
 }
-function apply20(ctx, config = {}) {
+function apply18(ctx, config = {}) {
   let dshHome = resolveEffectiveDshHome2(config), dataDir = resolveDataDir6(dshHome, config), pricingUrl = typeof config?.pricingUrl == "string" ? config.pricingUrl.trim() : "", service = new UsageService({
     dshHome,
     dataDir,
@@ -43681,11 +35964,11 @@ function apply20(ctx, config = {}) {
 // packages/bundle/src/host/workflow-lazy.ts
 var workflow_lazy_exports = {};
 __export(workflow_lazy_exports, {
-  apply: () => apply21,
-  inject: () => inject17,
-  name: () => name19
+  apply: () => apply19,
+  inject: () => inject15,
+  name: () => name17
 });
-var name19 = "dsh-workflow", inject17 = [
+var name17 = "dsh-workflow", inject15 = [
   "agents",
   "subagents",
   "sessionPersistence",
@@ -43703,21 +35986,21 @@ var name19 = "dsh-workflow", inject17 = [
   "typertGateway",
   "approval"
 ];
-async function apply21(ctx, config) {
+async function apply19(ctx, config) {
   let mod = await import("./workflow.js");
   if (ctx.fiber.uid !== null)
     return await mod.apply(ctx, config);
 }
 
 // packages/bundle/src/host/registry.ts
-var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshHome }) => ({ dataDir: path50.join(dshHome, plugin.name) }), WIRED_HOST_MODULES = [
+var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshHome }) => ({ dataDir: path31.join(dshHome, plugin.name) }), WIRED_HOST_MODULES = [
   { id: "model-hub", plugin: host_exports6, buildConfig: withDataDir(host_exports6) },
   { id: "orchestrator", plugin: host_exports8, buildConfig: withDataDir(host_exports8) },
   { id: "workflow", plugin: workflow_lazy_exports, buildConfig: ({ dshHome }) => ({ dataDir: dshHome }) },
   { id: "autocompact", plugin: host_exports3 },
-  { id: "toolsearch", plugin: host_exports14, buildConfig: withDataDir(host_exports14) },
+  { id: "toolsearch", plugin: host_exports12, buildConfig: withDataDir(host_exports12) },
   { id: "sidebar-chat", plugin: sidebar_chat_exports },
-  { id: "side-question", plugin: host_exports12 },
+  { id: "side-question", plugin: host_exports10 },
   { id: "turn-rail", plugin: turn_rail_exports },
   { id: "followups", plugin: host_exports5, buildConfig: withDataDir(host_exports5) },
   { id: "output-style", plugin: host_exports9, buildConfig: withDataDir(host_exports9) },
@@ -43725,30 +36008,38 @@ var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshH
   { id: "office-annotate", plugin: office_annotate_exports },
   { id: "active-top", plugin: active_top_exports },
   { id: "archive-manager", plugin: host_exports2 },
-  { id: "session-import", plugin: host_exports10, buildConfig: withDataDir(host_exports10) },
-  { id: "share", plugin: host_exports11, buildConfig: withDataDir(host_exports11) },
-  { id: "skill-manager", plugin: host_exports13, buildConfig: withHome },
+  {
+    id: "session-import",
+    load: () => import("./session-import.js"),
+    buildConfig: withDataDir({ name: "dsh-session-import" })
+  },
+  {
+    id: "share",
+    load: () => import("./share.js"),
+    buildConfig: withDataDir({ name: "dsh-share" })
+  },
+  { id: "skill-manager", plugin: host_exports11, buildConfig: withHome },
   { id: "agent-md", plugin: host_exports, buildConfig: withHome },
   { id: "notify", plugin: host_exports7, buildConfig: withHome },
-  { id: "usage", plugin: host_exports15, buildConfig: withHome },
+  { id: "usage", plugin: host_exports13, buildConfig: withHome },
   { id: "clean", plugin: host_exports4, buildConfig: withHome }
 ];
 
 // packages/bundle/src/host/store.ts
-import fs25 from "node:fs";
-import path51 from "node:path";
+import fs17 from "node:fs";
+import path32 from "node:path";
 var BundleSettingsStore = class {
   filePath;
   state;
   constructor(dataDir, configDisabled = []) {
-    this.filePath = path51.join(dataDir, "settings.json"), this.state = this.load(configDisabled);
+    this.filePath = path32.join(dataDir, "settings.json"), this.state = this.load(configDisabled);
   }
   load(configDisabled) {
     let base = createDefaultToggleMap();
     for (let id of configDisabled)
       id in MODULE_BY_ID && (base[id] = !1);
     try {
-      let raw = fs25.readFileSync(this.filePath, "utf8"), parsed = JSON.parse(raw);
+      let raw = fs17.readFileSync(this.filePath, "utf8"), parsed = JSON.parse(raw);
       if (parsed && typeof parsed == "object" && parsed.modules && typeof parsed.modules == "object")
         for (let item of MODULE_CATALOG) {
           let val = parsed.modules[item.id];
@@ -43771,14 +36062,14 @@ var BundleSettingsStore = class {
     return this.state = createDefaultToggleMap(), this.save(), this.getToggles();
   }
   save() {
-    let dir = path51.dirname(this.filePath);
-    fs25.mkdirSync(dir, { recursive: !0 });
+    let dir = path32.dirname(this.filePath);
+    fs17.mkdirSync(dir, { recursive: !0 });
     let tmpPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`, payload = {
       version: 1,
       modules: this.state
     };
-    fs25.writeFileSync(tmpPath, `${JSON.stringify(payload, null, 2)}
-`, "utf8"), fs25.renameSync(tmpPath, this.filePath);
+    fs17.writeFileSync(tmpPath, `${JSON.stringify(payload, null, 2)}
+`, "utf8"), fs17.renameSync(tmpPath, this.filePath);
   }
 };
 
@@ -43794,8 +36085,8 @@ function detectLoaderManagedMode(ctx) {
   if (!loader || typeof loader.entries != "function") return !1;
   try {
     for (let entry2 of loader.entries()) {
-      let name21 = entry2?.options?.name;
-      if (typeof name21 == "string" && name21.startsWith(SUBMODULE_PREFIX))
+      let name19 = entry2?.options?.name;
+      if (typeof name19 == "string" && name19.startsWith(SUBMODULE_PREFIX))
         return !0;
     }
   } catch {
@@ -43823,11 +36114,15 @@ var BundleControlService = class {
   store;
   loaderManagedMode;
   reconcileQueue = Promise.resolve();
+  disposed = !1;
   get isLoaderManaged() {
     return this.loaderManagedMode;
   }
   start() {
     this.reconcile();
+  }
+  async ready() {
+    await this.reconcileQueue;
   }
   async attachLoaderModule(id, subCtx) {
     if (!(id in MODULE_BY_ID))
@@ -43846,6 +36141,7 @@ var BundleControlService = class {
     return this.reconcileQueue = run2, run2;
   }
   async reconcileInternal() {
+    if (this.disposed) return;
     let toggles = this.store.getToggles(), orderedIds = Array.from(this.hostRegistry.keys());
     for (let id of [...orderedIds].reverse()) {
       let descriptor = MODULE_BY_ID[id], desired = this.computeEligibility(id, toggles);
@@ -43856,10 +36152,21 @@ var BundleControlService = class {
       );
     }
     for (let id of orderedIds) {
+      if (this.disposed) return;
       if (!this.computeEligibility(id, toggles).canMount || this.handles.has(id)) continue;
-      let reg = this.hostRegistry.get(id), modConfig = reg.buildConfig ? reg.buildConfig({ dshHome: this.options.dshHome }) : {}, mountCtx = this.loaderManagedMode ? this.loaderContexts.get(id) ?? this.ctx : this.ctx;
+      let reg = this.hostRegistry.get(id), plugin;
+      try {
+        plugin = "load" in reg ? await reg.load() : reg.plugin;
+      } catch (error) {
+        let message = error instanceof Error ? error.message : String(error);
+        this.statusMap.set(id, { status: "error", message }), this.ctx.logger?.warn?.(`[better-deepseek-harness] module "${id}" failed to load: ${message}`);
+        continue;
+      }
+      if (this.disposed) return;
+      if (!this.computeEligibility(id, this.store.getToggles()).canMount) continue;
+      let modConfig = reg.buildConfig ? reg.buildConfig({ dshHome: this.options.dshHome }) : {}, mountCtx = this.loaderManagedMode ? this.loaderContexts.get(id) ?? this.ctx : this.ctx;
       this.statusMap.set(id, { status: "active" });
-      let handle = mountIsolatedSubPlugin(mountCtx, id, reg.plugin, modConfig, (status, message) => {
+      let handle = mountIsolatedSubPlugin(mountCtx, id, plugin, modConfig, (status, message) => {
         this.statusMap.set(id, { status, message });
       });
       this.handles.set(id, handle);
@@ -43936,7 +36243,7 @@ var BundleControlService = class {
     return this.store.resetDefaults(), await this.reconcile(), this.getStatus();
   }
   async dispose() {
-    this.loaderContexts.clear();
+    this.disposed = !0, this.loaderContexts.clear();
     let entries = [...this.handles.entries()].reverse();
     this.handles.clear();
     for (let [, handle] of entries)
@@ -43945,17 +36252,17 @@ var BundleControlService = class {
 };
 
 // packages/bundle/src/host/rpc.ts
-import { Remote as Remote15, RemoteError as RemoteError15, TypertRemoteService as TypertRemoteService15 } from "@deepseek-ai/dsh-typert-protocol";
-var _call_dec15, _a16, _init15, BundleControlRpcService = class extends (_a16 = TypertRemoteService15, _call_dec15 = [Remote15], _a16) {
+import { Remote as Remote13, RemoteError as RemoteError13, TypertRemoteService as TypertRemoteService13 } from "@deepseek-ai/dsh-typert-protocol";
+var _call_dec13, _a13, _init13, BundleControlRpcService = class extends (_a13 = TypertRemoteService13, _call_dec13 = [Remote13], _a13) {
   constructor(ctx, service) {
     super(ctx, "bdshControl");
     this.service = service;
-    __runInitializers(_init15, 5, this);
+    __runInitializers(_init13, 5, this);
   }
   requireOwner(endpoint) {
     let peer = this.ctx?.invocation?.peer;
     if (peer?.principal?.kind !== void 0 && (peer.principal.kind !== "owner" || peer.interactions !== void 0 && peer.interactions === "none"))
-      throw new RemoteError15("bdsh/unauthorized", `Endpoint "${endpoint}" requires owner access`, {
+      throw new RemoteError13("bdsh/unauthorized", `Endpoint "${endpoint}" requires owner access`, {
         endpoint
       });
   }
@@ -43964,12 +36271,12 @@ var _call_dec15, _a16, _init15, BundleControlRpcService = class extends (_a16 = 
     let body = payload && typeof payload == "object" ? payload : {};
     switch (endpoint) {
       case "status":
-        return this.service.getStatus();
+        return await this.service.ready(), this.service.getStatus();
       case "toggleModule": {
         this.requireOwner(endpoint);
         let id = typeof body.id == "string" ? body.id : "", enabled = typeof body.enabled == "boolean" ? body.enabled : void 0;
         if (!(id in MODULE_BY_ID) || enabled === void 0)
-          throw new RemoteError15("bdsh/invalid", "Expected { id: ModuleId, enabled: boolean }", {
+          throw new RemoteError13("bdsh/invalid", "Expected { id: ModuleId, enabled: boolean }", {
             endpoint
           });
         return await this.service.setModuleEnabled(id, enabled);
@@ -43977,15 +36284,15 @@ var _call_dec15, _a16, _init15, BundleControlRpcService = class extends (_a16 = 
       case "resetDefaults":
         return this.requireOwner(endpoint), await this.service.resetDefaults();
       default:
-        throw new RemoteError15("bdsh/invalid", `Unknown endpoint: ${endpoint}`, { endpoint });
+        throw new RemoteError13("bdsh/invalid", `Unknown endpoint: ${endpoint}`, { endpoint });
     }
   }
 };
-_init15 = __decoratorStart(_a16), __decorateElement(_init15, 1, "call", _call_dec15, BundleControlRpcService), __decoratorMetadata(_init15, BundleControlRpcService);
+_init13 = __decoratorStart(_a13), __decorateElement(_init13, 1, "call", _call_dec13, BundleControlRpcService), __decoratorMetadata(_init13, BundleControlRpcService);
 
 // packages/bundle/src/host/auto-updater.ts
-import fs26 from "node:fs";
-import path52 from "node:path";
+import fs18 from "node:fs";
+import path33 from "node:path";
 var AUTO_UPDATE_PACKAGE_NAME = "better-deepseek-harness", DEFAULT_STARTUP_DELAY_MS = 15e3, DEFAULT_CHECK_INTERVAL_MS = 360 * 60 * 1e3, DEFAULT_RETRY_COOLDOWN_MS = 360 * 60 * 1e3, STATE_FILENAME = "auto-update-state.json", SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
 function parseSemver(version2) {
   let match = SEMVER_RE.exec(version2.trim());
@@ -43998,7 +36305,21 @@ function parseSemver(version2) {
 }
 function compareSemver(a, b) {
   let pa = parseSemver(a), pb2 = parseSemver(b);
-  return !pa || !pb2 ? 0 : pa.major !== pb2.major ? pa.major - pb2.major : pa.minor !== pb2.minor ? pa.minor - pb2.minor : pa.patch !== pb2.patch ? pa.patch - pb2.patch : pa.prerelease === pb2.prerelease ? 0 : pa.prerelease ? pb2.prerelease ? pa.prerelease.localeCompare(pb2.prerelease) : -1 : 1;
+  if (!pa || !pb2) return 0;
+  if (pa.major !== pb2.major) return pa.major - pb2.major;
+  if (pa.minor !== pb2.minor) return pa.minor - pb2.minor;
+  if (pa.patch !== pb2.patch) return pa.patch - pb2.patch;
+  if (pa.prerelease === pb2.prerelease) return 0;
+  if (!pa.prerelease) return 1;
+  if (!pb2.prerelease) return -1;
+  let left = pa.prerelease.split("."), right = pb2.prerelease.split(".");
+  for (let index2 = 0; index2 < Math.min(left.length, right.length); index2++) {
+    let first2 = left[index2], second = right[index2];
+    if (first2 === second) continue;
+    let firstNumeric = /^\d+$/.test(first2), secondNumeric = /^\d+$/.test(second);
+    return firstNumeric !== secondNumeric ? firstNumeric ? -1 : 1 : firstNumeric && first2.length !== second.length ? first2.length - second.length : first2 < second ? -1 : 1;
+  }
+  return left.length - right.length;
 }
 function pickNewestCompatibleVersion(versions, currentVersion) {
   let currentParsed = parseSemver(currentVersion), allowPrerelease = !!currentParsed?.prerelease, best = null;
@@ -44011,7 +36332,7 @@ function pickNewestCompatibleVersion(versions, currentVersion) {
 }
 function readState2(stateFile2) {
   try {
-    let raw = fs26.readFileSync(stateFile2, "utf8"), parsed = JSON.parse(raw);
+    let raw = fs18.readFileSync(stateFile2, "utf8"), parsed = JSON.parse(raw);
     return parsed && typeof parsed == "object" ? parsed : {};
   } catch {
     return {};
@@ -44019,17 +36340,17 @@ function readState2(stateFile2) {
 }
 function writeState(stateFile2, state) {
   try {
-    fs26.mkdirSync(path52.dirname(stateFile2), { recursive: !0 });
+    fs18.mkdirSync(path33.dirname(stateFile2), { recursive: !0 });
     let tmp = `${stateFile2}.tmp-${process.pid}-${Date.now()}`;
-    fs26.writeFileSync(tmp, `${JSON.stringify(state, null, 2)}
-`, "utf8"), fs26.renameSync(tmp, stateFile2);
+    fs18.writeFileSync(tmp, `${JSON.stringify(state, null, 2)}
+`, "utf8"), fs18.renameSync(tmp, stateFile2);
   } catch {
   }
 }
 var BundleAutoUpdater = class {
   constructor(pluginManager, options) {
     this.pluginManager = pluginManager;
-    this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.stateFile = path52.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
+    this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.stateFile = path33.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
   }
   packageName;
   currentVersion;
@@ -44113,10 +36434,10 @@ function registerAutoUpdater(ctx, options) {
 }
 
 // packages/bundle/src/host/index.ts
-var name20 = "better-deepseek-harness", inject18 = ["typertGateway"], Config14 = Schema13.object({
-  dshHome: Schema13.string().default(""),
-  dataDir: Schema13.string().default(""),
-  disabledModules: Schema13.array(Schema13.string()).default([])
+var name18 = "better-deepseek-harness", inject16 = ["typertGateway"], Config12 = Schema11.object({
+  dshHome: Schema11.string().default(""),
+  dataDir: Schema11.string().default(""),
+  disabledModules: Schema11.array(Schema11.string()).default([])
 }), BdshRuntimeService = class extends Service {
   constructor(ctx, control) {
     super(ctx, "bdshRuntime");
@@ -44142,19 +36463,19 @@ function createSubmodulePlugin(id) {
 }
 function resolveEffectiveDshHome3(config) {
   let explicit = typeof config?.dshHome == "string" ? config.dshHome.trim() : "";
-  if (explicit) return path53.resolve(explicit);
+  if (explicit) return path34.resolve(explicit);
   try {
-    return resolveDshHome13();
+    return resolveDshHome11();
   } catch {
     let envHome = typeof process.env.DSH_HOME == "string" ? process.env.DSH_HOME.trim() : "";
-    return envHome ? path53.resolve(envHome) : path53.join(os10.homedir(), ".dsh");
+    return envHome ? path34.resolve(envHome) : path34.join(os8.homedir(), ".dsh");
   }
 }
 function resolveDataDir7(dshHome, config) {
   let explicit = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
-  return explicit ? path53.resolve(explicit) : path53.join(dshHome, "better-deepseek-harness");
+  return explicit ? path34.resolve(explicit) : path34.join(dshHome, "better-deepseek-harness");
 }
-function apply22(ctx, config = {}) {
+function apply20(ctx, config = {}) {
   let dshHome = resolveEffectiveDshHome3(config), dataDir = resolveDataDir7(dshHome, config), control = new BundleControlService(ctx, {
     dshHome,
     dataDir,
@@ -44165,9 +36486,9 @@ function apply22(ctx, config = {}) {
   );
 }
 export {
-  Config14 as Config,
-  apply22 as apply,
+  Config12 as Config,
+  apply20 as apply,
   createSubmodulePlugin,
-  inject18 as inject,
-  name20 as name
+  inject16 as inject,
+  name18 as name
 };

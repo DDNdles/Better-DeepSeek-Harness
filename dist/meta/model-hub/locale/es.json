@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Centro de Modelos",
-    "description": "Página de modelos de DeepSeek Harness rediseñada con proveedores esenciales, lista compacta buscable, autoconfiguración de razonamiento/multimodalidad y 11 proxys inversos locales de Magpie"
+    "description": "Amplía la página nativa de modelos de DSH 0.3 con 11 proxys de Magpie y un formulario de proveedores compatibles, sin reemplazar el editor nativo"
   }
 }

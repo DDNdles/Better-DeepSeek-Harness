@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Gestor de Skills y MCP",
-    "description": "Añade dos páginas en Configuración de DeepSeek Harness (Skills y Servidores MCP) con control por espacio de trabajo, desinstalación segura y prueba de conectividad MCP en vivo"
+    "title": "Gestor de Skills",
+    "description": "Gestiona Skills instalados, espacios de trabajo y fuentes de la comunidad."
   }
 }

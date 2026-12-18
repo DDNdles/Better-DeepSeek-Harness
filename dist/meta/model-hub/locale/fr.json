@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Model Hub",
-    "description": "Page de paramètres modèles DeepSeek Harness repensée : fournisseurs essentiels, liste compacte filtrable, auto-configuration réflexion/multimodalité et 11 proxys locaux Magpie intégrés"
+    "description": "Ajoute 11 proxys Magpie et un formulaire de fournisseurs compatibles à la page Modèles native de DSH 0.3, sans remplacer son éditeur"
   }
 }
