@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Context } from '@deepseek-ai/cordis';
 import { TypertRegistry } from '@deepseek-ai/dsh-typert-registry';
 import { TypertGatewayService } from '@deepseek-ai/dsh-api-gateway';
+import { SubagentRuntime } from '@deepseek-ai/dsh-subagent';
 import { ACTIVE_MODULES } from '@bdsh/shared';
 import type { ControlStatusPayload } from '../packages/bundle/src/host/control-service.js';
 
@@ -155,6 +156,26 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(tools.entries.has('CreateWorkflow')).toBe(false);
       expect(unregister).toHaveBeenCalledTimes(1);
       expect(skills.entries.has('grill-me')).toBe(true);
+    }), 15000);
+
+  it('registers dshWorkflow against the real DSH 0.3 SubagentRuntime without UNSUPPORTED_CAPABILITY', () =>
+    withHost(async (ctx, home) => {
+      const { call, control } = await startHost(ctx, home);
+      const services = {
+        sessionPersistence: {}, sessionQuery: {}, ptcRuntime: {}, sandboxPolicy: {}, sandbox: {},
+        subprocess: {}, workingDirectory: {}, fs: {}, approval: {},
+        sessionProjections: { register: () => () => {} },
+      };
+      for (const [name, service] of Object.entries(services)) ctx.reflect.provide(name as never, service as never);
+      await ctx.plugin(SubagentRuntime, { maxActiveSubagents: 8, maxDepth: 1 } as never);
+      const [workflow] = [...ctx.registry.values()].find((runtime) => runtime.name === 'bdsh:workflow')!.fibers;
+      await workflow.inertia;
+      const status = await control('status');
+      expect(status.modules.find((item) => item.id === 'workflow')).toMatchObject({ status: 'active' });
+      expect(ctx.get('dshWorkflow' as never)).toBeDefined();
+      expect(await call('dshWorkflow', 'settings')).toMatchObject({ triggerMode: 'alwaysOn' });
+      const gateway = ctx.get('typertGateway') as unknown as { claimsEndpoint(endpoint: string): boolean };
+      expect(gateway.claimsEndpoint('dshWorkflow/call')).toBe(true);
     }), 15000);
 
   it('isolates unavailable module chunks without blocking healthy siblings', async () => {
