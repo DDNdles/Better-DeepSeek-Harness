@@ -15,6 +15,10 @@ import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
 import { ModuleErrorBoundary } from './ErrorBoundary.js';
 import { OfficialFeedbackBridge } from './OfficialFeedbackBridge.js';
+import {
+  PluginAutoUpdateSection,
+  type PluginDetailSubject,
+} from './PluginAutoUpdateSection.js';
 import { WIRED_CLIENT_MODULES } from './registry.js';
 import { fetchControlStatus, type ControlStatusResponse } from './rpc.js';
 
@@ -56,6 +60,17 @@ const BUNDLE_CSS = `
 .bdsh-textarea:focus { outline: none; border-color: var(--dsw-alias-border-l3, #666); box-shadow: 0 0 0 1px var(--dsw-alias-state-business-primary, #3b82f6); }
 .bdsh-diagnostics-check { font-size: 12px; color: var(--dsw-alias-label-secondary, #888); }
 .bdsh-modal-submit { width: 100%; height: 44px; border-radius: var(--dsw-radius-lg, 10px); font-size: 14px; font-weight: 500; margin-top: 4px; }
+.bdsh-detail-section { display: flex; flex-direction: column; gap: 12px; }
+.bdsh-section-head { display: flex; align-items: center; gap: 10px; }
+.bdsh-section-title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--dsw-alias-label-primary, inherit); }
+.bdsh-section-spacer { flex: 1; }
+.bdsh-auto-update-panel { display: flex; flex-direction: column; border-radius: var(--dsw-radius-lg, 12px); border: 0.5px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.22)); background: var(--dsw-alias-bg-layer-1, transparent); overflow: hidden; }
+.bdsh-auto-update-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; }
+.bdsh-auto-update-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bdsh-auto-update-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--dsw-alias-label-primary, inherit); }
+.bdsh-auto-update-desc { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary, #888); }
+.bdsh-auto-update-status { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.18)); font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary, #888); }
+.bdsh-auto-update-status-text { min-width: 0; overflow-wrap: anywhere; }
 `;
 
 export function apply(ctx: any): void {
@@ -141,6 +156,30 @@ export function apply(ctx: any): void {
             inject: () => ({ ctx, t }),
           },
           WrappedFeedbackBridge,
+        ),
+      ),
+    );
+
+    const WrappedAutoUpdateSection = (props: {
+      ctx: any;
+      t: (key: string, params?: Record<string, unknown>) => string;
+      subject?: PluginDetailSubject;
+    }) => (
+      <ModuleErrorBoundary label="Better DeepSeek Harness Auto-Update">
+        <PluginAutoUpdateSection ctx={props.ctx} t={props.t} subject={props.subject} />
+      </ModuleErrorBoundary>
+    );
+
+    ctx.effect(() =>
+      ctx.slots.inject('plugins.detail.section', () =>
+        ctx.slots.register(
+          {
+            name: 'plugins.detail.section',
+            id: `${PLUGIN_ID}-auto-update`,
+            locale: NS,
+            inject: () => ({ ctx, t }),
+          },
+          WrappedAutoUpdateSection,
         ),
       ),
     );

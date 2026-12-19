@@ -116,6 +116,13 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(await call('dshSkillManager', 'listMarketRepositories')).toEqual([]);
       expect(await call('dshAgentMd', 'overview')).toMatchObject({ dshHome: home });
 
+      expect(await call('bdshControl', 'autoUpdateStatus', { packageName: 'better-deepseek-harness' }))
+        .toMatchObject({ packageName: 'better-deepseek-harness', enabled: true, defaultEnabled: true });
+      expect(await call('bdshControl', 'setAutoUpdateEnabled', { packageName: 'better-deepseek-harness', enabled: false }))
+        .toMatchObject({ packageName: 'better-deepseek-harness', enabled: false });
+      expect(await call('bdshControl', 'setAutoUpdateEnabled', { packageName: 'better-deepseek-harness', enabled: true }))
+        .toMatchObject({ packageName: 'better-deepseek-harness', enabled: true });
+
       const disabled = await control('toggleModule', { id: 'sidebar-chat', enabled: false });
       expect(disabled.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('disabled');
       expect(disabled.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
@@ -319,10 +326,12 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       plugin: (plugin: { name: string }) => mounted.push(plugin.name),
     });
     await new Promise(setImmediate);
-    expect(injectedSlots).toEqual(['shell.overlay']);
+    expect(injectedSlots).toEqual(['shell.overlay', 'plugins.detail.section']);
     expect(registeredSlots).toEqual([
       { name: 'shell.overlay', id: 'better-deepseek-harness-feedback' },
+      { name: 'plugins.detail.section', id: 'better-deepseek-harness-auto-update' },
     ]);
+    expect(injectedSlots).not.toContain('settings.section');
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);
     expect(mounted).toEqual([]);

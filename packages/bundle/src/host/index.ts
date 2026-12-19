@@ -6,7 +6,7 @@ import { resolveDshHome } from '@deepseek-ai/dsh-home-paths';
 import { MODULE_BY_ID, type ModuleId } from '@bdsh/shared';
 import { BundleControlService } from './control-service.js';
 import { BundleControlRpcService } from './rpc.js';
-import { registerAutoUpdater } from './auto-updater.js';
+import { BundleAutoUpdater, registerAutoUpdater } from './auto-updater.js';
 
 export const name = 'better-deepseek-harness';
 export const inject = ['typertGateway'] as const;
@@ -80,12 +80,19 @@ export function apply(ctx: any, config: Partial<BundleConfig> = {}): void {
     dataDir,
     disabledModules: Array.isArray(config.disabledModules) ? config.disabledModules : [],
   });
+  const autoUpdater = new BundleAutoUpdater(null, {
+    dataDir,
+    logger: ctx.logger,
+  });
 
-  ctx.effect(() => () => control.dispose(), 'better-deepseek-harness: control lifecycle');
+  ctx.effect(() => () => {
+    autoUpdater.dispose();
+    return control.dispose();
+  }, 'better-deepseek-harness: control lifecycle');
   ctx.plugin(BdshRuntimeService, control);
-  ctx.plugin(BundleControlRpcService, control);
+  ctx.plugin(BundleControlRpcService, { control, autoUpdater });
   control.start();
-  registerAutoUpdater(ctx, { dataDir });
+  registerAutoUpdater(ctx, { dataDir, updater: autoUpdater });
 
   ctx.logger?.info?.(
     `[better-deepseek-harness] active (dataDir=${dataDir}, loaderManaged=${String(control.isLoaderManaged)})`,

@@ -8,6 +8,7 @@ import {
   registerAutoUpdater,
   type PluginManagerLike,
 } from '../packages/bundle/src/host/auto-updater.js';
+import { isEligibleAutoUpdateSubject } from '../packages/bundle/src/client/PluginAutoUpdateSection.js';
 
 const tempDirs: string[] = [];
 
@@ -118,7 +119,11 @@ describe('BundleAutoUpdater', () => {
       now: () => clock,
     });
 
-    expect(await updater.checkAndUpdate()).toEqual({ status: 'failed', targetVersion: '0.4.7' });
+    expect(await updater.checkAndUpdate()).toEqual({
+      status: 'failed',
+      targetVersion: '0.4.7',
+      reason: 'network',
+    });
     expect(pm.updateBundle).toHaveBeenCalledTimes(1);
 
     // Within cooldown window -> skipped without calling updateBundle again
@@ -128,7 +133,11 @@ describe('BundleAutoUpdater', () => {
 
     // Past cooldown window -> retries once
     clock += 60_000;
-    expect(await updater.checkAndUpdate()).toEqual({ status: 'failed', targetVersion: '0.4.7' });
+    expect(await updater.checkAndUpdate()).toEqual({
+      status: 'failed',
+      targetVersion: '0.4.7',
+      reason: 'network',
+    });
     expect(pm.updateBundle).toHaveBeenCalledTimes(2);
   });
 
@@ -146,8 +155,104 @@ describe('BundleAutoUpdater', () => {
       logger: { warn },
     });
 
-    await expect(updater.checkAndUpdate()).resolves.toEqual({ status: 'failed' });
+    await expect(updater.checkAndUpdate()).resolves.toEqual({ status: 'failed', reason: 'offline' });
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('persists per-package toggles, respects disabled state on scheduled runs, and supports forced manual checks', async () => {
+    const dataDir = createTempDir();
+    const listVersions = vi.fn().mockResolvedValue({
+      status: 'listed',
+      installed: '0.5.0',
+      registry: 'https://registry.npmjs.org/',
+      versions: [{ version: '0.5.1' }],
+    });
+    const updateBundle = vi.fn().mockResolvedValue({
+      from: '0.5.0',
+      to: '0.5.1',
+      step: 'install',
+      result: { changed: true, application: 'applied' },
+    });
+    const updater = new BundleAutoUpdater(
+      { listVersions, updateBundle },
+      { dataDir, currentVersion: '0.5.0', now: () => 1_700_000_000_000 },
+    );
+
+    // Defaults: primary bundle is enabled, third-party packages are disabled
+    expect(updater.getStatus('better-deepseek-harness').enabled).toBe(true);
+    expect(updater.getStatus('dsh-study').enabled).toBe(false);
+
+    // Enabling a third-party package queues it BEFORE better-deepseek-harness
+    updater.setEnabled('dsh-study', true);
+    expect(updater.listEnabledPackages()).toEqual(['dsh-study', 'better-deepseek-harness']);
+
+    // Disabling better-deepseek-harness skips scheduled checks, while force=true still checks
+    updater.setEnabled('better-deepseek-harness', false);
+    expect(await updater.checkAndUpdate('better-deepseek-harness')).toEqual({
+      status: 'skipped',
+      reason: 'Auto-update is disabled',
+    });
+    expect(listVersions).not.toHaveBeenCalled();
+
+    const forced = await updater.checkAndUpdate('better-deepseek-harness', { force: true });
+    expect(forced).toEqual({ status: 'updated', targetVersion: '0.5.1' });
+    expect(updater.getStatus('better-deepseek-harness')).toMatchObject({
+      enabled: false,
+      lastOutcome: 'updated',
+      lastUpdatedFrom: '0.5.0',
+      lastUpdatedTo: '0.5.1',
+    });
+  });
+
+  it('records not-updatable status when pluginManager refuses local or git bundles', async () => {
+    const dataDir = createTempDir();
+    const pm: PluginManagerLike = {
+      listVersions: vi.fn().mockResolvedValue({
+        status: 'refused',
+        problem: 'not-updatable',
+        reason: 'better-deepseek-harness is installed from a local file',
+      }),
+      updateBundle: vi.fn(),
+    };
+    const updater = new BundleAutoUpdater(pm, { dataDir, currentVersion: '0.5.1' });
+    const res = await updater.checkAndUpdate('better-deepseek-harness', { force: true });
+    expect(res).toEqual({
+      status: 'skipped',
+      reason: 'better-deepseek-harness is installed from a local file',
+    });
+    expect(updater.getStatus('better-deepseek-harness')).toMatchObject({
+      lastOutcome: 'not-updatable',
+      lastMessage: 'better-deepseek-harness is installed from a local file',
+    });
+  });
+
+  it('shows the Plugins page auto-update section only on installed third-party bundle pages', () => {
+    expect(
+      isEligibleAutoUpdateSubject({
+        kind: 'bundle',
+        pkg: { name: 'better-deepseek-harness', installed: true, official: false, enabled: true },
+      }),
+    ).toBe(true);
+    expect(
+      isEligibleAutoUpdateSubject({
+        kind: 'bundle',
+        pkg: { name: '@deepseek-ai/dsh-timeline', installed: true, official: true, enabled: true },
+      }),
+    ).toBe(false);
+    expect(
+      isEligibleAutoUpdateSubject({
+        kind: 'bundle',
+        pkg: { name: 'uninstalled-pkg', installed: false, official: false, enabled: false },
+      }),
+    ).toBe(false);
+    expect(
+      isEligibleAutoUpdateSubject({
+        kind: 'row',
+        pkg: { name: 'better-deepseek-harness', installed: true, official: false, enabled: true },
+        row: { rowId: 'bdsh-usage' },
+      }),
+    ).toBe(false);
+    expect(isEligibleAutoUpdateSubject({ kind: 'item', id: 'general' })).toBe(false);
   });
 
   it('registers lazily via ctx.inject(["pluginManager"]) and cleans up on dispose', () => {

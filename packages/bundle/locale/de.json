@@ -141,5 +141,23 @@
     "copyMarkdown": "Markdown kopieren",
     "copied": "Feedback-Markdown in die Zwischenablage kopiert",
     "copyFailed": "Kopieren fehlgeschlagen"
+  },
+  "autoUpdate": {
+    "title": "Automatische Updates",
+    "checkNow": "Jetzt prüfen",
+    "checking": "Prüfe…",
+    "toggleLabel": "Dieses Plugin automatisch aktualisieren",
+    "toggleDesc": "Prüft beim Start und alle {hours} Std. auf kompatible npm-Updates",
+    "toggleAria": "Automatische Updates für {name} umschalten",
+    "statusChecking": "Suche nach Updates…",
+    "statusEnabled": "Automatische Updates aktiv · alle {hours} Std.",
+    "statusDisabled": "Automatische Updates deaktiviert",
+    "statusUpToDate": "Auf dem neuesten Stand",
+    "statusUpToDateAt": "Aktuell · geprüft um {time}",
+    "statusUpdated": "Automatisch aktualisiert: v{from} → v{to}",
+    "statusLastUpdated": "Zuletzt aktualisiert auf v{to} · {time}",
+    "statusNotUpdatable": "Aus lokaler Datei oder Git installiert; automatische npm-Updates nicht verfügbar",
+    "statusFailed": "Letzte Prüfung fehlgeschlagen: {reason}",
+    "unknownError": "Unbekannter Fehler"
   }
 }

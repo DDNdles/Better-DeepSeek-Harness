@@ -29,7 +29,7 @@
   <!-- Bottom Suite Summary Pill -->
   <rect x="26" y="236" width="110" height="34" rx="8" fill="#F8FAFC" stroke="#E5E9F5" />
   <text x="36" y="250" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" font-weight="600" fill="#334155">All-in-One Suite</text>
-  <text x="36" y="262" font-family="ui-monospace,Consolas,monospace" font-size="7.8" fill="#3A7BE0" data-version-badge="true">v0.5.1 · 21 Modules</text>
+  <text x="36" y="262" font-family="ui-monospace,Consolas,monospace" font-size="7.8" fill="#3A7BE0" data-version-badge="true">v0.5.2 · 21 Modules</text>
 
   <!-- Right Main Control Center -->
   <rect x="156" y="18" width="466" height="264" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.4" />

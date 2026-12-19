@@ -7,6 +7,7 @@ export const DEFAULT_STARTUP_DELAY_MS = 15_000;
 export const DEFAULT_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 export const DEFAULT_RETRY_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 const STATE_FILENAME = 'auto-update-state.json';
+const PACKAGE_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i;
 
 export interface PluginManagerVersionEntry {
   version: string;
@@ -18,6 +19,8 @@ export interface PluginManagerListVersionsResult {
   status: string;
   installed?: string;
   registry?: string;
+  problem?: string;
+  reason?: string;
   versions?: readonly PluginManagerVersionEntry[];
 }
 
@@ -42,13 +45,50 @@ export interface PluginManagerLike {
   ): Promise<PluginManagerUpdateResult>;
 }
 
-export interface AutoUpdateState {
+export type AutoUpdateRecordedOutcome =
+  | 'updated'
+  | 'up-to-date'
+  | 'skipped'
+  | 'not-updatable'
+  | 'failed';
+
+export interface AutoUpdatePackageState {
+  enabled?: boolean;
   lastCheckAt?: number;
   lastAttemptedVersion?: string;
   lastAttemptAt?: number;
   lastUpdatedFrom?: string;
   lastUpdatedTo?: string;
   lastUpdatedAt?: number;
+  lastOutcome?: AutoUpdateRecordedOutcome;
+  lastMessage?: string;
+  lastTargetVersion?: string;
+}
+
+export interface AutoUpdateState extends AutoUpdatePackageState {
+  packages?: Record<string, AutoUpdatePackageState>;
+}
+
+export interface AutoUpdatePackageStatus {
+  readonly packageName: string;
+  readonly enabled: boolean;
+  readonly defaultEnabled: boolean;
+  readonly inFlight: boolean;
+  readonly pluginManagerAvailable: boolean;
+  readonly checkIntervalMs: number;
+  readonly lastCheckAt?: number;
+  readonly lastOutcome?: AutoUpdateRecordedOutcome;
+  readonly lastMessage?: string;
+  readonly lastTargetVersion?: string;
+  readonly lastUpdatedFrom?: string;
+  readonly lastUpdatedTo?: string;
+  readonly lastUpdatedAt?: number;
+}
+
+export interface AutoUpdateCheckOutcome {
+  readonly status: 'updated' | 'up-to-date' | 'skipped' | 'failed';
+  readonly targetVersion?: string;
+  readonly reason?: string;
 }
 
 export interface AutoUpdaterOptions {
@@ -74,6 +114,11 @@ interface ParsedSemver {
 }
 
 const SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
+
+export function isValidPackageName(name: string): boolean {
+  const trimmed = name.trim();
+  return trimmed.length > 0 && trimmed.length <= 214 && PACKAGE_NAME_RE.test(trimmed);
+}
 
 export function parseSemver(version: string): ParsedSemver | null {
   const match = SEMVER_RE.exec(version.trim());
@@ -158,6 +203,60 @@ function writeState(stateFile: string, state: AutoUpdateState): void {
   }
 }
 
+function pickPackageState(
+  state: AutoUpdateState,
+  packageName: string,
+  primaryPackageName: string,
+): AutoUpdatePackageState {
+  const stored = state.packages?.[packageName];
+  if (stored && typeof stored === 'object') {
+    return { ...stored };
+  }
+  if (packageName === primaryPackageName) {
+    return {
+      ...(typeof state.enabled === 'boolean' ? { enabled: state.enabled } : {}),
+      ...(typeof state.lastCheckAt === 'number' ? { lastCheckAt: state.lastCheckAt } : {}),
+      ...(typeof state.lastAttemptedVersion === 'string'
+        ? { lastAttemptedVersion: state.lastAttemptedVersion }
+        : {}),
+      ...(typeof state.lastAttemptAt === 'number' ? { lastAttemptAt: state.lastAttemptAt } : {}),
+      ...(typeof state.lastUpdatedFrom === 'string'
+        ? { lastUpdatedFrom: state.lastUpdatedFrom }
+        : {}),
+      ...(typeof state.lastUpdatedTo === 'string' ? { lastUpdatedTo: state.lastUpdatedTo } : {}),
+      ...(typeof state.lastUpdatedAt === 'number' ? { lastUpdatedAt: state.lastUpdatedAt } : {}),
+      ...(state.lastOutcome ? { lastOutcome: state.lastOutcome } : {}),
+      ...(typeof state.lastMessage === 'string' ? { lastMessage: state.lastMessage } : {}),
+      ...(typeof state.lastTargetVersion === 'string'
+        ? { lastTargetVersion: state.lastTargetVersion }
+        : {}),
+    };
+  }
+  return {};
+}
+
+function writePackageState(
+  stateFile: string,
+  packageName: string,
+  primaryPackageName: string,
+  updater: (current: AutoUpdatePackageState) => AutoUpdatePackageState,
+): AutoUpdatePackageState {
+  const state = readState(stateFile);
+  const current = pickPackageState(state, packageName, primaryPackageName);
+  const next = updater(current);
+  const packages = {
+    ...(state.packages && typeof state.packages === 'object' ? state.packages : {}),
+    [packageName]: next,
+  };
+  const merged: AutoUpdateState = {
+    ...state,
+    ...(packageName === primaryPackageName ? next : {}),
+    packages,
+  };
+  writeState(stateFile, merged);
+  return next;
+}
+
 export class BundleAutoUpdater {
   private readonly packageName: string;
   private readonly currentVersion: string;
@@ -166,17 +265,19 @@ export class BundleAutoUpdater {
   private readonly retryCooldownMs: number;
   private readonly stateFile: string;
   private readonly now: () => number;
-  private readonly logger: AutoUpdaterOptions['logger'];
+  private pluginManager: PluginManagerLike | null;
+  private logger: AutoUpdaterOptions['logger'];
 
   private startupTimer: ReturnType<typeof setTimeout> | null = null;
   private intervalTimer: ReturnType<typeof setInterval> | null = null;
-  private inFlight = false;
+  private readonly inFlightPackages = new Set<string>();
   private disposed = false;
 
   constructor(
-    private readonly pluginManager: PluginManagerLike,
+    pluginManager: PluginManagerLike | null | undefined,
     options: AutoUpdaterOptions,
   ) {
+    this.pluginManager = pluginManager ?? null;
     this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME;
     this.currentVersion =
       options.currentVersion ?? (typeof pkg.version === 'string' ? pkg.version : '0.0.0');
@@ -188,18 +289,108 @@ export class BundleAutoUpdater {
     this.logger = options.logger;
   }
 
+  attachPluginManager(
+    pluginManager: PluginManagerLike | null,
+    logger?: AutoUpdaterOptions['logger'],
+  ): void {
+    this.pluginManager = pluginManager;
+    if (logger) {
+      this.logger = logger;
+    }
+    if (pluginManager && !this.disposed) {
+      this.start();
+    } else {
+      this.stop();
+    }
+  }
+
+  private resolvePackageName(targetPackageName?: string): string {
+    const candidate = typeof targetPackageName === 'string' ? targetPackageName.trim() : '';
+    return candidate || this.packageName;
+  }
+
+  private isDefaultEnabled(packageName: string): boolean {
+    return packageName === this.packageName;
+  }
+
+  isEnabled(targetPackageName?: string): boolean {
+    const pkgName = this.resolvePackageName(targetPackageName);
+    const state = readState(this.stateFile);
+    const entry = pickPackageState(state, pkgName, this.packageName);
+    return typeof entry.enabled === 'boolean' ? entry.enabled : this.isDefaultEnabled(pkgName);
+  }
+
+  setEnabled(targetPackageName: string, enabled: boolean): AutoUpdatePackageStatus {
+    const pkgName = this.resolvePackageName(targetPackageName);
+    if (!isValidPackageName(pkgName)) {
+      throw new Error(`Invalid package name: ${targetPackageName}`);
+    }
+    writePackageState(this.stateFile, pkgName, this.packageName, (current) => ({
+      ...current,
+      enabled,
+    }));
+    return this.getStatus(pkgName);
+  }
+
+  getStatus(targetPackageName?: string): AutoUpdatePackageStatus {
+    const pkgName = this.resolvePackageName(targetPackageName);
+    const state = readState(this.stateFile);
+    const entry = pickPackageState(state, pkgName, this.packageName);
+    const defaultEnabled = this.isDefaultEnabled(pkgName);
+    const enabled = typeof entry.enabled === 'boolean' ? entry.enabled : defaultEnabled;
+
+    return {
+      packageName: pkgName,
+      enabled,
+      defaultEnabled,
+      inFlight: this.inFlightPackages.has(pkgName),
+      pluginManagerAvailable: this.pluginManager !== null,
+      checkIntervalMs: this.checkIntervalMs,
+      ...(typeof entry.lastCheckAt === 'number' ? { lastCheckAt: entry.lastCheckAt } : {}),
+      ...(entry.lastOutcome ? { lastOutcome: entry.lastOutcome } : {}),
+      ...(typeof entry.lastMessage === 'string' ? { lastMessage: entry.lastMessage } : {}),
+      ...(typeof entry.lastTargetVersion === 'string'
+        ? { lastTargetVersion: entry.lastTargetVersion }
+        : {}),
+      ...(typeof entry.lastUpdatedFrom === 'string'
+        ? { lastUpdatedFrom: entry.lastUpdatedFrom }
+        : {}),
+      ...(typeof entry.lastUpdatedTo === 'string' ? { lastUpdatedTo: entry.lastUpdatedTo } : {}),
+      ...(typeof entry.lastUpdatedAt === 'number' ? { lastUpdatedAt: entry.lastUpdatedAt } : {}),
+    };
+  }
+
+  listEnabledPackages(): string[] {
+    const state = readState(this.stateFile);
+    const others: string[] = [];
+    if (state.packages && typeof state.packages === 'object') {
+      for (const [pkgName, entry] of Object.entries(state.packages)) {
+        if (pkgName === this.packageName) continue;
+        if (entry && typeof entry === 'object' && entry.enabled === true && isValidPackageName(pkgName)) {
+          others.push(pkgName);
+        }
+      }
+    }
+    others.sort();
+    // Always check self last because updating better-deepseek-harness under HMR stops the old bundle.
+    if (this.isEnabled(this.packageName)) {
+      others.push(this.packageName);
+    }
+    return others;
+  }
+
   start(): void {
     if (this.disposed) return;
     this.stop();
 
     this.startupTimer = setTimeout(() => {
       this.startupTimer = null;
-      void this.checkAndUpdate();
+      void this.checkAllEnabled();
     }, this.startupDelayMs);
     this.startupTimer.unref?.();
 
     this.intervalTimer = setInterval(() => {
-      void this.checkAndUpdate();
+      void this.checkAllEnabled();
     }, this.checkIntervalMs);
     this.intervalTimer.unref?.();
   }
@@ -220,59 +411,103 @@ export class BundleAutoUpdater {
     this.stop();
   }
 
-  async checkAndUpdate(): Promise<{
-    status: 'updated' | 'up-to-date' | 'skipped' | 'failed';
-    targetVersion?: string;
-  }> {
-    if (this.disposed || this.inFlight) {
+  async checkAllEnabled(): Promise<Record<string, AutoUpdateCheckOutcome>> {
+    const results: Record<string, AutoUpdateCheckOutcome> = {};
+    for (const pkgName of this.listEnabledPackages()) {
+      if (this.disposed) break;
+      results[pkgName] = await this.checkAndUpdate(pkgName);
+    }
+    return results;
+  }
+
+  async checkAndUpdate(
+    targetPackageName?: string,
+    options?: { force?: boolean },
+  ): Promise<AutoUpdateCheckOutcome> {
+    const pkgName = this.resolvePackageName(targetPackageName);
+    const force = options?.force === true;
+
+    if (this.disposed || this.inFlightPackages.has(pkgName)) {
       return { status: 'skipped' };
     }
-    this.inFlight = true;
+    if (!this.pluginManager) {
+      return { status: 'skipped', reason: 'Plugin manager is unavailable' };
+    }
+    if (!force && !this.isEnabled(pkgName)) {
+      return { status: 'skipped', reason: 'Auto-update is disabled' };
+    }
+
+    this.inFlightPackages.add(pkgName);
 
     try {
       const state = readState(this.stateFile);
+      const currentEntry = pickPackageState(state, pkgName, this.packageName);
       const checkedAt = this.now();
-      state.lastCheckAt = checkedAt;
-      writeState(this.stateFile, state);
+      writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastCheckAt: checkedAt,
+      }));
 
-      const listed = await this.pluginManager.listVersions(this.packageName);
+      const listed = await this.pluginManager.listVersions(pkgName);
       if (this.disposed) return { status: 'skipped' };
 
       if (!listed || listed.status !== 'listed' || !Array.isArray(listed.versions)) {
-        return { status: 'skipped' };
+        const isNotUpdatable = listed?.problem === 'not-updatable';
+        const reason = typeof listed?.reason === 'string' && listed.reason.trim()
+          ? listed.reason.trim()
+          : undefined;
+        writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastCheckAt: checkedAt,
+          lastOutcome: isNotUpdatable ? 'not-updatable' : 'skipped',
+          ...(reason ? { lastMessage: reason } : { lastMessage: undefined }),
+        }));
+        return { status: 'skipped', ...(reason ? { reason } : {}) };
       }
 
       const installedVersion =
         typeof listed.installed === 'string' && listed.installed.trim()
           ? listed.installed.trim()
-          : this.currentVersion;
+          : pkgName === this.packageName
+            ? this.currentVersion
+            : '0.0.0';
 
       const targetVersion = pickNewestCompatibleVersion(listed.versions, installedVersion);
       if (!targetVersion) {
+        writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastCheckAt: checkedAt,
+          lastOutcome: 'up-to-date',
+          lastMessage: undefined,
+          lastTargetVersion: undefined,
+        }));
         return { status: 'up-to-date' };
       }
 
       // Avoid retry loops if the same version was already attempted within the cooldown window.
       if (
-        state.lastAttemptedVersion === targetVersion &&
-        typeof state.lastAttemptAt === 'number' &&
-        checkedAt - state.lastAttemptAt < this.retryCooldownMs
+        !force &&
+        currentEntry.lastAttemptedVersion === targetVersion &&
+        typeof currentEntry.lastAttemptAt === 'number' &&
+        checkedAt - currentEntry.lastAttemptAt < this.retryCooldownMs
       ) {
         return { status: 'skipped', targetVersion };
       }
 
-      state.lastAttemptedVersion = targetVersion;
-      state.lastAttemptAt = checkedAt;
-      writeState(this.stateFile, state);
+      writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastCheckAt: checkedAt,
+        lastAttemptedVersion: targetVersion,
+        lastAttemptAt: checkedAt,
+        lastTargetVersion: targetVersion,
+      }));
 
-      this.logger?.info?.(
-        `[${this.packageName}] auto-updating ${installedVersion} -> ${targetVersion}`,
-      );
+      this.logger?.info?.(`[${pkgName}] auto-updating ${installedVersion} -> ${targetVersion}`);
 
       // Do not pass a signal tied to this plugin's dispose lifecycle: under HMR,
       // pluginManager.updateBundle stops the old bundle before installing the new one.
       const updateResult = await this.pluginManager.updateBundle(
-        this.packageName,
+        pkgName,
         targetVersion,
         listed.registry ? { registry: listed.registry } : undefined,
       );
@@ -280,36 +515,67 @@ export class BundleAutoUpdater {
       const application = updateResult?.result?.application;
       if (application === 'failed' || application === 'cancelled') {
         const diagnostic = updateResult?.result?.error?.diagnostic ?? application;
+        writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastOutcome: 'failed',
+          lastMessage: diagnostic,
+          lastTargetVersion: targetVersion,
+        }));
         this.logger?.warn?.(
-          `[${this.packageName}] auto-update to ${targetVersion} did not complete: ${diagnostic}`,
+          `[${pkgName}] auto-update to ${targetVersion} did not complete: ${diagnostic}`,
         );
-        return { status: 'failed', targetVersion };
+        return { status: 'failed', targetVersion, reason: diagnostic };
       }
 
-      state.lastUpdatedFrom = installedVersion;
-      state.lastUpdatedTo = targetVersion;
-      state.lastUpdatedAt = this.now();
-      writeState(this.stateFile, state);
+      const updatedAt = this.now();
+      writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastUpdatedFrom: installedVersion,
+        lastUpdatedTo: targetVersion,
+        lastUpdatedAt: updatedAt,
+        lastOutcome: 'updated',
+        lastMessage: undefined,
+        lastTargetVersion: targetVersion,
+      }));
 
       this.logger?.info?.(
-        `[${this.packageName}] auto-updated to ${targetVersion} (${application ?? 'done'})`,
+        `[${pkgName}] auto-updated to ${targetVersion} (${application ?? 'done'})`,
       );
       return { status: 'updated', targetVersion };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      this.logger?.warn?.(`[${this.packageName}] auto-update check skipped: ${message}`);
-      return { status: 'failed' };
+      writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastOutcome: 'failed',
+        lastMessage: message,
+      }));
+      this.logger?.warn?.(`[${pkgName}] auto-update check skipped: ${message}`);
+      return { status: 'failed', reason: message };
     } finally {
-      this.inFlight = false;
+      this.inFlightPackages.delete(pkgName);
     }
   }
 }
 
 export function registerAutoUpdater(
   ctx: any,
-  options: { dataDir: string; packageName?: string; currentVersion?: string },
-): void {
-  if (!ctx || typeof ctx.inject !== 'function') return;
+  options: {
+    dataDir: string;
+    packageName?: string;
+    currentVersion?: string;
+    updater?: BundleAutoUpdater;
+  },
+): BundleAutoUpdater {
+  const updater =
+    options.updater ??
+    new BundleAutoUpdater(null, {
+      dataDir: options.dataDir,
+      packageName: options.packageName,
+      currentVersion: options.currentVersion,
+      logger: ctx?.logger,
+    });
+
+  if (!ctx || typeof ctx.inject !== 'function') return updater;
 
   ctx.inject(['pluginManager'], (pmCtx: any) => {
     const pluginManager = pmCtx?.pluginManager as PluginManagerLike | undefined;
@@ -321,13 +587,18 @@ export function registerAutoUpdater(
       return;
     }
 
-    const updater = new BundleAutoUpdater(pluginManager, {
-      dataDir: options.dataDir,
-      packageName: options.packageName,
-      currentVersion: options.currentVersion,
-      logger: pmCtx.logger ?? ctx.logger,
-    });
-    updater.start();
-    pmCtx.effect?.(() => () => updater.dispose(), 'better-deepseek-harness: auto-updater');
+    updater.attachPluginManager(pluginManager, pmCtx.logger ?? ctx.logger);
+    pmCtx.effect?.(
+      () => () => {
+        if (options.updater) {
+          updater.attachPluginManager(null);
+        } else {
+          updater.dispose();
+        }
+      },
+      'better-deepseek-harness: auto-updater',
+    );
   });
+
+  return updater;
 }

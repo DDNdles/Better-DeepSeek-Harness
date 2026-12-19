@@ -141,5 +141,23 @@
     "copyMarkdown": "Copiar Markdown",
     "copied": "Markdown copiado al portapapeles",
     "copyFailed": "No se pudo copiar al portapapeles"
+  },
+  "autoUpdate": {
+    "title": "Actualización automática",
+    "checkNow": "Comprobar ahora",
+    "checking": "Comprobando…",
+    "toggleLabel": "Actualizar este complemento automáticamente",
+    "toggleDesc": "Comprueba actualizaciones compatibles en npm al iniciar y cada {hours} h",
+    "toggleAria": "Activar actualización automática para {name}",
+    "statusChecking": "Buscando actualizaciones…",
+    "statusEnabled": "Actualización automática activada · cada {hours} h",
+    "statusDisabled": "Actualización automática desactivada",
+    "statusUpToDate": "Actualizado",
+    "statusUpToDateAt": "Actualizado · comprobado a las {time}",
+    "statusUpdated": "Actualizado automáticamente: v{from} → v{to}",
+    "statusLastUpdated": "Última actualización a v{to} · {time}",
+    "statusNotUpdatable": "Instalado desde archivo local o Git; no disponible para actualización automática de npm",
+    "statusFailed": "Error en la última comprobación: {reason}",
+    "unknownError": "Error desconocido"
   }
 }
