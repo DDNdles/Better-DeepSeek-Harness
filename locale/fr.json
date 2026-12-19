@@ -141,5 +141,23 @@
     "copyMarkdown": "Copier le Markdown",
     "copied": "Markdown copié dans le presse-papiers",
     "copyFailed": "Échec de la copie"
+  },
+  "autoUpdate": {
+    "title": "Mise à jour automatique",
+    "checkNow": "Vérifier",
+    "checking": "Vérification…",
+    "toggleLabel": "Mettre à jour ce plugin automatiquement",
+    "toggleDesc": "Vérifie les mises à jour compatibles sur npm au démarrage et toutes les {hours} h",
+    "toggleAria": "Activer la mise à jour automatique pour {name}",
+    "statusChecking": "Recherche de mises à jour…",
+    "statusEnabled": "Mise à jour automatique activée · toutes les {hours} h",
+    "statusDisabled": "Mise à jour automatique désactivée",
+    "statusUpToDate": "À jour",
+    "statusUpToDateAt": "À jour · vérifié à {time}",
+    "statusUpdated": "Mis à jour automatiquement : v{from} → v{to}",
+    "statusLastUpdated": "Dernière mise à jour vers v{to} · {time}",
+    "statusNotUpdatable": "Installé depuis un fichier local ou Git ; mise à jour npm automatique indisponible",
+    "statusFailed": "Échec de la dernière vérification : {reason}",
+    "unknownError": "Erreur inconnue"
   }
 }

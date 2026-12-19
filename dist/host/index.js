@@ -47,8 +47,7 @@ var __decoratorStart = (base) => [, , , __create(base?.[__knownSymbol("metadata"
   for (var i = decorators.length - 1; i >= 0; i--)
     ctx = __decoratorContext(k, name19, done = {}, array[3], extraInitializers), k && (ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn(target, x) : (x) => name19 in x }, k ^ 3 && (access.get = p ? (x) => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name19]), k > 2 && (access.set = p ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name19] = y)), it = (0, decorators[i])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1, k ^ 4 || it === void 0 ? __expectFn(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it) : typeof it != "object" || it === null ? __typeError("Object expected") : (__expectFn(fn = it.get) && (desc.get = fn), __expectFn(fn = it.set) && (desc.set = fn), __expectFn(fn = it.init) && initializers.unshift(fn));
   return k || __decoratorMetadata(array, target), desc && __defProp(target, name19, desc), p ? k ^ 4 ? extra : desc : target;
-};
-var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg), __privateIn = (member, obj) => Object(obj) !== obj ? __typeError('Cannot use the "in" operator on this value') : member.has(obj), __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+}, __publicField = (obj, key, value) => __defNormalProp(obj, typeof key != "symbol" ? key + "" : key, value), __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg), __privateIn = (member, obj) => Object(obj) !== obj ? __typeError('Cannot use the "in" operator on this value') : member.has(obj), __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value), __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
 
 // node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/identity.js
@@ -5808,7 +5807,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.0",
+  version: "0.5.2",
   publishConfig: {
     access: "public"
   },
@@ -36253,47 +36252,15 @@ var BundleControlService = class {
 
 // packages/bundle/src/host/rpc.ts
 import { Remote as Remote13, RemoteError as RemoteError13, TypertRemoteService as TypertRemoteService13 } from "@deepseek-ai/dsh-typert-protocol";
-var _call_dec13, _a13, _init13, BundleControlRpcService = class extends (_a13 = TypertRemoteService13, _call_dec13 = [Remote13], _a13) {
-  constructor(ctx, service) {
-    super(ctx, "bdshControl");
-    this.service = service;
-    __runInitializers(_init13, 5, this);
-  }
-  requireOwner(endpoint) {
-    let peer = this.ctx?.invocation?.peer;
-    if (peer?.principal?.kind !== void 0 && (peer.principal.kind !== "owner" || peer.interactions !== void 0 && peer.interactions === "none"))
-      throw new RemoteError13("bdsh/unauthorized", `Endpoint "${endpoint}" requires owner access`, {
-        endpoint
-      });
-  }
-  async call(endpoint, payload, signal) {
-    signal?.throwIfAborted();
-    let body = payload && typeof payload == "object" ? payload : {};
-    switch (endpoint) {
-      case "status":
-        return await this.service.ready(), this.service.getStatus();
-      case "toggleModule": {
-        this.requireOwner(endpoint);
-        let id = typeof body.id == "string" ? body.id : "", enabled = typeof body.enabled == "boolean" ? body.enabled : void 0;
-        if (!(id in MODULE_BY_ID) || enabled === void 0)
-          throw new RemoteError13("bdsh/invalid", "Expected { id: ModuleId, enabled: boolean }", {
-            endpoint
-          });
-        return await this.service.setModuleEnabled(id, enabled);
-      }
-      case "resetDefaults":
-        return this.requireOwner(endpoint), await this.service.resetDefaults();
-      default:
-        throw new RemoteError13("bdsh/invalid", `Unknown endpoint: ${endpoint}`, { endpoint });
-    }
-  }
-};
-_init13 = __decoratorStart(_a13), __decorateElement(_init13, 1, "call", _call_dec13, BundleControlRpcService), __decoratorMetadata(_init13, BundleControlRpcService);
 
 // packages/bundle/src/host/auto-updater.ts
 import fs18 from "node:fs";
 import path33 from "node:path";
-var AUTO_UPDATE_PACKAGE_NAME = "better-deepseek-harness", DEFAULT_STARTUP_DELAY_MS = 15e3, DEFAULT_CHECK_INTERVAL_MS = 360 * 60 * 1e3, DEFAULT_RETRY_COOLDOWN_MS = 360 * 60 * 1e3, STATE_FILENAME = "auto-update-state.json", SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
+var AUTO_UPDATE_PACKAGE_NAME = "better-deepseek-harness", DEFAULT_STARTUP_DELAY_MS = 15e3, DEFAULT_CHECK_INTERVAL_MS = 360 * 60 * 1e3, DEFAULT_RETRY_COOLDOWN_MS = 360 * 60 * 1e3, STATE_FILENAME = "auto-update-state.json", PACKAGE_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i, SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
+function isValidPackageName(name19) {
+  let trimmed = name19.trim();
+  return trimmed.length > 0 && trimmed.length <= 214 && PACKAGE_NAME_RE.test(trimmed);
+}
 function parseSemver(version2) {
   let match = SEMVER_RE.exec(version2.trim());
   return match ? {
@@ -36347,11 +36314,33 @@ function writeState(stateFile2, state) {
   } catch {
   }
 }
+function pickPackageState(state, packageName, primaryPackageName) {
+  let stored = state.packages?.[packageName];
+  return stored && typeof stored == "object" ? { ...stored } : packageName === primaryPackageName ? {
+    ...typeof state.enabled == "boolean" ? { enabled: state.enabled } : {},
+    ...typeof state.lastCheckAt == "number" ? { lastCheckAt: state.lastCheckAt } : {},
+    ...typeof state.lastAttemptedVersion == "string" ? { lastAttemptedVersion: state.lastAttemptedVersion } : {},
+    ...typeof state.lastAttemptAt == "number" ? { lastAttemptAt: state.lastAttemptAt } : {},
+    ...typeof state.lastUpdatedFrom == "string" ? { lastUpdatedFrom: state.lastUpdatedFrom } : {},
+    ...typeof state.lastUpdatedTo == "string" ? { lastUpdatedTo: state.lastUpdatedTo } : {},
+    ...typeof state.lastUpdatedAt == "number" ? { lastUpdatedAt: state.lastUpdatedAt } : {},
+    ...state.lastOutcome ? { lastOutcome: state.lastOutcome } : {},
+    ...typeof state.lastMessage == "string" ? { lastMessage: state.lastMessage } : {},
+    ...typeof state.lastTargetVersion == "string" ? { lastTargetVersion: state.lastTargetVersion } : {}
+  } : {};
+}
+function writePackageState(stateFile2, packageName, primaryPackageName, updater) {
+  let state = readState2(stateFile2), current2 = pickPackageState(state, packageName, primaryPackageName), next = updater(current2), packages = {
+    ...state.packages && typeof state.packages == "object" ? state.packages : {},
+    [packageName]: next
+  }, merged2 = {
+    ...state,
+    ...packageName === primaryPackageName ? next : {},
+    packages
+  };
+  return writeState(stateFile2, merged2), next;
+}
 var BundleAutoUpdater = class {
-  constructor(pluginManager, options) {
-    this.pluginManager = pluginManager;
-    this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.stateFile = path33.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
-  }
   packageName;
   currentVersion;
   startupDelayMs;
@@ -36359,16 +36348,67 @@ var BundleAutoUpdater = class {
   retryCooldownMs;
   stateFile;
   now;
+  pluginManager;
   logger;
   startupTimer = null;
   intervalTimer = null;
-  inFlight = !1;
+  inFlightPackages = /* @__PURE__ */ new Set();
   disposed = !1;
+  constructor(pluginManager, options) {
+    this.pluginManager = pluginManager ?? null, this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.stateFile = path33.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
+  }
+  attachPluginManager(pluginManager, logger) {
+    this.pluginManager = pluginManager, logger && (this.logger = logger), pluginManager && !this.disposed ? this.start() : this.stop();
+  }
+  resolvePackageName(targetPackageName) {
+    return (typeof targetPackageName == "string" ? targetPackageName.trim() : "") || this.packageName;
+  }
+  isDefaultEnabled(packageName) {
+    return packageName === this.packageName;
+  }
+  isEnabled(targetPackageName) {
+    let pkgName = this.resolvePackageName(targetPackageName), state = readState2(this.stateFile), entry2 = pickPackageState(state, pkgName, this.packageName);
+    return typeof entry2.enabled == "boolean" ? entry2.enabled : this.isDefaultEnabled(pkgName);
+  }
+  setEnabled(targetPackageName, enabled) {
+    let pkgName = this.resolvePackageName(targetPackageName);
+    if (!isValidPackageName(pkgName))
+      throw new Error(`Invalid package name: ${targetPackageName}`);
+    return writePackageState(this.stateFile, pkgName, this.packageName, (current2) => ({
+      ...current2,
+      enabled
+    })), this.getStatus(pkgName);
+  }
+  getStatus(targetPackageName) {
+    let pkgName = this.resolvePackageName(targetPackageName), state = readState2(this.stateFile), entry2 = pickPackageState(state, pkgName, this.packageName), defaultEnabled = this.isDefaultEnabled(pkgName), enabled = typeof entry2.enabled == "boolean" ? entry2.enabled : defaultEnabled;
+    return {
+      packageName: pkgName,
+      enabled,
+      defaultEnabled,
+      inFlight: this.inFlightPackages.has(pkgName),
+      pluginManagerAvailable: this.pluginManager !== null,
+      checkIntervalMs: this.checkIntervalMs,
+      ...typeof entry2.lastCheckAt == "number" ? { lastCheckAt: entry2.lastCheckAt } : {},
+      ...entry2.lastOutcome ? { lastOutcome: entry2.lastOutcome } : {},
+      ...typeof entry2.lastMessage == "string" ? { lastMessage: entry2.lastMessage } : {},
+      ...typeof entry2.lastTargetVersion == "string" ? { lastTargetVersion: entry2.lastTargetVersion } : {},
+      ...typeof entry2.lastUpdatedFrom == "string" ? { lastUpdatedFrom: entry2.lastUpdatedFrom } : {},
+      ...typeof entry2.lastUpdatedTo == "string" ? { lastUpdatedTo: entry2.lastUpdatedTo } : {},
+      ...typeof entry2.lastUpdatedAt == "number" ? { lastUpdatedAt: entry2.lastUpdatedAt } : {}
+    };
+  }
+  listEnabledPackages() {
+    let state = readState2(this.stateFile), others = [];
+    if (state.packages && typeof state.packages == "object")
+      for (let [pkgName, entry2] of Object.entries(state.packages))
+        pkgName !== this.packageName && entry2 && typeof entry2 == "object" && entry2.enabled === !0 && isValidPackageName(pkgName) && others.push(pkgName);
+    return others.sort(), this.isEnabled(this.packageName) && others.push(this.packageName), others;
+  }
   start() {
     this.disposed || (this.stop(), this.startupTimer = setTimeout(() => {
-      this.startupTimer = null, this.checkAndUpdate();
+      this.startupTimer = null, this.checkAllEnabled();
     }, this.startupDelayMs), this.startupTimer.unref?.(), this.intervalTimer = setInterval(() => {
-      this.checkAndUpdate();
+      this.checkAllEnabled();
     }, this.checkIntervalMs), this.intervalTimer.unref?.());
   }
   stop() {
@@ -36377,61 +36417,186 @@ var BundleAutoUpdater = class {
   dispose() {
     this.disposed = !0, this.stop();
   }
-  async checkAndUpdate() {
-    if (this.disposed || this.inFlight)
+  async checkAllEnabled() {
+    let results = {};
+    for (let pkgName of this.listEnabledPackages()) {
+      if (this.disposed) break;
+      results[pkgName] = await this.checkAndUpdate(pkgName);
+    }
+    return results;
+  }
+  async checkAndUpdate(targetPackageName, options) {
+    let pkgName = this.resolvePackageName(targetPackageName), force = options?.force === !0;
+    if (this.disposed || this.inFlightPackages.has(pkgName))
       return { status: "skipped" };
-    this.inFlight = !0;
+    if (!this.pluginManager)
+      return { status: "skipped", reason: "Plugin manager is unavailable" };
+    if (!force && !this.isEnabled(pkgName))
+      return { status: "skipped", reason: "Auto-update is disabled" };
+    this.inFlightPackages.add(pkgName);
     try {
-      let state = readState2(this.stateFile), checkedAt = this.now();
-      state.lastCheckAt = checkedAt, writeState(this.stateFile, state);
-      let listed = await this.pluginManager.listVersions(this.packageName);
+      let state = readState2(this.stateFile), currentEntry = pickPackageState(state, pkgName, this.packageName), checkedAt = this.now();
+      writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastCheckAt: checkedAt
+      }));
+      let listed = await this.pluginManager.listVersions(pkgName);
       if (this.disposed) return { status: "skipped" };
-      if (!listed || listed.status !== "listed" || !Array.isArray(listed.versions))
-        return { status: "skipped" };
-      let installedVersion = typeof listed.installed == "string" && listed.installed.trim() ? listed.installed.trim() : this.currentVersion, targetVersion = pickNewestCompatibleVersion(listed.versions, installedVersion);
+      if (!listed || listed.status !== "listed" || !Array.isArray(listed.versions)) {
+        let isNotUpdatable = listed?.problem === "not-updatable", reason = typeof listed?.reason == "string" && listed.reason.trim() ? listed.reason.trim() : void 0;
+        return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastCheckAt: checkedAt,
+          lastOutcome: isNotUpdatable ? "not-updatable" : "skipped",
+          ...reason ? { lastMessage: reason } : { lastMessage: void 0 }
+        })), { status: "skipped", ...reason ? { reason } : {} };
+      }
+      let installedVersion = typeof listed.installed == "string" && listed.installed.trim() ? listed.installed.trim() : pkgName === this.packageName ? this.currentVersion : "0.0.0", targetVersion = pickNewestCompatibleVersion(listed.versions, installedVersion);
       if (!targetVersion)
-        return { status: "up-to-date" };
-      if (state.lastAttemptedVersion === targetVersion && typeof state.lastAttemptAt == "number" && checkedAt - state.lastAttemptAt < this.retryCooldownMs)
+        return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastCheckAt: checkedAt,
+          lastOutcome: "up-to-date",
+          lastMessage: void 0,
+          lastTargetVersion: void 0
+        })), { status: "up-to-date" };
+      if (!force && currentEntry.lastAttemptedVersion === targetVersion && typeof currentEntry.lastAttemptAt == "number" && checkedAt - currentEntry.lastAttemptAt < this.retryCooldownMs)
         return { status: "skipped", targetVersion };
-      state.lastAttemptedVersion = targetVersion, state.lastAttemptAt = checkedAt, writeState(this.stateFile, state), this.logger?.info?.(
-        `[${this.packageName}] auto-updating ${installedVersion} -> ${targetVersion}`
-      );
+      writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastCheckAt: checkedAt,
+        lastAttemptedVersion: targetVersion,
+        lastAttemptAt: checkedAt,
+        lastTargetVersion: targetVersion
+      })), this.logger?.info?.(`[${pkgName}] auto-updating ${installedVersion} -> ${targetVersion}`);
       let updateResult = await this.pluginManager.updateBundle(
-        this.packageName,
+        pkgName,
         targetVersion,
         listed.registry ? { registry: listed.registry } : void 0
       ), application = updateResult?.result?.application;
       if (application === "failed" || application === "cancelled") {
         let diagnostic = updateResult?.result?.error?.diagnostic ?? application;
-        return this.logger?.warn?.(
-          `[${this.packageName}] auto-update to ${targetVersion} did not complete: ${diagnostic}`
-        ), { status: "failed", targetVersion };
+        return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastOutcome: "failed",
+          lastMessage: diagnostic,
+          lastTargetVersion: targetVersion
+        })), this.logger?.warn?.(
+          `[${pkgName}] auto-update to ${targetVersion} did not complete: ${diagnostic}`
+        ), { status: "failed", targetVersion, reason: diagnostic };
       }
-      return state.lastUpdatedFrom = installedVersion, state.lastUpdatedTo = targetVersion, state.lastUpdatedAt = this.now(), writeState(this.stateFile, state), this.logger?.info?.(
-        `[${this.packageName}] auto-updated to ${targetVersion} (${application ?? "done"})`
+      let updatedAt = this.now();
+      return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastUpdatedFrom: installedVersion,
+        lastUpdatedTo: targetVersion,
+        lastUpdatedAt: updatedAt,
+        lastOutcome: "updated",
+        lastMessage: void 0,
+        lastTargetVersion: targetVersion
+      })), this.logger?.info?.(
+        `[${pkgName}] auto-updated to ${targetVersion} (${application ?? "done"})`
       ), { status: "updated", targetVersion };
     } catch (error) {
       let message = error instanceof Error ? error.message : String(error);
-      return this.logger?.warn?.(`[${this.packageName}] auto-update check skipped: ${message}`), { status: "failed" };
+      return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastOutcome: "failed",
+        lastMessage: message
+      })), this.logger?.warn?.(`[${pkgName}] auto-update check skipped: ${message}`), { status: "failed", reason: message };
     } finally {
-      this.inFlight = !1;
+      this.inFlightPackages.delete(pkgName);
     }
   }
 };
 function registerAutoUpdater(ctx, options) {
-  !ctx || typeof ctx.inject != "function" || ctx.inject(["pluginManager"], (pmCtx) => {
-    let pluginManager = pmCtx?.pluginManager;
-    if (!pluginManager || typeof pluginManager.listVersions != "function" || typeof pluginManager.updateBundle != "function")
-      return;
-    let updater = new BundleAutoUpdater(pluginManager, {
-      dataDir: options.dataDir,
-      packageName: options.packageName,
-      currentVersion: options.currentVersion,
-      logger: pmCtx.logger ?? ctx.logger
-    });
-    updater.start(), pmCtx.effect?.(() => () => updater.dispose(), "better-deepseek-harness: auto-updater");
+  let updater = options.updater ?? new BundleAutoUpdater(null, {
+    dataDir: options.dataDir,
+    packageName: options.packageName,
+    currentVersion: options.currentVersion,
+    logger: ctx?.logger
   });
+  return !ctx || typeof ctx.inject != "function" || ctx.inject(["pluginManager"], (pmCtx) => {
+    let pluginManager = pmCtx?.pluginManager;
+    !pluginManager || typeof pluginManager.listVersions != "function" || typeof pluginManager.updateBundle != "function" || (updater.attachPluginManager(pluginManager, pmCtx.logger ?? ctx.logger), pmCtx.effect?.(
+      () => () => {
+        options.updater ? updater.attachPluginManager(null) : updater.dispose();
+      },
+      "better-deepseek-harness: auto-updater"
+    ));
+  }), updater;
 }
+
+// packages/bundle/src/host/rpc.ts
+var _call_dec13, _a13, _init13, BundleControlRpcService = class extends (_a13 = TypertRemoteService13, _call_dec13 = [Remote13], _a13) {
+  constructor(ctx, deps) {
+    super(ctx, "bdshControl");
+    __runInitializers(_init13, 5, this);
+    __publicField(this, "service");
+    __publicField(this, "autoUpdater");
+    "control" in deps ? (this.service = deps.control, this.autoUpdater = deps.autoUpdater) : this.service = deps;
+  }
+  requireOwner(endpoint) {
+    let peer = this.ctx?.invocation?.peer;
+    if (peer?.principal?.kind !== void 0 && (peer.principal.kind !== "owner" || peer.interactions !== void 0 && peer.interactions === "none"))
+      throw new RemoteError13("bdsh/unauthorized", `Endpoint "${endpoint}" requires owner access`, {
+        endpoint
+      });
+  }
+  resolveTargetPackage(endpoint, body) {
+    let raw = typeof body.packageName == "string" ? body.packageName.trim() : "", pkgName = raw || AUTO_UPDATE_PACKAGE_NAME;
+    if (!isValidPackageName(pkgName))
+      throw new RemoteError13("bdsh/invalid", `Invalid packageName: "${raw}"`, { endpoint });
+    return pkgName;
+  }
+  async call(endpoint, payload, signal) {
+    signal?.throwIfAborted();
+    let body = payload && typeof payload == "object" ? payload : {};
+    switch (endpoint) {
+      case "status":
+        return await this.service.ready(), this.service.getStatus();
+      case "toggleModule": {
+        this.requireOwner(endpoint);
+        let id = typeof body.id == "string" ? body.id : "", enabled = typeof body.enabled == "boolean" ? body.enabled : void 0;
+        if (!(id in MODULE_BY_ID) || enabled === void 0)
+          throw new RemoteError13("bdsh/invalid", "Expected { id: ModuleId, enabled: boolean }", {
+            endpoint
+          });
+        return await this.service.setModuleEnabled(id, enabled);
+      }
+      case "resetDefaults":
+        return this.requireOwner(endpoint), await this.service.resetDefaults();
+      case "autoUpdateStatus": {
+        if (!this.autoUpdater)
+          throw new RemoteError13("bdsh/error", "Auto-updater is unavailable", { endpoint });
+        let pkgName = this.resolveTargetPackage(endpoint, body);
+        return this.autoUpdater.getStatus(pkgName);
+      }
+      case "setAutoUpdateEnabled": {
+        if (this.requireOwner(endpoint), !this.autoUpdater)
+          throw new RemoteError13("bdsh/error", "Auto-updater is unavailable", { endpoint });
+        let pkgName = this.resolveTargetPackage(endpoint, body), enabled = typeof body.enabled == "boolean" ? body.enabled : void 0;
+        if (enabled === void 0)
+          throw new RemoteError13("bdsh/invalid", "Expected { packageName?: string, enabled: boolean }", {
+            endpoint
+          });
+        return this.autoUpdater.setEnabled(pkgName, enabled);
+      }
+      case "checkAutoUpdateNow": {
+        if (this.requireOwner(endpoint), !this.autoUpdater)
+          throw new RemoteError13("bdsh/error", "Auto-updater is unavailable", { endpoint });
+        let pkgName = this.resolveTargetPackage(endpoint, body);
+        return {
+          outcome: await this.autoUpdater.checkAndUpdate(pkgName, { force: !0 }),
+          status: this.autoUpdater.getStatus(pkgName)
+        };
+      }
+      default:
+        throw new RemoteError13("bdsh/invalid", `Unknown endpoint: ${endpoint}`, { endpoint });
+    }
+  }
+};
+_init13 = __decoratorStart(_a13), __decorateElement(_init13, 1, "call", _call_dec13, BundleControlRpcService), __decoratorMetadata(_init13, BundleControlRpcService);
 
 // packages/bundle/src/host/index.ts
 var name18 = "better-deepseek-harness", inject16 = ["typertGateway"], Config12 = Schema11.object({
@@ -36480,8 +36645,11 @@ function apply20(ctx, config = {}) {
     dshHome,
     dataDir,
     disabledModules: Array.isArray(config.disabledModules) ? config.disabledModules : []
+  }), autoUpdater = new BundleAutoUpdater(null, {
+    dataDir,
+    logger: ctx.logger
   });
-  ctx.effect(() => () => control.dispose(), "better-deepseek-harness: control lifecycle"), ctx.plugin(BdshRuntimeService, control), ctx.plugin(BundleControlRpcService, control), control.start(), registerAutoUpdater(ctx, { dataDir }), ctx.logger?.info?.(
+  ctx.effect(() => () => (autoUpdater.dispose(), control.dispose()), "better-deepseek-harness: control lifecycle"), ctx.plugin(BdshRuntimeService, control), ctx.plugin(BundleControlRpcService, { control, autoUpdater }), control.start(), registerAutoUpdater(ctx, { dataDir, updater: autoUpdater }), ctx.logger?.info?.(
     `[better-deepseek-harness] active (dataDir=${dataDir}, loaderManaged=${String(control.isLoaderManaged)})`
   );
 }

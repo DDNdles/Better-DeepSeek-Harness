@@ -188797,6 +188797,7 @@ var AMEND_TRANSCRIPT_QUIESCE_MS = 5e3, NativeActorBackend = class {
   name = "dsh-workflow-actor";
   capabilities = { agentOptions: !0, agentPreset: !0, outputSchema: !0, depthLimit: !0 };
   inheritsParentContext = !1;
+  continuable = !0;
   seeds = /* @__PURE__ */ new Map();
   async prepareContinuable(request) {
     let seed = this.seeds.get(request.sessionId);

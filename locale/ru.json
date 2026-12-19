@@ -141,5 +141,23 @@
     "copyMarkdown": "Копировать Markdown",
     "copied": "Markdown скопирован в буфер обмена",
     "copyFailed": "Не удалось скопировать"
+  },
+  "autoUpdate": {
+    "title": "Автообновление",
+    "checkNow": "Проверить сейчас",
+    "checking": "Проверка…",
+    "toggleLabel": "Автоматически обновлять этот плагин",
+    "toggleDesc": "Проверять совместимые обновления в npm при запуске и каждые {hours} ч",
+    "toggleAria": "Переключить автообновление для {name}",
+    "statusChecking": "Проверка обновлений…",
+    "statusEnabled": "Автообновление включено · проверка каждые {hours} ч",
+    "statusDisabled": "Автообновление выключено",
+    "statusUpToDate": "Установлена последняя версия",
+    "statusUpToDateAt": "Последняя версия · проверено в {time}",
+    "statusUpdated": "Обновлено автоматически: v{from} → v{to}",
+    "statusLastUpdated": "Последнее обновление до v{to} · {time}",
+    "statusNotUpdatable": "Установлено из локального файла или Git; автообновление из npm недоступно",
+    "statusFailed": "Ошибка последней проверки: {reason}",
+    "unknownError": "Неизвестная ошибка"
   }
 }

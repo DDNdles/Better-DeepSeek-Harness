@@ -144,5 +144,23 @@
   },
   "pluginSettings": {
     "inSettings": "此模块的设置仍在 DSH「设置」页面中管理。"
+  },
+  "autoUpdate": {
+    "title": "自动更新",
+    "checkNow": "立即检查",
+    "checking": "检查中…",
+    "toggleLabel": "自动更新此插件",
+    "toggleDesc": "启动后及每 {hours} 小时自动检查 npm 兼容新版本并更新",
+    "toggleAria": "切换 {name} 自动更新",
+    "statusChecking": "正在检查并更新…",
+    "statusEnabled": "已开启自动更新 · 每 {hours} 小时后台检查",
+    "statusDisabled": "已关闭自动更新，可随时点击右上角手动检查",
+    "statusUpToDate": "已是最新兼容版本",
+    "statusUpToDateAt": "已是最新兼容版本 · 上次检查 {time}",
+    "statusUpdated": "已自动更新：v{from} → v{to}",
+    "statusLastUpdated": "最近更新至 v{to} · {time}",
+    "statusNotUpdatable": "当前安装来源非 npm（如本地文件或 Git），无法自动更新",
+    "statusFailed": "上次检查失败：{reason}",
+    "unknownError": "未知错误"
   }
 }

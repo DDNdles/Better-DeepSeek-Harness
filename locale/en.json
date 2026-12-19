@@ -144,5 +144,23 @@
   },
   "pluginSettings": {
     "inSettings": "Manage this module's settings from the DSH Settings page."
+  },
+  "autoUpdate": {
+    "title": "Auto-update",
+    "checkNow": "Check now",
+    "checking": "Checking…",
+    "toggleLabel": "Auto-update this plugin",
+    "toggleDesc": "Check npm for compatible updates on startup and every {hours}h",
+    "toggleAria": "Toggle auto-update for {name}",
+    "statusChecking": "Checking for updates…",
+    "statusEnabled": "Auto-update enabled · checks every {hours}h in background",
+    "statusDisabled": "Auto-update disabled · use Check now anytime",
+    "statusUpToDate": "Up to date",
+    "statusUpToDateAt": "Up to date · checked at {time}",
+    "statusUpdated": "Updated automatically: v{from} → v{to}",
+    "statusLastUpdated": "Last updated to v{to} · {time}",
+    "statusNotUpdatable": "Installed from local file or Git; automatic npm updates unavailable",
+    "statusFailed": "Last check failed: {reason}",
+    "unknownError": "Unknown error"
   }
 }
