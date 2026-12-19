@@ -124,6 +124,7 @@ export class NativeActorBackend {
   readonly name = 'dsh-workflow-actor';
   readonly capabilities = { agentOptions: true, agentPreset: true, outputSchema: true, depthLimit: true };
   readonly inheritsParentContext = false;
+  readonly continuable = true as const;
   readonly seeds = new Map<string, ActorSessionSeed>();
   constructor(readonly ctx: Dsh) {}
   async prepareContinuable(request: Dsh) {
