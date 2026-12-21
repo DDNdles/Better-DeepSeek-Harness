@@ -5,6 +5,12 @@
     "access": "public"
   },
   "description": "Redesigned Models settings hub with smart thinking/multimodal auto-config and 11 Magpie reverse-proxy adapters for DeepSeek Harness",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",
