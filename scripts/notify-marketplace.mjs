@@ -33,10 +33,14 @@ export function normalizeRepoSpec(input, defaultOwner = 'DDNdles') {
   throw new Error(`Invalid GitHub repository spec: "${input}"`);
 }
 
-export async function listIndexedMarketplaceRepos(owner, { baseUrl = DEFAULT_BASE_URL, fetchImpl = fetch } = {}) {
+export async function listIndexedMarketplaceRepos(
+  owner,
+  { baseUrl = DEFAULT_BASE_URL, fetchImpl = fetch, timeoutMs = 15_000 } = {},
+) {
   const url = `${baseUrl}/api/v1/plugins?q=${encodeURIComponent(owner)}`;
   const res = await fetchImpl(url, {
     headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
+    signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(timeoutMs) : undefined,
   });
   if (!res.ok) {
     throw new Error(`GET ${url} failed with HTTP ${res.status}`);
@@ -53,19 +57,36 @@ export async function listIndexedMarketplaceRepos(owner, { baseUrl = DEFAULT_BAS
 
 export async function submitToMarketplace(
   repoSpec,
-  { action = 'submit', note = '', email = '', baseUrl = DEFAULT_BASE_URL, fetchImpl = fetch } = {},
+  { action = 'submit', note = '', email = '', baseUrl = DEFAULT_BASE_URL, fetchImpl = fetch, timeoutMs = 20_000 } = {},
 ) {
   const { fullName, url } = normalizeRepoSpec(repoSpec);
   const endpoint = `${baseUrl}/api/v1/submissions`;
-  const res = await fetchImpl(endpoint, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'user-agent': USER_AGENT,
-      accept: 'application/json',
-    },
-    body: JSON.stringify({ action, url, note, email }),
-  });
+  let res;
+  try {
+    res = await fetchImpl(endpoint, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'user-agent': USER_AGENT,
+        accept: 'application/json',
+      },
+      body: JSON.stringify({ action, url, note, email }),
+      signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(timeoutMs) : undefined,
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    const timedOut = err?.name === 'TimeoutError' || /timeout|aborted/i.test(msg);
+    return {
+      fullName,
+      url,
+      ok: false,
+      status: 0,
+      duplicate: false,
+      rateLimited: false,
+      timedOut,
+      message: timedOut ? `timeout after ${timeoutMs}ms` : msg,
+    };
+  }
   let payload = {};
   try {
     payload = await res.json();
@@ -82,6 +103,7 @@ export async function submitToMarketplace(
       status: res.status,
       duplicate: Boolean(payload?.duplicate),
       rateLimited: false,
+      timedOut: false,
       message: payload?.duplicate ? 'already submitted' : 'submitted',
     };
   }
@@ -92,6 +114,7 @@ export async function submitToMarketplace(
     status: res.status,
     duplicate: /already/i.test(errMsg),
     rateLimited,
+    timedOut: false,
     message: errMsg || `HTTP ${res.status}`,
   };
 }

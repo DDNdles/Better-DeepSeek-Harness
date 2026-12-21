@@ -13,6 +13,7 @@ import {
   insertIntoBeancookieReadme,
   insertIntoKejixiaoliangCategory,
   insertIntoXslineReadme,
+  inspectTokenAuth,
   resolveCategoryMapping,
   updateBruc3vanShowcase,
   upsertKejixiaoliangDescriptionsEn,
@@ -92,6 +93,37 @@ describe('dshmarketplace.dev helper', () => {
     const subRes = await submitToMarketplace('dsh-demo', { fetchImpl: mockRateLimitFetch as typeof fetch });
     expect(subRes.ok).toBe(false);
     expect(subRes.rateLimited).toBe(true);
+
+    const mockTimeoutFetch = async () => {
+      const err = new Error('The operation was aborted due to timeout');
+      err.name = 'TimeoutError';
+      throw err;
+    };
+    const toRes = await submitToMarketplace('dsh-demo', { fetchImpl: mockTimeoutFetch as typeof fetch, timeoutMs: 500 });
+    expect(toRes.ok).toBe(false);
+    expect(toRes.timedOut).toBe(true);
+    expect(toRes.message).toContain('timeout');
+  });
+
+  it('verifies CHANNEL_PR_TOKEN user identity and public_repo scope header', async () => {
+    const mockUserFetch = async () =>
+      new Response(JSON.stringify({ login: 'DDNdles' }), {
+        status: 200,
+        headers: { 'x-oauth-scopes': 'public_repo' },
+      });
+    const okAuth = await inspectTokenAuth('ghp_test', { fetchImpl: mockUserFetch as typeof fetch });
+    expect(okAuth.valid).toBe(true);
+    expect(okAuth.login).toBe('DDNdles');
+    expect(okAuth.canCrossRepoPr).toBe(true);
+
+    const mockNoScopeFetch = async () =>
+      new Response(JSON.stringify({ login: 'DDNdles' }), {
+        status: 200,
+        headers: { 'x-oauth-scopes': 'read:user' },
+      });
+    const badScope = await inspectTokenAuth('ghp_test', { fetchImpl: mockNoScopeFetch as typeof fetch });
+    expect(badScope.valid).toBe(true);
+    expect(badScope.canCrossRepoPr).toBe(false);
   });
 });
 

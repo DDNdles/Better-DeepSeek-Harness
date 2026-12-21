@@ -329,7 +329,7 @@ function getGithubToken() {
   return '';
 }
 
-async function ghApi(endpoint, { method = 'GET', token = '', body } = {}) {
+async function ghApi(endpoint, { method = 'GET', token = '', body, timeoutMs = 30_000 } = {}) {
   const headers = {
     accept: 'application/vnd.github+json',
     'user-agent': 'better-deepseek-harness-promote/1.0',
@@ -342,6 +342,7 @@ async function ghApi(endpoint, { method = 'GET', token = '', body } = {}) {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
+    signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(timeoutMs) : undefined,
   });
   const text = await res.text();
   let json = null;
@@ -356,6 +357,46 @@ async function ghApi(endpoint, { method = 'GET', token = '', body } = {}) {
     throw err;
   }
   return json;
+}
+
+export async function inspectTokenAuth(token, { fetchImpl = fetch, timeoutMs = 15_000 } = {}) {
+  if (!token) return { valid: false, login: '', scopes: [], canCrossRepoPr: false, detail: 'not set' };
+  try {
+    const res = await fetchImpl(`${GITHUB_API}/user`, {
+      headers: {
+        accept: 'application/vnd.github+json',
+        'user-agent': 'better-deepseek-harness-promote/1.0',
+        'x-github-api-version': '2022-11-28',
+        authorization: `Bearer ${token}`,
+      },
+      signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(timeoutMs) : undefined,
+    });
+    if (!res.ok) {
+      return { valid: false, login: '', scopes: [], canCrossRepoPr: false, detail: `HTTP ${res.status}` };
+    }
+    const user = await res.json();
+    const rawScopes = res.headers?.get?.('x-oauth-scopes') || '';
+    const scopes = rawScopes
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const canCrossRepoPr = scopes.includes('public_repo') || scopes.includes('repo');
+    return {
+      valid: true,
+      login: String(user?.login || ''),
+      scopes,
+      canCrossRepoPr,
+      detail: scopes.length > 0 ? `@${user?.login || '?'} (${scopes.join(', ')})` : `@${user?.login || '?'} (no classic scopes header)`,
+    };
+  } catch (err) {
+    return {
+      valid: false,
+      login: '',
+      scopes: [],
+      canCrossRepoPr: false,
+      detail: err instanceof Error ? err.message : String(err),
+    };
+  }
 }
 
 async function findExistingPr(upstreamFullName, author, matchSubstr, { state = 'open', token = '' } = {}) {
@@ -850,7 +891,9 @@ async function runPromote(opts) {
 
 async function runPatrol(opts) {
   const token = getGithubToken();
-  const hasPrToken = Boolean(process.env.CHANNEL_PR_TOKEN);
+  const prToken = (process.env.CHANNEL_PR_TOKEN || '').trim();
+  const tokenCheck = prToken ? await inspectTokenAuth(prToken) : null;
+  const hasPrToken = Boolean(prToken && tokenCheck?.valid && tokenCheck?.canCrossRepoPr);
   const owner = opts.owner || DEFAULT_OWNER;
   const dateStr = new Date().toISOString().slice(0, 10);
 
@@ -861,10 +904,12 @@ async function runPatrol(opts) {
     .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
 
   let indexedSet = new Set();
+  let marketplaceLookupOk = true;
   try {
     const mp = await listIndexedMarketplaceRepos(owner);
     indexedSet = mp.indexed;
   } catch (err) {
+    marketplaceLookupOk = false;
     console.warn(`[patrol] dshmarketplace.dev lookup skipped: ${err.message}`);
   }
 
@@ -930,7 +975,7 @@ async function runPatrol(opts) {
       }
 
       // Gently nudge up to 2 unindexed repos per daily patrol to dshmarketplace.dev
-      if (!inMarketplace && !marketplaceRateLimited && marketplacePings < 2) {
+      if (marketplaceLookupOk && !inMarketplace && !marketplaceRateLimited && marketplacePings < 2) {
         if (opts.dryRun) {
           actions.push({ repo: fullName, action: 'dshmarketplace.dev', result: 'dry-run (unindexed)' });
           marketplacePings += 1;
@@ -942,24 +987,30 @@ async function runPatrol(opts) {
             action: 'dshmarketplace.dev',
             result: mpRes.ok ? mpRes.message : mpRes.rateLimited ? `rate-limited (${mpRes.message})` : mpRes.message,
           });
-          if (mpRes.rateLimited) marketplaceRateLimited = true;
+          if (mpRes.rateLimited || mpRes.timedOut) marketplaceRateLimited = true;
         }
       }
 
       auditRows.push(
-        `| [${r.name}](${url}) | ${stars} | ${hasDesc ? 'OK' : 'MISSING'} | ${inMarketplace ? 'indexed' : 'pending'} | ${showcaseState} |`,
+        `| [${r.name}](${url}) | ${stars} | ${hasDesc ? 'OK' : 'MISSING'} | ${!marketplaceLookupOk ? 'unavailable' : inMarketplace ? 'indexed' : 'pending'} | ${showcaseState} |`,
       );
     }
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 
+  const tokenStatusLabel = !prToken
+    ? 'not set (read-only audit)'
+    : tokenCheck?.valid && tokenCheck?.canCrossRepoPr
+      ? `verified · ${tokenCheck.detail}`
+      : `invalid or missing public_repo scope (${tokenCheck?.detail || 'unknown'})`;
+
   const summary = [
     `## DSH Plugin Channel Patrol · ${dateStr}`,
     '',
     `- Scanned public \`dsh-plugin\` repos under \`${owner}\`: **${dshRepos.length}**`,
-    `- Indexed on \`dshmarketplace.dev\`: **${indexedSet.size}**`,
-    `- Cross-repo PR token (\`CHANNEL_PR_TOKEN\`): **${hasPrToken ? 'configured' : 'not set (read-only audit)'}**`,
+    `- Indexed on \`dshmarketplace.dev\`: **${marketplaceLookupOk ? indexedSet.size : 'unavailable (timeout/error)'}**`,
+    `- Cross-repo PR token (\`CHANNEL_PR_TOKEN\`): **${tokenStatusLabel}**`,
     '',
     ...(actions.length > 0
       ? [
