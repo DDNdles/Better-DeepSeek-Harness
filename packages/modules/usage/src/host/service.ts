@@ -272,6 +272,6 @@ export class UsageService {
       clearTimeout(this.dirtyTimer);
       this.dirtyTimer = null;
     }
-    await this.indexCache.dispose();
+    await Promise.all([this.indexCache.dispose(), this.pricingEngine.dispose()]);
   }
 }

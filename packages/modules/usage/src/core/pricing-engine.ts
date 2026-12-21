@@ -76,9 +76,11 @@ function validateCatalog(data: unknown): Record<string, Record<string, number>> 
   return slim;
 }
 
+let atomicWriteSeq = 0;
+
 async function writeAtomicJson(filePath: string, payload: unknown): Promise<void> {
   await fsp.mkdir(path.dirname(filePath), { recursive: true });
-  const tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  const tempPath = `${filePath}.${process.pid}.${Date.now()}.${++atomicWriteSeq}.tmp`;
   await fsp.writeFile(tempPath, `${JSON.stringify(payload)}\n`, 'utf8');
   try {
     await fsp.rename(tempPath, filePath);
@@ -98,6 +100,7 @@ export class PricingEngine {
   private loaded = false;
   private infoMemo = new Map<string, PricingLookupInfo>();
   private inFlightRefresh: SharedAbortableOperation<boolean> | null = null;
+  private persistInFlight: Promise<void> | null = null;
 
   private readonly cachePath: string | null;
   private readonly upstreamUrl: string;
@@ -197,6 +200,7 @@ export class PricingEngine {
             this.infoMemo.clear();
 
             if (this.cachePath) {
+              const cachePath = this.cachePath;
               const payload = {
                 _meta: {
                   source: url,
@@ -205,7 +209,14 @@ export class PricingEngine {
                 },
                 ...slim,
               };
-              void writeAtomicJson(this.cachePath, payload).catch(() => undefined);
+              const prev = this.persistInFlight ?? Promise.resolve();
+              const write = prev
+                .then(() => writeAtomicJson(cachePath, payload))
+                .catch(() => undefined);
+              this.persistInFlight = write;
+              void write.finally(() => {
+                if (this.persistInFlight === write) this.persistInFlight = null;
+              });
             }
             return true;
           } catch (error) {
@@ -244,6 +255,12 @@ export class PricingEngine {
 
   getRevision(): number {
     return this.revision;
+  }
+
+  async dispose(): Promise<void> {
+    if (this.persistInFlight) {
+      await this.persistInFlight;
+    }
   }
 
   getModelPricingInfo(model: string): PricingLookupInfo {

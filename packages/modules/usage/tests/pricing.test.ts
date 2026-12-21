@@ -19,7 +19,7 @@ function makeTempDir(prefix: string): string {
 
 afterEach(() => {
   for (const dir of tempDirs.splice(0)) {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   }
 });
 
@@ -158,8 +158,8 @@ describe('pricing engine & DeepSeek off-peak discounts', () => {
     expect(info.cacheRead).toBe(0.5);
     expect(info.cacheWrite).toBe(2.5);
 
-    // Wait briefly for async atomic cache write and verify a fresh engine loads from disk cache
-    await new Promise((r) => setTimeout(r, 120));
+    // Drain async atomic cache write and verify a fresh engine loads from disk cache
+    await engine.dispose();
     expect(fs.existsSync(cachePath)).toBe(true);
 
     const offlineEngine = new PricingEngine({

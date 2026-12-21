@@ -75,9 +75,11 @@ function isParsedSessionSummary(
   );
 }
 
+let atomicWriteSeq = 0;
+
 async function writeAtomicJson(filePath: string, payload: unknown): Promise<void> {
   await fsp.mkdir(path.dirname(filePath), { recursive: true });
-  const tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  const tempPath = `${filePath}.${process.pid}.${Date.now()}.${++atomicWriteSeq}.tmp`;
   await fsp.writeFile(tempPath, JSON.stringify(payload), 'utf8');
   try {
     await fsp.rename(tempPath, filePath);
@@ -259,7 +261,11 @@ export class SessionIndexCache {
       updatedAt: new Date().toISOString(),
       files: Object.fromEntries(this.entries.entries()),
     };
-    const write = writeAtomicJson(this.indexPath, payload).catch(() => undefined);
+    const prev = this.persistInFlight ?? Promise.resolve();
+    const indexPath = this.indexPath;
+    const write = prev
+      .then(() => writeAtomicJson(indexPath, payload))
+      .catch(() => undefined);
     this.persistInFlight = write;
     await write;
     if (this.persistInFlight === write) this.persistInFlight = null;
