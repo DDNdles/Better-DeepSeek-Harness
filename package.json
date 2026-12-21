@@ -5,6 +5,12 @@
     "access": "public"
   },
   "description": "Contextual follow-up suggestions rendered below completed replies with one-click draft insertion for DeepSeek Harness",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",
