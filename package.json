@@ -5,6 +5,12 @@
     "access": "public"
   },
   "description": "Local-first DeepSeek Harness token usage, live upstream pricing, and TPS/TTFT analytics sidebar for DeepSeek Harness",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",
