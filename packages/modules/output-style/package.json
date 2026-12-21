@@ -5,6 +5,12 @@
     "access": "public"
   },
   "description": "Claude-style output styles (Default, Concise, Explanatory, Learning, Proactive) plus a plan-first Suggest mode, injected into the DeepSeek Harness system prompt with rich Insight / Learn / Suggest cards",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",
