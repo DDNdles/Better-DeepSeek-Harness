@@ -5,6 +5,12 @@
     "access": "public"
   },
   "description": "Skills manager with per-workspace controls and a community skill market for DeepSeek Harness",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",
