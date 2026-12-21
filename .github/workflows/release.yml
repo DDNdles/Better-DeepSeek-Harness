@@ -182,3 +182,9 @@ jobs:
           files: |
             release/*.tgz
             release/SHA256SUMS.txt
+      - name: Notify dshmarketplace.dev
+        continue-on-error: true
+        run: |
+          curl -fsSL -X POST "https://dshmarketplace.dev/api/v1/submissions" \
+            -H "Content-Type: application/json" \
+            -d "{\"action\":\"submit\",\"url\":\"https://github.com/${GITHUB_REPOSITORY}\",\"note\":\"\",\"email\":\"\"}" || true
