@@ -97,7 +97,7 @@ pnpm run verify
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.2.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.3.tgz
 ```
 
 **Option 2: Desktop client**
@@ -105,7 +105,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.2.t
 Open **Settings → Plugins → Install from file** and select the `.tgz` archive, or install via CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.2.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.3.tgz"
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
