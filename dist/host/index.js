@@ -5807,7 +5807,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.3",
+  version: "0.5.4",
   publishConfig: {
     access: "public"
   },
@@ -33818,9 +33818,10 @@ function isParsedSessionSummary(filePath, value) {
   let summary = value;
   return summary.filePath === filePath && typeof summary.sig == "string" && (typeof summary.sessionId == "string" || summary.sessionId === null) && (typeof summary.createdAt == "number" ? Number.isFinite(summary.createdAt) : summary.createdAt === null) && Array.isArray(summary.events) && summary.events.every(isCompactUsageEvent);
 }
+var atomicWriteSeq = 0;
 async function writeAtomicJson(filePath, payload) {
   await fsp2.mkdir(path27.dirname(filePath), { recursive: !0 });
-  let tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  let tempPath = `${filePath}.${process.pid}.${Date.now()}.${++atomicWriteSeq}.tmp`;
   await fsp2.writeFile(tempPath, JSON.stringify(payload), "utf8");
   try {
     await fsp2.rename(tempPath, filePath);
@@ -33922,7 +33923,7 @@ var SessionIndexCache = class {
       version: INDEX_CACHE_VERSION,
       updatedAt: (/* @__PURE__ */ new Date()).toISOString(),
       files: Object.fromEntries(this.entries.entries())
-    }, write = writeAtomicJson(this.indexPath, payload).catch(() => {
+    }, prev = this.persistInFlight ?? Promise.resolve(), indexPath = this.indexPath, write = prev.then(() => writeAtomicJson(indexPath, payload)).catch(() => {
     });
     this.persistInFlight = write, await write, this.persistInFlight === write && (this.persistInFlight = null);
   }
@@ -35636,9 +35637,10 @@ function validateCatalog(data) {
   if (!hasInput) throw new Error("Invalid LiteLLM pricing catalog: no input rates found");
   return slim;
 }
+var atomicWriteSeq2 = 0;
 async function writeAtomicJson2(filePath, payload) {
   await fsp3.mkdir(path28.dirname(filePath), { recursive: !0 });
-  let tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  let tempPath = `${filePath}.${process.pid}.${Date.now()}.${++atomicWriteSeq2}.tmp`;
   await fsp3.writeFile(tempPath, `${JSON.stringify(payload)}
 `, "utf8");
   try {
@@ -35657,6 +35659,7 @@ var PricingEngine = class {
   loaded = !1;
   infoMemo = /* @__PURE__ */ new Map();
   inFlightRefresh = null;
+  persistInFlight = null;
   cachePath;
   upstreamUrl;
   ttlMs;
@@ -35706,15 +35709,17 @@ var PricingEngine = class {
             if (Object.keys(map).length === 0)
               throw new Error("Upstream pricing catalog contained no usable models");
             if (this.litellmMap = map, this.source = "upstream", this.fetchedAt = (/* @__PURE__ */ new Date()).toISOString(), this.lastRefreshMs = Date.now() - started, this.refreshError = null, this.revision += 1, this.loaded = !0, this.infoMemo.clear(), this.cachePath) {
-              let payload = {
+              let cachePath = this.cachePath, payload = {
                 _meta: {
                   source: url,
                   cached_at: this.fetchedAt,
                   kept_models: Object.keys(slim).length
                 },
                 ...slim
-              };
-              writeAtomicJson2(this.cachePath, payload).catch(() => {
+              }, write = (this.persistInFlight ?? Promise.resolve()).then(() => writeAtomicJson2(cachePath, payload)).catch(() => {
+              });
+              this.persistInFlight = write, write.finally(() => {
+                this.persistInFlight === write && (this.persistInFlight = null);
               });
             }
             return !0;
@@ -35744,6 +35749,9 @@ var PricingEngine = class {
   }
   getRevision() {
     return this.revision;
+  }
+  async dispose() {
+    this.persistInFlight && await this.persistInFlight;
   }
   getModelPricingInfo(model2) {
     let key = model2 || "", cached = this.infoMemo.get(key);
@@ -35925,7 +35933,7 @@ var DEFAULT_HOT_TTL_MS = 15e3, UsageService = class {
     await this.indexCache.flushToDisk();
   }
   async dispose() {
-    this.disposed = !0, this.warmTimer && (clearTimeout(this.warmTimer), this.warmTimer = null), this.dirtyTimer && (clearTimeout(this.dirtyTimer), this.dirtyTimer = null), await this.indexCache.dispose();
+    this.disposed = !0, this.warmTimer && (clearTimeout(this.warmTimer), this.warmTimer = null), this.dirtyTimer && (clearTimeout(this.dirtyTimer), this.dirtyTimer = null), await Promise.all([this.indexCache.dispose(), this.pricingEngine.dispose()]);
   }
 };
 
