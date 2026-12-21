@@ -158,8 +158,8 @@
       "repo": "DDNdles/dsh-usage",
       "branch": "main",
       "prefix": "packages/modules/usage",
-      "commit": "a016001687f9cc30d8f3bdd2ebb39300cada3123",
-      "syncedAt": "2026-12-21T07:18:22.886Z"
+      "commit": "449c4adc7c5c1de31770bba14101befa8437487d",
+      "syncedAt": "2026-12-21T17:53:53.611Z"
     },
     {
       "id": "clean",
