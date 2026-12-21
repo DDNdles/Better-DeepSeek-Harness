@@ -5,6 +5,12 @@
     "access": "public"
   },
   "description": "Automatically float active conversations and their projects to the top of the DeepSeek Harness sidebar",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./index.js",
