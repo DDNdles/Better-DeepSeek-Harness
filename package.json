@@ -5,6 +5,12 @@
     "access": "public"
   },
   "description": "Open any conversation or subagent in a right-sidebar tab without taking over the main conversation",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./index.js",
