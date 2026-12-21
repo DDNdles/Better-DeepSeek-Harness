@@ -9,6 +9,7 @@ const steps = [
   ['typecheck', 'pnpm', ['run', 'typecheck']],
   ['typecheck:tests', 'pnpm', ['run', 'typecheck:tests']],
   ['check:conflicts', 'pnpm', ['run', 'check:conflicts']],
+  ['check:discovery', 'pnpm', ['run', 'check:discovery']],
   ['test', 'pnpm', ['run', 'test']],
   ['pack:dsh', 'pnpm', ['run', 'pack:dsh']],
   ['publish:dist (dry-run)', 'node', ['scripts/publish-dist-branch.mjs', '--dry-run']],

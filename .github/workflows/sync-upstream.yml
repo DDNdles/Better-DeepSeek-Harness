@@ -163,9 +163,12 @@ jobs:
 
           if [ "$SKIP_RELEASE" != "true" ]; then
             NEW_VERSION=$(node scripts/bump-version.mjs patch --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).newVersion")
+            if sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-noto-cjk >/dev/null 2>&1; then
+              node scripts/render-storefront-assets.mjs --optional
+            fi
             pnpm run build
             pnpm run pack:dsh
-            git add package.json packages/bundle/package.json README.md packages/bundle/README.md .github/i18n/ .github/assets/ docs/
+            git add package.json packages/bundle/package.json README.md packages/bundle/README.md .github/i18n/ .github/assets/ docs/ assets/ screenshots.json
             git commit -m "chore(release): v${NEW_VERSION}"
             echo "new_version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
             echo "tag=v${NEW_VERSION}" >> "$GITHUB_OUTPUT"
@@ -261,6 +264,14 @@ jobs:
           files: |
             .tmp-install/pack/*.tgz
             .tmp-install/pack/SHA256SUMS.txt
+
+      - name: Notify dshmarketplace.dev
+        if: >-
+          steps.promote.outputs.pushed_main == 'true' &&
+          inputs.skip_release != true &&
+          steps.promote.outputs.tag != ''
+        continue-on-error: true
+        run: node scripts/notify-marketplace.mjs --soft "${{ github.repository }}"
 
       - name: Open PR or Issue when sync/verify/push needs attention
         if: >-

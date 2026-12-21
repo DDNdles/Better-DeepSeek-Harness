@@ -1,0 +1,108 @@
+name: Promote Plugin Channels
+
+on:
+  schedule:
+    # Daily patrol at 03:23 UTC (11:23 Asia/Shanghai):
+    # - Audits all public DDNdles dsh-plugin repos
+    # - Opens at most 1 bruc3van SHOWCASE.md PR for a repo newly crossing >10 stars (never re-submits)
+    # - Gently nudges up to 2 unindexed repos to dshmarketplace.dev
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'patrol (daily audit + newly eligible >10★ showcase) | promote (submit one repo to channels)'
+        required: true
+        default: 'patrol'
+        type: choice
+        options:
+          - patrol
+          - promote
+      repo:
+        description: 'Target repo for promote mode (e.g. dsh-new-plugin or DDNdles/dsh-new-plugin)'
+        required: false
+        default: ''
+        type: string
+      category:
+        description: 'Category preset for promote mode'
+        required: false
+        default: 'tools'
+        type: choice
+        options:
+          - tools
+          - bundle
+          - workflow
+          - agents
+          - model
+          - memory
+          - ui
+          - usage
+          - session
+          - skill
+          - dev
+          - notify
+          - office
+      channels:
+        description: 'Comma-separated channels or "all" (topics,awesome-dsh-plugin,bruc3van,0xsline,beancookie,kejixiaoliang,dshmarketplace)'
+        required: false
+        default: 'all'
+        type: string
+      en_desc:
+        description: 'Optional English one-line description override'
+        required: false
+        default: ''
+        type: string
+      zh_desc:
+        description: 'Optional Chinese one-line description override'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Validate and preview changes without pushing or opening PRs'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-channels
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run channel promotion / patrol
+        env:
+          CHANNEL_PR_TOKEN: ${{ secrets.CHANNEL_PR_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          INPUT_MODE: ${{ github.event_name == 'schedule' && 'patrol' || inputs.mode }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_CHANNELS: ${{ inputs.channels }}
+          INPUT_EN: ${{ inputs.en_desc }}
+          INPUT_ZH: ${{ inputs.zh_desc }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=("$INPUT_MODE")
+          if [ "$INPUT_MODE" = "promote" ]; then
+            if [ -z "$INPUT_REPO" ]; then
+              echo "::error::repo input is required when mode=promote"
+              exit 1
+            fi
+            ARGS+=(--repo "$INPUT_REPO" --category "${INPUT_CATEGORY:-tools}" --channels "${INPUT_CHANNELS:-all}")
+            [ -n "$INPUT_EN" ] && ARGS+=(--en "$INPUT_EN")
+            [ -n "$INPUT_ZH" ] && ARGS+=(--zh "$INPUT_ZH")
+          fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          node scripts/promote-channels.mjs "${ARGS[@]}"
