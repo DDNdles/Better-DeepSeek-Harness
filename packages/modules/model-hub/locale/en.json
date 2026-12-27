@@ -152,5 +152,20 @@
     "deleteTitle": "Remove provider \"{name}\"?",
     "deleteDesc": "Removes this provider profile and its managed API key from user settings.",
     "deleting": "Removing…"
+  },
+  "auxiliary": {
+    "title": "Auxiliary Models",
+    "subtitle": "Configure models and reasoning effort for background tasks such as session titles, timelines, translation, and auto-review",
+    "defaultModel": "Default auxiliary model",
+    "automatic": "Automatic",
+    "automaticHint": "Let DSH pick a suitable lightweight model",
+    "followDefault": "Default auxiliary model",
+    "followPrimary": "Current primary model",
+    "effort": "Reasoning effort",
+    "effortDefault": "Default",
+    "saveFailed": "Could not save auxiliary model preference.",
+    "slot": {
+      "sessionTitle": "Session title"
+    }
   }
 }

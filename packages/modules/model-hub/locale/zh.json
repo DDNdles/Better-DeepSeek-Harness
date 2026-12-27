@@ -152,5 +152,20 @@
     "deleteTitle": "删除供应商「{name}」？",
     "deleteDesc": "将从用户设置中移除该供应商配置及其托管 API Key，可随时重新添加。",
     "deleting": "删除中…"
+  },
+  "auxiliary": {
+    "title": "辅助模型",
+    "subtitle": "为会话标题、时间线报告、翻译与自动审批等后台任务分别指定模型与思考强度",
+    "defaultModel": "默认辅助模型",
+    "automatic": "自动选择",
+    "automaticHint": "由 DSH 自动挑选合适的轻量模型",
+    "followDefault": "跟随默认辅助模型",
+    "followPrimary": "跟随当前主模型",
+    "effort": "思考强度",
+    "effortDefault": "默认强度",
+    "saveFailed": "保存辅助模型设置失败，请重试。",
+    "slot": {
+      "sessionTitle": "会话标题"
+    }
   }
 }

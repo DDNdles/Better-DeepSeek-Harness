@@ -1,5 +1,11 @@
 type ModelCatalogResult =
-  | { readonly ok: true; readonly value: { readonly groups: readonly unknown[] } }
+  | {
+      readonly ok: true;
+      readonly value: {
+        readonly groups: readonly unknown[];
+        readonly auxiliarySlots?: readonly unknown[];
+      };
+    }
   | { readonly ok: false };
 
 interface ModelsRemote {

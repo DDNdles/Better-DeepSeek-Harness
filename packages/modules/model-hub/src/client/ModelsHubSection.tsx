@@ -30,6 +30,13 @@ import {
   type ModelDraft,
   type ProxyProviderId,
 } from '../core/types.js';
+import {
+  AuxiliaryModelsCard,
+  type AuxiliaryModelsState,
+  type AuxiliaryNamespaceEntry,
+  type AuxiliarySlotDescriptor,
+  type CatalogProviderGroup,
+} from './AuxiliaryModelsCard.js';
 import { ModelEditorModal, ModelRowCompact } from './ModelRowCompact.js';
 import { OptionMenu, type OptionMenuOption } from './OptionMenu.js';
 import { ProxyHubPanel } from './ProxyHubPanel.js';
@@ -143,6 +150,7 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSec
   const [loading, setLoading] = useState(true);
   const [writable, setWritable] = useState(true);
   const [rows, setRows] = useState<DirectoryRow[]>([]);
+  const [auxiliaryState, setAuxiliaryState] = useState<AuxiliaryModelsState | undefined>();
   const [piAiRevision, setPiAiRevision] = useState<number | undefined>();
   const [toast, setToast] = useState<{ text: string; isError: boolean } | undefined>();
 
@@ -251,6 +259,49 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSec
       }
       const piAiNs = namespaces.get('llm-pi-ai');
       setPiAiRevision(typeof piAiNs?.revision === 'number' ? piAiNs.revision : undefined);
+
+      // Capture DSH 0.4+ Auxiliary Models configuration (`auxiliary-model` + per-task slot namespaces)
+      const auxiliaryNs = namespaces.get('auxiliary-model');
+      const rawAuxiliarySlots =
+        catalogRes?.ok && Array.isArray(catalogRes.value?.auxiliarySlots)
+          ? (catalogRes.value.auxiliarySlots as AuxiliarySlotDescriptor[])
+          : undefined;
+      if (auxiliaryNs && rawAuxiliarySlots) {
+        const slotNamespaces: Record<string, AuxiliaryNamespaceEntry> = {};
+        for (const slot of rawAuxiliarySlots) {
+          if (slot?.settingsNs && namespaces.has(slot.settingsNs)) {
+            const nsEntry = namespaces.get(slot.settingsNs);
+            slotNamespaces[slot.settingsNs] = {
+              ns: slot.settingsNs,
+              ...(typeof nsEntry?.revision === 'number' ? { revision: nsEntry.revision } : {}),
+              ...(nsEntry?.value && typeof nsEntry.value === 'object' ? { value: nsEntry.value } : {}),
+            };
+          }
+        }
+        const catalogGroupsForAux: CatalogProviderGroup[] = (
+          catalogRes?.ok && Array.isArray(catalogRes.value?.groups) ? catalogRes.value.groups : []
+        )
+          .filter((g: any) => g && typeof g.id === 'string' && Array.isArray(g.models))
+          .map((g: any) => ({
+            id: String(g.id),
+            ...(typeof g.name === 'string' ? { name: g.name } : {}),
+            models: g.models.filter((m: any) => m && typeof m.id === 'string'),
+          }));
+        setAuxiliaryState({
+          sharedNamespace: {
+            ns: 'auxiliary-model',
+            ...(typeof auxiliaryNs?.revision === 'number' ? { revision: auxiliaryNs.revision } : {}),
+            ...(auxiliaryNs?.value && typeof auxiliaryNs.value === 'object'
+              ? { value: auxiliaryNs.value }
+              : {}),
+          },
+          slotNamespaces,
+          slots: rawAuxiliarySlots,
+          catalogGroups: catalogGroupsForAux,
+        });
+      } else {
+        setAuxiliaryState(undefined);
+      }
 
       // Map active catalog models per provider group (used for deepseek-account and inherited defaults)
       const catalogGroups: any[] =
@@ -1506,6 +1557,17 @@ export function ModelsHubSection({ ctx, t: translate, renderSlot }: ModelsHubSec
             </div>
           </div>
         </div>
+      ) : null}
+
+      {tab === 'configured' && auxiliaryState ? (
+        <AuxiliaryModelsCard
+          ctx={ctx}
+          state={auxiliaryState}
+          writable={writable}
+          t={t}
+          onReload={loadSnapshot}
+          showToast={showToast}
+        />
       ) : null}
 
       {renderSlot ? renderSlot('settings.models.footer', {}) : null}
