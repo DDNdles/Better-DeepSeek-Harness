@@ -7,7 +7,7 @@
 <p>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x%20%7C%200.4.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/host/skill-manager.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="src/core/policy.ts"><img alt="Per-Workspace Skills" src="https://img.shields.io/badge/skills-per--workspace-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="https://www.npmjs.com/package/@ddnoodles/dsh-skill-manager"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-skill-manager?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
@@ -36,7 +36,7 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的技能管理插件。在 DSH「设置 → 技能」中管理已安装技能和社区技能市场，支持按工作区独立启用或禁用、安全卸载、畸形 `SKILL.md` 诊断，以及自定义公开技能市场来源。MCP 服务配置和探活由 DSH 的「连接器」管理。
+面向 **DeepSeek Harness (DSH)** 的技能管理插件。在 DSH「设置 → 技能」中管理已安装技能和社区技能市场，支持按工作区独立启用或禁用、安全卸载、畸形 `SKILL.md` 诊断，以及自定义公开技能市场来源。
 
 <p align="center">
   <img alt="技能设置与社区市场预览" src="docs/preview.zh.svg" width="100%" />
@@ -46,7 +46,7 @@
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
-> **DSH 0.3** · 技能配置和技能市场位于「设置 → 技能」。MCP 服务器配置位于「连接器」。
+> **DSH 0.3 / 0.4** · 技能配置和社区技能市场位于「设置 → 技能」。
 
 ## 核心架构
 
@@ -64,7 +64,7 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
 | Node.js | `>= 24.0.0` | 原生 ESM 运行时与构建打包 |
 | [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)（推荐搭配） | — | 由 ToolSearch 管理工具的按需加载设置 |
 

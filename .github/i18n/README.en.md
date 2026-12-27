@@ -64,7 +64,7 @@ A **Skills management plugin** for **DeepSeek Harness (DSH)**. Manage installed 
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Compatible with CLI, Web, and Desktop |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | Compatible with CLI, Web, and Desktop |
 | Node.js | `>= 24.0.0` | Native ESM runtime and bundling |
 | [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch) (Recommended) | — | Complements DSH's on-demand tool loading |
 
