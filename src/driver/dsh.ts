@@ -1320,9 +1320,27 @@ export class DshDriver implements WorkflowDriver {
     actor.activation = undefined;
   }
   private async drainActorChild(childId: string): Promise<void> {
-    if (typeof this.ctx.subagents?.drainChildren !== 'function') return;
-    await this.ctx.subagents.drainChildren(this.parent, [childId]);
+    const subagents = this.ctx.subagents;
     const actor = this.actors.get(childId);
+    if (typeof subagents?.drainChildren === 'function') {
+      await subagents.drainChildren(this.parent, [childId]);
+    } else if (actor) {
+      // DSH 0.4 removed `drainChildren` from SubagentRuntime; dispose/interrupt the child activation instead.
+      try {
+        if (typeof subagents?.interrupt === 'function') {
+          await subagents.interrupt(childId, this.parent);
+        }
+      } catch {
+        // Ignore if child is already idle or exited.
+      }
+      try {
+        if (actor.activation && typeof subagents?.dispose === 'function') {
+          subagents.dispose(actor.activation);
+        }
+      } catch {
+        // Best-effort cleanup.
+      }
+    }
     if (actor && !this.isActorAgentAlive(actor)) {
       this.clearActorAgent(actor);
     }

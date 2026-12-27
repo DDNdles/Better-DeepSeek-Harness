@@ -997,12 +997,14 @@ function WorkflowRunTab(props: any) {
   const { tab } = props.useTabInfo();
   const params = tab?.navigation?.params ?? {};
   const [picked, setPicked] = useState('');
-  const { sessionId, runId } = resolveRunTabIdentity(params, props.sessionId, picked);
+  const { sessionId, runId: requestedRunId } = resolveRunTabIdentity(params, props.sessionId, picked);
   useEffect(() => {
     if (params.sessionId && params.runId) rememberRun(params.sessionId, params.runId, params.runName);
   }, [params.sessionId, params.runId, params.runName]);
   const { value: list, error, refresh } = useWorkflowList(props.ctx, sessionId);
-  const run = (list?.runs ?? []).find((item: any) => item.runId === runId);
+  const runs: any[] = list?.runs ?? [];
+  const run = runs.find((item: any) => item.runId === requestedRunId) ?? runs[0];
+  const runId = run?.runId ?? requestedRunId;
   const snapshot = useRunSnapshot(props.ctx, sessionId, runId, list?.cursor ?? 0);
   useEffect(() => {
     const label = run?.label ?? snapshot.value?.label;
@@ -1032,6 +1034,29 @@ function WorkflowRunTab(props: any) {
   const t = props.t;
   if (!sessionId) return <div className="dwf" style={{ padding: 14 }}><div className="dwf-empty"><div><strong>{t('tab.unavailableTitle')}</strong>{t('tab.unavailable')}</div></div></div>;
   return <div className="dwf" style={{ overflow: 'auto', boxSizing: 'border-box' }}>
+    {runs.length > 0 && (
+      <div className="dwf-tabs" style={{ padding: '8px 14px 0', overflowX: 'auto' }} role="tablist" aria-label={t('run.title')}>
+        {runs.slice(0, 12).map((item: any) => {
+          const itemLabel = cleanRunLabel(item?.name ?? item?.label) || String(item?.runId ?? '');
+          const selected = item.runId === run?.runId;
+          return (
+            <button
+              key={item.runId}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              className="dwf-tab"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}
+              onClick={() => openRun(item.runId)}
+              title={itemLabel}
+            >
+              <WorkflowStatusDot size={8} tone={dockStatusTone(String(item?.status ?? 'pending'))} />
+              <span>{itemLabel}</span>
+            </button>
+          );
+        })}
+      </div>
+    )}
     {panelError && <div className="dwf-message" data-kind="error" style={{ margin: '10px 14px 0' }}>{panelError}</div>}
     {(list?.approvals ?? []).map((approval: any) => <div key={approval.id} style={{ padding: '8px 14px 0' }}><ApprovalCard approval={approval} ctx={props.ctx} t={t} rpc={call} onChanged={refresh} onError={setPanelError} disabled={!canApprove} defaultPermission={list?.settings?.defaultSubagentPermission} /></div>)}
     {run
@@ -1170,12 +1195,26 @@ export function apply(ctx: any) {
     name: 'conversation.approval.detail', id: 'dsh-workflow-approval-detail', priority: -1, locale: NS,
     inject: (sessionId?: unknown) => ({ ctx, t, ...(typeof sessionId === 'string' && sessionId ? { sessionId } : {}) }),
   }, ApprovalDetail)));
-  ctx.effect(() => ctx.sidebarRightTabs.register({ id: TAB_ID, kind: TAB_KIND, priority: 'extension', title: () => t('run.title') }));
+  ctx.effect(() => ctx.sidebarRightTabs.register({
+    id: TAB_ID,
+    kind: TAB_KIND,
+    priority: 'extension',
+    title: () => t('run.title'),
+    guide: [{
+      id: 'open',
+      order: 45,
+      title: () => t('run.title'),
+      description: () => t('command.description'),
+      icon: WorkflowCommandIcon,
+    }],
+  }));
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
-    name: 'sidebar.right.pane.tab', key: TAB_ID, locale: NS, inject: () => ({ ctx, t }),
+    name: 'sidebar.right.pane.tab', key: TAB_ID, locale: NS,
+    inject: (sessionId?: unknown) => ({ ctx, t, ...(typeof sessionId === 'string' && sessionId ? { sessionId } : {}) }),
   }, WorkflowRunTab)));
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({
-    name: 'sidebar.right.pane.tab.title', key: TAB_ID, locale: NS, inject: () => ({ t }),
+    name: 'sidebar.right.pane.tab.title', key: TAB_ID, locale: NS,
+    inject: (sessionId?: unknown) => ({ t, ...(typeof sessionId === 'string' && sessionId ? { sessionId } : {}) }),
   }, WorkflowTabTitle)));
   ctx.effect(() => ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section', id: 'dsh-workflow', order: 25, label: () => t('settings.nav'), locale: NS,
