@@ -96,8 +96,8 @@
         "desc": "Exportez les échanges choisis et importez des sessions natives"
       },
       "skill-manager": {
-        "name": "Compétences et MCP",
-        "desc": "Gérez les compétences par espace et testez les connexions MCP"
+        "name": "Gestionnaire de compétences",
+        "desc": "Gérez les compétences par espace et découvrez les compétences de la communauté"
       },
       "agent-md": {
         "name": "Éditeur AGENTS.md",

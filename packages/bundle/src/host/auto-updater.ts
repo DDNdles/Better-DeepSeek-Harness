@@ -3,11 +3,18 @@ import path from 'node:path';
 import pkg from '../../package.json' with { type: 'json' };
 
 export const AUTO_UPDATE_PACKAGE_NAME = 'better-deepseek-harness';
-export const DEFAULT_STARTUP_DELAY_MS = 15_000;
+export const DEFAULT_STARTUP_DELAY_MS = 45_000;
 export const DEFAULT_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 export const DEFAULT_RETRY_COOLDOWN_MS = 6 * 60 * 60 * 1000;
+export const DEFAULT_TRANSIENT_RETRY_DELAY_MS = 30_000;
+export const MAX_TRANSIENT_RETRIES = 3;
 const STATE_FILENAME = 'auto-update-state.json';
 const PACKAGE_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i;
+const TRANSIENT_HMR_RE = /HMR transactions cannot be nested|transaction.*in progress|\bbusy\b|\blocked\b/i;
+
+export function isTransientHmrError(message: string | undefined): boolean {
+  return typeof message === 'string' && TRANSIENT_HMR_RE.test(message);
+}
 
 export interface PluginManagerVersionEntry {
   version: string;
@@ -98,6 +105,8 @@ export interface AutoUpdaterOptions {
   startupDelayMs?: number;
   checkIntervalMs?: number;
   retryCooldownMs?: number;
+  transientRetryDelayMs?: number;
+  maxTransientRetries?: number;
   now?: () => number;
   logger?: {
     info?: (message: string) => void;
@@ -263,6 +272,8 @@ export class BundleAutoUpdater {
   private readonly startupDelayMs: number;
   private readonly checkIntervalMs: number;
   private readonly retryCooldownMs: number;
+  private readonly transientRetryDelayMs: number;
+  private readonly maxTransientRetries: number;
   private readonly stateFile: string;
   private readonly now: () => number;
   private pluginManager: PluginManagerLike | null;
@@ -270,6 +281,8 @@ export class BundleAutoUpdater {
 
   private startupTimer: ReturnType<typeof setTimeout> | null = null;
   private intervalTimer: ReturnType<typeof setInterval> | null = null;
+  private readonly transientRetryTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  private readonly transientRetryCounts = new Map<string, number>();
   private readonly inFlightPackages = new Set<string>();
   private disposed = false;
 
@@ -284,6 +297,8 @@ export class BundleAutoUpdater {
     this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS;
     this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS;
     this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS;
+    this.transientRetryDelayMs = options.transientRetryDelayMs ?? DEFAULT_TRANSIENT_RETRY_DELAY_MS;
+    this.maxTransientRetries = options.maxTransientRetries ?? MAX_TRANSIENT_RETRIES;
     this.stateFile = path.join(options.dataDir, STATE_FILENAME);
     this.now = options.now ?? (() => Date.now());
     this.logger = options.logger;
@@ -404,6 +419,27 @@ export class BundleAutoUpdater {
       clearInterval(this.intervalTimer);
       this.intervalTimer = null;
     }
+    for (const timer of this.transientRetryTimers.values()) {
+      clearTimeout(timer);
+    }
+    this.transientRetryTimers.clear();
+  }
+
+  private scheduleTransientRetry(pkgName: string): boolean {
+    if (this.disposed) return false;
+    const attempts = this.transientRetryCounts.get(pkgName) ?? 0;
+    if (attempts >= this.maxTransientRetries) return false;
+    const nextAttempt = attempts + 1;
+    this.transientRetryCounts.set(pkgName, nextAttempt);
+    const existing = this.transientRetryTimers.get(pkgName);
+    if (existing) clearTimeout(existing);
+    const timer = setTimeout(() => {
+      this.transientRetryTimers.delete(pkgName);
+      void this.checkAndUpdate(pkgName);
+    }, this.transientRetryDelayMs);
+    timer.unref?.();
+    this.transientRetryTimers.set(pkgName, timer);
+    return true;
   }
 
   dispose(): void {
@@ -439,9 +475,11 @@ export class BundleAutoUpdater {
 
     this.inFlightPackages.add(pkgName);
 
+    const state = readState(this.stateFile);
+    const currentEntry = pickPackageState(state, pkgName, this.packageName);
+    let attemptedTargetVersion: string | undefined;
+
     try {
-      const state = readState(this.stateFile);
-      const currentEntry = pickPackageState(state, pkgName, this.packageName);
       const checkedAt = this.now();
       writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
@@ -474,6 +512,7 @@ export class BundleAutoUpdater {
 
       const targetVersion = pickNewestCompatibleVersion(listed.versions, installedVersion);
       if (!targetVersion) {
+        this.transientRetryCounts.delete(pkgName);
         writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
           ...prev,
           lastCheckAt: checkedAt,
@@ -494,6 +533,7 @@ export class BundleAutoUpdater {
         return { status: 'skipped', targetVersion };
       }
 
+      attemptedTargetVersion = targetVersion;
       writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
         lastCheckAt: checkedAt,
@@ -515,6 +555,21 @@ export class BundleAutoUpdater {
       const application = updateResult?.result?.application;
       if (application === 'failed' || application === 'cancelled') {
         const diagnostic = updateResult?.result?.error?.diagnostic ?? application;
+        if (!force && isTransientHmrError(diagnostic) && this.scheduleTransientRetry(pkgName)) {
+          writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+            ...prev,
+            lastAttemptedVersion: currentEntry.lastAttemptedVersion,
+            lastAttemptAt: currentEntry.lastAttemptAt,
+            lastOutcome: 'skipped',
+            lastMessage: diagnostic,
+            lastTargetVersion: targetVersion,
+          }));
+          this.logger?.debug?.(
+            `[${pkgName}] auto-update deferred due to busy HMR (${diagnostic}); retrying in ${this.transientRetryDelayMs}ms`,
+          );
+          return { status: 'skipped', targetVersion, reason: diagnostic };
+        }
+        this.transientRetryCounts.delete(pkgName);
         writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
           ...prev,
           lastOutcome: 'failed',
@@ -527,6 +582,7 @@ export class BundleAutoUpdater {
         return { status: 'failed', targetVersion, reason: diagnostic };
       }
 
+      this.transientRetryCounts.delete(pkgName);
       const updatedAt = this.now();
       writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
@@ -544,6 +600,25 @@ export class BundleAutoUpdater {
       return { status: 'updated', targetVersion };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
+      if (!force && isTransientHmrError(message) && this.scheduleTransientRetry(pkgName)) {
+        writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastAttemptedVersion: currentEntry.lastAttemptedVersion,
+          lastAttemptAt: currentEntry.lastAttemptAt,
+          lastOutcome: 'skipped',
+          lastMessage: message,
+          ...(attemptedTargetVersion ? { lastTargetVersion: attemptedTargetVersion } : {}),
+        }));
+        this.logger?.debug?.(
+          `[${pkgName}] auto-update deferred due to busy HMR (${message}); retrying in ${this.transientRetryDelayMs}ms`,
+        );
+        return {
+          status: 'skipped',
+          ...(attemptedTargetVersion ? { targetVersion: attemptedTargetVersion } : {}),
+          reason: message,
+        };
+      }
+      this.transientRetryCounts.delete(pkgName);
       writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
         lastOutcome: 'failed',

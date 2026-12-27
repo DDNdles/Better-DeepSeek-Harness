@@ -148,12 +148,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.bump.outputs.bumped == 'true' && steps.bump.outputs.tag || github.ref_name }}
-          name: ${{ steps.bump.outputs.bumped == 'true' && steps.bump.outputs.tag || github.ref_name }} · DSH 0.3
+          name: ${{ steps.bump.outputs.bumped == 'true' && steps.bump.outputs.tag || github.ref_name }} · DSH 0.3–0.4
           prerelease: ${{ contains(steps.bump.outputs.tag || github.ref_name, '-') }}
           make_latest: ${{ !contains(steps.bump.outputs.tag || github.ref_name, '-') && 'true' || 'false' }}
           generate_release_notes: true
           body: |
-            DSH 0.3 stable release channel. DSH 0.2.x users can install `better-deepseek-harness@0.4.10`.
+            DSH 0.3–0.4 stable release channel. DSH 0.2.x users can install `better-deepseek-harness@0.4.10`.
           files: |
             .tmp-install/pack/*.tgz
             .tmp-install/pack/SHA256SUMS.txt

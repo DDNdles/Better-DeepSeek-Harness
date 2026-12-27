@@ -186,7 +186,7 @@ jobs:
           const body = [
             `Automated upstream sync release for **Better-DeepSeek-Harness v${process.env.NEW_VERSION}**.`,
             '',
-            'DSH 0.3 stable release channel. DSH 0.2.x users can install `better-deepseek-harness@0.4.10`.',
+            'DSH 0.3–0.4 stable release channel. DSH 0.2.x users can install `better-deepseek-harness@0.4.10`.',
             '',
             summary.markdown,
           ].join('\n');
@@ -257,7 +257,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.promote.outputs.tag }}
-          name: ${{ steps.promote.outputs.tag }} · DSH 0.3
+          name: ${{ steps.promote.outputs.tag }} · DSH 0.3–0.4
           prerelease: ${{ steps.promote.outputs.prerelease == 'true' }}
           make_latest: ${{ steps.promote.outputs.prerelease != 'true' && 'true' || 'false' }}
           body_path: .tmp-install/release-notes.md

@@ -326,11 +326,11 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       plugin: (plugin: { name: string }) => mounted.push(plugin.name),
     });
     await new Promise(setImmediate);
-    expect(injectedSlots).toEqual(['shell.overlay', 'plugins.detail.section']);
+    expect(injectedSlots).toEqual(['shell.overlay']);
     expect(registeredSlots).toEqual([
       { name: 'shell.overlay', id: 'better-deepseek-harness-feedback' },
-      { name: 'plugins.detail.section', id: 'better-deepseek-harness-auto-update' },
     ]);
+    expect(injectedSlots).not.toContain('plugins.detail.section');
     expect(injectedSlots).not.toContain('settings.section');
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);

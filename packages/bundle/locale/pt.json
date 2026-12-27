@@ -96,8 +96,8 @@
         "desc": "Exporte turnos selecionados e importe sessões nativas"
       },
       "skill-manager": {
-        "name": "Gerenciador de habilidades e MCP",
-        "desc": "Gerencie habilidades por espaço de trabalho e teste as conexões MCP"
+        "name": "Gerenciador de habilidades",
+        "desc": "Gerencie habilidades por espaço de trabalho e descubra habilidades da comunidade"
       },
       "agent-md": {
         "name": "Editor de AGENTS.md",

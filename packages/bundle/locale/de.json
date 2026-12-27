@@ -96,8 +96,8 @@
         "desc": "Einzelne Beiträge exportieren und native Sitzungen importieren"
       },
       "skill-manager": {
-        "name": "Skills und MCP",
-        "desc": "Skills pro Arbeitsbereich verwalten und MCP-Verbindungen prüfen"
+        "name": "Skills-Manager",
+        "desc": "Skills pro Arbeitsbereich verwalten und Community-Skills entdecken"
       },
       "agent-md": {
         "name": "AGENTS.md-Editor",

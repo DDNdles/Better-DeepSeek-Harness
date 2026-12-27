@@ -7,7 +7,7 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../packages/bundle/package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../packages/bundle/package.json"><img alt="DSH 0.3–0.4" src="https://img.shields.io/badge/dsh-0.3--0.4-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://www.npmjs.com/package/better-deepseek-harness"><img alt="npm" src="https://img.shields.io/npm/v/better-deepseek-harness?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
@@ -64,7 +64,7 @@
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Compatible with CLI, Web, and Desktop profiles |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | Compatible with CLI, Web, and Desktop profiles |
 | Node.js | `>= 24.0.0` | Native ESM runtime and esbuild toolchain |
 | pnpm | `>= 11.x` | Required for source development only; packed `.tgz` ships with zero runtime deps |
 
@@ -72,7 +72,7 @@
 
 Published on npm as [`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness). **Pick the channel matching your DSH version**:
 
-- **DSH `0.3.x`**: install the default stable release `better-deepseek-harness` (`latest`, `0.5.x`) or `github:DDNdles/Better-DeepSeek-Harness#dist`.
+- **DSH `0.3.x` / `0.4.x`**: install the default stable release `better-deepseek-harness` (`latest`) or `github:DDNdles/Better-DeepSeek-Harness#dist`.
 - **DSH `0.2.x`**: pin `better-deepseek-harness@0.4.10` (or download the `v0.4.10` release archive).
 
 ```bash
@@ -125,7 +125,7 @@ Open **Settings → Plugins → Install from file** and select the `.tgz` archiv
 ## Isolation & CI
 
 - **Cordis Sub-Fiber Fault Isolation**: Every module mounts in its own fault-isolated Cordis sub-fiber; a crashing module reports `error` in the Control Center without affecting sibling modules or the host.
-- **DSH 0.3** · Native model settings stay available. Quick follow-ups work independently. Tool Search starts off. Keep 0.4.x on DSH 0.2.
+- **DSH 0.3–0.4** · Native model settings (including Auxiliary Models) stay available. Quick follow-ups work independently. Tool Search starts off. Keep 0.4.x on DSH 0.2.
 - **Legacy Conflict Avoidance**: Automatically detects standalone `dsh-*` plugins active in the same profile and skips colliding modules with a clear warning banner.
 - **Automated Upstream Sync, Release & Silent Auto-Update**: `.github/workflows/sync-upstream.yml` polls all 21 standalone upstream repos every hour (and supports `repository_dispatch`, manual `workflow_dispatch`, or local `pnpm run sync:modules`). When updates are found, it runs `git subtree pull` + full `pnpm run verify`; on green checks it bumps the patch version, syncs Hero/Preview SVGs and localized READMEs, merges to `main`, and publishes directly to npm via OIDC + GitHub Release (`.tgz` + `SHA256SUMS.txt`). npm installs automatically check and update silently inside DSH, while failures or conflicts open a review PR/Issue without touching `main`.
 - **Automated CI / Release**: Push/PR runs `.github/workflows/ci.yml` (`build`, `typecheck`, `typecheck:tests`, `check:conflicts`, Vitest + real Cordis/Typert integration tests, legacy JS tests, and `.tgz` verification); pushing a `v*` tag still triggers `.github/workflows/release.yml`.

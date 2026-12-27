@@ -4,11 +4,11 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   BundleAutoUpdater,
+  isTransientHmrError,
   pickNewestCompatibleVersion,
   registerAutoUpdater,
   type PluginManagerLike,
 } from '../packages/bundle/src/host/auto-updater.js';
-import { isEligibleAutoUpdateSubject } from '../packages/bundle/src/client/PluginAutoUpdateSection.js';
 
 const tempDirs: string[] = [];
 
@@ -226,33 +226,58 @@ describe('BundleAutoUpdater', () => {
     });
   });
 
-  it('shows the Plugins page auto-update section only on installed third-party bundle pages', () => {
-    expect(
-      isEligibleAutoUpdateSubject({
-        kind: 'bundle',
-        pkg: { name: 'better-deepseek-harness', installed: true, official: false, enabled: true },
-      }),
-    ).toBe(true);
-    expect(
-      isEligibleAutoUpdateSubject({
-        kind: 'bundle',
-        pkg: { name: '@deepseek-ai/dsh-timeline', installed: true, official: true, enabled: true },
-      }),
-    ).toBe(false);
-    expect(
-      isEligibleAutoUpdateSubject({
-        kind: 'bundle',
-        pkg: { name: 'uninstalled-pkg', installed: false, official: false, enabled: false },
-      }),
-    ).toBe(false);
-    expect(
-      isEligibleAutoUpdateSubject({
-        kind: 'row',
-        pkg: { name: 'better-deepseek-harness', installed: true, official: false, enabled: true },
-        row: { rowId: 'bdsh-usage' },
-      }),
-    ).toBe(false);
-    expect(isEligibleAutoUpdateSubject({ kind: 'item', id: 'general' })).toBe(false);
+  it('retries transient HMR nesting errors with short backoff without burning the 6h cooldown', async () => {
+    vi.useFakeTimers();
+    const dataDir = createTempDir();
+    let clock = 1_700_000_000_000;
+    const listVersions = vi.fn().mockResolvedValue({
+      status: 'listed',
+      installed: '0.5.4',
+      registry: 'https://registry.npmjs.org/',
+      versions: [{ version: '0.6.0' }],
+    });
+    const updateBundle = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('HMR transactions cannot be nested'))
+      .mockResolvedValueOnce({
+        from: '0.5.4',
+        to: '0.6.0',
+        step: 'install',
+        result: { changed: true, application: 'applied' },
+      });
+
+    expect(isTransientHmrError('HMR transactions cannot be nested')).toBe(true);
+    expect(isTransientHmrError('network timeout')).toBe(false);
+
+    const updater = new BundleAutoUpdater(
+      { listVersions, updateBundle },
+      {
+        dataDir,
+        currentVersion: '0.5.4',
+        retryCooldownMs: 6 * 60 * 60 * 1000,
+        transientRetryDelayMs: 5_000,
+        now: () => clock,
+      },
+    );
+
+    const first = await updater.checkAndUpdate();
+    expect(first).toEqual({
+      status: 'skipped',
+      targetVersion: '0.6.0',
+      reason: 'HMR transactions cannot be nested',
+    });
+    expect(updateBundle).toHaveBeenCalledTimes(1);
+
+    // Retry fires after transientRetryDelayMs (well before 6h cooldown) and succeeds
+    clock += 5_000;
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(updateBundle).toHaveBeenCalledTimes(2);
+    expect(updater.getStatus('better-deepseek-harness')).toMatchObject({
+      lastOutcome: 'updated',
+      lastUpdatedFrom: '0.5.4',
+      lastUpdatedTo: '0.6.0',
+    });
+    updater.dispose();
   });
 
   it('registers lazily via ctx.inject(["pluginManager"]) and cleans up on dispose', () => {
