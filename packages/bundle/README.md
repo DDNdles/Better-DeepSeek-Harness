@@ -7,7 +7,7 @@
 <p>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="packages/bundle/package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="packages/bundle/package.json"><img alt="DSH 0.3–0.4" src="https://img.shields.io/badge/dsh-0.3--0.4-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="packages/bundle/src/host/index.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="https://www.npmjs.com/package/better-deepseek-harness"><img alt="npm" src="https://img.shields.io/npm/v/better-deepseek-harness?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
   <a href="https://github.com/DDNdles/Better-DeepSeek-Harness/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/Better-DeepSeek-Harness?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
@@ -64,7 +64,7 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
 | Node.js | `>= 24.0.0` | 原生 ESM 运行时与 esbuild 打包构建 |
 | pnpm | `>= 11.x` | 仅本地源码开发与构建需要；最终 `.tgz` 包零外部运行时依赖 |
 
@@ -72,7 +72,7 @@
 
 已发布至 npm（[`better-deepseek-harness`](https://www.npmjs.com/package/better-deepseek-harness)）。**请按当前 DSH 版本选择对应通道**：
 
-- **DSH `0.3.x`**：直接安装默认正式版 `better-deepseek-harness`（`latest`，`0.5.x`）或 `github:DDNdles/Better-DeepSeek-Harness#dist`。
+- **DSH `0.3.x` / `0.4.x`**：直接安装默认正式版 `better-deepseek-harness`（`latest`）或 `github:DDNdles/Better-DeepSeek-Harness#dist`。
 - **DSH `0.2.x`**：请固定安装旧版 `better-deepseek-harness@0.4.10`（或从 Releases 下载 `v0.4.10` 安装包）。
 
 ```bash
@@ -94,12 +94,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.5.4.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.6.0.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.4.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.6.0.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -107,7 +107,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.4.t
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.5.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.6.0.tgz"
 ```
 
 安装重启后在 **设置 → 插件 → Better DeepSeek Harness** 详情页中即可逐个启停全部 21 个独立模块，不额外占用设置侧边栏。
@@ -132,7 +132,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.5.4.t
 
 - **Cordis 子 Fiber 故障隔离**：每个模块在独立的 `ctx.plugin(...)` 子上下文中挂载并包裹异常捕获；单个模块抛出同步/异步错误只会在总控页标记为 `Error`，不会拖垮其余模块或宿主进程。
 - **设置页边界** · 插件详情页只负责模块启停；各模块原有设置仍留在 DSH「设置」页，模型中心保持原来的独立「设置 → 模型」页面。
-- **兼容版本** · `0.5.x` 适用于 DSH `0.3.0-rc.1`，`0.4.x` 适用于 DSH `0.2.x`。
+- **兼容版本** · `0.6.x` 适用于 DSH `0.3.x`–`0.4.x`，`0.4.x` 适用于 DSH `0.2.x`。
 - **旧版独立插件自动避让**：启动时安全探测本机 Cordis Loader 是否已激活同名独立 `dsh-*` 插件；若存在冲突则自动跳过对应内置模块并在总控页顶部提示，避免重复注册导致命令、工具或 RPC 冲突。
 - **自动化上游同步、发版与客户端自动更新**：`.github/workflows/sync-upstream.yml` 每小时自动巡检全部 21 个独立上游仓库（也支持 `repository_dispatch`、手动 `workflow_dispatch` 或本地执行 `pnpm run sync:modules`）。检测到旧仓库有新提交后，自动通过 `git subtree pull` 增量合入并运行完整 `pnpm run verify`；全绿时自动递增 patch 版本、同步更新 Hero 图 / 预览图 / 多语言 README 版本号、推送 `main` 并通过 OIDC 直接发布至 npm 与 GitHub Release（含 `.tgz` 与 `SHA256SUMS.txt`），通过 npm 安装的 DSH 客户端会在后台自动静默检查更新；若发生合并冲突或门禁失败，则自动创建待审查 PR / Issue 提醒人工处理，绝不污染 `main`。
 - **自动化 CI / Release 流水线**：每次 Push / PR 触发 `.github/workflows/ci.yml`（Ubuntu + Node 24 + pnpm 缓存），自动执行构建、源码/测试类型检查、跨模块冲突门禁、Vitest 单元与真 Cordis/Typert 端到端测试、纯 JS 遗留测试及 `.tgz` 打包验证；手动推送 `v*` tag 仍可触发 `.github/workflows/release.yml`。
