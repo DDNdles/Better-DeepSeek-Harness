@@ -114,10 +114,10 @@ describe('packed dsh-toolsearch in a minimal dsh context', () => {
 
   test('the packed manifest stays inside the engines.dsh window', () => {
     const installed = JSON.parse(fs.readFileSync(path.join(extractDir, 'package', 'package.json'), 'utf8'));
-    expect(installed.engines.dsh).toBe('>=0.3.0-rc.1 <0.4.0');
-    expect(installed.peerDependencies['@deepseek-ai/cordis']).toBe('~4.2.0');
-    expect(installed.peerDependencies['@deepseek-ai/schemastery']).toBe('~3.20.0');
-    expect(installed.peerDependencies['@deepseek-ai/dsh-tools']).toBe('>=0.3.0-rc.1 <0.4.0');
+    expect(installed.engines.dsh).toBe('>=0.3.0-rc.1 <0.5.0');
+    expect(installed.peerDependencies['@deepseek-ai/cordis']).toBe('>=4.2.0 <5.0.0');
+    expect(installed.peerDependencies['@deepseek-ai/schemastery']).toBe('>=3.20.0 <4.0.0');
+    expect(installed.peerDependencies['@deepseek-ai/dsh-tools']).toBe('>=0.3.0-rc.1 <0.5.0');
     expect(installed.devDependencies['@deepseek-ai/dsh-tools']).toBe('0.3.0-rc.1');
     expect(installed.devDependencies.react).toMatch(/^19\./);
     expect(installed.devDependencies['react-dom']).toMatch(/^19\./);
