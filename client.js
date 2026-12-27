@@ -734,7 +734,7 @@ window.__ModuleLoader__.load({
         bottom: surfaceBounds.top + (rect.y + rect.h) * surfaceBounds.height,
       };
 
-      const textLayer = surfaceEl.querySelector('[data-pdf-text]');
+      const textLayer = surfaceEl.querySelector('[data-pdf-text], .textLayer');
       if (textLayer) {
         const spans = textLayer.querySelectorAll('span');
         const hits = [];
@@ -905,6 +905,30 @@ window.__ModuleLoader__.load({
           });
         }
         return surfaces;
+      }
+
+      // DSH 0.4+ PDF.js preview DOM (`[data-pdf-preview] .page[data-page-number]`)
+      const pdfPreviewRoot = content.querySelector('[data-pdf-preview]');
+      if (pdfPreviewRoot) {
+        const pdfJsPages = pdfPreviewRoot.querySelectorAll('.page[data-page-number], [data-page-number]');
+        if (pdfJsPages.length > 0) {
+          const surfaces = [];
+          const seen = new Set();
+          for (const pageEl of pdfJsPages) {
+            if (pageEl.hidden || pageEl.hasAttribute('data-pdf-page-failed')) continue;
+            const surfaceEl = pageEl.querySelector('[data-document-zoom-surface]') || pageEl;
+            if (!surfaceEl || surfaceEl.hidden || seen.has(surfaceEl)) continue;
+            seen.add(surfaceEl);
+            const pageNum = Number(pageEl.getAttribute('data-page-number')) || surfaces.length + 1;
+            surfaces.push({
+              id: `pdf-page-${pageNum}`,
+              kind: 'pdf-page',
+              page: pageNum,
+              element: surfaceEl,
+            });
+          }
+          if (surfaces.length > 0) return surfaces;
+        }
       }
 
       const excelEl = content.querySelector('[data-excel-preview]');
