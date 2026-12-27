@@ -460,8 +460,8 @@ var de_default = {
         desc: "Einzelne Beitr\xE4ge exportieren und native Sitzungen importieren"
       },
       "skill-manager": {
-        name: "Skills und MCP",
-        desc: "Skills pro Arbeitsbereich verwalten und MCP-Verbindungen pr\xFCfen"
+        name: "Skills-Manager",
+        desc: "Skills pro Arbeitsbereich verwalten und Community-Skills entdecken"
       },
       "agent-md": {
         name: "AGENTS.md-Editor",
@@ -793,8 +793,8 @@ var es_default = {
         desc: "Exporta turnos seleccionados e importa sesiones nativas"
       },
       "skill-manager": {
-        name: "Gestor de habilidades y MCP",
-        desc: "Gestiona habilidades por espacio de trabajo y comprueba la conexi\xF3n MCP"
+        name: "Gestor de habilidades",
+        desc: "Gestiona habilidades por espacio de trabajo y explora el mercado de habilidades"
       },
       "agent-md": {
         name: "Editor de AGENTS.md",
@@ -958,8 +958,8 @@ var fr_default = {
         desc: "Exportez les \xE9changes choisis et importez des sessions natives"
       },
       "skill-manager": {
-        name: "Comp\xE9tences et MCP",
-        desc: "G\xE9rez les comp\xE9tences par espace et testez les connexions MCP"
+        name: "Gestionnaire de comp\xE9tences",
+        desc: "G\xE9rez les comp\xE9tences par espace et d\xE9couvrez les comp\xE9tences de la communaut\xE9"
       },
       "agent-md": {
         name: "\xC9diteur AGENTS.md",
@@ -1123,8 +1123,8 @@ var ja_default = {
         desc: "\u9078\u629E\u3057\u305F\u30BF\u30FC\u30F3\u306E\u66F8\u304D\u51FA\u3057\u3068\u30CD\u30A4\u30C6\u30A3\u30D6\u5F62\u5F0F\u306E\u30BB\u30C3\u30B7\u30E7\u30F3\u306E\u53D6\u308A\u8FBC\u307F"
       },
       "skill-manager": {
-        name: "\u30B9\u30AD\u30EB\u3068 MCP \u306E\u7BA1\u7406",
-        desc: "\u30EF\u30FC\u30AF\u30B9\u30DA\u30FC\u30B9\u3054\u3068\u306B\u30B9\u30AD\u30EB\u3092\u7BA1\u7406\u3057\u3001MCP \u306E\u63A5\u7D9A\u3092\u78BA\u8A8D"
+        name: "\u30B9\u30AD\u30EB\u7BA1\u7406",
+        desc: "\u30EF\u30FC\u30AF\u30B9\u30DA\u30FC\u30B9\u3054\u3068\u306B\u30B9\u30AD\u30EB\u3092\u7BA1\u7406\u3057\u3001\u30B3\u30DF\u30E5\u30CB\u30C6\u30A3\u30B9\u30AD\u30EB\u3092\u63A2\u7D22"
       },
       "agent-md": {
         name: "AGENTS.md \u30A8\u30C7\u30A3\u30BF\u30FC",
@@ -1288,8 +1288,8 @@ var pt_default = {
         desc: "Exporte turnos selecionados e importe sess\xF5es nativas"
       },
       "skill-manager": {
-        name: "Gerenciador de habilidades e MCP",
-        desc: "Gerencie habilidades por espa\xE7o de trabalho e teste as conex\xF5es MCP"
+        name: "Gerenciador de habilidades",
+        desc: "Gerencie habilidades por espa\xE7o de trabalho e descubra habilidades da comunidade"
       },
       "agent-md": {
         name: "Editor de AGENTS.md",
@@ -1453,8 +1453,8 @@ var ru_default = {
         desc: "\u042D\u043A\u0441\u043F\u043E\u0440\u0442 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u043F\u043B\u0438\u043A \u0438 \u0438\u043C\u043F\u043E\u0440\u0442 \u0441\u0435\u0430\u043D\u0441\u043E\u0432 \u0432 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u043C \u0444\u043E\u0440\u043C\u0430\u0442\u0435"
       },
       "skill-manager": {
-        name: "\u041D\u0430\u0432\u044B\u043A\u0438 \u0438 MCP",
-        desc: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u043D\u0430\u0432\u044B\u043A\u043E\u0432 \u043F\u043E \u0440\u0430\u0431\u043E\u0447\u0438\u043C \u043E\u0431\u043B\u0430\u0441\u0442\u044F\u043C \u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0439 MCP"
+        name: "\u041C\u0435\u043D\u0435\u0434\u0436\u0435\u0440 \u043D\u0430\u0432\u044B\u043A\u043E\u0432",
+        desc: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u043D\u0430\u0432\u044B\u043A\u043E\u0432 \u043F\u043E \u0440\u0430\u0431\u043E\u0447\u0438\u043C \u043E\u0431\u043B\u0430\u0441\u0442\u044F\u043C \u0438 \u043A\u0430\u0442\u0430\u043B\u043E\u0433 \u043D\u0430\u0432\u044B\u043A\u043E\u0432 \u0441\u043E\u043E\u0431\u0449\u0435\u0441\u0442\u0432\u0430"
       },
       "agent-md": {
         name: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440 AGENTS.md",
@@ -1717,7 +1717,7 @@ var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primit
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.4",
+  version: "0.6.0",
   publishConfig: {
     access: "public"
   },
@@ -1819,21 +1819,21 @@ var package_default = {
   ],
   engines: {
     node: ">=24.0.0",
-    dsh: ">=0.3.0-rc.1 <0.4.0"
+    dsh: ">=0.3.0-rc.1 <0.5.0"
   },
   peerDependencies: {
     "@deepseek-ai/cordis": ">=4.2.0 <5.0.0",
-    "@deepseek-ai/dsh-brand": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-compaction": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-session": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-session-persistence": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-session-store": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-subagent": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-scope": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-brand": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-compaction": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-session": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-session-persistence": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-session-store": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-subagent": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-scope": ">=0.3.0-rc.1 <0.5.0",
     "@deepseek-ai/schemastery": ">=3.20.0 <4.0.0"
   },
   devDependencies: {
@@ -2116,25 +2116,6 @@ async function callControlRpc(ctx, endpoint, payload = {}, signal) {
 function fetchControlStatus(ctx, signal) {
   return callControlRpc(ctx, "status", {}, signal);
 }
-function fetchAutoUpdateStatus(ctx, packageName, signal) {
-  return callControlRpc(ctx, "autoUpdateStatus", { packageName }, signal);
-}
-function setAutoUpdateEnabled(ctx, packageName, enabled, signal) {
-  return callControlRpc(
-    ctx,
-    "setAutoUpdateEnabled",
-    { packageName, enabled },
-    signal
-  );
-}
-function checkAutoUpdateNow(ctx, packageName, signal) {
-  return callControlRpc(
-    ctx,
-    "checkAutoUpdateNow",
-    { packageName },
-    signal
-  );
-}
 
 // packages/bundle/src/client/OfficialFeedbackBridge.tsx
 var import_jsx_runtime2 = require("react/jsx-runtime");
@@ -2390,172 +2371,11 @@ function OfficialFeedbackBridge({ ctx, t }) {
   ] });
 }
 
-// packages/bundle/src/client/PluginAutoUpdateSection.tsx
-var import_react3 = require("react");
-var import_dsh_client_ui_primitives2 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime3 = require("react/jsx-runtime");
-function formatClock(timestamp) {
-  const date = new Date(timestamp);
-  const hh = String(date.getHours()).padStart(2, "0");
-  const mm = String(date.getMinutes()).padStart(2, "0");
-  return `${hh}:${mm}`;
-}
-function formatIntervalHours(ms) {
-  const hours = Math.max(1, Math.round(ms / (60 * 60 * 1e3)));
-  return String(hours);
-}
-function isEligibleAutoUpdateSubject(subject) {
-  return Boolean(
-    subject && subject.kind === "bundle" && subject.pkg && subject.pkg.installed && !subject.pkg.official && typeof subject.pkg.name === "string" && subject.pkg.name.trim().length > 0
-  );
-}
-function PluginAutoUpdateSection({ ctx, t, subject }) {
-  const eligible = isEligibleAutoUpdateSubject(subject);
-  const packageName = eligible ? subject.pkg.name : "";
-  const [status, setStatus] = (0, import_react3.useState)(null);
-  const [loading, setLoading] = (0, import_react3.useState)(false);
-  const [saving, setSaving] = (0, import_react3.useState)(false);
-  const [checking, setChecking] = (0, import_react3.useState)(false);
-  const [transientError, setTransientError] = (0, import_react3.useState)(null);
-  const loadStatus = (0, import_react3.useCallback)(
-    async (signal) => {
-      if (!packageName) return;
-      setLoading(true);
-      try {
-        const next = await fetchAutoUpdateStatus(ctx, packageName, signal);
-        if (!signal?.aborted) {
-          setStatus(next);
-          setTransientError(null);
-        }
-      } catch (error) {
-        if (!signal?.aborted) {
-          setTransientError(error instanceof Error ? error.message : String(error));
-        }
-      } finally {
-        if (!signal?.aborted) {
-          setLoading(false);
-        }
-      }
-    },
-    [ctx, packageName]
-  );
-  (0, import_react3.useEffect)(() => {
-    if (!eligible || !packageName) {
-      setStatus(null);
-      return;
-    }
-    const controller = new AbortController();
-    void loadStatus(controller.signal);
-    return () => controller.abort();
-  }, [eligible, packageName, loadStatus]);
-  if (!eligible) return null;
-  const isBusy = checking || Boolean(status?.inFlight);
-  const enabled = status ? status.enabled : packageName === "better-deepseek-harness";
-  const intervalHours = formatIntervalHours(status?.checkIntervalMs ?? 6 * 60 * 60 * 1e3);
-  const switchDescId = `bdsh-auto-update-desc-${packageName.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-  const handleToggle = async (nextEnabled) => {
-    if (saving) return;
-    setSaving(true);
-    setTransientError(null);
-    try {
-      const updated = await setAutoUpdateEnabled(ctx, packageName, nextEnabled);
-      setStatus(updated);
-    } catch (error) {
-      setTransientError(error instanceof Error ? error.message : String(error));
-    } finally {
-      setSaving(false);
-    }
-  };
-  const handleCheckNow = async () => {
-    if (isBusy) return;
-    setChecking(true);
-    setTransientError(null);
-    try {
-      const response = await checkAutoUpdateNow(ctx, packageName);
-      setStatus(response.status);
-    } catch (error) {
-      setTransientError(error instanceof Error ? error.message : String(error));
-    } finally {
-      setChecking(false);
-    }
-  };
-  let dotState = "idle";
-  let statusText = enabled ? t("autoUpdate.statusEnabled", { hours: intervalHours }) : t("autoUpdate.statusDisabled");
-  if (isBusy) {
-    dotState = "ongoing";
-    statusText = t("autoUpdate.statusChecking");
-  } else if (transientError) {
-    dotState = "error";
-    statusText = t("autoUpdate.statusFailed", { reason: transientError });
-  } else if (status?.lastOutcome === "not-updatable") {
-    dotState = "warning";
-    statusText = t("autoUpdate.statusNotUpdatable");
-  } else if (status?.lastOutcome === "failed") {
-    dotState = "error";
-    statusText = t("autoUpdate.statusFailed", {
-      reason: status.lastMessage || t("autoUpdate.unknownError")
-    });
-  } else if (status?.lastOutcome === "updated" && status.lastUpdatedTo) {
-    dotState = "done";
-    statusText = t("autoUpdate.statusUpdated", {
-      from: status.lastUpdatedFrom ?? subject.pkg.version ?? "?",
-      to: status.lastUpdatedTo
-    });
-  } else if (status?.lastOutcome === "up-to-date") {
-    dotState = "done";
-    statusText = typeof status.lastCheckAt === "number" ? t("autoUpdate.statusUpToDateAt", { time: formatClock(status.lastCheckAt) }) : t("autoUpdate.statusUpToDate");
-  } else if (typeof status?.lastUpdatedTo === "string" && typeof status.lastUpdatedAt === "number") {
-    dotState = "done";
-    statusText = t("autoUpdate.statusLastUpdated", {
-      to: status.lastUpdatedTo,
-      time: formatClock(status.lastUpdatedAt)
-    });
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "bdsh-detail-section", "data-bdsh-auto-update": packageName, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "bdsh-section-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h4", { className: "bdsh-section-title", children: t("autoUpdate.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "bdsh-section-spacer" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-        import_dsh_client_ui_primitives2.Button,
-        {
-          variant: "ghost",
-          size: "sm",
-          disabled: isBusy || loading || status?.pluginManagerAvailable === false,
-          onClick: () => void handleCheckNow(),
-          children: isBusy ? t("autoUpdate.checking") : t("autoUpdate.checkNow")
-        }
-      )
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "bdsh-auto-update-panel", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "bdsh-auto-update-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "bdsh-auto-update-copy", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "bdsh-auto-update-label", children: t("autoUpdate.toggleLabel") }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { id: switchDescId, className: "bdsh-auto-update-desc", children: t("autoUpdate.toggleDesc", { hours: intervalHours }) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-          import_dsh_client_ui_primitives2.Switch,
-          {
-            checked: enabled,
-            disabled: saving || loading,
-            label: t("autoUpdate.toggleAria", { name: packageName }),
-            describedBy: switchDescId,
-            onChange: (next) => void handleToggle(next)
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "bdsh-auto-update-status", role: "status", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.StateDot, { state: dotState, size: 10 }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "bdsh-auto-update-status-text", children: statusText })
-      ] })
-    ] })
-  ] });
-}
-
 // bdsh-legacy-client:active-top
-var import_react4 = __toESM(require("react"));
+var import_react3 = __toESM(require("react"));
 var import_react_dom2 = __toESM(require("react-dom"));
 var __shimRequire = (id2) => {
-  if (id2 === "react") return import_react4.default;
+  if (id2 === "react") return import_react3.default;
   if (id2 === "react-dom") return import_react_dom2.default;
   throw new Error('[bdsh] legacy client "active-top" requested unsupported external: ' + id2);
 };
@@ -3479,10 +3299,10 @@ var __exports = __registered.factory(__shimRequire);
 var active_top_default = __exports;
 
 // bdsh-legacy-client:grill-me
-var import_react5 = __toESM(require("react"));
+var import_react4 = __toESM(require("react"));
 var import_react_dom3 = __toESM(require("react-dom"));
 var __shimRequire2 = (id2) => {
-  if (id2 === "react") return import_react5.default;
+  if (id2 === "react") return import_react4.default;
   if (id2 === "react-dom") return import_react_dom3.default;
   throw new Error('[bdsh] legacy client "grill-me" requested unsupported external: ' + id2);
 };
@@ -3772,10 +3592,10 @@ var __exports2 = __registered2.factory(__shimRequire2);
 var grill_me_default = __exports2;
 
 // bdsh-legacy-client:office-annotate
-var import_react6 = __toESM(require("react"));
+var import_react5 = __toESM(require("react"));
 var import_react_dom4 = __toESM(require("react-dom"));
 var __shimRequire3 = (id2) => {
-  if (id2 === "react") return import_react6.default;
+  if (id2 === "react") return import_react5.default;
   if (id2 === "react-dom") return import_react_dom4.default;
   throw new Error('[bdsh] legacy client "office-annotate" requested unsupported external: ' + id2);
 };
@@ -3787,10 +3607,10 @@ var __registered3 = {
     const h = React40.createElement;
     const {
       useState: useState32,
-      useEffect: useEffect28,
+      useEffect: useEffect27,
       useRef: useRef17,
       useCallback: useCallback14,
-      useMemo: useMemo28,
+      useMemo: useMemo29,
       Fragment: Fragment27
     } = React40;
     const PLUGIN_ID5 = "dsh-office-annotate";
@@ -4455,7 +4275,7 @@ var __registered3 = {
         right: surfaceBounds.left + (rect.x + rect.w) * surfaceBounds.width,
         bottom: surfaceBounds.top + (rect.y + rect.h) * surfaceBounds.height
       };
-      const textLayer = surfaceEl.querySelector("[data-pdf-text]");
+      const textLayer = surfaceEl.querySelector("[data-pdf-text], .textLayer");
       if (textLayer) {
         const spans = textLayer.querySelectorAll("span");
         const hits = [];
@@ -4607,6 +4427,28 @@ var __registered3 = {
           });
         }
         return surfaces;
+      }
+      const pdfPreviewRoot = content.querySelector("[data-pdf-preview]");
+      if (pdfPreviewRoot) {
+        const pdfJsPages = pdfPreviewRoot.querySelectorAll(".page[data-page-number], [data-page-number]");
+        if (pdfJsPages.length > 0) {
+          const surfaces = [];
+          const seen2 = /* @__PURE__ */ new Set();
+          for (const pageEl of pdfJsPages) {
+            if (pageEl.hidden || pageEl.hasAttribute("data-pdf-page-failed")) continue;
+            const surfaceEl = pageEl.querySelector("[data-document-zoom-surface]") || pageEl;
+            if (!surfaceEl || surfaceEl.hidden || seen2.has(surfaceEl)) continue;
+            seen2.add(surfaceEl);
+            const pageNum = Number(pageEl.getAttribute("data-page-number")) || surfaces.length + 1;
+            surfaces.push({
+              id: `pdf-page-${pageNum}`,
+              kind: "pdf-page",
+              page: pageNum,
+              element: surfaceEl
+            });
+          }
+          if (surfaces.length > 0) return surfaces;
+        }
       }
       const excelEl = content.querySelector("[data-excel-preview]");
       if (excelEl) {
@@ -5649,12 +5491,12 @@ ${composePrompt}` : composePrompt;
     }) {
       const [draft, setDraft] = useState32(annotation.comment || "");
       const inputRef = useRef17(null);
-      const placement = useMemo28(() => computePopoverPlacement(annotation.rect), [annotation.rect]);
+      const placement = useMemo29(() => computePopoverPlacement(annotation.rect), [annotation.rect]);
       const tr = useCallback14((k, v) => translate(lang, k, v), [lang]);
-      useEffect28(() => {
+      useEffect27(() => {
         setDraft(annotation.comment || "");
       }, [annotation.id, annotation.comment]);
-      useEffect28(() => {
+      useEffect27(() => {
         const node = inputRef.current;
         if (!node) return;
         const raf = requestAnimationFrame(() => {
@@ -5963,8 +5805,8 @@ ${composePrompt}` : composePrompt;
       const dragRef = useRef17(null);
       const [customPos, setCustomPos] = useState32(null);
       const tr = useCallback14((k, v) => translate(lang, k, v), [lang]);
-      const shortcutText = useMemo28(() => formatShortcutBadge(), []);
-      useEffect28(() => {
+      const shortcutText = useMemo29(() => formatShortcutBadge(), []);
+      useEffect27(() => {
         if (!selecting) setCustomPos(null);
       }, [selecting]);
       const onGripDown = (e) => {
@@ -6133,14 +5975,14 @@ ${composePrompt}` : composePrompt;
         const [sending, setSending] = useState32(false);
         const [toast, setToast] = useState32(null);
         annotationsRef.current = annotations;
-        useEffect28(() => runtime.subscribeSettings(setSettings), []);
-        useEffect28(() => runtime.subscribeLang(setLang), []);
+        useEffect27(() => runtime.subscribeSettings(setSettings), []);
+        useEffect27(() => runtime.subscribeLang(setLang), []);
         const showToast = useCallback14((text, level = "info") => {
           clearTimeout(toastTimerRef.current);
           setToast({ text, level });
           toastTimerRef.current = setTimeout(() => setToast(null), 2600);
         }, []);
-        useEffect28(() => () => {
+        useEffect27(() => () => {
           clearTimeout(toastTimerRef.current);
           for (const ann of annotationsRef.current) {
             if (ann.crop?.previewUrl) {
@@ -6152,7 +5994,7 @@ ${composePrompt}` : composePrompt;
           }
         }, []);
         const prevPathRef = useRef17(absolutePath);
-        useEffect28(() => {
+        useEffect27(() => {
           if (prevPathRef.current !== absolutePath) {
             prevPathRef.current = absolutePath;
             for (const ann of annotationsRef.current) {
@@ -6168,7 +6010,7 @@ ${composePrompt}` : composePrompt;
             setSelecting(false);
           }
         }, [absolutePath]);
-        useEffect28(() => {
+        useEffect27(() => {
           const btn = btnRef.current;
           if (!btn) return void 0;
           const previewRoot = btn.closest("[data-textpreview-state]");
@@ -6222,7 +6064,7 @@ ${composePrompt}` : composePrompt;
           };
         }, [settings.includeAllPreviews, absolutePath]);
         const annotatable = settings.enabled && domState.previewState === "text" && domState.surfaces.length > 0 && isAnnotatableDocument(domState.previewId, absolutePath, settings.includeAllPreviews);
-        useEffect28(() => {
+        useEffect27(() => {
           const id2 = controllerIdRef.current;
           const entry = {
             id: id2,
@@ -6254,7 +6096,7 @@ ${composePrompt}` : composePrompt;
           };
           return runtime.registerController(entry);
         }, [absolutePath, sessionId, annotatable, domState.previewRoot, selecting]);
-        useEffect28(() => {
+        useEffect27(() => {
           if (!selecting) return void 0;
           const onKeyDown = (e) => {
             if (e.key !== "Escape") return;
@@ -6407,11 +6249,11 @@ ${composePrompt}` : composePrompt;
           const cur = runtime.getSettings();
           runtime.updateSettings({ attachScreenshots: !cur.attachScreenshots });
         }, []);
-        const savedCount = useMemo28(
+        const savedCount = useMemo29(
           () => annotations.filter((a) => a.comment && a.comment.trim()).length,
           [annotations]
         );
-        const shortcutText = useMemo28(() => formatShortcutBadge(), []);
+        const shortcutText = useMemo29(() => formatShortcutBadge(), []);
         const canPortalControls = annotatable && domState.contentEl && (settings.showFloatingPill || selecting || savedCount > 0 || toast);
         return h(
           Fragment27,
@@ -6498,7 +6340,7 @@ ${composePrompt}` : composePrompt;
         const pillRef = useRef17(null);
         const cardRef = useRef17(null);
         const closeTimerRef = useRef17(null);
-        useEffect28(() => runtime.subscribeLang(setLang), []);
+        useEffect27(() => runtime.subscribeLang(setLang), []);
         const isOpen = pinned || hoverOpen;
         const label = items.length === 1 ? translate(lang, "msg.annotationOne") : translate(lang, "msg.annotations", { count: items.length });
         const syncThumbsAndPos = useCallback14(() => {
@@ -6521,10 +6363,10 @@ ${composePrompt}` : composePrompt;
             setThumbs((prev) => prev.length === urls.length && prev.every((u, i) => u === urls[i]) ? prev : urls);
           }
         }, []);
-        useEffect28(() => () => {
+        useEffect27(() => () => {
           clearTimeout(closeTimerRef.current);
         }, []);
-        useEffect28(() => {
+        useEffect27(() => {
           if (!isOpen) return void 0;
           syncThumbsAndPos();
           const onResizeOrScroll = () => syncThumbsAndPos();
@@ -6855,10 +6697,10 @@ var __exports3 = __registered3.factory(__shimRequire3);
 var office_annotate_default = __exports3;
 
 // bdsh-legacy-client:sidebar-chat
-var import_react7 = __toESM(require("react"));
+var import_react6 = __toESM(require("react"));
 var import_react_dom5 = __toESM(require("react-dom"));
 var __shimRequire4 = (id2) => {
-  if (id2 === "react") return import_react7.default;
+  if (id2 === "react") return import_react6.default;
   if (id2 === "react-dom") return import_react_dom5.default;
   throw new Error('[bdsh] legacy client "sidebar-chat" requested unsupported external: ' + id2);
 };
@@ -7327,10 +7169,10 @@ var __exports4 = __registered4.factory(__shimRequire4);
 var sidebar_chat_default = __exports4;
 
 // bdsh-legacy-client:turn-rail
-var import_react8 = __toESM(require("react"));
+var import_react7 = __toESM(require("react"));
 var import_react_dom6 = __toESM(require("react-dom"));
 var __shimRequire5 = (id2) => {
-  if (id2 === "react") return import_react8.default;
+  if (id2 === "react") return import_react7.default;
   if (id2 === "react-dom") return import_react_dom6.default;
   throw new Error('[bdsh] legacy client "turn-rail" requested unsupported external: ' + id2);
 };
@@ -10513,8 +10355,8 @@ var zh_default2 = {
 };
 
 // packages/modules/agent-md/src/client/AgentMdSettingsRow.tsx
-var import_react9 = require("react");
-var import_dsh_client_ui_primitives3 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react8 = require("react");
+var import_dsh_client_ui_primitives2 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/agent-md/src/core/templates.ts
 function getStarterTemplate(scope, locale) {
@@ -10643,7 +10485,7 @@ async function rpc(ctx, endpoint, payload = {}, signal) {
 }
 
 // packages/modules/agent-md/src/client/AgentMdSettingsRow.tsx
-var import_jsx_runtime4 = require("react/jsx-runtime");
+var import_jsx_runtime3 = require("react/jsx-runtime");
 var textEncoder = new TextEncoder();
 function measureUtf8Bytes(text) {
   return textEncoder.encode(text).length;
@@ -10672,30 +10514,30 @@ function activeLocaleCode(ctx) {
   return typeof navigator !== "undefined" ? navigator.language || "en" : "en";
 }
 function AgentMdSettingsRow({ ctx, t }) {
-  const [overview, setOverview] = (0, import_react9.useState)(null);
-  const [overviewError, setOverviewError] = (0, import_react9.useState)("");
-  const [modalOpen, setModalOpen] = (0, import_react9.useState)(false);
-  const [targetMenuOpen, setTargetMenuOpen] = (0, import_react9.useState)(false);
-  const [activeTargetId, setActiveTargetId] = (0, import_react9.useState)(GLOBAL_DSH_TARGET_ID);
-  const [doc, setDoc] = (0, import_react9.useState)(null);
-  const [draft, setDraft] = (0, import_react9.useState)("");
-  const [docLoading, setDocLoading] = (0, import_react9.useState)(false);
-  const [saving, setSaving] = (0, import_react9.useState)(false);
-  const [editorError, setEditorError] = (0, import_react9.useState)("");
-  const [conflictActive, setConflictActive] = (0, import_react9.useState)(false);
-  const [viewMode, setViewMode] = (0, import_react9.useState)("split");
-  const [pendingTargetId, setPendingTargetId] = (0, import_react9.useState)(null);
-  const [confirmDiscardClose, setConfirmDiscardClose] = (0, import_react9.useState)(false);
-  const [confirmDeleteOpen, setConfirmDeleteOpen] = (0, import_react9.useState)(false);
-  const [deleteAcknowledged, setDeleteAcknowledged] = (0, import_react9.useState)(false);
-  const [toast, setToast] = (0, import_react9.useState)(null);
-  const textareaRef = (0, import_react9.useRef)(null);
-  const toastSeq = (0, import_react9.useRef)(0);
-  const pushToast = (0, import_react9.useCallback)((text, tone = "default") => {
+  const [overview, setOverview] = (0, import_react8.useState)(null);
+  const [overviewError, setOverviewError] = (0, import_react8.useState)("");
+  const [modalOpen, setModalOpen] = (0, import_react8.useState)(false);
+  const [targetMenuOpen, setTargetMenuOpen] = (0, import_react8.useState)(false);
+  const [activeTargetId, setActiveTargetId] = (0, import_react8.useState)(GLOBAL_DSH_TARGET_ID);
+  const [doc, setDoc] = (0, import_react8.useState)(null);
+  const [draft, setDraft] = (0, import_react8.useState)("");
+  const [docLoading, setDocLoading] = (0, import_react8.useState)(false);
+  const [saving, setSaving] = (0, import_react8.useState)(false);
+  const [editorError, setEditorError] = (0, import_react8.useState)("");
+  const [conflictActive, setConflictActive] = (0, import_react8.useState)(false);
+  const [viewMode, setViewMode] = (0, import_react8.useState)("split");
+  const [pendingTargetId, setPendingTargetId] = (0, import_react8.useState)(null);
+  const [confirmDiscardClose, setConfirmDiscardClose] = (0, import_react8.useState)(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = (0, import_react8.useState)(false);
+  const [deleteAcknowledged, setDeleteAcknowledged] = (0, import_react8.useState)(false);
+  const [toast, setToast] = (0, import_react8.useState)(null);
+  const textareaRef = (0, import_react8.useRef)(null);
+  const toastSeq = (0, import_react8.useRef)(0);
+  const pushToast = (0, import_react8.useCallback)((text, tone = "default") => {
     toastSeq.current += 1;
     setToast({ seq: toastSeq.current, text, tone });
   }, []);
-  const loadOverview = (0, import_react9.useCallback)(
+  const loadOverview = (0, import_react8.useCallback)(
     async (signal) => {
       try {
         const data = await rpc(ctx, "overview", {}, signal);
@@ -10709,12 +10551,12 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [ctx, t]
   );
-  (0, import_react9.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     const controller = new AbortController();
     void loadOverview(controller.signal);
     return () => controller.abort();
   }, [loadOverview]);
-  const loadDocument = (0, import_react9.useCallback)(
+  const loadDocument = (0, import_react8.useCallback)(
     async (targetId, signal) => {
       setDocLoading(true);
       setEditorError("");
@@ -10734,11 +10576,11 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [ctx, t]
   );
-  const isDirty = (0, import_react9.useMemo)(() => {
+  const isDirty = (0, import_react8.useMemo)(() => {
     if (!doc) return false;
     return draft !== doc.content;
   }, [doc, draft]);
-  const openEditor = (0, import_react9.useCallback)(
+  const openEditor = (0, import_react8.useCallback)(
     (initialTargetId) => {
       const targetId = initialTargetId ?? activeTargetId ?? GLOBAL_DSH_TARGET_ID;
       setModalOpen(true);
@@ -10750,7 +10592,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [activeTargetId, loadDocument, loadOverview]
   );
-  const requestCloseModal = (0, import_react9.useCallback)(() => {
+  const requestCloseModal = (0, import_react8.useCallback)(() => {
     if (saving) return;
     if (isDirty) {
       setConfirmDiscardClose(true);
@@ -10761,7 +10603,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     setPendingTargetId(null);
     setConflictActive(false);
   }, [isDirty, saving]);
-  const requestSwitchTarget = (0, import_react9.useCallback)(
+  const requestSwitchTarget = (0, import_react8.useCallback)(
     (nextTargetId) => {
       setTargetMenuOpen(false);
       if (nextTargetId === activeTargetId) return;
@@ -10773,7 +10615,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [activeTargetId, isDirty, loadDocument]
   );
-  const confirmPendingAction = (0, import_react9.useCallback)(() => {
+  const confirmPendingAction = (0, import_react8.useCallback)(() => {
     if (confirmDiscardClose) {
       setConfirmDiscardClose(false);
       setModalOpen(false);
@@ -10787,7 +10629,7 @@ function AgentMdSettingsRow({ ctx, t }) {
       void loadDocument(next);
     }
   }, [confirmDiscardClose, doc, loadDocument, pendingTargetId]);
-  const handleSave = (0, import_react9.useCallback)(
+  const handleSave = (0, import_react8.useCallback)(
     async (force = false) => {
       if (!doc || saving) return;
       setSaving(true);
@@ -10817,7 +10659,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [ctx, doc, draft, loadOverview, pushToast, saving, t]
   );
-  const handleDelete = (0, import_react9.useCallback)(async () => {
+  const handleDelete = (0, import_react8.useCallback)(async () => {
     if (!doc || saving) return;
     setSaving(true);
     setEditorError("");
@@ -10846,7 +10688,7 @@ function AgentMdSettingsRow({ ctx, t }) {
       setSaving(false);
     }
   }, [ctx, doc, loadDocument, loadOverview, pushToast, saving, t]);
-  const handleInsertTemplate = (0, import_react9.useCallback)(() => {
+  const handleInsertTemplate = (0, import_react8.useCallback)(() => {
     if (!doc) return;
     const template = getStarterTemplate(doc.target.scope, activeLocaleCode(ctx));
     setDraft((current) => current.trim().length === 0 ? template : `${current.trimEnd()}
@@ -10854,10 +10696,10 @@ function AgentMdSettingsRow({ ctx, t }) {
 ${template}`);
     textareaRef.current?.focus();
   }, [ctx, doc]);
-  const handleCopyPath = (0, import_react9.useCallback)(async () => {
+  const handleCopyPath = (0, import_react8.useCallback)(async () => {
     if (!doc) return;
     try {
-      await (0, import_dsh_client_ui_primitives3.writeClipboard)(doc.target.absolutePath);
+      await (0, import_dsh_client_ui_primitives2.writeClipboard)(doc.target.absolutePath);
       pushToast(t("toast.pathCopied"), "default");
     } catch {
       if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
@@ -10866,7 +10708,7 @@ ${template}`);
       }
     }
   }, [doc, pushToast, t]);
-  const handleModalKeyDown = (0, import_react9.useCallback)(
+  const handleModalKeyDown = (0, import_react8.useCallback)(
     (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
@@ -10878,7 +10720,7 @@ ${template}`);
     },
     [doc, handleSave, isDirty]
   );
-  const handleTextareaKeyDown = (0, import_react9.useCallback)((event) => {
+  const handleTextareaKeyDown = (0, import_react8.useCallback)((event) => {
     if (event.key !== "Tab") return;
     event.preventDefault();
     const el = event.currentTarget;
@@ -10890,11 +10732,11 @@ ${template}`);
       el.selectionEnd = start + 2;
     });
   }, []);
-  const activeWorkspace = (0, import_react9.useMemo)(() => {
+  const activeWorkspace = (0, import_react8.useMemo)(() => {
     if (!overview || !doc?.target.workspaceId) return void 0;
     return overview.workspaces.find((ws) => ws.id === doc.target.workspaceId);
   }, [doc?.target.workspaceId, overview]);
-  const menuEntries = (0, import_react9.useMemo)(() => {
+  const menuEntries = (0, import_react8.useMemo)(() => {
     const entries = [];
     const globalTargets = (overview?.targets ?? []).filter(
       (item) => item.scope === "global-dsh" || item.scope === "global-agents"
@@ -10903,13 +10745,13 @@ ${template}`);
     for (const item of globalTargets) {
       entries.push({
         id: item.id,
-        icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconGlobeOutlineRegular, { size: 14 }),
-        label: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dam-menu-option", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dam-menu-option-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-menu-option-title", children: item.id === GLOBAL_DSH_TARGET_ID ? t("targets.primaryGlobal") : t("targets.sharedGlobal") }),
-            item.exists ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "outline", children: formatByteSize(item.bytes) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "quiet", children: t("status.notCreated") })
+        icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconGlobeOutlineRegular, { size: 14 }),
+        label: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dam-menu-option", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dam-menu-option-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-menu-option-title", children: item.id === GLOBAL_DSH_TARGET_ID ? t("targets.primaryGlobal") : t("targets.sharedGlobal") }),
+            item.exists ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "outline", children: formatByteSize(item.bytes) }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "quiet", children: t("status.notCreated") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-menu-option-desc", children: item.displayPath })
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-menu-option-desc", children: item.displayPath })
         ] })
       });
     }
@@ -10922,20 +10764,20 @@ ${template}`);
         const hasAny = ws.existingFiles.length > 0;
         entries.push({
           id: defaultTargetId,
-          icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconFolderOpenOutlineRegular, { size: 14 }),
-          label: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dam-menu-option", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dam-menu-option-head", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-menu-option-title", children: ws.title }),
-              hasAny ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "outline", children: ws.existingFiles.join(" \xB7 ") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "quiet", children: t("status.notCreated") })
+          icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconFolderOpenOutlineRegular, { size: 14 }),
+          label: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dam-menu-option", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dam-menu-option-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-menu-option-title", children: ws.title }),
+              hasAny ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "outline", children: ws.existingFiles.join(" \xB7 ") }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "quiet", children: t("status.notCreated") })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-menu-option-desc", children: ws.path })
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-menu-option-desc", children: ws.path })
           ] })
         });
       }
     }
     return entries;
   }, [overview, t]);
-  const viewOptions = (0, import_react9.useMemo)(
+  const viewOptions = (0, import_react8.useMemo)(
     () => [
       { value: "edit", label: t("editor.mode.edit") },
       { value: "split", label: t("editor.mode.split") },
@@ -10943,42 +10785,42 @@ ${template}`);
     ],
     [t]
   );
-  const liveDraftBytes = (0, import_react9.useMemo)(() => measureUtf8Bytes(draft), [draft]);
-  const liveDraftLines = (0, import_react9.useMemo)(() => measureLines(draft), [draft]);
+  const liveDraftBytes = (0, import_react8.useMemo)(() => measureUtf8Bytes(draft), [draft]);
+  const liveDraftLines = (0, import_react8.useMemo)(() => measureLines(draft), [draft]);
   const chainMaxBytes = doc?.chainMaxBytes ?? overview?.budget.chainMaxBytes ?? DEFAULT_CHAIN_BUDGET_BYTES;
   const maxSourceBytes = doc?.maxSourceBytes ?? overview?.budget.maxSourceBytes ?? DEFAULT_MAX_SOURCE_BYTES;
   const liveBudgetPercent = Math.round(liveDraftBytes / Math.max(1, chainMaxBytes) * 100);
   const budgetTone = liveDraftBytes > chainMaxBytes || liveDraftBytes > maxSourceBytes ? "danger" : liveBudgetPercent >= 80 ? "warning" : "outline";
-  const currentSelectorLabel = (0, import_react9.useMemo)(() => {
+  const currentSelectorLabel = (0, import_react8.useMemo)(() => {
     if (!doc) return t("targets.primaryGlobal");
     if (doc.target.id === GLOBAL_DSH_TARGET_ID) return `${t("targets.primaryGlobal")} \xB7 ${doc.target.displayPath}`;
     if (doc.target.id === GLOBAL_AGENTS_TARGET_ID) return `${t("targets.sharedGlobal")} \xB7 ${doc.target.displayPath}`;
     return `${doc.target.workspaceTitle ?? doc.target.workspaceId} \xB7 ${doc.target.fileName}`;
   }, [doc, t]);
   const workspaceCount = overview?.existingWorkspaceCount ?? 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-agent-md-row", "data-testid": "dsh-agent-md-general-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-row-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-row-title-line", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-row-title", children: t("row.title") }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-row-desc", children: t("row.description") }),
-        workspaceCount > 0 || overviewError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-row-meta", children: [
-          workspaceCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "quiet", children: t("row.workspaceCount", { count: workspaceCount }) }) : null,
-          overviewError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "danger", children: overviewError }) : null
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-agent-md-row", "data-testid": "dsh-agent-md-general-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-row-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-row-title-line", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-row-title", children: t("row.title") }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dam-row-desc", children: t("row.description") }),
+        workspaceCount > 0 || overviewError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-row-meta", children: [
+          workspaceCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "quiet", children: t("row.workspaceCount", { count: workspaceCount }) }) : null,
+          overviewError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "danger", children: overviewError }) : null
         ] }) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-row-actions", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-        import_dsh_client_ui_primitives3.Button,
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-row-actions", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        import_dsh_client_ui_primitives2.Button,
         {
           variant: "outline",
           size: "md",
-          icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconEditOutlineRegular, { size: 16 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconEditOutlineRegular, { size: 16 }),
           onClick: () => openEditor(GLOBAL_DSH_TARGET_ID),
           children: t("row.editButton")
         }
       ) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-      import_dsh_client_ui_primitives3.Modal,
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+      import_dsh_client_ui_primitives2.Modal,
       {
         open: modalOpen,
         onClose: requestCloseModal,
@@ -10987,26 +10829,26 @@ ${template}`);
         className: "dam-modal",
         contentClassName: "dam-modal-content",
         onKeyDownCapture: handleModalKeyDown,
-        footer: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-footer", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-footer-meta", children: [
-            isDirty ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "warning", children: t("status.unsaved") }) : doc?.target.exists ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_dsh_client_ui_primitives3.Tag, { tone: "success", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconCheckOutlineRegular, { size: 12, "aria-hidden": "true" }),
+        footer: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-footer", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-footer-meta", children: [
+            isDirty ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "warning", children: t("status.unsaved") }) : doc?.target.exists ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_dsh_client_ui_primitives2.Tag, { tone: "success", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconCheckOutlineRegular, { size: 12, "aria-hidden": "true" }),
               " ",
               t("status.synced")
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "quiet", children: t("status.newFile") }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("editor.stats", {
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "quiet", children: t("status.newFile") }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t("editor.stats", {
               bytes: formatByteSize(liveDraftBytes),
               lines: liveDraftLines
             }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_dsh_client_ui_primitives3.Tag, { tone: budgetTone, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_dsh_client_ui_primitives2.Tag, { tone: budgetTone, children: [
               formatByteSize(liveDraftBytes),
               " / ",
               formatByteSize(chainMaxBytes)
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-footer-actions", children: [
-            isDirty ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-              import_dsh_client_ui_primitives3.Button,
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-footer-actions", children: [
+            isDirty ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              import_dsh_client_ui_primitives2.Button,
               {
                 variant: "ghost",
                 size: "sm",
@@ -11019,13 +10861,13 @@ ${template}`);
                 children: t("actions.discard")
               }
             ) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "outline", size: "md", disabled: saving, onClick: requestCloseModal, children: t("actions.close") }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-              import_dsh_client_ui_primitives3.Button,
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Button, { variant: "outline", size: "md", disabled: saving, onClick: requestCloseModal, children: t("actions.close") }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              import_dsh_client_ui_primitives2.Button,
               {
                 variant: "primary",
                 size: "md",
-                icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconSaveOutlineRegular, { size: 16 }),
+                icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconSaveOutlineRegular, { size: 16 }),
                 disabled: saving || docLoading || !doc || !isDirty && doc.target.exists,
                 onClick: () => void handleSave(false),
                 children: saving ? t("actions.saving") : doc?.target.exists ? t("actions.save") : t("actions.createAndSave")
@@ -11034,10 +10876,10 @@ ${template}`);
           ] })
         ] }),
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-agent-md-toolbar", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-toolbar-left", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                import_dsh_client_ui_primitives3.Menu,
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-agent-md-toolbar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-toolbar-left", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                import_dsh_client_ui_primitives2.Menu,
                 {
                   open: targetMenuOpen,
                   onClose: () => setTargetMenuOpen(false),
@@ -11047,7 +10889,7 @@ ${template}`);
                   listClassName: "dam-target-menu",
                   items: menuEntries,
                   onSelect: (id2) => requestSwitchTarget(id2),
-                  anchor: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                  anchor: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
                     "button",
                     {
                       type: "button",
@@ -11058,16 +10900,16 @@ ${template}`);
                       disabled: docLoading || saving,
                       onClick: () => setTargetMenuOpen((open) => !open),
                       children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-selector-icon", "aria-hidden": "true", children: doc?.target.scope === "workspace" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconFolderOpenOutlineRegular, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconGlobeOutlineRegular, { size: 14 }) }),
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-selector-label", children: currentSelectorLabel }),
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-selector-icon", "aria-hidden": "true", children: doc?.target.scope === "workspace" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconFolderOpenOutlineRegular, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconGlobeOutlineRegular, { size: 14 }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-selector-label", children: currentSelectorLabel }),
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
                       ]
                     }
                   )
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                import_dsh_client_ui_primitives3.SegmentedControl,
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                import_dsh_client_ui_primitives2.SegmentedControl,
                 {
                   id: "dam-view-mode",
                   className: "dam-view-control",
@@ -11078,50 +10920,50 @@ ${template}`);
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-toolbar-right", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                import_dsh_client_ui_primitives3.Button,
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-toolbar-right", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                import_dsh_client_ui_primitives2.Button,
                 {
                   variant: "ghost",
                   size: "sm",
                   "aria-label": t("actions.insertTemplate"),
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconSparkleRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconSparkleRegular, { size: 14 }),
                   disabled: docLoading || saving || !doc,
                   onClick: handleInsertTemplate,
                   children: t("actions.template")
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                import_dsh_client_ui_primitives3.Button,
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                import_dsh_client_ui_primitives2.Button,
                 {
                   variant: "ghost",
                   size: "sm",
                   "aria-label": t("actions.copyPath"),
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconCopyOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconCopyOutlineRegular, { size: 14 }),
                   disabled: !doc,
                   onClick: () => void handleCopyPath()
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                import_dsh_client_ui_primitives3.Button,
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                import_dsh_client_ui_primitives2.Button,
                 {
                   variant: "ghost",
                   size: "sm",
                   "aria-label": t("actions.reload"),
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconRefreshOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconRefreshOutlineRegular, { size: 14 }),
                   disabled: docLoading || saving || !doc,
                   onClick: () => {
                     if (doc) void loadDocument(doc.target.id);
                   }
                 }
               ),
-              doc?.target.exists ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                import_dsh_client_ui_primitives3.Button,
+              doc?.target.exists ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                import_dsh_client_ui_primitives2.Button,
                 {
                   variant: "ghost",
                   size: "sm",
                   "aria-label": t("actions.delete"),
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconTrashOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconTrashOutlineRegular, { size: 14 }),
                   disabled: docLoading || saving,
                   onClick: () => {
                     setDeleteAcknowledged(false);
@@ -11131,47 +10973,47 @@ ${template}`);
               ) : null
             ] })
           ] }),
-          activeWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-candidate-bar", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-pill-row", role: "group", "aria-label": t("targets.candidateLabel"), children: ALL_WORKSPACE_CANDIDATES.map((candidate) => {
+          activeWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-candidate-bar", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-pill-row", role: "group", "aria-label": t("targets.candidateLabel"), children: ALL_WORKSPACE_CANDIDATES.map((candidate) => {
             const candidateId = makeWorkspaceTargetId(activeWorkspace.id, candidate);
             const exists = activeWorkspace.existingFiles.includes(candidate);
             const active = activeTargetId === candidateId;
-            return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-              import_dsh_client_ui_primitives3.Pill,
+            return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+              import_dsh_client_ui_primitives2.Pill,
               {
                 active,
                 "aria-pressed": active,
                 onClick: () => requestSwitchTarget(candidateId),
                 children: [
-                  exists ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dam-pill-dot", "aria-hidden": "true" }) : null,
+                  exists ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dam-pill-dot", "aria-hidden": "true" }) : null,
                   candidate
                 ]
               },
               candidate
             );
           }) }) }) : null,
-          doc ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-meta-strip", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-path-group", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.PathLabel, { path: doc.target.absolutePath, className: "dam-path-label", title: doc.target.absolutePath }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-tag-group", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "quiet", children: doc.target.scope === "global-dsh" ? t("targets.primaryGlobal") : doc.target.scope === "global-agents" ? t("targets.sharedGlobal") : doc.target.tier === "local" ? t("targets.localOverlay") : t("targets.projectBase") }),
-              doc.target.dedupedByDisplayPath ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "warning", children: t("status.deduped", { winner: doc.target.dedupedByDisplayPath }) }) : null
+          doc ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-meta-strip", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-path-group", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.PathLabel, { path: doc.target.absolutePath, className: "dam-path-label", title: doc.target.absolutePath }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dam-tag-group", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "quiet", children: doc.target.scope === "global-dsh" ? t("targets.primaryGlobal") : doc.target.scope === "global-agents" ? t("targets.sharedGlobal") : doc.target.tier === "local" ? t("targets.localOverlay") : t("targets.projectBase") }),
+              doc.target.dedupedByDisplayPath ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Tag, { tone: "warning", children: t("status.deduped", { winner: doc.target.dedupedByDisplayPath }) }) : null
             ] })
           ] }) : null,
-          editorError ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dam-banner ${conflictActive ? "is-warning" : "is-error"}`, role: "alert", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dam-banner-main", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: editorError })
+          editorError ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `dam-banner ${conflictActive ? "is-warning" : "is-error"}`, role: "alert", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dam-banner-main", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: editorError })
             ] }),
-            conflictActive && doc ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dam-banner-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "outline", size: "sm", disabled: saving, onClick: () => void loadDocument(doc.target.id), children: t("actions.reloadDisk") }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "primary", size: "sm", disabled: saving, onClick: () => void handleSave(true), children: t("actions.forceSave") })
+            conflictActive && doc ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dam-banner-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Button, { variant: "outline", size: "sm", disabled: saving, onClick: () => void loadDocument(doc.target.id), children: t("actions.reloadDisk") }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Button, { variant: "primary", size: "sm", disabled: saving, onClick: () => void handleSave(true), children: t("actions.forceSave") })
             ] }) : null
           ] }) : null,
-          liveDraftBytes > chainMaxBytes ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-banner is-warning", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dam-banner-main", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("warnings.overBudget", { limit: formatByteSize(chainMaxBytes) }) })
+          liveDraftBytes > chainMaxBytes ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-banner is-warning", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dam-banner-main", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t("warnings.overBudget", { limit: formatByteSize(chainMaxBytes) }) })
           ] }) }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dam-workspace ${viewMode === "split" ? "is-split" : ""}`, children: [
-            viewMode !== "preview" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-editor-pane", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `dam-workspace ${viewMode === "split" ? "is-split" : ""}`, children: [
+            viewMode !== "preview" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-editor-pane", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
               "textarea",
               {
                 ref: textareaRef,
@@ -11185,13 +11027,13 @@ ${template}`);
                 onKeyDown: handleTextareaKeyDown
               }
             ) }) : null,
-            viewMode !== "edit" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-preview-pane", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-preview-scroll", children: draft.trim().length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.MarkdownText, { text: draft, variant: "body" }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-preview-empty", children: t("editor.emptyPreview") }) }) }) : null
+            viewMode !== "edit" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-preview-pane", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-preview-scroll", children: draft.trim().length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.MarkdownText, { text: draft, variant: "body" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dam-preview-empty", children: t("editor.emptyPreview") }) }) }) : null
           ] })
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-      import_dsh_client_ui_primitives3.Modal,
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      import_dsh_client_ui_primitives2.Modal,
       {
         open: confirmDiscardClose || pendingTargetId !== null,
         onClose: () => {
@@ -11202,9 +11044,9 @@ ${template}`);
         description: t("confirm.unsavedDesc"),
         closeLabel: t("actions.cancel"),
         tone: "warning",
-        footer: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-            import_dsh_client_ui_primitives3.Button,
+        footer: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            import_dsh_client_ui_primitives2.Button,
             {
               variant: "outline",
               onClick: () => {
@@ -11214,12 +11056,12 @@ ${template}`);
               children: t("actions.cancel")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "primary", onClick: confirmPendingAction, children: t("confirm.discardConfirm") })
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives2.Button, { variant: "primary", onClick: confirmPendingAction, children: t("confirm.discardConfirm") })
         ] })
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-      import_dsh_client_ui_primitives3.RiskConfirmation,
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      import_dsh_client_ui_primitives2.RiskConfirmation,
       {
         open: confirmDeleteOpen,
         title: t("confirm.deleteTitle"),
@@ -11238,8 +11080,8 @@ ${template}`);
         onConfirm: () => void handleDelete()
       }
     ),
-    toast ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-      import_dsh_client_ui_primitives3.Toast,
+    toast ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      import_dsh_client_ui_primitives2.Toast,
       {
         text: toast.text,
         tone: toast.tone,
@@ -11712,7 +11554,7 @@ __export(client_exports2, {
   apply: () => apply2,
   inject: () => inject2
 });
-var import_dsh_client_ui_primitives5 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives4 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/archive-manager/locale/de.json
 var de_default3 = {
@@ -12115,8 +11957,8 @@ var zh_default3 = {
 };
 
 // packages/modules/archive-manager/src/client/settings.tsx
-var import_react10 = require("react");
-var import_dsh_client_ui_primitives4 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react9 = require("react");
+var import_dsh_client_ui_primitives3 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/archive-manager/src/client/archives.ts
 function groupArchives(workspaces, archivedIds, summaries, order2) {
@@ -12250,13 +12092,13 @@ async function deleteArchivedSessionsRpc(ctx, ids, signal) {
 }
 
 // packages/modules/archive-manager/src/client/settings.tsx
-var import_jsx_runtime5 = require("react/jsx-runtime");
+var import_jsx_runtime4 = require("react/jsx-runtime");
 var restoreEndpoint = "workspace/unarchiveSession";
 var MAX_DELETE_PREVIEW = 5;
 function useSource(source) {
-  const subscribe = (0, import_react10.useCallback)((listener) => source.subscribe(listener), [source]);
-  const snapshot2 = (0, import_react10.useCallback)(() => source.getSnapshot(), [source]);
-  return (0, import_react10.useSyncExternalStore)(subscribe, snapshot2);
+  const subscribe = (0, import_react9.useCallback)((listener) => source.subscribe(listener), [source]);
+  const snapshot2 = (0, import_react9.useCallback)(() => source.getSnapshot(), [source]);
+  return (0, import_react9.useSyncExternalStore)(subscribe, snapshot2);
 }
 function ProjectGroup({
   group,
@@ -12273,26 +12115,26 @@ function ProjectGroup({
   restore,
   requestDelete
 }) {
-  const titleId = (0, import_react10.useId)();
+  const titleId = (0, import_react9.useId)();
   const { project, rows } = group;
-  const sources = (0, import_react10.useMemo)(
+  const sources = (0, import_react9.useMemo)(
     () => rows.map((row) => ctx.remoteAccess.source("session", row.id, restoreEndpoint)),
     [ctx, rows]
   );
-  const subscribe = (0, import_react10.useCallback)((listener) => {
+  const subscribe = (0, import_react9.useCallback)((listener) => {
     const dispose = sources.map((source) => source.subscribe(listener));
     return () => dispose.forEach((unsubscribe) => unsubscribe());
   }, [sources]);
-  const snapshot2 = (0, import_react10.useCallback)(() => sources.map((source) => source.getSnapshot() ? "1" : "0").join(""), [sources]);
-  const access = (0, import_react10.useSyncExternalStore)(subscribe, snapshot2);
+  const snapshot2 = (0, import_react9.useCallback)(() => sources.map((source) => source.getSnapshot() ? "1" : "0").join(""), [sources]);
+  const access = (0, import_react9.useSyncExternalStore)(subscribe, snapshot2);
   const restorable = rows.filter((_, index) => access[index] === "1");
-  const rowIds = (0, import_react10.useMemo)(() => rows.map((row) => row.id), [rows]);
+  const rowIds = (0, import_react9.useMemo)(() => rows.map((row) => row.id), [rows]);
   const selectedInGroup = rows.reduce((count, row) => count + (selectedIds.has(row.id) ? 1 : 0), 0);
   const allGroupSelected = rows.length > 0 && selectedInGroup === rows.length;
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "dam-project", "aria-labelledby": titleId, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: "dam-project-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-        import_dsh_client_ui_primitives4.Checkbox,
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "dam-project", "aria-labelledby": titleId, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("header", { className: "dam-project-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        import_dsh_client_ui_primitives3.Checkbox,
         {
           checked: allGroupSelected,
           disabled: busy,
@@ -12300,7 +12142,7 @@ function ProjectGroup({
           onChange: (checked) => onToggleSelection(rowIds, checked)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "button",
         {
           type: "button",
@@ -12308,33 +12150,33 @@ function ProjectGroup({
           "aria-expanded": !collapsed,
           onClick: onToggleCollapse,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-              import_dsh_client_ui_primitives4.IconChevronDownOutlineRegular,
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              import_dsh_client_ui_primitives3.IconChevronDownOutlineRegular,
               {
                 size: 15,
                 className: collapsed ? "dam-chevron dam-chevron-collapsed" : "dam-chevron",
                 "aria-hidden": true
               }
             ),
-            collapsed ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.IconFolderCloseRegular, { size: 17, "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.IconFolderOpenOutlineRegular, { size: 17, "aria-hidden": true }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-heading", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-project-title-row", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { id: titleId, children: project?.title ?? t("ungrouped") }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.Tag, { tone: "quiet", children: rows.length }),
-                selectedInGroup > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.Tag, { tone: "info", children: t("selectedCount", { count: selectedInGroup }) })
+            collapsed ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconFolderCloseRegular, { size: 17, "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconFolderOpenOutlineRegular, { size: 17, "aria-hidden": true }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-heading", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-project-title-row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { id: titleId, children: project?.title ?? t("ungrouped") }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "quiet", children: rows.length }),
+                selectedInGroup > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Tag, { tone: "info", children: t("selectedCount", { count: selectedInGroup }) })
               ] }),
-              project && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dam-muted dam-ellipsize", title: project.path, children: project.path })
+              project && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-muted dam-ellipsize", title: project.path, children: project.path })
             ] })
           ]
         }
       ),
-      restorable.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.Button, { variant: "ghost", size: "sm", disabled: busy, onClick: () => restore(restorable.map((row) => row.id)), children: t(filtered ? "restoreShown" : "restoreGroup") })
+      restorable.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "ghost", size: "sm", disabled: busy, onClick: () => restore(restorable.map((row) => row.id)), children: t(filtered ? "restoreShown" : "restoreGroup") })
     ] }),
-    !collapsed && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "dam-list", children: rows.map((row, index) => {
+    !collapsed && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "dam-list", children: rows.map((row, index) => {
       const isSelected = selectedIds.has(row.id);
-      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: isSelected ? "dam-row dam-row-selected" : "dam-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-          import_dsh_client_ui_primitives4.Checkbox,
+      return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { className: isSelected ? "dam-row dam-row-selected" : "dam-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          import_dsh_client_ui_primitives3.Checkbox,
           {
             checked: isSelected,
             disabled: busy,
@@ -12342,13 +12184,13 @@ function ProjectGroup({
             onChange: (checked) => onToggleSelection([row.id], checked)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dam-ellipsize", title: row.title, children: row.title }),
-          row.updatedAt && Number.isFinite(row.updatedAt) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("time", { className: "dam-muted", dateTime: new Date(row.updatedAt).toISOString(), children: t("updated", { date: dateFormat.format(row.updatedAt) }) }) : row.cwd && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dam-muted dam-ellipsize", title: row.cwd, children: row.cwd })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-heading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-ellipsize", title: row.title, children: row.title }),
+          row.updatedAt && Number.isFinite(row.updatedAt) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("time", { className: "dam-muted", dateTime: new Date(row.updatedAt).toISOString(), children: t("updated", { date: dateFormat.format(row.updatedAt) }) }) : row.cwd && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dam-muted dam-ellipsize", title: row.cwd, children: row.cwd })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-row-actions", children: [
-          access[index] === "1" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            import_dsh_client_ui_primitives4.Button,
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-row-actions", children: [
+          access[index] === "1" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            import_dsh_client_ui_primitives3.Button,
             {
               variant: "outline",
               size: "sm",
@@ -12358,8 +12200,8 @@ function ProjectGroup({
               children: t("restore")
             }
           ),
-          deleteEnabled && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            import_dsh_client_ui_primitives4.Button,
+          deleteEnabled && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            import_dsh_client_ui_primitives3.Button,
             {
               variant: "ghost",
               size: "sm",
@@ -12368,7 +12210,7 @@ function ProjectGroup({
               title: t("delete"),
               "aria-label": t("deleteSession", { title: row.title }),
               onClick: () => requestDelete([row]),
-              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.IconTrashOutlineRegular, { size: 15, "aria-hidden": true })
+              children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconTrashOutlineRegular, { size: 15, "aria-hidden": true })
             }
           )
         ] })
@@ -12380,44 +12222,44 @@ function ArchiveSettings({ ctx, t }) {
   const workspace = useSource(ctx.workspaces.list);
   const sessions = useSource(ctx.sessions.list);
   const { active } = useSource(ctx.locale);
-  const dateFormat = (0, import_react10.useMemo)(() => new Intl.DateTimeFormat(active, { dateStyle: "medium", timeStyle: "short" }), [active]);
-  const [query, setQuery] = (0, import_react10.useState)("");
-  const [order2, setOrder] = (0, import_react10.useState)("newest");
-  const [busyMode, setBusyMode] = (0, import_react10.useState)(null);
-  const [feedback, setFeedback] = (0, import_react10.useState)();
-  const [collapsedGroups, setCollapsedGroups] = (0, import_react10.useState)(null);
-  const [selectedIds, setSelectedIds] = (0, import_react10.useState)(() => /* @__PURE__ */ new Set());
-  const [pendingDelete, setPendingDelete] = (0, import_react10.useState)([]);
-  const mutating = (0, import_react10.useRef)(false);
-  const sortId = (0, import_react10.useId)();
+  const dateFormat = (0, import_react9.useMemo)(() => new Intl.DateTimeFormat(active, { dateStyle: "medium", timeStyle: "short" }), [active]);
+  const [query, setQuery] = (0, import_react9.useState)("");
+  const [order2, setOrder] = (0, import_react9.useState)("newest");
+  const [busyMode, setBusyMode] = (0, import_react9.useState)(null);
+  const [feedback, setFeedback] = (0, import_react9.useState)();
+  const [collapsedGroups, setCollapsedGroups] = (0, import_react9.useState)(null);
+  const [selectedIds, setSelectedIds] = (0, import_react9.useState)(() => /* @__PURE__ */ new Set());
+  const [pendingDelete, setPendingDelete] = (0, import_react9.useState)([]);
+  const mutating = (0, import_react9.useRef)(false);
+  const sortId = (0, import_react9.useId)();
   const busy = busyMode !== null;
-  const deleteEnabled = (0, import_react10.useMemo)(() => canDeleteArchived(ctx), [ctx]);
+  const deleteEnabled = (0, import_react9.useMemo)(() => canDeleteArchived(ctx), [ctx]);
   const { items, archivedSessionIds } = workspace;
-  const groups = (0, import_react10.useMemo)(
+  const groups = (0, import_react9.useMemo)(
     () => groupArchives(items, archivedSessionIds, sessions.byId, order2),
     [items, archivedSessionIds, sessions.byId, order2]
   );
   const filtered = query.trim().length > 0;
   const ungrouped = t("ungrouped");
-  const visible = (0, import_react10.useMemo)(
+  const visible = (0, import_react9.useMemo)(
     () => filtered ? filterArchives(groups, query, ungrouped) : groups,
     [filtered, groups, query, ungrouped]
   );
-  const visibleRows = (0, import_react10.useMemo)(() => visible.flatMap((group) => group.rows), [visible]);
-  const visibleRowIds = (0, import_react10.useMemo)(() => visibleRows.map((row) => row.id), [visibleRows]);
-  const selectedVisibleRows = (0, import_react10.useMemo)(
+  const visibleRows = (0, import_react9.useMemo)(() => visible.flatMap((group) => group.rows), [visible]);
+  const visibleRowIds = (0, import_react9.useMemo)(() => visibleRows.map((row) => row.id), [visibleRows]);
+  const selectedVisibleRows = (0, import_react9.useMemo)(
     () => visibleRows.filter((row) => selectedIds.has(row.id)),
     [visibleRows, selectedIds]
   );
-  const selectedVisibleIds = (0, import_react10.useMemo)(
+  const selectedVisibleIds = (0, import_react9.useMemo)(
     () => selectedVisibleRows.map((row) => row.id),
     [selectedVisibleRows]
   );
   const allVisibleSelected = visibleRows.length > 0 && selectedVisibleRows.length === visibleRows.length;
-  const visibleGroupKeys = (0, import_react10.useMemo)(() => visible.map(archiveGroupKey), [visible]);
+  const visibleGroupKeys = (0, import_react9.useMemo)(() => visible.map(archiveGroupKey), [visible]);
   const effectiveCollapsedGroups = collapsedGroups ?? new Set(visibleGroupKeys);
   const allVisibleCollapsed = visibleGroupKeys.length > 0 && visibleGroupKeys.every((key) => effectiveCollapsedGroups.has(key));
-  const toggleGroupCollapse = (0, import_react10.useCallback)((key) => {
+  const toggleGroupCollapse = (0, import_react9.useCallback)((key) => {
     setCollapsedGroups((prev) => {
       const next = new Set(prev ?? visibleGroupKeys);
       if (next.has(key)) next.delete(key);
@@ -12425,7 +12267,7 @@ function ArchiveSettings({ ctx, t }) {
       return next;
     });
   }, [visibleGroupKeys]);
-  const toggleAllGroupsCollapse = (0, import_react10.useCallback)(() => {
+  const toggleAllGroupsCollapse = (0, import_react9.useCallback)(() => {
     setCollapsedGroups((prev) => {
       const next = new Set(prev ?? visibleGroupKeys);
       if (allVisibleCollapsed) {
@@ -12436,10 +12278,10 @@ function ArchiveSettings({ ctx, t }) {
       return next;
     });
   }, [allVisibleCollapsed, visibleGroupKeys]);
-  const handleToggleSelection = (0, import_react10.useCallback)((ids, selected) => {
+  const handleToggleSelection = (0, import_react9.useCallback)((ids, selected) => {
     setSelectedIds((prev) => updateSelection(prev, ids, selected));
   }, []);
-  const clearSelection = (0, import_react10.useCallback)(() => {
+  const clearSelection = (0, import_react9.useCallback)(() => {
     setSelectedIds(/* @__PURE__ */ new Set());
   }, []);
   async function restore(ids) {
@@ -12495,25 +12337,25 @@ function ArchiveSettings({ ctx, t }) {
   }
   const previewRows = pendingDelete.slice(0, MAX_DELETE_PREVIEW);
   const extraDeleteCount = Math.max(0, pendingDelete.length - previewRows.length);
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam", children: [
-    workspace.state === "error" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-error", role: "alert", children: t("loadError") }),
-    workspace.phase === "pending" && workspace.state !== "error" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-empty", role: "status", children: t("loading") }),
-    workspace.phase === "ready" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-toolbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-          import_dsh_client_ui_primitives4.Input,
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam", children: [
+    workspace.state === "error" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-error", role: "alert", children: t("loadError") }),
+    workspace.phase === "pending" && workspace.state !== "error" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-empty", role: "status", children: t("loading") }),
+    workspace.phase === "ready" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-toolbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          import_dsh_client_ui_primitives3.Input,
           {
             type: "search",
             className: "dam-search",
             "aria-label": t("search"),
             placeholder: t("searchPlaceholder"),
-            icon: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.IconSearchOutlineRegular, { size: 17, "aria-hidden": true }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.IconSearchOutlineRegular, { size: 17, "aria-hidden": true }),
             value: query,
             onChange: (event) => setQuery(event.currentTarget.value)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-          import_dsh_client_ui_primitives4.SegmentedControl,
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          import_dsh_client_ui_primitives3.SegmentedControl,
           {
             id: sortId,
             label: t("sort"),
@@ -12522,11 +12364,11 @@ function ArchiveSettings({ ctx, t }) {
             options: [{ value: "newest", label: t("newest") }, { value: "oldest", label: t("oldest") }]
           }
         ),
-        visible.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.Button, { variant: "ghost", size: "sm", onClick: toggleAllGroupsCollapse, children: t(allVisibleCollapsed ? "expandAll" : "collapseAll") })
+        visible.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "ghost", size: "sm", onClick: toggleAllGroupsCollapse, children: t(allVisibleCollapsed ? "expandAll" : "collapseAll") })
       ] }),
-      visibleRows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-selection-bar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-          import_dsh_client_ui_primitives4.Checkbox,
+      visibleRows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-selection-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          import_dsh_client_ui_primitives3.Checkbox,
           {
             checked: allVisibleSelected,
             disabled: busy,
@@ -12534,9 +12376,9 @@ function ArchiveSettings({ ctx, t }) {
             onChange: (checked) => handleToggleSelection(visibleRowIds, checked)
           }
         ),
-        selectedVisibleRows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-selection-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            import_dsh_client_ui_primitives4.Button,
+        selectedVisibleRows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-selection-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            import_dsh_client_ui_primitives3.Button,
             {
               variant: "outline",
               size: "sm",
@@ -12545,8 +12387,8 @@ function ArchiveSettings({ ctx, t }) {
               children: t("restoreSelected", { count: selectedVisibleRows.length })
             }
           ),
-          deleteEnabled && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            import_dsh_client_ui_primitives4.Button,
+          deleteEnabled && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            import_dsh_client_ui_primitives3.Button,
             {
               variant: "danger",
               size: "sm",
@@ -12555,21 +12397,21 @@ function ArchiveSettings({ ctx, t }) {
               children: t("deleteSelected", { count: selectedVisibleRows.length })
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.Button, { variant: "ghost", size: "sm", disabled: busy, onClick: clearSelection, children: t("clearSelection") })
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "ghost", size: "sm", disabled: busy, onClick: clearSelection, children: t("clearSelection") })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { "aria-live": "polite", "aria-atomic": "true", children: [
-        busyMode === "restore" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-feedback", children: t("restoring") }),
-        busyMode === "delete" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-feedback", children: t("deleting") }),
-        feedback?.kind === "restore" && feedback.restored > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-feedback", children: t("restored", { count: feedback.restored }) }),
-        feedback?.kind === "restore" && feedback.failed > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-error", children: t("restoreFailed", { count: feedback.failed }) }),
-        feedback?.kind === "delete" && feedback.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-feedback", children: t("deleted", { count: feedback.deleted }) }),
-        feedback?.kind === "delete" && feedback.failed > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-error", children: t("deleteFailed", { count: feedback.failed }) })
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { "aria-live": "polite", "aria-atomic": "true", children: [
+        busyMode === "restore" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-feedback", children: t("restoring") }),
+        busyMode === "delete" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-feedback", children: t("deleting") }),
+        feedback?.kind === "restore" && feedback.restored > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-feedback", children: t("restored", { count: feedback.restored }) }),
+        feedback?.kind === "restore" && feedback.failed > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-error", children: t("restoreFailed", { count: feedback.failed }) }),
+        feedback?.kind === "delete" && feedback.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-feedback", children: t("deleted", { count: feedback.deleted }) }),
+        feedback?.kind === "delete" && feedback.failed > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-error", children: t("deleteFailed", { count: feedback.failed }) })
       ] }),
-      visible.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-empty", role: "status", children: t(groups.length > 0 ? "noResults" : "empty") }),
+      visible.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-empty", role: "status", children: t(groups.length > 0 ? "noResults" : "empty") }),
       visible.map((group) => {
         const key = archiveGroupKey(group);
-        return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
           ProjectGroup,
           {
             group,
@@ -12589,8 +12431,8 @@ function ArchiveSettings({ ctx, t }) {
           key
         );
       }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
-        import_dsh_client_ui_primitives4.Modal,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+        import_dsh_client_ui_primitives3.Modal,
         {
           open: pendingDelete.length > 0,
           onClose: () => {
@@ -12600,13 +12442,13 @@ function ArchiveSettings({ ctx, t }) {
           title: pendingDelete.length === 1 ? t("deleteConfirmTitleSingle") : t("deleteConfirmTitleBatch", { count: pendingDelete.length }),
           description: t("deleteConfirmWarning"),
           closeLabel: t("cancel"),
-          footer: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dam-modal-footer", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.Button, { variant: "outline", size: "sm", disabled: busy, onClick: () => setPendingDelete([]), children: t("cancel") }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.Button, { variant: "danger", size: "sm", disabled: busy, onClick: () => void confirmPermanentDelete(), children: busyMode === "delete" ? t("deleting") : t("confirmDelete") })
+          footer: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dam-modal-footer", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "outline", size: "sm", disabled: busy, onClick: () => setPendingDelete([]), children: t("cancel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_dsh_client_ui_primitives3.Button, { variant: "danger", size: "sm", disabled: busy, onClick: () => void confirmPermanentDelete(), children: busyMode === "delete" ? t("deleting") : t("confirmDelete") })
           ] }),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "dam-delete-preview", children: previewRows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { title: row.title, children: row.title }, row.id)) }),
-            extraDeleteCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dam-delete-more", children: t("deleteConfirmMore", { count: extraDeleteCount }) })
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "dam-delete-preview", children: previewRows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("li", { title: row.title, children: row.title }, row.id)) }),
+            extraDeleteCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dam-delete-more", children: t("deleteConfirmMore", { count: extraDeleteCount }) })
           ]
         }
       )
@@ -12729,7 +12571,7 @@ var settingsCss = `
 `;
 
 // packages/modules/archive-manager/src/client/index.tsx
-var import_jsx_runtime6 = require("react/jsx-runtime");
+var import_jsx_runtime5 = require("react/jsx-runtime");
 var id = "dsh-archive-manager";
 var inject2 = ["connection", "locale", "slots", "sessions", "workspaces", "remoteAccess"];
 function flattenDictionary3(value, prefix = "") {
@@ -12771,7 +12613,7 @@ function apply2(ctx) {
     name: "settings.section.icon",
     id,
     locale: id
-  }, ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_dsh_client_ui_primitives5.IconArchiveOutlineRegular, { size, "aria-hidden": true }))));
+  }, ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_dsh_client_ui_primitives4.IconArchiveOutlineRegular, { size, "aria-hidden": true }))));
 }
 
 // packages/modules/clean/src/client/index.tsx
@@ -12784,7 +12626,7 @@ __export(client_exports3, {
 });
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.js
-var import_react12 = require("react");
+var import_react11 = require("react");
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/shared/src/utils.js
 var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
@@ -12793,7 +12635,7 @@ var mergeClasses = (...classes) => classes.filter((className, index, array) => {
 }).join(" ").trim();
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/Icon.js
-var import_react11 = require("react");
+var import_react10 = require("react");
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/defaultAttributes.js
 var defaultAttributes = {
@@ -12809,7 +12651,7 @@ var defaultAttributes = {
 };
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/Icon.js
-var Icon = (0, import_react11.forwardRef)(
+var Icon = (0, import_react10.forwardRef)(
   ({
     color = "currentColor",
     size = 24,
@@ -12820,7 +12662,7 @@ var Icon = (0, import_react11.forwardRef)(
     iconNode,
     ...rest
   }, ref) => {
-    return (0, import_react11.createElement)(
+    return (0, import_react10.createElement)(
       "svg",
       {
         ref,
@@ -12833,7 +12675,7 @@ var Icon = (0, import_react11.forwardRef)(
         ...rest
       },
       [
-        ...iconNode.map(([tag, attrs]) => (0, import_react11.createElement)(tag, attrs)),
+        ...iconNode.map(([tag, attrs]) => (0, import_react10.createElement)(tag, attrs)),
         ...Array.isArray(children) ? children : [children]
       ]
     );
@@ -12842,8 +12684,8 @@ var Icon = (0, import_react11.forwardRef)(
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.js
 var createLucideIcon = (iconName, iconNode) => {
-  const Component = (0, import_react12.forwardRef)(
-    ({ className, ...props }, ref) => (0, import_react12.createElement)(Icon, {
+  const Component = (0, import_react11.forwardRef)(
+    ({ className, ...props }, ref) => (0, import_react11.createElement)(Icon, {
       ref,
       iconNode,
       className: mergeClasses(`lucide-${toKebabCase(iconName)}`, className),
@@ -14058,7 +13900,7 @@ function flattenDictionary4(tree, prefix = "") {
 }
 
 // packages/modules/clean/src/client/StorageModal.tsx
-var import_react13 = require("react");
+var import_react12 = require("react");
 var import_react_dom7 = require("react-dom");
 
 // packages/modules/clean/src/client/format.ts
@@ -14140,29 +13982,29 @@ async function rpc2(ctx, endpoint, payload = {}, signal) {
 }
 
 // packages/modules/clean/src/client/StorageModal.tsx
-var import_jsx_runtime7 = require("react/jsx-runtime");
+var import_jsx_runtime6 = require("react/jsx-runtime");
 function CategoryIcon({ id: id2, size = 18 }) {
   switch (id2) {
     case "cache":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FolderOutput, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(FolderOutput, { size, strokeWidth: 1.75 });
     case "sessions":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Database, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Database, { size, strokeWidth: 1.75 });
     case "runtimes":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Cpu, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Cpu, { size, strokeWidth: 1.75 });
     case "profiles":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Blocks, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Blocks, { size, strokeWidth: 1.75 });
     case "pluginData":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Puzzle, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Puzzle, { size, strokeWidth: 1.75 });
     case "attachments":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Paperclip, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Paperclip, { size, strokeWidth: 1.75 });
     case "pluginCache":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PackageCheck, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PackageCheck, { size, strokeWidth: 1.75 });
     case "backupsLogs":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Archive, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Archive, { size, strokeWidth: 1.75 });
     case "config":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(KeyRound, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(KeyRound, { size, strokeWidth: 1.75 });
     case "unclassified":
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Lock, { size, strokeWidth: 1.75 });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Lock, { size, strokeWidth: 1.75 });
   }
 }
 function StorageModalOverlay({
@@ -14170,29 +14012,29 @@ function StorageModalOverlay({
   t,
   store
 }) {
-  const [modalState, setModalState] = (0, import_react13.useState)(() => store.getSnapshot());
-  (0, import_react13.useEffect)(() => store.subscribe(() => setModalState(store.getSnapshot())), [store]);
-  const [snapshot2, setSnapshot] = (0, import_react13.useState)(null);
-  const [scanning, setScanning] = (0, import_react13.useState)(false);
-  const [cleaning, setCleaning] = (0, import_react13.useState)(false);
-  const [error, setError] = (0, import_react13.useState)(null);
-  const [notice, setNotice] = (0, import_react13.useState)(null);
-  const [copiedPath, setCopiedPath] = (0, import_react13.useState)(null);
-  const [activeDriveId, setActiveDriveId] = (0, import_react13.useState)();
-  const [selectedCategoryId, setSelectedCategoryId] = (0, import_react13.useState)(null);
-  const [subFolder, setSubFolder] = (0, import_react13.useState)(null);
-  const [loadingSubFolder, setLoadingSubFolder] = (0, import_react13.useState)(false);
-  const [query, setQuery] = (0, import_react13.useState)("");
-  const [sortBy, setSortBy] = (0, import_react13.useState)("size");
-  const [visibleLimit, setVisibleLimit] = (0, import_react13.useState)(120);
-  const [selectedPaths, setSelectedPaths] = (0, import_react13.useState)(() => /* @__PURE__ */ new Set());
-  const [pendingConfirm, setPendingConfirm] = (0, import_react13.useState)(null);
-  const abortRef = (0, import_react13.useRef)(null);
-  const bodyRef = (0, import_react13.useRef)(null);
-  (0, import_react13.useEffect)(() => {
+  const [modalState, setModalState] = (0, import_react12.useState)(() => store.getSnapshot());
+  (0, import_react12.useEffect)(() => store.subscribe(() => setModalState(store.getSnapshot())), [store]);
+  const [snapshot2, setSnapshot] = (0, import_react12.useState)(null);
+  const [scanning, setScanning] = (0, import_react12.useState)(false);
+  const [cleaning, setCleaning] = (0, import_react12.useState)(false);
+  const [error, setError] = (0, import_react12.useState)(null);
+  const [notice, setNotice] = (0, import_react12.useState)(null);
+  const [copiedPath, setCopiedPath] = (0, import_react12.useState)(null);
+  const [activeDriveId, setActiveDriveId] = (0, import_react12.useState)();
+  const [selectedCategoryId, setSelectedCategoryId] = (0, import_react12.useState)(null);
+  const [subFolder, setSubFolder] = (0, import_react12.useState)(null);
+  const [loadingSubFolder, setLoadingSubFolder] = (0, import_react12.useState)(false);
+  const [query, setQuery] = (0, import_react12.useState)("");
+  const [sortBy, setSortBy] = (0, import_react12.useState)("size");
+  const [visibleLimit, setVisibleLimit] = (0, import_react12.useState)(120);
+  const [selectedPaths, setSelectedPaths] = (0, import_react12.useState)(() => /* @__PURE__ */ new Set());
+  const [pendingConfirm, setPendingConfirm] = (0, import_react12.useState)(null);
+  const abortRef = (0, import_react12.useRef)(null);
+  const bodyRef = (0, import_react12.useRef)(null);
+  (0, import_react12.useEffect)(() => {
     bodyRef.current?.scrollTo({ top: 0 });
   }, [selectedCategoryId, subFolder]);
-  const runScan = (0, import_react13.useCallback)(
+  const runScan = (0, import_react12.useCallback)(
     async (force) => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
@@ -14221,7 +14063,7 @@ function StorageModalOverlay({
     },
     [ctx]
   );
-  (0, import_react13.useEffect)(() => {
+  (0, import_react12.useEffect)(() => {
     if (!modalState.open) {
       abortRef.current?.abort();
       return;
@@ -14230,7 +14072,7 @@ function StorageModalOverlay({
     setError(null);
     void runScan(true);
   }, [modalState.open, runScan]);
-  (0, import_react13.useEffect)(() => {
+  (0, import_react12.useEffect)(() => {
     if (!modalState.open) return;
     const onKeyDown = (e) => {
       if (e.key !== "Escape") return;
@@ -14255,7 +14097,7 @@ function StorageModalOverlay({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [modalState.open, pendingConfirm, cleaning, subFolder, selectedCategoryId, store]);
-  const handleClose = (0, import_react13.useCallback)(() => {
+  const handleClose = (0, import_react12.useCallback)(() => {
     if (cleaning) return;
     setPendingConfirm(null);
     setSubFolder(null);
@@ -14264,7 +14106,7 @@ function StorageModalOverlay({
     setSelectedPaths(/* @__PURE__ */ new Set());
     store.close();
   }, [cleaning, store]);
-  const copyText = (0, import_react13.useCallback)(async (value) => {
+  const copyText = (0, import_react12.useCallback)(async (value) => {
     try {
       if (!navigator.clipboard) return;
       await navigator.clipboard.writeText(value);
@@ -14275,7 +14117,7 @@ function StorageModalOverlay({
     } catch {
     }
   }, []);
-  const openCategory = (0, import_react13.useCallback)((id2) => {
+  const openCategory = (0, import_react12.useCallback)((id2) => {
     setSelectedCategoryId(id2);
     setSubFolder(null);
     setQuery("");
@@ -14283,7 +14125,7 @@ function StorageModalOverlay({
     setVisibleLimit(120);
     setSelectedPaths(/* @__PURE__ */ new Set());
   }, []);
-  const openSubFolder = (0, import_react13.useCallback)(
+  const openSubFolder = (0, import_react12.useCallback)(
     async (item) => {
       if (!item.isDirectory) return;
       setLoadingSubFolder(true);
@@ -14304,7 +14146,7 @@ function StorageModalOverlay({
     },
     [ctx]
   );
-  const loadMoreChildren = (0, import_react13.useCallback)(async () => {
+  const loadMoreChildren = (0, import_react12.useCallback)(async () => {
     if (!subFolder || subFolder.listing.nextOffset === void 0) return;
     setLoadingSubFolder(true);
     try {
@@ -14326,7 +14168,7 @@ function StorageModalOverlay({
       setLoadingSubFolder(false);
     }
   }, [ctx, subFolder]);
-  const executeClean = (0, import_react13.useCallback)(async () => {
+  const executeClean = (0, import_react12.useCallback)(async () => {
     if (!pendingConfirm || cleaning) return;
     setCleaning(true);
     setError(null);
@@ -14382,11 +14224,11 @@ function StorageModalOverlay({
       setCleaning(false);
     }
   }, [pendingConfirm, cleaning, ctx, subFolder, t]);
-  const activeCategory = (0, import_react13.useMemo)(() => {
+  const activeCategory = (0, import_react12.useMemo)(() => {
     if (!snapshot2 || !selectedCategoryId) return null;
     return snapshot2.categories.find((c) => c.id === selectedCategoryId) ?? null;
   }, [snapshot2, selectedCategoryId]);
-  const filteredCategoryItems = (0, import_react13.useMemo)(() => {
+  const filteredCategoryItems = (0, import_react12.useMemo)(() => {
     if (!activeCategory) return [];
     const needle = query.trim().toLowerCase();
     const list = activeCategory.items.filter((item) => {
@@ -14399,7 +14241,7 @@ function StorageModalOverlay({
       return b.bytes - a.bytes || a.name.localeCompare(b.name);
     });
   }, [activeCategory, query, sortBy]);
-  const filteredSubEntries = (0, import_react13.useMemo)(() => {
+  const filteredSubEntries = (0, import_react12.useMemo)(() => {
     if (!subFolder) return [];
     const needle = query.trim().toLowerCase();
     const list = subFolder.listing.entries.filter((entry) => {
@@ -14412,13 +14254,13 @@ function StorageModalOverlay({
       return b.bytes - a.bytes || a.name.localeCompare(b.name);
     });
   }, [subFolder, query, sortBy]);
-  const currentSelectableItems = (0, import_react13.useMemo)(() => {
+  const currentSelectableItems = (0, import_react12.useMemo)(() => {
     if (subFolder) {
       return filteredSubEntries.filter((e) => e.cleanable).map((e) => ({ path: e.path, name: e.name, bytes: e.bytes }));
     }
     return filteredCategoryItems.filter((i) => i.cleanable).map((i) => ({ path: i.path, name: i.name, bytes: i.bytes }));
   }, [subFolder, filteredSubEntries, filteredCategoryItems]);
-  const selectedSummary = (0, import_react13.useMemo)(() => {
+  const selectedSummary = (0, import_react12.useMemo)(() => {
     let bytes = 0;
     let count = 0;
     const paths = [];
@@ -14433,7 +14275,7 @@ function StorageModalOverlay({
     }
     return { bytes, count, paths, labels };
   }, [currentSelectableItems, selectedPaths]);
-  const toggleSelectPath = (0, import_react13.useCallback)((p) => {
+  const toggleSelectPath = (0, import_react12.useCallback)((p) => {
     setSelectedPaths((prev) => {
       const next = new Set(prev);
       if (next.has(p)) next.delete(p);
@@ -14441,7 +14283,7 @@ function StorageModalOverlay({
       return next;
     });
   }, []);
-  const toggleSelectAll = (0, import_react13.useCallback)(() => {
+  const toggleSelectAll = (0, import_react12.useCallback)(() => {
     if (currentSelectableItems.length === 0) return;
     setSelectedPaths((prev) => {
       const allSelected = currentSelectableItems.every((i) => prev.has(i.path));
@@ -14449,7 +14291,7 @@ function StorageModalOverlay({
       return new Set(currentSelectableItems.map((i) => i.path));
     });
   }, [currentSelectableItems]);
-  const requestQuickCleanCategory = (0, import_react13.useCallback)(
+  const requestQuickCleanCategory = (0, import_react12.useCallback)(
     (cat) => {
       const targets = cat.items.filter((i) => i.cleanable && i.quickClean);
       setPendingConfirm({
@@ -14467,7 +14309,7 @@ function StorageModalOverlay({
     },
     [t]
   );
-  const requestSafeAllClean = (0, import_react13.useCallback)(() => {
+  const requestSafeAllClean = (0, import_react12.useCallback)(() => {
     if (!snapshot2 || snapshot2.reclaimableBytes <= 0) return;
     const targets = [];
     for (const cat of snapshot2.categories) {
@@ -14487,7 +14329,7 @@ function StorageModalOverlay({
       count: targets.length
     });
   }, [snapshot2, t]);
-  const requestDeleteSingle = (0, import_react13.useCallback)(
+  const requestDeleteSingle = (0, import_react12.useCallback)(
     (target, caution) => {
       setPendingConfirm({
         kind: "paths",
@@ -14502,7 +14344,7 @@ function StorageModalOverlay({
     },
     [t]
   );
-  const requestDeleteSelected = (0, import_react13.useCallback)(() => {
+  const requestDeleteSelected = (0, import_react12.useCallback)(() => {
     if (selectedSummary.count === 0) return;
     const caution = activeCategory?.safety !== "safe";
     setPendingConfirm({
@@ -14531,16 +14373,16 @@ function StorageModalOverlay({
   const restBytes = restCategories.reduce((sum, c) => sum + c.bytes, 0);
   const badgeLabel = (badge) => {
     if (!badge) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `dcl-badge dcl-badge-${badge}`, children: t(`badge.${badge}`) });
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: `dcl-badge dcl-badge-${badge}`, children: t(`badge.${badge}`) });
   };
   const protectedTooltip = (reason) => {
     if (!reason) return t("protected.generic");
     return t(`protected.${reason}`);
   };
   return (0, import_react_dom7.createPortal)(
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-backdrop", role: "presentation", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-mask", onMouseDown: handleClose, "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-backdrop", role: "presentation", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-mask", onMouseDown: handleClose, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
         "div",
         {
           className: "dcl-dialog",
@@ -14548,10 +14390,10 @@ function StorageModalOverlay({
           "aria-modal": "true",
           "aria-label": t("modal.title"),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-topbar", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-topbar-left", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "dcl-topbar-title", children: t("modal.title") }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-topbar-right", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-topbar", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-topbar-left", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "dcl-topbar-title", children: t("modal.title") }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-topbar-right", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                   "button",
                   {
                     type: "button",
@@ -14559,12 +14401,12 @@ function StorageModalOverlay({
                     onClick: () => void runScan(true),
                     disabled: scanning || cleaning,
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(RefreshCw, { size: 12.5, className: scanning ? "dcl-spin" : void 0 }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(RefreshCw, { size: 12.5, className: scanning ? "dcl-spin" : void 0 }),
                       t("actions.recalculate")
                     ]
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "button",
                   {
                     type: "button",
@@ -14573,57 +14415,57 @@ function StorageModalOverlay({
                     "aria-label": t("actions.close"),
                     title: t("actions.close"),
                     disabled: cleaning,
-                    children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 16 })
+                    children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(X, { size: 16 })
                   }
                 )
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-body", ref: bodyRef, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-body-stack", children: [
-              error && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-banner dcl-banner-error", role: "alert", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: error }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-body", ref: bodyRef, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-body-stack", children: [
+              error && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-banner dcl-banner-error", role: "alert", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: error }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "button",
                   {
                     type: "button",
                     className: "dcl-banner-close",
                     onClick: () => setError(null),
                     "aria-label": t("actions.close"),
-                    children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 14 })
+                    children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(X, { size: 14 })
                   }
                 )
               ] }),
-              notice && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-banner dcl-banner-success", role: "status", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: notice }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              notice && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-banner dcl-banner-success", role: "status", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: notice }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "button",
                   {
                     type: "button",
                     className: "dcl-banner-close",
                     onClick: () => setNotice(null),
                     "aria-label": t("actions.close"),
-                    children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 14 })
+                    children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(X, { size: 14 })
                   }
                 )
               ] }),
-              !activeCategory && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-card dcl-summary-card", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-summary-row", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-summary-label-group", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-summary-title", children: t("overview.totalLabel") }),
-                      scanning ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "dcl-summary-sub", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(RefreshCw, { size: 11.5, className: "dcl-spin" }),
+              !activeCategory && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-card dcl-summary-card", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-summary-row", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-summary-label-group", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-summary-title", children: t("overview.totalLabel") }),
+                      scanning ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dcl-summary-sub", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(RefreshCw, { size: 11.5, className: "dcl-spin" }),
                         t("overview.scanning")
-                      ] }) : snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "dcl-summary-sub", children: [
+                      ] }) : snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dcl-summary-sub", children: [
                         snapshot2.totalFiles.toLocaleString(),
                         " ",
                         t("drill.files")
                       ] }) : null
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-summary-amount", children: snapshot2 ? formatBytes(snapshot2.totalBytes) : "\u2014" })
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-summary-amount", children: snapshot2 ? formatBytes(snapshot2.totalBytes) : "\u2014" })
                   ] }),
-                  snapshot2 && snapshot2.reclaimableBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-summary-row", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-summary-muted", children: t("overview.reclaimable", { size: formatBytes(snapshot2.reclaimableBytes) }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-summary-actions", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                  snapshot2 && snapshot2.reclaimableBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-summary-row", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-summary-muted", children: t("overview.reclaimable", { size: formatBytes(snapshot2.reclaimableBytes) }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-summary-actions", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -14635,13 +14477,13 @@ function StorageModalOverlay({
                     ) })
                   ] })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-card dcl-drive-card", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-drive-head", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-drive-title", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(HardDrive, { size: 15, strokeWidth: 1.75 }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: currentDrive?.label ?? "DSH" })
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-card dcl-drive-card", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-drive-head", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-drive-title", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(HardDrive, { size: 15, strokeWidth: 1.75 }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: currentDrive?.label ?? "DSH" })
                     ] }),
-                    drives.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-drive-tabs", children: drives.map((d) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                    drives.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-drive-tabs", children: drives.map((d) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -14652,9 +14494,9 @@ function StorageModalOverlay({
                       d.id
                     )) })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-bar-track", role: "img", "aria-label": t("overview.barAria"), children: snapshot2 && snapshot2.totalBytes > 0 && nonEmptyCategories.filter((c) => c.bytes > 0).map((cat) => {
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-bar-track", role: "img", "aria-label": t("overview.barAria"), children: snapshot2 && snapshot2.totalBytes > 0 && nonEmptyCategories.filter((c) => c.bytes > 0).map((cat) => {
                     const pct = cat.bytes / snapshot2.totalBytes * 100;
-                    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "div",
                       {
                         className: "dcl-bar-seg",
@@ -14665,7 +14507,7 @@ function StorageModalOverlay({
                       cat.id
                     );
                   }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-drive-sub", children: currentDrive && currentDrive.totalBytes > 0 ? t("overview.driveSummary", {
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-drive-sub", children: currentDrive && currentDrive.totalBytes > 0 ? t("overview.driveSummary", {
                     used: formatBytes(currentDrive.usedByDshBytes),
                     free: formatBytes(currentDrive.freeBytes),
                     total: formatBytes(currentDrive.totalBytes)
@@ -14673,37 +14515,37 @@ function StorageModalOverlay({
                     used: formatBytes(snapshot2.totalBytes),
                     files: snapshot2.totalFiles
                   }) : t("overview.scanning") }),
-                  snapshot2 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-legend", children: [
-                    topLegendCategories.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                  snapshot2 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-legend", children: [
+                    topLegendCategories.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                       "button",
                       {
                         type: "button",
                         className: "dcl-legend-row",
                         onClick: () => openCategory(cat.id),
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "dcl-legend-left", children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-dot", style: { backgroundColor: cat.color } }),
-                            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-legend-name", children: t(`category.${cat.id}.name`) })
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dcl-legend-left", children: [
+                            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-dot", style: { backgroundColor: cat.color } }),
+                            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-legend-name", children: t(`category.${cat.id}.name`) })
                           ] }),
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-legend-size", children: formatBytes(cat.bytes) })
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-legend-size", children: formatBytes(cat.bytes) })
                         ]
                       },
                       cat.id
                     )),
-                    restCategories.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-legend-row is-static", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "dcl-legend-left", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-dot", style: { backgroundColor: "#6b7280" } }),
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-legend-name", children: t("overview.otherCategories", { count: restCategories.length }) })
+                    restCategories.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-legend-row is-static", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dcl-legend-left", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-dot", style: { backgroundColor: "#6b7280" } }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-legend-name", children: t("overview.otherCategories", { count: restCategories.length }) })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-legend-size", children: formatBytes(restBytes) })
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-legend-size", children: formatBytes(restBytes) })
                     ] })
                   ] }),
-                  snapshot2 && snapshot2.roots.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-roots-block", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-roots-heading", children: t("overview.dataDirs") }),
-                    snapshot2.roots.map((root) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-root-row", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-root-path-wrap", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-root-path", title: root.path, children: root.path }),
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                  snapshot2 && snapshot2.roots.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-roots-block", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-roots-heading", children: t("overview.dataDirs") }),
+                    snapshot2.roots.map((root) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-root-row", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-root-path-wrap", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-root-path", title: root.path, children: root.path }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                           "button",
                           {
                             type: "button",
@@ -14711,16 +14553,16 @@ function StorageModalOverlay({
                             onClick: () => copyText(root.path),
                             title: t("actions.copyPath"),
                             "aria-label": t("actions.copyPath"),
-                            children: copiedPath === root.path ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Check, { size: 12 }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Copy, { size: 12 })
+                            children: copiedPath === root.path ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Check, { size: 12 }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Copy, { size: 12 })
                           }
                         )
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-root-size", children: formatBytes(root.bytes) })
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-root-size", children: formatBytes(root.bytes) })
                     ] }, root.id))
                   ] })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dcl-footnote", children: t("overview.footnote") }),
-                snapshot2 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-card", children: nonEmptyCategories.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-empty", children: t("overview.empty") }) : nonEmptyCategories.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dcl-footnote", children: t("overview.footnote") }),
+                snapshot2 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-card", children: nonEmptyCategories.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-empty", children: t("overview.empty") }) : nonEmptyCategories.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                   "div",
                   {
                     className: "dcl-cat-row",
@@ -14734,24 +14576,24 @@ function StorageModalOverlay({
                       }
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-cat-left", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-cat-icon", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CategoryIcon, { id: cat.id, size: 17 }) }),
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-cat-meta", children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-cat-name-line", children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-cat-name", children: t(`category.${cat.id}.name`) }),
-                            cat.safety === "protected" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-badge dcl-badge-protected", children: t("badge.protected") })
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-cat-left", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-cat-icon", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(CategoryIcon, { id: cat.id, size: 17 }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-cat-meta", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-cat-name-line", children: [
+                            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-cat-name", children: t(`category.${cat.id}.name`) }),
+                            cat.safety === "protected" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-badge dcl-badge-protected", children: t("badge.protected") })
                           ] }),
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-cat-size-line", children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: formatBytes(cat.bytes) }),
-                            cat.quickCleanBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "dcl-cat-reclaim-note", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-cat-size-line", children: [
+                            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: formatBytes(cat.bytes) }),
+                            cat.quickCleanBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dcl-cat-reclaim-note", children: [
                               "\xB7 ",
                               t("category.safeReclaimable", { size: formatBytes(cat.quickCleanBytes) })
                             ] })
                           ] })
                         ] })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-cat-right", children: [
-                        cat.quickCleanBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-cat-right", children: [
+                        cat.quickCleanBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                           "button",
                           {
                             type: "button",
@@ -14764,17 +14606,17 @@ function StorageModalOverlay({
                             children: t("actions.clean")
                           }
                         ),
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-chevron", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChevronRight, { size: 16 }) })
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-chevron", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChevronRight, { size: 16 }) })
                       ] })
                     ]
                   },
                   cat.id
                 )) })
               ] }),
-              activeCategory && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-drill-head", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-breadcrumbs", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+              activeCategory && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-drill-head", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-breadcrumbs", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                       "button",
                       {
                         type: "button",
@@ -14791,30 +14633,30 @@ function StorageModalOverlay({
                           }
                         },
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowLeft, { size: 14 }),
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowLeft, { size: 14 }),
                           subFolder ? t(`category.${activeCategory.id}.name`) : t("actions.backOverview")
                         ]
                       }
                     ),
-                    subFolder && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "/" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: subFolder.itemName })
+                    subFolder && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "/" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: subFolder.itemName })
                     ] })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-card dcl-drill-card-head", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-drill-head-left", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-cat-icon", children: subFolder ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Folder, { size: 17, strokeWidth: 1.75 }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CategoryIcon, { id: activeCategory.id, size: 17 }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-drill-title-wrap", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-drill-title-row", children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-drill-title", children: subFolder ? subFolder.itemName : t(`category.${activeCategory.id}.name`) }),
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-legend-size", children: formatBytes(
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-card dcl-drill-card-head", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-drill-head-left", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-cat-icon", children: subFolder ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Folder, { size: 17, strokeWidth: 1.75 }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(CategoryIcon, { id: activeCategory.id, size: 17 }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-drill-title-wrap", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-drill-title-row", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-drill-title", children: subFolder ? subFolder.itemName : t(`category.${activeCategory.id}.name`) }),
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-legend-size", children: formatBytes(
                             subFolder ? subFolder.listing.entries.reduce((s, e) => s + e.bytes, 0) : activeCategory.bytes
                           ) })
                         ] }),
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-drill-desc", children: subFolder ? subFolder.listing.parentPath : t(`category.${activeCategory.id}.desc`) })
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-drill-desc", children: subFolder ? subFolder.listing.parentPath : t(`category.${activeCategory.id}.desc`) })
                       ] })
                     ] }),
-                    !subFolder && activeCategory.quickCleanBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                    !subFolder && activeCategory.quickCleanBytes > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -14827,10 +14669,10 @@ function StorageModalOverlay({
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-toolbar", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-search-wrap", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-search-icon", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Search, { size: 13 }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-toolbar", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-search-wrap", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-search-icon", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Search, { size: 13 }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                         "input",
                         {
                           type: "text",
@@ -14841,7 +14683,7 @@ function StorageModalOverlay({
                         }
                       )
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-sort-group", children: ["size", "mtime", "name"].map((key) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-sort-group", children: ["size", "mtime", "name"].map((key) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -14853,13 +14695,13 @@ function StorageModalOverlay({
                     )) })
                   ] })
                 ] }),
-                selectedSummary.count > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-select-bar", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("drill.selectedCount", {
+                selectedSummary.count > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-select-bar", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("drill.selectedCount", {
                     count: selectedSummary.count,
                     size: formatBytes(selectedSummary.bytes)
                   }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-select-bar-actions", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-select-bar-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -14869,7 +14711,7 @@ function StorageModalOverlay({
                         children: t("actions.clearSelection")
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                       "button",
                       {
                         type: "button",
@@ -14877,17 +14719,17 @@ function StorageModalOverlay({
                         onClick: requestDeleteSelected,
                         disabled: cleaning,
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Trash2, { size: 13 }),
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Trash2, { size: 13 }),
                           t("actions.deleteSelected")
                         ]
                       }
                     )
                   ] })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-card", children: [
-                  currentSelectableItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-list-head", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { style: { display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }, children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-card", children: [
+                  currentSelectableItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-list-head", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                         "input",
                         {
                           type: "checkbox",
@@ -14896,19 +14738,19 @@ function StorageModalOverlay({
                           onChange: toggleSelectAll
                         }
                       ),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("drill.selectAllCleanable", { count: currentSelectableItems.length }) })
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("drill.selectAllCleanable", { count: currentSelectableItems.length }) })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("drill.totalItems", {
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("drill.totalItems", {
                       count: subFolder ? filteredSubEntries.length : filteredCategoryItems.length
                     }) })
                   ] }),
-                  loadingSubFolder ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-empty", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(RefreshCw, { size: 15, className: "dcl-spin", style: { verticalAlign: "middle", marginRight: 6 } }),
+                  loadingSubFolder ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-empty", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(RefreshCw, { size: 15, className: "dcl-spin", style: { verticalAlign: "middle", marginRight: 6 } }),
                     t("overview.scanning")
-                  ] }) : subFolder ? filteredSubEntries.length === 0 && subFolder.listing.nextOffset === void 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-empty", children: t("drill.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-                    filteredSubEntries.slice(0, visibleLimit).map((entry) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-row", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-left", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                  ] }) : subFolder ? filteredSubEntries.length === 0 && subFolder.listing.nextOffset === void 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-empty", children: t("drill.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+                    filteredSubEntries.slice(0, visibleLimit).map((entry) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-row", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-left", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                           "input",
                           {
                             type: "checkbox",
@@ -14918,12 +14760,12 @@ function StorageModalOverlay({
                             onChange: () => toggleSelectPath(entry.path)
                           }
                         ),
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-body", children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-top", children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-item-name", title: entry.name, children: entry.name }),
-                            !entry.cleanable && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-badge dcl-badge-protected", children: t("badge.protected") })
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-body", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-top", children: [
+                            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-item-name", title: entry.name, children: entry.name }),
+                            !entry.cleanable && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-badge dcl-badge-protected", children: t("badge.protected") })
                           ] }),
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "dcl-item-sub", title: entry.path, children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dcl-item-sub", title: entry.path, children: [
                             entry.fileCount,
                             " ",
                             t("drill.files"),
@@ -14934,9 +14776,9 @@ function StorageModalOverlay({
                           ] })
                         ] })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-right", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-item-size", children: entry.partial ? t("notice.partial") : formatBytes(entry.bytes) }),
-                        entry.cleanable ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-right", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-item-size", children: entry.partial ? t("notice.partial") : formatBytes(entry.bytes) }),
+                        entry.cleanable ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                           "button",
                           {
                             type: "button",
@@ -14948,12 +14790,12 @@ function StorageModalOverlay({
                               { path: entry.path, name: entry.name, bytes: entry.bytes },
                               activeCategory.safety !== "safe"
                             ),
-                            children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Trash2, { size: 14 })
+                            children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Trash2, { size: 14 })
                           }
-                        ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-icon-locked", title: protectedTooltip(entry.protectedReason), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Lock, { size: 14 }) })
+                        ) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-icon-locked", title: protectedTooltip(entry.protectedReason), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Lock, { size: 14 }) })
                       ] })
                     ] }, entry.path)),
-                    (filteredSubEntries.length > visibleLimit || subFolder.listing.nextOffset !== void 0) && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-empty", style: { padding: "12px" }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                    (filteredSubEntries.length > visibleLimit || subFolder.listing.nextOffset !== void 0) && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-empty", style: { padding: "12px" }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -14969,10 +14811,10 @@ function StorageModalOverlay({
                         children: t("drill.loadMore")
                       }
                     ) })
-                  ] }) : filteredCategoryItems.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-empty", children: t("drill.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-                    filteredCategoryItems.slice(0, visibleLimit).map((item) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-row", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-left", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                  ] }) : filteredCategoryItems.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-empty", children: t("drill.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+                    filteredCategoryItems.slice(0, visibleLimit).map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-row", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-left", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                           "input",
                           {
                             type: "checkbox",
@@ -14982,9 +14824,9 @@ function StorageModalOverlay({
                             onChange: () => toggleSelectPath(item.path)
                           }
                         ),
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-body", children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-top", children: [
-                            item.canExplore && item.isDirectory ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-body", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-top", children: [
+                            item.canExplore && item.isDirectory ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                               "button",
                               {
                                 type: "button",
@@ -14992,14 +14834,14 @@ function StorageModalOverlay({
                                 onClick: () => void openSubFolder(item),
                                 title: item.path,
                                 children: [
-                                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Folder, { size: 13 }),
-                                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: item.name })
+                                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Folder, { size: 13 }),
+                                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: item.name })
                                 ]
                               }
-                            ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-item-name", title: item.path, children: item.name }),
+                            ) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-item-name", title: item.path, children: item.name }),
                             badgeLabel(item.badge)
                           ] }),
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "dcl-item-sub", title: item.path, children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dcl-item-sub", title: item.path, children: [
                             item.fileCount,
                             " ",
                             t("drill.files"),
@@ -15010,9 +14852,9 @@ function StorageModalOverlay({
                           ] })
                         ] })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-item-right", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-item-size", children: item.partial ? t("notice.partial") : formatBytes(item.bytes) }),
-                        item.canExplore && item.isDirectory && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-item-right", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-item-size", children: item.partial ? t("notice.partial") : formatBytes(item.bytes) }),
+                        item.canExplore && item.isDirectory && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                           "button",
                           {
                             type: "button",
@@ -15020,10 +14862,10 @@ function StorageModalOverlay({
                             title: t("actions.inspect"),
                             "aria-label": t("actions.inspect"),
                             onClick: () => void openSubFolder(item),
-                            children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChevronRight, { size: 15 })
+                            children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChevronRight, { size: 15 })
                           }
                         ),
-                        item.cleanable ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                        item.cleanable ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                           "button",
                           {
                             type: "button",
@@ -15035,12 +14877,12 @@ function StorageModalOverlay({
                               { path: item.path, name: item.name, bytes: item.bytes },
                               !item.quickClean
                             ),
-                            children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Trash2, { size: 14 })
+                            children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Trash2, { size: 14 })
                           }
-                        ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dcl-icon-locked", title: protectedTooltip(item.protectedReason), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Lock, { size: 14 }) })
+                        ) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dcl-icon-locked", title: protectedTooltip(item.protectedReason), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Lock, { size: 14 }) })
                       ] })
                     ] }, item.id)),
-                    filteredCategoryItems.length > visibleLimit && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-empty", style: { padding: "12px" }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                    filteredCategoryItems.length > visibleLimit && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-empty", style: { padding: "12px" }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                       "button",
                       {
                         type: "button",
@@ -15056,7 +14898,7 @@ function StorageModalOverlay({
                 ] })
               ] })
             ] }) }),
-            pendingConfirm && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            pendingConfirm && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
               "div",
               {
                 className: "dcl-confirm-overlay",
@@ -15064,9 +14906,9 @@ function StorageModalOverlay({
                 onMouseDown: (e) => {
                   if (e.target === e.currentTarget && !cleaning) setPendingConfirm(null);
                 },
-                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-confirm-card", role: "alertdialog", "aria-modal": "true", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-confirm-head", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-confirm-card", role: "alertdialog", "aria-modal": "true", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-confirm-head", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       TriangleAlert,
                       {
                         size: 17,
@@ -15076,17 +14918,17 @@ function StorageModalOverlay({
                         }
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "dcl-confirm-title", children: pendingConfirm.title })
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "dcl-confirm-title", children: pendingConfirm.title })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dcl-confirm-desc", children: pendingConfirm.description }),
-                  pendingConfirm.previewLabels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-confirm-paths", children: [
-                    pendingConfirm.previewLabels.map((label, idx) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-confirm-path", title: label, children: label }, idx)),
-                    pendingConfirm.count > pendingConfirm.previewLabels.length && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dcl-confirm-path", children: t("confirm.moreItems", {
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dcl-confirm-desc", children: pendingConfirm.description }),
+                  pendingConfirm.previewLabels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-confirm-paths", children: [
+                    pendingConfirm.previewLabels.map((label, idx) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-confirm-path", title: label, children: label }, idx)),
+                    pendingConfirm.count > pendingConfirm.previewLabels.length && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-confirm-path", children: t("confirm.moreItems", {
                       count: pendingConfirm.count - pendingConfirm.previewLabels.length
                     }) })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dcl-confirm-footer", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-confirm-footer", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -15096,15 +14938,15 @@ function StorageModalOverlay({
                         children: t("actions.cancel")
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
                         className: `dcl-btn ${pendingConfirm.caution ? "dcl-btn-danger-solid" : "dcl-btn-primary"}`,
                         disabled: cleaning,
                         onClick: () => void executeClean(),
-                        children: cleaning ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(RefreshCw, { size: 13, className: "dcl-spin" }),
+                        children: cleaning ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(RefreshCw, { size: 13, className: "dcl-spin" }),
                           t("actions.cleaning")
                         ] }) : t("actions.confirmDelete")
                       }
@@ -16144,7 +15986,7 @@ var CLEAN_CSS = `
 `;
 
 // packages/modules/clean/src/client/index.tsx
-var import_jsx_runtime8 = require("react/jsx-runtime");
+var import_jsx_runtime7 = require("react/jsx-runtime");
 var NS2 = "dsh-clean";
 var PLUGIN_ID = "dsh-clean";
 var MENU_ICON_KEY = "dsh-clean.storage";
@@ -16180,7 +16022,7 @@ function apply3(ctx) {
           name: "contextMenu.icon",
           key: MENU_ICON_KEY
         },
-        () => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(HardDrive, { size: 16, strokeWidth: 1.75 })
+        () => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(HardDrive, { size: 16, strokeWidth: 1.75 })
       )
     )
   );
@@ -16336,8 +16178,8 @@ var zh_default5 = {
 };
 
 // packages/modules/followups/src/client/FollowUpBar.tsx
-var import_react14 = require("react");
-var import_dsh_client_ui_primitives6 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react13 = require("react");
+var import_dsh_client_ui_primitives5 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/followups/src/core/types.ts
 var SUGGESTION_COUNT = 3;
@@ -16447,14 +16289,14 @@ function userTextForTurn(snapshot2, turn) {
 }
 
 // packages/modules/followups/src/client/FollowUpBar.tsx
-var import_jsx_runtime9 = require("react/jsx-runtime");
+var import_jsx_runtime8 = require("react/jsx-runtime");
 var noChat = (select) => select(void 0);
 var noInput = (select) => select({ draft: "" });
 var noSession = (select) => select(void 0);
 var noProjection = (_key, select) => select(void 0);
-var useBrowserLayoutEffect = typeof document === "undefined" ? import_react14.useEffect : import_react14.useLayoutEffect;
+var useBrowserLayoutEffect = typeof document === "undefined" ? import_react13.useEffect : import_react13.useLayoutEffect;
 function CornerArrow() {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
     "svg",
     {
       width: 13,
@@ -16467,16 +16309,16 @@ function CornerArrow() {
       strokeLinejoin: "round",
       "aria-hidden": "true",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("path", { d: "M3.5 2.5V8.5A1.5 1.5 0 0 0 5 10H12.5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("path", { d: "M9.5 7L12.5 10L9.5 13" })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("path", { d: "M3.5 2.5V8.5A1.5 1.5 0 0 0 5 10H12.5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("path", { d: "M9.5 7L12.5 10L9.5 13" })
       ]
     }
   );
 }
 function SuggestionChips({ busy, loadingLabel, suggestions, canInsert, inserted, onInsert }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dfu-chips", "aria-busy": busy, "aria-label": busy ? loadingLabel : void 0, children: busy ? Array.from({ length: SUGGESTION_COUNT }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dfu-chip dfu-skeleton", "aria-hidden": "true" }, index)) : suggestions.slice(0, SUGGESTION_COUNT).map(({ id: id2, text }) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "dfu-chip", disabled: !canInsert, onClick: (event) => onInsert(text, id2, event.shiftKey), children: [
-    inserted === id2 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives6.IconCheckOutlineRegular, { size: 13, "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CornerArrow, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: text })
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dfu-chips", "aria-busy": busy, "aria-label": busy ? loadingLabel : void 0, children: busy ? Array.from({ length: SUGGESTION_COUNT }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dfu-chip dfu-skeleton", "aria-hidden": "true" }, index)) : suggestions.slice(0, SUGGESTION_COUNT).map(({ id: id2, text }) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "dfu-chip", disabled: !canInsert, onClick: (event) => onInsert(text, id2, event.shiftKey), children: [
+    inserted === id2 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives5.IconCheckOutlineRegular, { size: 13, "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(CornerArrow, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: text })
   ] }, id2)) });
 }
 function FollowUpBar({
@@ -16496,25 +16338,25 @@ function FollowUpBar({
   const projectionMode = useProjection("subagent", (value) => value?.mode);
   const canHaveComposer = sessionAllowsInput && projectionMode !== "one-shot";
   const entry = useChat((snapshot2) => completedTurn(snapshot2, turnNumber));
-  const closing = (0, import_react14.useMemo)(() => visibleReply(entry, seq), [entry, seq]);
+  const closing = (0, import_react13.useMemo)(() => visibleReply(entry, seq), [entry, seq]);
   const userText = useChat((snapshot2) => closing ? userTextForTurn(snapshot2, turnNumber) : "");
   const currentDraft = useInput((state) => state.draft);
   const keySeq = closing?.seq;
   const assistantText = closing?.assistantText;
-  const [composerFor, setComposerFor] = (0, import_react14.useState)();
+  const [composerFor, setComposerFor] = (0, import_react13.useState)();
   const composerVisible = typeof document === "undefined" ? true : composerFor?.sessionId === sessionId ? composerFor.visible : void 0;
-  const request2 = (0, import_react14.useMemo)(() => canHaveComposer && composerVisible === true && keySeq !== void 0 ? {
+  const request2 = (0, import_react13.useMemo)(() => canHaveComposer && composerVisible === true && keySeq !== void 0 ? {
     sessionId,
     turn: turnNumber,
     seq: keySeq,
     userText,
     assistantText
   } : void 0, [canHaveComposer, composerVisible, sessionId, turnNumber, keySeq, userText, assistantText]);
-  const [loaded, setLoaded] = (0, import_react14.useState)();
-  const [inserted, setInserted] = (0, import_react14.useState)();
-  const probe = (0, import_react14.useRef)(null);
-  const root = (0, import_react14.useRef)(null);
-  const feedbackTimer = (0, import_react14.useRef)(void 0);
+  const [loaded, setLoaded] = (0, import_react13.useState)();
+  const [inserted, setInserted] = (0, import_react13.useState)();
+  const probe = (0, import_react13.useRef)(null);
+  const root = (0, import_react13.useRef)(null);
+  const feedbackTimer = (0, import_react13.useRef)(void 0);
   useBrowserLayoutEffect(() => {
     if (!canHaveComposer || keySeq === void 0) return;
     const el = root.current ?? probe.current;
@@ -16522,7 +16364,7 @@ function FollowUpBar({
     const visible = hasVisibleComposer(el);
     setComposerFor((prev) => prev?.sessionId === sessionId && prev.visible === visible ? prev : { sessionId, visible });
   }, [canHaveComposer, keySeq, sessionId]);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!request2) return;
     const controller = new AbortController();
     void rpc3(ctx, "getForTurn", request2, controller.signal).then((record) => {
@@ -16532,11 +16374,11 @@ function FollowUpBar({
     });
     return () => controller.abort();
   }, [ctx, request2]);
-  (0, import_react14.useEffect)(() => () => {
+  (0, import_react13.useEffect)(() => () => {
     clearTimeout(feedbackTimer.current);
   }, []);
   if (!canHaveComposer || keySeq === void 0 || composerVisible === false) return null;
-  if (composerVisible === void 0) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { ref: probe, hidden: true, "aria-hidden": "true" });
+  if (composerVisible === void 0) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { ref: probe, hidden: true, "aria-hidden": "true" });
   if (!request2) return null;
   const current = loaded?.request === request2 ? loaded : void 0;
   const busy = !current;
@@ -16555,7 +16397,7 @@ function FollowUpBar({
     clearTimeout(feedbackTimer.current);
     feedbackTimer.current = setTimeout(() => setInserted(void 0), 1600);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dfu-bar", role: "group", "aria-label": t("bar.ariaLabel"), ref: root, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dfu-bar", role: "group", "aria-label": t("bar.ariaLabel"), ref: root, children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
     SuggestionChips,
     {
       busy,
@@ -16957,6 +16799,21 @@ var en_default6 = {
     deleteTitle: 'Remove provider "{name}"?',
     deleteDesc: "Removes this provider profile and its managed API key from user settings.",
     deleting: "Removing\u2026"
+  },
+  auxiliary: {
+    title: "Auxiliary Models",
+    subtitle: "Configure models and reasoning effort for background tasks such as session titles, timelines, translation, and auto-review",
+    defaultModel: "Default auxiliary model",
+    automatic: "Automatic",
+    automaticHint: "Let DSH pick a suitable lightweight model",
+    followDefault: "Default auxiliary model",
+    followPrimary: "Current primary model",
+    effort: "Reasoning effort",
+    effortDefault: "Default",
+    saveFailed: "Could not save auxiliary model preference.",
+    slot: {
+      sessionTitle: "Session title"
+    }
   }
 };
 
@@ -17780,6 +17637,21 @@ var zh_default6 = {
     deleteTitle: "\u5220\u9664\u4F9B\u5E94\u5546\u300C{name}\u300D\uFF1F",
     deleteDesc: "\u5C06\u4ECE\u7528\u6237\u8BBE\u7F6E\u4E2D\u79FB\u9664\u8BE5\u4F9B\u5E94\u5546\u914D\u7F6E\u53CA\u5176\u6258\u7BA1 API Key\uFF0C\u53EF\u968F\u65F6\u91CD\u65B0\u6DFB\u52A0\u3002",
     deleting: "\u5220\u9664\u4E2D\u2026"
+  },
+  auxiliary: {
+    title: "\u8F85\u52A9\u6A21\u578B",
+    subtitle: "\u4E3A\u4F1A\u8BDD\u6807\u9898\u3001\u65F6\u95F4\u7EBF\u62A5\u544A\u3001\u7FFB\u8BD1\u4E0E\u81EA\u52A8\u5BA1\u6279\u7B49\u540E\u53F0\u4EFB\u52A1\u5206\u522B\u6307\u5B9A\u6A21\u578B\u4E0E\u601D\u8003\u5F3A\u5EA6",
+    defaultModel: "\u9ED8\u8BA4\u8F85\u52A9\u6A21\u578B",
+    automatic: "\u81EA\u52A8\u9009\u62E9",
+    automaticHint: "\u7531 DSH \u81EA\u52A8\u6311\u9009\u5408\u9002\u7684\u8F7B\u91CF\u6A21\u578B",
+    followDefault: "\u8DDF\u968F\u9ED8\u8BA4\u8F85\u52A9\u6A21\u578B",
+    followPrimary: "\u8DDF\u968F\u5F53\u524D\u4E3B\u6A21\u578B",
+    effort: "\u601D\u8003\u5F3A\u5EA6",
+    effortDefault: "\u9ED8\u8BA4\u5F3A\u5EA6",
+    saveFailed: "\u4FDD\u5B58\u8F85\u52A9\u6A21\u578B\u8BBE\u7F6E\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+    slot: {
+      sessionTitle: "\u4F1A\u8BDD\u6807\u9898"
+    }
   }
 };
 
@@ -17799,7 +17671,7 @@ function flattenDictionary6(input, prefix = "") {
 
 // packages/modules/model-hub/src/client/ModelsHubSection.tsx
 var import_react19 = require("react");
-var import_dsh_client_ui_primitives10 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives9 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/model-hub/src/core/types.ts
 var PLUGIN_VERSION = "0.1.16";
@@ -18465,10 +18337,293 @@ function parseTokenCapacity(text) {
   return Math.round(value);
 }
 
-// packages/modules/model-hub/src/client/ModelRowCompact.tsx
+// packages/modules/model-hub/src/client/AuxiliaryModelsCard.tsx
 var import_react15 = require("react");
-var import_dsh_client_ui_primitives7 = require("@deepseek-ai/dsh-client-ui-primitives");
+
+// packages/modules/model-hub/src/client/OptionMenu.tsx
+var import_react14 = require("react");
+var import_dsh_client_ui_primitives6 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime9 = require("react/jsx-runtime");
+function OptionMenu({
+  ariaLabel,
+  value,
+  options: options2,
+  disabled,
+  onChange,
+  className
+}) {
+  const [open, setOpen] = (0, import_react14.useState)(false);
+  const selected = options2.find((opt) => opt.value === value) ?? options2[0];
+  const items = (0, import_react14.useMemo)(
+    () => options2.map((opt) => ({
+      id: opt.value,
+      disabled,
+      label: opt.hint ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "dmh-menu-opt", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dmh-menu-opt-title", children: opt.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dmh-menu-opt-hint", children: opt.hint })
+      ] }) : opt.label
+    })),
+    [disabled, options2]
+  );
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+    import_dsh_client_ui_primitives6.Menu,
+    {
+      open: open && !disabled,
+      onClose: () => setOpen(false),
+      portal: true,
+      align: "start",
+      minWidthFromAnchor: true,
+      selectedId: value,
+      listClassName: "dmh-option-menu",
+      items,
+      onSelect: (id2) => {
+        setOpen(false);
+        if (id2 !== value) onChange(id2);
+      },
+      anchor: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: `dmh-selector${className ? ` ${className}` : ""}`,
+          "aria-label": ariaLabel,
+          "aria-haspopup": "menu",
+          "aria-expanded": open && !disabled,
+          disabled,
+          onClick: () => setOpen((cur) => !cur),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dmh-selector-label", children: selected?.label ?? value }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives6.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
+          ]
+        }
+      )
+    }
+  );
+}
+
+// packages/modules/model-hub/src/client/AuxiliaryModelsCard.tsx
 var import_jsx_runtime10 = require("react/jsx-runtime");
+function readModelValue(ns, fallback) {
+  const saved = ns?.value?.model;
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    const rec = saved;
+    if (typeof rec.provider === "string" && rec.provider && typeof rec.model === "string" && rec.model) {
+      return { provider: rec.provider, model: rec.model };
+    }
+  }
+  if (saved === "automatic" || saved === "auxiliary" || saved === "primary") {
+    return saved;
+  }
+  return fallback;
+}
+function readEffortValue(ns) {
+  return typeof ns?.value?.reasoningEffort === "string" ? ns.value.reasoningEffort : "";
+}
+function encodeRouteKey(value) {
+  return typeof value === "string" ? value : JSON.stringify([value.provider, value.model]);
+}
+function decodeRouteKey(key) {
+  if (key === "automatic" || key === "auxiliary" || key === "primary") return key;
+  try {
+    const parsed = JSON.parse(key);
+    if (Array.isArray(parsed) && typeof parsed[0] === "string" && typeof parsed[1] === "string") {
+      return { provider: parsed[0], model: parsed[1] };
+    }
+  } catch {
+  }
+  return "automatic";
+}
+function normalizeEfforts(raw) {
+  if (Array.isArray(raw)) {
+    return raw.filter((item) => Boolean(item && typeof item.id === "string"));
+  }
+  if (raw && typeof raw === "object") {
+    return Object.keys(raw).map((id2) => ({ id: id2, name: id2 }));
+  }
+  return [];
+}
+function resolveSlotLabel(slot, localeId, t) {
+  if (slot.id === "session-title") {
+    const translated = t("auxiliary.slot.sessionTitle");
+    if (translated !== "auxiliary.slot.sessionTitle") return translated;
+  }
+  if (typeof slot.label === "string" && slot.label.trim()) return slot.label.trim();
+  if (slot.label && typeof slot.label === "object") {
+    const baseLang = localeId.split(/[-_]/)[0]?.toLowerCase() ?? "en";
+    const picked = slot.label[localeId] ?? slot.label[baseLang] ?? slot.label.en ?? Object.values(slot.label).find((v) => typeof v === "string" && v.trim());
+    if (picked) return picked;
+  }
+  return slot.id;
+}
+function AuxiliaryModelsCard({
+  ctx,
+  state,
+  writable,
+  t,
+  onReload,
+  showToast
+}) {
+  const [busyNs, setBusyNs] = (0, import_react15.useState)();
+  const localeId = (0, import_react15.useMemo)(() => {
+    try {
+      const snap = ctx?.locale?.getSnapshot?.();
+      if (typeof snap?.locale === "string" && snap.locale) return snap.locale;
+      if (typeof snap?.id === "string" && snap.id) return snap.id;
+    } catch {
+    }
+    return typeof navigator !== "undefined" ? navigator.language || "en" : "en";
+  }, [ctx]);
+  const { routeOptions, effortMap } = (0, import_react15.useMemo)(() => {
+    const options2 = [];
+    const efforts = /* @__PURE__ */ new Map();
+    for (const group of state?.catalogGroups ?? []) {
+      const groupName = group.name || group.id;
+      for (const model of group.models ?? []) {
+        const key = JSON.stringify([group.id, model.id]);
+        options2.push({
+          value: key,
+          label: model.name && model.name !== model.id ? `${model.name} (${groupName})` : `${model.id} (${groupName})`,
+          hint: `${group.id}/${model.id}`
+        });
+        const list = normalizeEfforts(model.reasoningEfforts);
+        if (list.length > 0) efforts.set(key, list);
+      }
+    }
+    return { routeOptions: options2, effortMap: efforts };
+  }, [state?.catalogGroups]);
+  const mutateAuxiliary = (0, import_react15.useCallback)(
+    async (ns, edits) => {
+      if (!ctx?.remote?.settings?.mutate) return;
+      setBusyNs(ns.ns);
+      try {
+        const res = await ctx.remote.settings.mutate(ns.ns, edits, ns.revision);
+        if (!res?.ok) {
+          throw new Error(res?.error?.message || t("auxiliary.saveFailed"));
+        }
+        await onReload();
+      } catch (err2) {
+        showToast(err2 instanceof Error ? err2.message : t("auxiliary.saveFailed"), true);
+      } finally {
+        setBusyNs(void 0);
+      }
+    },
+    [ctx, onReload, showToast, t]
+  );
+  if (!state) return null;
+  const sharedModel = readModelValue(state.sharedNamespace, "automatic");
+  const sharedModelKey = encodeRouteKey(sharedModel);
+  const sharedEffort = readEffortValue(state.sharedNamespace);
+  const sharedEfforts = effortMap.get(sharedModelKey) ?? [];
+  const sharedOptions = [
+    { value: "automatic", label: t("auxiliary.automatic"), hint: t("auxiliary.automaticHint") },
+    ...routeOptions
+  ];
+  const editableSlots = state.slots.filter((slot) => Boolean(state.slotNamespaces[slot.settingsNs]));
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-auxiliary-card", "data-testid": "dsh-model-hub-auxiliary", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-auxiliary-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-auxiliary-title", children: t("auxiliary.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-auxiliary-desc", children: t("auxiliary.subtitle") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-auxiliary-list", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-auxiliary-row", "data-auxiliary-slot": "default", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-auxiliary-label", children: t("auxiliary.defaultModel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-auxiliary-controls", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-auxiliary-picker", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            OptionMenu,
+            {
+              ariaLabel: t("auxiliary.defaultModel"),
+              value: sharedModelKey,
+              options: sharedOptions,
+              disabled: !writable || busyNs === state.sharedNamespace.ns,
+              onChange: (nextKey) => {
+                const nextModel = decodeRouteKey(nextKey);
+                void mutateAuxiliary(state.sharedNamespace, [
+                  { op: "set", path: ["model"], value: nextModel },
+                  { op: "unset", path: ["reasoningEffort"] }
+                ]);
+              }
+            }
+          ) }),
+          sharedEfforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-auxiliary-effort", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            OptionMenu,
+            {
+              ariaLabel: `${t("auxiliary.defaultModel")} \xB7 ${t("auxiliary.effort")}`,
+              value: sharedEffort,
+              options: [
+                { value: "", label: t("auxiliary.effortDefault") },
+                ...sharedEfforts.map((e) => ({ value: e.id, label: e.name || e.id }))
+              ],
+              disabled: !writable || busyNs === state.sharedNamespace.ns,
+              onChange: (nextEffort) => {
+                void mutateAuxiliary(
+                  state.sharedNamespace,
+                  nextEffort ? [{ op: "set", path: ["reasoningEffort"], value: nextEffort }] : [{ op: "unset", path: ["reasoningEffort"] }]
+                );
+              }
+            }
+          ) }) : null
+        ] })
+      ] }),
+      editableSlots.map((slot) => {
+        const ns = state.slotNamespaces[slot.settingsNs];
+        const fallbackPolicy = slot.defaultModel === "primary" ? "primary" : "auxiliary";
+        const slotModel = readModelValue(ns, fallbackPolicy);
+        const slotModelKey = encodeRouteKey(slotModel);
+        const slotEffort = readEffortValue(ns);
+        const slotEfforts = effortMap.get(slotModelKey) ?? [];
+        const label = resolveSlotLabel(slot, localeId, t);
+        const taskOptions = [
+          { value: "auxiliary", label: t("auxiliary.followDefault") },
+          { value: "primary", label: t("auxiliary.followPrimary") },
+          ...routeOptions
+        ];
+        return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-auxiliary-row", "data-auxiliary-slot": slot.id, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-auxiliary-label", children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-auxiliary-controls", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-auxiliary-picker", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+              OptionMenu,
+              {
+                ariaLabel: label,
+                value: slotModelKey,
+                options: taskOptions,
+                disabled: !writable || busyNs === ns.ns,
+                onChange: (nextKey) => {
+                  const nextModel = decodeRouteKey(nextKey);
+                  void mutateAuxiliary(ns, [
+                    { op: "set", path: ["model"], value: nextModel },
+                    { op: "unset", path: ["reasoningEffort"] }
+                  ]);
+                }
+              }
+            ) }),
+            slotEfforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-auxiliary-effort", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+              OptionMenu,
+              {
+                ariaLabel: `${label} \xB7 ${t("auxiliary.effort")}`,
+                value: slotEffort,
+                options: [
+                  { value: "", label: t("auxiliary.effortDefault") },
+                  ...slotEfforts.map((e) => ({ value: e.id, label: e.name || e.id }))
+                ],
+                disabled: !writable || busyNs === ns.ns,
+                onChange: (nextEffort) => {
+                  void mutateAuxiliary(
+                    ns,
+                    nextEffort ? [{ op: "set", path: ["reasoningEffort"], value: nextEffort }] : [{ op: "unset", path: ["reasoningEffort"] }]
+                  );
+                }
+              }
+            ) }) : null
+          ] })
+        ] }, slot.id);
+      })
+    ] })
+  ] });
+}
+
+// packages/modules/model-hub/src/client/ModelRowCompact.tsx
+var import_react16 = require("react");
+var import_dsh_client_ui_primitives7 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime11 = require("react/jsx-runtime");
 function ModelRowCompact({
   model,
   disabled,
@@ -18480,8 +18635,8 @@ function ModelRowCompact({
   const levels = Object.keys(model.reasoningEfforts ?? {}).filter((level) => level !== "off");
   const hasVision = Boolean(model.input?.includes("image"));
   const capacity = formatTokenCapacity(model.contextWindow);
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-model-row", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-model-row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
       "button",
       {
         type: "button",
@@ -18489,16 +18644,16 @@ function ModelRowCompact({
         title: model.id,
         onClick: onEdit,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dmh-model-title-line", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-model-name", children: model.name || model.id }),
-            capacity ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives7.Tag, { tone: "quiet", children: capacity }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dmh-model-title-line", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-model-name", children: model.name || model.id }),
+            capacity ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Tag, { tone: "quiet", children: capacity }) : null
           ] }),
-          model.name && model.name !== model.id ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-model-id", children: model.id }) : null
+          model.name && model.name !== model.id ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-model-id", children: model.id }) : null
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-model-controls", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-model-controls", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         import_dsh_client_ui_primitives7.Pill,
         {
           active: hasVision,
@@ -18510,7 +18665,7 @@ function ModelRowCompact({
           children: hasVision ? t("models.visionOn") : t("models.visionOff")
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         import_dsh_client_ui_primitives7.Pill,
         {
           active: levels.length > 0,
@@ -18520,7 +18675,7 @@ function ModelRowCompact({
           children: levels.length > 0 ? levels.join(" \xB7 ") : t("models.noThinking")
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         import_dsh_client_ui_primitives7.Button,
         {
           variant: "ghost",
@@ -18528,11 +18683,11 @@ function ModelRowCompact({
           className: "dmh-icon-btn",
           "aria-label": t(disabled ? "models.view" : "models.edit"),
           title: t(disabled ? "models.view" : "models.edit"),
-          icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives7.IconEditOutlineRegular, { size: 14 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.IconEditOutlineRegular, { size: 14 }),
           onClick: onEdit
         }
       ),
-      !disabled ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      !disabled ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         import_dsh_client_ui_primitives7.Button,
         {
           variant: "ghost",
@@ -18540,7 +18695,7 @@ function ModelRowCompact({
           className: "dmh-icon-btn dmh-icon-btn--danger",
           "aria-label": t("actions.remove"),
           title: t("actions.remove"),
-          icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives7.IconTrashOutlineRegular, { size: 14 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.IconTrashOutlineRegular, { size: 14 }),
           onClick: onRemove
         }
       ) : null
@@ -18561,11 +18716,11 @@ function ModelEditorModal({
   onClose,
   onApply
 }) {
-  const [draft, setDraft] = (0, import_react15.useState)(() => model ?? { id: "" });
-  const [contextText, setContextText] = (0, import_react15.useState)(() => capacityText(model?.contextWindow));
-  const [outputText, setOutputText] = (0, import_react15.useState)(() => capacityText(model?.maxTokens));
-  const [showWire, setShowWire] = (0, import_react15.useState)(false);
-  (0, import_react15.useEffect)(() => {
+  const [draft, setDraft] = (0, import_react16.useState)(() => model ?? { id: "" });
+  const [contextText, setContextText] = (0, import_react16.useState)(() => capacityText(model?.contextWindow));
+  const [outputText, setOutputText] = (0, import_react16.useState)(() => capacityText(model?.maxTokens));
+  const [showWire, setShowWire] = (0, import_react16.useState)(false);
+  (0, import_react16.useEffect)(() => {
     if (!model) return;
     setDraft(model);
     setContextText(capacityText(model.contextWindow));
@@ -18621,7 +18776,7 @@ function ModelEditorModal({
     }
     onApply(next);
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
     import_dsh_client_ui_primitives7.Modal,
     {
       open,
@@ -18629,30 +18784,30 @@ function ModelEditorModal({
       title: model.name || model.id,
       description: `${providerName} \xB7 ${t("models.editTitle")}`,
       closeLabel: t("actions.close"),
-      footer: disabled ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "outline", onClick: onClose, children: t("actions.close") }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-modal-footer-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      footer: disabled ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "outline", onClick: onClose, children: t("actions.close") }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-modal-footer-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           import_dsh_client_ui_primitives7.Button,
           {
             variant: "outline",
             size: "sm",
             disabled: !id2,
-            icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives7.IconSettingsOutlineRegular, { size: 14 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.IconSettingsOutlineRegular, { size: 14 }),
             onClick: handleAutoFill,
             children: t("models.autoOne")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-actions-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "ghost", onClick: onClose, children: t("actions.cancel") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "primary", disabled: !canApply, onClick: apply16, children: t("models.apply") })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-actions-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "ghost", onClick: onClose, children: t("actions.cancel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "primary", disabled: !canApply, onClick: apply16, children: t("models.apply") })
         ] })
       ] }),
-      children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-modal-sections", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "dmh-modal-section", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-section-label", children: t("models.identity") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-form-grid", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "dmh-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-label", children: t("models.modelId") }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-modal-sections", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "dmh-modal-section", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dmh-section-label", children: t("models.identity") }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-form-grid", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "dmh-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-label", children: t("models.modelId") }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
                 import_dsh_client_ui_primitives7.Input,
                 {
                   value: draft.id,
@@ -18662,9 +18817,9 @@ function ModelEditorModal({
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "dmh-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-label", children: t("models.displayName") }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "dmh-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-label", children: t("models.displayName") }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
                 import_dsh_client_ui_primitives7.Input,
                 {
                   value: draft.name ?? "",
@@ -18675,14 +18830,14 @@ function ModelEditorModal({
               )
             ] })
           ] }),
-          duplicate ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "dmh-field-error", role: "status", children: t("models.duplicateId") }) : null
+          duplicate ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "dmh-field-error", role: "status", children: t("models.duplicateId") }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "dmh-modal-section", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-section-label", children: t("models.capabilities") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-form-grid", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "dmh-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-label", children: t("models.contextWindow") }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "dmh-modal-section", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dmh-section-label", children: t("models.capabilities") }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-form-grid", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "dmh-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-label", children: t("models.contextWindow") }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
                 import_dsh_client_ui_primitives7.Input,
                 {
                   value: contextText,
@@ -18693,9 +18848,9 @@ function ModelEditorModal({
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "dmh-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-label", children: t("models.maxTokens") }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "dmh-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-label", children: t("models.maxTokens") }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
                 import_dsh_client_ui_primitives7.Input,
                 {
                   value: outputText,
@@ -18707,12 +18862,12 @@ function ModelEditorModal({
               )
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-setting-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-setting-copy", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-setting-title", children: t("models.imageInput") }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-setting-hint", children: t("models.toggleVisionHint") })
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-setting-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-setting-copy", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-setting-title", children: t("models.imageInput") }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-setting-hint", children: t("models.toggleVisionHint") })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
               import_dsh_client_ui_primitives7.Switch,
               {
                 label: t("models.imageInput"),
@@ -18723,10 +18878,10 @@ function ModelEditorModal({
             )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "dmh-modal-section", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-section-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-section-label", children: t("models.thinking") }),
-            !isGemini && activeLevels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "dmh-modal-section", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-section-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-section-label", children: t("models.thinking") }),
+            !isGemini && activeLevels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
               import_dsh_client_ui_primitives7.Button,
               {
                 variant: "ghost",
@@ -18737,9 +18892,9 @@ function ModelEditorModal({
               }
             ) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dmh-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dmh-label", children: t("models.thinkingLevels") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-pill-row", children: allowedLevels.map((level) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-label", children: t("models.thinkingLevels") }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dmh-pill-row", children: allowedLevels.map((level) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
               import_dsh_client_ui_primitives7.Pill,
               {
                 active: activeLevels.includes(level),
@@ -18751,12 +18906,12 @@ function ModelEditorModal({
               level
             )) })
           ] }),
-          showWire && !isGemini && efforts ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dmh-form-grid", children: activeLevels.map((level) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "dmh-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dmh-label", children: [
+          showWire && !isGemini && efforts ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dmh-form-grid", children: activeLevels.map((level) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "dmh-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dmh-label", children: [
               level,
               " \u2192 wire"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
               import_dsh_client_ui_primitives7.Input,
               {
                 value: efforts[level] ?? "",
@@ -18775,69 +18930,9 @@ function ModelEditorModal({
   );
 }
 
-// packages/modules/model-hub/src/client/OptionMenu.tsx
-var import_react16 = require("react");
-var import_dsh_client_ui_primitives8 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime11 = require("react/jsx-runtime");
-function OptionMenu({
-  ariaLabel,
-  value,
-  options: options2,
-  disabled,
-  onChange,
-  className
-}) {
-  const [open, setOpen] = (0, import_react16.useState)(false);
-  const selected = options2.find((opt) => opt.value === value) ?? options2[0];
-  const items = (0, import_react16.useMemo)(
-    () => options2.map((opt) => ({
-      id: opt.value,
-      disabled,
-      label: opt.hint ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dmh-menu-opt", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-menu-opt-title", children: opt.label }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-menu-opt-hint", children: opt.hint })
-      ] }) : opt.label
-    })),
-    [disabled, options2]
-  );
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-    import_dsh_client_ui_primitives8.Menu,
-    {
-      open: open && !disabled,
-      onClose: () => setOpen(false),
-      portal: true,
-      align: "start",
-      minWidthFromAnchor: true,
-      selectedId: value,
-      listClassName: "dmh-option-menu",
-      items,
-      onSelect: (id2) => {
-        setOpen(false);
-        if (id2 !== value) onChange(id2);
-      },
-      anchor: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: `dmh-selector${className ? ` ${className}` : ""}`,
-          "aria-label": ariaLabel,
-          "aria-haspopup": "menu",
-          "aria-expanded": open && !disabled,
-          disabled,
-          onClick: () => setOpen((cur) => !cur),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dmh-selector-label", children: selected?.label ?? value }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
-          ]
-        }
-      )
-    }
-  );
-}
-
 // packages/modules/model-hub/src/client/ProxyHubPanel.tsx
 var import_react18 = require("react");
-var import_dsh_client_ui_primitives9 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives8 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/model-hub/src/client/proxy-logos.tsx
 var import_react17 = require("react");
@@ -19321,7 +19416,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
   const connectedCount = proxies.filter((p) => p.connected).length;
   return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-stack", children: [
     hostStale ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-alert dmh-alert--warn", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconWarningOutlineRegular, { size: 16, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconWarningOutlineRegular, { size: 16, "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t("proxy.hostRestartRequired").replace("{client}", PLUGIN_VERSION).replace("{host}", gateway?.hostVersion || "<0.1.4") })
     ] }) : null,
     /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-gateway-bar", children: [
@@ -19335,19 +19430,19 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
         ),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dmh-gateway-title", children: t("proxy.gatewayTitle") }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dmh-gateway-url", children: gateway?.running ? gateway.baseUrl : t("proxy.gatewayStarting") }),
-        gateway?.hostVersion ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_dsh_client_ui_primitives9.Tag, { tone: "quiet", children: [
+        gateway?.hostVersion ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_dsh_client_ui_primitives8.Tag, { tone: "quiet", children: [
           "v",
           gateway.hostVersion
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: connectedCount > 0 ? "success" : "quiet", children: t("proxy.connectedCount").replace("{connected}", String(connectedCount)).replace("{total}", String(proxies.length)) })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: connectedCount > 0 ? "success" : "quiet", children: t("proxy.connectedCount").replace("{connected}", String(connectedCount)).replace("{total}", String(proxies.length)) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-        import_dsh_client_ui_primitives9.Button,
+        import_dsh_client_ui_primitives8.Button,
         {
           variant: "ghost",
           size: "sm",
           disabled: refreshing,
-          icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconRefreshOutlineRegular, { size: 14 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconRefreshOutlineRegular, { size: 14 }),
           onClick: () => void loadProxies(true),
           children: t("actions.refresh")
         }
@@ -19363,8 +19458,8 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
           /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-row-copy", children: [
             /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-row-title-line", children: [
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dmh-row-title", children: proxy.meta.shortName }),
-              proxy.connected ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "success", children: proxy.syncedToDsh ? t("proxy.syncedBadge").replace("{count}", String(proxy.syncedModelCount)) : t("proxy.connected") }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "quiet", children: t("proxy.notConnected") }),
-              !proxy.connected && proxy.detectedLocal ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "info", children: t("proxy.localReady") }) : null
+              proxy.connected ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: "success", children: proxy.syncedToDsh ? t("proxy.syncedBadge").replace("{count}", String(proxy.syncedModelCount)) : t("proxy.connected") }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: "quiet", children: t("proxy.notConnected") }),
+              !proxy.connected && proxy.detectedLocal ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: "info", children: t("proxy.localReady") }) : null
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dmh-row-sub", children: proxy.connected ? proxy.accountLabel || t("proxy.connected") : proxy.meta.localSourceHint }),
             proxy.lastError ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dmh-field-error", children: proxy.lastError }) : null
@@ -19372,7 +19467,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dmh-actions-row", children: proxy.connected ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            import_dsh_client_ui_primitives9.Button,
+            import_dsh_client_ui_primitives8.Button,
             {
               variant: proxy.syncedToDsh ? "outline" : "primary",
               size: "sm",
@@ -19382,7 +19477,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
             }
           ),
           !proxy.meta.keyless && accountCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            import_dsh_client_ui_primitives9.Button,
+            import_dsh_client_ui_primitives8.Button,
             {
               variant: "ghost",
               size: "sm",
@@ -19393,7 +19488,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
           ) : null
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            import_dsh_client_ui_primitives9.Button,
+            import_dsh_client_ui_primitives8.Button,
             {
               variant: "outline",
               size: "sm",
@@ -19403,7 +19498,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
             }
           ),
           hasAltMethods ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            import_dsh_client_ui_primitives9.Button,
+            import_dsh_client_ui_primitives8.Button,
             {
               variant: "ghost",
               size: "sm",
@@ -19419,7 +19514,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
       const proxy = proxies.find(({ meta }) => meta.id === accountsProvider.meta.id) ?? accountsProvider;
       const busy = busyId === proxy.meta.id;
       return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-        import_dsh_client_ui_primitives9.Modal,
+        import_dsh_client_ui_primitives8.Modal,
         {
           open: true,
           title: `${proxy.meta.shortName} \xB7 ${t("proxy.accounts")}`,
@@ -19427,12 +19522,12 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
           closeLabel: t("actions.close"),
           onClose: () => setAccountsProvider(void 0),
           footer: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            import_dsh_client_ui_primitives9.Button,
+            import_dsh_client_ui_primitives8.Button,
             {
               variant: "outline",
               size: "sm",
               disabled: busy || !proxy.methods.length && !proxy.detectedLocal,
-              icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconPlusOutlineRegular, { size: 14 }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconPlusOutlineRegular, { size: 14 }),
               onClick: () => {
                 setAccountsProvider(void 0);
                 if (proxy.methods.length > 1 || proxy.detectedLocal) handleOpenOtherMethods(proxy);
@@ -19444,11 +19539,11 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
           children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dmh-list", children: proxy.accounts.map((account) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-account-row", children: [
             /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-row-title-line", children: [
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dmh-row-title", children: accountLabel(account) }),
-              account.active ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "success", children: t("proxy.activeAccount") }) : null
+              account.active ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: "success", children: t("proxy.activeAccount") }) : null
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-actions-row", children: [
               !account.active ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                import_dsh_client_ui_primitives9.Button,
+                import_dsh_client_ui_primitives8.Button,
                 {
                   variant: "outline",
                   size: "sm",
@@ -19458,7 +19553,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                 }
               ) : null,
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                import_dsh_client_ui_primitives9.Button,
+                import_dsh_client_ui_primitives8.Button,
                 {
                   variant: "ghost",
                   size: "sm",
@@ -19466,7 +19561,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                   disabled: busy,
                   title: t("proxy.signOut"),
                   "aria-label": `${t("proxy.signOut")} ${accountLabel(account)}`,
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconTrashOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconTrashOutlineRegular, { size: 14 }),
                   onClick: () => void handleAccountAction(proxy, account.id, "signOut")
                 }
               )
@@ -19476,7 +19571,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
       );
     })() : null,
     /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-      import_dsh_client_ui_primitives9.Modal,
+      import_dsh_client_ui_primitives8.Modal,
       {
         open: authProvider !== void 0,
         onClose: closeAuthModal,
@@ -19486,7 +19581,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
           authMode === "session" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
             authBusy && !authSession ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "dmh-muted", children: t("proxy.openingBrowser") }) : null,
             authError && !authSession ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-alert dmh-alert--error", role: "alert", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconWarningOutlineRegular, { size: 15, "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconWarningOutlineRegular, { size: 15, "aria-hidden": "true" }),
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: authError })
             ] }) : null,
             authSession ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
@@ -19494,7 +19589,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
               authSession.userCode ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dmh-code-box", children: authSession.userCode }) : null,
               authSession.url ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-stack dmh-stack--tight", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dmh-actions-row", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                  import_dsh_client_ui_primitives9.Button,
+                  import_dsh_client_ui_primitives8.Button,
                   {
                     variant: "outline",
                     size: "sm",
@@ -19519,7 +19614,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
               ] }) : null,
               authSession.status === "awaiting_code" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-inline-form", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                  import_dsh_client_ui_primitives9.Input,
+                  import_dsh_client_ui_primitives8.Input,
                   {
                     className: "dmh-grow",
                     value: codeInput,
@@ -19533,7 +19628,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                   }
                 ),
                 /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                  import_dsh_client_ui_primitives9.Button,
+                  import_dsh_client_ui_primitives8.Button,
                   {
                     variant: "primary",
                     size: "md",
@@ -19545,13 +19640,13 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
               ] }) : null,
               authSession.status === "pending" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "dmh-muted", children: t("proxy.waitingAuth") }) : null,
               authSession.status === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-alert dmh-alert--error", role: "alert", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconWarningOutlineRegular, { size: 15, "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconWarningOutlineRegular, { size: 15, "aria-hidden": "true" }),
                 /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: authSession.error || t("proxy.authFailed") })
               ] }) : null
             ] }) : null,
             /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-modal-footer-row", children: [
               authError || authSession?.status === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                import_dsh_client_ui_primitives9.Button,
+                import_dsh_client_ui_primitives8.Button,
                 {
                   variant: "primary",
                   size: "sm",
@@ -19561,7 +19656,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                 }
               ) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", {}),
               authProvider.methods.length > 1 || authProvider.detectedLocal ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                import_dsh_client_ui_primitives9.Button,
+                import_dsh_client_ui_primitives8.Button,
                 {
                   variant: "ghost",
                   size: "sm",
@@ -19579,7 +19674,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
           ] }) : null,
           authMode === "methods" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-method-list", children: [
             authProvider.methods.map((method) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-              import_dsh_client_ui_primitives9.Button,
+              import_dsh_client_ui_primitives8.Button,
               {
                 variant: method.index === 0 ? "primary" : "outline",
                 size: "md",
@@ -19590,7 +19685,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
               method.index
             )),
             authProvider.detectedLocal ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-              import_dsh_client_ui_primitives9.Button,
+              import_dsh_client_ui_primitives8.Button,
               {
                 variant: "ghost",
                 size: "sm",
@@ -19622,7 +19717,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                     onChange: (nextVal) => setPromptValues((prev) => ({ ...prev, [prompt.key]: nextVal }))
                   }
                 ) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                  import_dsh_client_ui_primitives9.Input,
+                  import_dsh_client_ui_primitives8.Input,
                   {
                     type: prompt.type === "password" ? "password" : "text",
                     value: val,
@@ -19634,7 +19729,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
             }),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-modal-footer-row", children: [
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                import_dsh_client_ui_primitives9.Button,
+                import_dsh_client_ui_primitives8.Button,
                 {
                   variant: "ghost",
                   size: "sm",
@@ -19644,7 +19739,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                import_dsh_client_ui_primitives9.Button,
+                import_dsh_client_ui_primitives8.Button,
                 {
                   variant: "primary",
                   size: "sm",
@@ -19659,7 +19754,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-      import_dsh_client_ui_primitives9.Modal,
+      import_dsh_client_ui_primitives8.Modal,
       {
         open: syncProvider !== void 0,
         onClose: () => setSyncProvider(void 0),
@@ -19668,7 +19763,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
         footer: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-modal-footer-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "dmh-switch-inline", children: [
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-              import_dsh_client_ui_primitives9.Switch,
+              import_dsh_client_ui_primitives8.Switch,
               {
                 checked: autoConfigOnSync,
                 label: t("models.autoOnImport"),
@@ -19679,9 +19774,9 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t("models.autoOnImport") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-actions-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "ghost", onClick: () => setSyncProvider(void 0), children: t("actions.cancel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Button, { variant: "ghost", onClick: () => setSyncProvider(void 0), children: t("actions.cancel") }),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-              import_dsh_client_ui_primitives9.Button,
+              import_dsh_client_ui_primitives8.Button,
               {
                 variant: "primary",
                 disabled: syncLoading || syncSaving || selectedIds.size === 0,
@@ -19694,10 +19789,10 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
         children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-stack", children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-toolbar", children: [
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-              import_dsh_client_ui_primitives9.Input,
+              import_dsh_client_ui_primitives8.Input,
               {
                 className: "dmh-grow",
-                icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconSearchOutlineRegular, { size: 15 }),
+                icon: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconSearchOutlineRegular, { size: 15 }),
                 value: modelSearch,
                 placeholder: t("models.searchPlaceholder"),
                 onChange: (e) => setModelSearch(e.target.value)
@@ -19705,7 +19800,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
             ),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-actions-row", children: [
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                import_dsh_client_ui_primitives9.Button,
+                import_dsh_client_ui_primitives8.Button,
                 {
                   variant: "ghost",
                   size: "sm",
@@ -19713,12 +19808,12 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                   children: t("actions.selectAll")
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "ghost", size: "sm", onClick: () => setSelectedIds(/* @__PURE__ */ new Set()), children: t("actions.clearAll") })
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Button, { variant: "ghost", size: "sm", onClick: () => setSelectedIds(/* @__PURE__ */ new Set()), children: t("actions.clearAll") })
             ] })
           ] }),
           syncLoading ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dmh-empty", children: t("proxy.discovering") }) : filteredDiscovered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dmh-empty", children: t("models.noMatches") }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-picker-scroll", children: [
             discovered.some((model) => model.fallback) ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-alert dmh-alert--warn", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t("proxy.catalogFallback") })
             ] }) : null,
             filteredDiscovered.map((m) => {
@@ -19726,7 +19821,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
               const efforts = m.reasoningEfforts ? Object.keys(m.reasoningEfforts).filter((k) => k !== "off") : [];
               return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-picker-row", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-                  import_dsh_client_ui_primitives9.Checkbox,
+                  import_dsh_client_ui_primitives8.Checkbox,
                   {
                     checked,
                     onChange: (next) => {
@@ -19744,9 +19839,9 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
                   m.name !== m.id ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dmh-model-id", children: m.id }) : null
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dmh-picker-tags", children: [
-                  m.contextWindow ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "quiet", children: formatTokenCapacity(m.contextWindow) }) : null,
-                  m.input.includes("image") ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "success", children: t("models.visionOn") }) : null,
-                  efforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "outline", children: efforts.join("\xB7") }) : null
+                  m.contextWindow ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: "quiet", children: formatTokenCapacity(m.contextWindow) }) : null,
+                  m.input.includes("image") ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: "success", children: t("models.visionOn") }) : null,
+                  efforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives8.Tag, { tone: "outline", children: efforts.join("\xB7") }) : null
                 ] })
               ] }, m.id);
             })
@@ -19822,6 +19917,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
   const [loading, setLoading] = (0, import_react19.useState)(true);
   const [writable, setWritable] = (0, import_react19.useState)(true);
   const [rows, setRows] = (0, import_react19.useState)([]);
+  const [auxiliaryState, setAuxiliaryState] = (0, import_react19.useState)();
   const [piAiRevision, setPiAiRevision] = (0, import_react19.useState)();
   const [toast, setToast] = (0, import_react19.useState)();
   const [expandedProvider, setExpandedProvider] = (0, import_react19.useState)();
@@ -19899,6 +19995,38 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       }
       const piAiNs = namespaces.get("llm-pi-ai");
       setPiAiRevision(typeof piAiNs?.revision === "number" ? piAiNs.revision : void 0);
+      const auxiliaryNs = namespaces.get("auxiliary-model");
+      const rawAuxiliarySlots = catalogRes?.ok && Array.isArray(catalogRes.value?.auxiliarySlots) ? catalogRes.value.auxiliarySlots : void 0;
+      if (auxiliaryNs && rawAuxiliarySlots) {
+        const slotNamespaces = {};
+        for (const slot of rawAuxiliarySlots) {
+          if (slot?.settingsNs && namespaces.has(slot.settingsNs)) {
+            const nsEntry = namespaces.get(slot.settingsNs);
+            slotNamespaces[slot.settingsNs] = {
+              ns: slot.settingsNs,
+              ...typeof nsEntry?.revision === "number" ? { revision: nsEntry.revision } : {},
+              ...nsEntry?.value && typeof nsEntry.value === "object" ? { value: nsEntry.value } : {}
+            };
+          }
+        }
+        const catalogGroupsForAux = (catalogRes?.ok && Array.isArray(catalogRes.value?.groups) ? catalogRes.value.groups : []).filter((g) => g && typeof g.id === "string" && Array.isArray(g.models)).map((g) => ({
+          id: String(g.id),
+          ...typeof g.name === "string" ? { name: g.name } : {},
+          models: g.models.filter((m) => m && typeof m.id === "string")
+        }));
+        setAuxiliaryState({
+          sharedNamespace: {
+            ns: "auxiliary-model",
+            ...typeof auxiliaryNs?.revision === "number" ? { revision: auxiliaryNs.revision } : {},
+            ...auxiliaryNs?.value && typeof auxiliaryNs.value === "object" ? { value: auxiliaryNs.value } : {}
+          },
+          slotNamespaces,
+          slots: rawAuxiliarySlots,
+          catalogGroups: catalogGroupsForAux
+        });
+      } else {
+        setAuxiliaryState(void 0);
+      }
       const catalogGroups = catalogRes?.ok && Array.isArray(catalogRes.value?.groups) ? catalogRes.value.groups : [];
       const hasCatalog = catalogRes?.ok === true && Array.isArray(catalogRes.value?.groups);
       const catalogModelsByProvider = /* @__PURE__ */ new Map();
@@ -20412,7 +20540,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
   };
   return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-root", children: [
     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-top", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-      import_dsh_client_ui_primitives10.SegmentedControl,
+      import_dsh_client_ui_primitives9.SegmentedControl,
       {
         id: topTabsId,
         label: t("settings.title"),
@@ -20443,28 +20571,28 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         role: "status",
         className: `dmh-alert ${toast.isError ? "dmh-alert--error" : "dmh-alert--success"}`,
         children: [
-          toast.isError ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconWarningOutlineRegular, { size: 16, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconCheckCircleOutlineRegular, { size: 16, "aria-hidden": "true" }),
+          toast.isError ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconWarningOutlineRegular, { size: 16, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconCheckCircleOutlineRegular, { size: 16, "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-alert-text", children: toast.text }),
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Button, { variant: "ghost", size: "sm", onClick: () => setToast(void 0), children: t("actions.close") })
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "ghost", size: "sm", onClick: () => setToast(void 0), children: t("actions.close") })
         ]
       }
     ) : null,
     !writable ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-alert dmh-alert--warn", role: "status", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconWarningOutlineRegular, { size: 16, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconWarningOutlineRegular, { size: 16, "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: t("messages.readOnly") })
     ] }) : null,
     tab === "configured" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-tab-body", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-empty", role: "status", children: t("messages.loading") }) : configuredRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-empty-box", children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "dmh-muted", children: t("messages.noProviders") }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-actions-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Button, { variant: "primary", size: "sm", onClick: () => setTab("proxies"), children: t("tabs.proxies") }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Button, { variant: "outline", size: "sm", onClick: () => setTab("add"), children: t("tabs.add") })
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "primary", size: "sm", onClick: () => setTab("proxies"), children: t("tabs.proxies") }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "outline", size: "sm", onClick: () => setTab("add"), children: t("tabs.add") })
       ] })
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-stack", children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-        import_dsh_client_ui_primitives10.Input,
+        import_dsh_client_ui_primitives9.Input,
         {
           type: "search",
-          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconSearchOutlineRegular, { size: 16 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconSearchOutlineRegular, { size: 16 }),
           "aria-label": t("models.catalogSearch"),
           placeholder: t("models.catalogSearch"),
           value: catalogSearch,
@@ -20542,9 +20670,9 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                         proxyId ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-avatar", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ProxyLogo, { id: proxyId, size: 18 }) }) : null,
                         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-row-copy", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-row-title-line", children: [
                           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-row-title", children: row.displayName }),
-                          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "quiet", children: rowModels.length > 0 ? t("badges.modelCount").replace("{count}", String(rowModels.length)) : t("models.defaultCatalog") }),
-                          proxyId ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "info", children: t("badges.proxy") }) : protocolTag ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "outline", children: protocolTag }) : null,
-                          !isReadOnlyProvider && !proxyId && !row.keyConfigured ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "warning", children: t("form.keyMissing") }) : null
+                          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "quiet", children: rowModels.length > 0 ? t("badges.modelCount").replace("{count}", String(rowModels.length)) : t("models.defaultCatalog") }),
+                          proxyId ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "info", children: t("badges.proxy") }) : protocolTag ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "outline", children: protocolTag }) : null,
+                          !isReadOnlyProvider && !proxyId && !row.keyConfigured ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "warning", children: t("form.keyMissing") }) : null
                         ] }) })
                       ] }),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
@@ -20554,19 +20682,19 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                           onClick: (event) => event.stopPropagation(),
                           children: [
                             row.removable && writable ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                              import_dsh_client_ui_primitives10.Button,
+                              import_dsh_client_ui_primitives9.Button,
                               {
                                 variant: "ghost",
                                 size: "sm",
                                 className: "dmh-icon-btn dmh-icon-btn--danger",
                                 "aria-label": t("actions.remove"),
                                 title: t("actions.remove"),
-                                icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconTrashOutlineRegular, { size: 14 }),
+                                icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconTrashOutlineRegular, { size: 14 }),
                                 onClick: () => setDeleteRow(row)
                               }
                             ) : null,
                             /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                              import_dsh_client_ui_primitives10.Button,
+                              import_dsh_client_ui_primitives9.Button,
                               {
                                 variant: "ghost",
                                 size: "sm",
@@ -20574,7 +20702,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                                 "aria-expanded": isOpen,
                                 "aria-label": isOpen ? t("actions.collapse") : t("actions.manage"),
                                 onClick: toggleProvider,
-                                children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: `dmh-chevron${isOpen ? " dmh-chevron--open" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconChevronDownOutlineRegular, { size: 15 }) })
+                                children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: `dmh-chevron${isOpen ? " dmh-chevron--open" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconChevronDownOutlineRegular, { size: 15 }) })
                               }
                             )
                           ]
@@ -20586,10 +20714,10 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                 row.error ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-inline-error-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-field-error", children: row.error }) }) : null,
                 isOpen && isReadOnlyProvider ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-provider-drawer", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                    import_dsh_client_ui_primitives10.Input,
+                    import_dsh_client_ui_primitives9.Input,
                     {
                       type: "search",
-                      icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconSearchOutlineRegular, { size: 15 }),
+                      icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconSearchOutlineRegular, { size: 15 }),
                       value: modelSearch,
                       "aria-label": t("models.searchPlaceholder"),
                       placeholder: t("models.searchPlaceholder"),
@@ -20602,14 +20730,14 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-model-main", children: [
                         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "dmh-model-title-line", children: [
                           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-model-name", children: m.name || m.id }),
-                          m.contextWindow ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "quiet", children: formatTokenCapacity(m.contextWindow) }) : null
+                          m.contextWindow ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "quiet", children: formatTokenCapacity(m.contextWindow) }) : null
                         ] }),
                         m.name && m.name !== m.id ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-model-id", children: m.id }) : null
                       ] }),
-                      m.input?.includes("image") ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "success", children: t("models.visionOn") }) : null
+                      m.input?.includes("image") ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "success", children: t("models.visionOn") }) : null
                     ] }, m.id)),
                     filteredModels.length > modelLimit2 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-load-more", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                      import_dsh_client_ui_primitives10.Button,
+                      import_dsh_client_ui_primitives9.Button,
                       {
                         variant: "ghost",
                         size: "sm",
@@ -20625,7 +20753,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                 isOpen && !isReadOnlyProvider ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-provider-drawer", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-drawer-bar", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                      import_dsh_client_ui_primitives10.SegmentedControl,
+                      import_dsh_client_ui_primitives9.SegmentedControl,
                       {
                         id: `${providerSubTabId}-${row.provider}`,
                         label: row.displayName,
@@ -20645,18 +20773,18 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                     ),
                     providerSection === "models" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-actions-row", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Button,
+                        import_dsh_client_ui_primitives9.Button,
                         {
                           variant: "outline",
                           size: "sm",
                           disabled: !writable || draftModels.length === 0,
-                          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconSettingsOutlineRegular, { size: 14 }),
+                          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconSettingsOutlineRegular, { size: 14 }),
                           onClick: () => void handleBatchAutoConfigure(),
                           children: t("models.autoAll")
                         }
                       ),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Button,
+                        import_dsh_client_ui_primitives9.Button,
                         {
                           variant: "outline",
                           size: "sm",
@@ -20671,7 +20799,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                     !isRootNs ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-field", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-label", children: t("form.displayName") }),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Input,
+                        import_dsh_client_ui_primitives9.Input,
                         {
                           value: draftDisplayName,
                           disabled: !writable,
@@ -20682,7 +20810,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-field", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-label", children: t("form.baseURL") }),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Input,
+                        import_dsh_client_ui_primitives9.Input,
                         {
                           value: draftBaseURL,
                           placeholder: row.defaultBaseURL || "https://api.example.com/v1",
@@ -20694,7 +20822,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                     !proxyId ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-field", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-label", children: row.keyConfigured ? t("form.apiKeyReplace") : t("form.apiKey") }),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Input,
+                        import_dsh_client_ui_primitives9.Input,
                         {
                           type: "password",
                           value: draftApiKey,
@@ -20721,11 +20849,11 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                   providerSection === "models" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-toolbar", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Input,
+                        import_dsh_client_ui_primitives9.Input,
                         {
                           type: "search",
                           className: "dmh-grow",
-                          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconSearchOutlineRegular, { size: 15 }),
+                          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconSearchOutlineRegular, { size: 15 }),
                           value: modelSearch,
                           "aria-label": t("models.searchPlaceholder"),
                           placeholder: t("models.searchPlaceholder"),
@@ -20733,7 +20861,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                         }
                       ),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-pill-row", children: ["all", "thinking", "vision"].map((f) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Pill,
+                        import_dsh_client_ui_primitives9.Pill,
                         {
                           active: modelFilter === f,
                           "aria-pressed": modelFilter === f,
@@ -20762,7 +20890,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                         model.id
                       )),
                       filteredModels.length > modelLimit2 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-load-more", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Button,
+                        import_dsh_client_ui_primitives9.Button,
                         {
                           variant: "ghost",
                           size: "sm",
@@ -20776,7 +20904,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-inline-form", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Input,
+                        import_dsh_client_ui_primitives9.Input,
                         {
                           className: "dmh-grow",
                           value: newModelId,
@@ -20791,12 +20919,12 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                         }
                       ),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Button,
+                        import_dsh_client_ui_primitives9.Button,
                         {
                           variant: "outline",
                           size: "md",
                           disabled: !writable || !newModelId.trim(),
-                          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconPlusOutlineRegular, { size: 14 }),
+                          icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconPlusOutlineRegular, { size: 14 }),
                           onClick: quickAddModel,
                           children: t("models.addOne")
                         }
@@ -20807,7 +20935,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-dirty-hint", children: isExpandedDirty ? t("models.unsaved") : "" }),
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-actions-row", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Button,
+                        import_dsh_client_ui_primitives9.Button,
                         {
                           variant: "ghost",
                           size: "sm",
@@ -20816,7 +20944,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                         }
                       ),
                       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                        import_dsh_client_ui_primitives10.Button,
+                        import_dsh_client_ui_primitives9.Button,
                         {
                           variant: "primary",
                           size: "sm",
@@ -20863,13 +20991,13 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
     tab === "add" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-tab-body", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-add-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-section-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-section-label", children: t("add.customTab") }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Button, { variant: "ghost", size: "sm", onClick: () => setTab("proxies"), children: t("add.goProxiesHint") })
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "ghost", size: "sm", onClick: () => setTab("proxies"), children: t("add.goProxiesHint") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-form-grid", children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-label", children: t("add.customId") }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-            import_dsh_client_ui_primitives10.Input,
+            import_dsh_client_ui_primitives9.Input,
             {
               value: customRouteId,
               placeholder: "my-gateway",
@@ -20881,7 +21009,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-label", children: t("form.displayName") }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-            import_dsh_client_ui_primitives10.Input,
+            import_dsh_client_ui_primitives9.Input,
             {
               value: customDisplayName,
               placeholder: "My Custom Gateway",
@@ -20893,7 +21021,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-field dmh-field--full", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-label", children: t("form.baseURL") }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-            import_dsh_client_ui_primitives10.Input,
+            import_dsh_client_ui_primitives9.Input,
             {
               value: customBaseURL,
               placeholder: "https://api.example.com/v1",
@@ -20918,7 +21046,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-label", children: t("form.apiKey") }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-            import_dsh_client_ui_primitives10.Input,
+            import_dsh_client_ui_primitives9.Input,
             {
               type: "password",
               value: customApiKey,
@@ -20932,7 +21060,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-drawer-footer", children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", {}),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-          import_dsh_client_ui_primitives10.Button,
+          import_dsh_client_ui_primitives9.Button,
           {
             variant: "primary",
             size: "md",
@@ -20943,6 +21071,17 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         )
       ] })
     ] }) }) : null,
+    tab === "configured" && auxiliaryState ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+      AuxiliaryModelsCard,
+      {
+        ctx,
+        state: auxiliaryState,
+        writable,
+        t,
+        onReload: loadSnapshot,
+        showToast
+      }
+    ) : null,
     renderSlot ? renderSlot("settings.models.footer", {}) : null,
     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
       ModelEditorModal,
@@ -20964,7 +21103,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-      import_dsh_client_ui_primitives10.Modal,
+      import_dsh_client_ui_primitives9.Modal,
       {
         open: discoverOpen,
         onClose: () => setDiscoverOpen(false),
@@ -20973,7 +21112,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         footer: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-modal-footer-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "dmh-switch-inline", children: [
             /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-              import_dsh_client_ui_primitives10.Switch,
+              import_dsh_client_ui_primitives9.Switch,
               {
                 checked: autoOnDiscover,
                 label: t("models.autoOnImport"),
@@ -20983,9 +21122,9 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
             /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: t("models.autoOnImport") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-actions-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Button, { variant: "ghost", onClick: () => setDiscoverOpen(false), children: t("actions.cancel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "ghost", onClick: () => setDiscoverOpen(false), children: t("actions.cancel") }),
             /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-              import_dsh_client_ui_primitives10.Button,
+              import_dsh_client_ui_primitives9.Button,
               {
                 variant: "primary",
                 disabled: discoverSelected.size === 0,
@@ -20998,10 +21137,10 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-stack", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-toolbar", children: [
             /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-              import_dsh_client_ui_primitives10.Input,
+              import_dsh_client_ui_primitives9.Input,
               {
                 className: "dmh-grow",
-                icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.IconSearchOutlineRegular, { size: 15 }),
+                icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.IconSearchOutlineRegular, { size: 15 }),
                 value: discoverSearch,
                 placeholder: t("models.searchPlaceholder"),
                 onChange: (e) => setDiscoverSearch(e.target.value)
@@ -21009,7 +21148,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
             ),
             /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-actions-row", children: [
               /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                import_dsh_client_ui_primitives10.Button,
+                import_dsh_client_ui_primitives9.Button,
                 {
                   variant: "ghost",
                   size: "sm",
@@ -21017,7 +21156,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                   children: t("actions.selectAll")
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Button, { variant: "ghost", size: "sm", onClick: () => setDiscoverSelected(/* @__PURE__ */ new Set()), children: t("actions.clearAll") })
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "ghost", size: "sm", onClick: () => setDiscoverSelected(/* @__PURE__ */ new Set()), children: t("actions.clearAll") })
             ] })
           ] }),
           discoverBusy ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-empty", children: t("proxy.discovering") }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dmh-picker-scroll", children: discoverList.filter((m) => {
@@ -21028,7 +21167,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
             const efforts = preview.reasoningEfforts ? Object.keys(preview.reasoningEfforts).filter((k) => k !== "off") : [];
             return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-picker-row", children: [
               /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-                import_dsh_client_ui_primitives10.Checkbox,
+                import_dsh_client_ui_primitives9.Checkbox,
                 {
                   checked: discoverSelected.has(c.id),
                   onChange: (checked) => {
@@ -21046,9 +21185,9 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
                 c.name && c.name !== c.id ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dmh-model-id", children: c.id }) : null
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-picker-tags", children: [
-                preview.contextWindow ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "quiet", children: formatTokenCapacity(preview.contextWindow) }) : null,
-                preview.input?.includes("image") ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "success", children: t("models.visionOn") }) : null,
-                efforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Tag, { tone: "outline", children: efforts.join("\xB7") }) : null
+                preview.contextWindow ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "quiet", children: formatTokenCapacity(preview.contextWindow) }) : null,
+                preview.input?.includes("image") ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "success", children: t("models.visionOn") }) : null,
+                efforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Tag, { tone: "outline", children: efforts.join("\xB7") }) : null
               ] })
             ] }, c.id);
           }) })
@@ -21056,7 +21195,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-      import_dsh_client_ui_primitives10.Modal,
+      import_dsh_client_ui_primitives9.Modal,
       {
         open: deleteRow !== void 0,
         onClose: () => !deleting && setDeleteRow(void 0),
@@ -21065,9 +21204,9 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
         closeLabel: t("actions.close"),
         tone: "warning",
         footer: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dmh-actions-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives10.Button, { variant: "ghost", disabled: deleting, onClick: () => setDeleteRow(void 0), children: t("actions.cancel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives9.Button, { variant: "ghost", disabled: deleting, onClick: () => setDeleteRow(void 0), children: t("actions.cancel") }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-            import_dsh_client_ui_primitives10.Button,
+            import_dsh_client_ui_primitives9.Button,
             {
               variant: "outline",
               className: "dmh-danger-btn",
@@ -21815,7 +21954,97 @@ var MODEL_HUB_CSS = `
   cursor: pointer;
 }
 
+.dmh-auxiliary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--dsw-radius-lg, var(--dsw-radius-md));
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-1, transparent);
+}
+
+.dmh-auxiliary-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dmh-auxiliary-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dmh-auxiliary-desc {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dmh-auxiliary-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dmh-auxiliary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 0.5px solid var(--dsw-alias-border-l2);
+}
+
+.dmh-auxiliary-row:first-child {
+  border-top: none;
+}
+
+.dmh-auxiliary-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  min-width: 110px;
+}
+
+.dmh-auxiliary-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+}
+
+.dmh-auxiliary-picker {
+  min-width: 180px;
+  max-width: 280px;
+  flex: 1;
+}
+
+.dmh-auxiliary-effort {
+  min-width: 110px;
+  max-width: 150px;
+}
+
 @media (max-width: 560px) {
+  .dmh-auxiliary-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dmh-auxiliary-controls {
+    justify-content: flex-start;
+  }
+
+  .dmh-auxiliary-picker,
+  .dmh-auxiliary-effort {
+    max-width: none;
+    width: 100%;
+  }
+
   .dmh-form-grid {
     grid-template-columns: 1fr;
   }
@@ -21899,7 +22128,7 @@ __export(client_exports6, {
   inject: () => inject6
 });
 var import_react20 = require("react");
-var import_dsh_client_ui_primitives11 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives10 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // node_modules/.pnpm/fuzzysort@4.0.2/node_modules/fuzzysort/fuzzysort.js
 function single(search, target) {
@@ -23680,7 +23909,7 @@ function ModelLabel({ sessionId, available, store, resolveText, model, placement
     return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsho-trigger-label", children: TRIGGER_LABEL });
   }
   if (!model.badge) return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_jsx_runtime15.Fragment, { children: model.name });
-  const badge = /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.Tag, { className: "dsho-model-badge", tone: model.badge.tone, children: resolveText(model.badge.text) });
+  const badge = /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.Tag, { className: "dsho-model-badge", tone: model.badge.tone, children: resolveText(model.badge.text) });
   return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "dsho-badged-name", children: [
     placement === "trigger" ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
       badge,
@@ -23719,13 +23948,13 @@ function Value({ label, value }) {
   return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "dsho-menu-copy", children: [
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsho-value-label", children: label }),
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsho-menu-status", title: value, children: value }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.IconChevronRightOutlineRegular, { size: 14, "aria-hidden": "true" })
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.IconChevronRightOutlineRegular, { size: 14, "aria-hidden": "true" })
   ] });
 }
 function Choice({ label, selected, choose }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { current: selected, onSelect: choose, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "dsho-menu-copy", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { current: selected, onSelect: choose, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "dsho-menu-copy", children: [
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { title: label, children: label }),
-    selected && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.IconCheckOutlineRegular, { size: 14, "aria-hidden": "true" })
+    selected && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.IconCheckOutlineRegular, { size: 14, "aria-hidden": "true" })
   ] }) });
 }
 function ModelMenu({ ctx, t, sessionId, store, locked }) {
@@ -23751,7 +23980,7 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
     return { ...group, models: index.search(query.trim()) };
   }).filter((group) => group.models.length), [catalog, query]);
   (0, import_react20.useEffect)(() => {
-    if (pane.kind === "model" && modelOptions.current) return (0, import_dsh_client_ui_primitives11.observeStickyMenuGroups)(modelOptions.current);
+    if (pane.kind === "model" && modelOptions.current) return (0, import_dsh_client_ui_primitives10.observeStickyMenuGroups)(modelOptions.current);
   }, [filtered, pane.kind]);
   (0, import_react20.useEffect)(() => {
     const abort = new AbortController();
@@ -23864,22 +24093,22 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
   const efforts = modelFor(selected)?.reasoning?.efforts ?? [];
   const title = role ? `${t(role)}${pane.kind === "effort" ? ` \xB7 ${t("effort")}` : ""}` : t("title");
   return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { ref: seat, className: "dsho-seat", onKeyDown: onKeys, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "dsho-entry", hidden: pane.kind !== "root", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { disabled: locked, icon: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(OrchestratorIcon, {}), onSelect: () => {
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "dsho-entry", hidden: pane.kind !== "root", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { disabled: locked, icon: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(OrchestratorIcon, {}), onSelect: () => {
       returnTo.current = "";
       setPane({ kind: "settings" });
       setLoadCatalog(true);
     }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "dsho-menu-copy", children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t("title") }),
       snapshot2 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: snapshot2.enabled || snapshot2.phase ? "dsho-menu-active" : "dsho-menu-status", children: t(snapshot2.phase ?? (snapshot2.enabled ? "on" : "off")) }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.IconChevronRightOutlineRegular, { size: 14, "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.IconChevronRightOutlineRegular, { size: 14, "aria-hidden": "true" })
     ] }) }) }),
     pane.kind !== "root" && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsho-pane", role: "group", "aria-label": title, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "dsho-back", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.IconChevronLeftOutlineRegular, {}), onSelect: back, children: pane.kind === "settings" ? t("back") : `${t("back")} \xB7 ${title}` }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "dsho-back", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.IconChevronLeftOutlineRegular, {}), onSelect: back, children: pane.kind === "settings" ? t("back") : `${t("back")} \xB7 ${title}` }) }),
       pane.kind === "settings" && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsho-toggle", children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t("enable") }),
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-            import_dsh_client_ui_primitives11.Switch,
+            import_dsh_client_ui_primitives10.Switch,
             {
               checked: snapshot2?.enabled ?? false,
               disabled: disabled || !snapshot2?.pair,
@@ -23894,8 +24123,8 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
           const levels = model?.reasoning?.efforts ?? [];
           const effort = route?.reasoningEffort;
           return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { "data-dsho-row": `model-${role2}`, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { disabled: disabled || !snapshot2 || !catalog, onSelect: () => drill("model", role2), children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Value, { label: t(role2), value: model?.name ?? route?.model ?? t("model") }) }) }),
-            (levels.length > 0 || effort) && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { "data-dsho-row": `effort-${role2}`, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { disabled: disabled || !snapshot2 || !catalog, onSelect: () => drill("effort", role2), children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { "data-dsho-row": `model-${role2}`, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { disabled: disabled || !snapshot2 || !catalog, onSelect: () => drill("model", role2), children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Value, { label: t(role2), value: model?.name ?? route?.model ?? t("model") }) }) }),
+            (levels.length > 0 || effort) && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { "data-dsho-row": `effort-${role2}`, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { disabled: disabled || !snapshot2 || !catalog, onSelect: () => drill("effort", role2), children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
               Value,
               {
                 label: `${t(role2)} \xB7 ${t("effort")}`,
@@ -23904,7 +24133,7 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
             ) }) })
           ] }, role2);
         }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { separatorBefore: true, disabled: disabled || !draft.planner || !draft.executor || !dirty, onSelect: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { separatorBefore: true, disabled: disabled || !draft.planner || !draft.executor || !dirty, onSelect: () => {
           if (draft.planner && draft.executor) void update("save", { pair: { planner: draft.planner, executor: draft.executor } });
         }, children: t("save") }),
         saved && !dirty && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { role: "status", children: t("saved") }),
@@ -23913,16 +24142,16 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
         !catalog && !error && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { role: "status", children: t("loading") }),
         loadError && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { role: "alert", children: loadError }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { onSelect: () => setStatusAttempt((attempt) => attempt + 1), children: t("retry") })
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { onSelect: () => setStatusAttempt((attempt) => attempt + 1), children: t("retry") })
         ] }),
         error && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { role: "alert", children: error }),
-          !catalog && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuItemButton, { onSelect: () => setCatalogAttempt((attempt) => attempt + 1), children: t("retry") })
+          !catalog && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuItemButton, { onSelect: () => setCatalogAttempt((attempt) => attempt + 1), children: t("retry") })
         ] })
       ] }),
       pane.kind === "model" && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
         (catalog?.groups.reduce((count, group) => count + group.models.length, 0) ?? 0) > 4 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-          import_dsh_client_ui_primitives11.Input,
+          import_dsh_client_ui_primitives10.Input,
           {
             role: "searchbox",
             "aria-label": t("search"),
@@ -23932,7 +24161,7 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { ref: modelOptions, className: "dsho-options scrollable", children: [
-          filtered.map((group) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives11.MenuGroup, { label: group.name, children: group.models.map((model) => {
+          filtered.map((group) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_dsh_client_ui_primitives10.MenuGroup, { label: group.name, children: group.models.map((model) => {
             const chosen = selected?.provider === group.id && selected.model === model.id;
             return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
               Choice,
@@ -24639,7 +24868,7 @@ function registerCardFences(ctx, locale) {
 
 // packages/modules/output-style/src/client/settings.tsx
 var import_react23 = require("react");
-var import_dsh_client_ui_primitives12 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives11 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/output-style/src/core/styles.ts
 var INSIGHT_CARD = [
@@ -25021,7 +25250,7 @@ function OutputStyleSettingsSection({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "dos-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: t("settings.cards.title") }),
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
-          import_dsh_client_ui_primitives12.Switch,
+          import_dsh_client_ui_primitives11.Switch,
           {
             label: t("settings.cards.title"),
             checked: settings.cards,
@@ -25033,7 +25262,7 @@ function OutputStyleSettingsSection({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "dos-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: t("settings.subagents.title") }),
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
-          import_dsh_client_ui_primitives12.Switch,
+          import_dsh_client_ui_primitives11.Switch,
           {
             label: t("settings.subagents.title"),
             checked: settings.applyToSubagents,
@@ -25060,11 +25289,11 @@ function OutputStyleSettingsSection({ ctx, t }) {
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { className: "dos-field", children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("h3", { className: "dos-field-title dos-preview-title", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_dsh_client_ui_primitives12.IconCodeOutlineRegular, { size: 16, "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_dsh_client_ui_primitives11.IconCodeOutlineRegular, { size: 16, "aria-hidden": "true" }),
         t("settings.preview.title")
       ] }),
       loaded && (preview ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
-        import_dsh_client_ui_primitives12.CodeBlock,
+        import_dsh_client_ui_primitives11.CodeBlock,
         {
           className: "dos-preview",
           code: preview,
@@ -25343,7 +25572,7 @@ __export(client_exports8, {
   inject: () => inject8,
   rpc: () => rpc6
 });
-var import_dsh_client_ui_primitives14 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives13 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/session-import/locale/de.json
 var de_default9 = {
@@ -26337,7 +26566,7 @@ function flattenDictionary9(source, prefix = "") {
 
 // packages/modules/session-import/src/client/settings.tsx
 var import_react25 = require("react");
-var import_dsh_client_ui_primitives13 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives12 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/session-import/src/core/types.ts
 var DEFAULT_IMPORT_SETTINGS = {
@@ -26816,11 +27045,11 @@ function SessionImportSettingsSection({ ctx, t }) {
   }, [selectedKeys, settings.autoCreateWorkspaces, snapshot2]);
   return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi", children: [
     error && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-alert dsi-alert--error", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.IconWarningOutlineRegular, { size: 16, "aria-hidden": true }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.IconWarningOutlineRegular, { size: 16, "aria-hidden": true }),
       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: error })
     ] }),
     notice && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-alert dsi-alert--success", role: "status", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.IconCheckCircleOutlineRegular, { size: 16, "aria-hidden": true }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.IconCheckCircleOutlineRegular, { size: 16, "aria-hidden": true }),
       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: notice })
     ] }),
     loading && !snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "dsi-empty", role: "status", children: t("status.scanning") }) : snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
@@ -26850,7 +27079,7 @@ function SessionImportSettingsSection({ ctx, t }) {
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-section-head", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-section-title", children: t("harnesses.heading") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "dsi-header-actions", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            import_dsh_client_ui_primitives13.Button,
+            import_dsh_client_ui_primitives12.Button,
             {
               variant: "outline",
               size: "sm",
@@ -26863,7 +27092,7 @@ function SessionImportSettingsSection({ ctx, t }) {
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-pills", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(
-            import_dsh_client_ui_primitives13.Pill,
+            import_dsh_client_ui_primitives12.Pill,
             {
               active: activeHarness === "all",
               onClick: () => setActiveHarness("all"),
@@ -26874,7 +27103,7 @@ function SessionImportSettingsSection({ ctx, t }) {
             }
           ),
           harnesses.map((h) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(
-            import_dsh_client_ui_primitives13.Pill,
+            import_dsh_client_ui_primitives12.Pill,
             {
               active: activeHarness === h.id,
               className: !h.detected ? "dsi-pill--muted" : void 0,
@@ -26892,19 +27121,19 @@ function SessionImportSettingsSection({ ctx, t }) {
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "dsi-section", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-toolbar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-          import_dsh_client_ui_primitives13.Input,
+          import_dsh_client_ui_primitives12.Input,
           {
             type: "search",
             className: "dsi-search",
             "aria-label": t("toolbar.search"),
             placeholder: t("toolbar.searchPlaceholder"),
-            icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.IconSearchOutlineRegular, { size: 16, "aria-hidden": true }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.IconSearchOutlineRegular, { size: 16, "aria-hidden": true }),
             value: query,
             onChange: (e) => setQuery(e.currentTarget.value)
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-          import_dsh_client_ui_primitives13.SegmentedControl,
+          import_dsh_client_ui_primitives12.SegmentedControl,
           {
             id: sortId,
             label: t("toolbar.sort"),
@@ -26916,8 +27145,8 @@ function SessionImportSettingsSection({ ctx, t }) {
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Button, { variant: "ghost", size: "sm", onClick: selectAllVisibleUnimported, children: t("actions.selectUnimported") }),
-        selectedKeys.size > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Button, { variant: "ghost", size: "sm", onClick: clearSelection, children: t("actions.clearSelection") })
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Button, { variant: "ghost", size: "sm", onClick: selectAllVisibleUnimported, children: t("actions.selectUnimported") }),
+        selectedKeys.size > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Button, { variant: "ghost", size: "sm", onClick: clearSelection, children: t("actions.clearSelection") })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "dsi-section", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "dsi-section-head", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-section-title", children: t("projects.heading", {
@@ -26931,7 +27160,7 @@ function SessionImportSettingsSection({ ctx, t }) {
           return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: "dsi-project", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("header", { className: "dsi-project-header", children: [
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-                import_dsh_client_ui_primitives13.Checkbox,
+                import_dsh_client_ui_primitives12.Checkbox,
                 {
                   checked: allSelected,
                   onChange: (checked) => toggleProject(project, checked),
@@ -26946,12 +27175,12 @@ function SessionImportSettingsSection({ ctx, t }) {
                   "aria-expanded": expanded,
                   onClick: () => toggleExpandProject(project.projectKey),
                   children: [
-                    expanded ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.IconFolderOpenOutlineRegular, { size: 17, "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.IconFolderCloseRegular, { size: 17, "aria-hidden": true }),
+                    expanded ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.IconFolderOpenOutlineRegular, { size: 17, "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.IconFolderCloseRegular, { size: 17, "aria-hidden": true }),
                     /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-project-heading", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-project-name-row", children: [
                         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-project-name", children: project.name }),
-                        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Tag, { tone: "quiet", children: project.sessionCount }),
-                        selectedInProject > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Tag, { tone: "info", children: t("projects.selectedCount", { count: selectedInProject }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Tag, { tone: "quiet", children: project.sessionCount }),
+                        selectedInProject > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Tag, { tone: "info", children: t("projects.selectedCount", { count: selectedInProject }) }),
                         project.matchedWorkspaceId ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
                           "span",
                           {
@@ -26981,7 +27210,7 @@ function SessionImportSettingsSection({ ctx, t }) {
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "dsi-project-actions", children: !project.matchedWorkspaceId && project.cwd && project.cwdExists && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-                import_dsh_client_ui_primitives13.Button,
+                import_dsh_client_ui_primitives12.Button,
                 {
                   variant: "ghost",
                   size: "sm",
@@ -26996,7 +27225,7 @@ function SessionImportSettingsSection({ ctx, t }) {
               const isChecked = selectedKeys.has(session.sourceKey);
               return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("li", { className: "dsi-session", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-                  import_dsh_client_ui_primitives13.Checkbox,
+                  import_dsh_client_ui_primitives12.Checkbox,
                   {
                     checked: isChecked,
                     onChange: (checked) => toggleSession(session.sourceKey, checked)
@@ -27004,12 +27233,12 @@ function SessionImportSettingsSection({ ctx, t }) {
                 ),
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-session-main", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-session-title-row", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Tag, { tone: "outline", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { className: "dsi-session-harness-tag", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Tag, { tone: "outline", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { className: "dsi-session-harness-tag", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HarnessLogo, { id: session.harnessId, size: 13 }),
                       hInfo?.shortName ?? session.harnessId
                     ] }) }),
                     /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-session-title", title: session.title, children: session.title }),
-                    session.imported && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Tag, { tone: "success", children: t("status.imported") })
+                    session.imported && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Tag, { tone: "success", children: t("status.imported") })
                   ] }),
                   session.previewSnippet && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "dsi-session-snippet", title: session.previewSnippet, children: session.previewSnippet }),
                   /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-session-meta", children: [
@@ -27021,7 +27250,7 @@ function SessionImportSettingsSection({ ctx, t }) {
                   ] })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-                  import_dsh_client_ui_primitives13.Button,
+                  import_dsh_client_ui_primitives12.Button,
                   {
                     variant: "ghost",
                     size: "sm",
@@ -27038,12 +27267,12 @@ function SessionImportSettingsSection({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "dsi-section", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-section-head", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-section-title", children: t("options.heading") }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Button, { variant: "ghost", size: "sm", onClick: () => setShowAdvanced((v) => !v), children: showAdvanced ? t("options.hideAdvanced") : t("options.showAdvanced") })
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Button, { variant: "ghost", size: "sm", onClick: () => setShowAdvanced((v) => !v), children: showAdvanced ? t("options.hideAdvanced") : t("options.showAdvanced") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-title", children: t("options.autoCreateWorkspaces") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            import_dsh_client_ui_primitives13.Switch,
+            import_dsh_client_ui_primitives12.Switch,
             {
               checked: settings.autoCreateWorkspaces,
               onChange: (val) => void patchSettings({ autoCreateWorkspaces: val }),
@@ -27054,7 +27283,7 @@ function SessionImportSettingsSection({ ctx, t }) {
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-row dsi-row-border", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-title", children: t("options.includeToolCalls") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            import_dsh_client_ui_primitives13.Switch,
+            import_dsh_client_ui_primitives12.Switch,
             {
               checked: settings.includeToolCalls,
               onChange: (val) => void patchSettings({ includeToolCalls: val }),
@@ -27065,7 +27294,7 @@ function SessionImportSettingsSection({ ctx, t }) {
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-row dsi-row-border", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-title", children: t("options.includeReasoning") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            import_dsh_client_ui_primitives13.Switch,
+            import_dsh_client_ui_primitives12.Switch,
             {
               checked: settings.includeReasoning,
               onChange: (val) => void patchSettings({ includeReasoning: val }),
@@ -27076,7 +27305,7 @@ function SessionImportSettingsSection({ ctx, t }) {
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-row dsi-row-border", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-title", children: t("options.prefixTitle") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            import_dsh_client_ui_primitives13.Switch,
+            import_dsh_client_ui_primitives12.Switch,
             {
               checked: settings.titlePrefixMode === "harness",
               onChange: (val) => void patchSettings({ titlePrefixMode: val ? "harness" : "none" }),
@@ -27087,7 +27316,7 @@ function SessionImportSettingsSection({ ctx, t }) {
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-row dsi-row-border", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-title", children: t("options.skipImported") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            import_dsh_client_ui_primitives13.Switch,
+            import_dsh_client_ui_primitives12.Switch,
             {
               checked: settings.skipAlreadyImported,
               onChange: (val) => void patchSettings({ skipAlreadyImported: val }),
@@ -27101,7 +27330,7 @@ function SessionImportSettingsSection({ ctx, t }) {
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-title", children: t("options.customPaths") }),
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-hint", children: t("options.customPathsDesc") })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Button, { variant: "outline", size: "sm", onClick: () => void handleClearHistory(), children: t("actions.clearHistory") })
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Button, { variant: "outline", size: "sm", onClick: () => void handleClearHistory(), children: t("actions.clearHistory") })
           ] }),
           harnesses.map((h) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-path-row", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { className: "dsi-path-label", children: [
@@ -27109,7 +27338,7 @@ function SessionImportSettingsSection({ ctx, t }) {
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: h.shortName })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-              import_dsh_client_ui_primitives13.Input,
+              import_dsh_client_ui_primitives12.Input,
               {
                 value: customPathDrafts[h.id] ?? "",
                 placeholder: h.defaultHint,
@@ -27120,7 +27349,7 @@ function SessionImportSettingsSection({ ctx, t }) {
               }
             ),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-              import_dsh_client_ui_primitives13.Button,
+              import_dsh_client_ui_primitives12.Button,
               {
                 variant: "outline",
                 size: "sm",
@@ -27140,7 +27369,7 @@ function SessionImportSettingsSection({ ctx, t }) {
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "dsi-row-hint", children: selectedStats.newProjects > 0 ? t("importBar.willCreateWorkspaces", { count: selectedStats.newProjects }) : t("importBar.readyHint") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "dsi-import-buttons", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-          import_dsh_client_ui_primitives13.Button,
+          import_dsh_client_ui_primitives12.Button,
           {
             variant: "primary",
             size: "md",
@@ -27152,7 +27381,7 @@ function SessionImportSettingsSection({ ctx, t }) {
       ] })
     ] }) : null,
     /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-      import_dsh_client_ui_primitives13.Modal,
+      import_dsh_client_ui_primitives12.Modal,
       {
         open: previewData !== null,
         onClose: () => setPreviewData(null),
@@ -27160,9 +27389,9 @@ function SessionImportSettingsSection({ ctx, t }) {
         closeLabel: t("actions.close"),
         description: previewData ? `${harnessNameMap.get(previewData.summary.harnessId)?.shortName ?? previewData.summary.harnessId} \xB7 ${previewData.summary.cwd ?? t("preview.noCwd")}` : void 0,
         footer: previewData ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-header-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Button, { variant: "ghost", size: "sm", onClick: () => setPreviewData(null), children: t("actions.close") }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Button, { variant: "ghost", size: "sm", onClick: () => setPreviewData(null), children: t("actions.close") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            import_dsh_client_ui_primitives13.Button,
+            import_dsh_client_ui_primitives12.Button,
             {
               variant: "primary",
               size: "sm",
@@ -27177,7 +27406,7 @@ function SessionImportSettingsSection({ ctx, t }) {
         children: previewData && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-preview-list", children: [
           previewData.messages.map((msg, idx) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-preview-msg", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "dsi-preview-head", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives13.Tag, { tone: msg.role === "user" ? "info" : msg.role === "assistant" ? "outline" : "quiet", children: msg.role }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_dsh_client_ui_primitives12.Tag, { tone: msg.role === "user" ? "info" : msg.role === "assistant" ? "outline" : "quiet", children: msg.role }),
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: msg.toolCallNames && msg.toolCallNames.length > 0 ? `${t("preview.toolsUsed")}: ${msg.toolCallNames.join(", ")}` : msg.model || "" })
             ] }),
             msg.reasoning && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("pre", { className: "dsi-preview-reasoning", children: msg.reasoning }),
@@ -27711,7 +27940,7 @@ function apply8(ctx) {
           id: SECTION_ID3,
           locale: NS6
         },
-        ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_dsh_client_ui_primitives14.IconDownloadOutlineMedium, { size: size ?? 16 })
+        ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_dsh_client_ui_primitives13.IconDownloadOutlineMedium, { size: size ?? 16 })
       )
     )
   );
@@ -27727,7 +27956,7 @@ __export(client_exports9, {
   rpc: () => rpc7
 });
 var import_react28 = require("react");
-var import_dsh_client_ui_primitives17 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives16 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/share/locale/de.json
 var de_default10 = {
@@ -28499,7 +28728,7 @@ var zh_default10 = {
 
 // packages/modules/share/src/client/ExportModal.tsx
 var import_react26 = require("react");
-var import_dsh_client_ui_primitives15 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives14 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/share/src/core/types.ts
 var SHARE_INSPECT_PATH = "/api/dsh-share/inspect";
@@ -29437,23 +29666,23 @@ function ExportModal({
     scrollFade.bottom ? "dshs-fade-bottom" : ""
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-    import_dsh_client_ui_primitives15.Modal,
+    import_dsh_client_ui_primitives14.Modal,
     {
       open: true,
       onClose: closeSafely,
       closeLabel: t("common.close"),
       title: t("export.title"),
       className: "dshs-modal",
-      footer: doneFilename ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-footer-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-footer-right", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Button, { variant: "primary", onClick: closeSafely, children: t("common.done") }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-footer-wrap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-footer-left", children: rawFallback && !loading && info && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Button, { variant: "ghost", size: "sm", disabled: exporting, onClick: handleRawNativeExport, children: t("export.rawNative") }) }),
+      footer: doneFilename ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-footer-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-footer-right", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Button, { variant: "primary", onClick: closeSafely, children: t("common.done") }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-footer-wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-footer-left", children: rawFallback && !loading && info && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Button, { variant: "ghost", size: "sm", disabled: exporting, onClick: handleRawNativeExport, children: t("export.rawNative") }) }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-footer-right", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Button, { variant: "outline", disabled: exporting, onClick: closeSafely, children: t("common.cancel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Button, { variant: "outline", disabled: exporting, onClick: closeSafely, children: t("common.cancel") }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-            import_dsh_client_ui_primitives15.Button,
+            import_dsh_client_ui_primitives14.Button,
             {
               variant: "primary",
               disabled: !canExport,
-              icon: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.IconUploadOutlineRegular, { size: 15 }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.IconUploadOutlineRegular, { size: 15 }),
               onClick: () => void handleExport(),
               children: exporting ? t("export.exporting") : t("export.submit")
             }
@@ -29463,12 +29692,12 @@ function ExportModal({
       children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-body", children: [
         loading && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-center-state", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: t("export.loading") }) }),
         !loading && loadError && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-alert", role: "alert", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.IconWarningOutlineRegular, { size: 16 }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.IconWarningOutlineRegular, { size: 16 }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: t("export.loadFailed", { message: loadError }) })
         ] }),
         !loading && info && doneFilename && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-summary-card", role: "status", children: [
           /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-summary-title", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.IconCheckCircleOutlineRegular, { size: 18 }),
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.IconCheckCircleOutlineRegular, { size: 18 }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: t("export.successTitle") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-hint", children: t("export.successDesc", {
@@ -29482,7 +29711,7 @@ function ExportModal({
             /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-field-header", children: [
               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "dshs-label", children: t("export.titleLabel") }),
               /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "dshs-hint", children: [
-                titleChanged && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "info", children: t("export.titleEdited") }),
+                titleChanged && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Tag, { tone: "info", children: t("export.titleEdited") }),
                 " ",
                 titleBytes,
                 " / ",
@@ -29492,9 +29721,9 @@ function ExportModal({
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-title-row", children: [
               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-                import_dsh_client_ui_primitives15.Input,
+                import_dsh_client_ui_primitives14.Input,
                 {
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.IconEditOutlineRegular, { size: 15 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.IconEditOutlineRegular, { size: 15 }),
                   value: titleDraft,
                   placeholder: t("export.titlePlaceholder"),
                   disabled: exporting,
@@ -29502,7 +29731,7 @@ function ExportModal({
                 }
               ),
               titleChanged && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-                import_dsh_client_ui_primitives15.Button,
+                import_dsh_client_ui_primitives14.Button,
                 {
                   variant: "outline",
                   size: "sm",
@@ -29517,7 +29746,7 @@ function ExportModal({
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-field-header", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "dshs-label", children: t("export.turnsLabel") }) }),
             totalTurns > 0 ? /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-turn-controls", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-                import_dsh_client_ui_primitives15.SegmentedControl,
+                import_dsh_client_ui_primitives14.SegmentedControl,
                 {
                   id: "dsh-share-export-mode",
                   label: t("export.turnsLabel"),
@@ -29532,7 +29761,7 @@ function ExportModal({
               ) }),
               mode === "custom" && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-count-bar", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-                  import_dsh_client_ui_primitives15.Input,
+                  import_dsh_client_ui_primitives14.Input,
                   {
                     className: "dshs-range-input",
                     value: rangeText,
@@ -29542,13 +29771,13 @@ function ExportModal({
                   }
                 ),
                 /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-quick-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Pill, { onClick: selectAllTurns, children: t("export.selectAll") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Pill, { onClick: invertSelection, children: t("export.invert") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Pill, { onClick: clearSelection, children: t("export.clear") })
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Pill, { onClick: selectAllTurns, children: t("export.selectAll") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Pill, { onClick: invertSelection, children: t("export.invert") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Pill, { onClick: clearSelection, children: t("export.clear") })
                 ] })
               ] }),
               rangeError && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-alert", role: "alert", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.IconWarningOutlineRegular, { size: 15 }),
+                /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.IconWarningOutlineRegular, { size: 15 }),
                 /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: t("export.invalidRange", { total: String(totalTurns) }) })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
@@ -29572,7 +29801,7 @@ function ExportModal({
                         },
                         children: [
                           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dshs-turn-check", onClick: (e) => e.stopPropagation(), children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-                            import_dsh_client_ui_primitives15.Checkbox,
+                            import_dsh_client_ui_primitives14.Checkbox,
                             {
                               checked,
                               disabled: exporting,
@@ -29587,15 +29816,15 @@ function ExportModal({
                                   "#",
                                   turn.index
                                 ] }),
-                                turn.toolCallCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: t("export.toolsTag", { count: String(turn.toolCallCount) }) }),
-                                turn.imageCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: [
-                                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.IconPaperclipOutlineRegular, { size: 11 }),
+                                turn.toolCallCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Tag, { tone: "quiet", children: t("export.toolsTag", { count: String(turn.toolCallCount) }) }),
+                                turn.imageCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_dsh_client_ui_primitives14.Tag, { tone: "quiet", children: [
+                                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.IconPaperclipOutlineRegular, { size: 11 }),
                                   " ",
                                   t("export.imagesTag", { count: String(turn.imageCount) })
                                 ] }),
-                                turn.fileCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: t("export.filesTag", { count: String(turn.fileCount) }) }),
-                                turn.status === "aborted" && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "warning", children: t("export.abortedTag") }),
-                                turn.hasCompaction && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "info", children: t("export.compactedTag") })
+                                turn.fileCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Tag, { tone: "quiet", children: t("export.filesTag", { count: String(turn.fileCount) }) }),
+                                turn.status === "aborted" && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Tag, { tone: "warning", children: t("export.abortedTag") }),
+                                turn.hasCompaction && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.Tag, { tone: "info", children: t("export.compactedTag") })
                               ] }),
                               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "dshs-turn-time", children: formatTurnTime(turn.timestamp) })
                             ] }),
@@ -29617,7 +29846,7 @@ function ExportModal({
               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "dshs-hint", children: t("export.includeSubagentsDesc", { count: String(info.subagentCount) }) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-              import_dsh_client_ui_primitives15.Switch,
+              import_dsh_client_ui_primitives14.Switch,
               {
                 checked: includeDescendants,
                 disabled: exporting,
@@ -29627,7 +29856,7 @@ function ExportModal({
             )
           ] }),
           exportError && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dshs-alert", role: "alert", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives15.IconWarningOutlineRegular, { size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_dsh_client_ui_primitives14.IconWarningOutlineRegular, { size: 16 }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: exportError })
           ] })
         ] })
@@ -29638,7 +29867,7 @@ function ExportModal({
 
 // packages/modules/share/src/client/ImportModal.tsx
 var import_react27 = require("react");
-var import_dsh_client_ui_primitives16 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives15 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // node_modules/.pnpm/fflate@0.8.4/node_modules/fflate/esm/browser.js
 var u8 = Uint8Array;
@@ -30357,7 +30586,7 @@ function ImportModal({
   const workspaceMenuItems = (0, import_react27.useMemo)(
     () => workspaces.map((w) => ({
       id: w.workspaceId,
-      icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconFolderCloseRegular, { size: 16 }),
+      icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconFolderCloseRegular, { size: 16 }),
       label: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "dshs-ws-menu-row", title: w.path, children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "dshs-ws-menu-name", children: w.title }),
         w.path && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "dshs-ws-menu-path", children: w.path })
@@ -30373,7 +30602,7 @@ function ImportModal({
     if (picked.size > maxBytes) {
       setPhase({
         kind: "editing",
-        error: t("import.errorTooLarge", { limit: (0, import_dsh_client_ui_primitives16.fileSizeText)(maxBytes) })
+        error: t("import.errorTooLarge", { limit: (0, import_dsh_client_ui_primitives15.fileSizeText)(maxBytes) })
       });
       return;
     }
@@ -30489,7 +30718,7 @@ function ImportModal({
     return {};
   };
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
-    import_dsh_client_ui_primitives16.Modal,
+    import_dsh_client_ui_primitives15.Modal,
     {
       open: true,
       onClose: closeSafely,
@@ -30497,13 +30726,13 @@ function ImportModal({
       title: t("import.title"),
       className: "dshs-modal",
       footer: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "dshs-footer-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "dshs-footer-right", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Button, { variant: "outline", onClick: closeSafely, children: t("common.cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Button, { variant: "outline", onClick: closeSafely, children: t("common.cancel") }),
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
-          import_dsh_client_ui_primitives16.Button,
+          import_dsh_client_ui_primitives15.Button,
           {
             variant: "primary",
             disabled: !canSubmit,
-            icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconDownloadOutlineRegular, { size: 15 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconDownloadOutlineRegular, { size: 15 }),
             onClick: () => void handleImport(),
             children: phase.kind === "running" ? progressLabel(phase.progress) : t("import.submit")
           }
@@ -30552,7 +30781,7 @@ function ImportModal({
                 if (dropped) void inspectPickedFile(dropped);
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "dshs-dropzone-icon", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconDownloadOutlineRegular, { size: 22 }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "dshs-dropzone-icon", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconDownloadOutlineRegular, { size: 22 }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: t("import.dropHint") }),
                 /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "dshs-hint", children: t("import.acceptHint") })
               ]
@@ -30561,18 +30790,18 @@ function ImportModal({
             /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "dshs-file-meta", children: [
               /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "dshs-file-name", title: file.name, children: file.name }),
               /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "dshs-meta-tags", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Tag, { tone: "quiet", children: (0, import_dsh_client_ui_primitives16.fileSizeText)(file.size) }),
-                previewing && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Tag, { tone: "info", children: t("import.previewing") }),
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: (0, import_dsh_client_ui_primitives15.fileSizeText)(file.size) }),
+                previewing && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "info", children: t("import.previewing") }),
                 preview && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Tag, { tone: "quiet", children: t("import.metaTurns", { count: String(preview.turns.length) }) }),
-                  preview.imageCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Tag, { tone: "quiet", children: t("import.metaImages", { count: String(preview.imageCount) }) }),
-                  preview.fileCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Tag, { tone: "quiet", children: t("import.metaFiles", { count: String(preview.fileCount) }) }),
-                  preview.subagentCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Tag, { tone: "quiet", children: t("import.metaSubagents", { count: String(preview.subagentCount) }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: t("import.metaTurns", { count: String(preview.turns.length) }) }),
+                  preview.imageCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: t("import.metaImages", { count: String(preview.imageCount) }) }),
+                  preview.fileCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: t("import.metaFiles", { count: String(preview.fileCount) }) }),
+                  preview.subagentCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: t("import.metaSubagents", { count: String(preview.subagentCount) }) })
                 ] })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
-              import_dsh_client_ui_primitives16.Button,
+              import_dsh_client_ui_primitives15.Button,
               {
                 variant: "outline",
                 size: "sm",
@@ -30585,7 +30814,7 @@ function ImportModal({
         ] }),
         preview && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
           preview.missingAttachments.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "dshs-warning", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconWarningOutlineRegular, { size: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconWarningOutlineRegular, { size: 15 }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: t("import.missingAttachmentsWarn", { count: String(preview.missingAttachments.length) }) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "dshs-section", children: [
@@ -30606,9 +30835,9 @@ function ImportModal({
               )
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
-              import_dsh_client_ui_primitives16.Input,
+              import_dsh_client_ui_primitives15.Input,
               {
-                icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconEditOutlineRegular, { size: 15 }),
+                icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconEditOutlineRegular, { size: 15 }),
                 value: titleDraft,
                 placeholder: t("import.titlePlaceholder"),
                 disabled: running,
@@ -30643,7 +30872,7 @@ function ImportModal({
                     },
                     children: [
                       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "dshs-turn-check", onClick: (e) => e.stopPropagation(), children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
-                        import_dsh_client_ui_primitives16.Checkbox,
+                        import_dsh_client_ui_primitives15.Checkbox,
                         {
                           checked,
                           disabled: running,
@@ -30664,7 +30893,7 @@ function ImportModal({
                             "#",
                             turn.index
                           ] }),
-                          turn.imageCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.Tag, { tone: "quiet", children: t("export.imagesTag", { count: String(turn.imageCount) }) })
+                          turn.imageCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.Tag, { tone: "quiet", children: t("export.imagesTag", { count: String(turn.imageCount) }) })
                         ] }),
                         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "dshs-turn-prompt", children: turn.promptPreview || t("export.emptyPrompt") })
                       ] })
@@ -30690,15 +30919,15 @@ function ImportModal({
               title: selectedWorkspace?.path,
               onClick: () => setPickerOpen((open) => !open),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconFolderCloseRegular, { size: 16 }),
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconFolderCloseRegular, { size: 16 }),
                 /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "dshs-workspace-title", children: selectedWorkspace?.title ?? t("import.chooseWorkspace") }),
                 selectedWorkspace?.path && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "dshs-workspace-path", children: selectedWorkspace.path }),
-                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconChevronDownOutlineRegular, { size: 14, className: "dshs-workspace-chevron" })
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconChevronDownOutlineRegular, { size: 14, className: "dshs-workspace-chevron" })
               ]
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
-            import_dsh_client_ui_primitives16.Menu,
+            import_dsh_client_ui_primitives15.Menu,
             {
               open: pickerOpen && workspaces.length > 0,
               anchor: null,
@@ -30728,7 +30957,7 @@ function ImportModal({
           }
         ),
         phase.kind === "editing" && phase.error && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "dshs-alert", role: "alert", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives16.IconWarningOutlineRegular, { size: 16 }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconWarningOutlineRegular, { size: 16 }),
           /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: phase.error })
         ] })
       ] })
@@ -31352,7 +31581,7 @@ var NATIVE_DOWNLOAD_ICON_KEY = "session-log-download.download";
 var ICON_EXPORT_KEY = "dsh-share.export";
 var ICON_IMPORT_KEY = "dsh-share.import";
 function ShareIcon({ size }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives17.IconShareOutlineRegular, { size: size ?? 14 });
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives16.IconShareOutlineRegular, { size: size ?? 14 });
 }
 var SHARE_SEARCH_ALIASES = ["share", "export", "download", "import", "\u5BFC\u51FA", "\u4E0B\u8F7D", "\u5BFC\u5165", "\u5206\u4EAB"];
 function matchesCommandQuery(label, query) {
@@ -31563,7 +31792,7 @@ function ShareOverlayHost(props) {
       snap.importRequest.workspaceId ?? "default"
     ),
     snap.toast && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "dshs-toast-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
-      import_dsh_client_ui_primitives17.Toast,
+      import_dsh_client_ui_primitives16.Toast,
       {
         text: snap.toast.text,
         tone: snap.toast.tone,
@@ -31609,10 +31838,10 @@ function apply9(ctx) {
     () => ctx.slots.inject("contextMenu.icon", function* () {
       yield ctx.slots.register(
         { name: "contextMenu.icon", key: NATIVE_DOWNLOAD_ICON_KEY, priority: -10 },
-        () => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives17.IconUploadOutlineRegular, { size: 16 })
+        () => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives16.IconUploadOutlineRegular, { size: 16 })
       );
-      yield ctx.slots.register({ name: "contextMenu.icon", key: ICON_EXPORT_KEY }, () => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives17.IconUploadOutlineRegular, { size: 16 }));
-      yield ctx.slots.register({ name: "contextMenu.icon", key: ICON_IMPORT_KEY }, () => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives17.IconDownloadOutlineRegular, { size: 16 }));
+      yield ctx.slots.register({ name: "contextMenu.icon", key: ICON_EXPORT_KEY }, () => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives16.IconUploadOutlineRegular, { size: 16 }));
+      yield ctx.slots.register({ name: "contextMenu.icon", key: ICON_IMPORT_KEY }, () => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_dsh_client_ui_primitives16.IconDownloadOutlineRegular, { size: 16 }));
     })
   );
   if (typeof ctx.inject === "function") {
@@ -32748,117 +32977,6 @@ var de_default12 = {
     nextPage: "Weiter",
     pageSummary: "Seite {page} von {totalPages} \xB7 {total} Skills"
   },
-  mcp: {
-    title: "MCP-Diagnose",
-    subtitle: "Verwaltete Server bearbeiten Sie unter Konnektoren. Hier k\xF6nnen Sie Werkzeuge pr\xFCfen und Verbindungen testen oder wiederherstellen.",
-    searchPlaceholder: "Nach Servername, Endpunkt oder Tool filtern\u2026",
-    loading: "MCP-Server werden geladen\u2026",
-    empty: "Keine MCP-Server konfiguriert oder passend zum Filter.",
-    inspect: "Details anzeigen",
-    runtimeStatus: "DSH: {status}",
-    toolCount: "{count} registrierte Tools",
-    restart: "Neu verbinden",
-    restarted: "Neuverbindung f\xFCr \u201E{name}\u201C angefordert.",
-    stats: {
-      total: "Server gesamt",
-      connected: "Verbunden",
-      tools: "Aktive Tools",
-      attention: "Warnungen"
-    },
-    filter: {
-      all: "Alle",
-      connected: "Verbunden",
-      attention: "Fehler/Warnung",
-      disabled: "Deaktiviert",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "Laufzeitstatus unbekannt",
-      connected: "Verbunden",
-      connecting: "Verbindet",
-      reconnecting: "Verbindet neu",
-      "waiting-credentials": "Anmeldung n\xF6tig",
-      disabled: "Deaktiviert",
-      failed: "Fehlgeschlagen",
-      closed: "Getrennt"
-    },
-    origin: {
-      managed: "Verwaltet",
-      "profile-client": "Profil",
-      plugin: "Plugin"
-    },
-    probe: {
-      lastOk: "Letzter Test erfolgreich",
-      lastFailed: "Letzter Test fehlgeschlagen",
-      rowTitle: "Konnektivit\xE4t",
-      test: "Testen",
-      testShort: "Testen",
-      testAll: "Alle testen",
-      testDraft: "Verbindung testen",
-      okSummary: "Erreichbar \xB7 {ms} ms \xB7 {count} Tools gefunden",
-      failSummary: "Test fehlgeschlagen ({stage}) \xB7 {ms} ms",
-      stage: {
-        connect: "Handshake",
-        list: "tools/list"
-      },
-      showTools: "Tools anzeigen ({count})",
-      hideTools: "Tools ausblenden",
-      cleanupWarn: "Hinweis beim Bereinigen: {error}",
-      allDone: "Verbindungstest abgeschlossen: {ok}/{total} erreichbar."
-    },
-    failureHint: {
-      timeout: "Pr\xFCfen Sie, ob der Zielserver l\xE4uft und erreichbar ist, oder erh\xF6hen Sie das Timeout.",
-      connectionRefused: "Verbindung abgelehnt oder Host nicht erreichbar. Port und Dienst pr\xFCfen.",
-      auth: "Authentifizierung abgelehnt. Pr\xFCfen Sie Header oder ${credential:...}-Zugangsdaten.",
-      commandNotFound: "Befehl nicht gefunden. Pr\xFCfen Sie PATH oder nutzen Sie einen absoluten Pfad.",
-      notFound: "HTTP 404 erhalten. Pr\xFCfen Sie den Streamable-HTTP-Pfad (meist /mcp).",
-      protocol: "Keine g\xFCltige MCP-JSON-RPC-2.0-Antwort. Transporttyp pr\xFCfen.",
-      cleanup: "Vorherige Verbindung wurde nicht sauber geschlossen; ggf. Host neu starten.",
-      unknown: "Parameter und Host-Logs pr\xFCfen, dann erneut testen."
-    },
-    form: {
-      addOpen: "Server hinzuf\xFCgen",
-      addTitle: "MCP-Server hinzuf\xFCgen",
-      editTitle: "MCP-Server bearbeiten: {name}",
-      name: "Servername",
-      transport: "Transport",
-      url: "Endpunkt-URL",
-      headers: "Header",
-      command: "Befehl",
-      args: "Argumente",
-      cwd: "Arbeitsverzeichnis (optional)",
-      cwdPlaceholder: "Leer f\xFCr Standardverzeichnis",
-      env: "Umgebungsvariablen",
-      addRow: "Zeile hinzuf\xFCgen",
-      advanced: "Timeouts & Wiederverbindung",
-      startupTimeout: "Start-Timeout (ms)",
-      toolTimeout: "Tool-Timeout (ms, optional)",
-      reconnect: "Automatisch neu verbinden",
-      enableNow: "Nach dem Speichern aktivieren",
-      saved: "MCP-Server \u201E{name}\u201C gespeichert."
-    },
-    import: {
-      open: "JSON importieren",
-      title: "MCP-Konfiguration importieren (JSON)",
-      hint: "Kompatibel mit Claude Desktop / Cursor / ZCode mcpServers JSON",
-      submit: "Importieren",
-      done: "{count} MCP-Server importiert."
-    },
-    uninstall: {
-      action: "Server entfernen",
-      confirm: "Entfernen best\xE4tigen",
-      readonlyHint: "Plugin- oder geerbte Server k\xF6nnen hier nicht entfernt werden",
-      done: "MCP-Server \u201E{name}\u201C wurde entfernt."
-    },
-    detail: {
-      namespace: "Tool-Pr\xE4fix",
-      timeouts: "Timeouts",
-      entryId: "Profile Entry ID",
-      liveTools: "Registrierte Live-Tools ({count})",
-      noLiveTools: "Noch keine Live-Tools registriert (klicken Sie auf Testen)"
-    }
-  },
   errors: {
     loadSkills: "Skill-Katalog konnte nicht geladen werden.",
     loadMcp: "MCP-Server konnten nicht geladen werden.",
@@ -33021,117 +33139,6 @@ var en_default12 = {
     prevPage: "Previous",
     nextPage: "Next",
     pageSummary: "Page {page} of {totalPages} \xB7 {total} skills"
-  },
-  mcp: {
-    title: "MCP diagnostics",
-    subtitle: "Edit managed servers in Connectors. Inspect tools, test connections and reconnect here.",
-    searchPlaceholder: "Filter by server name, endpoint, or tool name\u2026",
-    loading: "Loading MCP servers\u2026",
-    empty: "No MCP servers configured or matching the current filter.",
-    inspect: "Inspect details",
-    runtimeStatus: "DSH: {status}",
-    toolCount: "{count} registered tools",
-    restart: "Reconnect",
-    restarted: 'Requested reconnect for MCP server "{name}".',
-    stats: {
-      total: "Total Servers",
-      connected: "Connected",
-      tools: "Live Tools",
-      attention: "Attention"
-    },
-    filter: {
-      all: "All",
-      connected: "Connected",
-      attention: "Attention",
-      disabled: "Disabled",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "Runtime status unknown",
-      connected: "Connected",
-      connecting: "Connecting",
-      reconnecting: "Reconnecting",
-      "waiting-credentials": "Needs Auth",
-      disabled: "Disabled",
-      failed: "Failed",
-      closed: "Closed"
-    },
-    origin: {
-      managed: "Managed",
-      "profile-client": "Profile",
-      plugin: "Plugin"
-    },
-    probe: {
-      lastOk: "Last probe succeeded",
-      lastFailed: "Last probe failed",
-      rowTitle: "Connectivity",
-      test: "Test",
-      testShort: "Test",
-      testAll: "Test All",
-      testDraft: "Test Connection",
-      okSummary: "Reachable \xB7 {ms} ms \xB7 {count} tools discovered",
-      failSummary: "Probe failed ({stage}) \xB7 {ms} ms",
-      stage: {
-        connect: "handshake",
-        list: "tools/list"
-      },
-      showTools: "Show tools ({count})",
-      hideTools: "Hide tools",
-      cleanupWarn: "Note: probe cleanup reported a warning ({error})",
-      allDone: "Connectivity check finished: {ok}/{total} servers reachable."
-    },
-    failureHint: {
-      timeout: "Verify the target server is running and reachable, or increase startup timeout.",
-      connectionRefused: "Connection refused or host unreachable. Confirm the MCP server port is listening.",
-      auth: "Authentication rejected or credentials missing. Check Authorization headers or ${credential:...} tokens.",
-      commandNotFound: "Executable not found. Ensure the command is on PATH or provide an absolute path.",
-      notFound: "Server returned HTTP 404. Verify the Streamable HTTP endpoint path (typically ending in /mcp).",
-      protocol: "Response is not valid MCP JSON-RPC 2.0. Double-check the selected transport type.",
-      cleanup: "Previous connection closure was not confirmed; restart the DeepSeek Harness host if this persists.",
-      unknown: "Inspect server parameters and host logs, then retry probing."
-    },
-    form: {
-      addOpen: "Add Server",
-      addTitle: "Add MCP Server",
-      editTitle: "Edit MCP Server: {name}",
-      name: "Server Name (tool namespace)",
-      transport: "Transport",
-      url: "Endpoint URL",
-      headers: "Headers",
-      command: "Command",
-      args: "Arguments",
-      cwd: "Working Directory (optional)",
-      cwdPlaceholder: "Leave empty for default working directory",
-      env: "Environment Variables",
-      addRow: "Add Row",
-      advanced: "Advanced Timeouts & Reconnect",
-      startupTimeout: "Startup Timeout (ms)",
-      toolTimeout: "Tool Call Timeout (ms, optional)",
-      reconnect: "Auto-reconnect on disconnect",
-      enableNow: "Enable immediately after saving",
-      saved: 'Saved MCP server "{name}".'
-    },
-    import: {
-      open: "Import JSON",
-      title: "Import MCP Config (JSON)",
-      hint: "Compatible with Claude Desktop / Cursor / ZCode mcpServers JSON format",
-      submit: "Parse & Import",
-      done: "Imported {count} MCP server(s)."
-    },
-    uninstall: {
-      action: "Uninstall server",
-      confirm: "Confirm Uninstall",
-      readonlyHint: "Plugin-registered or inherited MCP servers cannot be uninstalled here",
-      done: 'Uninstalled MCP server "{name}".'
-    },
-    detail: {
-      namespace: "Tool Prefix",
-      timeouts: "Timeouts",
-      entryId: "Profile Entry ID",
-      liveTools: "Live Registered Tools ({count})",
-      noLiveTools: "No live tools registered yet (click Test to probe directly)"
-    }
   },
   errors: {
     loadSkills: "Failed to load skill catalog.",
@@ -33296,117 +33303,6 @@ var es_default12 = {
     nextPage: "Siguiente",
     pageSummary: "P\xE1gina {page} de {totalPages} \xB7 {total} skills"
   },
-  mcp: {
-    title: "Diagn\xF3stico de MCP",
-    subtitle: "Edita los servidores administrados en Conectores. Aqu\xED puedes ver herramientas, probar la conexi\xF3n y reconectar.",
-    searchPlaceholder: "Filtrar por nombre, endpoint o herramienta\u2026",
-    loading: "Cargando servidores MCP\u2026",
-    empty: "No hay servidores MCP que coincidan con el filtro.",
-    inspect: "Ver detalles",
-    runtimeStatus: "DSH: {status}",
-    toolCount: "{count} herramientas registradas",
-    restart: "Reconectar",
-    restarted: "Reconexi\xF3n solicitada para \xAB{name}\xBB.",
-    stats: {
-      total: "Total",
-      connected: "Conectados",
-      tools: "Herramientas",
-      attention: "Alertas"
-    },
-    filter: {
-      all: "Todos",
-      connected: "Conectados",
-      attention: "Con alerta",
-      disabled: "Desactivados",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "Estado de ejecuci\xF3n desconocido",
-      connected: "Conectado",
-      connecting: "Conectando",
-      reconnecting: "Reconectando",
-      "waiting-credentials": "Requiere auth",
-      disabled: "Desactivado",
-      failed: "Error",
-      closed: "Desconectado"
-    },
-    origin: {
-      managed: "Gestionado",
-      "profile-client": "Perfil",
-      plugin: "Plugin"
-    },
-    probe: {
-      lastOk: "\xDAltima prueba correcta",
-      lastFailed: "\xDAltima prueba fallida",
-      rowTitle: "Conectividad",
-      test: "Probar",
-      testShort: "Probar",
-      testAll: "Probar todos",
-      testDraft: "Probar conexi\xF3n",
-      okSummary: "Accesible \xB7 {ms} ms \xB7 {count} herramientas",
-      failSummary: "Error ({stage}) \xB7 {ms} ms",
-      stage: {
-        connect: "handshake",
-        list: "tools/list"
-      },
-      showTools: "Ver herramientas ({count})",
-      hideTools: "Ocultar herramientas",
-      cleanupWarn: "Aviso de limpieza: {error}",
-      allDone: "Prueba finalizada: {ok}/{total} servidores accesibles."
-    },
-    failureHint: {
-      timeout: "Comprueba que el servidor est\xE9 activo y accesible o aumenta el tiempo de espera.",
-      connectionRefused: "Conexi\xF3n rechazada. Verifica el host y el puerto del servicio MCP.",
-      auth: "Autenticaci\xF3n rechazada. Revisa cabeceras Authorization o ${credential:...}.",
-      commandNotFound: "Comando no encontrado. Verifica PATH o usa una ruta absoluta.",
-      notFound: "HTTP 404. Comprueba la ruta Streamable HTTP (normalmente termina en /mcp).",
-      protocol: "La respuesta no es MCP JSON-RPC 2.0 v\xE1lido. Verifica el transporte.",
-      cleanup: "No se confirm\xF3 el cierre previo; reinicia el host si persiste.",
-      unknown: "Revisa los par\xE1metros y registros del host y vuelve a intentar."
-    },
-    form: {
-      addOpen: "A\xF1adir servidor",
-      addTitle: "A\xF1adir servidor MCP",
-      editTitle: "Editar servidor MCP: {name}",
-      name: "Nombre del servidor",
-      transport: "Transporte",
-      url: "URL del endpoint",
-      headers: "Cabeceras",
-      command: "Comando",
-      args: "Argumentos",
-      cwd: "Directorio de trabajo (opcional)",
-      cwdPlaceholder: "Vac\xEDo para usar el directorio por defecto",
-      env: "Variables de entorno",
-      addRow: "A\xF1adir fila",
-      advanced: "Tiempos de espera y reconexi\xF3n",
-      startupTimeout: "Tiempo de inicio (ms)",
-      toolTimeout: "Tiempo por llamada (ms, opcional)",
-      reconnect: "Reconexi\xF3n autom\xE1tica",
-      enableNow: "Activar al guardar",
-      saved: "Servidor MCP \xAB{name}\xBB guardado."
-    },
-    import: {
-      open: "Importar JSON",
-      title: "Importar configuraci\xF3n MCP (JSON)",
-      hint: "Compatible con mcpServers JSON de Claude Desktop / Cursor / ZCode",
-      submit: "Importar",
-      done: "Se importaron {count} servidor(es) MCP."
-    },
-    uninstall: {
-      action: "Desinstalar servidor",
-      confirm: "Confirmar",
-      readonlyHint: "Los servidores de plugins o heredados no se pueden desinstalar aqu\xED",
-      done: "Servidor MCP \xAB{name}\xBB desinstalado."
-    },
-    detail: {
-      namespace: "Prefijo de herramienta",
-      timeouts: "Tiempos de espera",
-      entryId: "ID de entrada",
-      liveTools: "Herramientas activas ({count})",
-      noLiveTools: "Sin herramientas registradas a\xFAn (pulsa Probar)"
-    }
-  },
   errors: {
     loadSkills: "No se pudo cargar el cat\xE1logo de skills.",
     loadMcp: "No se pudieron cargar los servidores MCP.",
@@ -33569,117 +33465,6 @@ var fr_default12 = {
     prevPage: "Pr\xE9c\xE9dent",
     nextPage: "Suivant",
     pageSummary: "Page {page} sur {totalPages} \xB7 {total} skills"
-  },
-  mcp: {
-    title: "Diagnostic MCP",
-    subtitle: "Modifiez les serveurs g\xE9r\xE9s dans Connecteurs. Ici, vous pouvez consulter les outils, tester la connexion et vous reconnecter.",
-    searchPlaceholder: "Filtrer par nom, endpoint ou outil\u2026",
-    loading: "Chargement des serveurs MCP\u2026",
-    empty: "Aucun serveur MCP configur\xE9 ou correspondant.",
-    inspect: "Voir les d\xE9tails",
-    runtimeStatus: "DSH : {status}",
-    toolCount: "{count} outils enregistr\xE9s",
-    restart: "Reconnecter",
-    restarted: "Reconnexion demand\xE9e pour \xAB {name} \xBB.",
-    stats: {
-      total: "Serveurs",
-      connected: "Connect\xE9s",
-      tools: "Outils actifs",
-      attention: "Alertes"
-    },
-    filter: {
-      all: "Tous",
-      connected: "Connect\xE9s",
-      attention: "En erreur",
-      disabled: "D\xE9sactiv\xE9s",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "\xC9tat d\u2019ex\xE9cution inconnu",
-      connected: "Connect\xE9",
-      connecting: "Connexion",
-      reconnecting: "Reconnexion",
-      "waiting-credentials": "Auth requise",
-      disabled: "D\xE9sactiv\xE9",
-      failed: "\xC9chec",
-      closed: "Ferm\xE9"
-    },
-    origin: {
-      managed: "Manag\xE9",
-      "profile-client": "Profil",
-      plugin: "Plugin"
-    },
-    probe: {
-      lastOk: "Dernier test r\xE9ussi",
-      lastFailed: "Dernier test \xE9chou\xE9",
-      rowTitle: "Connectivit\xE9",
-      test: "Tester",
-      testShort: "Tester",
-      testAll: "Tout tester",
-      testDraft: "Tester la connexion",
-      okSummary: "Joignable \xB7 {ms} ms \xB7 {count} outils",
-      failSummary: "\xC9chec ({stage}) \xB7 {ms} ms",
-      stage: {
-        connect: "handshake",
-        list: "tools/list"
-      },
-      showTools: "Afficher les outils ({count})",
-      hideTools: "Masquer les outils",
-      cleanupWarn: "Avertissement nettoyage : {error}",
-      allDone: "Test termin\xE9 : {ok}/{total} serveurs joignables."
-    },
-    failureHint: {
-      timeout: "V\xE9rifiez que le serveur est lanc\xE9 et joignable, ou augmentez le d\xE9lai.",
-      connectionRefused: "Connexion refus\xE9e. V\xE9rifiez l'h\xF4te et le port MCP.",
-      auth: "Authentification refus\xE9e. V\xE9rifiez les en-t\xEAtes ou ${credential:...}.",
-      commandNotFound: "Commande introuvable. V\xE9rifiez PATH ou indiquez le chemin complet.",
-      notFound: "HTTP 404. V\xE9rifiez l'URL Streamable HTTP (souvent /mcp).",
-      protocol: "R\xE9ponse MCP JSON-RPC 2.0 invalide. V\xE9rifiez le transport.",
-      cleanup: "Fermeture pr\xE9c\xE9dente non confirm\xE9e ; red\xE9marrez l'h\xF4te si besoin.",
-      unknown: "V\xE9rifiez les param\xE8tres et les journaux puis r\xE9essayez."
-    },
-    form: {
-      addOpen: "Ajouter",
-      addTitle: "Ajouter un serveur MCP",
-      editTitle: "Modifier le serveur MCP : {name}",
-      name: "Nom du serveur",
-      transport: "Transport",
-      url: "URL du endpoint",
-      headers: "En-t\xEAtes",
-      command: "Commande",
-      args: "Arguments",
-      cwd: "R\xE9pertoire de travail (optionnel)",
-      cwdPlaceholder: "Vide pour le r\xE9pertoire par d\xE9faut",
-      env: "Variables d'environnement",
-      addRow: "Ajouter une ligne",
-      advanced: "D\xE9lais & reconnexion",
-      startupTimeout: "D\xE9lai d\xE9marrage (ms)",
-      toolTimeout: "D\xE9lai appel d'outil (ms, optionnel)",
-      reconnect: "Reconnexion automatique",
-      enableNow: "Activer apr\xE8s enregistrement",
-      saved: "Serveur MCP \xAB {name} \xBB enregistr\xE9."
-    },
-    import: {
-      open: "Importer JSON",
-      title: "Importer configuration MCP (JSON)",
-      hint: "Compatible mcpServers JSON (Claude Desktop / Cursor / ZCode)",
-      submit: "Importer",
-      done: "{count} serveur(s) MCP import\xE9(s)."
-    },
-    uninstall: {
-      action: "D\xE9sinstaller",
-      confirm: "Confirmer",
-      readonlyHint: "Les serveurs int\xE9gr\xE9s ou h\xE9rit\xE9s ne peuvent pas \xEAtre d\xE9sinstall\xE9s ici",
-      done: "Serveur MCP \xAB {name} \xBB d\xE9sinstall\xE9."
-    },
-    detail: {
-      namespace: "Pr\xE9fixe d'outil",
-      timeouts: "D\xE9lais",
-      entryId: "Profile Entry ID",
-      liveTools: "Outils enregistr\xE9s ({count})",
-      noLiveTools: "Aucun outil actif (cliquez sur Tester)"
-    }
   },
   errors: {
     loadSkills: "Impossible de charger les skills.",
@@ -33844,117 +33629,6 @@ var ja_default12 = {
     nextPage: "\u6B21\u3078",
     pageSummary: "{page} / {totalPages} \u30DA\u30FC\u30B8 \xB7 \u5168 {total} \u4EF6"
   },
-  mcp: {
-    title: "MCP \u8A3A\u65AD",
-    subtitle: "\u7BA1\u7406\u5BFE\u8C61\u306E\u30B5\u30FC\u30D0\u30FC\u306F\u300C\u30B3\u30CD\u30AF\u30BF\u300D\u3067\u7DE8\u96C6\u3057\u307E\u3059\u3002\u3053\u3053\u3067\u306F\u30C4\u30FC\u30EB\u306E\u78BA\u8A8D\u3001\u63A5\u7D9A\u30C6\u30B9\u30C8\u3068\u518D\u63A5\u7D9A\u304C\u3067\u304D\u307E\u3059\u3002",
-    searchPlaceholder: "\u30B5\u30FC\u30D0\u30FC\u540D\u30FB\u30A8\u30F3\u30C9\u30DD\u30A4\u30F3\u30C8\u30FB\u30C4\u30FC\u30EB\u540D\u3067\u691C\u7D22\u2026",
-    loading: "MCP \u30B5\u30FC\u30D0\u30FC\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026",
-    empty: "\u8A72\u5F53\u3059\u308B MCP \u30B5\u30FC\u30D0\u30FC\u304C\u3042\u308A\u307E\u305B\u3093\u3002",
-    inspect: "\u8A73\u7D30\u3092\u8868\u793A",
-    runtimeStatus: "DSH\uFF1A{status}",
-    toolCount: "\u767B\u9332\u6E08\u307F\u30C4\u30FC\u30EB\uFF1A{count} \u4EF6",
-    restart: "\u518D\u63A5\u7D9A",
-    restarted: "MCP \u30B5\u30FC\u30D0\u30FC\u300C{name}\u300D\u306E\u518D\u63A5\u7D9A\u3092\u8981\u6C42\u3057\u307E\u3057\u305F\u3002",
-    stats: {
-      total: "\u30B5\u30FC\u30D0\u30FC\u7DCF\u6570",
-      connected: "\u63A5\u7D9A\u6E08\u307F",
-      tools: "\u6709\u52B9\u30C4\u30FC\u30EB",
-      attention: "\u8981\u6CE8\u610F"
-    },
-    filter: {
-      all: "\u3059\u3079\u3066",
-      connected: "\u63A5\u7D9A\u6E08\u307F",
-      attention: "\u7570\u5E38",
-      disabled: "\u7121\u52B9",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "\u5B9F\u884C\u72B6\u614B\u4E0D\u660E",
-      connected: "\u63A5\u7D9A\u6E08\u307F",
-      connecting: "\u63A5\u7D9A\u4E2D",
-      reconnecting: "\u518D\u63A5\u7D9A\u4E2D",
-      "waiting-credentials": "\u8A8D\u8A3C\u5F85\u3061",
-      disabled: "\u7121\u52B9",
-      failed: "\u5931\u6557",
-      closed: "\u5207\u65AD"
-    },
-    origin: {
-      managed: "\u30DE\u30CD\u30FC\u30B8\u30C9",
-      "profile-client": "Profile",
-      plugin: "\u30D7\u30E9\u30B0\u30A4\u30F3"
-    },
-    probe: {
-      lastOk: "\u524D\u56DE\u306E\u758E\u901A\u30C6\u30B9\u30C8\u6210\u529F",
-      lastFailed: "\u524D\u56DE\u306E\u758E\u901A\u30C6\u30B9\u30C8\u5931\u6557",
-      rowTitle: "\u63A5\u7D9A\u30C1\u30A7\u30C3\u30AF",
-      test: "\u758E\u901A\u78BA\u8A8D",
-      testShort: "\u30C6\u30B9\u30C8",
-      testAll: "\u4E00\u62EC\u758E\u901A\u78BA\u8A8D",
-      testDraft: "\u63A5\u7D9A\u30C6\u30B9\u30C8",
-      okSummary: "\u758E\u901A\u6210\u529F \xB7 {ms} ms \xB7 {count} \u30C4\u30FC\u30EB\u691C\u51FA",
-      failSummary: "\u758E\u901A\u5931\u6557\uFF08{stage}\uFF09\xB7 {ms} ms",
-      stage: {
-        connect: "\u30CF\u30F3\u30C9\u30B7\u30A7\u30A4\u30AF",
-        list: "tools/list"
-      },
-      showTools: "\u30C4\u30FC\u30EB\u3092\u8868\u793A\uFF08{count}\uFF09",
-      hideTools: "\u30C4\u30FC\u30EB\u3092\u9589\u3058\u308B",
-      cleanupWarn: "\u30AF\u30EA\u30FC\u30F3\u30A2\u30C3\u30D7\u8B66\u544A: {error}",
-      allDone: "\u4E00\u62EC\u758E\u901A\u30C6\u30B9\u30C8\u5B8C\u4E86: {ok}/{total} \u53F0\u304C\u5230\u9054\u53EF\u80FD\u3002"
-    },
-    failureHint: {
-      timeout: "\u30B5\u30FC\u30D0\u30FC\u304C\u8D77\u52D5\u6E08\u307F\u3067\u5230\u9054\u53EF\u80FD\u304B\u78BA\u8A8D\u3059\u308B\u304B\u3001\u30BF\u30A4\u30E0\u30A2\u30A6\u30C8\u3092\u5897\u3084\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-      connectionRefused: "\u63A5\u7D9A\u304C\u62D2\u5426\u3055\u308C\u307E\u3057\u305F\u3002\u30A8\u30F3\u30C9\u30DD\u30A4\u30F3\u30C8\u306E\u30DB\u30B9\u30C8\u3068\u30DD\u30FC\u30C8\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-      auth: "\u8A8D\u8A3C\u30A8\u30E9\u30FC\u3067\u3059\u3002Authorization \u30D8\u30C3\u30C0\u30FC\u3084 ${credential:...} \u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-      commandNotFound: "\u5B9F\u884C\u30B3\u30DE\u30F3\u30C9\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002PATH \u307E\u305F\u306F\u30D5\u30EB\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-      notFound: "HTTP 404 \u304C\u8FD4\u3055\u308C\u307E\u3057\u305F\u3002Streamable HTTP \u306E\u30D1\u30B9\uFF08\u4F8B: /mcp\uFF09\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-      protocol: "\u6709\u52B9\u306A MCP JSON-RPC 2.0 \u5FDC\u7B54\u3067\u306F\u3042\u308A\u307E\u305B\u3093\u3002\u30C8\u30E9\u30F3\u30B9\u30DD\u30FC\u30C8\u7A2E\u5225\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-      cleanup: "\u524D\u56DE\u63A5\u7D9A\u306E\u7D42\u4E86\u304C\u672A\u78BA\u5B9A\u3067\u3059\u3002\u7D99\u7D9A\u3059\u308B\u5834\u5408\u306F\u30DB\u30B9\u30C8\u3092\u518D\u8D77\u52D5\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-      unknown: "\u8A2D\u5B9A\u5024\u3068\u30DB\u30B9\u30C8\u30ED\u30B0\u3092\u78BA\u8A8D\u3057\u3066\u518D\u8A66\u884C\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
-    },
-    form: {
-      addOpen: "\u30B5\u30FC\u30D0\u30FC\u8FFD\u52A0",
-      addTitle: "MCP \u30B5\u30FC\u30D0\u30FC\u3092\u8FFD\u52A0",
-      editTitle: "MCP \u30B5\u30FC\u30D0\u30FC\u3092\u7DE8\u96C6: {name}",
-      name: "\u30B5\u30FC\u30D0\u30FC\u540D",
-      transport: "\u30C8\u30E9\u30F3\u30B9\u30DD\u30FC\u30C8",
-      url: "\u30A8\u30F3\u30C9\u30DD\u30A4\u30F3\u30C8 URL",
-      headers: "HTTP \u30D8\u30C3\u30C0\u30FC",
-      command: "\u8D77\u52D5\u30B3\u30DE\u30F3\u30C9",
-      args: "\u5F15\u6570",
-      cwd: "\u4F5C\u696D\u30C7\u30A3\u30EC\u30AF\u30C8\u30EA\uFF08\u4EFB\u610F\uFF09",
-      cwdPlaceholder: "\u7A7A\u6B04\u3067\u65E2\u5B9A\u30C7\u30A3\u30EC\u30AF\u30C8\u30EA\u3092\u4F7F\u7528",
-      env: "\u74B0\u5883\u5909\u6570",
-      addRow: "\u884C\u3092\u8FFD\u52A0",
-      advanced: "\u9AD8\u5EA6\u306A\u30BF\u30A4\u30E0\u30A2\u30A6\u30C8\u30FB\u518D\u63A5\u7D9A\u8A2D\u5B9A",
-      startupTimeout: "\u8D77\u52D5\u30BF\u30A4\u30E0\u30A2\u30A6\u30C8\uFF08ms\uFF09",
-      toolTimeout: "\u30C4\u30FC\u30EB\u5B9F\u884C\u30BF\u30A4\u30E0\u30A2\u30A6\u30C8\uFF08ms\u3001\u4EFB\u610F\uFF09",
-      reconnect: "\u5207\u65AD\u6642\u306B\u81EA\u52D5\u518D\u63A5\u7D9A",
-      enableNow: "\u4FDD\u5B58\u5F8C\u3059\u3050\u306B\u6709\u52B9\u5316",
-      saved: "MCP \u30B5\u30FC\u30D0\u30FC\u300C{name}\u300D\u3092\u4FDD\u5B58\u3057\u307E\u3057\u305F\u3002"
-    },
-    import: {
-      open: "JSON \u30A4\u30F3\u30DD\u30FC\u30C8",
-      title: "MCP \u8A2D\u5B9A\u3092 JSON \u304B\u3089\u30A4\u30F3\u30DD\u30FC\u30C8",
-      hint: "Claude Desktop / Cursor / ZCode \u306E mcpServers JSON \u306B\u5BFE\u5FDC",
-      submit: "\u89E3\u6790\u3057\u3066\u30A4\u30F3\u30DD\u30FC\u30C8",
-      done: "{count} \u4EF6\u306E MCP \u30B5\u30FC\u30D0\u30FC\u3092\u30A4\u30F3\u30DD\u30FC\u30C8\u3057\u307E\u3057\u305F\u3002"
-    },
-    uninstall: {
-      action: "\u30B5\u30FC\u30D0\u30FC\u3092\u524A\u9664",
-      confirm: "\u524A\u9664\u3092\u78BA\u5B9A",
-      readonlyHint: "\u30D7\u30E9\u30B0\u30A4\u30F3\u63D0\u4F9B\u307E\u305F\u306F\u7D99\u627F\u3055\u308C\u305F\u30B5\u30FC\u30D0\u30FC\u306F\u524A\u9664\u3067\u304D\u307E\u305B\u3093",
-      done: "MCP \u30B5\u30FC\u30D0\u30FC\u300C{name}\u300D\u3092\u524A\u9664\u3057\u307E\u3057\u305F\u3002"
-    },
-    detail: {
-      namespace: "\u30C4\u30FC\u30EB\u63A5\u982D\u8F9E",
-      timeouts: "\u30BF\u30A4\u30E0\u30A2\u30A6\u30C8",
-      entryId: "Profile Entry ID",
-      liveTools: "\u767B\u9332\u6E08\u307F\u30E9\u30A4\u30D6\u30C4\u30FC\u30EB\uFF08{count}\uFF09",
-      noLiveTools: "\u30E9\u30A4\u30D6\u30C4\u30FC\u30EB\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093\uFF08\u300C\u758E\u901A\u78BA\u8A8D\u300D\u3067\u76F4\u63A5\u78BA\u8A8D\u3067\u304D\u307E\u3059\uFF09"
-    }
-  },
   errors: {
     loadSkills: "\u30B9\u30AD\u30EB\u4E00\u89A7\u306E\u8AAD\u307F\u8FBC\u307F\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002",
     loadMcp: "MCP \u30B5\u30FC\u30D0\u30FC\u4E00\u89A7\u306E\u8AAD\u307F\u8FBC\u307F\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002",
@@ -34117,117 +33791,6 @@ var pt_default12 = {
     prevPage: "Anterior",
     nextPage: "Pr\xF3xima",
     pageSummary: "P\xE1gina {page} de {totalPages} \xB7 {total} skills"
-  },
-  mcp: {
-    title: "Diagn\xF3stico MCP",
-    subtitle: "Edite os servidores gerenciados em Conectores. Aqui voc\xEA pode consultar ferramentas, testar a conex\xE3o e reconectar.",
-    searchPlaceholder: "Filtrar por nome, endpoint ou ferramenta\u2026",
-    loading: "Carregando servidores MCP\u2026",
-    empty: "Nenhum servidor MCP configurado ou correspondente.",
-    inspect: "Ver detalhes",
-    runtimeStatus: "DSH: {status}",
-    toolCount: "{count} ferramentas registradas",
-    restart: "Reconectar",
-    restarted: "Reconex\xE3o solicitada para \xAB{name}\xBB.",
-    stats: {
-      total: "Servidores",
-      connected: "Conectados",
-      tools: "Ferramentas",
-      attention: "Aten\xE7\xE3o"
-    },
-    filter: {
-      all: "Todos",
-      connected: "Conectados",
-      attention: "Com alerta",
-      disabled: "Desativados",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "Status de execu\xE7\xE3o desconhecido",
-      connected: "Conectado",
-      connecting: "Conectando",
-      reconnecting: "Reconectando",
-      "waiting-credentials": "Requer auth",
-      disabled: "Desativado",
-      failed: "Falhou",
-      closed: "Fechado"
-    },
-    origin: {
-      managed: "Gerenciado",
-      "profile-client": "Perfil",
-      plugin: "Plugin"
-    },
-    probe: {
-      lastOk: "\xDAltimo teste bem-sucedido",
-      lastFailed: "\xDAltimo teste falhou",
-      rowTitle: "Conectividade",
-      test: "Testar",
-      testShort: "Testar",
-      testAll: "Testar todos",
-      testDraft: "Testar conex\xE3o",
-      okSummary: "Acess\xEDvel \xB7 {ms} ms \xB7 {count} ferramentas",
-      failSummary: "Falhou ({stage}) \xB7 {ms} ms",
-      stage: {
-        connect: "handshake",
-        list: "tools/list"
-      },
-      showTools: "Mostrar ferramentas ({count})",
-      hideTools: "Ocultar ferramentas",
-      cleanupWarn: "Aviso de limpeza: {error}",
-      allDone: "Teste conclu\xEDdo: {ok}/{total} servidores acess\xEDveis."
-    },
-    failureHint: {
-      timeout: "Verifique se o servidor est\xE1 ativo e acess\xEDvel ou aumente o timeout.",
-      connectionRefused: "Conex\xE3o recusada. Confirme host e porta do servidor MCP.",
-      auth: "Autentica\xE7\xE3o recusada. Verifique headers Authorization ou ${credential:...}.",
-      commandNotFound: "Comando n\xE3o encontrado. Verifique PATH ou use caminho absoluto.",
-      notFound: "HTTP 404. Verifique a rota Streamable HTTP (normalmente /mcp).",
-      protocol: "Resposta MCP JSON-RPC 2.0 inv\xE1lida. Confira o transporte.",
-      cleanup: "Fechamento anterior n\xE3o confirmado; reinicie o host se persistir.",
-      unknown: "Verifique par\xE2metros e logs do host e tente novamente."
-    },
-    form: {
-      addOpen: "Adicionar",
-      addTitle: "Adicionar servidor MCP",
-      editTitle: "Editar servidor MCP: {name}",
-      name: "Nome do servidor",
-      transport: "Transporte",
-      url: "URL do endpoint",
-      headers: "Cabe\xE7alhos",
-      command: "Comando",
-      args: "Argumentos",
-      cwd: "Diret\xF3rio de trabalho (opcional)",
-      cwdPlaceholder: "Vazio para diret\xF3rio padr\xE3o",
-      env: "Vari\xE1veis de ambiente",
-      addRow: "Adicionar linha",
-      advanced: "Timeouts e reconex\xE3o",
-      startupTimeout: "Timeout de in\xEDcio (ms)",
-      toolTimeout: "Timeout por chamada (ms, opcional)",
-      reconnect: "Reconectar automaticamente",
-      enableNow: "Ativar ao salvar",
-      saved: "Servidor MCP \xAB{name}\xBB salvo."
-    },
-    import: {
-      open: "Importar JSON",
-      title: "Importar configura\xE7\xE3o MCP (JSON)",
-      hint: "Compat\xEDvel com mcpServers JSON do Claude Desktop / Cursor / ZCode",
-      submit: "Importar",
-      done: "{count} servidor(es) MCP importado(s)."
-    },
-    uninstall: {
-      action: "Desinstalar",
-      confirm: "Confirmar",
-      readonlyHint: "Servidores de plugin ou herdados n\xE3o podem ser desinstalados aqui",
-      done: "Servidor MCP \xAB{name}\xBB desinstalado."
-    },
-    detail: {
-      namespace: "Prefixo de ferramenta",
-      timeouts: "Timeouts",
-      entryId: "Profile Entry ID",
-      liveTools: "Ferramentas ativas ({count})",
-      noLiveTools: "Nenhuma ferramenta registrada ainda (clique em Testar)"
-    }
   },
   errors: {
     loadSkills: "Falha ao carregar skills.",
@@ -34392,117 +33955,6 @@ var ru_default12 = {
     nextPage: "\u0414\u0430\u043B\u0435\u0435",
     pageSummary: "\u0421\u0442\u0440. {page} \u0438\u0437 {totalPages} \xB7 \u0432\u0441\u0435\u0433\u043E {total}"
   },
-  mcp: {
-    title: "\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u043A\u0430 MCP",
-    subtitle: "\u0418\u0437\u043C\u0435\u043D\u044F\u0439\u0442\u0435 \u0443\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0435 \u0441\u0435\u0440\u0432\u0435\u0440\u044B \u0432 \u0440\u0430\u0437\u0434\u0435\u043B\u0435 \xAB\u041A\u043E\u043D\u043D\u0435\u043A\u0442\u043E\u0440\u044B\xBB. \u0417\u0434\u0435\u0441\u044C \u043C\u043E\u0436\u043D\u043E \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B, \u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0438 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0441\u044F \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E.",
-    searchPlaceholder: "\u041F\u043E\u0438\u0441\u043A \u043F\u043E \u0438\u043C\u0435\u043D\u0438, \u0430\u0434\u0440\u0435\u0441\u0443 \u0438\u043B\u0438 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0443\u2026",
-    loading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 MCP-\u0441\u0435\u0440\u0432\u0435\u0440\u043E\u0432\u2026",
-    empty: "MCP-\u0441\u0435\u0440\u0432\u0435\u0440\u044B \u043D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D\u044B \u0438\u043B\u0438 \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u044E\u0442 \u0444\u0438\u043B\u044C\u0442\u0440\u0443.",
-    inspect: "\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u0435\u0435",
-    runtimeStatus: "DSH: {status}",
-    toolCount: "\u0417\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043E\u0432\u0430\u043D\u043E \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u0432: {count}",
-    restart: "\u041F\u0435\u0440\u0435\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
-    restarted: "\u0417\u0430\u043F\u0440\u043E\u0448\u0435\u043D\u043E \u043F\u0435\u0440\u0435\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \xAB{name}\xBB.",
-    stats: {
-      total: "\u0412\u0441\u0435\u0433\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u043E\u0432",
-      connected: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
-      tools: "\u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B",
-      attention: "\u041E\u0448\u0438\u0431\u043A\u0438"
-    },
-    filter: {
-      all: "\u0412\u0441\u0435",
-      connected: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0451\u043D\u043D\u044B\u0435",
-      attention: "\u0421 \u043E\u0448\u0438\u0431\u043A\u0430\u043C\u0438",
-      disabled: "\u041E\u0442\u043A\u043B\u044E\u0447\u0451\u043D\u043D\u044B\u0435",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "\u0421\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u043E",
-      connected: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0451\u043D",
-      connecting: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435",
-      reconnecting: "\u041F\u0435\u0440\u0435\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435",
-      "waiting-credentials": "\u041D\u0443\u0436\u043D\u044B \u043A\u043B\u044E\u0447\u0438",
-      disabled: "\u041E\u0442\u043A\u043B\u044E\u0447\u0451\u043D",
-      failed: "\u041E\u0448\u0438\u0431\u043A\u0430",
-      closed: "\u0417\u0430\u043A\u0440\u044B\u0442"
-    },
-    origin: {
-      managed: "\u0423\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0439",
-      "profile-client": "\u041F\u0440\u043E\u0444\u0438\u043B\u044C",
-      plugin: "\u041F\u043B\u0430\u0433\u0438\u043D"
-    },
-    probe: {
-      lastOk: "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0430",
-      lastFailed: "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043D\u0435 \u0443\u0434\u0430\u043B\u0430\u0441\u044C",
-      rowTitle: "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0441\u0432\u044F\u0437\u0438",
-      test: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C",
-      testShort: "\u0422\u0435\u0441\u0442",
-      testAll: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0432\u0441\u0435",
-      testDraft: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0441\u0432\u044F\u0437\u044C",
-      okSummary: "\u0414\u043E\u0441\u0442\u0443\u043F\u0435\u043D \xB7 {ms} \u043C\u0441 \xB7 \u043D\u0430\u0439\u0434\u0435\u043D\u043E {count} \u0438\u043D\u0441\u0442\u0440.",
-      failSummary: "\u041E\u0448\u0438\u0431\u043A\u0430 ({stage}) \xB7 {ms} \u043C\u0441",
-      stage: {
-        connect: "\u0440\u0443\u043A\u043E\u043F\u043E\u0436\u0430\u0442\u0438\u0435",
-        list: "tools/list"
-      },
-      showTools: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B ({count})",
-      hideTools: "\u0421\u043A\u0440\u044B\u0442\u044C",
-      cleanupWarn: "\u041F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435 \u043E\u0447\u0438\u0441\u0442\u043A\u0438: {error}",
-      allDone: "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0430: \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E {ok}/{total}."
-    },
-    failureHint: {
-      timeout: "\u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0435\u0440\u0432\u0435\u0440 \u0437\u0430\u043F\u0443\u0449\u0435\u043D \u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D, \u043B\u0438\u0431\u043E \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u0442\u0430\u0439\u043C\u0430\u0443\u0442.",
-      connectionRefused: "\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u043E\u0442\u043A\u043B\u043E\u043D\u0435\u043D\u043E. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0445\u043E\u0441\u0442 \u0438 \u043F\u043E\u0440\u0442 MCP-\u0441\u0435\u0440\u0432\u0435\u0440\u0430.",
-      auth: "\u0414\u043E\u0441\u0442\u0443\u043F \u0437\u0430\u043F\u0440\u0435\u0449\u0451\u043D. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438 Authorization \u0438\u043B\u0438 ${credential:...}.",
-      commandNotFound: "\u041A\u043E\u043C\u0430\u043D\u0434\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 PATH \u0438\u043B\u0438 \u0443\u043A\u0430\u0436\u0438\u0442\u0435 \u043F\u043E\u043B\u043D\u044B\u0439 \u043F\u0443\u0442\u044C.",
-      notFound: "HTTP 404. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043F\u0443\u0442\u044C Streamable HTTP (\u043E\u0431\u044B\u0447\u043D\u043E /mcp).",
-      protocol: "\u041D\u0435\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u044B\u0439 \u043E\u0442\u0432\u0435\u0442 MCP JSON-RPC 2.0. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0442\u0438\u043F \u0442\u0440\u0430\u043D\u0441\u043F\u043E\u0440\u0442\u0430.",
-      cleanup: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0435 \u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u043D\u0435 \u0437\u0430\u043A\u0440\u044B\u043B\u043E\u0441\u044C \u0447\u0438\u0441\u0442\u043E; \u043F\u0435\u0440\u0435\u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u0435 \u0445\u043E\u0441\u0442.",
-      unknown: "\u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0438 \u043B\u043E\u0433\u0438, \u0437\u0430\u0442\u0435\u043C \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443."
-    },
-    form: {
-      addOpen: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C",
-      addTitle: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C MCP-\u0441\u0435\u0440\u0432\u0435\u0440",
-      editTitle: "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C MCP-\u0441\u0435\u0440\u0432\u0435\u0440: {name}",
-      name: "\u0418\u043C\u044F \u0441\u0435\u0440\u0432\u0435\u0440\u0430",
-      transport: "\u0422\u0440\u0430\u043D\u0441\u043F\u043E\u0440\u0442",
-      url: "URL \u044D\u043D\u0434\u043F\u043E\u0438\u043D\u0442\u0430",
-      headers: "\u0417\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438",
-      command: "\u041A\u043E\u043C\u0430\u043D\u0434\u0430",
-      args: "\u0410\u0440\u0433\u0443\u043C\u0435\u043D\u0442\u044B",
-      cwd: "\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u043A\u0430\u0442\u0430\u043B\u043E\u0433 (\u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E)",
-      cwdPlaceholder: "\u041F\u0443\u0441\u0442\u043E \u2014 \u043A\u0430\u0442\u0430\u043B\u043E\u0433 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
-      env: "\u041F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435 \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u044F",
-      addRow: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0441\u0442\u0440\u043E\u043A\u0443",
-      advanced: "\u0422\u0430\u0439\u043C\u0430\u0443\u0442\u044B \u0438 \u043F\u0435\u0440\u0435\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435",
-      startupTimeout: "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u0437\u0430\u043F\u0443\u0441\u043A\u0430 (\u043C\u0441)",
-      toolTimeout: "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u0432\u044B\u0437\u043E\u0432\u0430 (\u043C\u0441, \u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E)",
-      reconnect: "\u0410\u0432\u0442\u043E\u043F\u0435\u0440\u0435\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435",
-      enableNow: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043F\u043E\u0441\u043B\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F",
-      saved: "MCP-\u0441\u0435\u0440\u0432\u0435\u0440 \xAB{name}\xBB \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D."
-    },
-    import: {
-      open: "\u0418\u043C\u043F\u043E\u0440\u0442 JSON",
-      title: "\u0418\u043C\u043F\u043E\u0440\u0442 \u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 MCP (JSON)",
-      hint: "\u0421\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E \u0441 mcpServers JSON \u0438\u0437 Claude Desktop / Cursor / ZCode",
-      submit: "\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C",
-      done: "\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u043E\u0432 MCP: {count}."
-    },
-    uninstall: {
-      action: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0441\u0435\u0440\u0432\u0435\u0440",
-      confirm: "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C",
-      readonlyHint: "\u0421\u0435\u0440\u0432\u0435\u0440\u044B \u043F\u043B\u0430\u0433\u0438\u043D\u043E\u0432 \u0438 \u0443\u043D\u0430\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u043D\u0435\u043B\u044C\u0437\u044F \u0443\u0434\u0430\u043B\u0438\u0442\u044C \u0437\u0434\u0435\u0441\u044C",
-      done: "MCP-\u0441\u0435\u0440\u0432\u0435\u0440 \xAB{name}\xBB \u0443\u0434\u0430\u043B\u0451\u043D."
-    },
-    detail: {
-      namespace: "\u041F\u0440\u0435\u0444\u0438\u043A\u0441 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u0432",
-      timeouts: "\u0422\u0430\u0439\u043C\u0430\u0443\u0442\u044B",
-      entryId: "Profile Entry ID",
-      liveTools: "\u0410\u043A\u0442\u0438\u0432\u043D\u044B\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B ({count})",
-      noLiveTools: "\u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B \u0435\u0449\u0451 \u043D\u0435 \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043E\u0432\u0430\u043D\u044B (\u043D\u0430\u0436\u043C\u0438\u0442\u0435 \u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C)"
-    }
-  },
   errors: {
     loadSkills: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u0430\u0442\u0430\u043B\u043E\u0433 \u043D\u0430\u0432\u044B\u043A\u043E\u0432.",
     loadMcp: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0441\u043F\u0438\u0441\u043E\u043A MCP-\u0441\u0435\u0440\u0432\u0435\u0440\u043E\u0432.",
@@ -34666,117 +34118,6 @@ var zh_default12 = {
     nextPage: "\u4E0B\u4E00\u9875",
     pageSummary: "\u7B2C {page} / {totalPages} \u9875 \xB7 \u5171 {total} \u9879"
   },
-  mcp: {
-    title: "MCP \u8BCA\u65AD",
-    subtitle: "\u5728\u300C\u8FDE\u63A5\u5668\u300D\u91CC\u7F16\u8F91\u6258\u7BA1\u670D\u52A1\u5668\u3002\u8FD9\u91CC\u53EF\u67E5\u770B\u5DE5\u5177\u3001\u6D4B\u8BD5\u8FDE\u63A5\u548C\u91CD\u8FDE\u3002",
-    searchPlaceholder: "\u6309\u670D\u52A1\u5668\u540D\u3001\u7AEF\u70B9\u6216\u5DF2\u6CE8\u518C\u5DE5\u5177\u540D\u641C\u7D22\u2026",
-    loading: "\u6B63\u5728\u52A0\u8F7D MCP \u670D\u52A1\u5668\u5217\u8868\u2026",
-    empty: "\u5C1A\u672A\u914D\u7F6E MCP \u670D\u52A1\u5668\uFF0C\u6216\u5F53\u524D\u7B5B\u9009\u65E0\u5339\u914D\u9879\u3002",
-    inspect: "\u67E5\u770B\u8BE6\u60C5",
-    runtimeStatus: "DSH\uFF1A{status}",
-    toolCount: "\u5DF2\u6CE8\u518C {count} \u4E2A\u5DE5\u5177",
-    restart: "\u91CD\u65B0\u8FDE\u63A5",
-    restarted: "\u5DF2\u8BF7\u6C42\u91CD\u8FDE MCP \u670D\u52A1\u5668\u300C{name}\u300D\u3002",
-    stats: {
-      total: "\u670D\u52A1\u5668\u603B\u6570",
-      connected: "\u5DF2\u8FDE\u63A5",
-      tools: "\u53EF\u7528\u5DE5\u5177",
-      attention: "\u9700\u5173\u6CE8"
-    },
-    filter: {
-      all: "\u5168\u90E8",
-      connected: "\u5DF2\u8FDE\u63A5",
-      attention: "\u5F02\u5E38",
-      disabled: "\u5DF2\u5173\u95ED",
-      "streamable-http": "HTTP",
-      stdio: "Stdio"
-    },
-    status: {
-      unknown: "\u8FD0\u884C\u72B6\u6001\u672A\u77E5",
-      connected: "\u5DF2\u8FDE\u63A5",
-      connecting: "\u8FDE\u63A5\u4E2D",
-      reconnecting: "\u91CD\u8FDE\u4E2D",
-      "waiting-credentials": "\u7F3A\u5C11\u51ED\u636E",
-      disabled: "\u5DF2\u5173\u95ED",
-      failed: "\u8FDE\u63A5\u5931\u8D25",
-      closed: "\u5DF2\u65AD\u5F00"
-    },
-    origin: {
-      managed: "\u6258\u7BA1",
-      "profile-client": "Profile",
-      plugin: "\u63D2\u4EF6\u5185\u7F6E"
-    },
-    probe: {
-      lastOk: "\u4E0A\u6B21\u63A2\u6D3B\u6210\u529F",
-      lastFailed: "\u4E0A\u6B21\u63A2\u6D3B\u5931\u8D25",
-      rowTitle: "\u8FDE\u901A\u6027\u68C0\u6D4B",
-      test: "\u68C0\u6D4B\u8FDE\u901A\u6027",
-      testShort: "\u68C0\u6D4B",
-      testAll: "\u68C0\u6D4B\u5168\u90E8",
-      testDraft: "\u4FDD\u5B58\u524D\u6D4B\u8BD5\u8FDE\u901A\u6027",
-      okSummary: "\u8FDE\u901A\u6B63\u5E38 \xB7 {ms} ms \xB7 \u53D1\u73B0 {count} \u4E2A\u5DE5\u5177",
-      failSummary: "\u68C0\u6D4B\u5931\u8D25\uFF08{stage}\uFF09\xB7 {ms} ms",
-      stage: {
-        connect: "\u8FDE\u63A5\u63E1\u624B\u9636\u6BB5",
-        list: "\u62C9\u53D6\u5DE5\u5177\u5217\u8868\u9636\u6BB5"
-      },
-      showTools: "\u5C55\u5F00\u5DE5\u5177\uFF08{count}\uFF09",
-      hideTools: "\u6536\u8D77\u5DE5\u5177",
-      cleanupWarn: "\u63D0\u793A\uFF1A\u63A2\u6D4B\u8FDE\u63A5\u6E05\u7406\u5B58\u5728\u544A\u8B66\uFF08{error}\uFF09",
-      allDone: "\u6279\u91CF\u8FDE\u901A\u6027\u68C0\u6D4B\u5B8C\u6210\uFF1A{ok}/{total} \u4E2A\u670D\u52A1\u5668\u53EF\u8FBE\u3002"
-    },
-    failureHint: {
-      timeout: "\u5EFA\u8BAE\u68C0\u67E5\u76EE\u6807\u670D\u52A1\u662F\u5426\u5DF2\u542F\u52A8\u3001\u7F51\u7EDC\u6216\u4EE3\u7406\u662F\u5426\u53EF\u8FBE\uFF0C\u6216\u9002\u5F53\u589E\u5927\u542F\u52A8\u8D85\u65F6\u65F6\u95F4\u3002",
-      connectionRefused: "\u76EE\u6807\u5730\u5740\u62D2\u7EDD\u8FDE\u63A5\u6216\u4E3B\u673A\u4E0D\u53EF\u8FBE\uFF0C\u8BF7\u786E\u8BA4\u672C\u5730/\u8FDC\u7A0B MCP \u670D\u52A1\u7AEF\u53E3\u6B63\u5728\u76D1\u542C\u3002",
-      auth: "\u8BA4\u8BC1\u88AB\u62D2\u7EDD\u6216\u7F3A\u5C11\u51ED\u636E\uFF0C\u8BF7\u68C0\u67E5 Authorization \u8BF7\u6C42\u5934\u6216 ${credential:...} \u5BC6\u94A5\u914D\u7F6E\u3002",
-      commandNotFound: "\u672A\u627E\u5230\u53EF\u6267\u884C\u547D\u4EE4\uFF0C\u8BF7\u786E\u8BA4\u547D\u4EE4\u5DF2\u5728 PATH \u4E2D\u6216\u586B\u5199\u5B8C\u6574\u53EF\u6267\u884C\u6587\u4EF6\u8DEF\u5F84\u3002",
-      notFound: "\u670D\u52A1\u7AEF\u8FD4\u56DE 404\uFF0C\u8BF7\u68C0\u67E5 Streamable HTTP \u7AEF\u70B9\u8DEF\u5F84\uFF08\u901A\u5E38\u4EE5 /mcp \u7ED3\u5C3E\uFF09\u3002",
-      protocol: "\u670D\u52A1\u7AEF\u54CD\u5E94\u4E0D\u7B26\u5408 MCP JSON-RPC 2.0 \u534F\u8BAE\uFF0C\u8BF7\u786E\u8BA4\u4F20\u8F93\u7C7B\u578B\uFF08HTTP / Stdio\uFF09\u65E0\u8BEF\u3002",
-      cleanup: "\u4E0A\u4E00\u6B21\u8FDE\u63A5\u5173\u95ED\u672A\u5B8C\u5168\u786E\u8BA4\uFF0C\u5982\u6301\u7EED\u5F02\u5E38\u8BF7\u91CD\u542F DeepSeek Harness \u5BBF\u4E3B\u8FDB\u7A0B\u3002",
-      unknown: "\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u914D\u7F6E\u53C2\u6570\u4E0E\u65E5\u5FD7\u8F93\u51FA\u540E\u91CD\u8BD5\u63A2\u6D4B\u3002"
-    },
-    form: {
-      addOpen: "\u6DFB\u52A0\u670D\u52A1\u5668",
-      addTitle: "\u6DFB\u52A0 MCP \u670D\u52A1\u5668",
-      editTitle: "\u7F16\u8F91 MCP \u670D\u52A1\u5668\uFF1A{name}",
-      name: "\u670D\u52A1\u5668\u540D\u79F0\uFF08\u5DE5\u5177\u547D\u540D\u7A7A\u95F4\uFF09",
-      transport: "\u4F20\u8F93\u65B9\u5F0F",
-      url: "Endpoint URL",
-      headers: "\u8BF7\u6C42\u5934\uFF08Headers\uFF09",
-      command: "\u542F\u52A8\u547D\u4EE4\uFF08Command\uFF09",
-      args: "\u542F\u52A8\u53C2\u6570\uFF08Args\uFF09",
-      cwd: "\u5DE5\u4F5C\u76EE\u5F55\uFF08\u53EF\u9009\uFF09",
-      cwdPlaceholder: "\u7559\u7A7A\u4F7F\u7528\u9ED8\u8BA4\u5DE5\u4F5C\u76EE\u5F55",
-      env: "\u73AF\u5883\u53D8\u91CF\uFF08Env\uFF09",
-      addRow: "\u6DFB\u52A0\u4E00\u884C",
-      advanced: "\u9AD8\u7EA7\u8D85\u65F6\u4E0E\u91CD\u8FDE\u8BBE\u7F6E",
-      startupTimeout: "\u542F\u52A8\u8D85\u65F6\uFF08ms\uFF09",
-      toolTimeout: "\u5355\u6B21\u5DE5\u5177\u8C03\u7528\u8D85\u65F6\uFF08ms\uFF0C\u53EF\u9009\uFF09",
-      reconnect: "\u65AD\u7EBF\u81EA\u52A8\u91CD\u8FDE",
-      enableNow: "\u4FDD\u5B58\u540E\u7ACB\u5373\u542F\u7528",
-      saved: "\u5DF2\u4FDD\u5B58 MCP \u670D\u52A1\u5668\u300C{name}\u300D\u3002"
-    },
-    import: {
-      open: "\u5BFC\u5165 JSON",
-      title: "\u5BFC\u5165 MCP \u914D\u7F6E\uFF08JSON\uFF09",
-      hint: "\u517C\u5BB9 Claude Desktop / Cursor / ZCode \u7684 mcpServers JSON \u683C\u5F0F",
-      submit: "\u89E3\u6790\u5E76\u5BFC\u5165",
-      done: "\u5DF2\u6210\u529F\u5BFC\u5165 {count} \u4E2A MCP \u670D\u52A1\u5668\u3002"
-    },
-    uninstall: {
-      action: "\u5378\u8F7D\u670D\u52A1\u5668",
-      confirm: "\u786E\u8BA4\u5378\u8F7D",
-      readonlyHint: "\u63D2\u4EF6\u5185\u7F6E\u6216\u7EE7\u627F\u7684 MCP \u670D\u52A1\u5668\u4E0D\u53EF\u76F4\u63A5\u5378\u8F7D",
-      done: "\u5DF2\u5378\u8F7D MCP \u670D\u52A1\u5668\u300C{name}\u300D\u3002"
-    },
-    detail: {
-      namespace: "\u5DE5\u5177\u524D\u7F00",
-      timeouts: "\u8D85\u65F6\u914D\u7F6E",
-      entryId: "Profile Entry ID",
-      liveTools: "\u5F53\u524D\u5DF2\u6CE8\u518C\u5DE5\u5177\uFF08{count}\uFF09",
-      noLiveTools: "\u6682\u65E0\u5DF2\u6CE8\u518C\u7684\u5728\u7EBF\u5DE5\u5177\uFF08\u53EF\u70B9\u51FB\u300C\u68C0\u6D4B\u8FDE\u901A\u6027\u300D\u5373\u65F6\u63A2\u6D4B\uFF09"
-    }
-  },
   errors: {
     loadSkills: "\u65E0\u6CD5\u52A0\u8F7D\u6280\u80FD\u76EE\u5F55\u3002",
     loadMcp: "\u65E0\u6CD5\u52A0\u8F7D MCP \u670D\u52A1\u5668\u5217\u8868\u3002",
@@ -34802,7 +34143,7 @@ function flattenDictionary12(source, prefix = "", target = {}) {
 
 // packages/modules/skill-manager/src/client/SkillsSettingsPage.tsx
 var import_react30 = __toESM(require("react"), 1);
-var import_dsh_client_ui_primitives18 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives17 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/skill-manager/src/client/rpc.ts
 var RemoteCallError10 = class extends Error {
@@ -34920,9 +34261,9 @@ function SkillRow({
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "dsm-row-title-line", children: [
               /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-row-title", children: skill.name }),
-              skill.isSymlink ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: t("skills.badge.symlink") }) : null,
-              skill.shadowed && skill.shadowedBy ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: t("skills.badge.shadowed", { by: skill.shadowedBy }) }) : null,
-              selectedWorkspace && skill.workspaceOverride !== "inherit" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: overrideLabel }) : null
+              skill.isSymlink ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Tag, { tone: "outline", children: t("skills.badge.symlink") }) : null,
+              skill.shadowed && skill.shadowedBy ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Tag, { tone: "outline", children: t("skills.badge.shadowed", { by: skill.shadowedBy }) }) : null,
+              selectedWorkspace && skill.workspaceOverride !== "inherit" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Tag, { tone: "outline", children: overrideLabel }) : null
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-row-desc", children: skill.description || t("skills.detail.emptyBody") })
           ]
@@ -34930,7 +34271,7 @@ function SkillRow({
       ),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-row-controls", children: [
         selectedWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-          import_dsh_client_ui_primitives18.Menu,
+          import_dsh_client_ui_primitives17.Menu,
           {
             open: overrideMenuOpen,
             onClose: () => setOverrideMenuOpen(false),
@@ -34961,13 +34302,13 @@ function SkillRow({
                 onClick: () => setOverrideMenuOpen((v) => !v),
                 children: [
                   /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-selector-label", children: overrideLabel }),
-                  /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconChevronDownOutlineRegular, { size: 13, "aria-hidden": "true" })
+                  /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconChevronDownOutlineRegular, { size: 13, "aria-hidden": "true" })
                 ]
               }
             )
           }
         ) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-          import_dsh_client_ui_primitives18.Switch,
+          import_dsh_client_ui_primitives17.Switch,
           {
             checked: skill.enabled,
             disabled: busy,
@@ -34976,14 +34317,14 @@ function SkillRow({
           }
         ),
         hasSecondaryActions ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
-          import_dsh_client_ui_primitives18.Menu,
+          import_dsh_client_ui_primitives17.Menu,
           {
             open: moreMenuOpen,
             onClose: () => setMoreMenuOpen(false),
             portal: true,
             align: "end",
             anchor: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Button,
+              import_dsh_client_ui_primitives17.Button,
               {
                 variant: "ghost",
                 size: "sm",
@@ -34991,15 +34332,15 @@ function SkillRow({
                 "aria-label": t("skills.inspect"),
                 "aria-haspopup": "menu",
                 "aria-expanded": moreMenuOpen,
-                icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconEllipsisOutlineRegular, { size: 15 }),
+                icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconEllipsisOutlineRegular, { size: 15 }),
                 onClick: () => setMoreMenuOpen((v) => !v)
               }
             ),
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                import_dsh_client_ui_primitives18.MenuItemButton,
+                import_dsh_client_ui_primitives17.MenuItemButton,
                 {
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconInfoOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconInfoOutlineRegular, { size: 14 }),
                   onSelect: () => {
                     setMoreMenuOpen(false);
                     onToggleDetail(skill);
@@ -35008,9 +34349,9 @@ function SkillRow({
                 }
               ),
               targetDir ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                import_dsh_client_ui_primitives18.MenuItemButton,
+                import_dsh_client_ui_primitives17.MenuItemButton,
                 {
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconFolderOpenOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconFolderOpenOutlineRegular, { size: 14 }),
                   onSelect: () => {
                     setMoreMenuOpen(false);
                     onOpenDir(targetDir);
@@ -35019,10 +34360,10 @@ function SkillRow({
                 }
               ) : null,
               skill.removable ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                import_dsh_client_ui_primitives18.MenuItemButton,
+                import_dsh_client_ui_primitives17.MenuItemButton,
                 {
                   danger: true,
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconTrashOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconTrashOutlineRegular, { size: 14 }),
                   onSelect: () => {
                     setMoreMenuOpen(false);
                     onRequestUninstall(skill);
@@ -35039,7 +34380,7 @@ function SkillRow({
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-drawer-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-mono", children: skill.path ?? skill.source }),
         skill.isSymlink && skill.symlinkTarget ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "dsm-row-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconLinkOutlineRegular, { size: 12 }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconLinkOutlineRegular, { size: 12 }),
           " ",
           skill.symlinkTarget
         ] }) : null
@@ -35469,7 +34810,7 @@ function SkillsSettingsPage({ ctx, t }) {
   return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { ref: pageTopRef, className: "dsm", "data-testid": "dsh-skill-manager-skills", children: [
     /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-row", children: [
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-        import_dsh_client_ui_primitives18.SegmentedControl,
+        import_dsh_client_ui_primitives17.SegmentedControl,
         {
           id: viewId,
           label: t("skills.title"),
@@ -35483,7 +34824,7 @@ function SkillsSettingsPage({ ctx, t }) {
       ),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-row-controls", children: activeView === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
         selectedWorkspace && (summary?.overrideCount ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-          import_dsh_client_ui_primitives18.Button,
+          import_dsh_client_ui_primitives17.Button,
           {
             variant: "ghost",
             size: "sm",
@@ -35493,7 +34834,7 @@ function SkillsSettingsPage({ ctx, t }) {
           }
         ) : null,
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
-          import_dsh_client_ui_primitives18.Menu,
+          import_dsh_client_ui_primitives17.Menu,
           {
             open: scopeMenuOpen,
             onClose: () => setScopeMenuOpen(false),
@@ -35511,19 +34852,19 @@ function SkillsSettingsPage({ ctx, t }) {
                 onClick: () => setScopeMenuOpen((v) => !v),
                 children: [
                   /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "dsm-selector-inner", children: [
-                    activeWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconFolderOpenOutlineRegular, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconGlobeOutlineRegular, { size: 14, "aria-hidden": "true" }),
+                    activeWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconFolderOpenOutlineRegular, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconGlobeOutlineRegular, { size: 14, "aria-hidden": "true" }),
                     /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-selector-label", children: activeWorkspace ? activeWorkspace.title : t("skills.scope.global") })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
+                  /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
                 ]
               }
             ),
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                import_dsh_client_ui_primitives18.MenuItemButton,
+                import_dsh_client_ui_primitives17.MenuItemButton,
                 {
                   current: selectedWorkspace === null,
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconGlobeOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconGlobeOutlineRegular, { size: 14 }),
                   onSelect: () => {
                     setScopeMenuOpen(false);
                     setSelectedWorkspace(null);
@@ -35532,10 +34873,10 @@ function SkillsSettingsPage({ ctx, t }) {
                 }
               ),
               (catalog?.workspaces ?? []).map((ws) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                import_dsh_client_ui_primitives18.MenuItemButton,
+                import_dsh_client_ui_primitives17.MenuItemButton,
                 {
                   current: selectedWorkspace === ws.path,
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconFolderOpenOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconFolderOpenOutlineRegular, { size: 14 }),
                   onSelect: () => {
                     setScopeMenuOpen(false);
                     setSelectedWorkspace(ws.path);
@@ -35551,9 +34892,9 @@ function SkillsSettingsPage({ ctx, t }) {
                 ws.canonicalKey
               )),
               /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                import_dsh_client_ui_primitives18.MenuItemButton,
+                import_dsh_client_ui_primitives17.MenuItemButton,
                 {
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconProjectAddOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconProjectAddOutlineRegular, { size: 14 }),
                   onSelect: () => {
                     setScopeMenuOpen(false);
                     setShowAddWs(true);
@@ -35585,11 +34926,11 @@ function SkillsSettingsPage({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-toolbar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-toolbar-left", children: [
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Input,
+            import_dsh_client_ui_primitives17.Input,
             {
               type: "search",
               className: "dsm-search",
-              icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 14 }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconSearchOutlineRegular, { size: 14 }),
               placeholder: t("skills.searchPlaceholder"),
               "aria-label": t("skills.searchPlaceholder"),
               value: query,
@@ -35597,7 +34938,7 @@ function SkillsSettingsPage({ ctx, t }) {
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Menu,
+            import_dsh_client_ui_primitives17.Menu,
             {
               open: filterMenuOpen,
               onClose: () => setFilterMenuOpen(false),
@@ -35625,21 +34966,21 @@ function SkillsSettingsPage({ ctx, t }) {
                   onClick: () => setFilterMenuOpen((v) => !v),
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-selector-label", children: filterLabel }),
-                    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconChevronDownOutlineRegular, { size: 13, "aria-hidden": "true" })
+                    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconChevronDownOutlineRegular, { size: 13, "aria-hidden": "true" })
                   ]
                 }
               )
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-toolbar-right", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Tooltip, { label: t("common.refresh"), side: "bottom", portal: true, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-          import_dsh_client_ui_primitives18.Button,
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-toolbar-right", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Tooltip, { label: t("common.refresh"), side: "bottom", portal: true, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+          import_dsh_client_ui_primitives17.Button,
           {
             variant: "ghost",
             size: "sm",
             disabled: loading,
             "aria-label": t("common.refresh"),
-            icon: loading ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconLoadingOutlineRegular, { size: 14, className: "dsm-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconRefreshOutlineRegular, { size: 14 }),
+            icon: loading ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconLoadingOutlineRegular, { size: 14, className: "dsm-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconRefreshOutlineRegular, { size: 14 }),
             onClick: () => {
               setLoading(true);
               void loadCatalog(selectedWorkspace);
@@ -35648,11 +34989,11 @@ function SkillsSettingsPage({ ctx, t }) {
         ) }) })
       ] }),
       error ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-inline-alert", role: "alert", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconWarningOutlineRegular, { size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconWarningOutlineRegular, { size: 14 }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { children: error })
       ] }) : null,
       catalog && catalog.diagnostics.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-inline-alert", role: "status", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconWarningOutlineRegular, { size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconWarningOutlineRegular, { size: 14 }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { children: [
           t("skills.diagnostics.title", { count: catalog.diagnostics.length }),
           ":",
@@ -35690,11 +35031,11 @@ function SkillsSettingsPage({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-toolbar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-toolbar-left", children: [
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Input,
+            import_dsh_client_ui_primitives17.Input,
             {
               type: "search",
               className: "dsm-search",
-              icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 14 }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconSearchOutlineRegular, { size: 14 }),
               placeholder: t("market.search"),
               "aria-label": t("market.search"),
               value: marketQuery,
@@ -35702,7 +35043,7 @@ function SkillsSettingsPage({ ctx, t }) {
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Menu,
+            import_dsh_client_ui_primitives17.Menu,
             {
               open: marketFilterMenuOpen,
               onClose: () => setMarketFilterMenuOpen(false),
@@ -35728,21 +35069,21 @@ function SkillsSettingsPage({ ctx, t }) {
                   onClick: () => setMarketFilterMenuOpen((v) => !v),
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-selector-label", children: marketFilterLabel }),
-                    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconChevronDownOutlineRegular, { size: 13, "aria-hidden": "true" })
+                    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconChevronDownOutlineRegular, { size: 13, "aria-hidden": "true" })
                   ]
                 }
               )
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-toolbar-right", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Tooltip, { label: t("common.refresh"), side: "bottom", portal: true, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-          import_dsh_client_ui_primitives18.Button,
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-toolbar-right", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Tooltip, { label: t("common.refresh"), side: "bottom", portal: true, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+          import_dsh_client_ui_primitives17.Button,
           {
             variant: "ghost",
             size: "sm",
             disabled: marketLoading || marketBusy !== null,
             "aria-label": t("common.refresh"),
-            icon: marketLoading ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconLoadingOutlineRegular, { size: 14, className: "dsm-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconRefreshOutlineRegular, { size: 14 }),
+            icon: marketLoading ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconLoadingOutlineRegular, { size: 14, className: "dsm-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconRefreshOutlineRegular, { size: 14 }),
             onClick: () => {
               setMarketActionError("");
               refreshMarket(true);
@@ -35756,10 +35097,10 @@ function SkillsSettingsPage({ ctx, t }) {
           className: staleHost ? "dsm-market-notice" : "dsm-inline-alert",
           role: staleHost ? "status" : "alert",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconWarningOutlineRegular, { size: 14 }),
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconWarningOutlineRegular, { size: 14 }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-market-notice-text", children: staleHost ? t("market.restartRequired") : marketActionError || marketLoadError }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Button,
+              import_dsh_client_ui_primitives17.Button,
               {
                 variant: "outline",
                 size: "sm",
@@ -35779,8 +35120,8 @@ function SkillsSettingsPage({ ctx, t }) {
           /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-row-text", children: [
             /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "dsm-row-title-line", children: [
               /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-row-title", children: item.name }),
-              item.source !== "awesome-dsh-skills" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: marketSourceNames.get(item.source) ?? item.source }) : null,
-              item.requiresAdaptation ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: t("market.adaptation") }) : null
+              item.source !== "awesome-dsh-skills" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Tag, { tone: "outline", children: marketSourceNames.get(item.source) ?? item.source }) : null,
+              item.requiresAdaptation ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Tag, { tone: "outline", children: t("market.adaptation") }) : null
             ] }),
             item.description ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dsm-row-desc", children: item.description }) : null,
             /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "dsm-market-meta", children: [
@@ -35801,7 +35142,7 @@ function SkillsSettingsPage({ ctx, t }) {
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Button,
+            import_dsh_client_ui_primitives17.Button,
             {
               variant: "outline",
               size: "sm",
@@ -35819,7 +35160,7 @@ function SkillsSettingsPage({ ctx, t }) {
           }) }),
           marketTotalPages > 1 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-pagination-controls", children: [
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Button,
+              import_dsh_client_ui_primitives17.Button,
               {
                 variant: "outline",
                 size: "sm",
@@ -35843,7 +35184,7 @@ function SkillsSettingsPage({ ctx, t }) {
               )
             ) }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Button,
+              import_dsh_client_ui_primitives17.Button,
               {
                 variant: "outline",
                 size: "sm",
@@ -35857,16 +35198,16 @@ function SkillsSettingsPage({ ctx, t }) {
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-      import_dsh_client_ui_primitives18.Modal,
+      import_dsh_client_ui_primitives17.Modal,
       {
         open: showSourcesModal,
         onClose: () => setShowSourcesModal(false),
         title: t("market.manageSources"),
         closeLabel: t("common.cancel"),
         footer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Button, { variant: "outline", onClick: () => setShowSourcesModal(false), children: t("common.cancel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Button, { variant: "outline", onClick: () => setShowSourcesModal(false), children: t("common.cancel") }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Button,
+            import_dsh_client_ui_primitives17.Button,
             {
               variant: "primary",
               disabled: marketBusy !== null || !sourceRepoInput.trim(),
@@ -35879,7 +35220,7 @@ function SkillsSettingsPage({ ctx, t }) {
           /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-field", children: [
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("label", { className: "dsm-label", children: t("market.repositoryLabel") }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Input,
+              import_dsh_client_ui_primitives17.Input,
               {
                 value: sourceRepoInput,
                 placeholder: "owner/repository",
@@ -35893,7 +35234,7 @@ function SkillsSettingsPage({ ctx, t }) {
           /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-field", children: [
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("label", { className: "dsm-label", children: t("market.directoryLabel") }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Input,
+              import_dsh_client_ui_primitives17.Input,
               {
                 value: sourceDirInput,
                 placeholder: "skills",
@@ -35905,7 +35246,7 @@ function SkillsSettingsPage({ ctx, t }) {
             )
           ] }),
           sourceModalError ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-inline-alert", role: "alert", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconWarningOutlineRegular, { size: 14 }),
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconWarningOutlineRegular, { size: 14 }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { children: sourceModalError })
           ] }) : null,
           marketSources && marketSources.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-list dsm-source-list", children: marketSources.map((source) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-row dsm-source-row", children: [
@@ -35918,11 +35259,11 @@ function SkillsSettingsPage({ ctx, t }) {
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Button,
+              import_dsh_client_ui_primitives17.Button,
               {
                 size: "sm",
                 variant: "ghost",
-                icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.IconTrashOutlineRegular, { size: 14 }),
+                icon: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.IconTrashOutlineRegular, { size: 14 }),
                 disabled: marketBusy !== null,
                 onClick: () => void handleRemoveMarketSource(source.id),
                 children: t("market.removeSource")
@@ -35933,16 +35274,16 @@ function SkillsSettingsPage({ ctx, t }) {
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-      import_dsh_client_ui_primitives18.Modal,
+      import_dsh_client_ui_primitives17.Modal,
       {
         open: showAddWs,
         onClose: () => setShowAddWs(false),
         title: t("skills.scope.addWorkspace"),
         closeLabel: t("common.cancel"),
         footer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Button, { variant: "outline", onClick: () => setShowAddWs(false), children: t("common.cancel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Button, { variant: "outline", onClick: () => setShowAddWs(false), children: t("common.cancel") }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Button,
+            import_dsh_client_ui_primitives17.Button,
             {
               variant: "primary",
               disabled: !newWsPath.trim() || busyKey === "__add_ws__",
@@ -35955,7 +35296,7 @@ function SkillsSettingsPage({ ctx, t }) {
           /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-field", children: [
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("label", { className: "dsm-label", children: t("skills.scope.pathLabel") }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Input,
+              import_dsh_client_ui_primitives17.Input,
               {
                 value: newWsPath,
                 placeholder: t("skills.scope.pathPlaceholder"),
@@ -35966,7 +35307,7 @@ function SkillsSettingsPage({ ctx, t }) {
           /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-field", children: [
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("label", { className: "dsm-label", children: t("skills.scope.titleLabel") }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-              import_dsh_client_ui_primitives18.Input,
+              import_dsh_client_ui_primitives17.Input,
               {
                 value: newWsTitle,
                 placeholder: t("skills.scope.titlePlaceholder"),
@@ -35978,7 +35319,7 @@ function SkillsSettingsPage({ ctx, t }) {
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-      import_dsh_client_ui_primitives18.Modal,
+      import_dsh_client_ui_primitives17.Modal,
       {
         open: uninstallTarget !== null,
         onClose: () => setUninstallTarget(null),
@@ -35987,9 +35328,9 @@ function SkillsSettingsPage({ ctx, t }) {
         description: uninstallTarget ? `${uninstallTarget.name} \u2014 ${uninstallTarget.isSymlink ? t("skills.uninstall.confirmSymlink") : t("skills.uninstall.confirm")}` : void 0,
         closeLabel: t("common.cancel"),
         footer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Button, { variant: "outline", onClick: () => setUninstallTarget(null), children: t("common.cancel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Button, { variant: "outline", onClick: () => setUninstallTarget(null), children: t("common.cancel") }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            import_dsh_client_ui_primitives18.Button,
+            import_dsh_client_ui_primitives17.Button,
             {
               variant: "primary",
               disabled: busyKey === uninstallTarget?.key,
@@ -36000,7 +35341,7 @@ function SkillsSettingsPage({ ctx, t }) {
         ] })
       }
     ),
-    toast ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives18.Toast, { text: toast.text, tone: toast.tone === "success" ? "success" : void 0, onDone: () => setToast(null) }, toast.seq) : null
+    toast ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_dsh_client_ui_primitives17.Toast, { text: toast.text, tone: toast.tone === "success" ? "success" : void 0, onDone: () => setToast(null) }, toast.seq) : null
   ] });
 }
 
@@ -36752,7 +36093,7 @@ __export(client_exports12, {
   inject: () => inject12,
   rpc: () => rpc9
 });
-var import_dsh_client_ui_primitives20 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives19 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/toolsearch/locale/de.json
 var de_default13 = {
@@ -37694,7 +37035,7 @@ function flattenDictionary13(value, prefix = "") {
 
 // packages/modules/toolsearch/src/client/settings.tsx
 var import_react31 = require("react");
-var import_dsh_client_ui_primitives19 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives18 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/toolsearch/src/client/rpc.ts
 var RemoteCallError11 = class extends Error {
@@ -37771,7 +37112,7 @@ function OptionSelector({
       label: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "dts-menu-option", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "dts-menu-option-head", children: [
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-menu-option-title", children: option.label }),
-          option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "outline", children: defaultTag }) : null
+          option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: defaultTag }) : null
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-menu-option-desc", children: option.description })
       ] })
@@ -37779,7 +37120,7 @@ function OptionSelector({
     [defaultTag, disabled, options2]
   );
   return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-    import_dsh_client_ui_primitives19.Menu,
+    import_dsh_client_ui_primitives18.Menu,
     {
       open: open && !disabled,
       onClose: () => setOpen(false),
@@ -37804,7 +37145,7 @@ function OptionSelector({
           onClick: () => setOpen((current) => !current),
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-selector-label", children: selected?.label }),
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
           ]
         }
       )
@@ -37979,7 +37320,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
   }, [catalogFilter, catalogSearch, snapshot2?.tools]);
   return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts", "data-testid": "dsh-toolsearch-settings", children: [
     error ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-inline-alert", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: error })
     ] }) : null,
     /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
@@ -38014,7 +37355,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.maxResults.title") }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-stepper", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.Button,
+          import_dsh_client_ui_primitives18.Button,
           {
             variant: "outline",
             size: "sm",
@@ -38027,14 +37368,14 @@ function ToolSearchSettingsSection({ ctx, t }) {
         ),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-stepper-val", children: settings.maxResults }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.Button,
+          import_dsh_client_ui_primitives18.Button,
           {
             variant: "outline",
             size: "sm",
             className: "dts-stepper-btn",
             "aria-label": t("settings.maxResults.increase"),
             disabled: saving || settings.maxResults >= 30,
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.IconPlusOutlineRegular, { size: 14 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconPlusOutlineRegular, { size: 14 }),
             onClick: () => void patchSettings({ maxResults: Math.min(30, settings.maxResults + 1) })
           }
         )
@@ -38043,7 +37384,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.subagents.title") }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-        import_dsh_client_ui_primitives19.Switch,
+        import_dsh_client_ui_primitives18.Switch,
         {
           checked: settings.applyToSubagents,
           disabled: saving,
@@ -38055,7 +37396,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.announce.title") }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-        import_dsh_client_ui_primitives19.Switch,
+        import_dsh_client_ui_primitives18.Switch,
         {
           checked: settings.announceInContext,
           disabled: saving,
@@ -38068,11 +37409,11 @@ function ToolSearchSettingsSection({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-section-heading", children: t("simulator.title") }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-search-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.Input,
+          import_dsh_client_ui_primitives18.Input,
           {
             type: "text",
             className: "dts-input-grow dts-search-input",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineRegular, { size: 16 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 16 }),
             value: simQuery,
             placeholder: t("simulator.placeholder"),
             "aria-label": t("simulator.title"),
@@ -38083,21 +37424,21 @@ function ToolSearchSettingsSection({ ctx, t }) {
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.Button,
+          import_dsh_client_ui_primitives18.Button,
           {
             variant: "primary",
             size: "md",
             className: "dts-sim-btn",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineRegular, { size: 16 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 16 }),
             disabled: simRunning,
             onClick: () => void runSimulation(),
             children: t("simulator.run")
           }
         )
       ] }),
-      simResults !== null ? simResults.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("simulator.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.HoverCardGroup, { className: "dts-tool-list", children: simResults.map((match) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-tool-row", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-meta", children: [
+      simResults !== null ? simResults.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("simulator.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.HoverCardGroup, { className: "dts-tool-list", children: simResults.map((match) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-tool-row", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-meta", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.HoverCard,
+          import_dsh_client_ui_primitives18.HoverCard,
           {
             inline: true,
             grouped: true,
@@ -38107,23 +37448,23 @@ function ToolSearchSettingsSection({ ctx, t }) {
             content: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-hover-desc", children: match.description })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_dsh_client_ui_primitives19.Tag, { tone: "outline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: [
           match.reason,
           " \xB7 ",
           match.score
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "quiet", children: t(`catalog.category.${match.category}`) })
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "quiet", children: t(`catalog.category.${match.category}`) })
       ] }) }, match.name)) }) : null
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-section is-last", children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-section-heading", children: t("catalog.title") }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-catalog-controls", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.Input,
+          import_dsh_client_ui_primitives18.Input,
           {
             type: "search",
             className: "dts-input-grow dts-search-input",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineRegular, { size: 16 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 16 }),
             value: catalogSearch,
             placeholder: t("catalog.filterPlaceholder"),
             "aria-label": t("catalog.filterPlaceholder"),
@@ -38131,7 +37472,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-pill-row", role: "group", "aria-label": t("catalog.title"), children: ["all", "deferred", "resident", "mcp"].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.Pill,
+          import_dsh_client_ui_primitives18.Pill,
           {
             active: catalogFilter === tab,
             "aria-pressed": catalogFilter === tab,
@@ -38141,10 +37482,10 @@ function ToolSearchSettingsSection({ ctx, t }) {
           tab
         )) })
       ] }),
-      loading ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("settings.loading") }) : filteredTools.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("catalog.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.HoverCardGroup, { className: "dts-tool-list", children: filteredTools.map((tool) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-row", children: [
+      loading ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("settings.loading") }) : filteredTools.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("catalog.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.HoverCardGroup, { className: "dts-tool-list", children: filteredTools.map((tool) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-meta", children: [
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-            import_dsh_client_ui_primitives19.HoverCard,
+            import_dsh_client_ui_primitives18.HoverCard,
             {
               inline: true,
               grouped: true,
@@ -38154,11 +37495,11 @@ function ToolSearchSettingsSection({ ctx, t }) {
               content: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-hover-desc", children: tool.description })
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "outline", children: tool.deferred ? t("catalog.state.deferred") : t("catalog.state.resident") }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "quiet", children: t(`catalog.category.${tool.category}`) })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: tool.deferred ? t("catalog.state.deferred") : t("catalog.state.resident") }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "quiet", children: t(`catalog.category.${tool.category}`) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives19.SegmentedControl,
+          import_dsh_client_ui_primitives18.SegmentedControl,
           {
             id: safeDomId(tool.name),
             className: "dts-override-control",
@@ -38534,7 +37875,7 @@ function apply12(ctx) {
           id: SECTION_ID4,
           locale: NS10
         },
-        ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives20.IconSearchOutlineMedium, { size: size ?? 16 })
+        ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineMedium, { size: size ?? 16 })
       )
     )
   );
@@ -40816,7 +40157,7 @@ div:has(> .du-hover-card) {
 
 // packages/modules/usage/src/client/UsagePage.tsx
 var import_react33 = require("react");
-var import_dsh_client_ui_primitives21 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives20 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/usage/src/client/charts.tsx
 var import_react32 = require("react");
@@ -42177,7 +41518,7 @@ function UsageDashboardPage({ ctx, t }) {
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-head-copy", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-title-row", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "du-title", children: t("page.title") }) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-toolbar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives21.SegmentedControl,
+          import_dsh_client_ui_primitives20.SegmentedControl,
           {
             id: "du-currency-control",
             label: t("controls.currency"),
@@ -42191,21 +41532,21 @@ function UsageDashboardPage({ ctx, t }) {
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives21.Button,
+          import_dsh_client_ui_primitives20.Button,
           {
             variant: "outline",
             size: "sm",
             disabled: refreshing,
             onClick: () => void handleManualRefresh(),
             className: "du-refresh-btn",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: `du-spin-wrap ${refreshing ? "is-spinning" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives21.IconRefreshOutlineRegular, { size: 14 }) }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: `du-spin-wrap ${refreshing ? "is-spinning" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconRefreshOutlineRegular, { size: 14 }) }),
             children: refreshing ? t("controls.refreshing") : t("controls.refresh")
           }
         )
       ] })
     ] }),
     error && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-alert", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives21.IconWarningOutlineRegular, { size: 15 }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconWarningOutlineRegular, { size: 15 }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: error })
     ] }),
     loading && !snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-skeleton-stack", "aria-busy": "true", children: [
@@ -42262,7 +41603,7 @@ function UsageDashboardPage({ ctx, t }) {
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card-controls", children: [
               /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-                import_dsh_client_ui_primitives21.SegmentedControl,
+                import_dsh_client_ui_primitives20.SegmentedControl,
                 {
                   id: "du-trend-metric",
                   label: t("chart.metricSwitch"),
@@ -42276,7 +41617,7 @@ function UsageDashboardPage({ ctx, t }) {
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-                import_dsh_client_ui_primitives21.SegmentedControl,
+                import_dsh_client_ui_primitives20.SegmentedControl,
                 {
                   id: "du-trend-style",
                   label: t("chart.styleSwitch"),
@@ -42309,7 +41650,7 @@ function UsageDashboardPage({ ctx, t }) {
               /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "du-card-desc", children: t("chart.modelsCount", { count: activePeriod.models.length }) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-              import_dsh_client_ui_primitives21.SegmentedControl,
+              import_dsh_client_ui_primitives20.SegmentedControl,
               {
                 id: "du-donut-metric",
                 label: t("chart.metricSwitch"),
@@ -42354,8 +41695,8 @@ function UsageDashboardPage({ ctx, t }) {
               /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-metric-head", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-metric-label", children: t("perf.tpsLabel") }),
                 /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-metric-icons", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives21.IconGaugeOutlineRegular, { size: 15, className: "du-metric-icon" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives21.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconGaugeOutlineRegular, { size: 15, className: "du-metric-icon" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-metric-value du-num", children: [
@@ -42376,8 +41717,8 @@ function UsageDashboardPage({ ctx, t }) {
               /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-metric-head", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-metric-label", children: t("perf.ttftLabel") }),
                 /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-metric-icons", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives21.IconClockOutlineRegular, { size: 15, className: "du-metric-icon" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives21.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconClockOutlineRegular, { size: 15, className: "du-metric-icon" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-metric-value du-num", children: formatTtft(activePeriod.performance.avgTtftMs) })
@@ -42389,7 +41730,7 @@ function UsageDashboardPage({ ctx, t }) {
         /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card-head", children: [
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "du-card-title", children: t("table.title") }) }),
           selectedModel && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-table-actions", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-            import_dsh_client_ui_primitives21.Button,
+            import_dsh_client_ui_primitives20.Button,
             {
               variant: "ghost",
               size: "sm",
@@ -42474,7 +41815,7 @@ function UsageDashboardPage({ ctx, t }) {
         ] }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-        import_dsh_client_ui_primitives21.Modal,
+        import_dsh_client_ui_primitives20.Modal,
         {
           open: perfModal !== null,
           onClose: () => setPerfModal(null),
@@ -42574,7 +41915,7 @@ function ModelTableRow({
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-col-model", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-model-cell", children: [
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ModelWhaleIcon, { color, size: 15 }),
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-            import_dsh_client_ui_primitives21.HoverCard,
+            import_dsh_client_ui_primitives20.HoverCard,
             {
               inline: true,
               variant: "compact",
@@ -42684,7 +42025,7 @@ function TpsDetailContent({
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-section-title", children: t("perf.trendTitle") }),
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives21.SegmentedControl,
+          import_dsh_client_ui_primitives20.SegmentedControl,
           {
             id: "du-tps-scope",
             label: t("perf.scopeSwitch"),
@@ -42785,7 +42126,7 @@ function TtftDetailContent({
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-section-title", children: t("perf.trendTitle") }),
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives21.SegmentedControl,
+          import_dsh_client_ui_primitives20.SegmentedControl,
           {
             id: "du-ttft-scope",
             label: t("perf.scopeSwitch"),
@@ -47658,7 +46999,7 @@ var import_react39 = require("react");
 // packages/modules/workflow/src/client/model-select.tsx
 var import_react34 = require("react");
 var import_react_dom8 = require("react-dom");
-var import_dsh_client_ui_primitives22 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives21 = require("@deepseek-ai/dsh-client-ui-primitives");
 var import_jsx_runtime36 = require("react/jsx-runtime");
 function normalizeModelGroups(raw) {
   const list = Array.isArray(raw) ? raw : raw && typeof raw === "object" && Array.isArray(raw.groups) ? raw.groups : [];
@@ -47821,7 +47162,7 @@ function WorkflowModelSelect({
   const hasAnyOption = showInherit || showAuto || filteredGroups.length > 0 || showCustomBase;
   (0, import_react34.useEffect)(() => {
     if (!open || !groupsRef.current) return;
-    return (0, import_dsh_client_ui_primitives22.observeStickyMenuGroups)(groupsRef.current);
+    return (0, import_dsh_client_ui_primitives21.observeStickyMenuGroups)(groupsRef.current);
   }, [open, filteredGroups]);
   const matched = (0, import_react34.useMemo)(() => {
     if (!base || isAuto) return void 0;
@@ -47867,13 +47208,13 @@ function WorkflowModelSelect({
               /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-trigger-name", children: triggerText }),
               triggerSub ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-trigger-sub", children: triggerSub }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
+            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
           ]
         }
       ),
       open && typeof document !== "undefined" ? (0, import_react_dom8.createPortal)(
         /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
-          import_dsh_client_ui_primitives22.MenuSurface,
+          import_dsh_client_ui_primitives21.MenuSurface,
           {
             "aria-label": ariaLabel,
             className: "dwf-model-surface",
@@ -47884,13 +47225,13 @@ function WorkflowModelSelect({
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "dwf-model-search-row", "data-testid": testId ? `${testId}-search` : "workflow-model-search", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
-                  import_dsh_client_ui_primitives22.Input,
+                  import_dsh_client_ui_primitives21.Input,
                   {
                     "aria-label": searchPlaceholder,
                     className: `dwf-model-search-field ${query ? "has-query" : ""}`.trim(),
                     "data-testid": testId ? `${testId}-search-input` : "workflow-model-search-input",
                     disabled,
-                    icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconSearchOutlineRegular, { size: 14 }),
+                    icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconSearchOutlineRegular, { size: 14 }),
                     onChange: (event) => setQuery(event.target.value),
                     onKeyDown: (event) => {
                       if (event.key === "Escape") {
@@ -47919,7 +47260,7 @@ function WorkflowModelSelect({
                       searchInputRef.current?.focus();
                     },
                     type: "button",
-                    children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconCloseFillRegular, { size: 14 })
+                    children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCloseFillRegular, { size: 14 })
                   }
                 ) : null
               ] }),
@@ -47942,7 +47283,7 @@ function WorkflowModelSelect({
                         type: "button",
                         children: [
                           /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name", children: inheritLabel }) }),
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: !base ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) : null })
+                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: !base ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) : null })
                         ]
                       }
                     ) : null,
@@ -47958,11 +47299,11 @@ function WorkflowModelSelect({
                         type: "button",
                         children: [
                           /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name", children: autoOption.label }) }),
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: isAuto ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) : null })
+                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: isAuto ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) : null })
                         ]
                       }
                     ) : null,
-                    filteredGroups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.MenuGroup, { label: group.name, children: group.models.map((model) => {
+                    filteredGroups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.MenuGroup, { label: group.name, children: group.models.map((model) => {
                       const canonical = `${group.id}/${model.id}`;
                       const active = base === canonical || matched?.canonical === canonical;
                       return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
@@ -47980,7 +47321,7 @@ function WorkflowModelSelect({
                           type: "button",
                           children: [
                             /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name", children: model.name }) }),
-                            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: active ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) : null })
+                            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: active ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) : null })
                           ]
                         },
                         canonical
@@ -47997,7 +47338,7 @@ function WorkflowModelSelect({
                         type: "button",
                         children: [
                           /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name dwf-mono", children: base }) }),
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) })
+                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) })
                         ]
                       }
                     ) : null,
@@ -48020,7 +47361,7 @@ function WorkflowModelSelect({
       ) : null
     ] }),
     matched && efforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
-      import_dsh_client_ui_primitives22.Menu,
+      import_dsh_client_ui_primitives21.Menu,
       {
         align: "end",
         anchor: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
@@ -48035,7 +47376,7 @@ function WorkflowModelSelect({
             type: "button",
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-effort-label", children: activeEffortName }),
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { size: 12 })
+              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconChevronDownOutlineRegular, { size: 12 })
             ]
           }
         ),
@@ -52153,7 +51494,7 @@ function RunDetail({
 
 // packages/modules/workflow/src/client/settings.tsx
 var import_react47 = require("react");
-var import_dsh_client_ui_primitives23 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_dsh_client_ui_primitives22 = require("@deepseek-ai/dsh-client-ui-primitives");
 var import_jsx_runtime48 = require("react/jsx-runtime");
 var AUTO_SUBAGENT_MODEL = "auto";
 var DEFAULT_SETTINGS3 = {
@@ -52188,13 +51529,13 @@ function RichSettingsSelect({
       disabled,
       label: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "dwf-menu-option-top", "data-testid": option.testId, children: [
         /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-menu-option-title", children: option.label }),
-        option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.Tag, { tone: "neutral", children: defaultTag }) : null
+        option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.Tag, { tone: "neutral", children: defaultTag }) : null
       ] })
     })),
     [defaultTag, disabled, options2]
   );
   return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-    import_dsh_client_ui_primitives23.Menu,
+    import_dsh_client_ui_primitives22.Menu,
     {
       align: "end",
       anchor: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
@@ -52210,7 +51551,7 @@ function RichSettingsSelect({
           type: "button",
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-selector-main", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-selector-label", children: selected?.label }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
           ]
         }
       ),
@@ -52405,7 +51746,7 @@ function WorkflowSettingsView({
   );
   return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings", "data-testid": "workflow-settings-view", children: [
     savedSeq > 0 && typeof document !== "undefined" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-      import_dsh_client_ui_primitives23.Toast,
+      import_dsh_client_ui_primitives22.Toast,
       {
         holdMs: 2500,
         onDone: () => setSavedSeq(0),
@@ -52416,7 +51757,7 @@ function WorkflowSettingsView({
     ) : null,
     loading ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "dwf-settings-status", role: "status", children: t("loading") }) : null,
     error ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-alert", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.IconWarningOutlineRegular, { size: 14 }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconWarningOutlineRegular, { size: 14 }),
       /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: error })
     ] }) : null,
     /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("section", { className: "dwf-settings-group", "aria-label": t("settings.title"), children: [
@@ -52527,7 +51868,7 @@ function WorkflowSettingsView({
         ),
         /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-guide-actions", children: [
           guideDraft.trim() !== "" || settings.subagentModelGuide !== "" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-            import_dsh_client_ui_primitives23.Button,
+            import_dsh_client_ui_primitives22.Button,
             {
               disabled: saving,
               onClick: () => {
@@ -52542,7 +51883,7 @@ function WorkflowSettingsView({
             }
           ) : null,
           /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-            import_dsh_client_ui_primitives23.Button,
+            import_dsh_client_ui_primitives22.Button,
             {
               "data-testid": "workflow-setting-model-guide-save",
               disabled: saving || !guideDirty,
@@ -52557,7 +51898,7 @@ function WorkflowSettingsView({
       /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-block", "data-testid": "workflow-setting-model-notes", children: [
         /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-block-head", children: [
           /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-field-label", children: t("settings.modelPrefs.notesTitle") }),
-          savedNoteEntries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.Tag, { tone: "neutral", children: t("settings.modelPrefs.annotatedCount", { count: savedNoteEntries.length }) }) : null
+          savedNoteEntries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.Tag, { tone: "neutral", children: t("settings.modelPrefs.annotatedCount", { count: savedNoteEntries.length }) }) : null
         ] }),
         savedNoteEntries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-settings-notes-list", children: savedNoteEntries.map(([canonical]) => {
           const info = catalogByCanonical.get(canonical);
@@ -52570,12 +51911,12 @@ function WorkflowSettingsView({
                 /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-note-id dwf-mono", children: canonical })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives23.Button,
+                import_dsh_client_ui_primitives22.Button,
                 {
                   "aria-label": t("settings.modelPrefs.remove"),
                   className: "dwf-settings-note-remove",
                   disabled: saving,
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.IconCloseOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconCloseOutlineRegular, { size: 14 }),
                   onClick: () => {
                     setNotesDraft((prev) => {
                       const next = { ...prev };
@@ -52592,7 +51933,7 @@ function WorkflowSettingsView({
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-input-row", children: [
               /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives23.Input,
+                import_dsh_client_ui_primitives22.Input,
                 {
                   "aria-label": canonical,
                   className: "dwf-settings-note-input",
@@ -52611,7 +51952,7 @@ function WorkflowSettingsView({
                 }
               ),
               dirty ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives23.Button,
+                import_dsh_client_ui_primitives22.Button,
                 {
                   disabled: saving,
                   onClick: () => saveModelNote(canonical, draftVal),
@@ -52625,7 +51966,7 @@ function WorkflowSettingsView({
         }) }) : null,
         totalCatalogModels > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
-            import_dsh_client_ui_primitives23.Button,
+            import_dsh_client_ui_primitives22.Button,
             {
               "aria-expanded": browseOpen,
               className: "dwf-settings-browse-toggle",
@@ -52640,19 +51981,19 @@ function WorkflowSettingsView({
               variant: "outline",
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: browseOpen ? t("settings.modelPrefs.hideModels") : t("settings.modelPrefs.browseModels") }),
-                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${browseOpen ? "is-open" : ""}`.trim(), size: 14 })
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${browseOpen ? "is-open" : ""}`.trim(), size: 14 })
               ]
             }
           ),
           browseOpen ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-catalog", "data-testid": "workflow-setting-model-catalog", children: [
             /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-catalog-search", "data-testid": "workflow-setting-catalog-search", children: [
               /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives23.Input,
+                import_dsh_client_ui_primitives22.Input,
                 {
                   "aria-label": t("settings.model.searchPlaceholder"),
                   className: `dwf-settings-catalog-search-input ${catalogQuery ? "has-query" : ""}`.trim(),
                   "data-testid": "workflow-setting-catalog-search-input",
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.IconSearchOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconSearchOutlineRegular, { size: 14 }),
                   onChange: (event) => setCatalogQuery(event.target.value),
                   onKeyDown: (event) => {
                     if (event.key === "Escape" && catalogQuery) {
@@ -52673,7 +52014,7 @@ function WorkflowSettingsView({
                   className: "dwf-model-search-clear",
                   onClick: () => setCatalogQuery(""),
                   type: "button",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives23.IconCloseFillRegular, { size: 14 })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconCloseFillRegular, { size: 14 })
                 }
               ) : null
             ] }),
@@ -52690,7 +52031,7 @@ function WorkflowSettingsView({
                   ] }) }),
                   /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-input-row", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                      import_dsh_client_ui_primitives23.Input,
+                      import_dsh_client_ui_primitives22.Input,
                       {
                         "aria-label": canonical,
                         className: "dwf-settings-note-input",
@@ -52709,7 +52050,7 @@ function WorkflowSettingsView({
                       }
                     ),
                     dirty ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                      import_dsh_client_ui_primitives23.Button,
+                      import_dsh_client_ui_primitives22.Button,
                       {
                         disabled: saving,
                         onClick: () => saveModelNote(canonical, draftVal),
@@ -56313,12 +55654,14 @@ function WorkflowRunTab(props) {
   const { tab } = props.useTabInfo();
   const params = tab?.navigation?.params ?? {};
   const [picked, setPicked] = (0, import_react48.useState)("");
-  const { sessionId, runId } = resolveRunTabIdentity(params, props.sessionId, picked);
+  const { sessionId, runId: requestedRunId } = resolveRunTabIdentity(params, props.sessionId, picked);
   (0, import_react48.useEffect)(() => {
     if (params.sessionId && params.runId) rememberRun(params.sessionId, params.runId, params.runName);
   }, [params.sessionId, params.runId, params.runName]);
   const { value: list, error, refresh } = useWorkflowList(props.ctx, sessionId);
-  const run = (list?.runs ?? []).find((item) => item.runId === runId);
+  const runs = list?.runs ?? [];
+  const run = runs.find((item) => item.runId === requestedRunId) ?? runs[0];
+  const runId = run?.runId ?? requestedRunId;
   const snapshot2 = useRunSnapshot(props.ctx, sessionId, runId, list?.cursor ?? 0);
   (0, import_react48.useEffect)(() => {
     const label = run?.label ?? snapshot2.value?.label;
@@ -56354,6 +55697,27 @@ function WorkflowRunTab(props) {
     t("tab.unavailable")
   ] }) }) });
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf", style: { overflow: "auto", boxSizing: "border-box" }, children: [
+    runs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-tabs", style: { padding: "8px 14px 0", overflowX: "auto" }, role: "tablist", "aria-label": t("run.title"), children: runs.slice(0, 12).map((item) => {
+      const itemLabel = cleanRunLabel(item?.name ?? item?.label) || String(item?.runId ?? "");
+      const selected = item.runId === run?.runId;
+      return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+        "button",
+        {
+          type: "button",
+          role: "tab",
+          "aria-selected": selected,
+          className: "dwf-tab",
+          style: { display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" },
+          onClick: () => openRun(item.runId),
+          title: itemLabel,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(WorkflowStatusDot, { size: 8, tone: dockStatusTone(String(item?.status ?? "pending")) }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: itemLabel })
+          ]
+        },
+        item.runId
+      );
+    }) }),
     panelError && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-message", "data-kind": "error", style: { margin: "10px 14px 0" }, children: panelError }),
     (list?.approvals ?? []).map((approval) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { style: { padding: "8px 14px 0" }, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ApprovalCard, { approval, ctx: props.ctx, t, rpc: call, onChanged: refresh, onError: setPanelError, disabled: !canApprove, defaultPermission: list?.settings?.defaultSubagentPermission }) }, approval.id)),
     run ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(RunDetail, { ctx: props.ctx, run, snapshot: snapshot2.value, refreshKey: list?.cursor ?? 0, t, rpc: call, readRpc: readCall, onChanged: refresh, onOpenRun: openRun, onOpenSession: (id2) => props.ctx.uiWorkspace?.openSession?.(id2), ...canOpenActorTab ? { onOpenActorTab: openActorTab } : {}, access: { stop: canStop && run.ownedByThisSession !== false, resume: canResume && run.ownedByThisSession !== false, answer: canAnswer, fill: canFill, configure: canConfigure }, loadError: snapshot2.error, loadErrorCode: snapshot2.code, ownerSessionId: runOwnerSessionId }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { children: [
@@ -56497,18 +55861,30 @@ function apply14(ctx) {
     locale: NS12,
     inject: (sessionId) => ({ ctx, t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, ApprovalDetail)));
-  ctx.effect(() => ctx.sidebarRightTabs.register({ id: TAB_ID, kind: TAB_KIND2, priority: "extension", title: () => t("run.title") }));
+  ctx.effect(() => ctx.sidebarRightTabs.register({
+    id: TAB_ID,
+    kind: TAB_KIND2,
+    priority: "extension",
+    title: () => t("run.title"),
+    guide: [{
+      id: "open",
+      order: 45,
+      title: () => t("run.title"),
+      description: () => t("command.description"),
+      icon: WorkflowCommandIcon
+    }]
+  }));
   ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({
     name: "sidebar.right.pane.tab",
     key: TAB_ID,
     locale: NS12,
-    inject: () => ({ ctx, t })
+    inject: (sessionId) => ({ ctx, t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, WorkflowRunTab)));
   ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab.title", () => ctx.slots.register({
     name: "sidebar.right.pane.tab.title",
     key: TAB_ID,
     locale: NS12,
-    inject: () => ({ t })
+    inject: (sessionId) => ({ t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, WorkflowTabTitle)));
   ctx.effect(() => ctx.slots.inject("settings.section", () => ctx.slots.register({
     name: "settings.section",
@@ -56586,17 +55962,6 @@ var BUNDLE_CSS = `
 .bdsh-textarea:focus { outline: none; border-color: var(--dsw-alias-border-l3, #666); box-shadow: 0 0 0 1px var(--dsw-alias-state-business-primary, #3b82f6); }
 .bdsh-diagnostics-check { font-size: 12px; color: var(--dsw-alias-label-secondary, #888); }
 .bdsh-modal-submit { width: 100%; height: 44px; border-radius: var(--dsw-radius-lg, 10px); font-size: 14px; font-weight: 500; margin-top: 4px; }
-.bdsh-detail-section { display: flex; flex-direction: column; gap: 12px; }
-.bdsh-section-head { display: flex; align-items: center; gap: 10px; }
-.bdsh-section-title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--dsw-alias-label-primary, inherit); }
-.bdsh-section-spacer { flex: 1; }
-.bdsh-auto-update-panel { display: flex; flex-direction: column; border-radius: var(--dsw-radius-lg, 12px); border: 0.5px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.22)); background: var(--dsw-alias-bg-layer-1, transparent); overflow: hidden; }
-.bdsh-auto-update-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; }
-.bdsh-auto-update-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.bdsh-auto-update-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--dsw-alias-label-primary, inherit); }
-.bdsh-auto-update-desc { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary, #888); }
-.bdsh-auto-update-status { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.18)); font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary, #888); }
-.bdsh-auto-update-status-text { min-width: 0; overflow-wrap: anywhere; }
 `;
 function apply15(ctx) {
   if (typeof ctx?.locale?.register === "function") {
@@ -56661,21 +56026,6 @@ function apply15(ctx) {
             inject: () => ({ ctx, t })
           },
           WrappedFeedbackBridge
-        )
-      )
-    );
-    const WrappedAutoUpdateSection = (props) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ModuleErrorBoundary, { label: "Better DeepSeek Harness Auto-Update", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PluginAutoUpdateSection, { ctx: props.ctx, t: props.t, subject: props.subject }) });
-    ctx.effect(
-      () => ctx.slots.inject(
-        "plugins.detail.section",
-        () => ctx.slots.register(
-          {
-            name: "plugins.detail.section",
-            id: `${PLUGIN_ID4}-auto-update`,
-            locale: NS13,
-            inject: () => ({ ctx, t })
-          },
-          WrappedAutoUpdateSection
         )
       )
     );

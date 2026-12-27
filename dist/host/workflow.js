@@ -189683,9 +189683,19 @@ ${stack}` : text, error));
     actor.agent = void 0, actor.installed = !1, actor.registeredInAgents = !1, actor.submitDispose = void 0, actor.submitKey = void 0, actor.activation = void 0;
   }
   async drainActorChild(childId) {
-    if (typeof this.ctx.subagents?.drainChildren != "function") return;
-    await this.ctx.subagents.drainChildren(this.parent, [childId]);
-    let actor = this.actors.get(childId);
+    let subagents = this.ctx.subagents, actor = this.actors.get(childId);
+    if (typeof subagents?.drainChildren == "function")
+      await subagents.drainChildren(this.parent, [childId]);
+    else if (actor) {
+      try {
+        typeof subagents?.interrupt == "function" && await subagents.interrupt(childId, this.parent);
+      } catch {
+      }
+      try {
+        actor.activation && typeof subagents?.dispose == "function" && subagents.dispose(actor.activation);
+      } catch {
+      }
+    }
     actor && !this.isActorAgentAlive(actor) && this.clearActorAgent(actor);
   }
   async quiesceCancelledAsk(state) {

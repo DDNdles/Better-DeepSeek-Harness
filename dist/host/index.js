@@ -5807,7 +5807,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.5.4",
+  version: "0.6.0",
   publishConfig: {
     access: "public"
   },
@@ -5909,21 +5909,21 @@ var package_default = {
   ],
   engines: {
     node: ">=24.0.0",
-    dsh: ">=0.3.0-rc.1 <0.4.0"
+    dsh: ">=0.3.0-rc.1 <0.5.0"
   },
   peerDependencies: {
     "@deepseek-ai/cordis": ">=4.2.0 <5.0.0",
-    "@deepseek-ai/dsh-brand": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-compaction": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-session": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-session-persistence": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-session-store": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-subagent": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-scope": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-brand": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-compaction": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-session": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-session-persistence": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-session-store": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-subagent": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-scope": ">=0.3.0-rc.1 <0.5.0",
     "@deepseek-ai/schemastery": ">=3.20.0 <4.0.0"
   },
   devDependencies: {
@@ -6877,9 +6877,24 @@ async function reviewIsNewTask(ctx, agent, nodes, currentTurn, incomingText, sig
     throw new Error(`Invalid new-task review JSON: ${text.slice(0, 120)}`);
   return parsed.newTask;
 }
+function resolveCompactionEngine(ctx, agent) {
+  let candidates = [
+    () => typeof agent?.ctx?.get == "function" ? agent.ctx.get("compaction") : void 0,
+    () => agent?.ctx?.compaction,
+    () => typeof ctx?.get == "function" ? ctx.get("compaction") : void 0,
+    () => ctx?.compaction
+  ];
+  for (let read of candidates)
+    try {
+      let engine = read();
+      if (engine && typeof engine.compactRegion == "function")
+        return engine;
+    } catch {
+    }
+}
 async function compactWithNativeEngine(ctx, agent, options) {
-  let session = agent.session;
-  if (!ctx.compaction || typeof ctx.compaction.compactRegion != "function")
+  let session = agent.session, compaction = resolveCompactionEngine(ctx, agent);
+  if (!compaction)
     return {
       compacted: !1,
       shadowedCount: 0,
@@ -6901,7 +6916,7 @@ async function compactWithNativeEngine(ctx, agent, options) {
       shadowedTokens: 0,
       message: "No compactable conversation history found."
     };
-  let startSeq = SessionSeq(span[0].seq), endSeq = SessionSeq(span[span.length - 1].seq), result2 = await ctx.compaction.compactRegion(startSeq, endSeq, agent, options.signal);
+  let startSeq = SessionSeq(span[0].seq), endSeq = SessionSeq(span[span.length - 1].seq), result2 = await compaction.compactRegion(startSeq, endSeq, agent, options.signal);
   return {
     compacted: !0,
     shadowedCount: result2.shadowedSeqs.length,
@@ -6911,7 +6926,7 @@ async function compactWithNativeEngine(ctx, agent, options) {
 }
 
 // packages/modules/autocompact/src/host/index.ts
-var name3 = "dsh-autocompact", inject3 = ["llm", "tools", "compaction"];
+var name3 = "dsh-autocompact", inject3 = ["llm", "tools"];
 function apply4(ctx) {
   let turnBySession = /* @__PURE__ */ new Map(), busySessions = /* @__PURE__ */ new Set();
   ctx.effect(
@@ -36264,7 +36279,11 @@ import { Remote as Remote13, RemoteError as RemoteError13, TypertRemoteService a
 // packages/bundle/src/host/auto-updater.ts
 import fs18 from "node:fs";
 import path33 from "node:path";
-var AUTO_UPDATE_PACKAGE_NAME = "better-deepseek-harness", DEFAULT_STARTUP_DELAY_MS = 15e3, DEFAULT_CHECK_INTERVAL_MS = 360 * 60 * 1e3, DEFAULT_RETRY_COOLDOWN_MS = 360 * 60 * 1e3, STATE_FILENAME = "auto-update-state.json", PACKAGE_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i, SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
+var AUTO_UPDATE_PACKAGE_NAME = "better-deepseek-harness", DEFAULT_STARTUP_DELAY_MS = 45e3, DEFAULT_CHECK_INTERVAL_MS = 360 * 60 * 1e3, DEFAULT_RETRY_COOLDOWN_MS = 360 * 60 * 1e3, DEFAULT_TRANSIENT_RETRY_DELAY_MS = 3e4, MAX_TRANSIENT_RETRIES = 3, STATE_FILENAME = "auto-update-state.json", PACKAGE_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i, TRANSIENT_HMR_RE = /HMR transactions cannot be nested|transaction.*in progress|\bbusy\b|\blocked\b/i;
+function isTransientHmrError(message) {
+  return typeof message == "string" && TRANSIENT_HMR_RE.test(message);
+}
+var SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
 function isValidPackageName(name19) {
   let trimmed = name19.trim();
   return trimmed.length > 0 && trimmed.length <= 214 && PACKAGE_NAME_RE.test(trimmed);
@@ -36354,16 +36373,20 @@ var BundleAutoUpdater = class {
   startupDelayMs;
   checkIntervalMs;
   retryCooldownMs;
+  transientRetryDelayMs;
+  maxTransientRetries;
   stateFile;
   now;
   pluginManager;
   logger;
   startupTimer = null;
   intervalTimer = null;
+  transientRetryTimers = /* @__PURE__ */ new Map();
+  transientRetryCounts = /* @__PURE__ */ new Map();
   inFlightPackages = /* @__PURE__ */ new Set();
   disposed = !1;
   constructor(pluginManager, options) {
-    this.pluginManager = pluginManager ?? null, this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.stateFile = path33.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
+    this.pluginManager = pluginManager ?? null, this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.transientRetryDelayMs = options.transientRetryDelayMs ?? DEFAULT_TRANSIENT_RETRY_DELAY_MS, this.maxTransientRetries = options.maxTransientRetries ?? MAX_TRANSIENT_RETRIES, this.stateFile = path33.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
   }
   attachPluginManager(pluginManager, logger) {
     this.pluginManager = pluginManager, logger && (this.logger = logger), pluginManager && !this.disposed ? this.start() : this.stop();
@@ -36421,6 +36444,22 @@ var BundleAutoUpdater = class {
   }
   stop() {
     this.startupTimer && (clearTimeout(this.startupTimer), this.startupTimer = null), this.intervalTimer && (clearInterval(this.intervalTimer), this.intervalTimer = null);
+    for (let timer of this.transientRetryTimers.values())
+      clearTimeout(timer);
+    this.transientRetryTimers.clear();
+  }
+  scheduleTransientRetry(pkgName) {
+    if (this.disposed) return !1;
+    let attempts = this.transientRetryCounts.get(pkgName) ?? 0;
+    if (attempts >= this.maxTransientRetries) return !1;
+    let nextAttempt = attempts + 1;
+    this.transientRetryCounts.set(pkgName, nextAttempt);
+    let existing = this.transientRetryTimers.get(pkgName);
+    existing && clearTimeout(existing);
+    let timer = setTimeout(() => {
+      this.transientRetryTimers.delete(pkgName), this.checkAndUpdate(pkgName);
+    }, this.transientRetryDelayMs);
+    return timer.unref?.(), this.transientRetryTimers.set(pkgName, timer), !0;
   }
   dispose() {
     this.disposed = !0, this.stop();
@@ -36442,8 +36481,9 @@ var BundleAutoUpdater = class {
     if (!force && !this.isEnabled(pkgName))
       return { status: "skipped", reason: "Auto-update is disabled" };
     this.inFlightPackages.add(pkgName);
+    let state = readState2(this.stateFile), currentEntry = pickPackageState(state, pkgName, this.packageName), attemptedTargetVersion;
     try {
-      let state = readState2(this.stateFile), currentEntry = pickPackageState(state, pkgName, this.packageName), checkedAt = this.now();
+      let checkedAt = this.now();
       writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
         lastCheckAt: checkedAt
@@ -36461,7 +36501,7 @@ var BundleAutoUpdater = class {
       }
       let installedVersion = typeof listed.installed == "string" && listed.installed.trim() ? listed.installed.trim() : pkgName === this.packageName ? this.currentVersion : "0.0.0", targetVersion = pickNewestCompatibleVersion(listed.versions, installedVersion);
       if (!targetVersion)
-        return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        return this.transientRetryCounts.delete(pkgName), writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
           ...prev,
           lastCheckAt: checkedAt,
           lastOutcome: "up-to-date",
@@ -36470,7 +36510,7 @@ var BundleAutoUpdater = class {
         })), { status: "up-to-date" };
       if (!force && currentEntry.lastAttemptedVersion === targetVersion && typeof currentEntry.lastAttemptAt == "number" && checkedAt - currentEntry.lastAttemptAt < this.retryCooldownMs)
         return { status: "skipped", targetVersion };
-      writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+      attemptedTargetVersion = targetVersion, writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
         lastCheckAt: checkedAt,
         lastAttemptedVersion: targetVersion,
@@ -36484,15 +36524,25 @@ var BundleAutoUpdater = class {
       ), application = updateResult?.result?.application;
       if (application === "failed" || application === "cancelled") {
         let diagnostic = updateResult?.result?.error?.diagnostic ?? application;
-        return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        return !force && isTransientHmrError(diagnostic) && this.scheduleTransientRetry(pkgName) ? (writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+          ...prev,
+          lastAttemptedVersion: currentEntry.lastAttemptedVersion,
+          lastAttemptAt: currentEntry.lastAttemptAt,
+          lastOutcome: "skipped",
+          lastMessage: diagnostic,
+          lastTargetVersion: targetVersion
+        })), this.logger?.debug?.(
+          `[${pkgName}] auto-update deferred due to busy HMR (${diagnostic}); retrying in ${this.transientRetryDelayMs}ms`
+        ), { status: "skipped", targetVersion, reason: diagnostic }) : (this.transientRetryCounts.delete(pkgName), writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
           ...prev,
           lastOutcome: "failed",
           lastMessage: diagnostic,
           lastTargetVersion: targetVersion
         })), this.logger?.warn?.(
           `[${pkgName}] auto-update to ${targetVersion} did not complete: ${diagnostic}`
-        ), { status: "failed", targetVersion, reason: diagnostic };
+        ), { status: "failed", targetVersion, reason: diagnostic });
       }
+      this.transientRetryCounts.delete(pkgName);
       let updatedAt = this.now();
       return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
@@ -36507,11 +36557,24 @@ var BundleAutoUpdater = class {
       ), { status: "updated", targetVersion };
     } catch (error) {
       let message = error instanceof Error ? error.message : String(error);
-      return writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+      return !force && isTransientHmrError(message) && this.scheduleTransientRetry(pkgName) ? (writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
+        ...prev,
+        lastAttemptedVersion: currentEntry.lastAttemptedVersion,
+        lastAttemptAt: currentEntry.lastAttemptAt,
+        lastOutcome: "skipped",
+        lastMessage: message,
+        ...attemptedTargetVersion ? { lastTargetVersion: attemptedTargetVersion } : {}
+      })), this.logger?.debug?.(
+        `[${pkgName}] auto-update deferred due to busy HMR (${message}); retrying in ${this.transientRetryDelayMs}ms`
+      ), {
+        status: "skipped",
+        ...attemptedTargetVersion ? { targetVersion: attemptedTargetVersion } : {},
+        reason: message
+      }) : (this.transientRetryCounts.delete(pkgName), writePackageState(this.stateFile, pkgName, this.packageName, (prev) => ({
         ...prev,
         lastOutcome: "failed",
         lastMessage: message
-      })), this.logger?.warn?.(`[${pkgName}] auto-update check skipped: ${message}`), { status: "failed", reason: message };
+      })), this.logger?.warn?.(`[${pkgName}] auto-update check skipped: ${message}`), { status: "failed", reason: message });
     } finally {
       this.inFlightPackages.delete(pkgName);
     }
