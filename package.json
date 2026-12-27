@@ -34,7 +34,7 @@
   ],
   "engines": {
     "node": ">=24.0.0",
-    "dsh": ">=0.3.0-rc.1 <0.4.0"
+    "dsh": ">=0.3.0-rc.1 <0.5.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -45,11 +45,11 @@
     "verify:context": "node scripts/verify-profile.mjs --context"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0",
-    "@deepseek-ai/dsh-api-gateway": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.4.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/cordis": ">=4.2.0 <5.0.0",
+    "@deepseek-ai/dsh-api-gateway": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.5.0",
     "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0"
   },
   "devDependencies": {

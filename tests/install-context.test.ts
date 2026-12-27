@@ -34,7 +34,7 @@ describe('dsh-model-hub install-context verification', () => {
     }
     const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
     expect(manifest.version).toMatch(/^\d+\.\d+\.\d+/);
-    expect(manifest.engines.dsh).toBe('>=0.3.0-rc.1 <0.4.0');
+    expect(manifest.engines.dsh).toBe('>=0.3.0-rc.1 <0.5.0');
     expect(manifest.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-settings');
 
     const clientBundle = fs.readFileSync(path.join(packageRoot, 'dist', 'client.js'), 'utf8');
