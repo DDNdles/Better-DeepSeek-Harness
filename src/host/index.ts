@@ -7,7 +7,9 @@ import {
 
 export const name = 'dsh-autocompact';
 
-export const inject = ['llm', 'tools', 'compaction'];
+// DSH 0.4 mounts compaction inside per-session Agent Preset isolated realms (`isolate: { compaction: true }`),
+// so the host plane may not expose `ctx.compaction`. Resolve compaction dynamically from `agent.ctx` at call time.
+export const inject = ['llm', 'tools'];
 
 export function apply(ctx: any) {
   const turnBySession = new Map<string, number>();

@@ -262,8 +262,33 @@ export async function reviewIsNewTask(
 }
 
 /**
+ * Resolve DSH's native CompactionEngine for an agent:
+ * - DSH 0.4+ mounts compaction inside each Agent Preset's isolated realm (`agent.ctx`).
+ * - DSH 0.3 / headless mounts compaction on the host plane (`ctx`).
+ */
+export function resolveCompactionEngine(ctx: any, agent: any): any {
+  const candidates = [
+    () => (typeof agent?.ctx?.get === 'function' ? agent.ctx.get('compaction') : undefined),
+    () => agent?.ctx?.compaction,
+    () => (typeof ctx?.get === 'function' ? ctx.get('compaction') : undefined),
+    () => ctx?.compaction,
+  ];
+  for (const read of candidates) {
+    try {
+      const engine = read();
+      if (engine && typeof engine.compactRegion === 'function') {
+        return engine;
+      }
+    } catch {
+      // Try next context layer
+    }
+  }
+  return undefined;
+}
+
+/**
  * Delegate history compaction directly to DSH's native CompactionEngine
- * (`ctx.compaction.compactRegion`), preserving DSH's built-in summarizer,
+ * (`compaction.compactRegion`), preserving DSH's built-in summarizer,
  * cache-friendly replay prefix, shrink check, and durable checkpoint protocol.
  */
 export async function compactWithNativeEngine(
@@ -276,7 +301,8 @@ export async function compactWithNativeEngine(
   },
 ): Promise<CompactOutcome> {
   const session = agent.session;
-  if (!ctx.compaction || typeof ctx.compaction.compactRegion !== 'function') {
+  const compaction = resolveCompactionEngine(ctx, agent);
+  if (!compaction) {
     return {
       compacted: false,
       shadowedCount: 0,
@@ -309,7 +335,7 @@ export async function compactWithNativeEngine(
 
   const startSeq = SessionSeq(span[0].seq);
   const endSeq = SessionSeq(span[span.length - 1].seq);
-  const result: CompactionResult = await ctx.compaction.compactRegion(startSeq, endSeq, agent, options.signal);
+  const result: CompactionResult = await compaction.compactRegion(startSeq, endSeq, agent, options.signal);
 
   return {
     compacted: true,
