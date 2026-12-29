@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Style Memory",
+    "description": "Codex-inspired two-phase speaking & writing style memory integrated as a single switch in General Settings",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "title": "Style memory",
+    "description": "Automatically learn your speaking style, phrasing triggers, and preferences locally with progressive-disclosure injection (ask in chat to remember or forget habits).",
+    "error": "Could not save style memory setting. Please try again."
+  }
+}

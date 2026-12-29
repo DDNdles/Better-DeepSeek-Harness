@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" rx="14" fill="#F5F6FC" />
+
+  <!-- Left DSH Settings Sidebar (General highlighted; no extra plugin tab) -->
+  <rect x="18" y="18" width="132" height="264" rx="12" fill="#FFFFFF" stroke="#E4E8F5" />
+  <circle cx="34" cy="36" r="5" fill="#3A7BE0" />
+  <text x="45" y="40" fill="#0F172A" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700">设置 · Settings</text>
+
+  <rect x="28" y="54" width="112" height="22" rx="6" fill="#F8FAFC" />
+  <text x="38" y="69" fill="#64748B" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5">账号与余额</text>
+
+  <!-- Highlighted General Settings -->
+  <rect x="28" y="80" width="112" height="26" rx="7" fill="#EFF6FF" stroke="#3A7BE0" stroke-width="1.2" />
+  <text x="38" y="97" fill="#1D4ED8" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.8" font-weight="600">通用设置</text>
+
+  <rect x="28" y="112" width="112" height="22" rx="6" fill="#F8FAFC" />
+  <text x="38" y="127" fill="#64748B" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5">模型</text>
+  <rect x="28" y="138" width="112" height="22" rx="6" fill="#F8FAFC" />
+  <text x="38" y="153" fill="#64748B" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5">内置插件</text>
+  <rect x="28" y="164" width="112" height="22" rx="6" fill="#F8FAFC" />
+  <text x="38" y="179" fill="#64748B" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5">技能</text>
+
+  <rect x="28" y="238" width="112" height="32" rx="8" fill="#F8FAFC" stroke="#E5E9F5" />
+  <text x="36" y="252" fill="#64748B" font-family="ui-monospace,Consolas,monospace" font-size="8.6">无独立设置页</text>
+  <text x="36" y="264" fill="#1D4ED8" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" font-weight="600">通用设置 · 单开关</text>
+
+  <!-- Right Main General Settings Pane -->
+  <rect x="162" y="18" width="460" height="264" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.4" />
+  <text x="182" y="44" fill="#0F172A" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700">通用设置</text>
+  <text x="182" y="66" fill="#475569" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">交互</text>
+
+  <!-- Official-style General Settings Card -->
+  <rect x="182" y="76" width="420" height="126" rx="10" fill="#FFFFFF" stroke="#E2E8F0" />
+
+  <!-- Sibling native row -->
+  <text x="198" y="99" fill="#0F172A" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2">链接打开方式</text>
+  <text x="198" y="114" fill="#94A3B8" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.4">在右侧边栏或新标签页打开会话中的链接</text>
+  <rect x="524" y="91" width="62" height="22" rx="6" fill="#F1F5F9" />
+  <text x="537" y="105.5" fill="#475569" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5">右侧栏 ▾</text>
+
+  <line x1="198" y1="128" x2="586" y2="128" stroke="#E2E8F0" stroke-width="0.8" />
+
+  <!-- Highlighted Style Memory single-switch row -->
+  <rect x="186" y="133" width="412" height="63" rx="8" fill="#EFF6FF" fill-opacity="0.7" stroke="#93C5FD" stroke-width="1" />
+  <text x="198" y="155" fill="#0F172A" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.8" font-weight="600">表达风格记忆</text>
+  <text x="198" y="172" fill="#475569" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.2">自动在本地学习说话方式、口头禅触发规则与偏好，新会话渐进披露注入</text>
+  <text x="198" y="186" fill="#3A7BE0" font-family="ui-monospace,Consolas,monospace" font-size="8.6">slot: settings.general.group.interaction.item</text>
+  <!-- Official DSH dark switch ON -->
+  <rect x="554" y="156" width="32" height="18" rx="9" fill="#0F172A" />
+  <circle cx="577" cy="165" r="6.5" fill="#FFFFFF" />
+
+  <!-- Bottom 2-column silent pipeline strip -->
+  <rect x="182" y="214" width="204" height="54" rx="9" fill="#F8FAFC" stroke="#E5E9F5" />
+  <text x="194" y="233" fill="#0F172A" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.2" font-weight="700">后台两阶段自动蒸馏</text>
+  <text x="194" y="249" fill="#64748B" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.1">Phase 1 原话提取 → Phase 2 热度归并</text>
+  <text x="194" y="261" fill="#3A7BE0" font-family="ui-monospace,Consolas,monospace" font-size="8.4">~/.dsh/dsh-style-memory/ (&lt;8 KB)</text>
+
+  <rect x="398" y="214" width="204" height="54" rx="9" fill="#F8FAFC" stroke="#E5E9F5" />
+  <text x="410" y="233" fill="#0F172A" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.2" font-weight="700">对话内自然管理习惯</text>
+  <text x="410" y="249" fill="#64748B" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.1">直接说“记住/忘掉”，模型自动调用工具</text>
+  <text x="410" y="261" fill="#3A7BE0" font-family="ui-monospace,Consolas,monospace" font-size="8.4">style_memory_note · style_memory_lookup</text>
+</svg>

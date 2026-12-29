@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Mémoire de style",
+    "description": "Mémoire locale en deux phases inspirée de Codex intégrée sous forme d'un interrupteur unique dans Paramètres généraux",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "title": "Mémoire de style",
+    "description": "Apprend localement vos formulations, raccourcis et préférences, et injecte un résumé compact dans les nouvelles sessions.",
+    "error": "Impossible d'enregistrer le paramètre de mémoire de style."
+  }
+}

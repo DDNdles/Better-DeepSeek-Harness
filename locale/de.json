@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Stil-Gedächtnis",
+    "description": "Zweistufiges, lokal gespeichertes Sprach- und Schreibstil-Gedächtnis als einzelner Schalter in den allgemeinen Einstellungen",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "title": "Stil-Gedächtnis",
+    "description": "Lernt deine Ausdrucksweise, Formulierungs-Trigger und Vorlieben lokal und injiziert sie kompakt in neue Sitzungen.",
+    "error": "Einstellung für das Stil-Gedächtnis konnte nicht gespeichert werden."
+  }
+}
