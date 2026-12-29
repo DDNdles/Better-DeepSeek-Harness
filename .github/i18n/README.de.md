@@ -30,10 +30,10 @@
 </p>
 </div>
 
-**All-in-One-Plugin-Suite für DeepSeek Harness (DSH).** Vereint 20 eigenständige `dsh-*`-Plugins in einem `pnpm`-Monorepo (vollständige Commit-Historie via `git subtree`) und erstellt ein einzelnes `.tgz`-Offline-Bundle ohne externe Laufzeitabhängigkeiten – inklusive Modul-Umschaltung im laufenden Betrieb, Cordis-Sub-Fiber-Fehlerisolation, automatischer Konfliktvermeidung und nativem Control Center (`@deepseek-ai/dsh-client-ui-primitives`).
+**All-in-One-Plugin-Suite für DeepSeek Harness (DSH).** Vereint 21 eigenständige `dsh-*`-Plugins in einem `pnpm`-Monorepo (vollständige Commit-Historie via `git subtree`) und erstellt ein einzelnes `.tgz`-Offline-Bundle ohne externe Laufzeitabhängigkeiten – inklusive Modul-Umschaltung im laufenden Betrieb, Cordis-Sub-Fiber-Fehlerisolation, automatischer Konfliktvermeidung und nativem Control Center (`@deepseek-ai/dsh-client-ui-primitives`).
 
 <p align="center">
-  <img alt="Better DeepSeek Harness Control Center &amp; 20-Module Vorschau" src="../../docs/preview.svg" width="100%" />
+  <img alt="Better DeepSeek Harness Control Center &amp; 21-Module Vorschau" src="../../docs/preview.svg" width="100%" />
 </p>
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />

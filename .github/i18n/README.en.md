@@ -37,10 +37,10 @@
 </p>
 </div>
 
-**All-in-One Plugin Suite for DeepSeek Harness (DSH).** Consolidates 20 standalone `dsh-*` plugins into a single `pnpm` monorepo (preserving full upstream commit history via `git subtree`), producing **one offline `.tgz` bundle with zero external runtime dependencies**, **per-module hot switches**, **Cordis sub-fiber fault isolation**, **automatic standalone legacy conflict avoidance**, and a native **Settings → Better DSH** Control Center.
+**All-in-One Plugin Suite for DeepSeek Harness (DSH).** Consolidates 21 standalone `dsh-*` plugins into a single `pnpm` monorepo (preserving full upstream commit history via `git subtree`), producing **one offline `.tgz` bundle with zero external runtime dependencies**, **per-module hot switches**, **Cordis sub-fiber fault isolation**, **automatic standalone legacy conflict avoidance**, and a native **Settings → Better DSH** Control Center.
 
 <p align="center">
-  <img alt="Better DeepSeek Harness Control Center &amp; 20-Module Suite Preview" src="../../docs/preview.svg" width="100%" />
+  <img alt="Better DeepSeek Harness Control Center &amp; 21-Module Suite Preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
 > **Design Boundaries & Compatibility**: Strictly follows DSH's `dsh-client-modules` single-package client loading contract—compiling into one Host entry and one lazy-CJS Client factory (zero `.map` files or `sourceMappingURL`). Each module preserves its original `~/.dsh/dsh-*/` storage path, RPC namespace, and command names for lossless migration. The Control Center UI strictly reuses `@deepseek-ai/dsh-client-ui-primitives` and `--dsw-alias-*` theme tokens.
@@ -51,8 +51,8 @@
 
 | Layer | Core Components | Responsibility |
 | --- | --- | --- |
-| **Shared Foundation** | `packages/shared` (`@bdsh/shared`) | Canonical 20-module catalog across 5 categories, legacy standalone `dsh-*` conflict detector, Cordis sub-fiber fault isolation wrapper, and shared `dsh-primitives` / Typert type declarations |
-| **Upstream Modules** | `packages/modules/*` | All 20 upstream plugin repositories imported unmodified via `git subtree` (259+ commits preserved) |
+| **Shared Foundation** | `packages/shared` (`@bdsh/shared`) | Canonical 21-module catalog across 5 categories, legacy standalone `dsh-*` conflict detector, Cordis sub-fiber fault isolation wrapper, and shared `dsh-primitives` / Typert type declarations |
+| **Upstream Modules** | `packages/modules/*` | All 21 upstream plugin repositories imported unmodified via `git subtree` (259+ commits preserved) |
 | **Bundle Orchestrator** | `packages/bundle/src/host/` + `src/client/` | Mounts Cordis sub-fibers in dependency order, exposes `bdshControl` Typert RPC for live status/toggling, and renders the native Control Center wrapped in `ModuleErrorBoundary` |
 | **Build & Quality Gates** | `scripts/build.mjs` + `check-conflicts.mjs` + `pack.mjs` | Unified esbuild Host/Client bundler with `legacyClientAdapterPlugin` for zero-build JS modules, strict no-sourcemap gate, cross-module conflict scanner, and `.tgz` verification |
 
@@ -112,10 +112,10 @@ Open **Settings → Plugins → Install from file** and select the `.tgz` archiv
 
 ## Modules & Progress
 
-| Category | Active Modules (All 20/20 Integrated) |
+| Category | Active Modules (All 21/21 Integrated) |
 | --- | --- |
 | **Models & Orchestration** | `model-hub`, `orchestrator`, `workflow` (lazy-loaded host chunk), `autocompact`, `toolsearch` |
-| **Chat & Sidebar** | `sidebar-chat`, `side-question`, `turn-rail`, `followups`, `output-style`, `grill-me`, `office-annotate` |
+| **Chat & Sidebar** | `side-question`, `turn-rail`, `followups`, `output-style`, `style-memory`, `grill-me`, `office-annotate` |
 | **Workspace & Sessions** | `active-top`, `archive-manager`, `session-import`, `share` |
 | **Config & Notifications** | `notify`, `skill-manager`, `agent-md` |
 | **Analytics & Maintenance** | `usage`, `clean` |
@@ -127,7 +127,7 @@ Open **Settings → Plugins → Install from file** and select the `.tgz` archiv
 - **Cordis Sub-Fiber Fault Isolation**: Every module mounts in its own fault-isolated Cordis sub-fiber; a crashing module reports `error` in the Control Center without affecting sibling modules or the host.
 - **DSH 0.3–0.4** · Native model settings (including Auxiliary Models) stay available. Quick follow-ups work independently. Tool Search starts off. Keep 0.4.x on DSH 0.2.
 - **Legacy Conflict Avoidance**: Automatically detects standalone `dsh-*` plugins active in the same profile and skips colliding modules with a clear warning banner.
-- **Automated Upstream Sync, Release & Silent Auto-Update**: `.github/workflows/sync-upstream.yml` polls all 20 standalone upstream repos every hour (and supports `repository_dispatch`, manual `workflow_dispatch`, or local `pnpm run sync:modules`). When updates are found, it runs `git subtree pull` + full `pnpm run verify`; on green checks it bumps the patch version, syncs Hero/Preview SVGs and localized READMEs, merges to `main`, and publishes directly to npm via OIDC + GitHub Release (`.tgz` + `SHA256SUMS.txt`). npm installs automatically check and update silently inside DSH, while failures or conflicts open a review PR/Issue without touching `main`.
+- **Automated Upstream Sync, Release & Silent Auto-Update**: `.github/workflows/sync-upstream.yml` polls all 21 standalone upstream repos every hour (and supports `repository_dispatch`, manual `workflow_dispatch`, or local `pnpm run sync:modules`). When updates are found, it runs `git subtree pull` + full `pnpm run verify`; on green checks it bumps the patch version, syncs Hero/Preview SVGs and localized READMEs, merges to `main`, and publishes directly to npm via OIDC + GitHub Release (`.tgz` + `SHA256SUMS.txt`). npm installs automatically check and update silently inside DSH, while failures or conflicts open a review PR/Issue without touching `main`.
 - **Automated CI / Release**: Push/PR runs `.github/workflows/ci.yml` (`build`, `typecheck`, `typecheck:tests`, `check:conflicts`, Vitest + real Cordis/Typert integration tests, legacy JS tests, and `.tgz` verification); pushing a `v*` tag still triggers `.github/workflows/release.yml`.
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
@@ -141,12 +141,12 @@ Better-DeepSeek-Harness/
 │   ├── i18n/                       # 7 localized READMEs (en / ja / de / es / fr / pt / ru)
 │   └── workflows/                  # ci.yml (verify gate), sync-upstream.yml (auto sync & release) & release.yml
 ├── packages/
-│   ├── shared/                     # @bdsh/shared: 20-module catalog, conflict detector, fault isolation & shared types
-│   ├── modules/                    # 20 upstream dsh-* repos imported via git subtree with full history (untouched)
+│   ├── shared/                     # @bdsh/shared: 21-module catalog, conflict detector, fault isolation & shared types
+│   ├── modules/                    # 21 upstream dsh-* repos imported via git subtree with full history (untouched)
 │   └── bundle/                     # better-deepseek-harness all-in-one DSH bundle (Host/Client/Control Center)
 ├── scripts/                        # build / check-conflicts / pack / verify / sync-modules / bump-version
 ├── tests/                          # bundle-integration.test.ts & upstream-sync.test.ts
-├── upstream-modules.json           # Tracked upstream commit SHAs for all 20 standalone repos
+├── upstream-modules.json           # Tracked upstream commit SHAs for all 21 standalone repos
 ├── pnpm-workspace.yaml             # Workspace config & pnpm 11 allowBuilds policy
 └── package.json                    # Root shared devDependencies & verification/sync scripts
 ```
@@ -156,7 +156,7 @@ Better-DeepSeek-Harness/
 
 | Endpoint | Access | Purpose |
 | --- | --- | --- |
-| `bdshControl/call` (`status`) | Read-only | Returns snapshots for all 20 modules, toggle states, and detected legacy conflicts |
+| `bdshControl/call` (`status`) | Read-only | Returns snapshots for all 21 modules, toggle states, and detected legacy conflicts |
 | `bdshControl/call` (`toggleModule`) | Owner | Persists a module toggle and hot-mounts/disposes its Cordis sub-fiber (with dependency cascade) |
 | `bdshControl/call` (`resetDefaults`) | Owner | Restores default toggles for all modules and reconciles sub-fibers |
 

@@ -30,7 +30,7 @@
 </p>
 </div>
 
-**DeepSeek Harness (DSH)** 向けのオールインワンプラグインスイートです。20 個の独立した `dsh-*` プラグインを単一の `pnpm` Monorepo（`git subtree` で全コミット履歴を保持）へ統合し、**外部ランタイム依存ゼロの単一 `.tgz` オフラインパッケージ**として配布します。モジュールごとのホット切替、Cordis サブファイバー障害分離、既存の単体プラグインとの競合自動回避、および `@deepseek-ai/dsh-client-ui-primitives` ベースのコントロールセンター（設定 → Better DSH）を備えています。
+**DeepSeek Harness (DSH)** 向けのオールインワンプラグインスイートです。21 個の独立した `dsh-*` プラグインを単一の `pnpm` Monorepo（`git subtree` で全コミット履歴を保持）へ統合し、**外部ランタイム依存ゼロの単一 `.tgz` オフラインパッケージ**として配布します。モジュールごとのホット切替、Cordis サブファイバー障害分離、既存の単体プラグインとの競合自動回避、および `@deepseek-ai/dsh-client-ui-primitives` ベースのコントロールセンター（設定 → Better DSH）を備えています。
 
 <p align="center">
   <img alt="Better DeepSeek Harness コントロールセンターと 20 モジュール一覧プレビュー" src="../../docs/preview.svg" width="100%" />

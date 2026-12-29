@@ -62,15 +62,15 @@ function sectionIds(source, file) {
   });
 }
 
-assert.equal(MODULE_CATALOG.length, 20);
-assert.equal(ACTIVE_MODULES.length, 20);
+assert.equal(MODULE_CATALOG.length, 21);
+assert.equal(ACTIVE_MODULES.length, 21);
 assert.equal(MODULE_CATALOG.filter(({ stage }) => stage === 'planned').length, 0);
 assertUnique('module ID', MODULE_CATALOG.map(({ id }) => id));
 assertUnique('legacy package', MODULE_CATALOG.map(({ legacyPackageName }) => legacyPackageName));
 const hosts = ACTIVE_MODULES.filter(({ hasHost }) => hasHost);
 const clients = ACTIVE_MODULES.filter(({ hasClient }) => hasClient);
-assert.equal(hosts.length, 20);
-assert.equal(clients.length, 18);
+assert.equal(hosts.length, 21);
+assert.equal(clients.length, 19);
 checkRegistry('host', hosts);
 checkRegistry('client', clients);
 
@@ -104,7 +104,7 @@ for (const { id, stage, kind, legacyPackageName, rpcNamespace, hasClient } of MO
     sections.push(...sectionIds(read(path.join(dir, file)), `${id}/${file}`));
   }
 }
-assert.equal(services.length, 16);
+assert.equal(services.length, 17);
 assertUnique('RPC namespace', services);
 assert.equal(sections.length, 7);
 assert(sections.includes('dsh-workflow'), 'Missing Workflow section');
@@ -145,7 +145,7 @@ assert(
   'Missing internal core bridge entry (without id) in cordis.patch.yml',
 );
 const visibleComponents = inserted.filter((row) => typeof row.id === 'string' && row.group !== true && row.disabled !== true);
-assert.equal(visibleComponents.length, MODULE_CATALOG.length, 'Plugin Components UI must list exactly 20 modules');
+assert.equal(visibleComponents.length, MODULE_CATALOG.length, 'Plugin Components UI must list exactly 21 modules');
 for (const { id } of MODULE_CATALOG) {
   const expectedName = `${pkg.name}/${id}`;
   assert(

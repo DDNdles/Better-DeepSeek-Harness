@@ -75,12 +75,12 @@ async function withHost(test: (ctx: Context, home: string) => Promise<void>) {
 }
 
 describe('better-deepseek-harness Phase 3 bundle', () => {
-  it('enables 20 modules, waits for workflow services and keeps lightweight questions independent', () =>
+  it('enables 21 modules, waits for workflow services and keeps lightweight questions independent', () =>
     withHost(async (ctx, home) => {
       const { bundle, call, control, sections, skills, commands, tools } = await startHost(ctx, home);
       const status = await control('status');
       expect(status.legacyConflicts).toEqual([]);
-      expect(status.modules.filter((item) => item.status === 'active')).toHaveLength(20);
+      expect(status.modules.filter((item) => item.status === 'active')).toHaveLength(21);
       expect(status.modules.filter((item) => item.status === 'planned')).toHaveLength(0);
       const fibers = [...ctx.registry.values()].flatMap((runtime) => [...runtime.fibers]);
       for (const { id, rpcNamespace } of ACTIVE_MODULES) {
@@ -110,6 +110,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       })).toMatchObject({ attached: true });
       expect(await call('dshNotify', 'settings')).toMatchObject({ enabled: true });
       expect(await call('dshOutputStyle', 'settings')).toMatchObject({ style: 'default' });
+      expect(await call('dshStyleMemory', 'settings')).toMatchObject({ enabled: true });
       expect(await call('dshModelHub', 'preferences')).toMatchObject({ preferredPort: 3497 });
       expect(await call('dshUsage', 'status')).toMatchObject({ totals: { total: { tokens: 0 } } });
       expect(await call('dshClean', 'snapshot')).toMatchObject({ categories: expect.any(Array) });
@@ -128,7 +129,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(disabled.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
       expect(sections.entries.has('dsh-side-question:context')).toBe(true);
       const restored = await control('resetDefaults');
-      expect(restored.modules.filter((item) => item.status === 'active')).toHaveLength(20);
+      expect(restored.modules.filter((item) => item.status === 'active')).toHaveLength(21);
       expect(sections.entries.has('dsh-side-question:context')).toBe(true);
     }));
 
@@ -227,9 +228,10 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
         status: 'error', message: 'command registration failed',
       });
       expect(await call('dshOutputStyle', 'settings')).toMatchObject({ style: 'default' });
+      expect(await call('dshStyleMemory', 'settings')).toMatchObject({ enabled: true });
     }));
 
-  it('mounts 20 subpath Cordis components in loader-managed mode and reacts to native disposal', () =>
+  it('mounts 21 subpath Cordis components in loader-managed mode and reacts to native disposal', () =>
     withHost(async (ctx, home) => {
       const loaderEntries = [
         // Mirrors cordis-plugin-include ensureInsertIds() for the id-less core bridge row
@@ -256,7 +258,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       await new Promise((resolve) => setTimeout(resolve, 60));
 
       const afterAttach = await control('status');
-      expect(afterAttach.modules.filter((item) => item.status === 'active').length).toBe(20);
+      expect(afterAttach.modules.filter((item) => item.status === 'active').length).toBe(21);
       expect(ctx.get('dshWorkflow' as never)).toBeUndefined();
 
       // Disposing a native component in DSH Plugins disables it without affecting sibling modules
@@ -274,7 +276,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(afterRestore.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
     }));
 
-  it('registers only a lazy client factory, then mounts 18 modules in dependency order', async () => {
+  it('registers only a lazy client factory, then mounts 19 modules in dependency order', async () => {
     const code = await fs.readFile(path.join(dist, 'client.js'), 'utf8');
     const load = vi.fn();
     const window = Object.freeze({ __ModuleLoader__: Object.freeze({ load }) });
@@ -335,7 +337,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);
     expect(mounted).toEqual([]);
-    expect(rootMounted).toHaveLength(18);
+    expect(rootMounted).toHaveLength(19);
     expect(rootMounted).toContain('bdsh:workflow');
     expect(rootMounted).toEqual(ACTIVE_MODULES.filter(({ hasClient }) => hasClient).map(({ id }) => `bdsh:${id}`));
     expect(rootMounted).toContain('bdsh:side-question');

@@ -14,6 +14,7 @@ import * as sessionImportClient from '../../../modules/session-import/src/client
 import * as shareClient from '../../../modules/share/src/client/index.js';
 import * as sideQuestionClient from '../../../modules/side-question/src/client/index.js';
 import * as skillManagerClient from '../../../modules/skill-manager/src/client/index.js';
+import * as styleMemoryClient from '../../../modules/style-memory/src/client/index.js';
 import * as toolsearchClient from '../../../modules/toolsearch/src/client/index.js';
 import * as usageClient from '../../../modules/usage/src/client/index.js';
 import * as workflowClient from '../../../modules/workflow/src/client/index.js';
@@ -35,6 +36,7 @@ export const WIRED_CLIENT_MODULES: readonly ClientModuleRegistration[] = [
   { id: 'turn-rail', plugin: turnRailClient },
   { id: 'followups', plugin: followupsClient },
   { id: 'output-style', plugin: outputStyleClient },
+  { id: 'style-memory', plugin: styleMemoryClient },
   { id: 'grill-me', plugin: grillMeClient },
   { id: 'office-annotate', plugin: officeAnnotateClient },
   { id: 'active-top', plugin: activeTopClient },

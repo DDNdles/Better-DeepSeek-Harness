@@ -14,6 +14,7 @@ import * as orchestratorHost from '../../../modules/orchestrator/src/host/index.
 import * as outputStyleHost from '../../../modules/output-style/src/host/index.js';
 import * as sideQuestionHost from '../../../modules/side-question/src/host/index.js';
 import * as skillManagerHost from '../../../modules/skill-manager/src/host/index.js';
+import * as styleMemoryHost from '../../../modules/style-memory/src/host/index.js';
 import * as toolsearchHost from '../../../modules/toolsearch/src/host/index.js';
 import * as turnRailHost from '../../../modules/turn-rail/index.js';
 import * as usageHost from '../../../modules/usage/src/host/index.js';
@@ -45,6 +46,7 @@ export const WIRED_HOST_MODULES: readonly HostModuleRegistration[] = [
   { id: 'turn-rail', plugin: turnRailHost },
   { id: 'followups', plugin: followupsHost, buildConfig: withDataDir(followupsHost) },
   { id: 'output-style', plugin: outputStyleHost, buildConfig: withDataDir(outputStyleHost) },
+  { id: 'style-memory', plugin: styleMemoryHost, buildConfig: withDataDir(styleMemoryHost) },
   { id: 'grill-me', plugin: grillMeHost },
   { id: 'office-annotate', plugin: officeAnnotateHost },
   { id: 'active-top', plugin: activeTopHost },

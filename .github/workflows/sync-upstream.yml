@@ -2,14 +2,14 @@ name: Sync Upstream Modules
 
 on:
   schedule:
-    # Check all 20 upstream dsh-* repos every hour (UTC)
+    # Check all 21 upstream dsh-* repos every hour (UTC)
     - cron: '17 * * * *'
   repository_dispatch:
     types: [upstream-plugin-updated]
   workflow_dispatch:
     inputs:
       modules:
-        description: 'Optional comma/space-separated module IDs (leave empty for all 20)'
+        description: 'Optional comma/space-separated module IDs (leave empty for all 21)'
         required: false
         default: ''
         type: string

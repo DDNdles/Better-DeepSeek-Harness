@@ -67,6 +67,10 @@
         "name": "Output Style",
         "desc": "Six Claude-Code-style output styles and cards"
       },
+      "style-memory": {
+        "name": "Style Memory",
+        "desc": "Two-phase local speaking style & phrasing trigger memory (single General Settings toggle)"
+      },
       "grill-me": {
         "name": "Grill Me",
         "desc": "Interactive /grill-me design-interview skill and command"

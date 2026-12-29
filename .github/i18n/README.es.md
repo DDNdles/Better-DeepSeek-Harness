@@ -30,10 +30,10 @@
 </p>
 </div>
 
-**Suite todo-en-uno de plugins para DeepSeek Harness (DSH).** Reúne 20 plugins `dsh-*` independientes en un monorepo `pnpm` (conservando todo el historial vía `git subtree`) para compilar un único paquete `.tgz` sin dependencias externas en tiempo de ejecución, con interruptores en caliente por módulo, aislamiento de fallos mediante sub-fibers Cordis, detección automática de conflictos con plugins heredados y panel nativo de control (`@deepseek-ai/dsh-client-ui-primitives`).
+**Suite todo-en-uno de plugins para DeepSeek Harness (DSH).** Reúne 21 plugins `dsh-*` independientes en un monorepo `pnpm` (conservando todo el historial vía `git subtree`) para compilar un único paquete `.tgz` sin dependencias externas en tiempo de ejecución, con interruptores en caliente por módulo, aislamiento de fallos mediante sub-fibers Cordis, detección automática de conflictos con plugins heredados y panel nativo de control (`@deepseek-ai/dsh-client-ui-primitives`).
 
 <p align="center">
-  <img alt="Vista previa de Better DeepSeek Harness y sus 20 módulos" src="../../docs/preview.svg" width="100%" />
+  <img alt="Vista previa de Better DeepSeek Harness y sus 21 módulos" src="../../docs/preview.svg" width="100%" />
 </p>
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />

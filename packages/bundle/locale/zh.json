@@ -67,6 +67,10 @@
         "name": "输出风格",
         "desc": "六种 Claude Code 风格输出模式与卡片"
       },
+      "style-memory": {
+        "name": "表达风格记忆",
+        "desc": "本地两阶段自动学习你的说话方式与口头禅触发规则（通用设置单开关）"
+      },
       "grill-me": {
         "name": "Grill Me 访谈",
         "desc": "交互式 /grill-me 需求设计访谈技能与命令"

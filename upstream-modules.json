@@ -74,6 +74,14 @@
       "syncedAt": "2026-12-27T16:48:09.171Z"
     },
     {
+      "id": "style-memory",
+      "repo": "DDNdles/dsh-style-memory",
+      "branch": "main",
+      "prefix": "packages/modules/style-memory",
+      "commit": "d1805550996899f7dc4f8bb572281c5b0e9cffca",
+      "syncedAt": "2026-12-29T12:16:50.000Z"
+    },
+    {
       "id": "grill-me",
       "repo": "DDNdles/dsh-grill-me",
       "branch": "main",

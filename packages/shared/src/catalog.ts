@@ -18,6 +18,7 @@ export type ModuleId =
   | 'turn-rail'
   | 'followups'
   | 'output-style'
+  | 'style-memory'
   | 'grill-me'
   | 'office-annotate'
   | 'active-top'
@@ -160,6 +161,18 @@ export const MODULE_CATALOG: readonly ModuleDescriptor[] = [
     defaultEnabled: true,
     rpcNamespace: 'dshOutputStyle',
     dataDirName: 'dsh-output-style',
+  },
+  {
+    id: 'style-memory',
+    legacyPackageName: 'dsh-style-memory',
+    category: 'chat-sidebar',
+    stage: 'active',
+    kind: 'ts-esbuild',
+    hasHost: true,
+    hasClient: true,
+    defaultEnabled: true,
+    rpcNamespace: 'dshStyleMemory',
+    dataDirName: 'dsh-style-memory',
   },
   {
     id: 'grill-me',
