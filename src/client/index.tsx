@@ -413,7 +413,30 @@ function openRunTab(ctx: any, sessionId: string, runId: string, runName?: string
   ctx.sidebarRight?.openTab?.(TAB_KIND, { params: { sessionId, runId, ...(label ? { runName: label } : {}) } });
 }
 
-export function hasSidebarChatBridge(): boolean {
+const NATIVE_SUBAGENT_CHAT_KIND = 'subagentchat';
+const NATIVE_SUBAGENT_CHAT_ADDRESS = 'dsh-resource://subagentchat/session/';
+
+export function buildNativeSubagentChatAddress(
+  childSessionId: string,
+  parentSessionId?: string,
+  mode: 'one-shot' | 'continuable' | 'unknown' = 'unknown',
+): string {
+  const base = `${NATIVE_SUBAGENT_CHAT_ADDRESS}${encodeURIComponent(childSessionId)}`;
+  if (!parentSessionId) return base;
+  const query = new URLSearchParams({ parent: parentSessionId, mode });
+  return `${base}?${query}`;
+}
+
+export function hasNativeSubagentSidebarChat(ctx?: any): boolean {
+  return (
+    typeof ctx?.sidebarRight?.openResource === 'function' &&
+    typeof ctx?.sidebarRightTabs?.get === 'function' &&
+    ctx.sidebarRightTabs.get(NATIVE_SUBAGENT_CHAT_KIND) !== undefined
+  );
+}
+
+export function hasSidebarChatBridge(ctx?: any): boolean {
+  if (hasNativeSubagentSidebarChat(ctx)) return true;
   const bridges = globalThis as {
     __DSH_SIDEBAR_CHAT__?: { openSession?: unknown };
     __DSH_READONLY_CHAT__?: { openSession?: unknown };
@@ -425,12 +448,19 @@ export function hasSidebarChatBridge(): boolean {
 }
 
 export function openActorConversationTab(
-  _ctx: any,
+  ctx: any,
   parentSessionId: string | undefined,
   childSessionId: string,
   label?: string,
 ): boolean {
   if (!childSessionId) return false;
+  if (hasNativeSubagentSidebarChat(ctx)) {
+    ctx.sidebarRight.openResource(
+      buildNativeSubagentChatAddress(childSessionId, parentSessionId, 'unknown'),
+      { kind: NATIVE_SUBAGENT_CHAT_KIND, preferNewPane: false },
+    );
+    return true;
+  }
   const globalBridges = globalThis as {
     __DSH_SIDEBAR_CHAT__?: {
       openSession?: (options: {
@@ -590,7 +620,7 @@ function WorkflowTurnRunCard({
         <WorkflowTimeline
           graph={graph}
           onOpenMore={() => openRunTab(ctx, sessionId, view.runId, view.title)}
-          {...(hasSidebarChatBridge()
+          {...(hasSidebarChatBridge(ctx)
             ? {
                 onOpenPill: (pill) => {
                   const childSessionId = actorSessionIdForPill(snap, pill);
@@ -610,7 +640,7 @@ function WorkflowTurnRunCard({
             <div className="dwf-chat-actors">
               {view.actors.map((actor, index) => {
                 const st = normalizeActorState(actor.state);
-                const canOpen = hasSidebarChatBridge();
+                const canOpen = hasSidebarChatBridge(ctx);
                 return (
                   <button
                     className={`dwf-pill dwf-pill-md ${canOpen ? 'dwf-pill-openable' : ''}`.trim()}
@@ -770,7 +800,7 @@ function DockRunTimeline({
         <WorkflowTimeline
           graph={graph}
           onOpenMore={() => openRunTab(ctx, sessionId, view.runId, view.title)}
-          {...(hasSidebarChatBridge()
+          {...(hasSidebarChatBridge(ctx)
             ? {
                 onOpenPill: (pill) => {
                   const childSessionId = actorSessionIdForPill(snap, pill);
@@ -794,7 +824,7 @@ function DockRunTimeline({
         <div className="dwf-input-dock-actors">
           {view.actors.map((actor, index) => {
             const st = normalizeActorState(actor.state);
-            const canOpen = hasSidebarChatBridge();
+            const canOpen = hasSidebarChatBridge(ctx);
             return (
               <button
                 className={`dwf-pill dwf-pill-row ${canOpen ? 'dwf-pill-openable' : ''}`.trim()}
@@ -1027,7 +1057,7 @@ function WorkflowRunTab(props: any) {
     [props.ctx, runOwnerSessionId],
   );
   const openRun = (id: string) => { rememberRun(sessionId, id); setPicked(id); };
-  const canOpenActorTab = hasSidebarChatBridge();
+  const canOpenActorTab = hasSidebarChatBridge(props.ctx);
   const openActorTab = useCallback((childSessionId: string, label?: string) => {
     openActorConversationTab(props.ctx, runOwnerSessionId, childSessionId, label);
   }, [props.ctx, runOwnerSessionId]);

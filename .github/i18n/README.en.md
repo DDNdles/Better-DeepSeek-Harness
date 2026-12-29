@@ -63,9 +63,8 @@
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | Works on CLI, Web, and Desktop clients |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | Works on CLI, Web, and Desktop clients; DSH 0.4+ opens subagent tabs natively |
 | Node.js | `>= 24.0.0` | Uses built-in `node:sqlite` and native ESM |
-| [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) (recommended) | `>= 0.1.0` | Opens any clicked workflow subagent in a native read-only right-sidebar chat tab |
 
 ### Install the plugin
 
@@ -126,10 +125,8 @@ After restarting:
 
 ## Ecosystem Integration
 
-`dsh-workflow` integrates loosely with [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) with **zero hard boot dependency**:
-
-- **When `dsh-sidebar-chat` is installed**: Clicking any subagent calls `globalThis.__DSH_SIDEBAR_CHAT__.openSession({ sessionId, parentSessionId, title, mode: 'unknown' })`, opening its full native conversation history in a read-only right-sidebar tab without a composer.
-- **When `dsh-sidebar-chat` is not installed**: Subagent items stay display-only (non-clickable) while all core workflow features continue working normally.
+- **Native DSH 0.4+ right-sidebar chat**: Clicking any subagent in the inline phase card, composer dock, or run detail tab opens its full conversation directly via DSH's built-in `dsh-resource://subagentchat/session/...` tab with zero companion plugin required.
+- **DSH 0.3 fallback**: On older DSH 0.3 hosts without native `subagentchat`, `dsh-workflow` still falls back to a legacy `dsh-sidebar-chat` bridge if installed; otherwise subagent pills remain display-only while all core workflow features keep working.
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
 
