@@ -63,9 +63,8 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | 同时兼容 CLI、Web 与 Desktop 客户端；DSH 0.4+ 原生支持右侧栏子智能体对话 |
 | Node.js | `>= 24.0.0` | 使用内置 `node:sqlite` 与 ESM 运行时 |
-| [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat)（推荐可选） | `>= 0.1.1` | 安装后点击任意子智能体即可在右侧栏以原生对话页并排查看完整执行记录 |
 
 ### 安装插件
 
@@ -126,10 +125,8 @@ node scripts/verify-profile.mjs --profile desktop
 
 ## 生态联动
 
-`dsh-workflow` 与 [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) 采用**零硬依赖松耦合联动**：
-
-- **已安装 `dsh-sidebar-chat` 时**：在聊天阶段卡片、停靠栏或右侧运行详情中点击任意子智能体，会通过 `globalThis.__DSH_SIDEBAR_CHAT__.openSession({ sessionId, parentSessionId, title, mode: 'unknown' })` 在右侧栏打开**原生侧边栏对话页**（与主对话一致渲染思考过程、工具调用与 Markdown，不含输入框）。
-- **未安装 `dsh-sidebar-chat` 时**：子智能体条目保持只展示不可点击状态，不影响 `dsh-workflow` 任何核心编排与产物功能。
+- **DSH 0.4+ 原生右侧栏对话**：在聊天阶段卡片、停靠栏或右侧运行详情中点击任意子智能体，会直接通过官方 `dsh-resource://subagentchat/session/...` 在右侧栏打开原生子智能体对话页，无需安装额外插件。
+- **DSH 0.3 兼容**：若运行在无原生 `subagentchat` 的旧版 DSH 0.3，仍会自动兼容旧版 `dsh-sidebar-chat` 桥接；未提供右侧栏对话能力时，子智能体条目保持只展示状态，不影响任何核心编排与产物功能。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />
 
