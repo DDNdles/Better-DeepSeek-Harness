@@ -58,7 +58,7 @@ describe('client/ui & native right-sidebar integration', () => {
     );
   });
 
-  it('creates a workspace-attached session, opens it via dsh-sidebar-chat interactive mode, inserts native quote chip, and auto-archives non-blank sessions on tab close', async () => {
+  it('creates a workspace-attached session, opens it via native sidequestion right-sidebar tab, inserts native quote chip, and auto-archives non-blank sessions on tab close', async () => {
     let createdCount = 0;
     const createCalls: unknown[] = [];
     const sidebarOpens: unknown[] = [];
