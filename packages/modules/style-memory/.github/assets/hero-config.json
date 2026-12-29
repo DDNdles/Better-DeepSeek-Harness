@@ -1,0 +1,48 @@
+{
+  "title": "dsh-style-memory",
+  "kicker": "DEEPSEEK HARNESS · STYLE MEMORY PLUGIN",
+  "theme": "blue",
+  "emblem": "transit",
+  "locales": ["zh", "en"],
+  "zh": {
+    "sub1": "仿 Codex 两阶段离线蒸馏架构的说话方式与文风记忆插件",
+    "sub2": "保留原话触发规则 · Write Like Me 范文提炼 · 渐进披露注入",
+    "kpis": [
+      ["2-Phase", "离线蒸馏管线"],
+      ["< 8 KB", "紧凑摘要注入"],
+      ["2 Tools", "按需检索与笔记"],
+      ["0", "运行时外部依赖"]
+    ],
+    "rail_head": "ARCHITECTURE · 两阶段记忆管线",
+    "stops": [
+      ["01", "单会话原话提取", "Phase 1 · Rollouts"],
+      ["02", "全局热度归并", "Phase 2 · <8KB MD"],
+      ["03", "渐进披露注入", "Prompt + 2 Tools"]
+    ],
+    "foot": "DSH 0.3 / 0.4 · Native UI · Apache-2.0"
+  },
+  "en": {
+    "sub1": "Codex-inspired two-phase speaking & writing style memory for DSH",
+    "sub2": "Verbatim phrasing triggers · Write Like Me samples · Progressive disclosure",
+    "kpis": [
+      ["2-Phase", "Offline Pipeline"],
+      ["< 8 KB", "Summary Injection"],
+      ["2 Tools", "Lookup & Notes"],
+      ["0", "Runtime Deps"]
+    ],
+    "rail_head": "ARCHITECTURE · MEMORY PIPELINE",
+    "stops": [
+      ["01", "Quote Extraction", "Phase 1 · Rollouts"],
+      ["02", "Usage Consolidation", "Phase 2 · <8KB MD"],
+      ["03", "Progressive Read", "Prompt + 2 Tools"]
+    ],
+    "foot": "DSH 0.3 / 0.4 · Native UI · Apache-2.0"
+  },
+  "routes": [
+    "ARCHITECTURE",
+    "INSTALLATION",
+    "CAPABILITIES",
+    "PRIVACY & TOOLS",
+    "REPOSITORY"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Memória de Estilo",
+    "description": "Memória local em duas fases inspirada no Codex integrada como uma única chave em Configurações gerais",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "title": "Memória de estilo",
+    "description": "Aprende localmente seu jeito de falar, expressões-chave e preferências, injetando um resumo compacto nas novas sessões.",
+    "error": "Não foi possível salvar a configuração de memória de estilo."
+  }
+}

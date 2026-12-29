@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Memoria de estilo",
+    "description": "Memoria local de dos fases inspirada en Codex integrada como un único interruptor en Configuración general",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "title": "Memoria de estilo",
+    "description": "Aprende localmente tus expresiones, atajos y preferencias, e inyecta un resumen compacto en nuevas sesiones.",
+    "error": "No se pudo guardar la configuración de memoria de estilo."
+  }
+}
