@@ -22,8 +22,8 @@
       "repo": "DDNdles/dsh-workflow",
       "branch": "main",
       "prefix": "packages/modules/workflow",
-      "commit": "0d5f7f5e1272b6da77e29edba33343b4754a158e",
-      "syncedAt": "2026-12-27T16:47:01.671Z"
+      "commit": "5fb836f404ab57d4dc2084c04e2e2b7de2cfa52a",
+      "syncedAt": "2026-12-29T09:18:05.592Z"
     },
     {
       "id": "autocompact",
@@ -46,8 +46,8 @@
       "repo": "DDNdles/dsh-side-question",
       "branch": "main",
       "prefix": "packages/modules/side-question",
-      "commit": "89c8c9d2f27424c17931ac8de8af831ec27a0a8c",
-      "syncedAt": "2026-12-27T16:47:40.634Z"
+      "commit": "264d09b0e5bec0921c4d7990a09e7376af39e2cf",
+      "syncedAt": "2026-12-29T09:18:23.170Z"
     },
     {
       "id": "turn-rail",
