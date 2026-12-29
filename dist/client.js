@@ -31,8 +31,8 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // packages/bundle/src/client/index.tsx
 var index_exports = {};
 __export(index_exports, {
-  apply: () => apply15,
-  inject: () => inject15
+  apply: () => apply16,
+  inject: () => inject16
 });
 module.exports = __toCommonJS(index_exports);
 
@@ -150,6 +150,18 @@ var MODULE_CATALOG = [
     defaultEnabled: true,
     rpcNamespace: "dshOutputStyle",
     dataDirName: "dsh-output-style"
+  },
+  {
+    id: "style-memory",
+    legacyPackageName: "dsh-style-memory",
+    category: "chat-sidebar",
+    stage: "active",
+    kind: "ts-esbuild",
+    hasHost: true,
+    hasClient: true,
+    defaultEnabled: true,
+    rpcNamespace: "dshStyleMemory",
+    dataDirName: "dsh-style-memory"
   },
   {
     id: "grill-me",
@@ -421,6 +433,10 @@ var de_default = {
         name: "Ausgabestil",
         desc: "Sechs Ausgabestile und Karten nach dem Vorbild von Claude Code"
       },
+      "style-memory": {
+        name: "Stil-Ged\xE4chtnis",
+        desc: "Zweistufiges lokales Sprachstil- und Formulierungs-Ged\xE4chtnis in den allgemeinen Einstellungen"
+      },
       "grill-me": {
         name: "Grill Me",
         desc: "Anforderungen im interaktiven Interview mit /grill-me kl\xE4ren"
@@ -581,6 +597,10 @@ var en_default = {
       "output-style": {
         name: "Output Style",
         desc: "Six Claude-Code-style output styles and cards"
+      },
+      "style-memory": {
+        name: "Style Memory",
+        desc: "Two-phase local speaking style & phrasing trigger memory (single General Settings toggle)"
       },
       "grill-me": {
         name: "Grill Me",
@@ -746,6 +766,10 @@ var es_default = {
         name: "Estilo de respuesta",
         desc: "Seis estilos de salida y tarjetas inspirados en Claude Code"
       },
+      "style-memory": {
+        name: "Memoria de estilo",
+        desc: "Memoria local en dos fases de expresiones y tono integrada en Configuraci\xF3n general"
+      },
       "grill-me": {
         name: "Grill Me",
         desc: "Aclara los requisitos mediante una entrevista con /grill-me"
@@ -906,6 +930,10 @@ var fr_default = {
       "output-style": {
         name: "Style de r\xE9ponse",
         desc: "Six styles et fiches de r\xE9ponse inspir\xE9s de Claude Code"
+      },
+      "style-memory": {
+        name: "M\xE9moire de style",
+        desc: "M\xE9moire locale en deux phases des formulations int\xE9gr\xE9e dans Param\xE8tres g\xE9n\xE9raux"
       },
       "grill-me": {
         name: "Grill Me",
@@ -1068,6 +1096,10 @@ var ja_default = {
         name: "\u51FA\u529B\u30B9\u30BF\u30A4\u30EB",
         desc: "Claude Code \u98A8\u306E 6 \u7A2E\u985E\u306E\u51FA\u529B\u30B9\u30BF\u30A4\u30EB\u3068\u30AB\u30FC\u30C9"
       },
+      "style-memory": {
+        name: "\u30B9\u30BF\u30A4\u30EB\u8A18\u61B6",
+        desc: "\u8A71\u3057\u65B9\u30FB\u53E3\u7656\u30C8\u30EA\u30AC\u30FC\u3092\u30ED\u30FC\u30AB\u30EB\u30672\u6BB5\u968E\u81EA\u52D5\u5B66\u7FD2\uFF08\u4E00\u822C\u8A2D\u5B9A\u306E\u5358\u4E00\u30B9\u30A4\u30C3\u30C1\uFF09"
+      },
       "grill-me": {
         name: "Grill Me",
         desc: "/grill-me \u306E\u5BFE\u8A71\u5F62\u5F0F\u306E\u30D2\u30A2\u30EA\u30F3\u30B0\u3067\u8981\u4EF6\u3092\u660E\u78BA\u5316"
@@ -1228,6 +1260,10 @@ var pt_default = {
       "output-style": {
         name: "Estilo de resposta",
         desc: "Seis estilos de sa\xEDda e cart\xF5es inspirados no Claude Code"
+      },
+      "style-memory": {
+        name: "Mem\xF3ria de Estilo",
+        desc: "Mem\xF3ria local em duas fases do seu jeito de falar integrada em Configura\xE7\xF5es gerais"
       },
       "grill-me": {
         name: "Grill Me",
@@ -1390,6 +1426,10 @@ var ru_default = {
         name: "\u0421\u0442\u0438\u043B\u044C \u043E\u0442\u0432\u0435\u0442\u0430",
         desc: "\u0428\u0435\u0441\u0442\u044C \u0441\u0442\u0438\u043B\u0435\u0439 \u0432\u044B\u0432\u043E\u0434\u0430 \u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 \u0434\u0443\u0445\u0435 Claude Code"
       },
+      "style-memory": {
+        name: "\u041F\u0430\u043C\u044F\u0442\u044C \u0441\u0442\u0438\u043B\u044F",
+        desc: "\u0414\u0432\u0443\u0445\u0444\u0430\u0437\u043D\u0430\u044F \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u0430\u044F \u043F\u0430\u043C\u044F\u0442\u044C \u0444\u043E\u0440\u043C\u0443\u043B\u0438\u0440\u043E\u0432\u043E\u043A \u0438 \u0441\u0442\u0438\u043B\u044F \u0432 \u041E\u0431\u0449\u0438\u0445 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445"
+      },
       "grill-me": {
         name: "Grill Me",
         desc: "\u0418\u043D\u0442\u0435\u0440\u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0435 \u0438\u043D\u0442\u0435\u0440\u0432\u044C\u044E \u0434\u043B\u044F \u0443\u0442\u043E\u0447\u043D\u0435\u043D\u0438\u044F \u0442\u0440\u0435\u0431\u043E\u0432\u0430\u043D\u0438\u0439 \u043F\u043E \u043A\u043E\u043C\u0430\u043D\u0434\u0435 /grill-me"
@@ -1551,6 +1591,10 @@ var zh_default = {
         name: "\u8F93\u51FA\u98CE\u683C",
         desc: "\u516D\u79CD Claude Code \u98CE\u683C\u8F93\u51FA\u6A21\u5F0F\u4E0E\u5361\u7247"
       },
+      "style-memory": {
+        name: "\u8868\u8FBE\u98CE\u683C\u8BB0\u5FC6",
+        desc: "\u672C\u5730\u4E24\u9636\u6BB5\u81EA\u52A8\u5B66\u4E60\u4F60\u7684\u8BF4\u8BDD\u65B9\u5F0F\u4E0E\u53E3\u5934\u7985\u89E6\u53D1\u89C4\u5219\uFF08\u901A\u7528\u8BBE\u7F6E\u5355\u5F00\u5173\uFF09"
+      },
       "grill-me": {
         name: "Grill Me \u8BBF\u8C08",
         desc: "\u4EA4\u4E92\u5F0F /grill-me \u9700\u6C42\u8BBE\u8BA1\u8BBF\u8C08\u6280\u80FD\u4E0E\u547D\u4EE4"
@@ -1675,11 +1719,11 @@ var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primit
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.6.1",
+  version: "0.6.2",
   publishConfig: {
     access: "public"
   },
-  description: "All-in-one DeepSeek Harness plugin suite combining 20 dsh-* plugins with per-module toggles, fault isolation, and native UI",
+  description: "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
   keywords: [
     "deepseek-harness",
     "dsh-plugin",
@@ -1728,6 +1772,9 @@ var package_default = {
     "./output-style": "./dist/host/modules/output-style.js",
     "./output-style/icon": "./dist/meta/output-style/icon.svg",
     "./output-style/locale/*.json": "./dist/meta/output-style/locale/*.json",
+    "./style-memory": "./dist/host/modules/style-memory.js",
+    "./style-memory/icon": "./dist/meta/style-memory/icon.svg",
+    "./style-memory/locale/*.json": "./dist/meta/style-memory/locale/*.json",
     "./grill-me": "./dist/host/modules/grill-me.js",
     "./grill-me/icon": "./dist/meta/grill-me/icon.svg",
     "./grill-me/locale/*.json": "./dist/meta/grill-me/locale/*.json",
@@ -2062,11 +2109,11 @@ function readOfficialFeedbackDraft(scope) {
 
 // packages/bundle/src/client/rpc.ts
 async function callControlRpc(ctx, endpoint, payload = {}, signal) {
-  const rpc12 = ctx?.connection?.rpc;
-  if (typeof rpc12?.call !== "function") {
+  const rpc13 = ctx?.connection?.rpc;
+  if (typeof rpc13?.call !== "function") {
     throw new Error("DSH connection RPC service is unavailable");
   }
-  return await rpc12.call("/api", "bdshControl/call", { args: { endpoint, payload } }, signal);
+  return await rpc13.call("/api", "bdshControl/call", { args: { endpoint, payload } }, signal);
 }
 function fetchControlStatus(ctx, signal) {
   return callControlRpc(ctx, "status", {}, signal);
@@ -2337,7 +2384,7 @@ var __shimRequire = (id2) => {
 var __registered = {
   id: "@ddnoodles/dsh-active-top",
   factory() {
-    const PLUGIN_ID5 = "dsh-active-top";
+    const PLUGIN_ID6 = "dsh-active-top";
     const STORAGE_KEY = "dsh-active-top.settings.v2";
     const ORDER_STYLE_ID = "dsh-active-top/order-styles";
     const FLAT_SESSION_ORDER_KEY = "__flat_session_order__";
@@ -2346,7 +2393,7 @@ var __registered = {
     const DRAG_COOLDOWN_MS = 800;
     const PRIORITY_MODES = ["runningOnly", "runningFirst", "currentFirst"];
     const VALID_PENDING_KINDS = /* @__PURE__ */ new Set(["approval", "plan-review", "question"]);
-    const DEFAULT_SETTINGS4 = Object.freeze({
+    const DEFAULT_SETTINGS5 = Object.freeze({
       enabled: true,
       sortWorkspaces: true,
       sortSessions: true,
@@ -2357,24 +2404,24 @@ var __registered = {
     });
     function sanitizeSettings(raw) {
       const src = raw && typeof raw === "object" ? raw : {};
-      const priorityMode = PRIORITY_MODES.includes(src.priorityMode) ? src.priorityMode : DEFAULT_SETTINGS4.priorityMode;
+      const priorityMode = PRIORITY_MODES.includes(src.priorityMode) ? src.priorityMode : DEFAULT_SETTINGS5.priorityMode;
       return {
-        enabled: typeof src.enabled === "boolean" ? src.enabled : DEFAULT_SETTINGS4.enabled,
-        sortWorkspaces: typeof src.sortWorkspaces === "boolean" ? src.sortWorkspaces : DEFAULT_SETTINGS4.sortWorkspaces,
-        sortSessions: typeof src.sortSessions === "boolean" ? src.sortSessions : DEFAULT_SETTINGS4.sortSessions,
+        enabled: typeof src.enabled === "boolean" ? src.enabled : DEFAULT_SETTINGS5.enabled,
+        sortWorkspaces: typeof src.sortWorkspaces === "boolean" ? src.sortWorkspaces : DEFAULT_SETTINGS5.sortWorkspaces,
+        sortSessions: typeof src.sortSessions === "boolean" ? src.sortSessions : DEFAULT_SETTINGS5.sortSessions,
         priorityMode,
-        autoExpandActive: typeof src.autoExpandActive === "boolean" ? src.autoExpandActive : DEFAULT_SETTINGS4.autoExpandActive,
-        promoteCompleted: typeof src.promoteCompleted === "boolean" ? src.promoteCompleted : DEFAULT_SETTINGS4.promoteCompleted,
-        respectPinned: typeof src.respectPinned === "boolean" ? src.respectPinned : DEFAULT_SETTINGS4.respectPinned
+        autoExpandActive: typeof src.autoExpandActive === "boolean" ? src.autoExpandActive : DEFAULT_SETTINGS5.autoExpandActive,
+        promoteCompleted: typeof src.promoteCompleted === "boolean" ? src.promoteCompleted : DEFAULT_SETTINGS5.promoteCompleted,
+        respectPinned: typeof src.respectPinned === "boolean" ? src.respectPinned : DEFAULT_SETTINGS5.respectPinned
       };
     }
     function readSettings(storage) {
       try {
         const raw = storage?.getItem?.(STORAGE_KEY);
-        if (!raw) return { ...DEFAULT_SETTINGS4 };
+        if (!raw) return { ...DEFAULT_SETTINGS5 };
         return sanitizeSettings(JSON.parse(raw));
       } catch {
-        return { ...DEFAULT_SETTINGS4 };
+        return { ...DEFAULT_SETTINGS5 };
       }
     }
     function writeSettings(storage, settings) {
@@ -2453,7 +2500,7 @@ var __registered = {
       const isLive = running || runningSubagentCount > 0 || pendingInteraction !== void 0;
       const isCurrent = summary.id === opts?.mainSessionId;
       const isCompletedUnread = status?.completionUnread === true;
-      const settings = opts?.settings ?? DEFAULT_SETTINGS4;
+      const settings = opts?.settings ?? DEFAULT_SETTINGS5;
       let tier = 0;
       let subTier = 1;
       if (settings.priorityMode === "currentFirst") {
@@ -2665,7 +2712,7 @@ var __registered = {
       return false;
     }
     function buildSidebarOrderCss(params) {
-      const settings = params?.settings ?? DEFAULT_SETTINGS4;
+      const settings = params?.settings ?? DEFAULT_SETTINGS5;
       if (!settings.enabled || !settings.sortSessions || params?.isDragging) return "";
       const activeList = Array.isArray(params?.activeList) ? params.activeList : [];
       if (activeList.length === 0) return "";
@@ -2724,7 +2771,7 @@ var __registered = {
       return rules.join("\n");
     }
     function computeManualOrderUpdates(params) {
-      const settings = params?.settings ?? DEFAULT_SETTINGS4;
+      const settings = params?.settings ?? DEFAULT_SETTINGS5;
       if (!settings.enabled || !settings.sortSessions) return null;
       const viewState = params?.viewState;
       if (!viewState || viewState.orderBy !== "manual") return null;
@@ -3082,7 +3129,7 @@ var __registered = {
         scheduleReconcile(true);
         return settings;
       };
-      const resetSettings = () => updateSettings(DEFAULT_SETTINGS4);
+      const resetSettings = () => updateSettings(DEFAULT_SETTINGS5);
       const getState = () => ({
         settings: { ...settings },
         activeCount,
@@ -3116,8 +3163,8 @@ var __registered = {
         dispose
       };
     }
-    const inject16 = ["sessions", "workspaces", "slots"];
-    function apply16(ctx) {
+    const inject17 = ["sessions", "workspaces", "slots"];
+    function apply17(ctx) {
       const controller = createController(ctx);
       ctx.effect(() => {
         if (typeof document !== "undefined") {
@@ -3205,7 +3252,7 @@ var __registered = {
         if (getOptionalService(ctx, "remoteAccess")) attachRemoteAccess(ctx);
       }
       const bridge = {
-        id: PLUGIN_ID5,
+        id: PLUGIN_ID6,
         getSettings: controller.getSettings,
         updateSettings: controller.updateSettings,
         resetSettings: controller.resetSettings,
@@ -3224,11 +3271,11 @@ var __registered = {
       }, "dsh-active-top: bridge");
     }
     return {
-      inject: inject16,
-      apply: apply16,
-      PLUGIN_ID: PLUGIN_ID5,
+      inject: inject17,
+      apply: apply17,
+      PLUGIN_ID: PLUGIN_ID6,
       STORAGE_KEY,
-      DEFAULT_SETTINGS: DEFAULT_SETTINGS4,
+      DEFAULT_SETTINGS: DEFAULT_SETTINGS5,
       PRIORITY_MODES,
       sanitizeSettings,
       normalizeFolderPath,
@@ -3264,9 +3311,9 @@ var __shimRequire2 = (id2) => {
 var __registered2 = {
   id: "@ddnoodles/dsh-grill-me",
   factory(require2) {
-    const React39 = require2("react");
-    const h = React39.createElement;
-    const NS14 = "dsh-grill-me";
+    const React40 = require2("react");
+    const h = React40.createElement;
+    const NS15 = "dsh-grill-me";
     const COMMAND_NAME3 = "grill-me";
     const CORDIS_ORIGINAL = Symbol.for("cordis.original");
     const LOCALES = {
@@ -3492,10 +3539,10 @@ var __registered2 = {
         )
       );
     }
-    const inject16 = ["locale"];
-    function apply16(ctx) {
-      ctx.effect(() => ctx.locale.register(NS14, LOCALES), "dsh-grill-me: locale");
-      const t = ctx.locale.bind(NS14);
+    const inject17 = ["locale"];
+    function apply17(ctx) {
+      ctx.effect(() => ctx.locale.register(NS15, LOCALES), "dsh-grill-me: locale");
+      const t = ctx.locale.bind(NS15);
       const installCommandFace = (scope) => {
         const commandUi = scope?.commandUi ?? scope?.get?.("commandUi");
         if (!commandUi) return;
@@ -3515,7 +3562,7 @@ var __registered2 = {
             {
               name: "conversation.chat.commandview",
               key: COMMAND_NAME3,
-              locale: NS14
+              locale: NS15
             },
             GrillMeCommandCard
           )
@@ -3530,8 +3577,8 @@ var __registered2 = {
       }
     }
     return {
-      inject: inject16,
-      apply: apply16,
+      inject: inject17,
+      apply: apply17,
       LOCALES,
       GrillMeCommandIcon,
       GrillMeCommandCard,
@@ -3557,19 +3604,19 @@ var __shimRequire3 = (id2) => {
 var __registered3 = {
   id: "@ddnoodles/dsh-office-annotate",
   factory(require2) {
-    const React39 = require2("react");
+    const React40 = require2("react");
     const ReactDOM5 = require2("react-dom");
-    const h = React39.createElement;
+    const h = React40.createElement;
     const {
-      useState: useState32,
-      useEffect: useEffect27,
-      useRef: useRef17,
-      useCallback: useCallback14,
+      useState: useState33,
+      useEffect: useEffect28,
+      useRef: useRef18,
+      useCallback: useCallback15,
       useMemo: useMemo29,
       Fragment: Fragment27
-    } = React39;
-    const PLUGIN_ID5 = "dsh-office-annotate";
-    const NS14 = "dsh-office-annotate";
+    } = React40;
+    const PLUGIN_ID6 = "dsh-office-annotate";
+    const NS15 = "dsh-office-annotate";
     const STYLE_ID = "dsh-office-annotate/styles";
     const STORAGE_KEY = "dsh-office-annotate.settings.v1";
     const MIN_SELECTION_PX = 12;
@@ -3588,7 +3635,7 @@ var __registered3 = {
       "csv",
       "tsv"
     ]);
-    const DEFAULT_SETTINGS4 = Object.freeze({
+    const DEFAULT_SETTINGS5 = Object.freeze({
       enabled: true,
       attachScreenshots: true,
       includeExtractedText: true,
@@ -3920,20 +3967,20 @@ var __registered3 = {
     function sanitizeSettings(raw) {
       const src = raw && typeof raw === "object" ? raw : {};
       return {
-        enabled: typeof src.enabled === "boolean" ? src.enabled : DEFAULT_SETTINGS4.enabled,
-        attachScreenshots: typeof src.attachScreenshots === "boolean" ? src.attachScreenshots : DEFAULT_SETTINGS4.attachScreenshots,
-        includeExtractedText: typeof src.includeExtractedText === "boolean" ? src.includeExtractedText : DEFAULT_SETTINGS4.includeExtractedText,
-        includeAllPreviews: typeof src.includeAllPreviews === "boolean" ? src.includeAllPreviews : DEFAULT_SETTINGS4.includeAllPreviews,
-        showFloatingPill: typeof src.showFloatingPill === "boolean" ? src.showFloatingPill : DEFAULT_SETTINGS4.showFloatingPill
+        enabled: typeof src.enabled === "boolean" ? src.enabled : DEFAULT_SETTINGS5.enabled,
+        attachScreenshots: typeof src.attachScreenshots === "boolean" ? src.attachScreenshots : DEFAULT_SETTINGS5.attachScreenshots,
+        includeExtractedText: typeof src.includeExtractedText === "boolean" ? src.includeExtractedText : DEFAULT_SETTINGS5.includeExtractedText,
+        includeAllPreviews: typeof src.includeAllPreviews === "boolean" ? src.includeAllPreviews : DEFAULT_SETTINGS5.includeAllPreviews,
+        showFloatingPill: typeof src.showFloatingPill === "boolean" ? src.showFloatingPill : DEFAULT_SETTINGS5.showFloatingPill
       };
     }
     function readSettings(storage) {
       try {
         const raw = storage?.getItem?.(STORAGE_KEY);
-        if (!raw) return { ...DEFAULT_SETTINGS4 };
+        if (!raw) return { ...DEFAULT_SETTINGS5 };
         return sanitizeSettings(JSON.parse(raw));
       } catch {
-        return { ...DEFAULT_SETTINGS4 };
+        return { ...DEFAULT_SETTINGS5 };
       }
     }
     function writeSettings(storage, settings) {
@@ -5444,14 +5491,14 @@ ${composePrompt}` : composePrompt;
       onDelete,
       onClose
     }) {
-      const [draft, setDraft] = useState32(annotation.comment || "");
-      const inputRef = useRef17(null);
+      const [draft, setDraft] = useState33(annotation.comment || "");
+      const inputRef = useRef18(null);
       const placement = useMemo29(() => computePopoverPlacement(annotation.rect), [annotation.rect]);
-      const tr = useCallback14((k, v) => translate(lang, k, v), [lang]);
-      useEffect27(() => {
+      const tr = useCallback15((k, v) => translate(lang, k, v), [lang]);
+      useEffect28(() => {
         setDraft(annotation.comment || "");
       }, [annotation.id, annotation.comment]);
-      useEffect27(() => {
+      useEffect28(() => {
         const node = inputRef.current;
         if (!node) return;
         const raf = requestAnimationFrame(() => {
@@ -5576,9 +5623,9 @@ ${composePrompt}` : composePrompt;
       onDeleteAnnotation,
       onClosePopover
     }) {
-      const layerRef = useRef17(null);
-      const dragRef = useRef17(null);
-      const [dragRect, setDragRect] = useState32(null);
+      const layerRef = useRef18(null);
+      const dragRef = useRef18(null);
+      const [dragRect, setDragRect] = useState33(null);
       const handlePointerDown = (e) => {
         if (!selecting || e.button !== 0) return;
         if (e.target.closest('[data-dsh-oa="popover"], [data-dsh-oa="pin"], [data-dsh-oa="chip"]')) {
@@ -5756,12 +5803,12 @@ ${composePrompt}` : composePrompt;
       onSendDirect,
       onToggleScreenshots
     }) {
-      const dockRef = useRef17(null);
-      const dragRef = useRef17(null);
-      const [customPos, setCustomPos] = useState32(null);
-      const tr = useCallback14((k, v) => translate(lang, k, v), [lang]);
+      const dockRef = useRef18(null);
+      const dragRef = useRef18(null);
+      const [customPos, setCustomPos] = useState33(null);
+      const tr = useCallback15((k, v) => translate(lang, k, v), [lang]);
       const shortcutText = useMemo29(() => formatShortcutBadge(), []);
-      useEffect27(() => {
+      useEffect28(() => {
         if (!selecting) setCustomPos(null);
       }, [selecting]);
       const onGripDown = (e) => {
@@ -5910,13 +5957,13 @@ ${composePrompt}` : composePrompt;
     function createDocumentAnnotateAction(runtime) {
       return function DocumentAnnotateAction(props) {
         const { absolutePath, sessionId } = props;
-        const btnRef = useRef17(null);
-        const controllerIdRef = useRef17(`oa-${Math.random().toString(36).slice(2, 10)}`);
-        const toastTimerRef = useRef17(null);
-        const annotationsRef = useRef17([]);
-        const [settings, setSettings] = useState32(() => runtime.getSettings());
-        const [lang, setLang] = useState32(() => runtime.getLang());
-        const [domState, setDomState] = useState32({
+        const btnRef = useRef18(null);
+        const controllerIdRef = useRef18(`oa-${Math.random().toString(36).slice(2, 10)}`);
+        const toastTimerRef = useRef18(null);
+        const annotationsRef = useRef18([]);
+        const [settings, setSettings] = useState33(() => runtime.getSettings());
+        const [lang, setLang] = useState33(() => runtime.getLang());
+        const [domState, setDomState] = useState33({
           previewRoot: null,
           contentEl: null,
           previewState: "loading",
@@ -5924,20 +5971,20 @@ ${composePrompt}` : composePrompt;
           surfaces: [],
           zoomShift: false
         });
-        const [selecting, setSelecting] = useState32(false);
-        const [annotations, setAnnotations] = useState32([]);
-        const [activeId, setActiveId] = useState32(null);
-        const [sending, setSending] = useState32(false);
-        const [toast, setToast] = useState32(null);
+        const [selecting, setSelecting] = useState33(false);
+        const [annotations, setAnnotations] = useState33([]);
+        const [activeId, setActiveId] = useState33(null);
+        const [sending, setSending] = useState33(false);
+        const [toast, setToast] = useState33(null);
         annotationsRef.current = annotations;
-        useEffect27(() => runtime.subscribeSettings(setSettings), []);
-        useEffect27(() => runtime.subscribeLang(setLang), []);
-        const showToast = useCallback14((text, level = "info") => {
+        useEffect28(() => runtime.subscribeSettings(setSettings), []);
+        useEffect28(() => runtime.subscribeLang(setLang), []);
+        const showToast = useCallback15((text, level = "info") => {
           clearTimeout(toastTimerRef.current);
           setToast({ text, level });
           toastTimerRef.current = setTimeout(() => setToast(null), 2600);
         }, []);
-        useEffect27(() => () => {
+        useEffect28(() => () => {
           clearTimeout(toastTimerRef.current);
           for (const ann of annotationsRef.current) {
             if (ann.crop?.previewUrl) {
@@ -5948,8 +5995,8 @@ ${composePrompt}` : composePrompt;
             }
           }
         }, []);
-        const prevPathRef = useRef17(absolutePath);
-        useEffect27(() => {
+        const prevPathRef = useRef18(absolutePath);
+        useEffect28(() => {
           if (prevPathRef.current !== absolutePath) {
             prevPathRef.current = absolutePath;
             for (const ann of annotationsRef.current) {
@@ -5965,7 +6012,7 @@ ${composePrompt}` : composePrompt;
             setSelecting(false);
           }
         }, [absolutePath]);
-        useEffect27(() => {
+        useEffect28(() => {
           const btn = btnRef.current;
           if (!btn) return void 0;
           const previewRoot = btn.closest("[data-textpreview-state]");
@@ -6019,7 +6066,7 @@ ${composePrompt}` : composePrompt;
           };
         }, [settings.includeAllPreviews, absolutePath]);
         const annotatable = settings.enabled && domState.previewState === "text" && domState.surfaces.length > 0 && isAnnotatableDocument(domState.previewId, absolutePath, settings.includeAllPreviews);
-        useEffect27(() => {
+        useEffect28(() => {
           const id2 = controllerIdRef.current;
           const entry = {
             id: id2,
@@ -6051,7 +6098,7 @@ ${composePrompt}` : composePrompt;
           };
           return runtime.registerController(entry);
         }, [absolutePath, sessionId, annotatable, domState.previewRoot, selecting]);
-        useEffect27(() => {
+        useEffect28(() => {
           if (!selecting) return void 0;
           const onKeyDown = (e) => {
             if (e.key !== "Escape") return;
@@ -6069,7 +6116,7 @@ ${composePrompt}` : composePrompt;
           window.addEventListener("keydown", onKeyDown, true);
           return () => window.removeEventListener("keydown", onKeyDown, true);
         }, [selecting, activeId]);
-        const handleCreateRegion = useCallback14((surface, rect) => {
+        const handleCreateRegion = useCallback15((surface, rect) => {
           const id2 = `ann-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
           const extractedText = extractTextInSelection(surface.element, rect);
           const excelCtx = surface.kind === "excel" ? readExcelContext(surface.element) : { sheetName: null, cellRef: null };
@@ -6107,11 +6154,11 @@ ${composePrompt}` : composePrompt;
             });
           });
         }, [absolutePath]);
-        const handleSaveComment = useCallback14((id2, comment) => {
+        const handleSaveComment = useCallback15((id2, comment) => {
           setAnnotations((prev) => prev.map((a) => a.id === id2 ? { ...a, comment } : a));
           setActiveId(null);
         }, []);
-        const handleDeleteAnnotation = useCallback14((id2) => {
+        const handleDeleteAnnotation = useCallback15((id2) => {
           setAnnotations((prev) => {
             const target = prev.find((a) => a.id === id2);
             if (target?.crop?.previewUrl) {
@@ -6124,7 +6171,7 @@ ${composePrompt}` : composePrompt;
           });
           setActiveId((cur) => cur === id2 ? null : cur);
         }, []);
-        const handleClosePopover = useCallback14((id2, draftText) => {
+        const handleClosePopover = useCallback15((id2, draftText) => {
           setAnnotations((prev) => prev.filter((a) => {
             if (a.id !== id2) return true;
             const keep = Boolean(a.comment && a.comment.trim() || draftText && draftText.trim() && a.comment);
@@ -6138,7 +6185,7 @@ ${composePrompt}` : composePrompt;
           }));
           setActiveId(null);
         }, []);
-        const clearAllAnnotations = useCallback14(() => {
+        const clearAllAnnotations = useCallback15(() => {
           for (const ann of annotationsRef.current) {
             if (ann.crop?.previewUrl) {
               try {
@@ -6150,7 +6197,7 @@ ${composePrompt}` : composePrompt;
           setAnnotations([]);
           setActiveId(null);
         }, []);
-        const handleDeliver = useCallback14(async (mode, overrideList) => {
+        const handleDeliver = useCallback15(async (mode, overrideList) => {
           const list = overrideList || annotationsRef.current;
           const valid = list.filter((a) => a.comment && a.comment.trim());
           if (valid.length === 0) {
@@ -6190,17 +6237,17 @@ ${composePrompt}` : composePrompt;
             setSending(false);
           }
         }, [sessionId, absolutePath, lang, showToast, clearAllAnnotations]);
-        const handleSaveAndSend = useCallback14((id2, comment) => {
+        const handleSaveAndSend = useCallback15((id2, comment) => {
           const updated = annotationsRef.current.map((a) => a.id === id2 ? { ...a, comment } : a);
           setAnnotations(updated);
           setActiveId(null);
           void handleDeliver("send", updated);
         }, [handleDeliver]);
-        const handleCancel = useCallback14(() => {
+        const handleCancel = useCallback15(() => {
           clearAllAnnotations();
           setSelecting(false);
         }, [clearAllAnnotations]);
-        const handleToggleScreenshots = useCallback14(() => {
+        const handleToggleScreenshots = useCallback15(() => {
           const cur = runtime.getSettings();
           runtime.updateSettings({ attachScreenshots: !cur.attachScreenshots });
         }, []);
@@ -6287,18 +6334,18 @@ ${composePrompt}` : composePrompt;
       return function AnnotationMessageNode({ node, interactive }) {
         const items = node?.data?.items || [];
         const standalone = Boolean(node?.data?.standalone);
-        const [lang, setLang] = useState32(() => runtime.getLang());
-        const [hoverOpen, setHoverOpen] = useState32(false);
-        const [pinned, setPinned] = useState32(false);
-        const [cardPos, setCardPos] = useState32(null);
-        const [thumbs, setThumbs] = useState32([]);
-        const pillRef = useRef17(null);
-        const cardRef = useRef17(null);
-        const closeTimerRef = useRef17(null);
-        useEffect27(() => runtime.subscribeLang(setLang), []);
+        const [lang, setLang] = useState33(() => runtime.getLang());
+        const [hoverOpen, setHoverOpen] = useState33(false);
+        const [pinned, setPinned] = useState33(false);
+        const [cardPos, setCardPos] = useState33(null);
+        const [thumbs, setThumbs] = useState33([]);
+        const pillRef = useRef18(null);
+        const cardRef = useRef18(null);
+        const closeTimerRef = useRef18(null);
+        useEffect28(() => runtime.subscribeLang(setLang), []);
         const isOpen = pinned || hoverOpen;
         const label = items.length === 1 ? translate(lang, "msg.annotationOne") : translate(lang, "msg.annotations", { count: items.length });
-        const syncThumbsAndPos = useCallback14(() => {
+        const syncThumbsAndPos = useCallback15(() => {
           const btn = pillRef.current;
           if (!btn || typeof window === "undefined") return;
           const b = btn.getBoundingClientRect();
@@ -6318,10 +6365,10 @@ ${composePrompt}` : composePrompt;
             setThumbs((prev) => prev.length === urls.length && prev.every((u, i) => u === urls[i]) ? prev : urls);
           }
         }, []);
-        useEffect27(() => () => {
+        useEffect28(() => () => {
           clearTimeout(closeTimerRef.current);
         }, []);
-        useEffect27(() => {
+        useEffect28(() => {
           if (!isOpen) return void 0;
           syncThumbsAndPos();
           const onResizeOrScroll = () => syncThumbsAndPos();
@@ -6444,8 +6491,8 @@ ${composePrompt}` : composePrompt;
         );
       };
     }
-    const inject16 = ["slots", "locale", "sessions", "conversation"];
-    function apply16(ctx) {
+    const inject17 = ["slots", "locale", "sessions", "conversation"];
+    function apply17(ctx) {
       const storage = typeof window !== "undefined" ? window.localStorage : void 0;
       let settings = readSettings(storage);
       const settingsListeners = /* @__PURE__ */ new Set();
@@ -6469,7 +6516,7 @@ ${composePrompt}` : composePrompt;
           return { ...settings };
         },
         resetSettings: () => {
-          settings = { ...DEFAULT_SETTINGS4 };
+          settings = { ...DEFAULT_SETTINGS5 };
           writeSettings(storage, settings);
           for (const fn of settingsListeners) fn({ ...settings });
           return { ...settings };
@@ -6492,9 +6539,9 @@ ${composePrompt}` : composePrompt;
           return list.find((c) => c.isVisible());
         }
       };
-      ctx.effect(() => ensureStyleElement(), `${PLUGIN_ID5}: styles`);
+      ctx.effect(() => ensureStyleElement(), `${PLUGIN_ID6}: styles`);
       if (typeof ctx.locale?.register === "function") {
-        ctx.effect(() => ctx.locale.register(NS14, LOCALES), `${PLUGIN_ID5}: locales`);
+        ctx.effect(() => ctx.locale.register(NS15, LOCALES), `${PLUGIN_ID6}: locales`);
       }
       ctx.on("locale/change", (snapshot2) => {
         const next = getLang(snapshot2);
@@ -6503,9 +6550,9 @@ ${composePrompt}` : composePrompt;
       const ActionComponent = createDocumentAnnotateAction(runtime);
       ctx.slots.inject("sidebar.right.tab.document.actions", () => ctx.slots.register({
         name: "sidebar.right.tab.document.actions",
-        id: PLUGIN_ID5,
+        id: PLUGIN_ID6,
         order: -10,
-        locale: NS14
+        locale: NS15
       }, ActionComponent));
       const AnnotationMessageNode = createAnnotationMessageNode(runtime);
       const installMessageRenderer = (scope) => {
@@ -6513,7 +6560,7 @@ ${composePrompt}` : composePrompt;
         if (typeof uiConv?.userText?.register === "function") {
           try {
             const disposeRule = uiConv.userText.register(OFFICE_ANNOTATE_USER_TEXT_RULE);
-            scope.effect(() => disposeRule, `${PLUGIN_ID5}: user-text rule`);
+            scope.effect(() => disposeRule, `${PLUGIN_ID6}: user-text rule`);
           } catch {
           }
         }
@@ -6555,7 +6602,7 @@ ${composePrompt}` : composePrompt;
               return { status: "handled", run: () => ctrl.toggleMode() };
             }
           });
-          ctx.effect(() => disposeShortcut, `${PLUGIN_ID5}: shortcut`);
+          ctx.effect(() => disposeShortcut, `${PLUGIN_ID6}: shortcut`);
           nativeShortcutRegistered = true;
         } catch {
           nativeShortcutRegistered = false;
@@ -6573,7 +6620,7 @@ ${composePrompt}` : composePrompt;
           ctrl.toggleMode();
         };
         window.addEventListener("keydown", onKeyDown, true);
-        ctx.effect(() => () => window.removeEventListener("keydown", onKeyDown, true), `${PLUGIN_ID5}: keydown`);
+        ctx.effect(() => () => window.removeEventListener("keydown", onKeyDown, true), `${PLUGIN_ID6}: keydown`);
       }
       const bridge = {
         getSettings: runtime.getSettings,
@@ -6591,7 +6638,7 @@ ${composePrompt}` : composePrompt;
           controllers: [...controllers.values()].map((c) => c.getState())
         }),
         _internal: {
-          DEFAULT_SETTINGS: DEFAULT_SETTINGS4,
+          DEFAULT_SETTINGS: DEFAULT_SETTINGS5,
           LOCALES,
           sanitizeSettings,
           resolveLang,
@@ -6616,14 +6663,14 @@ ${composePrompt}` : composePrompt;
         if (globalThis.__DSH_OFFICE_ANNOTATE__ === bridge) {
           delete globalThis.__DSH_OFFICE_ANNOTATE__;
         }
-      }, `${PLUGIN_ID5}: bridge`);
+      }, `${PLUGIN_ID6}: bridge`);
     }
     return {
-      name: PLUGIN_ID5,
-      inject: inject16,
-      apply: apply16,
+      name: PLUGIN_ID6,
+      inject: inject17,
+      apply: apply17,
       _internal: {
-        DEFAULT_SETTINGS: DEFAULT_SETTINGS4,
+        DEFAULT_SETTINGS: DEFAULT_SETTINGS5,
         LOCALES,
         sanitizeSettings,
         resolveLang,
@@ -6662,7 +6709,7 @@ var __shimRequire4 = (id2) => {
 var __registered4 = {
   id: "@ddnoodles/dsh-turn-rail",
   factory() {
-    const PLUGIN_ID5 = "dsh-turn-rail";
+    const PLUGIN_ID6 = "dsh-turn-rail";
     const SETTINGS_KEY = "dsh-turn-rail.settings.v1";
     const TIMES_KEY = "dsh-turn-rail.times.v1";
     const STYLE_ID = "dsh-turn-rail/styles";
@@ -6677,7 +6724,7 @@ var __registered4 = {
     const SCROLL_ALIGN_OFFSET_PX = 24;
     const NEAR_BOTTOM_PX = 25;
     const PENDING_SCROLL_TTL_MS = 8e3;
-    const DEFAULT_SETTINGS4 = Object.freeze({
+    const DEFAULT_SETTINGS5 = Object.freeze({
       enabled: true,
       collapseThreshold: 12,
       minGroupSize: 2,
@@ -6788,30 +6835,30 @@ var __registered4 = {
         src.recentUnfoldedCount,
         0,
         20,
-        DEFAULT_SETTINGS4.recentUnfoldedCount
+        DEFAULT_SETTINGS5.recentUnfoldedCount
       );
       const maxLatestDayUnfolded = clampInt(
         src.maxLatestDayUnfolded,
         recentUnfoldedCount,
         30,
-        Math.max(recentUnfoldedCount, DEFAULT_SETTINGS4.maxLatestDayUnfolded)
+        Math.max(recentUnfoldedCount, DEFAULT_SETTINGS5.maxLatestDayUnfolded)
       );
       return {
-        enabled: typeof src.enabled === "boolean" ? src.enabled : DEFAULT_SETTINGS4.enabled,
-        collapseThreshold: clampInt(src.collapseThreshold, 2, 200, DEFAULT_SETTINGS4.collapseThreshold),
-        minGroupSize: clampInt(src.minGroupSize, 2, 20, DEFAULT_SETTINGS4.minGroupSize),
+        enabled: typeof src.enabled === "boolean" ? src.enabled : DEFAULT_SETTINGS5.enabled,
+        collapseThreshold: clampInt(src.collapseThreshold, 2, 200, DEFAULT_SETTINGS5.collapseThreshold),
+        minGroupSize: clampInt(src.minGroupSize, 2, 20, DEFAULT_SETTINGS5.minGroupSize),
         recentUnfoldedCount,
         maxLatestDayUnfolded,
-        prefetchUnloadedTimes: typeof src.prefetchUnloadedTimes === "boolean" ? src.prefetchUnloadedTimes : DEFAULT_SETTINGS4.prefetchUnloadedTimes
+        prefetchUnloadedTimes: typeof src.prefetchUnloadedTimes === "boolean" ? src.prefetchUnloadedTimes : DEFAULT_SETTINGS5.prefetchUnloadedTimes
       };
     }
     function readSettings(storage) {
       try {
         const raw = storage?.getItem?.(SETTINGS_KEY);
-        if (!raw) return { ...DEFAULT_SETTINGS4 };
+        if (!raw) return { ...DEFAULT_SETTINGS5 };
         return sanitizeSettings(JSON.parse(raw));
       } catch {
-        return { ...DEFAULT_SETTINGS4 };
+        return { ...DEFAULT_SETTINGS5 };
       }
     }
     function writeSettings(storage, settings) {
@@ -8958,7 +9005,7 @@ var __registered4 = {
         scheduleSync(true);
         return { ...settings };
       };
-      const resetSettings = () => updateSettings(DEFAULT_SETTINGS4);
+      const resetSettings = () => updateSettings(DEFAULT_SETTINGS5);
       const getState = () => ({
         settings: { ...settings },
         railCount: mountedRails.size,
@@ -9006,8 +9053,8 @@ var __registered4 = {
         _timeCache: timeCache
       };
     }
-    const inject16 = ["sessions"];
-    function apply16(ctx) {
+    const inject17 = ["sessions"];
+    function apply17(ctx) {
       const controller = createController(ctx);
       ctx.effect(() => {
         let domObserver = null;
@@ -9071,7 +9118,7 @@ var __registered4 = {
       });
       attachOptional("uiConversation", () => void 0);
       const bridge = {
-        id: PLUGIN_ID5,
+        id: PLUGIN_ID6,
         getSettings: controller.getSettings,
         updateSettings: controller.updateSettings,
         resetSettings: controller.resetSettings,
@@ -9090,13 +9137,13 @@ var __registered4 = {
       }, "dsh-turn-rail: bridge");
     }
     return {
-      inject: inject16,
-      apply: apply16,
-      PLUGIN_ID: PLUGIN_ID5,
+      inject: inject17,
+      apply: apply17,
+      PLUGIN_ID: PLUGIN_ID6,
       SETTINGS_KEY,
       TIMES_KEY,
       STYLE_ID,
-      DEFAULT_SETTINGS: DEFAULT_SETTINGS4,
+      DEFAULT_SETTINGS: DEFAULT_SETTINGS5,
       RAIL_CSS,
       sanitizeSettings,
       normalizeLocale,
@@ -18244,7 +18291,7 @@ function ModelEditorModal({
     setContextText(capacityText(result.model.contextWindow));
     setOutputText(capacityText(result.model.maxTokens));
   };
-  const apply16 = () => {
+  const apply17 = () => {
     const reasoningEfforts = normalizeReasoningEffortsForProtocol(draft.reasoningEfforts, protocol);
     const next = {
       ...draft,
@@ -18281,7 +18328,7 @@ function ModelEditorModal({
         ),
         /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-actions-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "ghost", onClick: onClose, children: t("actions.cancel") }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "primary", disabled: !canApply, onClick: apply16, children: t("models.apply") })
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Button, { variant: "primary", disabled: !canApply, onClick: apply17, children: t("models.apply") })
         ] })
       ] }),
       children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dmh-modal-sections", children: [
@@ -35568,7 +35615,7 @@ function apply11(ctx) {
   registerCommandFace2(ctx, t);
 }
 
-// packages/modules/toolsearch/src/client/index.tsx
+// packages/modules/style-memory/src/client/index.tsx
 var client_exports12 = {};
 __export(client_exports12, {
   RemoteCallError: () => RemoteCallError11,
@@ -35576,10 +35623,353 @@ __export(client_exports12, {
   inject: () => inject12,
   rpc: () => rpc9
 });
-var import_dsh_client_ui_primitives19 = require("@deepseek-ai/dsh-client-ui-primitives");
+
+// packages/modules/style-memory/locale/de.json
+var de_default13 = {
+  meta: {
+    title: "Stil-Ged\xE4chtnis",
+    description: "Zweistufiges, lokal gespeichertes Sprach- und Schreibstil-Ged\xE4chtnis als einzelner Schalter in den allgemeinen Einstellungen",
+    detail: "docs/DETAIL.md"
+  },
+  settings: {
+    title: "Stil-Ged\xE4chtnis",
+    description: "Lernt deine Ausdrucksweise, Formulierungs-Trigger und Vorlieben lokal und injiziert sie kompakt in neue Sitzungen.",
+    error: "Einstellung f\xFCr das Stil-Ged\xE4chtnis konnte nicht gespeichert werden."
+  }
+};
+
+// packages/modules/style-memory/locale/en.json
+var en_default13 = {
+  meta: {
+    title: "Style Memory",
+    description: "Codex-inspired two-phase speaking & writing style memory integrated as a single switch in General Settings",
+    detail: "docs/DETAIL.md"
+  },
+  settings: {
+    title: "Style memory",
+    description: "Automatically learn your speaking style, phrasing triggers, and preferences locally with progressive-disclosure injection (ask in chat to remember or forget habits).",
+    error: "Could not save style memory setting. Please try again."
+  }
+};
+
+// packages/modules/style-memory/locale/es.json
+var es_default13 = {
+  meta: {
+    title: "Memoria de estilo",
+    description: "Memoria local de dos fases inspirada en Codex integrada como un \xFAnico interruptor en Configuraci\xF3n general",
+    detail: "docs/DETAIL.md"
+  },
+  settings: {
+    title: "Memoria de estilo",
+    description: "Aprende localmente tus expresiones, atajos y preferencias, e inyecta un resumen compacto en nuevas sesiones.",
+    error: "No se pudo guardar la configuraci\xF3n de memoria de estilo."
+  }
+};
+
+// packages/modules/style-memory/locale/fr.json
+var fr_default13 = {
+  meta: {
+    title: "M\xE9moire de style",
+    description: "M\xE9moire locale en deux phases inspir\xE9e de Codex int\xE9gr\xE9e sous forme d'un interrupteur unique dans Param\xE8tres g\xE9n\xE9raux",
+    detail: "docs/DETAIL.md"
+  },
+  settings: {
+    title: "M\xE9moire de style",
+    description: "Apprend localement vos formulations, raccourcis et pr\xE9f\xE9rences, et injecte un r\xE9sum\xE9 compact dans les nouvelles sessions.",
+    error: "Impossible d'enregistrer le param\xE8tre de m\xE9moire de style."
+  }
+};
+
+// packages/modules/style-memory/locale/ja.json
+var ja_default13 = {
+  meta: {
+    title: "\u30B9\u30BF\u30A4\u30EB\u8A18\u61B6",
+    description: "Codex \u306E2\u6BB5\u968E\u30AA\u30D5\u30E9\u30A4\u30F3\u84B8\u7559\u306B\u5023\u3044\u3001\u8A71\u3057\u65B9\u30FB\u53E3\u7656\u30C8\u30EA\u30AC\u30FC\u3092\u30ED\u30FC\u30AB\u30EB\u5B66\u7FD2\uFF08\u4E00\u822C\u8A2D\u5B9A\u306E\u5358\u4E00\u30B9\u30A4\u30C3\u30C1\u306B\u7D71\u5408\uFF09",
+    detail: "docs/DETAIL.md"
+  },
+  settings: {
+    title: "\u30B9\u30BF\u30A4\u30EB\u8A18\u61B6",
+    description: "\u8A71\u3057\u65B9\u30FB\u53E3\u7656\u30C8\u30EA\u30AC\u30FC\u30FB\u597D\u307F\u3092\u30ED\u30FC\u30AB\u30EB\u3067\u81EA\u52D5\u5B66\u7FD2\u3057\u3001\u65B0\u3057\u3044\u30BB\u30C3\u30B7\u30E7\u30F3\u306B\u6F38\u9032\u958B\u793A\u3067\u6CE8\u5165\u3057\u307E\u3059\u3002",
+    error: "\u30B9\u30BF\u30A4\u30EB\u8A18\u61B6\u306E\u8A2D\u5B9A\u3092\u4FDD\u5B58\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
+  }
+};
+
+// packages/modules/style-memory/locale/pt.json
+var pt_default13 = {
+  meta: {
+    title: "Mem\xF3ria de Estilo",
+    description: "Mem\xF3ria local em duas fases inspirada no Codex integrada como uma \xFAnica chave em Configura\xE7\xF5es gerais",
+    detail: "docs/DETAIL.md"
+  },
+  settings: {
+    title: "Mem\xF3ria de estilo",
+    description: "Aprende localmente seu jeito de falar, express\xF5es-chave e prefer\xEAncias, injetando um resumo compacto nas novas sess\xF5es.",
+    error: "N\xE3o foi poss\xEDvel salvar a configura\xE7\xE3o de mem\xF3ria de estilo."
+  }
+};
+
+// packages/modules/style-memory/locale/ru.json
+var ru_default13 = {
+  meta: {
+    title: "\u041F\u0430\u043C\u044F\u0442\u044C \u0441\u0442\u0438\u043B\u044F",
+    description: "\u0414\u0432\u0443\u0445\u0444\u0430\u0437\u043D\u0430\u044F \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u0430\u044F \u043F\u0430\u043C\u044F\u0442\u044C \u0441\u0442\u0438\u043B\u044F \u0432 \u0434\u0443\u0445\u0435 Codex \u0432 \u0432\u0438\u0434\u0435 \u043E\u0434\u043D\u043E\u0433\u043E \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u0435\u043B\u044F \u0432 \u041E\u0431\u0449\u0438\u0445 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445",
+    detail: "docs/DETAIL.md"
+  },
+  settings: {
+    title: "\u041F\u0430\u043C\u044F\u0442\u044C \u0441\u0442\u0438\u043B\u044F",
+    description: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u043E \u0437\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0435\u0442 \u0432\u0430\u0448\u0443 \u043C\u0430\u043D\u0435\u0440\u0443 \u0440\u0435\u0447\u0438, \u043A\u043B\u044E\u0447\u0435\u0432\u044B\u0435 \u0444\u0440\u0430\u0437\u044B \u0438 \u043F\u0440\u0435\u0434\u043F\u043E\u0447\u0442\u0435\u043D\u0438\u044F \u0438 \u0432\u043D\u0435\u0434\u0440\u044F\u0435\u0442 \u043A\u043E\u043C\u043F\u0430\u043A\u0442\u043D\u0443\u044E \u0441\u0432\u043E\u0434\u043A\u0443 \u0432 \u043D\u043E\u0432\u044B\u0435 \u0441\u0435\u0441\u0441\u0438\u0438.",
+    error: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0443 \u043F\u0430\u043C\u044F\u0442\u0438 \u0441\u0442\u0438\u043B\u044F."
+  }
+};
+
+// packages/modules/style-memory/locale/zh.json
+var zh_default13 = {
+  meta: {
+    title: "\u8868\u8FBE\u98CE\u683C\u8BB0\u5FC6",
+    description: "\u4EFF Codex \u4E24\u9636\u6BB5\u79BB\u7EBF\u84B8\u998F\u67B6\u6784\uFF0C\u672C\u5730\u81EA\u52A8\u5B66\u4E60\u4F60\u7684\u8BF4\u8BDD\u65B9\u5F0F\u4E0E\u53E3\u5934\u7985\u89E6\u53D1\u89C4\u5219\uFF0C\u96C6\u6210\u5728\u901A\u7528\u8BBE\u7F6E\u5355\u5F00\u5173\u4E2D",
+    detail: "docs/DETAIL.zh.md"
+  },
+  settings: {
+    title: "\u8868\u8FBE\u98CE\u683C\u8BB0\u5FC6",
+    description: "\u81EA\u52A8\u5728\u672C\u5730\u5B66\u4E60\u4F60\u7684\u8BF4\u8BDD\u65B9\u5F0F\u3001\u53E3\u5934\u7985\u89E6\u53D1\u89C4\u5219\u4E0E\u504F\u597D\uFF0C\u5E76\u5728\u65B0\u4F1A\u8BDD\u4E2D\u6E10\u8FDB\u62AB\u9732\u6CE8\u5165\uFF08\u53EF\u5728\u5BF9\u8BDD\u4E2D\u76F4\u63A5\u8BA9\u52A9\u624B\u8BB0\u4F4F\u6216\u5FD8\u6389\u4E60\u60EF\uFF09",
+    error: "\u65E0\u6CD5\u4FDD\u5B58\u8868\u8FBE\u98CE\u683C\u8BB0\u5FC6\u5F00\u5173\uFF0C\u8BF7\u91CD\u8BD5\u3002"
+  }
+};
+
+// packages/modules/style-memory/src/core/types.ts
+var PLUGIN_ID4 = "dsh-style-memory";
+var RPC_SERVICE_NAME = "dshStyleMemory";
+var MAX_SUMMARY_BYTES = 8e3;
+var DEFAULT_SETTINGS2 = {
+  enabled: true,
+  autoLearn: true,
+  injectProfile: true,
+  applyToSubagents: false,
+  mode: "understand",
+  minTurnsPerSession: 1,
+  maxUnusedDays: 45,
+  maxSummaryBytes: MAX_SUMMARY_BYTES
+};
+
+// packages/modules/style-memory/src/client/locale.ts
+function flattenDictionary13(input, prefix = "") {
+  const out = {};
+  for (const [key, value] of Object.entries(input)) {
+    const next = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "string") {
+      out[next] = value;
+    } else if (value && typeof value === "object") {
+      Object.assign(out, flattenDictionary13(value, next));
+    }
+  }
+  return out;
+}
+
+// packages/modules/style-memory/src/client/settings.tsx
+var import_react30 = require("react");
+var import_dsh_client_ui_primitives18 = require("@deepseek-ai/dsh-client-ui-primitives");
+
+// packages/modules/style-memory/src/client/rpc.ts
+var RemoteCallError11 = class extends Error {
+  constructor(code, message, details) {
+    super(message);
+    this.code = code;
+    this.details = details;
+    this.name = "RemoteCallError";
+  }
+};
+function unwrapRemote11(result) {
+  if (result && typeof result === "object" && "ok" in result) {
+    if (result.ok) return result.value;
+    const error = result.error ?? {};
+    throw new RemoteCallError11(
+      error.code ?? "styleMemory/error",
+      error.message ?? "Style memory request failed",
+      error.details
+    );
+  }
+  return result;
+}
+function remoteNamespace8(ctx) {
+  try {
+    const remote = (typeof ctx?.get === "function" ? ctx.get("remote") : void 0) ?? ctx?.remote;
+    return remote?.[RPC_SERVICE_NAME];
+  } catch {
+    return void 0;
+  }
+}
+async function rpc9(ctx, endpoint, payload = {}, signal) {
+  const namespace = remoteNamespace8(ctx);
+  const method = namespace?.[endpoint];
+  if (typeof method === "function") {
+    return unwrapRemote11(await method.call(namespace, payload, signal));
+  }
+  const response = await ctx.connection.rpc.call(
+    "/api",
+    `${RPC_SERVICE_NAME}/call`,
+    { args: { endpoint, payload } },
+    signal
+  );
+  return unwrapRemote11(response);
+}
+
+// packages/modules/style-memory/src/client/settings.tsx
+var import_jsx_runtime31 = require("react/jsx-runtime");
+function StyleMemoryGeneralRow({ ctx, t }) {
+  const [enabled, setEnabled] = (0, import_react30.useState)(DEFAULT_SETTINGS2.enabled);
+  const [loaded, setLoaded] = (0, import_react30.useState)(false);
+  const [busy, setBusy] = (0, import_react30.useState)(false);
+  const [failed, setFailed] = (0, import_react30.useState)(false);
+  const committed = (0, import_react30.useRef)(DEFAULT_SETTINGS2.enabled);
+  const saves = (0, import_react30.useRef)(Promise.resolve());
+  (0, import_react30.useEffect)(() => {
+    const controller = new AbortController();
+    rpc9(ctx, "settings", {}, controller.signal).then((settings) => {
+      if (controller.signal.aborted) return;
+      const next = typeof settings?.enabled === "boolean" ? settings.enabled : DEFAULT_SETTINGS2.enabled;
+      committed.current = next;
+      setEnabled(next);
+      setLoaded(true);
+    }).catch(() => {
+      if (!controller.signal.aborted) {
+        setLoaded(true);
+        setFailed(true);
+      }
+    });
+    return () => controller.abort();
+  }, [ctx]);
+  const onChange = (0, import_react30.useCallback)(
+    (next) => {
+      setFailed(false);
+      setEnabled(next);
+      setBusy(true);
+      saves.current = saves.current.then(async () => {
+        try {
+          await rpc9(ctx, "updateSettings", {
+            enabled: next,
+            autoLearn: next,
+            injectProfile: next
+          });
+          committed.current = next;
+        } catch {
+          setEnabled(committed.current);
+          setFailed(true);
+        } finally {
+          setBusy(false);
+        }
+      });
+    },
+    [ctx]
+  );
+  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dsm-general-row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dsm-general-text", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dsm-general-title", children: t("settings.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dsm-general-desc", children: t("settings.description") }),
+      failed && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { role: "alert", className: "dsm-general-error", children: t("settings.error") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+      import_dsh_client_ui_primitives18.Switch,
+      {
+        checked: enabled,
+        disabled: !loaded || busy,
+        label: t("settings.title"),
+        onChange
+      }
+    )
+  ] });
+}
+
+// packages/modules/style-memory/src/client/styles.ts
+var STYLE_MEMORY_CSS = `
+.dsm-general-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+}
+
+.dsm-general-text {
+  min-width: 0;
+}
+
+.dsm-general-title {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dsm-general-desc {
+  margin-top: 4px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dsm-general-error {
+  margin-top: 4px;
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 18px;
+}
+`;
+
+// packages/modules/style-memory/src/client/index.tsx
+var NS10 = PLUGIN_ID4;
+var GENERAL_SLOT = "settings.general.group.interaction.item";
+var inject12 = ["connection", "locale", "slots"];
+function apply12(ctx) {
+  ctx.effect(
+    () => ctx.locale.register(NS10, {
+      de: flattenDictionary13(de_default13),
+      en: flattenDictionary13(en_default13),
+      es: flattenDictionary13(es_default13),
+      fr: flattenDictionary13(fr_default13),
+      ja: flattenDictionary13(ja_default13),
+      pt: flattenDictionary13(pt_default13),
+      ru: flattenDictionary13(ru_default13),
+      zh: flattenDictionary13(zh_default13)
+    })
+  );
+  const t = ctx.locale.bind(NS10);
+  ctx.effect(() => {
+    if (typeof document === "undefined") return () => {
+    };
+    const style = document.createElement("style");
+    style.dataset.plugin = PLUGIN_ID4;
+    style.textContent = STYLE_MEMORY_CSS;
+    document.head.append(style);
+    return () => style.remove();
+  });
+  ctx.effect(
+    () => ctx.slots.inject(
+      GENERAL_SLOT,
+      () => ctx.slots.register(
+        {
+          name: GENERAL_SLOT,
+          id: PLUGIN_ID4,
+          order: 40,
+          locale: NS10,
+          inject: () => ({ ctx, t })
+        },
+        StyleMemoryGeneralRow
+      )
+    )
+  );
+}
+
+// packages/modules/toolsearch/src/client/index.tsx
+var client_exports13 = {};
+__export(client_exports13, {
+  RemoteCallError: () => RemoteCallError12,
+  apply: () => apply13,
+  inject: () => inject13,
+  rpc: () => rpc10
+});
+var import_dsh_client_ui_primitives20 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/toolsearch/locale/de.json
-var de_default13 = {
+var de_default14 = {
   meta: {
     title: "Tool-Suche",
     description: "L\xE4dt Tool-Schemas erst bei Bedarf: Zu Beginn werden nur Tool-Namen angek\xFCndigt und per ToolSearch / LocalToolSearch nachgeladen",
@@ -35695,7 +36085,7 @@ var de_default13 = {
 };
 
 // packages/modules/toolsearch/locale/en.json
-var en_default13 = {
+var en_default14 = {
   meta: {
     title: "Tool Search",
     description: "Defer full tool schemas at startup\u2014announce names only and let the model discover and load tools on demand via ToolSearch / LocalToolSearch",
@@ -35811,7 +36201,7 @@ var en_default13 = {
 };
 
 // packages/modules/toolsearch/locale/es.json
-var es_default13 = {
+var es_default14 = {
   meta: {
     title: "B\xFAsqueda de herramientas",
     description: "Carga diferida de esquemas bajo demanda: anuncia solo los nombres al inicio y permite buscar herramientas con ToolSearch / LocalToolSearch",
@@ -35927,7 +36317,7 @@ var es_default13 = {
 };
 
 // packages/modules/toolsearch/locale/fr.json
-var fr_default13 = {
+var fr_default14 = {
   meta: {
     title: "Recherche d'outils",
     description: "Chargement diff\xE9r\xE9 des sch\xE9mas \xE0 la demande : annonce uniquement les noms au d\xE9marrage et charge via ToolSearch / LocalToolSearch",
@@ -36043,7 +36433,7 @@ var fr_default13 = {
 };
 
 // packages/modules/toolsearch/locale/ja.json
-var ja_default13 = {
+var ja_default14 = {
   meta: {
     title: "\u30C4\u30FC\u30EB\u691C\u7D22",
     description: "\u958B\u59CB\u6642\u306B\u30C4\u30FC\u30EB\u540D\u306E\u307F\u3092\u901A\u77E5\u3057\u3001ToolSearch / LocalToolSearch \u3067\u5FC5\u8981\u306A\u30B9\u30AD\u30FC\u30DE\u3092\u30AA\u30F3\u30C7\u30DE\u30F3\u30C9\u8AAD\u8FBC\u3057\u3066\u30B3\u30F3\u30C6\u30AD\u30B9\u30C8\u6D88\u8CBB\u3092\u524A\u6E1B",
@@ -36159,7 +36549,7 @@ var ja_default13 = {
 };
 
 // packages/modules/toolsearch/locale/pt.json
-var pt_default13 = {
+var pt_default14 = {
   meta: {
     title: "Busca de Ferramentas",
     description: "Carregamento sob demanda de esquemas de ferramentas: anuncia apenas nomes no in\xEDcio e carrega via ToolSearch / LocalToolSearch",
@@ -36275,7 +36665,7 @@ var pt_default13 = {
 };
 
 // packages/modules/toolsearch/locale/ru.json
-var ru_default13 = {
+var ru_default14 = {
   meta: {
     title: "\u041F\u043E\u0438\u0441\u043A \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u0432",
     description: "\u041E\u0442\u043B\u043E\u0436\u0435\u043D\u043D\u0430\u044F \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0441\u0445\u0435\u043C \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443: \u0432\u043D\u0430\u0447\u0430\u043B\u0435 \u043F\u0435\u0440\u0435\u0434\u0430\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0438\u043C\u0435\u043D\u0430, \u0430 \u043F\u043E\u043B\u043D\u044B\u0435 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044E\u0442\u0441\u044F \u0447\u0435\u0440\u0435\u0437 ToolSearch / LocalToolSearch",
@@ -36391,7 +36781,7 @@ var ru_default13 = {
 };
 
 // packages/modules/toolsearch/locale/zh.json
-var zh_default13 = {
+var zh_default14 = {
   meta: {
     title: "\u5DE5\u5177\u641C\u7D22",
     description: "\u6309\u9700\u5EF6\u8FDF\u52A0\u8F7D\u5DE5\u5177\u5B9A\u4E49\uFF0C\u521D\u59CB\u4EC5\u5411\u6A21\u578B\u901A\u544A\u5DE5\u5177\u540D\u5E76\u63D0\u4F9B ToolSearch / LocalToolSearch \u68C0\u7D22\u5165\u53E3\uFF0C\u663E\u8457\u964D\u4F4E MCP \u4E0E\u6269\u5C55\u5DE5\u5177\u7684\u4E0A\u4E0B\u6587 Token \u5360\u7528",
@@ -36507,21 +36897,21 @@ var zh_default13 = {
 };
 
 // packages/modules/toolsearch/src/client/locale.ts
-function flattenDictionary13(value, prefix = "") {
+function flattenDictionary14(value, prefix = "") {
   return Object.fromEntries(
     Object.entries(value).flatMap(([key, entry]) => {
       const name = prefix ? `${prefix}.${key}` : key;
-      return typeof entry === "string" ? [[name, entry]] : Object.entries(flattenDictionary13(entry, name));
+      return typeof entry === "string" ? [[name, entry]] : Object.entries(flattenDictionary14(entry, name));
     })
   );
 }
 
 // packages/modules/toolsearch/src/client/settings.tsx
-var import_react30 = require("react");
-var import_dsh_client_ui_primitives18 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react31 = require("react");
+var import_dsh_client_ui_primitives19 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/toolsearch/src/client/rpc.ts
-var RemoteCallError11 = class extends Error {
+var RemoteCallError12 = class extends Error {
   constructor(code, message, details) {
     super(message);
     this.code = code;
@@ -36529,11 +36919,11 @@ var RemoteCallError11 = class extends Error {
     this.name = "RemoteCallError";
   }
 };
-function unwrapRemote11(result) {
+function unwrapRemote12(result) {
   if (result && typeof result === "object" && "ok" in result) {
     if (result.ok) return result.value;
     const error = result.error ?? {};
-    throw new RemoteCallError11(
+    throw new RemoteCallError12(
       error.code ?? "toolsearch/error",
       error.message ?? "ToolSearch request failed",
       error.details
@@ -36541,7 +36931,7 @@ function unwrapRemote11(result) {
   }
   return result;
 }
-function remoteNamespace8(ctx) {
+function remoteNamespace9(ctx) {
   try {
     const remote = (typeof ctx?.get === "function" ? ctx.get("remote") : void 0) ?? ctx?.remote;
     return remote?.dshToolsearch;
@@ -36549,11 +36939,11 @@ function remoteNamespace8(ctx) {
     return void 0;
   }
 }
-async function rpc9(ctx, endpoint, payload = {}, signal) {
-  const namespace = remoteNamespace8(ctx);
+async function rpc10(ctx, endpoint, payload = {}, signal) {
+  const namespace = remoteNamespace9(ctx);
   const method = namespace?.[endpoint];
   if (typeof method === "function") {
-    return unwrapRemote11(await method.call(namespace, payload, signal));
+    return unwrapRemote12(await method.call(namespace, payload, signal));
   }
   const response = await ctx.connection.rpc.call(
     "/api",
@@ -36561,12 +36951,12 @@ async function rpc9(ctx, endpoint, payload = {}, signal) {
     { args: { endpoint, payload } },
     signal
   );
-  return unwrapRemote11(response);
+  return unwrapRemote12(response);
 }
 
 // packages/modules/toolsearch/src/client/settings.tsx
-var import_jsx_runtime31 = require("react/jsx-runtime");
-var DEFAULT_SETTINGS2 = {
+var import_jsx_runtime32 = require("react/jsx-runtime");
+var DEFAULT_SETTINGS3 = {
   mode: "off",
   deferPolicy: "core-resident",
   maxResults: 5,
@@ -36576,7 +36966,7 @@ var DEFAULT_SETTINGS2 = {
   alwaysDefer: []
 };
 function MinusGlyph() {
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M2 8H14", stroke: "currentColor", strokeWidth: "1" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("svg", { width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M2 8H14", stroke: "currentColor", strokeWidth: "1" }) });
 }
 function OptionSelector({
   ariaLabel,
@@ -36586,24 +36976,24 @@ function OptionSelector({
   defaultTag,
   onChange
 }) {
-  const [open, setOpen] = (0, import_react30.useState)(false);
+  const [open, setOpen] = (0, import_react31.useState)(false);
   const selected = options2.find((opt) => opt.value === value) ?? options2[0];
-  const menuItems = (0, import_react30.useMemo)(
+  const menuItems = (0, import_react31.useMemo)(
     () => options2.map((option) => ({
       id: option.value,
       disabled,
-      label: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "dts-menu-option", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "dts-menu-option-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-menu-option-title", children: option.label }),
-          option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: defaultTag }) : null
+      label: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "dts-menu-option", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "dts-menu-option-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "dts-menu-option-title", children: option.label }),
+          option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "outline", children: defaultTag }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-menu-option-desc", children: option.description })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "dts-menu-option-desc", children: option.description })
       ] })
     })),
     [defaultTag, disabled, options2]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-    import_dsh_client_ui_primitives18.Menu,
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+    import_dsh_client_ui_primitives19.Menu,
     {
       open: open && !disabled,
       onClose: () => setOpen(false),
@@ -36616,7 +37006,7 @@ function OptionSelector({
         setOpen(false);
         if (id2 !== value) onChange(id2);
       },
-      anchor: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
+      anchor: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
         "button",
         {
           type: "button",
@@ -36627,8 +37017,8 @@ function OptionSelector({
           disabled,
           onClick: () => setOpen((current) => !current),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-selector-label", children: selected?.label }),
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "dts-selector-label", children: selected?.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconChevronDownOutlineRegular, { size: 14, "aria-hidden": "true" })
           ]
         }
       )
@@ -36639,19 +37029,19 @@ function safeDomId(name) {
   return `dts-ov-${name.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
 }
 function ToolSearchSettingsSection({ ctx, t }) {
-  const [snapshot2, setSnapshot] = (0, import_react30.useState)(null);
-  const [loading, setLoading] = (0, import_react30.useState)(true);
-  const [saving, setSaving] = (0, import_react30.useState)(false);
-  const [error, setError] = (0, import_react30.useState)("");
-  const [catalogFilter, setCatalogFilter] = (0, import_react30.useState)("all");
-  const [catalogSearch, setCatalogSearch] = (0, import_react30.useState)("");
-  const [simQuery, setSimQuery] = (0, import_react30.useState)("");
-  const [simResults, setSimResults] = (0, import_react30.useState)(null);
-  const [simRunning, setSimRunning] = (0, import_react30.useState)(false);
-  const loadSnapshot = (0, import_react30.useCallback)(
+  const [snapshot2, setSnapshot] = (0, import_react31.useState)(null);
+  const [loading, setLoading] = (0, import_react31.useState)(true);
+  const [saving, setSaving] = (0, import_react31.useState)(false);
+  const [error, setError] = (0, import_react31.useState)("");
+  const [catalogFilter, setCatalogFilter] = (0, import_react31.useState)("all");
+  const [catalogSearch, setCatalogSearch] = (0, import_react31.useState)("");
+  const [simQuery, setSimQuery] = (0, import_react31.useState)("");
+  const [simResults, setSimResults] = (0, import_react31.useState)(null);
+  const [simRunning, setSimRunning] = (0, import_react31.useState)(false);
+  const loadSnapshot = (0, import_react31.useCallback)(
     async (signal) => {
       try {
-        const data = await rpc9(ctx, "catalog", {}, signal);
+        const data = await rpc10(ctx, "catalog", {}, signal);
         if (signal?.aborted) return;
         setSnapshot(data);
         setError("");
@@ -36664,12 +37054,12 @@ function ToolSearchSettingsSection({ ctx, t }) {
     },
     [ctx, t]
   );
-  (0, import_react30.useEffect)(() => {
+  (0, import_react31.useEffect)(() => {
     const controller = new AbortController();
     void loadSnapshot(controller.signal);
     return () => controller.abort();
   }, [loadSnapshot]);
-  (0, import_react30.useEffect)(() => {
+  (0, import_react31.useEffect)(() => {
     if (catalogFilter !== "mcp") return;
     let cancelled = false;
     let timer;
@@ -36690,13 +37080,13 @@ function ToolSearchSettingsSection({ ctx, t }) {
       controller.abort();
     };
   }, [catalogFilter, loadSnapshot]);
-  const settings = snapshot2?.settings ?? DEFAULT_SETTINGS2;
-  const patchSettings = (0, import_react30.useCallback)(
+  const settings = snapshot2?.settings ?? DEFAULT_SETTINGS3;
+  const patchSettings = (0, import_react31.useCallback)(
     async (patch) => {
       setSaving(true);
       setError("");
       try {
-        await rpc9(ctx, "updateSettings", patch);
+        await rpc10(ctx, "updateSettings", patch);
         await loadSnapshot();
       } catch (cause) {
         setError(cause instanceof Error ? cause.message : t("errors.save"));
@@ -36706,7 +37096,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     },
     [ctx, loadSnapshot, t]
   );
-  const handlePinOverride = (0, import_react30.useCallback)(
+  const handlePinOverride = (0, import_react31.useCallback)(
     (tool, target) => {
       const nextLoad = settings.alwaysLoad.filter((item) => item !== tool.name);
       const nextDefer = settings.alwaysDefer.filter((item) => item !== tool.name);
@@ -36716,7 +37106,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     },
     [patchSettings, settings.alwaysDefer, settings.alwaysLoad]
   );
-  const runSimulation = (0, import_react30.useCallback)(async () => {
+  const runSimulation = (0, import_react31.useCallback)(async () => {
     const query = simQuery.trim();
     if (!query) {
       setSimResults([]);
@@ -36724,7 +37114,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     }
     setSimRunning(true);
     try {
-      const res = await rpc9(ctx, "testSearch", {
+      const res = await rpc10(ctx, "testSearch", {
         query,
         maxResults: settings.maxResults
       });
@@ -36735,7 +37125,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
       setSimRunning(false);
     }
   }, [ctx, settings.maxResults, simQuery, t]);
-  const modeOptions = (0, import_react30.useMemo)(
+  const modeOptions = (0, import_react31.useMemo)(
     () => [
       {
         value: "auto",
@@ -36761,7 +37151,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     ],
     [t]
   );
-  const policyOptions = (0, import_react30.useMemo)(
+  const policyOptions = (0, import_react31.useMemo)(
     () => [
       {
         value: "core-resident",
@@ -36782,7 +37172,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     ],
     [t]
   );
-  const overrideOptions = (0, import_react30.useMemo)(
+  const overrideOptions = (0, import_react31.useMemo)(
     () => [
       { value: "policy", label: t("catalog.override.policy") },
       { value: "pinned-resident", label: t("catalog.override.resident") },
@@ -36790,7 +37180,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     ],
     [t]
   );
-  const filteredTools = (0, import_react30.useMemo)(() => {
+  const filteredTools = (0, import_react31.useMemo)(() => {
     const list = snapshot2?.tools ?? [];
     const needle = catalogSearch.trim().toLowerCase();
     return list.filter((tool) => {
@@ -36801,14 +37191,14 @@ function ToolSearchSettingsSection({ ctx, t }) {
       return tool.name.toLowerCase().includes(needle) || tool.description.toLowerCase().includes(needle) || (tool.searchHint?.toLowerCase().includes(needle) ?? false);
     });
   }, [catalogFilter, catalogSearch, snapshot2?.tools]);
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts", "data-testid": "dsh-toolsearch-settings", children: [
-    error ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-inline-alert", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: error })
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts", "data-testid": "dsh-toolsearch-settings", children: [
+    error ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-inline-alert", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconWarningOutlineRegular, { size: 14, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: error })
     ] }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.mode.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-title", children: t("settings.mode.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         OptionSelector,
         {
           ariaLabel: t("settings.mode.title"),
@@ -36820,9 +37210,9 @@ function ToolSearchSettingsSection({ ctx, t }) {
         }
       ) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.policy.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-title", children: t("settings.policy.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         OptionSelector,
         {
           ariaLabel: t("settings.policy.title"),
@@ -36834,40 +37224,40 @@ function ToolSearchSettingsSection({ ctx, t }) {
         }
       ) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.maxResults.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-stepper", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.Button,
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-title", children: t("settings.maxResults.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-stepper", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.Button,
           {
             variant: "outline",
             size: "sm",
             className: "dts-stepper-btn",
             "aria-label": t("settings.maxResults.decrease"),
             disabled: saving || settings.maxResults <= 1,
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(MinusGlyph, {}),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(MinusGlyph, {}),
             onClick: () => void patchSettings({ maxResults: Math.max(1, settings.maxResults - 1) })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-stepper-val", children: settings.maxResults }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.Button,
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "dts-stepper-val", children: settings.maxResults }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.Button,
           {
             variant: "outline",
             size: "sm",
             className: "dts-stepper-btn",
             "aria-label": t("settings.maxResults.increase"),
             disabled: saving || settings.maxResults >= 30,
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconPlusOutlineRegular, { size: 14 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconPlusOutlineRegular, { size: 14 }),
             onClick: () => void patchSettings({ maxResults: Math.min(30, settings.maxResults + 1) })
           }
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.subagents.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-        import_dsh_client_ui_primitives18.Switch,
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-title", children: t("settings.subagents.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+        import_dsh_client_ui_primitives19.Switch,
         {
           checked: settings.applyToSubagents,
           disabled: saving,
@@ -36876,10 +37266,10 @@ function ToolSearchSettingsSection({ ctx, t }) {
         }
       ) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-title", children: t("settings.announce.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-        import_dsh_client_ui_primitives18.Switch,
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-title", children: t("settings.announce.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-row-controls", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+        import_dsh_client_ui_primitives19.Switch,
         {
           checked: settings.announceInContext,
           disabled: saving,
@@ -36888,15 +37278,15 @@ function ToolSearchSettingsSection({ ctx, t }) {
         }
       ) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-section", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-section-heading", children: t("simulator.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-search-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.Input,
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-section", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-section-heading", children: t("simulator.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-search-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.Input,
           {
             type: "text",
             className: "dts-input-grow dts-search-input",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 16 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineRegular, { size: 16 }),
             value: simQuery,
             placeholder: t("simulator.placeholder"),
             "aria-label": t("simulator.title"),
@@ -36906,56 +37296,56 @@ function ToolSearchSettingsSection({ ctx, t }) {
             }
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.Button,
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.Button,
           {
             variant: "primary",
             size: "md",
             className: "dts-sim-btn",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 16 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineRegular, { size: 16 }),
             disabled: simRunning,
             onClick: () => void runSimulation(),
             children: t("simulator.run")
           }
         )
       ] }),
-      simResults !== null ? simResults.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("simulator.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.HoverCardGroup, { className: "dts-tool-list", children: simResults.map((match) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-tool-row", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-meta", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.HoverCard,
+      simResults !== null ? simResults.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-empty", children: t("simulator.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.HoverCardGroup, { className: "dts-tool-list", children: simResults.map((match) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-tool-row", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-tool-meta", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.HoverCard,
           {
             inline: true,
             grouped: true,
             openDelayMs: 250,
             disabled: !match.description,
-            anchor: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-tool-name", children: match.name }),
-            content: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-hover-desc", children: match.description })
+            anchor: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "dts-tool-name", children: match.name }),
+            content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-hover-desc", children: match.description })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_dsh_client_ui_primitives19.Tag, { tone: "outline", children: [
           match.reason,
           " \xB7 ",
           match.score
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "quiet", children: t(`catalog.category.${match.category}`) })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "quiet", children: t(`catalog.category.${match.category}`) })
       ] }) }, match.name)) }) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-section is-last", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-section-heading", children: t("catalog.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-catalog-controls", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.Input,
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-section is-last", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-section-heading", children: t("catalog.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-catalog-controls", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.Input,
           {
             type: "search",
             className: "dts-input-grow dts-search-input",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.IconSearchOutlineRegular, { size: 16 }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineRegular, { size: 16 }),
             value: catalogSearch,
             placeholder: t("catalog.filterPlaceholder"),
             "aria-label": t("catalog.filterPlaceholder"),
             onChange: (event) => setCatalogSearch(event.target.value)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-pill-row", role: "group", "aria-label": t("catalog.title"), children: ["all", "deferred", "resident", "mcp"].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.Pill,
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-pill-row", role: "group", "aria-label": t("catalog.title"), children: ["all", "deferred", "resident", "mcp"].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.Pill,
           {
             active: catalogFilter === tab,
             "aria-pressed": catalogFilter === tab,
@@ -36965,24 +37355,24 @@ function ToolSearchSettingsSection({ ctx, t }) {
           tab
         )) })
       ] }),
-      loading ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("settings.loading") }) : filteredTools.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-empty", children: t("catalog.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.HoverCardGroup, { className: "dts-tool-list", children: filteredTools.map((tool) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dts-tool-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-            import_dsh_client_ui_primitives18.HoverCard,
+      loading ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-empty", children: t("settings.loading") }) : filteredTools.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-empty", children: t("catalog.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.HoverCardGroup, { className: "dts-tool-list", children: filteredTools.map((tool) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-tool-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "dts-tool-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+            import_dsh_client_ui_primitives19.HoverCard,
             {
               inline: true,
               grouped: true,
               openDelayMs: 250,
               disabled: !tool.description,
-              anchor: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "dts-tool-name", children: tool.name }),
-              content: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dts-hover-desc", children: tool.description })
+              anchor: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "dts-tool-name", children: tool.name }),
+              content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "dts-hover-desc", children: tool.description })
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "outline", children: tool.deferred ? t("catalog.state.deferred") : t("catalog.state.resident") }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_dsh_client_ui_primitives18.Tag, { tone: "quiet", children: t(`catalog.category.${tool.category}`) })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "outline", children: tool.deferred ? t("catalog.state.deferred") : t("catalog.state.resident") }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.Tag, { tone: "quiet", children: t(`catalog.category.${tool.category}`) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          import_dsh_client_ui_primitives18.SegmentedControl,
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          import_dsh_client_ui_primitives19.SegmentedControl,
           {
             id: safeDomId(tool.name),
             className: "dts-override-control",
@@ -37308,24 +37698,24 @@ div:has(> .dts-hover-desc) {
 `;
 
 // packages/modules/toolsearch/src/client/index.tsx
-var import_jsx_runtime32 = require("react/jsx-runtime");
-var NS10 = "dsh-toolsearch";
+var import_jsx_runtime33 = require("react/jsx-runtime");
+var NS11 = "dsh-toolsearch";
 var SECTION_ID4 = "dsh-toolsearch";
-var inject12 = ["connection", "locale", "slots"];
-function apply12(ctx) {
+var inject13 = ["connection", "locale", "slots"];
+function apply13(ctx) {
   ctx.effect(
-    () => ctx.locale.register(NS10, {
-      de: flattenDictionary13(de_default13),
-      en: flattenDictionary13(en_default13),
-      es: flattenDictionary13(es_default13),
-      fr: flattenDictionary13(fr_default13),
-      ja: flattenDictionary13(ja_default13),
-      pt: flattenDictionary13(pt_default13),
-      ru: flattenDictionary13(ru_default13),
-      zh: flattenDictionary13(zh_default13)
+    () => ctx.locale.register(NS11, {
+      de: flattenDictionary14(de_default14),
+      en: flattenDictionary14(en_default14),
+      es: flattenDictionary14(es_default14),
+      fr: flattenDictionary14(fr_default14),
+      ja: flattenDictionary14(ja_default14),
+      pt: flattenDictionary14(pt_default14),
+      ru: flattenDictionary14(ru_default14),
+      zh: flattenDictionary14(zh_default14)
     })
   );
-  const t = ctx.locale.bind(NS10);
+  const t = ctx.locale.bind(NS11);
   ctx.effect(() => {
     const style = document.createElement("style");
     style.dataset.plugin = SECTION_ID4;
@@ -37342,7 +37732,7 @@ function apply12(ctx) {
           id: SECTION_ID4,
           order: 26,
           label: () => t("settings.nav"),
-          locale: NS10,
+          locale: NS11,
           inject: () => ({ ctx, t })
         },
         ToolSearchSettingsSection
@@ -37356,26 +37746,26 @@ function apply12(ctx) {
         {
           name: "settings.section.icon",
           id: SECTION_ID4,
-          locale: NS10
+          locale: NS11
         },
-        ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_dsh_client_ui_primitives19.IconSearchOutlineMedium, { size: size ?? 16 })
+        ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_dsh_client_ui_primitives20.IconSearchOutlineMedium, { size: size ?? 16 })
       )
     )
   );
 }
 
 // packages/modules/usage/src/client/index.tsx
-var client_exports13 = {};
-__export(client_exports13, {
-  RemoteCallError: () => RemoteCallError12,
+var client_exports14 = {};
+__export(client_exports14, {
+  RemoteCallError: () => RemoteCallError13,
   UsageNavIcon: () => UsageNavIcon,
-  apply: () => apply13,
-  inject: () => inject13,
-  rpc: () => rpc10
+  apply: () => apply14,
+  inject: () => inject14,
+  rpc: () => rpc11
 });
 
 // packages/modules/usage/locale/de.json
-var de_default14 = {
+var de_default15 = {
   meta: {
     title: "Token-Verbrauch",
     description: "Lokale Token-Analyse-Seitenleiste nur f\xFCr DeepSeek Harness: Heute / 7T / 30T / Gesamt, Modellaufschl\xFCsselung, Live-LiteLLM-Preise, Verlaufsdiagramm, Ringdiagramm sowie TPS & TTFT",
@@ -37510,7 +37900,7 @@ var de_default14 = {
 };
 
 // packages/modules/usage/locale/en.json
-var en_default14 = {
+var en_default15 = {
   meta: {
     title: "Token Usage",
     description: "Local-first DeepSeek Harness token usage sidebar: today / 7D / 30D / all-time totals, per-model breakdown, live upstream LiteLLM price refresh, gradient area chart, model share donut ring, and TPS / TTFT metrics",
@@ -37645,7 +38035,7 @@ var en_default14 = {
 };
 
 // packages/modules/usage/locale/es.json
-var es_default14 = {
+var es_default15 = {
   meta: {
     title: "Uso de Tokens",
     description: "Barra lateral local de uso de tokens exclusiva para DeepSeek Harness: hoy / 7D / 30D / total, desglose por modelo, actualizaci\xF3n de precios LiteLLM, gr\xE1fico degradado, anillo por modelo y TPS / TTFT",
@@ -37780,7 +38170,7 @@ var es_default14 = {
 };
 
 // packages/modules/usage/locale/fr.json
-var fr_default14 = {
+var fr_default15 = {
   meta: {
     title: "Utilisation des Tokens",
     description: "Panneau lat\xE9ral local d\xE9di\xE9 \xE0 DeepSeek Harness : aujourd'hui / 7J / 30J / total, ventilation par mod\xE8le, rafra\xEEchissement des tarifs LiteLLM, graphique en d\xE9grad\xE9, anneau par mod\xE8le et TPS / TTFT",
@@ -37915,7 +38305,7 @@ var fr_default14 = {
 };
 
 // packages/modules/usage/locale/ja.json
-var ja_default14 = {
+var ja_default15 = {
   meta: {
     title: "\u30C8\u30FC\u30AF\u30F3\u4F7F\u7528\u91CF",
     description: "DeepSeek Harness \u5C02\u7528\u306E\u30ED\u30FC\u30AB\u30EB\u512A\u5148\u30C8\u30FC\u30AF\u30F3\u4F7F\u7528\u91CF\u30B5\u30A4\u30C9\u30D0\u30FC\uFF1A\u4ECA\u65E5\u30FB7\u65E5\u30FB30\u65E5\u30FB\u7D2F\u8A08\u306E\u7D71\u8A08\u3001\u30E2\u30C7\u30EB\u5225\u5185\u8A33\u3001\u4E0A\u6D41 LiteLLM \u4FA1\u683C\u306E\u81EA\u52D5\u66F4\u65B0\u3001\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u63A8\u79FB\u30B0\u30E9\u30D5\u3001\u30C9\u30FC\u30CA\u30C4\u6BD4\u7387\u30B0\u30E9\u30D5\u3001TPS / TTFT \u8A08\u6E2C",
@@ -38050,7 +38440,7 @@ var ja_default14 = {
 };
 
 // packages/modules/usage/locale/pt.json
-var pt_default14 = {
+var pt_default15 = {
   meta: {
     title: "Uso de Tokens",
     description: "Painel lateral local exclusivo do DeepSeek Harness: hoje / 7D / 30D / total, estat\xEDsticas por modelo, atualiza\xE7\xE3o de pre\xE7os LiteLLM, gr\xE1fico em degrad\xEA, anel por modelo e TPS / TTFT",
@@ -38185,7 +38575,7 @@ var pt_default14 = {
 };
 
 // packages/modules/usage/locale/ru.json
-var ru_default14 = {
+var ru_default15 = {
   meta: {
     title: "\u0420\u0430\u0441\u0445\u043E\u0434 \u0442\u043E\u043A\u0435\u043D\u043E\u0432",
     description: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u0430\u044F \u0431\u043E\u043A\u043E\u0432\u0430\u044F \u043F\u0430\u043D\u0435\u043B\u044C \u0443\u0447\u0451\u0442\u0430 \u0442\u043E\u043A\u0435\u043D\u043E\u0432 \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F DeepSeek Harness: \u0441\u0435\u0433\u043E\u0434\u043D\u044F / 7\u0434 / 30\u0434 / \u0432\u0441\u0435\u0433\u043E, \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u043F\u043E \u043C\u043E\u0434\u0435\u043B\u044F\u043C, \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0446\u0435\u043D LiteLLM, \u0433\u0440\u0430\u0434\u0438\u0435\u043D\u0442\u043D\u044B\u0439 \u0433\u0440\u0430\u0444\u0438\u043A, \u043A\u043E\u043B\u044C\u0446\u0435\u0432\u0430\u044F \u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0430 \u0438 TPS / TTFT",
@@ -38320,7 +38710,7 @@ var ru_default14 = {
 };
 
 // packages/modules/usage/locale/zh.json
-var zh_default14 = {
+var zh_default15 = {
   meta: {
     title: "Token \u7528\u91CF",
     description: "\u9762\u5411 DeepSeek Harness \u7684\u672C\u5730\u4F18\u5148 Token \u7528\u91CF\u7EDF\u8BA1\u4FA7\u8FB9\u680F\uFF1A\u6DB5\u76D6\u4ECA\u5929 / \u4E00\u5468 / \u4E00\u6708 / \u603B\u8BA1\u7528\u91CF\u3001\u5206\u6A21\u578B\u7EDF\u8BA1\u3001\u6BCF\u6B21\u5B9E\u65F6\u5237\u65B0\u4E0A\u6E38 LiteLLM \u5B9A\u4EF7\u3001\u6E10\u53D8\u8D8B\u52BF\u56FE\u3001\u73AF\u5F62\u5360\u6BD4\u56FE\u4E0E TPS / TTFT \u6027\u80FD\u76D1\u63A7",
@@ -38455,12 +38845,12 @@ var zh_default14 = {
 };
 
 // packages/modules/usage/src/client/locale.ts
-function flattenDictionary14(source, prefix = "") {
+function flattenDictionary15(source, prefix = "") {
   const out = {};
   for (const [key, value] of Object.entries(source)) {
     const next = prefix ? `${prefix}.${key}` : key;
     if (value && typeof value === "object" && !Array.isArray(value)) {
-      Object.assign(out, flattenDictionary14(value, next));
+      Object.assign(out, flattenDictionary15(value, next));
     } else if (typeof value === "string") {
       out[next] = value;
     }
@@ -39639,11 +40029,11 @@ div:has(> .du-hover-card) {
 `;
 
 // packages/modules/usage/src/client/UsagePage.tsx
-var import_react32 = require("react");
-var import_dsh_client_ui_primitives20 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react33 = require("react");
+var import_dsh_client_ui_primitives21 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/usage/src/client/charts.tsx
-var import_react31 = require("react");
+var import_react32 = require("react");
 
 // packages/modules/usage/src/client/format.ts
 var CNY_PER_USD = 7.2;
@@ -39725,7 +40115,7 @@ function modelColor(model) {
 }
 
 // packages/modules/usage/src/client/charts.tsx
-var import_jsx_runtime33 = require("react/jsx-runtime");
+var import_jsx_runtime34 = require("react/jsx-runtime");
 var DEEPSEEK_WHALE_PATH = "M22.9168 1.43018C22.6713 1.31018 22.5658 1.53918 22.4223 1.65519C22.3733 1.69269 22.3318 1.74169 22.2903 1.78669C21.9317 2.1697 21.5127 2.42121 20.9657 2.39121C20.1657 2.34621 19.4827 2.59771 18.8787 3.20973C18.7502 2.45521 18.3236 2.0047 17.6746 1.71569C17.3351 1.56568 16.9916 1.41518 16.7536 1.08867C16.5876 0.856163 16.5421 0.597155 16.4591 0.341647C16.4061 0.187643 16.3536 0.0301382 16.1761 0.00363739C15.9836 -0.0263635 15.9081 0.135141 15.8326 0.270145C15.5306 0.822162 15.4136 1.43018 15.4251 2.0462C15.4516 3.43174 16.0366 4.53527 17.1991 5.3203C17.3311 5.4103 17.3651 5.5003 17.3236 5.63181C17.2441 5.90231 17.1501 6.16482 17.0671 6.43533C17.0141 6.60784 16.9351 6.64584 16.7501 6.57033C16.1121 6.30383 15.5611 5.90931 15.074 5.4328C14.2475 4.63328 13.5 3.75075 12.568 3.05973C12.349 2.89822 12.13 2.74822 11.9034 2.60522C10.9524 1.68169 12.028 0.923165 12.277 0.833162C12.5375 0.739159 12.3675 0.41615 11.5259 0.42015C10.6844 0.42365 9.91439 0.705658 8.93286 1.08117C8.78935 1.13767 8.63835 1.17867 8.48384 1.21267C7.59332 1.04367 6.66829 1.00617 5.70226 1.11517C3.88321 1.31768 2.43016 2.1777 1.36213 3.64575C0.0790928 5.4103 -0.222916 7.41536 0.146595 9.50642C0.535106 11.7105 1.66014 13.535 3.38869 14.9616C5.18125 16.4406 7.24581 17.1657 9.60138 17.0266C11.0319 16.9441 12.6245 16.7526 14.421 15.2321C14.874 15.4576 15.3496 15.5476 16.1381 15.6151C16.7456 15.6716 17.3306 15.5851 17.7836 15.4911C18.4931 15.3411 18.4441 14.6841 18.1876 14.5636C16.1081 13.595 16.5646 13.9891 16.1496 13.67C17.2061 12.42 18.8202 10.1979 19.3182 7.17235C19.3672 6.83834 19.4297 6.36783 19.4222 6.09732C19.4182 5.93231 19.4562 5.86831 19.6447 5.84931C20.1657 5.78931 20.6712 5.64681 21.1357 5.3913C22.4833 4.65528 23.0268 3.44624 23.1548 1.9972C23.1738 1.77569 23.1508 1.54668 22.9168 1.43018ZM11.1749 14.4736C9.15936 12.889 8.18184 12.3675 7.77832 12.39C7.40081 12.4125 7.46881 12.8445 7.55182 13.126C7.63882 13.404 7.75182 13.5955 7.91033 13.8396C8.01983 14.0011 8.09533 14.2411 7.80083 14.4216C7.15181 14.8231 6.02327 14.2866 5.97027 14.2601C4.65673 13.4865 3.5587 12.4655 2.78467 11.069C2.03715 9.72493 1.60314 8.28289 1.53164 6.74384C1.51264 6.37233 1.62214 6.24082 1.99215 6.17332C2.47916 6.08332 2.98118 6.06432 3.46769 6.13582C5.52476 6.43633 7.27581 7.35586 8.74385 8.8129C9.58188 9.64243 10.2159 10.634 10.8689 11.6025C11.5634 12.631 12.3105 13.611 13.262 14.4146C13.598 14.6961 13.866 14.9101 14.1225 15.0681C13.349 15.1546 12.058 15.1731 11.1749 14.4746L11.1749 14.4736ZM12.141 8.25988C12.141 8.09488 12.273 7.96338 12.439 7.96338C12.4765 7.96338 12.5105 7.97088 12.541 7.98188C12.5825 7.99688 12.6205 8.01938 12.6505 8.05338C12.7035 8.10588 12.7335 8.18088 12.7335 8.25988C12.7335 8.42489 12.6015 8.55639 12.4355 8.55639C12.2695 8.55639 12.141 8.42489 12.141 8.25988ZM15.1415 9.79893C14.949 9.87793 14.7565 9.94544 14.5715 9.95294C14.2845 9.96794 13.9715 9.85143 13.8015 9.70893C13.5375 9.48742 13.3485 9.36342 13.2695 8.97691C13.2355 8.8119 13.2545 8.55639 13.2845 8.40989C13.3525 8.09438 13.277 7.89187 13.0545 7.70787C12.8735 7.55786 12.643 7.51636 12.39 7.51636C12.2955 7.51636 12.209 7.47486 12.1445 7.44136C12.039 7.38886 11.9519 7.25735 12.035 7.09585C12.0615 7.04335 12.19 6.91584 12.22 6.89334C12.5635 6.69784 12.9595 6.76184 13.326 6.90834C13.6655 7.04735 13.9225 7.30236 14.292 7.66287C14.6695 8.09838 14.7375 8.21838 14.9525 8.54539C15.1225 8.8009 15.277 9.06341 15.3831 9.36392C15.4471 9.55142 15.3641 9.70493 15.1415 9.79893Z";
 function ModelWhaleIcon({
   color,
@@ -39733,7 +40123,7 @@ function ModelWhaleIcon({
   className
 }) {
   const height = Math.round(size * (17.04 / 23.16) * 100) / 100;
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
     "svg",
     {
       width: size,
@@ -39743,7 +40133,7 @@ function ModelWhaleIcon({
       "aria-hidden": "true",
       className: className ? `du-whale-icon ${className}` : "du-whale-icon",
       style: { width: size, height, flexShrink: 0, display: "block" },
-      children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: DEEPSEEK_WHALE_PATH, fill: color })
+      children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("path", { d: DEEPSEEK_WHALE_PATH, fill: color })
     }
   );
 }
@@ -39824,11 +40214,11 @@ function GradientTrendChart({
   currency,
   t
 }) {
-  const uid = (0, import_react31.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [hoverIdx, setHoverIdx] = (0, import_react31.useState)(null);
-  const wrapRef = (0, import_react31.useRef)(null);
-  const [box, setBox] = (0, import_react31.useState)({ width: 520, height: 280 });
-  (0, import_react31.useEffect)(() => {
+  const uid = (0, import_react32.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const [hoverIdx, setHoverIdx] = (0, import_react32.useState)(null);
+  const wrapRef = (0, import_react32.useRef)(null);
+  const [box, setBox] = (0, import_react32.useState)({ width: 520, height: 280 });
+  (0, import_react32.useEffect)(() => {
     const el = wrapRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const applySize = (w, h) => {
@@ -39858,14 +40248,14 @@ function GradientTrendChart({
   const plotW = Math.max(100, width - padLeft - padRight);
   const plotH = Math.max(100, height - padTop - padBottom);
   const baselineY = padTop + plotH;
-  const values = (0, import_react31.useMemo)(
+  const values = (0, import_react32.useMemo)(
     () => series.map((bucket) => metric === "cost" ? bucket.costUsd : bucket.tokens.total),
     [series, metric]
   );
-  const rawMax = (0, import_react31.useMemo)(() => values.reduce((acc, v) => v > acc ? v : acc, 0), [values]);
-  const maxVal = (0, import_react31.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
+  const rawMax = (0, import_react32.useMemo)(() => values.reduce((acc, v) => v > acc ? v : acc, 0), [values]);
+  const maxVal = (0, import_react32.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
   const hasAnyData = rawMax > 0;
-  const points = (0, import_react31.useMemo)(() => {
+  const points = (0, import_react32.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     return values.map((v, i) => {
@@ -39875,14 +40265,14 @@ function GradientTrendChart({
       return { x, y };
     });
   }, [series.length, values, maxVal, padLeft, plotW, chartStyle, baselineY, plotH]);
-  const linePath = (0, import_react31.useMemo)(() => buildMonotonePath(points), [points]);
-  const areaPath = (0, import_react31.useMemo)(() => {
+  const linePath = (0, import_react32.useMemo)(() => buildMonotonePath(points), [points]);
+  const areaPath = (0, import_react32.useMemo)(() => {
     if (points.length === 0 || !linePath) return "";
     const first = points[0];
     const last = points[points.length - 1];
     return `${linePath} L ${last.x.toFixed(2)} ${baselineY.toFixed(2)} L ${first.x.toFixed(2)} ${baselineY.toFixed(2)} Z`;
   }, [points, linePath, baselineY]);
-  const yTicks = (0, import_react31.useMemo)(() => {
+  const yTicks = (0, import_react32.useMemo)(() => {
     const steps = 4;
     return Array.from({ length: steps + 1 }, (_, i) => {
       const ratio = i / steps;
@@ -39892,7 +40282,7 @@ function GradientTrendChart({
       return { y, label, ratio };
     });
   }, [maxVal, padTop, plotH, metric, currency]);
-  const xTickIndices = (0, import_react31.useMemo)(() => {
+  const xTickIndices = (0, import_react32.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     if (count <= 7) return series.map((_, i) => i);
@@ -39912,11 +40302,11 @@ function GradientTrendChart({
   const barGradId = `du-bar-${uid}`;
   const lineGradId = `du-line-${uid}`;
   if (!hasAnyData) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-chart-empty", "data-testid": "trend-chart-empty", children: t("chart.empty") });
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-chart-empty", "data-testid": "trend-chart-empty", children: t("chart.empty") });
   }
   const slotW = series.length > 0 ? plotW / series.length : plotW;
   const barW = Math.max(4, Math.min(28, slotW * 0.62));
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
     "div",
     {
       ref: wrapRef,
@@ -39924,7 +40314,7 @@ function GradientTrendChart({
       onMouseLeave: () => setHoverIdx(null),
       "data-testid": "gradient-trend-chart",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
           "svg",
           {
             className: "du-trend-svg",
@@ -39932,24 +40322,24 @@ function GradientTrendChart({
             role: "img",
             "aria-label": t("chart.trendTitle"),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("defs", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("linearGradient", { id: areaGradId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "0%", stopColor: accentStroke, stopOpacity: "0.34" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "55%", stopColor: accentLight, stopOpacity: "0.11" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "100%", stopColor: accentStroke, stopOpacity: "0.0" })
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("defs", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("linearGradient", { id: areaGradId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "0%", stopColor: accentStroke, stopOpacity: "0.34" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "55%", stopColor: accentLight, stopOpacity: "0.11" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "100%", stopColor: accentStroke, stopOpacity: "0.0" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("linearGradient", { id: lineGradId, x1: "0", y1: "0", x2: "1", y2: "0", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "0%", stopColor: accentLight }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "50%", stopColor: accentStroke }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "100%", stopColor: metric === "cost" ? "#0D9488" : "#2563EB" })
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("linearGradient", { id: lineGradId, x1: "0", y1: "0", x2: "1", y2: "0", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "0%", stopColor: accentLight }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "50%", stopColor: accentStroke }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "100%", stopColor: metric === "cost" ? "#0D9488" : "#2563EB" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("linearGradient", { id: barGradId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "0%", stopColor: accentLight, stopOpacity: "0.95" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "100%", stopColor: accentStroke, stopOpacity: "0.62" })
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("linearGradient", { id: barGradId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "0%", stopColor: accentLight, stopOpacity: "0.95" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "100%", stopColor: accentStroke, stopOpacity: "0.62" })
                 ] })
               ] }),
-              yTicks.map((tick, idx) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("g", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              yTicks.map((tick, idx) => /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("g", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "line",
                   {
                     x1: padLeft,
@@ -39959,7 +40349,7 @@ function GradientTrendChart({
                     className: idx === yTicks.length - 1 ? "du-grid-baseline" : "du-grid-line"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "text",
                   {
                     x: padLeft - 8,
@@ -39970,9 +40360,9 @@ function GradientTrendChart({
                   }
                 )
               ] }, idx)),
-              chartStyle === "area" ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: areaPath, fill: `url(#${areaGradId})` }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              chartStyle === "area" ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("path", { d: areaPath, fill: `url(#${areaGradId})` }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "path",
                   {
                     d: linePath,
@@ -39984,7 +40374,7 @@ function GradientTrendChart({
                   }
                 ),
                 points.length <= 16 && points.map(
-                  (pt, i) => values[i] > 0 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                  (pt, i) => values[i] > 0 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                     "circle",
                     {
                       cx: pt.x,
@@ -40001,7 +40391,7 @@ function GradientTrendChart({
                 const barH = val > 0 ? Math.max(3, baselineY - pt.y) : 1.5;
                 const y = baselineY - barH;
                 const isHovered = hoverIdx === i;
-                return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "rect",
                   {
                     x: pt.x - barW / 2,
@@ -40015,8 +40405,8 @@ function GradientTrendChart({
                   series[i].key
                 );
               }),
-              activePoint && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("g", { className: "du-hover-guide", pointerEvents: "none", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              activePoint && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("g", { className: "du-hover-guide", pointerEvents: "none", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "line",
                   {
                     x1: activePoint.x,
@@ -40029,8 +40419,8 @@ function GradientTrendChart({
                     opacity: "0.65"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("circle", { cx: activePoint.x, cy: activePoint.y, r: "7.5", fill: accentStroke, opacity: "0.18" }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("circle", { cx: activePoint.x, cy: activePoint.y, r: "7.5", fill: accentStroke, opacity: "0.18" }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "circle",
                   {
                     cx: activePoint.x,
@@ -40046,7 +40436,7 @@ function GradientTrendChart({
                 const pt = points[idx];
                 const bucket = series[idx];
                 if (!pt || !bucket) return null;
-                return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "text",
                   {
                     x: pt.x,
@@ -40061,7 +40451,7 @@ function GradientTrendChart({
               points.map((pt, i) => {
                 const left = i === 0 ? padLeft : (points[i - 1].x + pt.x) / 2;
                 const right = i === points.length - 1 ? width - padRight : (pt.x + points[i + 1].x) / 2;
-                return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "rect",
                   {
                     x: left,
@@ -40078,7 +40468,7 @@ function GradientTrendChart({
             ]
           }
         ),
-        activeBucket && activePoint && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        activeBucket && activePoint && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
           "div",
           {
             className: `du-chart-tooltip ${tooltipOnLeft ? "is-left" : "is-right"}`,
@@ -40087,29 +40477,29 @@ function GradientTrendChart({
             },
             role: "status",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-head", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-title", children: activeBucket.key.replace("T", " ") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-reqs", children: t("common.requestsCount", { count: activeBucket.requests }) })
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-head", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-title", children: activeBucket.key.replace("T", " ") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-reqs", children: t("common.requestsCount", { count: activeBucket.requests }) })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-main", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTokensExact(activeBucket.tokens.total) }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-cost du-num", children: formatCurrency(activeBucket.costUsd, currency) })
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-main", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTokensExact(activeBucket.tokens.total) }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-cost du-num", children: formatCurrency(activeBucket.costUsd, currency) })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-grid", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("tokens.input") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.input) }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("tokens.cacheRead") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.cacheRead) }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("tokens.output") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.output) }),
-                activeBucket.tokens.reasoning > 0 && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("tokens.reasoning") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.reasoning) })
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-grid", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("tokens.input") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.input) }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("tokens.cacheRead") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.cacheRead) }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("tokens.output") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.output) }),
+                activeBucket.tokens.reasoning > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("tokens.reasoning") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTokensCompact(activeBucket.tokens.reasoning) })
                 ] })
               ] }),
-              activeBucket.topModels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-tip-models", children: activeBucket.topModels.slice(0, 3).map((slice) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-model-row", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-model-name", children: slice.model }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTokensCompact(slice.tokens) })
+              activeBucket.topModels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-tip-models", children: activeBucket.topModels.slice(0, 3).map((slice) => /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-model-row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-model-name", children: slice.model }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTokensCompact(slice.tokens) })
               ] }, slice.model)) })
             ]
           }
@@ -40169,13 +40559,13 @@ function ModelDonutChart({
   onSelectModel,
   t
 }) {
-  const [hoveredId, setHoveredId] = (0, import_react31.useState)(null);
-  const slices = (0, import_react31.useMemo)(
+  const [hoveredId, setHoveredId] = (0, import_react32.useState)(null);
+  const slices = (0, import_react32.useMemo)(
     () => buildDonutSlices(models, metric, t("chart.others")),
     [models, metric, t]
   );
   if (slices.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-chart-empty", "data-testid": "donut-chart-empty", children: t("chart.empty") });
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-chart-empty", "data-testid": "donut-chart-empty", children: t("chart.empty") });
   }
   const size = 176;
   const cx = size / 2;
@@ -40194,9 +40584,9 @@ function ModelDonutChart({
   });
   const activeId = hoveredId ?? selectedModel;
   const activeSlice = activeId ? slices.find((s) => s.id === activeId) : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-donut-layout", "data-testid": "model-donut-chart", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-donut-stage", onMouseLeave: () => setHoveredId(null), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-donut-layout", "data-testid": "model-donut-chart", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-donut-stage", onMouseLeave: () => setHoveredId(null), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
         "svg",
         {
           className: "du-donut-svg",
@@ -40204,7 +40594,7 @@ function ModelDonutChart({
           role: "img",
           "aria-label": t("chart.donutTitle"),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
               "circle",
               {
                 cx,
@@ -40215,10 +40605,10 @@ function ModelDonutChart({
                 strokeWidth
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("g", { transform: `rotate(-90 ${cx} ${cy})`, children: arcs.map(({ slice, drawLen, offset }) => {
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("g", { transform: `rotate(-90 ${cx} ${cy})`, children: arcs.map(({ slice, drawLen, offset }) => {
               const isHighlighted = activeId === null || activeId === slice.id;
               const isFocused = activeId === slice.id;
-              return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                 "circle",
                 {
                   cx,
@@ -40244,20 +40634,20 @@ function ModelDonutChart({
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-donut-center", "aria-live": "polite", children: activeSlice ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-donut-center-label", title: activeSlice.label, children: activeSlice.label }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-donut-center-value du-num", children: formatPercent2(activeSlice.share, 1) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-donut-center-sub du-num", children: metric === "cost" ? formatCurrency(activeSlice.costUsd, currency) : formatTokensCompact(activeSlice.tokens) })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-donut-center-label", children: t("chart.modelsCount", { count: models.length }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-donut-center-value du-num", children: metric === "cost" ? formatCurrency(totalCostUsd, currency) : formatTokensCompact(totalTokens) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-donut-center-sub du-num", children: metric === "cost" ? formatTokensCompact(totalTokens) : formatCurrency(totalCostUsd, currency) })
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-donut-center", "aria-live": "polite", children: activeSlice ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-donut-center-label", title: activeSlice.label, children: activeSlice.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-donut-center-value du-num", children: formatPercent2(activeSlice.share, 1) }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-donut-center-sub du-num", children: metric === "cost" ? formatCurrency(activeSlice.costUsd, currency) : formatTokensCompact(activeSlice.tokens) })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-donut-center-label", children: t("chart.modelsCount", { count: models.length }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-donut-center-value du-num", children: metric === "cost" ? formatCurrency(totalCostUsd, currency) : formatTokensCompact(totalTokens) }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-donut-center-sub du-num", children: metric === "cost" ? formatTokensCompact(totalTokens) : formatCurrency(totalCostUsd, currency) })
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("ul", { className: "du-donut-legend", "aria-label": t("chart.donutTitle"), children: slices.map((slice) => {
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("ul", { className: "du-donut-legend", "aria-label": t("chart.donutTitle"), children: slices.map((slice) => {
       const isSelected = selectedModel === slice.id;
       const isDimmed = activeId !== null && activeId !== slice.id;
-      return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
         "button",
         {
           type: "button",
@@ -40269,10 +40659,10 @@ function ModelDonutChart({
             onSelectModel(selectedModel === slice.id ? null : slice.id);
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(ModelWhaleIcon, { color: slice.color, size: 15 }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-legend-name", title: slice.label, children: slice.label }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-legend-pct du-num", children: formatPercent2(slice.share, 1) }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-legend-val du-num", children: metric === "cost" ? formatCurrency(slice.costUsd, currency) : formatTokensCompact(slice.tokens) })
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ModelWhaleIcon, { color: slice.color, size: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-legend-name", title: slice.label, children: slice.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-legend-pct du-num", children: formatPercent2(slice.share, 1) }),
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-legend-val du-num", children: metric === "cost" ? formatCurrency(slice.costUsd, currency) : formatTokensCompact(slice.tokens) })
           ]
         }
       ) }, slice.id);
@@ -40290,13 +40680,13 @@ function UsageHeatmap({
   currency,
   t
 }) {
-  const wrapRef = (0, import_react31.useRef)(null);
-  const [hoverState, setHoverState] = (0, import_react31.useState)(null);
+  const wrapRef = (0, import_react32.useRef)(null);
+  const [hoverState, setHoverState] = (0, import_react32.useState)(null);
   const days = heatmap.days;
   const weekCount = Math.max(1, Math.ceil(days.length / 7));
   const svgW = HEATMAP_PAD_LEFT + weekCount * HEATMAP_PITCH + HEATMAP_PAD_RIGHT;
   const svgH = HEATMAP_PAD_TOP + 7 * HEATMAP_PITCH + 2;
-  const monthLabels = (0, import_react31.useMemo)(() => {
+  const monthLabels = (0, import_react32.useMemo)(() => {
     const rawMonths = t("heatmap.months").split(",");
     const labels = [];
     let lastMonth = -1;
@@ -40316,7 +40706,7 @@ function UsageHeatmap({
     }
     return labels;
   }, [days, weekCount, t]);
-  const weekdays = (0, import_react31.useMemo)(() => {
+  const weekdays = (0, import_react32.useMemo)(() => {
     const parts = t("heatmap.weekdays").split(",");
     return [
       { row: 1, label: parts[0]?.trim() || "Mon" },
@@ -40336,7 +40726,7 @@ function UsageHeatmap({
     setHoverState({ idx, x: cx, y, onLeft, above });
   };
   const hoveredDay = hoverState !== null ? days[hoverState.idx] : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
     "div",
     {
       ref: wrapRef,
@@ -40344,7 +40734,7 @@ function UsageHeatmap({
       onMouseLeave: () => setHoverState(null),
       "data-testid": "usage-heatmap",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-heatmap-stage", onScroll: () => setHoverState(null), children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-heatmap-stage", onScroll: () => setHoverState(null), children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
           "svg",
           {
             className: "du-heatmap-svg",
@@ -40352,7 +40742,7 @@ function UsageHeatmap({
             role: "img",
             "aria-label": t("heatmap.title"),
             children: [
-              monthLabels.map((m) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              monthLabels.map((m) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                 "text",
                 {
                   x: HEATMAP_PAD_LEFT + m.week * HEATMAP_PITCH,
@@ -40362,7 +40752,7 @@ function UsageHeatmap({
                 },
                 `${m.week}-${m.text}`
               )),
-              weekdays.map((wd) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              weekdays.map((wd) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                 "text",
                 {
                   x: HEATMAP_PAD_LEFT - 6,
@@ -40379,7 +40769,7 @@ function UsageHeatmap({
                 const x = HEATMAP_PAD_LEFT + col * HEATMAP_PITCH;
                 const y = HEATMAP_PAD_TOP + row * HEATMAP_PITCH;
                 const isHovered = hoverState?.idx === idx;
-                return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "rect",
                   {
                     x,
@@ -40396,7 +40786,7 @@ function UsageHeatmap({
             ]
           }
         ) }),
-        hoveredDay && hoverState && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        hoveredDay && hoverState && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
           "div",
           {
             className: `du-heatmap-tooltip ${hoverState.onLeft ? "is-left" : "is-right"} ${hoverState.above ? "is-above" : "is-below"}`,
@@ -40406,28 +40796,28 @@ function UsageHeatmap({
             },
             role: "status",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-head", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-title du-num", children: hoveredDay.date }),
-                hoveredDay.requests > 0 && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-reqs", children: t("common.requestsCount", { count: hoveredDay.requests }) })
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-head", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-title du-num", children: hoveredDay.date }),
+                hoveredDay.requests > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-reqs", children: t("common.requestsCount", { count: hoveredDay.requests }) })
               ] }),
-              hoveredDay.tokens > 0 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-hm-tip-body", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-hm-tip-main", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num du-strong", children: formatTokensExact(hoveredDay.tokens) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-cost du-num", children: formatCurrency(hoveredDay.costUsd, currency) })
+              hoveredDay.tokens > 0 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-hm-tip-body", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-hm-tip-main", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num du-strong", children: formatTokensExact(hoveredDay.tokens) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-cost du-num", children: formatCurrency(hoveredDay.costUsd, currency) })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-hm-tip-sub", children: t("common.sessionsCount", { count: hoveredDay.sessions }) })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-hm-tip-empty", children: t("heatmap.noActivity") })
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-hm-tip-sub", children: t("common.sessionsCount", { count: hoveredDay.sessions }) })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-hm-tip-empty", children: t("heatmap.noActivity") })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-heatmap-foot", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-heatmap-legend", "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("heatmap.less") }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-hm-swatch du-hm-l0" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-hm-swatch du-hm-l1" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-hm-swatch du-hm-l2" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-hm-swatch du-hm-l3" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-hm-swatch du-hm-l4" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("heatmap.more") })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-heatmap-foot", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-heatmap-legend", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("heatmap.less") }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-hm-swatch du-hm-l0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-hm-swatch du-hm-l1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-hm-swatch du-hm-l2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-hm-swatch du-hm-l3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-hm-swatch du-hm-l4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("heatmap.more") })
         ] }) })
       ]
     }
@@ -40439,11 +40829,11 @@ function PerfTrendChart({
   scope,
   t
 }) {
-  const uid = (0, import_react31.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [hoverIdx, setHoverIdx] = (0, import_react31.useState)(null);
-  const wrapRef = (0, import_react31.useRef)(null);
-  const [box, setBox] = (0, import_react31.useState)({ width: 560, height: 196 });
-  (0, import_react31.useEffect)(() => {
+  const uid = (0, import_react32.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const [hoverIdx, setHoverIdx] = (0, import_react32.useState)(null);
+  const wrapRef = (0, import_react32.useRef)(null);
+  const [box, setBox] = (0, import_react32.useState)({ width: 560, height: 196 });
+  (0, import_react32.useEffect)(() => {
     const el = wrapRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const applySize = (w, h) => {
@@ -40473,7 +40863,7 @@ function PerfTrendChart({
   const plotW = Math.max(100, width - padLeft - padRight);
   const plotH = Math.max(80, height - padTop - padBottom);
   const baselineY = padTop + plotH;
-  const values = (0, import_react31.useMemo)(() => {
+  const values = (0, import_react32.useMemo)(() => {
     return series.map((bucket) => {
       const p = bucket.perf;
       if (!p) return null;
@@ -40485,13 +40875,13 @@ function PerfTrendChart({
       return p[s] ?? null;
     });
   }, [series, kind, scope]);
-  const rawMax = (0, import_react31.useMemo)(
+  const rawMax = (0, import_react32.useMemo)(
     () => values.reduce((acc, v) => v !== null && v > acc ? v : acc, 0),
     [values]
   );
-  const maxVal = (0, import_react31.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
+  const maxVal = (0, import_react32.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
   const hasAnyData = rawMax > 0;
-  const coords = (0, import_react31.useMemo)(() => {
+  const coords = (0, import_react32.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     return values.map((v, i) => {
@@ -40502,7 +40892,7 @@ function PerfTrendChart({
       return { x, y };
     });
   }, [series.length, values, maxVal, padLeft, plotW, baselineY, plotH]);
-  const segments = (0, import_react31.useMemo)(() => {
+  const segments = (0, import_react32.useMemo)(() => {
     const out = [];
     let current = [];
     for (const pt of coords) {
@@ -40516,7 +40906,7 @@ function PerfTrendChart({
     if (current.length > 0) out.push(current);
     return out;
   }, [coords]);
-  const yTicks = (0, import_react31.useMemo)(() => {
+  const yTicks = (0, import_react32.useMemo)(() => {
     const steps = 4;
     return Array.from({ length: steps + 1 }, (_, i) => {
       const ratio = i / steps;
@@ -40526,7 +40916,7 @@ function PerfTrendChart({
       return { y, label };
     });
   }, [maxVal, padTop, plotH, kind]);
-  const xTickIndices = (0, import_react31.useMemo)(() => {
+  const xTickIndices = (0, import_react32.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     if (count <= 7) return series.map((_, i) => i);
@@ -40545,9 +40935,9 @@ function PerfTrendChart({
   const activePoint = hoverIdx !== null ? coords[hoverIdx] ?? void 0 : void 0;
   const tooltipOnLeft = activePoint ? activePoint.x > width * 0.56 : false;
   if (!hasAnyData) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "du-chart-empty du-perf-empty", "data-testid": "perf-trend-empty", children: t("perf.noSamples") });
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-chart-empty du-perf-empty", "data-testid": "perf-trend-empty", children: t("perf.noSamples") });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
     "div",
     {
       ref: wrapRef,
@@ -40555,7 +40945,7 @@ function PerfTrendChart({
       onMouseLeave: () => setHoverIdx(null),
       "data-testid": "perf-trend-chart",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
           "svg",
           {
             className: "du-trend-svg",
@@ -40563,18 +40953,18 @@ function PerfTrendChart({
             role: "img",
             "aria-label": kind === "tps" ? t("perf.tpsDetailTitle") : t("perf.ttftDetailTitle"),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("defs", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("linearGradient", { id: areaGradId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "0%", stopColor: accentStroke, stopOpacity: "0.28" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "100%", stopColor: accentStroke, stopOpacity: "0.0" })
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("defs", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("linearGradient", { id: areaGradId, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "0%", stopColor: accentStroke, stopOpacity: "0.28" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "100%", stopColor: accentStroke, stopOpacity: "0.0" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("linearGradient", { id: lineGradId, x1: "0", y1: "0", x2: "1", y2: "0", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "0%", stopColor: accentLight }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("stop", { offset: "100%", stopColor: accentStroke })
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("linearGradient", { id: lineGradId, x1: "0", y1: "0", x2: "1", y2: "0", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "0%", stopColor: accentLight }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("stop", { offset: "100%", stopColor: accentStroke })
                 ] })
               ] }),
-              yTicks.map((tick, idx) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("g", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              yTicks.map((tick, idx) => /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("g", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "line",
                   {
                     x1: padLeft,
@@ -40584,7 +40974,7 @@ function PerfTrendChart({
                     className: idx === yTicks.length - 1 ? "du-grid-baseline" : "du-grid-line"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "text",
                   {
                     x: padLeft - 8,
@@ -40597,7 +40987,7 @@ function PerfTrendChart({
               ] }, idx)),
               segments.map((seg, sIdx) => {
                 if (seg.length === 1) {
-                  return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                  return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                     "circle",
                     {
                       cx: seg[0].x,
@@ -40612,9 +41002,9 @@ function PerfTrendChart({
                 const first = seg[0];
                 const last = seg[seg.length - 1];
                 const area = `${line} L ${last.x.toFixed(2)} ${baselineY.toFixed(2)} L ${first.x.toFixed(2)} ${baselineY.toFixed(2)} Z`;
-                return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("g", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: area, fill: `url(#${areaGradId})` }),
-                  /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("g", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("path", { d: area, fill: `url(#${areaGradId})` }),
+                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                     "path",
                     {
                       d: line,
@@ -40628,7 +41018,7 @@ function PerfTrendChart({
                 ] }, `seg-${sIdx}`);
               }),
               coords.map(
-                (pt, i) => pt && series.length <= 24 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                (pt, i) => pt && series.length <= 24 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "circle",
                   {
                     cx: pt.x,
@@ -40640,8 +41030,8 @@ function PerfTrendChart({
                   series[i].key
                 ) : null
               ),
-              activePoint && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("g", { className: "du-hover-guide", pointerEvents: "none", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              activePoint && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("g", { className: "du-hover-guide", pointerEvents: "none", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "line",
                   {
                     x1: activePoint.x,
@@ -40654,8 +41044,8 @@ function PerfTrendChart({
                     opacity: "0.65"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("circle", { cx: activePoint.x, cy: activePoint.y, r: "7", fill: accentStroke, opacity: "0.18" }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("circle", { cx: activePoint.x, cy: activePoint.y, r: "7", fill: accentStroke, opacity: "0.18" }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "circle",
                   {
                     cx: activePoint.x,
@@ -40671,7 +41061,7 @@ function PerfTrendChart({
                 const bucket = series[idx];
                 if (!bucket) return null;
                 const x = series.length === 1 ? padLeft + plotW / 2 : padLeft + idx / (series.length - 1) * plotW;
-                return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "text",
                   {
                     x,
@@ -40689,7 +41079,7 @@ function PerfTrendChart({
                 const nextX = i === series.length - 1 ? width - padRight : padLeft + (i + 1) / Math.max(1, series.length - 1) * plotW;
                 const left = i === 0 ? padLeft : (prevX + x) / 2;
                 const right = i === series.length - 1 ? width - padRight : (x + nextX) / 2;
-                return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
                   "rect",
                   {
                     x: left,
@@ -40708,50 +41098,50 @@ function PerfTrendChart({
             ]
           }
         ),
-        activeBucket && activePoint && activeBucket.perf && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        activeBucket && activePoint && activeBucket.perf && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
           "div",
           {
             className: `du-chart-tooltip ${tooltipOnLeft ? "is-left" : "is-right"}`,
             style: { left: `${activePoint.x / width * 100}%` },
             role: "status",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-head", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-tip-title", children: activeBucket.key.replace("T", " ") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "du-tip-reqs du-num", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-head", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-tip-title", children: activeBucket.key.replace("T", " ") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-tip-reqs du-num", children: [
                   "n=",
                   kind === "tps" ? activeBucket.perf.tpsSamples : activeBucket.perf.ttftSamples
                 ] })
               ] }),
-              kind === "tps" ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-grid", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("perf.scopeEndToEnd") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "du-num", children: [
+              kind === "tps" ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-grid", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("perf.scopeEndToEnd") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-num", children: [
                   formatTps(activeBucket.perf.avgTps),
                   " tok/s"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("perf.scopeDecode") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "du-num", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("perf.scopeDecode") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-num", children: [
                   formatTps(activeBucket.perf.decodeTps),
                   " tok/s"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("perf.scopeMeanReq") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "du-num", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("perf.scopeMeanReq") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-num", children: [
                   formatTps(activeBucket.perf.meanReqTps),
                   " tok/s"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("perf.scopeP50") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "du-num", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("perf.scopeP50") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-num", children: [
                   formatTps(activeBucket.perf.p50Tps),
                   " tok/s"
                 ] })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "du-tip-grid", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: t("perf.scopeMean") }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.avgTtftMs) }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "P50" }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.p50TtftMs) }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "P90" }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.p90TtftMs) }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "P95" }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.p95TtftMs) })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tip-grid", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("perf.scopeMean") }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.avgTtftMs) }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "P50" }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.p50TtftMs) }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "P90" }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.p90TtftMs) }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "P95" }),
+                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTtft(activeBucket.perf.p95TtftMs) })
               ] })
             ]
           }
@@ -40762,7 +41152,7 @@ function PerfTrendChart({
 }
 
 // packages/modules/usage/src/client/rpc.ts
-var RemoteCallError12 = class extends Error {
+var RemoteCallError13 = class extends Error {
   constructor(code, message, details) {
     super(message);
     this.code = code;
@@ -40770,11 +41160,11 @@ var RemoteCallError12 = class extends Error {
     this.name = "RemoteCallError";
   }
 };
-function unwrapRemote12(result) {
+function unwrapRemote13(result) {
   if (result && typeof result === "object" && "ok" in result) {
     if (result.ok) return result.value;
     const error = result.error ?? {};
-    throw new RemoteCallError12(
+    throw new RemoteCallError13(
       error.code ?? "usage/error",
       error.message ?? "Usage request failed",
       error.details
@@ -40782,7 +41172,7 @@ function unwrapRemote12(result) {
   }
   return result;
 }
-function remoteNamespace9(ctx) {
+function remoteNamespace10(ctx) {
   try {
     const remote = (typeof ctx?.get === "function" ? ctx.get("remote") : void 0) ?? ctx?.remote;
     return remote?.dshUsage;
@@ -40790,11 +41180,11 @@ function remoteNamespace9(ctx) {
     return void 0;
   }
 }
-async function rpc10(ctx, endpoint, payload = {}, signal) {
-  const namespace = remoteNamespace9(ctx);
+async function rpc11(ctx, endpoint, payload = {}, signal) {
+  const namespace = remoteNamespace10(ctx);
   const method = namespace?.[endpoint];
   if (typeof method === "function") {
-    return unwrapRemote12(await method.call(namespace, payload, signal));
+    return unwrapRemote13(await method.call(namespace, payload, signal));
   }
   const response = await ctx.connection.rpc.call(
     "/api",
@@ -40802,11 +41192,11 @@ async function rpc10(ctx, endpoint, payload = {}, signal) {
     { args: { endpoint, payload } },
     signal
   );
-  return unwrapRemote12(response);
+  return unwrapRemote13(response);
 }
 
 // packages/modules/usage/src/client/UsagePage.tsx
-var import_jsx_runtime34 = require("react/jsx-runtime");
+var import_jsx_runtime35 = require("react/jsx-runtime");
 var SNAPSHOT_STORAGE_KEY = "dsh-usage:snapshot:v3";
 var CURRENCY_STORAGE_KEY = "dsh-usage:currency:v1";
 var PERIOD_STORAGE_KEY = "dsh-usage:period:v1";
@@ -40856,40 +41246,40 @@ function currentTzOffsetMinutes() {
   return -(/* @__PURE__ */ new Date()).getTimezoneOffset();
 }
 function UsageDashboardPage({ ctx, t }) {
-  const [snapshot2, setSnapshot] = (0, import_react32.useState)(
+  const [snapshot2, setSnapshot] = (0, import_react33.useState)(
     () => loadInitialSnapshot()
   );
-  const [period, setPeriod] = (0, import_react32.useState)(() => loadInitialPeriod());
-  const [currency, setCurrency] = (0, import_react32.useState)(() => loadInitialCurrency());
-  const [trendMetric, setTrendMetric] = (0, import_react32.useState)("tokens");
-  const [chartStyle, setChartStyle] = (0, import_react32.useState)("area");
-  const [donutMetric, setDonutMetric] = (0, import_react32.useState)("tokens");
-  const [selectedModel, setSelectedModel] = (0, import_react32.useState)(null);
-  const [sortKey, setSortKey] = (0, import_react32.useState)("tokens");
-  const [sortDesc, setSortDesc] = (0, import_react32.useState)(true);
-  const [perfModal, setPerfModal] = (0, import_react32.useState)(null);
-  const [tpsScope, setTpsScope] = (0, import_react32.useState)("avgTps");
-  const [ttftScope, setTtftScope] = (0, import_react32.useState)("avgTtftMs");
-  const [loading, setLoading] = (0, import_react32.useState)(snapshot2 === null);
-  const [refreshing, setRefreshing] = (0, import_react32.useState)(false);
-  const [error, setError] = (0, import_react32.useState)("");
-  const mountedRef = (0, import_react32.useRef)(true);
-  const updatePeriod = (0, import_react32.useCallback)((next) => {
+  const [period, setPeriod] = (0, import_react33.useState)(() => loadInitialPeriod());
+  const [currency, setCurrency] = (0, import_react33.useState)(() => loadInitialCurrency());
+  const [trendMetric, setTrendMetric] = (0, import_react33.useState)("tokens");
+  const [chartStyle, setChartStyle] = (0, import_react33.useState)("area");
+  const [donutMetric, setDonutMetric] = (0, import_react33.useState)("tokens");
+  const [selectedModel, setSelectedModel] = (0, import_react33.useState)(null);
+  const [sortKey, setSortKey] = (0, import_react33.useState)("tokens");
+  const [sortDesc, setSortDesc] = (0, import_react33.useState)(true);
+  const [perfModal, setPerfModal] = (0, import_react33.useState)(null);
+  const [tpsScope, setTpsScope] = (0, import_react33.useState)("avgTps");
+  const [ttftScope, setTtftScope] = (0, import_react33.useState)("avgTtftMs");
+  const [loading, setLoading] = (0, import_react33.useState)(snapshot2 === null);
+  const [refreshing, setRefreshing] = (0, import_react33.useState)(false);
+  const [error, setError] = (0, import_react33.useState)("");
+  const mountedRef = (0, import_react33.useRef)(true);
+  const updatePeriod = (0, import_react33.useCallback)((next) => {
     setPeriod(next);
     setSelectedModel(null);
     writeStorage(PERIOD_STORAGE_KEY, next);
   }, []);
-  const updateCurrency = (0, import_react32.useCallback)((next) => {
+  const updateCurrency = (0, import_react33.useCallback)((next) => {
     setCurrency(next);
     writeStorage(CURRENCY_STORAGE_KEY, next);
   }, []);
-  (0, import_react32.useEffect)(() => {
+  (0, import_react33.useEffect)(() => {
     mountedRef.current = true;
     const controller = new AbortController();
     const tzOffsetMinutes = currentTzOffsetMinutes();
     void (async () => {
       try {
-        const fast = await rpc10(
+        const fast = await rpc11(
           ctx,
           "snapshot",
           { forceScan: false, refreshPricing: false, tzOffsetMinutes },
@@ -40901,7 +41291,7 @@ function UsageDashboardPage({ ctx, t }) {
         setError("");
         setLoading(false);
         try {
-          const repriced = await rpc10(
+          const repriced = await rpc11(
             ctx,
             "refreshPricing",
             { tzOffsetMinutes },
@@ -40923,12 +41313,12 @@ function UsageDashboardPage({ ctx, t }) {
       controller.abort();
     };
   }, [ctx]);
-  const handleManualRefresh = (0, import_react32.useCallback)(async () => {
+  const handleManualRefresh = (0, import_react33.useCallback)(async () => {
     if (refreshing) return;
     setRefreshing(true);
     setError("");
     try {
-      const fresh = await rpc10(ctx, "refresh", {
+      const fresh = await rpc11(ctx, "refresh", {
         forceScan: true,
         refreshPricing: true,
         tzOffsetMinutes: currentTzOffsetMinutes()
@@ -40946,7 +41336,7 @@ function UsageDashboardPage({ ctx, t }) {
     }
   }, [ctx, refreshing]);
   const activePeriod = snapshot2?.periods[period] ?? null;
-  const modelColorIndex = (0, import_react32.useMemo)(() => {
+  const modelColorIndex = (0, import_react33.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     const list = activePeriod?.models ?? [];
     for (const row of list) {
@@ -40954,7 +41344,7 @@ function UsageDashboardPage({ ctx, t }) {
     }
     return map;
   }, [activePeriod]);
-  const sortedModels = (0, import_react32.useMemo)(() => {
+  const sortedModels = (0, import_react33.useMemo)(() => {
     const rows = [...activePeriod?.models ?? []];
     const dir = sortDesc ? -1 : 1;
     rows.sort((a, b) => {
@@ -40984,7 +41374,7 @@ function UsageDashboardPage({ ctx, t }) {
     });
     return rows;
   }, [activePeriod, sortKey, sortDesc]);
-  const toggleSort = (0, import_react32.useCallback)(
+  const toggleSort = (0, import_react33.useCallback)(
     (nextKey) => {
       if (sortKey === nextKey) {
         setSortDesc((prev) => !prev);
@@ -40995,13 +41385,13 @@ function UsageDashboardPage({ ctx, t }) {
     },
     [sortKey]
   );
-  const fmtTok = (0, import_react32.useCallback)((value) => formatTokensCompact(value), []);
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-page", "data-testid": "dsh-usage-page", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-content", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("header", { className: "du-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-head-copy", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-title-row", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "du-title", children: t("page.title") }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-toolbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives20.SegmentedControl,
+  const fmtTok = (0, import_react33.useCallback)((value) => formatTokensCompact(value), []);
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-page", "data-testid": "dsh-usage-page", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-content", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("header", { className: "du-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-head-copy", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-title-row", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h1", { className: "du-title", children: t("page.title") }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-toolbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+          import_dsh_client_ui_primitives21.SegmentedControl,
           {
             id: "du-currency-control",
             label: t("controls.currency"),
@@ -41014,35 +41404,35 @@ function UsageDashboardPage({ ctx, t }) {
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives20.Button,
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+          import_dsh_client_ui_primitives21.Button,
           {
             variant: "outline",
             size: "sm",
             disabled: refreshing,
             onClick: () => void handleManualRefresh(),
             className: "du-refresh-btn",
-            icon: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: `du-spin-wrap ${refreshing ? "is-spinning" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconRefreshOutlineRegular, { size: 14 }) }),
+            icon: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: `du-spin-wrap ${refreshing ? "is-spinning" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_dsh_client_ui_primitives21.IconRefreshOutlineRegular, { size: 14 }) }),
             children: refreshing ? t("controls.refreshing") : t("controls.refresh")
           }
         )
       ] })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-alert", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconWarningOutlineRegular, { size: 15 }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: error })
+    error && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-alert", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_dsh_client_ui_primitives21.IconWarningOutlineRegular, { size: 15 }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: error })
     ] }),
-    loading && !snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-skeleton-stack", "aria-busy": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-period-grid", children: PERIODS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-period-card du-skeleton-card" }, p)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-charts-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-card du-skeleton-chart" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-card du-skeleton-chart" })
+    loading && !snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-skeleton-stack", "aria-busy": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-period-grid", children: PERIODS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-period-card du-skeleton-card" }, p)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-charts-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-card du-skeleton-chart" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-card du-skeleton-chart" })
       ] })
-    ] }) : snapshot2 && activePeriod ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("section", { className: "du-period-grid", "aria-label": t("periods.ariaLabel"), children: PERIODS.map((key) => {
+    ] }) : snapshot2 && activePeriod ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("section", { className: "du-period-grid", "aria-label": t("periods.ariaLabel"), children: PERIODS.map((key) => {
         const data = snapshot2.periods[key];
         const isActive = period === key;
-        return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
           "button",
           {
             type: "button",
@@ -41051,11 +41441,11 @@ function UsageDashboardPage({ ctx, t }) {
             onClick: () => updatePeriod(key),
             "data-period": key,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-period-top", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-period-name", children: t(`periods.${key}`) }),
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-period-cost du-num", children: formatCurrency(data.costUsd, currency) })
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-period-top", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-period-name", children: t(`periods.${key}`) }),
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-period-cost du-num", children: formatCurrency(data.costUsd, currency) })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
                 "div",
                 {
                   className: "du-period-tokens du-num",
@@ -41063,30 +41453,30 @@ function UsageDashboardPage({ ctx, t }) {
                   children: fmtTok(data.tokens.total)
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-period-meta", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("common.requestsCount", { count: data.requests }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "\xB7" }),
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("common.sessionsCount", { count: data.sessions }) })
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-period-meta", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: t("common.requestsCount", { count: data.requests }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "\xB7" }),
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: t("common.sessionsCount", { count: data.sessions }) })
               ] })
             ]
           },
           key
         );
       }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "du-charts-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card du-card-trend", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "du-card-title", children: trendMetric === "cost" ? t("chart.costTrendTitle") : t("chart.trendTitle") }),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("p", { className: "du-card-desc", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "du-charts-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-card du-card-trend", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-card-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "du-card-title", children: trendMetric === "cost" ? t("chart.costTrendTitle") : t("chart.trendTitle") }),
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("p", { className: "du-card-desc", children: [
                 t(`periods.${period}`),
                 " \xB7 ",
                 t(`granularity.${activePeriod.granularity}`)
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card-controls", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-                import_dsh_client_ui_primitives20.SegmentedControl,
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-card-controls", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+                import_dsh_client_ui_primitives21.SegmentedControl,
                 {
                   id: "du-trend-metric",
                   label: t("chart.metricSwitch"),
@@ -41099,8 +41489,8 @@ function UsageDashboardPage({ ctx, t }) {
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-                import_dsh_client_ui_primitives20.SegmentedControl,
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+                import_dsh_client_ui_primitives21.SegmentedControl,
                 {
                   id: "du-trend-style",
                   label: t("chart.styleSwitch"),
@@ -41115,7 +41505,7 @@ function UsageDashboardPage({ ctx, t }) {
               )
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             GradientTrendChart,
             {
               series: activePeriod.series,
@@ -41126,14 +41516,14 @@ function UsageDashboardPage({ ctx, t }) {
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card du-card-donut", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "du-card-title", children: t("chart.donutTitle") }),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "du-card-desc", children: t("chart.modelsCount", { count: activePeriod.models.length }) })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-card du-card-donut", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-card-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "du-card-title", children: t("chart.donutTitle") }),
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "du-card-desc", children: t("chart.modelsCount", { count: activePeriod.models.length }) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-              import_dsh_client_ui_primitives20.SegmentedControl,
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+              import_dsh_client_ui_primitives21.SegmentedControl,
               {
                 id: "du-donut-metric",
                 label: t("chart.metricSwitch"),
@@ -41147,7 +41537,7 @@ function UsageDashboardPage({ ctx, t }) {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             ModelDonutChart,
             {
               models: activePeriod.models,
@@ -41162,12 +41552,12 @@ function UsageDashboardPage({ ctx, t }) {
           )
         ] })
       ] }),
-      snapshot2.heatmap && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "du-card du-heatmap-card", "aria-label": t("heatmap.title"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-card-head", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "du-card-title", children: t("heatmap.title") }) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(UsageHeatmap, { heatmap: snapshot2.heatmap, currency, t })
+      snapshot2.heatmap && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "du-card du-heatmap-card", "aria-label": t("heatmap.title"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-card-head", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "du-card-title", children: t("heatmap.title") }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(UsageHeatmap, { heatmap: snapshot2.heatmap, currency, t })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "du-telemetry-grid", "aria-label": t("perf.sectionLabel"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "du-telemetry-grid", "aria-label": t("perf.sectionLabel"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
           "button",
           {
             type: "button",
@@ -41175,21 +41565,21 @@ function UsageDashboardPage({ ctx, t }) {
             onClick: () => setPerfModal("tps"),
             "data-testid": "tps-metric-card",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-metric-head", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-metric-label", children: t("perf.tpsLabel") }),
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-metric-icons", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconGaugeOutlineRegular, { size: 15, className: "du-metric-icon" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-metric-head", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-metric-label", children: t("perf.tpsLabel") }),
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-metric-icons", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_dsh_client_ui_primitives21.IconGaugeOutlineRegular, { size: 15, className: "du-metric-icon" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_dsh_client_ui_primitives21.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-metric-value du-num", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-metric-value du-num", children: [
                 formatTps(activePeriod.performance.avgTps),
-                activePeriod.performance.avgTps !== null && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-metric-unit", children: "tok/s" })
+                activePeriod.performance.avgTps !== null && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-metric-unit", children: "tok/s" })
               ] })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
           "button",
           {
             type: "button",
@@ -41197,23 +41587,23 @@ function UsageDashboardPage({ ctx, t }) {
             onClick: () => setPerfModal("ttft"),
             "data-testid": "ttft-metric-card",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-metric-head", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-metric-label", children: t("perf.ttftLabel") }),
-                /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-metric-icons", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconClockOutlineRegular, { size: 15, className: "du-metric-icon" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_dsh_client_ui_primitives20.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-metric-head", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-metric-label", children: t("perf.ttftLabel") }),
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-metric-icons", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_dsh_client_ui_primitives21.IconClockOutlineRegular, { size: 15, className: "du-metric-icon" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_dsh_client_ui_primitives21.IconChevronRightOutlineRegular, { size: 14, className: "du-metric-chevron" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-metric-value du-num", children: formatTtft(activePeriod.performance.avgTtftMs) })
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-metric-value du-num", children: formatTtft(activePeriod.performance.avgTtftMs) })
             ]
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "du-card du-table-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-card-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "du-card-title", children: t("table.title") }) }),
-          selectedModel && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-table-actions", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-            import_dsh_client_ui_primitives20.Button,
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "du-card du-table-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-card-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "du-card-title", children: t("table.title") }) }),
+          selectedModel && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-table-actions", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+            import_dsh_client_ui_primitives21.Button,
             {
               variant: "ghost",
               size: "sm",
@@ -41222,10 +41612,10 @@ function UsageDashboardPage({ ctx, t }) {
             }
           ) })
         ] }),
-        sortedModels.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-empty-table", children: t("table.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-table-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("table", { className: "du-table", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { className: "du-col-model", children: t("table.colModel") }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+        sortedModels.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-empty-table", children: t("table.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-table-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("table", { className: "du-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { className: "du-col-model", children: t("table.colModel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               SortHeader,
               {
                 active: sortKey === "tokens",
@@ -41234,7 +41624,7 @@ function UsageDashboardPage({ ctx, t }) {
                 onClick: () => toggleSort("tokens")
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               SortHeader,
               {
                 active: sortKey === "cacheHit",
@@ -41243,8 +41633,8 @@ function UsageDashboardPage({ ctx, t }) {
                 onClick: () => toggleSort("cacheHit")
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: t("table.colOutput") }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: t("table.colOutput") }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               SortHeader,
               {
                 active: sortKey === "cost",
@@ -41253,7 +41643,7 @@ function UsageDashboardPage({ ctx, t }) {
                 onClick: () => toggleSort("cost")
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               SortHeader,
               {
                 active: sortKey === "tps",
@@ -41262,7 +41652,7 @@ function UsageDashboardPage({ ctx, t }) {
                 onClick: () => toggleSort("tps")
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               SortHeader,
               {
                 active: sortKey === "ttft",
@@ -41271,7 +41661,7 @@ function UsageDashboardPage({ ctx, t }) {
                 onClick: () => toggleSort("ttft")
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               SortHeader,
               {
                 active: sortKey === "requests",
@@ -41281,7 +41671,7 @@ function UsageDashboardPage({ ctx, t }) {
               }
             ) })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("tbody", { children: sortedModels.map((row) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("tbody", { children: sortedModels.map((row) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             ModelTableRow,
             {
               row,
@@ -41297,8 +41687,8 @@ function UsageDashboardPage({ ctx, t }) {
           )) })
         ] }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-        import_dsh_client_ui_primitives20.Modal,
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+        import_dsh_client_ui_primitives21.Modal,
         {
           open: perfModal !== null,
           onClose: () => setPerfModal(null),
@@ -41306,7 +41696,7 @@ function UsageDashboardPage({ ctx, t }) {
           description: `${t(`periods.${period}`)} \xB7 ${t(`granularity.${activePeriod.granularity}`)}`,
           closeLabel: t("common.close"),
           className: "du-perf-modal",
-          children: perfModal === "tps" ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+          children: perfModal === "tps" ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             TpsDetailContent,
             {
               period: activePeriod,
@@ -41315,7 +41705,7 @@ function UsageDashboardPage({ ctx, t }) {
               modelColorIndex,
               t
             }
-          ) : perfModal === "ttft" ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+          ) : perfModal === "ttft" ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             TtftDetailContent,
             {
               period: activePeriod,
@@ -41336,15 +41726,15 @@ function SortHeader({
   desc,
   onClick
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
     "button",
     {
       type: "button",
       className: `du-sort-btn ${active ? "is-active" : ""}`,
       onClick,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: label }),
-        active && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-sort-arrow", children: desc ? "\u2193" : "\u2191" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: label }),
+        active && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-sort-arrow", children: desc ? "\u2193" : "\u2191" })
       ]
     }
   );
@@ -41359,60 +41749,60 @@ function ModelTableRow({
   onToggleSelect,
   t
 }) {
-  const pricingCard = /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-hover-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-hover-title", children: row.model }),
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-hover-kv", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("pricing.statusLabel") }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("code", { children: row.pricing.status }),
-      row.pricing.source && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: t("pricing.matchLabel") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("code", { children: row.pricing.source })
+  const pricingCard = /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-hover-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-hover-title", children: row.model }),
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-hover-kv", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: t("pricing.statusLabel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("code", { children: row.pricing.status }),
+      row.pricing.source && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: t("pricing.matchLabel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("code", { children: row.pricing.source })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { children: [
         t("tokens.input"),
         " / 1M"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatRatePerMTok(row.pricing.input, currency) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: formatRatePerMTok(row.pricing.input, currency) }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { children: [
         t("tokens.cacheRead"),
         " / 1M"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatRatePerMTok(row.pricing.cacheRead, currency) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: formatRatePerMTok(row.pricing.cacheRead, currency) }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { children: [
         t("tokens.output"),
         " / 1M"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatRatePerMTok(row.pricing.output, currency) })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: formatRatePerMTok(row.pricing.output, currency) })
     ] }),
-    row.pricing.timePriced && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-hover-note", children: t("pricing.offPeakNote", {
+    row.pricing.timePriced && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-hover-note", children: t("pricing.offPeakNote", {
       offPeak: row.offPeakRequests,
       peak: row.peakRequests
     }) })
   ] });
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
     "tr",
     {
       className: `du-row ${selected ? "is-selected" : ""} ${dimmed ? "is-dimmed" : ""}`,
       onClick: onToggleSelect,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-col-model", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-model-cell", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ModelWhaleIcon, { color, size: 15 }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-            import_dsh_client_ui_primitives20.HoverCard,
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-col-model", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-model-cell", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ModelWhaleIcon, { color, size: 15 }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+            import_dsh_client_ui_primitives21.HoverCard,
             {
               inline: true,
               variant: "compact",
-              anchor: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-model-name", children: row.model }),
+              anchor: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-model-name", children: row.model }),
               content: pricingCard
             }
           )
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("td", { className: "du-num-cell", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tok-stack", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num du-strong", title: formatTokensExact(row.tokens.total), children: fmtTok(row.tokens.total) }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-sub-cell du-num", children: formatPercent2(row.shareTokens, 1) })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("td", { className: "du-num-cell", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-tok-stack", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num du-strong", title: formatTokensExact(row.tokens.total), children: fmtTok(row.tokens.total) }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-sub-cell du-num", children: formatPercent2(row.shareTokens, 1) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-mini-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-mini-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             "span",
             {
               style: {
@@ -41422,37 +41812,37 @@ function ModelTableRow({
             }
           ) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tok-stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: fmtTok(row.tokens.input + row.tokens.cacheRead) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-sub-cell du-num", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-tok-stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: fmtTok(row.tokens.input + row.tokens.cacheRead) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-sub-cell du-num", children: [
             t("tokens.cacheShort"),
             " ",
             formatPercent2(row.cacheHitRate, 0)
           ] })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tok-stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: fmtTok(row.tokens.output + row.tokens.reasoning) }),
-          row.tokens.reasoning > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-sub-cell du-num", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-tok-stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: fmtTok(row.tokens.output + row.tokens.reasoning) }),
+          row.tokens.reasoning > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-sub-cell du-num", children: [
             t("tokens.reasonShort"),
             " ",
             fmtTok(row.tokens.reasoning)
           ] })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num du-strong", children: row.pricing.status === "unpriced" ? "\u2014" : formatCurrency(row.costUsd, currency) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tok-stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: row.performance.avgTps !== null ? `${formatTps(row.performance.avgTps)}` : "\u2014" }),
-          row.performance.tpsSamples > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-sub-cell du-num", children: "tok/s" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num du-strong", children: row.pricing.status === "unpriced" ? "\u2014" : formatCurrency(row.costUsd, currency) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-tok-stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: row.performance.avgTps !== null ? `${formatTps(row.performance.avgTps)}` : "\u2014" }),
+          row.performance.tpsSamples > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-sub-cell du-num", children: "tok/s" })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tok-stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: formatTtft(row.performance.avgTtftMs) }),
-          row.performance.p50TtftMs !== null && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-sub-cell du-num", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-tok-stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: formatTtft(row.performance.avgTtftMs) }),
+          row.performance.p50TtftMs !== null && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-sub-cell du-num", children: [
             "P50 ",
             formatTtft(row.performance.p50TtftMs)
           ] })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-tok-stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-num", children: row.requests.toLocaleString() }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-sub-cell du-num", children: t("common.sessionsCount", { count: row.sessions }) })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-tok-stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-num", children: row.requests.toLocaleString() }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-sub-cell du-num", children: t("common.sessionsCount", { count: row.sessions }) })
         ] }) })
       ]
     }
@@ -41466,49 +41856,49 @@ function TpsDetailContent({
   t
 }) {
   const perf = period.performance;
-  const rows = (0, import_react32.useMemo)(
+  const rows = (0, import_react33.useMemo)(
     () => period.models.filter((m) => m.performance.tpsSamples > 0).sort((a, b) => (b.performance.avgTps ?? 0) - (a.performance.avgTps ?? 0)),
     [period.models]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-modal-body", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi-grid", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeEndToEnd") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-modal-body", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeEndToEnd") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
           formatTps(perf.avgTps),
-          perf.avgTps !== null && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-unit", children: "tok/s" })
+          perf.avgTps !== null && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-unit", children: "tok/s" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeDecode") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeDecode") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
           formatTps(perf.decodeTps),
-          perf.decodeTps !== null && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-unit", children: "tok/s" })
+          perf.decodeTps !== null && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-unit", children: "tok/s" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeMeanReq") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeMeanReq") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
           formatTps(perf.meanReqTps),
-          perf.meanReqTps !== null && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-unit", children: "tok/s" })
+          perf.meanReqTps !== null && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-unit", children: "tok/s" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: "P50 / P95" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: "P50 / P95" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
           formatTps(perf.p50Tps),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-unit", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-unit", children: [
             " / ",
             formatTps(perf.p95Tps)
           ] })
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-section-title", children: t("perf.trendTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives20.SegmentedControl,
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-section", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-section-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-section-title", children: t("perf.trendTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+          import_dsh_client_ui_primitives21.SegmentedControl,
           {
             id: "du-tps-scope",
             label: t("perf.scopeSwitch"),
@@ -41524,37 +41914,37 @@ function TpsDetailContent({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(PerfTrendChart, { series: period.series, kind: "tps", scope, t })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PerfTrendChart, { series: period.series, kind: "tps", scope, t })
     ] }),
-    rows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-perf-section-head", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-section-title", children: t("perf.byModelTitle") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-perf-table-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("table", { className: "du-table du-perf-table", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("tr", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { className: "du-col-model", children: t("table.colModel") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: t("perf.scopeEndToEnd") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: t("perf.scopeDecode") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: t("perf.scopeMeanReq") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: "P50" }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: "P95" }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: t("perf.colSamples") })
+    rows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-section", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-perf-section-head", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-section-title", children: t("perf.byModelTitle") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-perf-table-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("table", { className: "du-table du-perf-table", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { className: "du-col-model", children: t("table.colModel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: t("perf.scopeEndToEnd") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: t("perf.scopeDecode") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: t("perf.scopeMeanReq") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: "P50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: "P95" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: t("perf.colSamples") })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("tr", { className: "du-perf-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-col-model", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-model-cell", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("tr", { className: "du-perf-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-col-model", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-model-cell", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               ModelWhaleIcon,
               {
                 color: modelColorIndex.get(row.model) ?? "#94A3B8",
                 size: 14
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-model-name", children: row.model })
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-model-name", children: row.model })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num du-strong", children: formatTps(row.performance.avgTps) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.decodeTps) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.meanReqTps) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.p50Tps) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.p95Tps) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: row.performance.tpsSamples })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num du-strong", children: formatTps(row.performance.avgTps) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.decodeTps) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.meanReqTps) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.p50Tps) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: formatTps(row.performance.p95Tps) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: row.performance.tpsSamples })
         ] }, row.model)) })
       ] }) })
     ] })
@@ -41568,48 +41958,48 @@ function TtftDetailContent({
   t
 }) {
   const perf = period.performance;
-  const rows = (0, import_react32.useMemo)(
+  const rows = (0, import_react33.useMemo)(
     () => period.models.filter((m) => m.performance.ttftSamples > 0).sort(
       (a, b) => (a.performance.avgTtftMs ?? Number.MAX_SAFE_INTEGER) - (b.performance.avgTtftMs ?? Number.MAX_SAFE_INTEGER)
     ),
     [period.models]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-modal-body", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi-grid", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeMean") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-val du-num", children: formatTtft(perf.avgTtftMs) })
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-modal-body", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeMean") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-val du-num", children: formatTtft(perf.avgTtftMs) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeP50") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-val du-num", children: formatTtft(perf.p50TtftMs) })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeP50") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-val du-num", children: formatTtft(perf.p50TtftMs) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: "P90 / P95" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: "P90 / P95" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
           formatTtft(perf.p90TtftMs),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-unit", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-unit", children: [
             " / ",
             formatTtft(perf.p95TtftMs)
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-kpi", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeRange") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-kpi", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-kpi-label", children: t("perf.scopeRange") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-val du-num", children: [
           formatTtft(perf.minTtftMs),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "du-perf-kpi-unit", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "du-perf-kpi-unit", children: [
             " ~ ",
             formatTtft(perf.maxTtftMs)
           ] })
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-section-title", children: t("perf.trendTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_dsh_client_ui_primitives20.SegmentedControl,
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-section", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-section-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-section-title", children: t("perf.trendTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+          import_dsh_client_ui_primitives21.SegmentedControl,
           {
             id: "du-ttft-scope",
             label: t("perf.scopeSwitch"),
@@ -41625,35 +42015,35 @@ function TtftDetailContent({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(PerfTrendChart, { series: period.series, kind: "ttft", scope, t })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PerfTrendChart, { series: period.series, kind: "ttft", scope, t })
     ] }),
-    rows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-perf-section", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-perf-section-head", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-perf-section-title", children: t("perf.byModelTitle") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-perf-table-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("table", { className: "du-table du-perf-table", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("tr", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { className: "du-col-model", children: t("table.colModel") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: t("perf.scopeMean") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: "P50" }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: "P90" }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: "P95" }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("th", { children: t("perf.colSamples") })
+    rows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-perf-section", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-perf-section-head", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-perf-section-title", children: t("perf.byModelTitle") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "du-perf-table-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("table", { className: "du-table du-perf-table", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { className: "du-col-model", children: t("table.colModel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: t("perf.scopeMean") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: "P50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: "P90" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: "P95" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("th", { children: t("perf.colSamples") })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("tr", { className: "du-perf-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-col-model", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-model-cell", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("tr", { className: "du-perf-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-col-model", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "du-model-cell", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               ModelWhaleIcon,
               {
                 color: modelColorIndex.get(row.model) ?? "#94A3B8",
                 size: 14
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "du-model-name", children: row.model })
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "du-model-name", children: row.model })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num du-strong", children: formatTtft(row.performance.avgTtftMs) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: formatTtft(row.performance.p50TtftMs) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: formatTtft(row.performance.p90TtftMs) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: formatTtft(row.performance.p95TtftMs) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("td", { className: "du-num-cell du-num", children: row.performance.ttftSamples })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num du-strong", children: formatTtft(row.performance.avgTtftMs) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: formatTtft(row.performance.p50TtftMs) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: formatTtft(row.performance.p90TtftMs) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: formatTtft(row.performance.p95TtftMs) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("td", { className: "du-num-cell du-num", children: row.performance.ttftSamples })
         ] }, row.model)) })
       ] }) })
     ] })
@@ -41661,12 +42051,12 @@ function TtftDetailContent({
 }
 
 // packages/modules/usage/src/client/index.tsx
-var import_jsx_runtime35 = require("react/jsx-runtime");
-var NS11 = "dsh-usage";
+var import_jsx_runtime36 = require("react/jsx-runtime");
+var NS12 = "dsh-usage";
 var PANEL_ID = "dsh-usage";
 function UsageNavIcon({ size, active }) {
   const s = size ?? 16;
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
     "svg",
     {
       width: s,
@@ -41680,28 +42070,28 @@ function UsageNavIcon({ size, active }) {
       "aria-hidden": "true",
       style: { display: "block", flexShrink: 0 },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("circle", { cx: "8", cy: "8", r: "5.75", opacity: "0.32" }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("path", { d: "M8 2.25 A5.75 5.75 0 0 1 13.55 9.5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("path", { d: "M5.1 9.8 L7.1 7.8 L8.7 9.1 L11.1 6.3" })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("circle", { cx: "8", cy: "8", r: "5.75", opacity: "0.32" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("path", { d: "M8 2.25 A5.75 5.75 0 0 1 13.55 9.5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("path", { d: "M5.1 9.8 L7.1 7.8 L8.7 9.1 L11.1 6.3" })
       ]
     }
   );
 }
-var inject13 = ["connection", "locale", "slots"];
-function apply13(ctx) {
+var inject14 = ["connection", "locale", "slots"];
+function apply14(ctx) {
   ctx.effect(
-    () => ctx.locale.register(NS11, {
-      de: flattenDictionary14(de_default14),
-      en: flattenDictionary14(en_default14),
-      es: flattenDictionary14(es_default14),
-      fr: flattenDictionary14(fr_default14),
-      ja: flattenDictionary14(ja_default14),
-      pt: flattenDictionary14(pt_default14),
-      ru: flattenDictionary14(ru_default14),
-      zh: flattenDictionary14(zh_default14)
+    () => ctx.locale.register(NS12, {
+      de: flattenDictionary15(de_default15),
+      en: flattenDictionary15(en_default15),
+      es: flattenDictionary15(es_default15),
+      fr: flattenDictionary15(fr_default15),
+      ja: flattenDictionary15(ja_default15),
+      pt: flattenDictionary15(pt_default15),
+      ru: flattenDictionary15(ru_default15),
+      zh: flattenDictionary15(zh_default15)
     })
   );
-  const t = ctx.locale.bind(NS11);
+  const t = ctx.locale.bind(NS12);
   ctx.effect(() => {
     const style = document.createElement("style");
     style.dataset.plugin = PANEL_ID;
@@ -41718,7 +42108,7 @@ function apply13(ctx) {
           id: PANEL_ID,
           order: 15,
           label: () => t("panel.nav"),
-          locale: NS11
+          locale: NS12
         },
         UsageNavIcon
       )
@@ -41731,7 +42121,7 @@ function apply13(ctx) {
         {
           name: "main",
           key: PANEL_ID,
-          locale: NS11,
+          locale: NS12,
           inject: () => ({ ctx, t })
         },
         UsageDashboardPage
@@ -41741,37 +42131,37 @@ function apply13(ctx) {
 }
 
 // packages/modules/workflow/src/client/index.tsx
-var client_exports14 = {};
-__export(client_exports14, {
-  RemoteCallError: () => RemoteCallError13,
+var client_exports15 = {};
+__export(client_exports15, {
+  RemoteCallError: () => RemoteCallError14,
   SessionStore: () => SessionStore,
   WorkflowCommandIcon: () => WorkflowCommandIcon,
   WorkflowInputDock: () => WorkflowInputDock,
   WorkflowTurnCard: () => WorkflowTurnCard,
   __resetLastRunTabs: () => __resetLastRunTabs,
   __resetWorkflowStores: () => __resetWorkflowStores,
-  apply: () => apply14,
+  apply: () => apply15,
   buildNativeSubagentChatAddress: () => buildNativeSubagentChatAddress,
   buildTurnCardView: () => buildTurnCardView,
   hasNativeSubagentSidebarChat: () => hasNativeSubagentSidebarChat,
   hasSidebarChatBridge: () => hasSidebarChatBridge,
-  inject: () => inject14,
+  inject: () => inject15,
   lastRunFor: () => lastRunFor,
   lastRunNameFor: () => lastRunNameFor,
   matchesCommandLabel: () => matchesCommandLabel2,
   openActorConversationTab: () => openActorConversationTab,
   rememberRun: () => rememberRun,
   resolveRunTabIdentity: () => resolveRunTabIdentity,
-  rpc: () => rpc11,
+  rpc: () => rpc12,
   selectActiveRuns: () => selectActiveRuns,
   selectDockRuns: () => selectDockRuns,
   sessionStoreFor: () => sessionStoreFor,
   useAccess: () => useAccess
 });
-var import_react47 = require("react");
+var import_react48 = require("react");
 
 // packages/modules/workflow/locale/de.json
-var de_default15 = {
+var de_default16 = {
   meta: {
     title: "Dynamische Workflows",
     description: "Orchestrieren Sie Multi-Agenten-Workflows im Chat mit /workflow, Vorab-Pr\xFCfung, Live-Phasen-Zeitachse, Parallelit\xE4ts- und Modellsteuerung sowie Subagenten-Inspektion",
@@ -42218,7 +42608,7 @@ var de_default15 = {
 };
 
 // packages/modules/workflow/locale/en.json
-var en_default15 = {
+var en_default16 = {
   meta: {
     title: "Dynamic workflows",
     description: "Orchestrate multi-agent workflows from chat with /workflow, pre-run review, live phase timelines, concurrency and model controls, and subagent inspection",
@@ -42665,7 +43055,7 @@ var en_default15 = {
 };
 
 // packages/modules/workflow/locale/es.json
-var es_default15 = {
+var es_default16 = {
   meta: {
     title: "Flujos din\xE1micos",
     description: "Orquesta flujos de trabajo multiagente desde el chat con /workflow, revisi\xF3n previa, l\xEDnea de tiempo en vivo, control de concurrencia y modelos, e inspecci\xF3n de subagentes",
@@ -43112,7 +43502,7 @@ var es_default15 = {
 };
 
 // packages/modules/workflow/locale/fr.json
-var fr_default15 = {
+var fr_default16 = {
   meta: {
     title: "Workflows dynamiques",
     description: "Orchestrez des workflows multi-agents depuis le chat avec /workflow, revue pr\xE9alable, chronologie en direct, r\xE9glage de la concurrence et des mod\xE8les, et inspection des sous-agents",
@@ -43559,7 +43949,7 @@ var fr_default15 = {
 };
 
 // packages/modules/workflow/locale/ja.json
-var ja_default15 = {
+var ja_default16 = {
   meta: {
     title: "\u52D5\u7684\u30EF\u30FC\u30AF\u30D5\u30ED\u30FC",
     description: "\u30C1\u30E3\u30C3\u30C8\u304B\u3089 /workflow \u3067\u30DE\u30EB\u30C1\u30A8\u30FC\u30B8\u30A7\u30F3\u30C8\u5354\u8ABF\u30D5\u30ED\u30FC\u3092\u7DE8\u6210\u3057\u3001\u5B9F\u884C\u524D\u78BA\u8A8D\u3001\u30EA\u30A2\u30EB\u30BF\u30A4\u30E0\u6BB5\u968E\u30BF\u30A4\u30E0\u30E9\u30A4\u30F3\u3001\u4E26\u5217\u6570\u30FB\u30E2\u30C7\u30EB\u8ABF\u6574\u3001\u30B5\u30D6\u30A8\u30FC\u30B8\u30A7\u30F3\u30C8\u5C65\u6B74\u306E\u95B2\u89A7\u306B\u5BFE\u5FDC\u3057\u307E\u3059",
@@ -44006,7 +44396,7 @@ var ja_default15 = {
 };
 
 // packages/modules/workflow/locale/pt.json
-var pt_default15 = {
+var pt_default16 = {
   meta: {
     title: "Fluxos din\xE2micos",
     description: "Orquestre fluxos multiagente no chat com /workflow, revis\xE3o pr\xE9via, linha do tempo ao vivo, controle de concorr\xEAncia e modelos e inspe\xE7\xE3o de subagentes",
@@ -44453,7 +44843,7 @@ var pt_default15 = {
 };
 
 // packages/modules/workflow/locale/ru.json
-var ru_default15 = {
+var ru_default16 = {
   meta: {
     title: "\u0414\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u044B",
     description: "\u041E\u0440\u043A\u0435\u0441\u0442\u0440\u0443\u0439\u0442\u0435 \u043C\u0443\u043B\u044C\u0442\u0438\u0430\u0433\u0435\u043D\u0442\u043D\u044B\u0435 \u0440\u0430\u0431\u043E\u0447\u0438\u0435 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u044B \u0438\u0437 \u0447\u0430\u0442\u0430 \u0447\u0435\u0440\u0435\u0437 /workflow \u0441 \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u043E\u043C, \u0436\u0438\u0432\u043E\u0439 \u0448\u043A\u0430\u043B\u043E\u0439 \u044D\u0442\u0430\u043F\u043E\u0432, \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u043E\u0439 \u043F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u0438\u0437\u043C\u0430 \u0438 \u043C\u043E\u0434\u0435\u043B\u0435\u0439 \u0438 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u043E\u043C \u0441\u0435\u0441\u0441\u0438\u0439 \u0441\u0443\u0431\u0430\u0433\u0435\u043D\u0442\u043E\u0432",
@@ -44900,7 +45290,7 @@ var ru_default15 = {
 };
 
 // packages/modules/workflow/locale/zh.json
-var zh_default15 = {
+var zh_default16 = {
   meta: {
     title: "\u52A8\u6001\u5DE5\u4F5C\u6D41",
     description: "\u5728\u5BF9\u8BDD\u4E2D\u7528 /workflow \u7F16\u6392\u591A\u667A\u80FD\u4F53\u534F\u4F5C\u6D41\u7A0B\uFF0C\u652F\u6301\u542F\u52A8\u524D\u786E\u8BA4\u3001\u5B9E\u65F6\u9636\u6BB5\u65F6\u95F4\u7EBF\u3001\u5E76\u53D1\u4E0E\u6A21\u578B\u8C03\u8282\uFF0C\u4EE5\u53CA\u5B50\u667A\u80FD\u4F53\u4F1A\u8BDD\u67E5\u770B",
@@ -46471,21 +46861,21 @@ function computeWorkflowTimeline(input, run, holeLabels) {
 }
 
 // packages/modules/workflow/src/client/locale.ts
-function flattenDictionary15(value, prefix = "") {
+function flattenDictionary16(value, prefix = "") {
   return Object.fromEntries(Object.entries(value).flatMap(([key, entry]) => {
     const name = prefix ? `${prefix}.${key}` : key;
-    return typeof entry === "string" ? [[name, entry]] : Object.entries(flattenDictionary15(entry, name));
+    return typeof entry === "string" ? [[name, entry]] : Object.entries(flattenDictionary16(entry, name));
   }));
 }
 
 // packages/modules/workflow/src/client/approval.tsx
-var import_react38 = require("react");
+var import_react39 = require("react");
 
 // packages/modules/workflow/src/client/model-select.tsx
-var import_react33 = require("react");
+var import_react34 = require("react");
 var import_react_dom7 = require("react-dom");
-var import_dsh_client_ui_primitives21 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime36 = require("react/jsx-runtime");
+var import_dsh_client_ui_primitives22 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime37 = require("react/jsx-runtime");
 function normalizeModelGroups(raw) {
   const list = Array.isArray(raw) ? raw : raw && typeof raw === "object" && Array.isArray(raw.groups) ? raw.groups : [];
   const groups = [];
@@ -46597,20 +46987,20 @@ function WorkflowModelSelect({
   testId,
   onChange
 }) {
-  const [open, setOpen] = (0, import_react33.useState)(false);
-  const [effortOpen, setEffortOpen] = (0, import_react33.useState)(false);
-  const [query, setQuery] = (0, import_react33.useState)("");
-  const rootRef = (0, import_react33.useRef)(null);
-  const triggerRef = (0, import_react33.useRef)(null);
-  const menuRef = (0, import_react33.useRef)(null);
-  const groupsRef = (0, import_react33.useRef)(null);
-  const searchInputRef = (0, import_react33.useRef)(null);
-  const reactId = (0, import_react33.useId)();
+  const [open, setOpen] = (0, import_react34.useState)(false);
+  const [effortOpen, setEffortOpen] = (0, import_react34.useState)(false);
+  const [query, setQuery] = (0, import_react34.useState)("");
+  const rootRef = (0, import_react34.useRef)(null);
+  const triggerRef = (0, import_react34.useRef)(null);
+  const menuRef = (0, import_react34.useRef)(null);
+  const groupsRef = (0, import_react34.useRef)(null);
+  const searchInputRef = (0, import_react34.useRef)(null);
+  const reactId = (0, import_react34.useId)();
   const anchorName = `--dwf-model-${reactId.replaceAll(":", "")}`;
   const anchorStyle = { "--dwf-model-anchor": anchorName };
   const { base, effort } = splitModelValue(value);
   const isAuto = Boolean(autoOption && base.toLowerCase() === autoOption.value.toLowerCase());
-  (0, import_react33.useEffect)(() => {
+  (0, import_react34.useEffect)(() => {
     if (!open) {
       setQuery("");
       return;
@@ -46636,7 +47026,7 @@ function WorkflowModelSelect({
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
-  const filteredGroups = (0, import_react33.useMemo)(() => filterModelGroups(groups, query), [groups, query]);
+  const filteredGroups = (0, import_react34.useMemo)(() => filterModelGroups(groups, query), [groups, query]);
   const showInherit = matchesModelQuery(query, inheritLabel);
   const showAuto = Boolean(
     autoOption && matchesModelQuery(query, autoOption.label, autoOption.description, autoOption.value)
@@ -46645,11 +47035,11 @@ function WorkflowModelSelect({
     base && !isAuto && !groups.some((g) => g.models.some((m) => `${g.id}/${m.id}` === base || m.id === base)) && matchesModelQuery(query, base)
   );
   const hasAnyOption = showInherit || showAuto || filteredGroups.length > 0 || showCustomBase;
-  (0, import_react33.useEffect)(() => {
+  (0, import_react34.useEffect)(() => {
     if (!open || !groupsRef.current) return;
-    return (0, import_dsh_client_ui_primitives21.observeStickyMenuGroups)(groupsRef.current);
+    return (0, import_dsh_client_ui_primitives22.observeStickyMenuGroups)(groupsRef.current);
   }, [open, filteredGroups]);
-  const matched = (0, import_react33.useMemo)(() => {
+  const matched = (0, import_react34.useMemo)(() => {
     if (!base || isAuto) return void 0;
     for (const group of groups) {
       for (const model of group.models) {
@@ -46672,9 +47062,9 @@ function WorkflowModelSelect({
     if (nextValue !== value) onChange(nextValue);
     queueMicrotask(() => triggerRef.current?.focus());
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: `dwf-model-select-wrap ${className}`.trim(), "data-testid": testId, ref: rootRef, children: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "dwf-model-select-row", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "dwf-model-select-main", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", { className: `dwf-model-select-wrap ${className}`.trim(), "data-testid": testId, ref: rootRef, children: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "dwf-model-select-row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "dwf-model-select-main", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
         "button",
         {
           "aria-controls": open ? `${reactId}-menu` : void 0,
@@ -46689,17 +47079,17 @@ function WorkflowModelSelect({
           title: triggerTitle,
           type: "button",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "dwf-model-trigger-copy", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-trigger-name", children: triggerText }),
-              triggerSub ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-trigger-sub", children: triggerSub }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "dwf-model-trigger-copy", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-trigger-name", children: triggerText }),
+              triggerSub ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-trigger-sub", children: triggerSub }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
           ]
         }
       ),
       open && typeof document !== "undefined" ? (0, import_react_dom7.createPortal)(
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
-          import_dsh_client_ui_primitives21.MenuSurface,
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
+          import_dsh_client_ui_primitives22.MenuSurface,
           {
             "aria-label": ariaLabel,
             className: "dwf-model-surface",
@@ -46708,15 +47098,15 @@ function WorkflowModelSelect({
             role: "group",
             style: anchorStyle,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "dwf-model-search-row", "data-testid": testId ? `${testId}-search` : "workflow-model-search", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
-                  import_dsh_client_ui_primitives21.Input,
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "dwf-model-search-row", "data-testid": testId ? `${testId}-search` : "workflow-model-search", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+                  import_dsh_client_ui_primitives22.Input,
                   {
                     "aria-label": searchPlaceholder,
                     className: `dwf-model-search-field ${query ? "has-query" : ""}`.trim(),
                     "data-testid": testId ? `${testId}-search-input` : "workflow-model-search-input",
                     disabled,
-                    icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconSearchOutlineRegular, { size: 14 }),
+                    icon: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconSearchOutlineRegular, { size: 14 }),
                     onChange: (event) => setQuery(event.target.value),
                     onKeyDown: (event) => {
                       if (event.key === "Escape") {
@@ -46735,7 +47125,7 @@ function WorkflowModelSelect({
                     value: query
                   }
                 ),
-                query ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+                query ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
                   "button",
                   {
                     "aria-label": searchClearLabel,
@@ -46745,11 +47135,11 @@ function WorkflowModelSelect({
                       searchInputRef.current?.focus();
                     },
                     type: "button",
-                    children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCloseFillRegular, { size: 14 })
+                    children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconCloseFillRegular, { size: 14 })
                   }
                 ) : null
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
                 "div",
                 {
                   "aria-label": ariaLabel,
@@ -46757,7 +47147,7 @@ function WorkflowModelSelect({
                   ref: groupsRef,
                   role: "menu",
                   children: [
-                    showInherit ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+                    showInherit ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
                       "button",
                       {
                         "aria-checked": !base,
@@ -46767,12 +47157,12 @@ function WorkflowModelSelect({
                         role: "menuitemradio",
                         type: "button",
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name", children: inheritLabel }) }),
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: !base ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) : null })
+                          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-name", children: inheritLabel }) }),
+                          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: !base ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) : null })
                         ]
                       }
                     ) : null,
-                    autoOption && showAuto ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+                    autoOption && showAuto ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
                       "button",
                       {
                         "aria-checked": isAuto,
@@ -46783,15 +47173,15 @@ function WorkflowModelSelect({
                         role: "menuitemradio",
                         type: "button",
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name", children: autoOption.label }) }),
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: isAuto ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) : null })
+                          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-name", children: autoOption.label }) }),
+                          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: isAuto ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) : null })
                         ]
                       }
                     ) : null,
-                    filteredGroups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.MenuGroup, { label: group.name, children: group.models.map((model) => {
+                    filteredGroups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.MenuGroup, { label: group.name, children: group.models.map((model) => {
                       const canonical = `${group.id}/${model.id}`;
                       const active = base === canonical || matched?.canonical === canonical;
-                      return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+                      return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
                         "button",
                         {
                           "aria-checked": active,
@@ -46805,14 +47195,14 @@ function WorkflowModelSelect({
                           title: model.name,
                           type: "button",
                           children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name", children: model.name }) }),
-                            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: active ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) : null })
+                            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-name", children: model.name }) }),
+                            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: active ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) : null })
                           ]
                         },
                         canonical
                       );
                     }) }, group.id)),
-                    base && !isAuto && !matched && showCustomBase ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+                    base && !isAuto && !matched && showCustomBase ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
                       "button",
                       {
                         "aria-checked": true,
@@ -46822,12 +47212,12 @@ function WorkflowModelSelect({
                         role: "menuitemradio",
                         type: "button",
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-option-name dwf-mono", children: base }) }),
-                          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconCheckOutlineRegular, { size: 14 }) })
+                          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-copy", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-option-name dwf-mono", children: base }) }),
+                          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { "aria-hidden": "true", className: "dwf-model-option-check", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconCheckOutlineRegular, { size: 14 }) })
                         ]
                       }
                     ) : null,
-                    !hasAnyOption ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+                    !hasAnyOption ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
                       "div",
                       {
                         className: "dwf-model-empty",
@@ -46845,11 +47235,11 @@ function WorkflowModelSelect({
         document.body
       ) : null
     ] }),
-    matched && efforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
-      import_dsh_client_ui_primitives21.Menu,
+    matched && efforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+      import_dsh_client_ui_primitives22.Menu,
       {
         align: "end",
-        anchor: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+        anchor: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
           "button",
           {
             "aria-expanded": effortOpen,
@@ -46860,8 +47250,8 @@ function WorkflowModelSelect({
             onClick: () => setEffortOpen((current) => !current),
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "dwf-model-effort-label", children: activeEffortName }),
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_dsh_client_ui_primitives21.IconChevronDownOutlineRegular, { size: 12 })
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "dwf-model-effort-label", children: activeEffortName }),
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { size: 12 })
             ]
           }
         ),
@@ -46880,7 +47270,7 @@ function WorkflowModelSelect({
 }
 
 // packages/modules/workflow/src/client/rpc.ts
-var RemoteCallError13 = class extends Error {
+var RemoteCallError14 = class extends Error {
   constructor(code, message, details) {
     super(message);
     this.code = code;
@@ -46888,15 +47278,15 @@ var RemoteCallError13 = class extends Error {
     this.name = "RemoteCallError";
   }
 };
-function unwrapRemote13(result) {
+function unwrapRemote14(result) {
   if (result && typeof result === "object" && "ok" in result) {
     if (result.ok) return result.value;
     const error = result.error ?? {};
-    throw new RemoteCallError13(error.code ?? "workflow/error", error.message ?? "Workflow request failed", error.details);
+    throw new RemoteCallError14(error.code ?? "workflow/error", error.message ?? "Workflow request failed", error.details);
   }
   return result;
 }
-function remoteNamespace10(ctx) {
+function remoteNamespace11(ctx) {
   try {
     const remote = (typeof ctx?.get === "function" ? ctx.get("remote") : void 0) ?? ctx?.remote;
     return remote?.dshWorkflow;
@@ -46904,23 +47294,23 @@ function remoteNamespace10(ctx) {
     return void 0;
   }
 }
-async function rpc11(ctx, sessionId, endpoint, payload = {}, signal) {
+async function rpc12(ctx, sessionId, endpoint, payload = {}, signal) {
   const args = sessionId ? { sessionId, ...payload } : { ...payload };
-  const namespace = remoteNamespace10(ctx);
+  const namespace = remoteNamespace11(ctx);
   const method = namespace?.[endpoint];
-  if (typeof method === "function") return unwrapRemote13(await method.call(namespace, args, signal));
+  if (typeof method === "function") return unwrapRemote14(await method.call(namespace, args, signal));
   const response = await ctx.connection.rpc.call("/api", "dshWorkflow/call", { args: { endpoint, payload: args } }, signal);
-  return unwrapRemote13(response);
+  return unwrapRemote14(response);
 }
 
 // packages/modules/workflow/src/client/timeline.tsx
-var import_react36 = require("react");
+var import_react37 = require("react");
 
 // packages/modules/workflow/src/client/pill.tsx
-var import_react34 = require("react");
+var import_react35 = require("react");
 
 // packages/modules/workflow/src/client/whale-avatar.tsx
-var import_jsx_runtime37 = require("react/jsx-runtime");
+var import_jsx_runtime38 = require("react/jsx-runtime");
 var WHALE_COLORS = [
   "#54B9A6",
   "#F19D38",
@@ -46958,7 +47348,7 @@ function WorkflowWhaleAvatar({
 }) {
   const fill = color ?? agentColor(avatarIndex, name);
   const statusClass = status === "running" ? "dwf-whale-running" : status === "pending" ? "dwf-whale-pending" : status === "failed" ? "dwf-whale-failed" : "";
-  return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(
     "svg",
     {
       "aria-hidden": "true",
@@ -46971,8 +47361,8 @@ function WorkflowWhaleAvatar({
       viewBox: "0 0 20 20",
       width: size,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("g", { transform: "translate(0.28, 2.84) scale(0.84)", children: [
-          ring ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("g", { transform: "translate(0.28, 2.84) scale(0.84)", children: [
+          ring ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
             "path",
             {
               d: DEEPSEEK_WHALE_PATH2,
@@ -46982,10 +47372,10 @@ function WorkflowWhaleAvatar({
               strokeWidth: 3.4
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("path", { d: DEEPSEEK_WHALE_PATH2, fill })
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("path", { d: DEEPSEEK_WHALE_PATH2, fill })
         ] }),
-        showCompletionMark ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("g", { "data-testid": "workflow-whale-completion-mark", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+        showCompletionMark ? /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("g", { "data-testid": "workflow-whale-completion-mark", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
             "circle",
             {
               cx: 3.4,
@@ -46994,8 +47384,8 @@ function WorkflowWhaleAvatar({
               r: 5.1
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("circle", { cx: 3.4, cy: 16.6, fill: "var(--dwf-success, #30a46c)", r: 4 }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("circle", { cx: 3.4, cy: 16.6, fill: "var(--dwf-success, #30a46c)", r: 4 }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
             "path",
             {
               d: "M1.6 16.7 L2.9 18.0 L5.4 15.2",
@@ -47021,7 +47411,7 @@ function LaneGlyph({
   size = 20
 }) {
   if (laneClass === "agent") {
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
       WorkflowWhaleAvatar,
       {
         ...avatarIndex === void 0 ? {} : { avatarIndex },
@@ -47034,23 +47424,23 @@ function LaneGlyph({
     );
   }
   if (laneClass === "workspace") {
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
       "span",
       {
         "aria-hidden": "true",
         className: "dwf-lane-glyph-box",
         style: { width: size, height: size },
-        children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Terminal, { className: "dwf-lane-terminal", size: Math.max(13, Math.round(size * 0.78)), strokeWidth: 2 })
+        children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Terminal, { className: "dwf-lane-terminal", size: Math.max(13, Math.round(size * 0.78)), strokeWidth: 2 })
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
     "span",
     {
       "aria-hidden": "true",
       className: "dwf-lane-glyph-box",
       style: { width: size, height: size },
-      children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(CircleHelp, { className: "dwf-lane-unknown", size: Math.max(13, Math.round(size * 0.78)), strokeWidth: 1.85 })
+      children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(CircleHelp, { className: "dwf-lane-unknown", size: Math.max(13, Math.round(size * 0.78)), strokeWidth: 1.85 })
     }
   );
 }
@@ -47059,20 +47449,20 @@ function PillStatusMark({
   laneClass
 }) {
   if (status === "running") {
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(LoaderCircle, { "aria-hidden": "true", className: "dwf-spin dwf-pill-mark dwf-mark-warn", size: 13, strokeWidth: 2 });
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(LoaderCircle, { "aria-hidden": "true", className: "dwf-spin dwf-pill-mark dwf-mark-warn", size: 13, strokeWidth: 2 });
   }
   if (status === "failed") {
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(CircleX, { "aria-hidden": "true", className: "dwf-pill-mark dwf-mark-danger", size: 13, strokeWidth: 2 });
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(CircleX, { "aria-hidden": "true", className: "dwf-pill-mark dwf-mark-danger", size: 13, strokeWidth: 2 });
   }
   if (status === "done" && laneClass === "workspace") {
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(CircleCheck, { "aria-hidden": "true", className: "dwf-pill-mark dwf-mark-muted", size: 13, strokeWidth: 1.6 });
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(CircleCheck, { "aria-hidden": "true", className: "dwf-pill-mark dwf-mark-muted", size: 13, strokeWidth: 1.6 });
   }
   return null;
 }
 
 // packages/modules/workflow/src/client/pill.tsx
-var import_jsx_runtime38 = require("react/jsx-runtime");
-var import_react35 = require("react");
+var import_jsx_runtime39 = require("react/jsx-runtime");
+var import_react36 = require("react");
 var ROSTER_THRESHOLD = 6;
 var PINNED_PILLS = 5;
 function pillDisplayName(pill) {
@@ -47141,11 +47531,11 @@ function WorkflowAgentPill({
   const clickableClass = openable ? "dwf-pill-openable" : "";
   const sizeClass = size === "row" ? "dwf-pill-row" : "dwf-pill-md";
   const selectedClass = selected ? "dwf-pill-selected" : "";
-  const statusMark = /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(PillStatusMark, { ...status === void 0 ? {} : { status }, laneClass });
+  const statusMark = /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(PillStatusMark, { ...status === void 0 ? {} : { status }, laneClass });
   const showTail = Boolean(statusMark) || openable;
   const style = enterDelayMs && enterDelayMs > 0 ? { animationDelay: `${enterDelayMs}ms`, animationFillMode: "backwards" } : void 0;
-  const content = /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+  const content = /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
       LaneGlyph,
       {
         ...avatarIndex === void 0 ? {} : { avatarIndex },
@@ -47156,15 +47546,15 @@ function WorkflowAgentPill({
         ...status === void 0 ? {} : { status }
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-pill-name", "data-testid": "workflow-pill-name", children: name }),
-    children ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-pill-meta", children }) : null,
-    showTail ? /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "dwf-pill-tail", children: [
-      statusMark ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-pill-mark-slot", children: statusMark }) : null,
-      openable ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { "aria-hidden": "true", className: "dwf-pill-go", children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(ArrowUpRight, { size: 13, strokeWidth: 2 }) }) : null
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-pill-name", "data-testid": "workflow-pill-name", children: name }),
+    children ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-pill-meta", children }) : null,
+    showTail ? /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "dwf-pill-tail", children: [
+      statusMark ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-pill-mark-slot", children: statusMark }) : null,
+      openable ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { "aria-hidden": "true", className: "dwf-pill-go", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(ArrowUpRight, { size: 13, strokeWidth: 2 }) }) : null
     ] }) : null
   ] });
   if (openable) {
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
       "button",
       {
         className: `dwf-pill ${sizeClass} ${clickableClass} ${selectedClass} dwf-arrive`.trim(),
@@ -47178,7 +47568,7 @@ function WorkflowAgentPill({
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
     "div",
     {
       className: `dwf-pill ${sizeClass} ${selectedClass} dwf-arrive`.trim(),
@@ -47190,7 +47580,7 @@ function WorkflowAgentPill({
     }
   );
 }
-var RosterMeter = (0, import_react34.memo)(function RosterMeter2({
+var RosterMeter = (0, import_react35.memo)(function RosterMeter2({
   pills,
   unlisted,
   width = 44
@@ -47198,7 +47588,7 @@ var RosterMeter = (0, import_react34.memo)(function RosterMeter2({
   const counts = tallyStationCounts(pills, unlisted);
   if (counts.total === 0) return null;
   const pct = (n) => `${Math.round(n / counts.total * 1e3) / 10}%`;
-  return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
     "span",
     {
       "aria-hidden": "true",
@@ -47206,10 +47596,10 @@ var RosterMeter = (0, import_react34.memo)(function RosterMeter2({
       "data-testid": "workflow-roster-meter",
       style: { width },
       children: [
-        counts.done > 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-meter-seg dwf-meter-done", style: { width: pct(counts.done) } }) : null,
-        counts.running > 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-meter-seg dwf-meter-running", style: { width: pct(counts.running) } }) : null,
-        counts.failed > 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-meter-seg dwf-meter-failed", style: { width: pct(counts.failed) } }) : null,
-        counts.pending > 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-meter-seg dwf-meter-pending", style: { width: pct(counts.pending) } }) : null
+        counts.done > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-meter-seg dwf-meter-done", style: { width: pct(counts.done) } }) : null,
+        counts.running > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-meter-seg dwf-meter-running", style: { width: pct(counts.running) } }) : null,
+        counts.failed > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-meter-seg dwf-meter-failed", style: { width: pct(counts.failed) } }) : null,
+        counts.pending > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-meter-seg dwf-meter-pending", style: { width: pct(counts.pending) } }) : null
       ]
     }
   );
@@ -47223,7 +47613,7 @@ function WorkflowMoreRow({
 }) {
   const totalFailed = roster.counts.failed + roster.counts.unlistedFailed;
   const sizeClass = size === "row" ? "dwf-pill-row" : "dwf-pill-md";
-  return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
     "button",
     {
       "aria-expanded": expanded,
@@ -47232,7 +47622,7 @@ function WorkflowMoreRow({
       onClick,
       type: "button",
       children: [
-        roster.deck.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { "aria-hidden": "true", className: "dwf-more-deck", children: roster.deck.map((pill) => /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-more-deck-item", children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+        roster.deck.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { "aria-hidden": "true", className: "dwf-more-deck", children: roster.deck.map((pill) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-more-deck-item", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
           WorkflowWhaleAvatar,
           {
             ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -47243,9 +47633,9 @@ function WorkflowMoreRow({
             ...pill.status === void 0 ? {} : { status: pill.status }
           }
         ) }, pill.key)) }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-more-label", children: t("roster.more", { count: roster.hiddenActors }) }),
-        totalFailed > 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-more-failed", title: t("roster.failed", { count: totalFailed }), children: t("roster.failed", { count: totalFailed }) }) : null,
-        onClick ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-pill-tail", children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-more-label", children: t("roster.more", { count: roster.hiddenActors }) }),
+        totalFailed > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-more-failed", title: t("roster.failed", { count: totalFailed }), children: t("roster.failed", { count: totalFailed }) }) : null,
+        onClick ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-pill-tail", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
           ChevronDown,
           {
             "aria-hidden": "true",
@@ -47268,13 +47658,13 @@ function WorkflowRoll({
     status: groupStatus,
     items: roster.overflow.filter((pill) => (pill.status ?? "pending") === groupStatus)
   })).filter((group) => group.items.length > 0);
-  return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "dwf-roll", "data-testid": "workflow-roll", children: [
-    groups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "dwf-roll-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "dwf-roll-group-label", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { children: t(`status.${group.status === "failed" ? "errored" : group.status === "done" ? "completed" : group.status}`) }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-num", children: group.items.length })
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "dwf-roll", "data-testid": "workflow-roll", children: [
+    groups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "dwf-roll-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "dwf-roll-group-label", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { children: t(`status.${group.status === "failed" ? "errored" : group.status === "done" ? "completed" : group.status}`) }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-num", children: group.items.length })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("div", { className: "dwf-roll-grid", children: group.items.map((pill) => /* @__PURE__ */ (0, import_react35.createElement)(
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "dwf-roll-grid", children: group.items.map((pill) => /* @__PURE__ */ (0, import_react36.createElement)(
         WorkflowAgentPill,
         {
           ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -47288,7 +47678,7 @@ function WorkflowRoll({
         }
       )) })
     ] }, group.status)),
-    roster.unlisted && roster.unlisted.actors > 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("div", { className: "dwf-roll-unlisted", children: t("roster.unlisted", {
+    roster.unlisted && roster.unlisted.actors > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "dwf-roll-unlisted", children: t("roster.unlisted", {
       count: roster.unlisted.actors,
       settled: roster.unlisted.settled
     }) }) : null
@@ -47415,8 +47805,8 @@ function computeLedges(stations, scrollLeft, viewportWidth) {
 }
 
 // packages/modules/workflow/src/client/timeline.tsx
-var import_jsx_runtime39 = require("react/jsx-runtime");
-var import_react37 = require("react");
+var import_jsx_runtime40 = require("react/jsx-runtime");
+var import_react38 = require("react");
 function statusLabel(status, t) {
   const normalized = status === "failed" || status === "error" ? "errored" : status === "done" ? "completed" : status;
   const key = `status.${normalized}`;
@@ -47473,7 +47863,7 @@ function WorkflowStatusDot({
 }) {
   const showRing = tone === "is-done" || tone === "is-failed";
   const showHalo = tone === "is-running";
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { "aria-hidden": "true", className: `dwf-status-dot ${tone} ${className}`.trim(), children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { "aria-hidden": "true", className: `dwf-status-dot ${tone} ${className}`.trim(), children: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
     "svg",
     {
       className: "dwf-status-dot-svg",
@@ -47481,9 +47871,9 @@ function WorkflowStatusDot({
       viewBox: "0 0 16 16",
       width: size,
       children: [
-        showHalo ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("circle", { className: "dwf-tl-lamp-halo-svg", cx: 8, cy: 8, r: 5.4 }) : null,
-        showRing ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("circle", { className: "dwf-tl-lamp-ring-svg", cx: 8, cy: 8, r: 5.1 }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+        showHalo ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("circle", { className: "dwf-tl-lamp-halo-svg", cx: 8, cy: 8, r: 5.4 }) : null,
+        showRing ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("circle", { className: "dwf-tl-lamp-ring-svg", cx: 8, cy: 8, r: 5.1 }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
           "circle",
           {
             className: "dwf-tl-lamp-core-svg",
@@ -47501,7 +47891,7 @@ function TimelineLedge({
   onSelect,
   t
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
     "button",
     {
       "aria-label": t("timeline.ledgeLabel", { count: ledge.overflowCount }),
@@ -47510,8 +47900,8 @@ function TimelineLedge({
       onClick: () => onSelect(ledge.targetIndex),
       type: "button",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { "aria-hidden": "true", className: "dwf-tl-ledge-dots", children: ledge.dots.map((dotStatus, idx) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(WorkflowStatusDot, { className: "dwf-tl-ledge-dot", size: 10, tone: `is-${dotStatus}` }, idx)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "dwf-tl-ledge-count dwf-num", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { "aria-hidden": "true", className: "dwf-tl-ledge-dots", children: ledge.dots.map((dotStatus, idx) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(WorkflowStatusDot, { className: "dwf-tl-ledge-dot", size: 10, tone: `is-${dotStatus}` }, idx)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "dwf-tl-ledge-count dwf-num", children: [
           "+",
           ledge.overflowCount
         ] })
@@ -47526,12 +47916,12 @@ function StationLamp({
 }) {
   const tone = status === "done" ? "is-done" : status === "running" ? "is-running" : status === "failed" ? "is-failed" : "is-pending";
   const hasWaitingHole = Boolean(hole && (hole.state === "waiting" || hole.since !== void 0));
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
     "span",
     {
       className: `dwf-tl-lamp ${tone} ${hasWaitingHole ? "has-hole" : ""}`.trim(),
       title: waitingText,
-      children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
         "svg",
         {
           "aria-hidden": "true",
@@ -47540,9 +47930,9 @@ function StationLamp({
           viewBox: "0 0 16 16",
           width: 16,
           children: [
-            status === "running" ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("circle", { className: "dwf-tl-lamp-halo-svg", cx: 8, cy: 8, r: 5.4 }) : null,
-            status === "done" || status === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("circle", { className: "dwf-tl-lamp-ring-svg", cx: 8, cy: 8, r: 5.1 }) : null,
-            hasWaitingHole ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+            status === "running" ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("circle", { className: "dwf-tl-lamp-halo-svg", cx: 8, cy: 8, r: 5.4 }) : null,
+            status === "done" || status === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("circle", { className: "dwf-tl-lamp-ring-svg", cx: 8, cy: 8, r: 5.1 }) : null,
+            hasWaitingHole ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
               "circle",
               {
                 className: "dwf-tl-lamp-hole-svg",
@@ -47552,7 +47942,7 @@ function StationLamp({
                 strokeDasharray: "2.2 2"
               }
             ) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
               "circle",
               {
                 className: "dwf-tl-lamp-core-svg",
@@ -47580,13 +47970,13 @@ function WorkflowTimeline({
   selectedPillKey,
   className = ""
 }) {
-  const uid = (0, import_react36.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
-  const scrollerRef = (0, import_react36.useRef)(null);
-  const [viewportWidth, setViewportWidth] = (0, import_react36.useState)(0);
-  const [scrollLeft, setScrollLeft] = (0, import_react36.useState)(0);
-  const [scrollWidth, setScrollWidth] = (0, import_react36.useState)(0);
-  const [expandedRollId, setExpandedRollId] = (0, import_react36.useState)(null);
-  const model = (0, import_react36.useMemo)(() => {
+  const uid = (0, import_react37.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const scrollerRef = (0, import_react37.useRef)(null);
+  const [viewportWidth, setViewportWidth] = (0, import_react37.useState)(0);
+  const [scrollLeft, setScrollLeft] = (0, import_react37.useState)(0);
+  const [scrollWidth, setScrollWidth] = (0, import_react37.useState)(0);
+  const [expandedRollId, setExpandedRollId] = (0, import_react37.useState)(null);
+  const model = (0, import_react37.useMemo)(() => {
     if (!graph) return null;
     try {
       const built = buildWorkflowTimeline(normalizeTimelineGraph(graph), timelineRun(snapshot2), holeLabels);
@@ -47595,8 +47985,8 @@ function WorkflowTimeline({
       return null;
     }
   }, [graph, snapshot2, holeLabels, focusHoleId]);
-  const now = (0, import_react36.useMemo)(() => Date.now(), [snapshot2?.generatedAt, model]);
-  (0, import_react36.useEffect)(() => {
+  const now = (0, import_react37.useMemo)(() => Date.now(), [snapshot2?.generatedAt, model]);
+  (0, import_react37.useEffect)(() => {
     const el = scrollerRef.current;
     if (!el || typeof window === "undefined") return;
     const sync = () => {
@@ -47611,7 +48001,7 @@ function WorkflowTimeline({
     return () => observer.disconnect();
   }, [model]);
   if (!model || !model.stations || model.stations.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "dwf-empty-subtle", children: t("timeline.empty") });
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-empty-subtle", children: t("timeline.empty") });
   }
   const stations = model.stations;
   const trackCount = trackCountOf(model);
@@ -47638,19 +48028,19 @@ function WorkflowTimeline({
     }
   };
   const maskGradient = ledges.left && ledges.right ? "linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 48px), transparent)" : ledges.right ? "linear-gradient(to right, #000 0, #000 calc(100% - 48px), transparent)" : ledges.left ? "linear-gradient(to right, transparent, #000 32px, #000 100%)" : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
     "div",
     {
       className: `dwf-tl-wrap ${className}`.trim(),
       "data-testid": "workflow-timeline",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
           "div",
           {
             className: "dwf-tl-viewport",
             style: maskGradient ? { WebkitMaskImage: maskGradient, maskImage: maskGradient } : void 0,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                 "div",
                 {
                   className: "dwf-tl-scroller",
@@ -47670,8 +48060,8 @@ function WorkflowTimeline({
                     }
                   },
                   ref: scrollerRef,
-                  children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "dwf-tl-canvas", style: { width: canvasW }, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+                  children: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-tl-canvas", style: { width: canvasW }, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
                       "svg",
                       {
                         "aria-hidden": "true",
@@ -47679,8 +48069,8 @@ function WorkflowTimeline({
                         height: headBaseY + railsBlockH + 8,
                         width: canvasW,
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("defs", { children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                          /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("defs", { children: [
+                            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                               "marker",
                               {
                                 id: `${uid}-arrow`,
@@ -47689,12 +48079,12 @@ function WorkflowTimeline({
                                 orient: "auto",
                                 refX: "4.5",
                                 refY: "3",
-                                children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("path", { d: "M 0 0.7 L 5 3 L 0 5.3 z", fill: "currentColor" })
+                                children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("path", { d: "M 0 0.7 L 5 3 L 0 5.3 z", fill: "currentColor" })
                               }
                             ),
-                            /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("linearGradient", { id: `${uid}-march`, x1: "0%", x2: "100%", y1: "0%", y2: "0%", children: [
-                              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("stop", { offset: "0%", stopColor: "var(--dwf-warning, #f59e0b)", stopOpacity: "0.2" }),
-                              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("stop", { offset: "100%", stopColor: "var(--dwf-warning, #f59e0b)", stopOpacity: "0.95" })
+                            /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("linearGradient", { id: `${uid}-march`, x1: "0%", x2: "100%", y1: "0%", y2: "0%", children: [
+                              /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("stop", { offset: "0%", stopColor: "var(--dwf-warning, #f59e0b)", stopOpacity: "0.2" }),
+                              /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("stop", { offset: "100%", stopColor: "var(--dwf-warning, #f59e0b)", stopOpacity: "0.95" })
                             ] })
                           ] }),
                           stations.map((station, idx) => {
@@ -47703,7 +48093,7 @@ function WorkflowTimeline({
                             const mx = markX(idx);
                             const sy = yOf(track) + LAMP_RADIUS + 3;
                             const ey = headBaseY + railsBlockH + PILL_GAP;
-                            return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                            return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                               "line",
                               {
                                 className: "dwf-tl-leader",
@@ -47724,7 +48114,7 @@ function WorkflowTimeline({
                             const toTrack = rail.toTrack ?? toStation.track ?? 0;
                             const d = railPath(rail.from, rail.to, fromTrack, toTrack, yOf);
                             const cls = rail.ink === "march" ? "dwf-tl-rail is-march" : rail.ink === "strong" ? "dwf-tl-rail is-strong" : "dwf-tl-rail is-faint";
-                            return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                            return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                               "path",
                               {
                                 className: cls,
@@ -47735,7 +48125,7 @@ function WorkflowTimeline({
                               `rail-${idx}`
                             );
                           }),
-                          model.tailStub ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                          model.tailStub ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                             "line",
                             {
                               className: "dwf-tl-rail is-faint",
@@ -47754,7 +48144,7 @@ function WorkflowTimeline({
                             const baseY = yOf(fromStation.track ?? 0) - 4;
                             const { d } = arcPath(arc.from, arc.to, baseY, lane);
                             const tone = arc.ink === "march" ? "dwf-tl-arc is-march" : arc.ink === "strong" ? "dwf-tl-arc is-strong" : "dwf-tl-arc is-faint";
-                            return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                            return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                               "path",
                               {
                                 className: tone,
@@ -47768,7 +48158,7 @@ function WorkflowTimeline({
                           (model.fills ?? []).map((fill, idx) => {
                             const x1 = markX(fill.from);
                             const x2 = markX(fill.to);
-                            return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                            return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                               "line",
                               {
                                 className: "dwf-tl-fill-line",
@@ -47786,7 +48176,7 @@ function WorkflowTimeline({
                     ),
                     (model.fills ?? []).map((fill, idx) => {
                       const left = stationX(fill.from) + 12;
-                      return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+                      return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
                         "button",
                         {
                           className: "dwf-tl-fill-tag",
@@ -47794,8 +48184,8 @@ function WorkflowTimeline({
                           style: { left, top: 2 },
                           type: "button",
                           children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(PenLine, { size: 11 }),
-                            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { children: fill.name ?? fill.holeId })
+                            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(PenLine, { size: 11 }),
+                            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { children: fill.name ?? fill.holeId })
                           ]
                         },
                         `fill-tag-${fill.holeId}-${idx}`
@@ -47813,16 +48203,16 @@ function WorkflowTimeline({
                         station.status ? statusLabel(station.status, t) : void 0,
                         waited ? t("timeline.waitingFor", { duration: waited }) : void 0
                       ].filter(Boolean).join(" \xB7 ");
-                      const headInner = /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "dwf-tl-head-chip", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(StationLamp, { hole: station.hole, status: station.status, waitingText: titleText }),
-                        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-tl-head-name", children: name }),
-                        fraction && fraction.observed > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "dwf-tl-head-frac dwf-num", children: [
+                      const headInner = /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "dwf-tl-head-chip", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(StationLamp, { hole: station.hole, status: station.status, waitingText: titleText }),
+                        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-tl-head-name", children: name }),
+                        fraction && fraction.observed > 0 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "dwf-tl-head-frac dwf-num", children: [
                           fraction.settled,
                           "/",
                           fraction.observed
                         ] }) : null
                       ] });
-                      return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                      return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                         "div",
                         {
                           className: `dwf-tl-head ${station.ghost ? "is-ghost" : ""}`.trim(),
@@ -47830,7 +48220,7 @@ function WorkflowTimeline({
                           "data-testid": "workflow-timeline-station",
                           style: { left, top, width: STATION_WIDTH, height: RAIL_ROW },
                           title: titleText,
-                          children: onSelectStation ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                          children: onSelectStation ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                             "button",
                             {
                               className: "dwf-tl-head-btn",
@@ -47838,30 +48228,30 @@ function WorkflowTimeline({
                               type: "button",
                               children: headInner
                             }
-                          ) : /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "dwf-tl-head-btn", children: headInner })
+                          ) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-tl-head-btn", children: headInner })
                         },
                         `head-${station.id}-${idx}`
                       );
                     }),
-                    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "dwf-tl-columns", style: { paddingTop: pillsTop }, children: stations.map((station, idx) => {
+                    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-tl-columns", style: { paddingTop: pillsTop }, children: stations.map((station, idx) => {
                       const name = station.naming?.name ?? station.naming?.id ?? station.id;
                       const { visible, roster } = partitionStationPills(station.pills ?? [], station.unlisted);
                       const waited = station.hole?.since !== void 0 ? formatWaited(station.hole.since, now) : void 0;
                       const isRollOpen = expandedRollId === station.id;
                       const isClickable = Boolean(onSelectStation);
-                      return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+                      return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
                         "div",
                         {
                           className: "dwf-tl-col",
                           "data-station-id": station.id,
                           style: { width: STATION_WIDTH, flex: `0 0 ${STATION_WIDTH}px` },
                           children: [
-                            station.hole ? /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "dwf-tl-hole-badge", title: station.hole.name ?? station.hole.id, children: [
-                              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(PenLine, { size: 11 }),
-                              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-tl-hole-label", children: station.hole.name ?? station.hole.id }),
-                              waited ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-tl-hole-wait dwf-num", children: waited }) : null
+                            station.hole ? /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-tl-hole-badge", title: station.hole.name ?? station.hole.id, children: [
+                              /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(PenLine, { size: 11 }),
+                              /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-tl-hole-label", children: station.hole.name ?? station.hole.id }),
+                              waited ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-tl-hole-wait dwf-num", children: waited }) : null
                             ] }) : null,
-                            visible.map((pill, pIdx) => /* @__PURE__ */ (0, import_react37.createElement)(
+                            visible.map((pill, pIdx) => /* @__PURE__ */ (0, import_react38.createElement)(
                               WorkflowAgentPill,
                               {
                                 ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -47876,8 +48266,8 @@ function WorkflowTimeline({
                                 ...pill.status === void 0 ? {} : { status: pill.status }
                               }
                             )),
-                            roster ? /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
-                              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                            roster ? /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+                              /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                                 WorkflowMoreRow,
                                 {
                                   expanded: isRollOpen,
@@ -47887,7 +48277,7 @@ function WorkflowTimeline({
                                   t
                                 }
                               ),
-                              isRollOpen && !onOpenMore ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "dwf-tl-col-roll", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+                              isRollOpen && !onOpenMore ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-tl-col-roll", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
                                 WorkflowRoll,
                                 {
                                   ...onOpenPill ? { onOpenPill: (pill) => onOpenPill(pill, station) } : {},
@@ -47905,12 +48295,12 @@ function WorkflowTimeline({
                   ] })
                 }
               ),
-              ledges.left ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(TimelineLedge, { ledge: ledges.left, onSelect: jumpToStation, t }) : null,
-              ledges.right ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(TimelineLedge, { ledge: ledges.right, onSelect: jumpToStation, t }) : null
+              ledges.left ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(TimelineLedge, { ledge: ledges.left, onSelect: jumpToStation, t }) : null,
+              ledges.right ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(TimelineLedge, { ledge: ledges.right, onSelect: jumpToStation, t }) : null
             ]
           }
         ),
-        hasOverflow ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { "aria-hidden": "true", className: "dwf-tl-scrollbar", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+        hasOverflow ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { "aria-hidden": "true", className: "dwf-tl-scrollbar", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
           "div",
           {
             className: "dwf-tl-scrollbar-thumb",
@@ -47923,7 +48313,7 @@ function WorkflowTimeline({
 }
 
 // packages/modules/workflow/src/client/approval.tsx
-var import_jsx_runtime40 = require("react/jsx-runtime");
+var import_jsx_runtime41 = require("react/jsx-runtime");
 function operationLabel(operation, t) {
   if (typeof operation !== "string" || !operation) return "";
   const key = `approval.operation.${operation}`;
@@ -47952,7 +48342,7 @@ function approvalAdjustment(approval, draft) {
   if (canAdjustModel && draft.permission && draft.permission !== initialPermission) adjustment.subagent_permission = draft.permission;
   return Object.keys(adjustment).length > 0 ? adjustment : void 0;
 }
-function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabled = false, defaultPermission, variant }) {
+function ApprovalCard({ approval, ctx, t, rpc: rpc13, onChanged, onError, disabled = false, defaultPermission, variant }) {
   const detail = variant === "detail" || approval?.native === true;
   const holes = approval.holes ?? [];
   const graph = approval.graph;
@@ -47963,7 +48353,7 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
   const initialConcurrency = Number(approval.maxConcurrency ?? defaultConcurrency) || 1;
   const initialModel = typeof approval.subagentModel === "string" ? approval.subagentModel : "";
   const baselinePermission = typeof approval.subagentPermission === "string" ? approval.subagentPermission : typeof defaultPermission === "string" && defaultPermission ? defaultPermission : "inherit";
-  const hasStations = (0, import_react38.useMemo)(() => {
+  const hasStations = (0, import_react39.useMemo)(() => {
     if (!graph || !Array.isArray(graph.steps) || graph.steps.length === 0) return false;
     try {
       const model2 = buildWorkflowTimeline(graph, { nodes: [], actors: [], pendingQuestions: [], holes: [] });
@@ -47972,20 +48362,20 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
       return false;
     }
   }, [graph]);
-  const [sourceOpen, setSourceOpen] = (0, import_react38.useState)(!hasStations);
-  const [feedback, setFeedback] = (0, import_react38.useState)("");
-  const [refining, setRefining] = (0, import_react38.useState)(false);
-  const [busy, setBusy] = (0, import_react38.useState)(false);
-  const [error, setError] = (0, import_react38.useState)("");
-  const [adjusted, setAdjusted] = (0, import_react38.useState)(false);
-  const [concurrency, setConcurrency] = (0, import_react38.useState)(initialConcurrency);
-  const [model, setModel] = (0, import_react38.useState)(initialModel);
-  const [permission, setPermission] = (0, import_react38.useState)(baselinePermission);
-  const [modelGroups, setModelGroups] = (0, import_react38.useState)([]);
-  (0, import_react38.useEffect)(() => {
+  const [sourceOpen, setSourceOpen] = (0, import_react39.useState)(!hasStations);
+  const [feedback, setFeedback] = (0, import_react39.useState)("");
+  const [refining, setRefining] = (0, import_react39.useState)(false);
+  const [busy, setBusy] = (0, import_react39.useState)(false);
+  const [error, setError] = (0, import_react39.useState)("");
+  const [adjusted, setAdjusted] = (0, import_react39.useState)(false);
+  const [concurrency, setConcurrency] = (0, import_react39.useState)(initialConcurrency);
+  const [model, setModel] = (0, import_react39.useState)(initialModel);
+  const [permission, setPermission] = (0, import_react39.useState)(baselinePermission);
+  const [modelGroups, setModelGroups] = (0, import_react39.useState)([]);
+  (0, import_react39.useEffect)(() => {
     setSourceOpen(!hasStations);
   }, [hasStations, approval.id]);
-  (0, import_react38.useEffect)(() => {
+  (0, import_react39.useEffect)(() => {
     setConcurrency(Number(approval.maxConcurrency ?? approval.defaultConcurrency ?? 1) || 1);
     setModel(typeof approval.subagentModel === "string" ? approval.subagentModel : "");
     setPermission(baselinePermission);
@@ -47994,17 +48384,17 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
     setError("");
     setAdjusted(false);
   }, [approval.id, baselinePermission]);
-  (0, import_react38.useEffect)(() => {
+  (0, import_react39.useEffect)(() => {
     if (!canAdjustModel) return;
     const controller = new AbortController();
-    void loadModelCatalog2((signal) => rpc12("models", {}, signal), ctx, controller.signal).then((groups) => {
+    void loadModelCatalog2((signal) => rpc13("models", {}, signal), ctx, controller.signal).then((groups) => {
       if (!controller.signal.aborted) setModelGroups(groups);
     }).catch(() => {
     });
     return () => controller.abort();
-  }, [canAdjustModel, ctx, rpc12]);
-  const holeLabels = (0, import_react38.useMemo)(() => new Map(holes.map((hole) => [hole.siteId, { name: hole.name, type: hole.type }])), [holes]);
-  const timelineSnapshot = (0, import_react38.useMemo)(() => ({ nodes: [], actors: [], events: [], pendingQuestions: [], holes }), [holes]);
+  }, [canAdjustModel, ctx, rpc13]);
+  const holeLabels = (0, import_react39.useMemo)(() => new Map(holes.map((hole) => [hole.siteId, { name: hole.name, type: hole.type }])), [holes]);
+  const timelineSnapshot = (0, import_react39.useMemo)(() => ({ nodes: [], actors: [], events: [], pendingQuestions: [], holes }), [holes]);
   const waitingHoles = holes.filter((hole) => hole.state === "waiting");
   const focusHoleId = approval.operation === "fill" ? waitingHoles.length === 1 ? waitingHoles[0].siteId : holes.length === 1 ? holes[0].siteId : void 0 : void 0;
   const bindings = modelBindingLines(approval.modelBindings);
@@ -48023,7 +48413,7 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
         model,
         ...permission !== baselinePermission ? { permission } : {}
       });
-      await rpc12("approve", {
+      await rpc13("approve", {
         id: approval.id,
         decision,
         ...withFeedback ? { feedback: withFeedback } : {},
@@ -48048,41 +48438,41 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
   const adjustableNow = canAdjustModel || canAdjustConcurrency;
   const phaseNames = (graph?.phases ?? []).map((phase) => phase?.name ?? phase?.id).filter((name) => typeof name === "string" && name.length > 0);
   const stepNames = (graph?.steps ?? []).map((step) => step?.label ?? step?.name ?? step?.id).filter((name) => typeof name === "string" && name.length > 0);
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("section", { className: "dwf-card dwf-approval", "data-testid": "approval-card", "data-operation": approval.operation, "data-variant": detail ? "detail" : "decision", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-split", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("h3", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CircleHelp, { size: 15 }),
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("section", { className: "dwf-card dwf-approval", "data-testid": "approval-card", "data-operation": approval.operation, "data-variant": detail ? "detail" : "decision", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-split", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("h3", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CircleHelp, { size: 15 }),
         " ",
         approval.name || t("approval.title"),
-        op && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-pill", children: op })
+        op && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-pill", children: op })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "dwf-status", "data-state": "waiting", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("i", { className: "dwf-dot" }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "dwf-status", "data-state": "waiting", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("i", { className: "dwf-dot" }),
         t("approval.pending")
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "dwf-approval-desc", children: t("approval.description") }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-kv", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { children: t("approval.phases", { count: phases }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { children: t("approval.agents", { count: agents }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "dwf-approval-desc", children: t("approval.description") }),
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-kv", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { children: t("approval.phases", { count: phases }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { children: t("approval.agents", { count: agents }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { children: [
         t("run.parallelism"),
         ": ",
         concurrency
       ] })
     ] }),
-    holes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-approval-holes", "data-testid": "approval-holes", children: holes.map((hole) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "dwf-pill", "data-state": hole.state, title: hole.prompt ?? "", children: [
+    holes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-approval-holes", "data-testid": "approval-holes", children: holes.map((hole) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "dwf-pill", "data-state": hole.state, title: hole.prompt ?? "", children: [
       hole.name ?? hole.siteId,
       " \xB7 ",
       t(`holes.state.${hole.state ?? "open"}`)
     ] }, hole.siteId)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-approval-model", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(SlidersHorizontal, { size: 14 }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-approval-model", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(SlidersHorizontal, { size: 14 }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { children: [
         t("approval.adjust.model"),
         ":"
       ] }),
-      canAdjustModel ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
+      canAdjustModel ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
         WorkflowModelSelect,
         {
           ariaLabel: t("approval.adjust.model"),
@@ -48097,15 +48487,15 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
           searchPlaceholder: t("settings.model.searchPlaceholder"),
           value: model
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("code", { children: approval.subagentModel || t("approval.defaultModel") })
+      ) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("code", { children: approval.subagentModel || t("approval.defaultModel") })
     ] }),
-    canAdjustModel && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-approval-model", "data-testid": "approval-permission-control", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(SlidersHorizontal, { size: 14 }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { children: [
+    canAdjustModel && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-approval-model", "data-testid": "approval-permission-control", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(SlidersHorizontal, { size: 14 }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { children: [
         t("approval.adjust.permission"),
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(
         "select",
         {
           className: "dwf-select dwf-approval-model-input",
@@ -48114,72 +48504,72 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
           disabled: busy,
           onChange: (event) => setPermission(event.target.value),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("option", { value: "inherit", children: t("settings.permission.inherit.label") }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("option", { value: "read-only", children: t("settings.permission.read-only.label") }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("option", { value: "workspace-write", children: t("settings.permission.workspace-write.label") }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("option", { value: "danger-full-access", children: t("settings.permission.danger-full-access.label") })
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: "inherit", children: t("settings.permission.inherit.label") }),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: "read-only", children: t("settings.permission.read-only.label") }),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: "workspace-write", children: t("settings.permission.workspace-write.label") }),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: "danger-full-access", children: t("settings.permission.danger-full-access.label") })
           ]
         }
       )
     ] }),
-    bindings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-approval-bindings", children: bindings.map((line) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-pill", children: line }, line)) }),
-    canAdjustConcurrency ? /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-approval-concurrency", "data-testid": "approval-concurrency-control", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { children: t("approval.adjust.concurrency") }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-stepper", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "dwf-icon-btn", "aria-label": t("approval.adjust.decrease"), disabled: busy || concurrency <= 1, onClick: () => setConcurrency((value) => Math.max(1, value - 1)), children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Minus, { size: 13 }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-stepper-value", "aria-live": "polite", children: concurrency }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "dwf-icon-btn", "aria-label": t("approval.adjust.increase"), disabled: busy, onClick: () => setConcurrency((value) => Math.max(1, value + 1)), children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Plus, { size: 13 }) })
+    bindings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-approval-bindings", children: bindings.map((line) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-pill", children: line }, line)) }),
+    canAdjustConcurrency ? /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-approval-concurrency", "data-testid": "approval-concurrency-control", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { children: t("approval.adjust.concurrency") }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-stepper", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { type: "button", className: "dwf-icon-btn", "aria-label": t("approval.adjust.decrease"), disabled: busy || concurrency <= 1, onClick: () => setConcurrency((value) => Math.max(1, value - 1)), children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Minus, { size: 13 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-stepper-value", "aria-live": "polite", children: concurrency }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { type: "button", className: "dwf-icon-btn", "aria-label": t("approval.adjust.increase"), disabled: busy, onClick: () => setConcurrency((value) => Math.max(1, value + 1)), children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Plus, { size: 13 }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "dwf-row-meta", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "dwf-row-meta", children: [
         t("approval.defaultConcurrency"),
         ": ",
         defaultConcurrency
       ] })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-approval-concurrency", "data-testid": "approval-concurrency-readonly", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { children: [
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-approval-concurrency", "data-testid": "approval-concurrency-readonly", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { children: [
       t("approval.adjust.concurrency"),
       ": ",
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("code", { children: initialConcurrency })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("code", { children: initialConcurrency })
     ] }) }),
-    detail ? phaseNames.length > 0 || stepNames.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-approval-graph", "data-testid": "approval-graph", children: [
-      phaseNames.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-approval-phases", children: phaseNames.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-pill", children: name }, `${name}:${index}`)) }),
-      stepNames.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-approval-steps", children: [
-        stepNames.slice(0, 8).map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-pill", children: name }, `${name}:${index}`)),
-        stepNames.length > 8 && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "dwf-pill", children: [
+    detail ? phaseNames.length > 0 || stepNames.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-approval-graph", "data-testid": "approval-graph", children: [
+      phaseNames.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-approval-phases", children: phaseNames.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-pill", children: name }, `${name}:${index}`)) }),
+      stepNames.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-approval-steps", children: [
+        stepNames.slice(0, 8).map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-pill", children: name }, `${name}:${index}`)),
+        stepNames.length > 8 && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "dwf-pill", children: [
           "+",
           stepNames.length - 8
         ] })
       ] })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-message", "data-testid": "approval-no-stations", children: t("approval.noStations") }) : hasStations ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(WorkflowTimeline, { graph, snapshot: timelineSnapshot, t, holeLabels, focusHoleId }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-message", "data-testid": "approval-no-stations", children: t("approval.noStations") }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("button", { type: "button", className: "dwf-btn dwf-btn-quiet dwf-source-toggle", "aria-expanded": sourceOpen, onClick: () => setSourceOpen((value) => !value), children: [
-      sourceOpen ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(ChevronDown, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(ChevronRight, { size: 14 }),
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-testid": "approval-no-stations", children: t("approval.noStations") }) : hasStations ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(WorkflowTimeline, { graph, snapshot: timelineSnapshot, t, holeLabels, focusHoleId }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-testid": "approval-no-stations", children: t("approval.noStations") }),
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("button", { type: "button", className: "dwf-btn dwf-btn-quiet dwf-source-toggle", "aria-expanded": sourceOpen, onClick: () => setSourceOpen((value) => !value), children: [
+      sourceOpen ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(ChevronDown, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(ChevronRight, { size: 14 }),
       sourceOpen ? t("source.hide") : t("source.show")
     ] }),
-    sourceOpen && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("pre", { className: "dwf-pre", "data-testid": "approval-source", children: approval.script }),
-    refining && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("label", { className: "dwf-label dwf-approval-refine", children: [
+    sourceOpen && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("pre", { className: "dwf-pre", "data-testid": "approval-source", children: approval.script }),
+    refining && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("label", { className: "dwf-label dwf-approval-refine", children: [
       t("approval.refinePrompt"),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("textarea", { className: "dwf-textarea", value: feedback, onChange: (event) => setFeedback(event.target.value), placeholder: t("approval.refinePlaceholder"), "aria-label": t("approval.refinePrompt") })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("textarea", { className: "dwf-textarea", value: feedback, onChange: (event) => setFeedback(event.target.value), placeholder: t("approval.refinePlaceholder"), "aria-label": t("approval.refinePrompt") })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "approval-error", role: "alert", children: error }),
-    detail ? /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-actions dwf-approval-actions", children: [
-      adjustableNow && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: busy || disabled || pendingAdjustment === void 0, onClick: () => void decide("adjust"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(SlidersHorizontal, { size: 14 }),
+    error && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "approval-error", role: "alert", children: error }),
+    detail ? /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-actions dwf-approval-actions", children: [
+      adjustableNow && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: busy || disabled || pendingAdjustment === void 0, onClick: () => void decide("adjust"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(SlidersHorizontal, { size: 14 }),
         t("approval.adjust.apply")
       ] }),
-      adjusted && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-row-meta", "data-testid": "approval-adjusted", role: "status", "aria-live": "polite", children: t("approval.adjust.applied") }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "dwf-row-meta", children: t("approval.nativeHint") })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "dwf-actions dwf-approval-actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: busy || disabled, onClick: () => void decide("allow"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Check, { size: 14 }),
+      adjusted && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-row-meta", "data-testid": "approval-adjusted", role: "status", "aria-live": "polite", children: t("approval.adjust.applied") }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-row-meta", children: t("approval.nativeHint") })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-actions dwf-approval-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: busy || disabled, onClick: () => void decide("allow"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Check, { size: 14 }),
         t("approval.allow")
       ] }),
-      approval.allowAlways === "session" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "dwf-btn", type: "button", disabled: busy || disabled, title: t("approval.allowSessionHint"), onClick: () => void decide("session"), children: t("approval.allowSession") }),
-      refining ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "dwf-btn", type: "button", disabled: busy || disabled || !feedback.trim(), onClick: () => void decide("deny", feedback.trim()), children: t("approval.sendRefine") }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "dwf-btn", type: "button", disabled: busy || disabled, "aria-expanded": refining, onClick: () => setRefining(true), children: t("approval.refine") }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("button", { className: "dwf-btn dwf-btn-danger", type: "button", disabled: busy || disabled, onClick: () => void decide("deny"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(X, { size: 14 }),
+      approval.allowAlways === "session" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { className: "dwf-btn", type: "button", disabled: busy || disabled, title: t("approval.allowSessionHint"), onClick: () => void decide("session"), children: t("approval.allowSession") }),
+      refining ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { className: "dwf-btn", type: "button", disabled: busy || disabled || !feedback.trim(), onClick: () => void decide("deny", feedback.trim()), children: t("approval.sendRefine") }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { className: "dwf-btn", type: "button", disabled: busy || disabled, "aria-expanded": refining, onClick: () => setRefining(true), children: t("approval.refine") }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("button", { className: "dwf-btn dwf-btn-danger", type: "button", disabled: busy || disabled, onClick: () => void decide("deny"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(X, { size: 14 }),
         t("approval.deny")
       ] })
     ] }),
-    !detail && approval.allowAlways === "session" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-row-meta", children: t("approval.allowSessionHint") })
+    !detail && approval.allowAlways === "session" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-row-meta", children: t("approval.allowSessionHint") })
   ] });
 }
 function commandOf(call) {
@@ -48193,15 +48583,15 @@ function commandOf(call) {
 }
 function ApprovalDetail(props) {
   const { ctx, t, sessionId, callId, useChat } = props;
-  const [state, setState] = (0, import_react38.useState)({ loading: true, error: "" });
-  (0, import_react38.useEffect)(() => {
+  const [state, setState] = (0, import_react39.useState)({ loading: true, error: "" });
+  (0, import_react39.useEffect)(() => {
     if (!sessionId || !callId) {
       setState({ loading: false, error: "" });
       return;
     }
     const controller = new AbortController();
     setState({ loading: true, error: "" });
-    void rpc11(ctx, sessionId, "approvalPreview", { callId }, controller.signal).then((approval) => {
+    void rpc12(ctx, sessionId, "approvalPreview", { callId }, controller.signal).then((approval) => {
       if (!controller.signal.aborted) setState({ loading: false, error: "", ...approval ? { approval } : {} });
     }).catch((cause) => {
       if (!controller.signal.aborted) setState({ loading: false, error: cause instanceof Error ? cause.message : String(cause) });
@@ -48215,28 +48605,28 @@ function ApprovalDetail(props) {
     }
     return void 0;
   }) : void 0;
-  if (state.error) return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "approval-detail-error", role: "alert", children: state.error });
+  if (state.error) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "approval-detail-error", role: "alert", children: state.error });
   if (!state.approval) {
-    return command ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "dwf-approval-command", "data-testid": "approval-command", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("pre", { className: "dwf-pre", children: command }) }) : null;
+    return command ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-approval-command", "data-testid": "approval-command", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("pre", { className: "dwf-pre", children: command }) }) : null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
     ApprovalCard,
     {
       approval: state.approval,
       ctx,
       t,
-      rpc: (endpoint, payload, signal) => rpc11(ctx, sessionId, endpoint, payload, signal),
+      rpc: (endpoint, payload, signal) => rpc12(ctx, sessionId, endpoint, payload, signal),
       variant: "detail"
     }
   );
 }
 
 // packages/modules/workflow/src/client/artifacts-ui.tsx
-var import_react40 = require("react");
+var import_react41 = require("react");
 
 // packages/modules/workflow/src/client/artifacts.tsx
-var import_react39 = __toESM(require("react"), 1);
-var import_jsx_runtime41 = require("react/jsx-runtime");
+var import_react40 = __toESM(require("react"), 1);
+var import_jsx_runtime42 = require("react/jsx-runtime");
 function isRecord4(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -48452,9 +48842,9 @@ function MarkdownText2({ text }) {
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   let index = 0;
   const inline2 = (value) => value.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).filter(Boolean).map((part, partIndex) => {
-    if (part.startsWith("`") && part.endsWith("`")) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("code", { children: part.slice(1, -1) }, partIndex);
-    if (part.startsWith("**") && part.endsWith("**")) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("strong", { children: part.slice(2, -2) }, partIndex);
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_react39.default.Fragment, { children: part }, partIndex);
+    if (part.startsWith("`") && part.endsWith("`")) return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("code", { children: part.slice(1, -1) }, partIndex);
+    if (part.startsWith("**") && part.endsWith("**")) return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("strong", { children: part.slice(2, -2) }, partIndex);
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_react40.default.Fragment, { children: part }, partIndex);
   });
   while (index < lines.length) {
     const line = lines[index];
@@ -48464,30 +48854,30 @@ function MarkdownText2({ text }) {
       index += 1;
       while (index < lines.length && !lines[index].startsWith("```")) body.push(lines[index++]);
       index += 1;
-      blocks.push(/* @__PURE__ */ (0, import_jsx_runtime41.jsx)("pre", { className: "dwf-pre", "data-language": language || void 0, children: body.join("\n") }, blocks.length));
+      blocks.push(/* @__PURE__ */ (0, import_jsx_runtime42.jsx)("pre", { className: "dwf-pre", "data-language": language || void 0, children: body.join("\n") }, blocks.length));
       continue;
     }
     const heading = /^(#{1,6})\s+(.*)$/.exec(line);
     if (heading) {
       const level = heading[1].length;
       const content = inline2(heading[2]);
-      blocks.push(import_react39.default.createElement(`h${Math.min(6, level + 2)}`, { key: blocks.length, className: "dwf-md-heading" }, content));
+      blocks.push(import_react40.default.createElement(`h${Math.min(6, level + 2)}`, { key: blocks.length, className: "dwf-md-heading" }, content));
       index += 1;
       continue;
     }
     if (/^\s*[-*]\s+/.test(line)) {
       const items = [];
       while (index < lines.length && /^\s*[-*]\s+/.test(lines[index])) {
-        items.push(/* @__PURE__ */ (0, import_jsx_runtime41.jsx)("li", { children: inline2(lines[index].replace(/^\s*[-*]\s+/, "")) }, items.length));
+        items.push(/* @__PURE__ */ (0, import_jsx_runtime42.jsx)("li", { children: inline2(lines[index].replace(/^\s*[-*]\s+/, "")) }, items.length));
         index += 1;
       }
-      blocks.push(/* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { children: items }, blocks.length));
+      blocks.push(/* @__PURE__ */ (0, import_jsx_runtime42.jsx)("ul", { children: items }, blocks.length));
       continue;
     }
     if (/^\s*>\s?/.test(line)) {
       const quoted = [];
       while (index < lines.length && /^\s*>\s?/.test(lines[index])) quoted.push(lines[index++].replace(/^\s*>\s?/, ""));
-      blocks.push(/* @__PURE__ */ (0, import_jsx_runtime41.jsx)("blockquote", { children: inline2(quoted.join(" ")) }, blocks.length));
+      blocks.push(/* @__PURE__ */ (0, import_jsx_runtime42.jsx)("blockquote", { children: inline2(quoted.join(" ")) }, blocks.length));
       continue;
     }
     if (line.trim() === "") {
@@ -48496,13 +48886,13 @@ function MarkdownText2({ text }) {
     }
     const paragraph = [];
     while (index < lines.length && lines[index].trim() !== "" && !/^(#{1,6}\s|```|\s*[-*]\s+|\s*>\s?)/.test(lines[index])) paragraph.push(lines[index++]);
-    blocks.push(/* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { children: inline2(paragraph.join(" ")) }, blocks.length));
+    blocks.push(/* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { children: inline2(paragraph.join(" ")) }, blocks.length));
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-markdown", children: blocks });
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-markdown", children: blocks });
 }
 var CHART_COLORS = ["var(--dsw-alias-brand-primary)", "var(--dsw-alias-state-success-primary)", "var(--dsw-alias-state-warn-primary)", "var(--dsw-alias-state-error-primary)"];
 function ChartView({ model, t }) {
-  if (!model.points.length) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
+  if (!model.points.length) return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
   const width = 480;
   const height = 220;
   const pad = { left: 42, right: 14, top: 14, bottom: 30 };
@@ -48519,13 +48909,13 @@ function ChartView({ model, t }) {
   const py = (value) => height - pad.bottom - (scaleY(value) - scaleY(yMin)) / ySpan * (height - pad.top - pad.bottom);
   const baselineY = model.baseline ? py(model.baseline.value) : void 0;
   const barWidth = Math.max(3, (width - pad.left - pad.right) / Math.max(1, model.points.length) / (model.series.length + 1));
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-chart", "data-testid": "artifact-chart", "data-type": model.type, "data-scale": model.scale, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": model.x.label, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("line", { x1: pad.left, y1: height - pad.bottom, x2: width - pad.right, y2: height - pad.bottom, stroke: "var(--dsw-alias-border-l1)" }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("line", { x1: pad.left, y1: pad.top, x2: pad.left, y2: height - pad.bottom, stroke: "var(--dsw-alias-border-l1)" }),
-      baselineY !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("g", { "data-testid": "artifact-chart-baseline", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("line", { x1: pad.left, y1: baselineY, x2: width - pad.right, y2: baselineY, stroke: "var(--dsw-alias-state-warn-primary)", strokeDasharray: "4 4" }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("text", { x: width - pad.right, y: baselineY - 4, textAnchor: "end", className: "dwf-chart-label", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-chart", "data-testid": "artifact-chart", "data-type": model.type, "data-scale": model.scale, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": model.x.label, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("line", { x1: pad.left, y1: height - pad.bottom, x2: width - pad.right, y2: height - pad.bottom, stroke: "var(--dsw-alias-border-l1)" }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("line", { x1: pad.left, y1: pad.top, x2: pad.left, y2: height - pad.bottom, stroke: "var(--dsw-alias-border-l1)" }),
+      baselineY !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("g", { "data-testid": "artifact-chart-baseline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("line", { x1: pad.left, y1: baselineY, x2: width - pad.right, y2: baselineY, stroke: "var(--dsw-alias-state-warn-primary)", strokeDasharray: "4 4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("text", { x: width - pad.right, y: baselineY - 4, textAnchor: "end", className: "dwf-chart-label", children: [
           model.baseline.label,
           " ",
           model.baseline.value,
@@ -48536,7 +48926,7 @@ function ChartView({ model, t }) {
         const value = point.values[seriesIndex];
         if (value === null) return null;
         const x = px(point.x) - model.series.length * barWidth / 2 + seriesIndex * barWidth;
-        return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("rect", { x, y: py(value), width: barWidth - 2, height: Math.max(0, height - pad.bottom - py(value)), fill: CHART_COLORS[seriesIndex % CHART_COLORS.length], "data-field": field.field }, `${point.sequence}:${seriesIndex}`);
+        return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("rect", { x, y: py(value), width: barWidth - 2, height: Math.max(0, height - pad.bottom - py(value)), fill: CHART_COLORS[seriesIndex % CHART_COLORS.length], "data-field": field.field }, `${point.sequence}:${seriesIndex}`);
       })),
       model.type === "line" && model.series.map((field, seriesIndex) => {
         let started = false;
@@ -48547,56 +48937,56 @@ function ChartView({ model, t }) {
           started = true;
           return segment;
         }).filter(Boolean).join(" ");
-        return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("path", { d: path, fill: "none", stroke: CHART_COLORS[seriesIndex % CHART_COLORS.length], strokeWidth: 2, "data-field": field.field }, field.field);
+        return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("path", { d: path, fill: "none", stroke: CHART_COLORS[seriesIndex % CHART_COLORS.length], strokeWidth: 2, "data-field": field.field }, field.field);
       }),
       model.type === "scatter" && model.points.map((point, pointIndex) => model.series.map((field, seriesIndex) => {
         const value = point.values[seriesIndex];
         if (value === null) return null;
-        return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("circle", { cx: px(point.x), cy: py(value), r: 3.5, fill: CHART_COLORS[seriesIndex % CHART_COLORS.length], "data-field": field.field }, `${point.sequence}:${seriesIndex}`);
+        return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("circle", { cx: px(point.x), cy: py(value), r: 3.5, fill: CHART_COLORS[seriesIndex % CHART_COLORS.length], "data-field": field.field }, `${point.sequence}:${seriesIndex}`);
       })),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("text", { x: pad.left, y: height - 8, className: "dwf-chart-label", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("text", { x: pad.left, y: height - 8, className: "dwf-chart-label", children: [
         model.x.label,
         model.x.unit ? ` (${model.x.unit})` : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("text", { x: width - pad.right, y: height - 8, textAnchor: "end", className: "dwf-chart-label", children: model.points[model.points.length - 1]?.xLabel }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("text", { x: pad.left - 6, y: py(yMax), textAnchor: "end", className: "dwf-chart-label", children: yMax }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("text", { x: pad.left - 6, y: py(yMin), textAnchor: "end", className: "dwf-chart-label", children: yMin })
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("text", { x: width - pad.right, y: height - 8, textAnchor: "end", className: "dwf-chart-label", children: model.points[model.points.length - 1]?.xLabel }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("text", { x: pad.left - 6, y: py(yMax), textAnchor: "end", className: "dwf-chart-label", children: yMax }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("text", { x: pad.left - 6, y: py(yMin), textAnchor: "end", className: "dwf-chart-label", children: yMin })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-chart-legend", children: model.series.map((field, index) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("i", { style: { background: CHART_COLORS[index % CHART_COLORS.length] } }),
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-chart-legend", children: model.series.map((field, index) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("i", { style: { background: CHART_COLORS[index % CHART_COLORS.length] } }),
       fieldLabel(field)
     ] }, field.field)) })
   ] });
 }
 function TableView({ model, t }) {
-  if (!model.rows.length) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-table-wrap", "data-testid": "artifact-table", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("table", { className: "dwf-table", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("tr", { children: model.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { title: column.unit, children: fieldLabel(column) }, column.field)) }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("tbody", { children: model.rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("tr", { children: row.cells.map((cell, index) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { title: cell, children: cell }, model.columns[index].field)) }, row.id)) })
+  if (!model.rows.length) return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-table-wrap", "data-testid": "artifact-table", children: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("table", { className: "dwf-table", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("tr", { children: model.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { title: column.unit, children: fieldLabel(column) }, column.field)) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("tbody", { children: model.rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("tr", { children: row.cells.map((cell, index) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("td", { title: cell, children: cell }, model.columns[index].field)) }, row.id)) })
   ] }) });
 }
 function MetricsView({ model, t }) {
-  if (!model.tiles.length) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-metrics", "data-testid": "artifact-metrics", children: model.tiles.map((tile) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-metric", "data-field": tile.field, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-metric-label", title: tile.label, children: tile.label }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "dwf-metric-value", children: [
+  if (!model.tiles.length) return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-metrics", "data-testid": "artifact-metrics", children: model.tiles.map((tile) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-metric", "data-field": tile.field, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-metric-label", title: tile.label, children: tile.label }),
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "dwf-metric-value", children: [
       tile.value ?? "\u2014",
-      tile.unit && tile.value !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("small", { children: tile.unit }) : null
+      tile.unit && tile.value !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("small", { children: tile.unit }) : null
     ] })
   ] }, tile.field)) });
 }
 function BoardView({ model, t }) {
-  if (model.cardCount === 0) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-board", "data-testid": "artifact-board", children: model.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-board-column", "data-column": column.id, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-board-head", children: [
+  if (model.cardCount === 0) return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", children: t("artifacts.empty") });
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-board", "data-testid": "artifact-board", children: model.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-board-column", "data-column": column.id, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-board-head", children: [
       column.other ? t("artifacts.otherColumn") : column.id,
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { children: column.cards.length })
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { children: column.cards.length })
     ] }),
-    column.cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-board-card", "data-card": card.id, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("strong", { title: card.title, children: card.title }),
-      card.details.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dl", { children: card.details.map((detail) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { children: detail.label }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("dd", { title: detail.value, children: [
+    column.cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-board-card", "data-card": card.id, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("strong", { title: card.title, children: card.title }),
+      card.details.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("dl", { children: card.details.map((detail) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("dt", { children: detail.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("dd", { title: detail.value, children: [
           detail.value,
           detail.unit ?? ""
         ] })
@@ -48608,13 +48998,13 @@ function PresetBody({ kind, spec, items, t }) {
   const model = applyArtifactItems(kind, spec, items);
   switch (model.kind) {
     case "chart":
-      return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(ChartView, { model, t });
+      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ChartView, { model, t });
     case "table":
-      return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(TableView, { model, t });
+      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(TableView, { model, t });
     case "metrics":
-      return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(MetricsView, { model, t });
+      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(MetricsView, { model, t });
     case "board":
-      return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(BoardView, { model, t });
+      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(BoardView, { model, t });
   }
 }
 function decodeBase64(value) {
@@ -48634,19 +49024,19 @@ function artifactTextContent(kind, contentType) {
 function ArtifactContentView({ kind, contentType, text, url, title, t }) {
   const markdown = isMarkdownArtifact(kind, contentType);
   const image = typeof contentType === "string" && contentType.startsWith("image/");
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
-    markdown && text !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-artifact-body", "data-testid": "artifact-markdown", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(MarkdownText2, { text }) }),
-    !markdown && image && url && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-artifact", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("img", { src: url, alt: title }) }),
-    !markdown && !image && text !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("pre", { className: "dwf-pre", children: text.slice(0, 4e4) }),
-    !markdown && !image && text === void 0 && !url && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", children: t("artifacts.unavailable") }),
-    url && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { href: url, download: title, children: t("artifacts.download") })
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+    markdown && text !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-artifact-body", "data-testid": "artifact-markdown", children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(MarkdownText2, { text }) }),
+    !markdown && image && url && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-artifact", children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("img", { src: url, alt: title }) }),
+    !markdown && !image && text !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("pre", { className: "dwf-pre", children: text.slice(0, 4e4) }),
+    !markdown && !image && text === void 0 && !url && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", children: t("artifacts.unavailable") }),
+    url && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("a", { href: url, download: title, children: t("artifacts.download") })
   ] });
 }
-function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, t }) {
+function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc13, t }) {
   const id2 = String(artifact.id ?? node?.result?.id ?? "");
   const kind = node?.result?.kind ?? artifact.kind ?? "file";
   const isPreset = kind === "chart" || kind === "table" || kind === "metrics" || kind === "board";
-  const versions = (0, import_react39.useMemo)(() => {
+  const versions = (0, import_react40.useMemo)(() => {
     const set = /* @__PURE__ */ new Set();
     if (Number.isFinite(artifact.version)) set.add(Number(artifact.version));
     for (const candidate of snapshot2?.nodes ?? []) {
@@ -48654,17 +49044,17 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
     }
     return [...set].sort((left, right) => right - left);
   }, [artifact.version, id2, snapshot2]);
-  const [version, setVersion] = (0, import_react39.useState)(Number(artifact.version) || versions[0] || 1);
-  const [content, setContent] = (0, import_react39.useState)({ loading: !isPreset, error: "" });
-  const [reports, setReports] = (0, import_react39.useState)({ loading: false, error: "", items: [], truncated: false });
-  (0, import_react39.useEffect)(() => {
+  const [version, setVersion] = (0, import_react40.useState)(Number(artifact.version) || versions[0] || 1);
+  const [content, setContent] = (0, import_react40.useState)({ loading: !isPreset, error: "" });
+  const [reports, setReports] = (0, import_react40.useState)({ loading: false, error: "", items: [], truncated: false });
+  (0, import_react40.useEffect)(() => {
     setVersion(Number(artifact.version) || versions[0] || 1);
   }, [id2, artifact.version]);
-  (0, import_react39.useEffect)(() => {
+  (0, import_react40.useEffect)(() => {
     if (isPreset) return;
     const controller = new AbortController();
     setContent({ loading: true, error: "" });
-    void rpc12("artifact", { runId, id: id2, version }, controller.signal).then((record) => {
+    void rpc13("artifact", { runId, id: id2, version }, controller.signal).then((record) => {
       if (controller.signal.aborted) return;
       try {
         const bytes = decodeBase64(record?.base64 ?? "");
@@ -48678,12 +49068,12 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
       if (!controller.signal.aborted) setContent({ loading: false, error: cause instanceof Error ? cause.message : String(cause) });
     });
     return () => controller.abort();
-  }, [rpc12, runId, id2, version, isPreset, kind]);
-  (0, import_react39.useEffect)(() => () => {
+  }, [rpc13, runId, id2, version, isPreset, kind]);
+  (0, import_react40.useEffect)(() => () => {
     if (content.url) URL.revokeObjectURL(content.url);
   }, [content.url]);
   const rawSpec = artifact.spec ?? node?.result?.spec;
-  const spec = (0, import_react39.useMemo)(() => {
+  const spec = (0, import_react40.useMemo)(() => {
     if (!isPreset) return void 0;
     let value = rawSpec;
     if (typeof value === "string") {
@@ -48695,11 +49085,11 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
     }
     return parseArtifactSpec(kind, value);
   }, [isPreset, kind, rawSpec]);
-  const inlineItems = (0, import_react39.useMemo)(() => isPreset ? collectReportItems(snapshot2, id2) : [], [isPreset, snapshot2, id2]);
+  const inlineItems = (0, import_react40.useMemo)(() => isPreset ? collectReportItems(snapshot2, id2) : [], [isPreset, snapshot2, id2]);
   const itemCount = artifact.itemCount ?? node?.result?.itemCount;
   const expectedItems = Number(itemCount);
   const inlineComplete = isPreset && inlineItems.length > 0 && (!Number.isFinite(expectedItems) || inlineItems.length >= expectedItems);
-  (0, import_react39.useEffect)(() => {
+  (0, import_react40.useEffect)(() => {
     if (!isPreset || !spec) return;
     if (inlineComplete) {
       setReports({ loading: false, error: "", items: [], truncated: false });
@@ -48707,7 +49097,7 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
     }
     const controller = new AbortController();
     setReports({ loading: true, error: "", items: [], truncated: false });
-    void rpc12("reports", { runId, artifactId: id2 }, controller.signal).then((response) => {
+    void rpc13("reports", { runId, artifactId: id2 }, controller.signal).then((response) => {
       if (controller.signal.aborted) return;
       const parsed = normalizeReportResponse(response);
       setReports({ loading: false, error: "", items: parsed.items, truncated: parsed.truncated });
@@ -48715,40 +49105,40 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
       if (!controller.signal.aborted) setReports({ loading: false, error: cause instanceof Error ? cause.message : String(cause), items: inlineItems, truncated: false });
     });
     return () => controller.abort();
-  }, [isPreset, spec, rpc12, runId, id2, snapshot2, inlineComplete, inlineItems]);
+  }, [isPreset, spec, rpc13, runId, id2, snapshot2, inlineComplete, inlineItems]);
   const reportItems = inlineComplete ? inlineItems : reports.items;
   const title = artifact.title ?? node?.result?.title ?? id2;
   const primary = artifact.primary === true || node?.result?.primary === true;
-  const header = /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "dwf-artifact-head", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("strong", { children: title }),
-    primary && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-pill dwf-primary", "data-testid": "artifact-primary", children: t("artifacts.primary") }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-pill", children: t(`artifacts.kind.${kind}`) }),
-    itemCount !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "dwf-row-meta", children: t("artifacts.items", { count: itemCount }) }),
-    versions.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("label", { className: "dwf-label dwf-artifact-version", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { children: t("artifacts.version") }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("select", { className: "dwf-select", "aria-label": t("artifacts.version"), value: version, onChange: (event) => setVersion(Number(event.target.value)), children: versions.map((candidate) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("option", { value: candidate, children: [
+  const header = /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-artifact-head", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("strong", { children: title }),
+    primary && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-pill dwf-primary", "data-testid": "artifact-primary", children: t("artifacts.primary") }),
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-pill", children: t(`artifacts.kind.${kind}`) }),
+    itemCount !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-row-meta", children: t("artifacts.items", { count: itemCount }) }),
+    versions.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("label", { className: "dwf-label dwf-artifact-version", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { children: t("artifacts.version") }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("select", { className: "dwf-select", "aria-label": t("artifacts.version"), value: version, onChange: (event) => setVersion(Number(event.target.value)), children: versions.map((candidate) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("option", { value: candidate, children: [
         "v",
         candidate
       ] }, candidate)) })
     ] })
   ] });
   if (isPreset) {
-    if (!spec) return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("section", { className: "dwf-card dwf-artifact", "data-testid": "artifact-fallback", children: [
+    if (!spec) return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("section", { className: "dwf-card dwf-artifact", "data-testid": "artifact-fallback", children: [
       header,
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-kind": "error", children: t("artifacts.renderFailed") })
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", "data-kind": "error", children: t("artifacts.renderFailed") })
     ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("section", { className: "dwf-card dwf-artifact", "data-testid": "artifact-view", "data-kind": kind, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("section", { className: "dwf-card dwf-artifact", "data-testid": "artifact-view", "data-kind": kind, children: [
       header,
-      reports.loading ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", children: t("loading") }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(PresetBody, { kind, spec, items: reportItems, t }),
-      reports.truncated && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-kind": "warning", "data-testid": "artifact-report-truncated", children: t("artifacts.reportTruncated") }),
-      reports.error && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-kind": "error", children: reports.error })
+      reports.loading ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", children: t("loading") }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(PresetBody, { kind, spec, items: reportItems, t }),
+      reports.truncated && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", "data-kind": "warning", "data-testid": "artifact-report-truncated", children: t("artifacts.reportTruncated") }),
+      reports.error && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", "data-kind": "error", children: reports.error })
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("section", { className: "dwf-card dwf-artifact", "data-testid": "artifact-view", "data-kind": kind, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("section", { className: "dwf-card dwf-artifact", "data-testid": "artifact-view", "data-kind": kind, children: [
     header,
-    content.loading && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", children: t("loading") }),
-    content.error && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "dwf-message", "data-kind": "error", children: content.error }),
-    !content.loading && !content.error && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+    content.loading && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", children: t("loading") }),
+    content.error && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-message", "data-kind": "error", children: content.error }),
+    !content.loading && !content.error && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
       ArtifactContentView,
       {
         kind,
@@ -48763,7 +49153,7 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
 }
 
 // packages/modules/workflow/src/client/artifacts-ui.tsx
-var import_jsx_runtime42 = require("react/jsx-runtime");
+var import_jsx_runtime43 = require("react/jsx-runtime");
 var PRESET_KINDS = /* @__PURE__ */ new Set(["chart", "table", "metrics", "board"]);
 var TEXT_PREVIEW_MAX_BYTES = 256 * 1024;
 var IMAGE_PREVIEW_MAX_BYTES = 4 * 1024 * 1024;
@@ -48819,7 +49209,7 @@ function artifactFileBadge(artifact) {
   return map[subtype] ?? subtype.slice(0, 5).toUpperCase();
 }
 function MarkdownKindGlyph({ size = 15 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
     "svg",
     {
       "aria-hidden": "true",
@@ -48827,7 +49217,7 @@ function MarkdownKindGlyph({ size = 15 }) {
       height: size,
       viewBox: "0 0 18 14",
       width: Math.round(size * 1.28),
-      children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
         "path",
         {
           d: "M2 11.5V2.5h2.1l2.4 3.4 2.4-3.4H11v9H9V5.8L6.5 9.2 4 5.8v5.7H2zm12.2 0l-2.5-3.2h1.6V2.5h1.8v5.8h1.6l-2.5 3.2z",
@@ -48838,19 +49228,19 @@ function MarkdownKindGlyph({ size = 15 }) {
   );
 }
 function ArtifactKindGlyph({ kind, size = 15 }) {
-  if (kind === "markdown") return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(MarkdownKindGlyph, { size });
-  if (kind === "chart") return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ChartLine, { "aria-hidden": "true", className: "dwf-kind-icon", size });
-  if (kind === "table") return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Table2, { "aria-hidden": "true", className: "dwf-kind-icon", size });
-  if (kind === "metrics") return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Gauge, { "aria-hidden": "true", className: "dwf-kind-icon", size });
-  if (kind === "board") return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(SquareKanban, { "aria-hidden": "true", className: "dwf-kind-icon", size });
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(FileText, { "aria-hidden": "true", className: "dwf-kind-icon", size });
+  if (kind === "markdown") return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(MarkdownKindGlyph, { size });
+  if (kind === "chart") return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ChartLine, { "aria-hidden": "true", className: "dwf-kind-icon", size });
+  if (kind === "table") return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Table2, { "aria-hidden": "true", className: "dwf-kind-icon", size });
+  if (kind === "metrics") return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Gauge, { "aria-hidden": "true", className: "dwf-kind-icon", size });
+  if (kind === "board") return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(SquareKanban, { "aria-hidden": "true", className: "dwf-kind-icon", size });
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(FileText, { "aria-hidden": "true", className: "dwf-kind-icon", size });
 }
 function ArtifactSheetGlyph({ badge }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { "aria-hidden": "true", className: "dwf-sheet-glyph", children: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-sheet-page", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-sheet-line is-long" }),
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-sheet-line" }),
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-sheet-line is-short" }),
-    badge ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-sheet-badge", children: badge }) : null
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { "aria-hidden": "true", className: "dwf-sheet-glyph", children: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-sheet-page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-sheet-line is-long" }),
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-sheet-line" }),
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-sheet-line is-short" }),
+    badge ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-sheet-badge", children: badge }) : null
   ] }) });
 }
 function decodeBase64Bytes(base64) {
@@ -48917,28 +49307,28 @@ function previewModeFor(artifact) {
 }
 function renderMiniLines(text) {
   const lines = text.split(/\r?\n/u).slice(0, 9);
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-doc", children: lines.map((line, i) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-doc", children: lines.map((line, i) => {
     const trimmed = line.trim();
-    if (!trimmed) return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-spacer" }, i);
+    if (!trimmed) return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-spacer" }, i);
     if (trimmed.startsWith("#")) {
-      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-heading", children: trimmed.replace(/^#+\s*/, "") }, i);
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-heading", children: trimmed.replace(/^#+\s*/, "") }, i);
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-line", children: trimmed.replace(/`([^`]+)`/g, "$1") }, i);
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-line", children: trimmed.replace(/`([^`]+)`/g, "$1") }, i);
   }) });
 }
 function WorkflowArtifactTilePreview({
   artifact,
   runId,
   snapshot: snapshot2,
-  rpc: rpc12,
+  rpc: rpc13,
   onSnippet
 }) {
   const version = Number(artifact.version ?? 1);
   const cacheKey = `${runId}:${artifact.id}:${version}`;
   const mode = isArtifactPresetKind(artifact.kind) ? void 0 : previewModeFor(artifact);
-  const [cached, setCached] = (0, import_react40.useState)(() => previewCache.get(cacheKey));
-  (0, import_react40.useEffect)(() => {
-    if (!rpc12 || !mode || typeof window === "undefined") return;
+  const [cached, setCached] = (0, import_react41.useState)(() => previewCache.get(cacheKey));
+  (0, import_react41.useEffect)(() => {
+    if (!rpc13 || !mode || typeof window === "undefined") return;
     if (previewCache.has(cacheKey)) {
       const hit = previewCache.get(cacheKey);
       setCached(hit);
@@ -48949,7 +49339,7 @@ function WorkflowArtifactTilePreview({
       return;
     }
     const controller = new AbortController();
-    void rpc12("artifact", { runId, id: artifact.id, version }, controller.signal).then((record) => {
+    void rpc13("artifact", { runId, id: artifact.id, version }, controller.signal).then((record) => {
       if (controller.signal.aborted) return;
       const bytes = decodeBase64Bytes(record?.base64 ?? "");
       if (mode === "image" && typeof URL?.createObjectURL === "function") {
@@ -48981,9 +49371,9 @@ function WorkflowArtifactTilePreview({
       }
     });
     return () => controller.abort();
-  }, [rpc12, runId, artifact.id, artifact.kind, artifact.contentType, version, mode, cacheKey]);
+  }, [rpc13, runId, artifact.id, artifact.kind, artifact.contentType, version, mode, cacheKey]);
   const badge = artifact.kind === "file" ? artifactFileBadge(artifact) : void 0;
-  const presetSpec = (0, import_react40.useMemo)(() => {
+  const presetSpec = (0, import_react41.useMemo)(() => {
     if (!isArtifactPresetKind(artifact.kind) || !artifact.spec) return void 0;
     let raw = artifact.spec;
     if (typeof raw === "string") {
@@ -48999,32 +49389,32 @@ function WorkflowArtifactTilePreview({
     const items = collectReportItems(snapshot2, artifact.id);
     const applied = applyArtifactItems(artifact.kind, presetSpec, items);
     if (applied.kind === "metrics") {
-      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-preset", "data-preview-mode": "preset", children: applied.tiles.slice(0, 4).map((tile) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-preview-metric", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-preview-metric-val dwf-num", children: tile.value ?? "\u2014" }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-preview-metric-lbl", children: tile.label })
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-preset", "data-preview-mode": "preset", children: applied.tiles.slice(0, 4).map((tile) => /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-preview-metric", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-preview-metric-val dwf-num", children: tile.value ?? "\u2014" }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-preview-metric-lbl", children: tile.label })
       ] }, tile.field)) });
     }
     if (applied.kind === "table") {
-      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-preset is-table", "data-preview-mode": "preset", children: applied.rows.slice(0, 4).map((row) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-table-row", children: row.cells.slice(0, 3).map((cell, idx) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-preview-table-cell", children: cell }, idx)) }, row.id)) });
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-preset is-table", "data-preview-mode": "preset", children: applied.rows.slice(0, 4).map((row) => /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-table-row", children: row.cells.slice(0, 3).map((cell, idx) => /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-preview-table-cell", children: cell }, idx)) }, row.id)) });
     }
     if (applied.kind === "board") {
-      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-preview-preset is-board", "data-preview-mode": "preset", children: applied.columns.slice(0, 4).map((col) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-preview-board-col", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-preview-board-cnt dwf-num", children: col.cards.length }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-preview-board-name", children: col.id })
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-preview-preset is-board", "data-preview-mode": "preset", children: applied.columns.slice(0, 4).map((col) => /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-preview-board-col", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-preview-board-cnt dwf-num", children: col.cards.length }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-preview-board-name", children: col.id })
       ] }, col.id)) });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ArtifactSheetGlyph, { badge: artifact.kind.toUpperCase() });
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ArtifactSheetGlyph, { badge: artifact.kind.toUpperCase() });
   }
   if (mode === "image" && cached?.objectUrl) {
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("img", { alt: "", className: "dwf-preview-img", src: cached.objectUrl });
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("img", { alt: "", className: "dwf-preview-img", src: cached.objectUrl });
   }
   if (cached?.text && !cached.error) {
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
       renderMiniLines(cached.text),
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { "aria-hidden": "true", className: "dwf-preview-fade" })
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { "aria-hidden": "true", className: "dwf-preview-fade" })
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ArtifactSheetGlyph, { ...badge ? { badge } : {} });
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ArtifactSheetGlyph, { ...badge ? { badge } : {} });
 }
 function WorkflowArtifactRow({
   artifact,
@@ -49042,9 +49432,9 @@ function WorkflowArtifactRow({
     `${kindLabel} \xB7 ${title}`,
     artifact.sourcePath
   ].filter(Boolean).join("\n");
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-artifact-row", "data-testid": "workflow-artifact-row", "data-variant": "row", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { "aria-hidden": "true", className: "dwf-artifact-row-frame", "data-testid": "workflow-artifact-row-frame", children: preview }),
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-artifact-row", "data-testid": "workflow-artifact-row", "data-variant": "row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { "aria-hidden": "true", className: "dwf-artifact-row-frame", "data-testid": "workflow-artifact-row-frame", children: preview }),
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(
       "button",
       {
         className: `dwf-artifact-row-hit ${onOpen ? "is-openable" : ""}`.trim(),
@@ -49054,21 +49444,21 @@ function WorkflowArtifactRow({
         title: tooltip,
         type: "button",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "dwf-artifact-row-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 15 }),
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-artifact-row-title", "data-testid": "workflow-artifact-row-title", children: title }),
-            version >= 2 ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "dwf-artifact-ver dwf-num", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "dwf-artifact-row-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-artifact-row-title", "data-testid": "workflow-artifact-row-title", children: title }),
+            version >= 2 ? /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "dwf-artifact-ver dwf-num", children: [
               "v",
               version
             ] }) : null,
-            onOpen ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ArrowUpRight, { "aria-hidden": "true", className: "dwf-artifact-open-ic", size: 13 }) : null
+            onOpen ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ArrowUpRight, { "aria-hidden": "true", className: "dwf-artifact-open-ic", size: 13 }) : null
           ] }),
-          desc ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-artifact-row-desc", "data-testid": "workflow-artifact-row-description", children: desc }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "dwf-artifact-row-meta dwf-num", "data-testid": "workflow-artifact-row-detail", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { children: kindLabel }),
-            detail ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { "aria-hidden": "true", children: "\xB7" }),
-              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { children: detail })
+          desc ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-artifact-row-desc", "data-testid": "workflow-artifact-row-description", children: desc }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "dwf-artifact-row-meta dwf-num", "data-testid": "workflow-artifact-row-detail", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { children: kindLabel }),
+            detail ? /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { "aria-hidden": "true", children: "\xB7" }),
+              /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { children: detail })
             ] }) : null
           ] })
         ]
@@ -49083,7 +49473,7 @@ function WorkflowArtifactIndex({
   t
 }) {
   if (artifacts.length === 0) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
     "div",
     {
       className: `dwf-artifact-index ${rule ? "has-rule" : ""}`.trim(),
@@ -49094,7 +49484,7 @@ function WorkflowArtifactIndex({
         const version = Number(artifact.version ?? 1);
         const kindLabel = artifactKindLabel(artifact.kind, t);
         const tooltip = [`${kindLabel} \xB7 ${title}`, artifact.sourcePath].filter(Boolean).join("\n");
-        return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(
           "button",
           {
             className: "dwf-artifact-index-item",
@@ -49105,10 +49495,10 @@ function WorkflowArtifactIndex({
             title: tooltip,
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 14 }),
-              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-artifact-index-title", children: title }),
-              detail ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-artifact-index-detail dwf-num", children: detail }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ChevronRight, { "aria-hidden": "true", className: "dwf-artifact-index-chev", size: 13 })
+              /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 14 }),
+              /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-artifact-index-title", children: title }),
+              detail ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-artifact-index-detail dwf-num", children: detail }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ChevronRight, { "aria-hidden": "true", className: "dwf-artifact-index-chev", size: 13 })
             ]
           },
           artifact.id
@@ -49126,7 +49516,7 @@ function WorkflowArtifactTile({
   const title = artifactDisplayTitle(artifact);
   const detail = artifactDetailText(artifact, t) ?? artifactKindLabel(artifact.kind, t);
   const version = Number(artifact.version ?? 1);
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(
     "button",
     {
       className: "dwf-artifact-tile",
@@ -49136,13 +49526,13 @@ function WorkflowArtifactTile({
       title: `${artifactKindLabel(artifact.kind, t)} \xB7 ${title}`,
       type: "button",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "dwf-artifact-tile-frame", children: preview }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-artifact-tile-foot", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "dwf-artifact-tile-title-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 13 }),
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-artifact-tile-title", children: title })
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-artifact-tile-frame", children: preview }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-artifact-tile-foot", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "dwf-artifact-tile-title-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 13 }),
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-artifact-tile-title", children: title })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "dwf-artifact-tile-meta dwf-num", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "dwf-artifact-tile-meta dwf-num", children: [
             detail,
             version >= 2 ? ` \xB7 v${version}` : ""
           ] })
@@ -49160,12 +49550,12 @@ function WorkflowArtifactStrip({
   if (!artifacts || artifacts.length === 0) return null;
   const visible = artifacts.slice(0, maxVisible);
   const overflow = artifacts.length - visible.length;
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "dwf-artifact-strip", "data-testid": "workflow-artifact-strip", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-artifact-strip", "data-testid": "workflow-artifact-strip", children: [
     visible.map((artifact) => {
       const title = artifactDisplayTitle(artifact);
       const version = Number(artifact.version ?? 1);
       const detail = artifactDetailText(artifact, t);
-      return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(
         "button",
         {
           className: "dwf-artifact-strip-pill",
@@ -49174,14 +49564,14 @@ function WorkflowArtifactStrip({
           title: [title, detail, artifact.sourcePath].filter(Boolean).join(" \xB7 "),
           type: "button",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 13 }),
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "dwf-artifact-strip-name", children: title })
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ArtifactKindGlyph, { kind: artifact.kind, size: 13 }),
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-artifact-strip-name", children: title })
           ]
         },
         artifact.id
       );
     }),
-    overflow > 0 ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(
+    overflow > 0 ? /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(
       "button",
       {
         className: "dwf-artifact-strip-pill is-overflow",
@@ -49197,10 +49587,10 @@ function WorkflowArtifactStrip({
 }
 
 // packages/modules/workflow/src/client/run-detail.tsx
-var import_react45 = require("react");
+var import_react46 = require("react");
 
 // packages/modules/workflow/src/client/transcript.tsx
-var import_jsx_runtime43 = require("react/jsx-runtime");
+var import_jsx_runtime44 = require("react/jsx-runtime");
 function contentText(content) {
   if (typeof content === "string") return content;
   if (!Array.isArray(content)) return "";
@@ -49244,62 +49634,62 @@ function formatTime(time) {
   return typeof time === "number" && Number.isFinite(time) ? new Date(time).toLocaleTimeString() : "";
 }
 function ActorTranscript({ transcript, loading, error, t }) {
-  if (loading) return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-message", "data-testid": "transcript-loading", children: t("transcript.loading") });
-  if (error) return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "transcript-error", children: error });
+  if (loading) return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-message", "data-testid": "transcript-loading", children: t("transcript.loading") });
+  if (error) return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "transcript-error", children: error });
   const events = transcript?.events ?? [];
-  if (!events.length) return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-message", "data-testid": "transcript-empty", children: t("transcript.empty") });
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-transcript", "data-testid": "actor-transcript", children: events.map((event, index) => {
+  if (!events.length) return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-message", "data-testid": "transcript-empty", children: t("transcript.empty") });
+  return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-transcript", "data-testid": "actor-transcript", children: events.map((event, index) => {
     const key = `${event.seq ?? index}:${event.type ?? "event"}`;
     const time = formatTime(event.time);
     switch (event.type) {
       case "user/message": {
         const text = messageText(event);
-        return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-transcript-row", "data-role": "user", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-transcript-meta", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("strong", { children: t("transcript.user") }),
-            time && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("time", { children: time })
+        return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-transcript-row", "data-role": "user", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-transcript-meta", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("strong", { children: t("transcript.user") }),
+            time && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("time", { children: time })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-transcript-bubble", children: text || t("transcript.noContent") })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-transcript-bubble", children: text || t("transcript.noContent") })
         ] }, key);
       }
       case "assistant/message": {
         const text = messageText(event);
-        return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-transcript-row", "data-role": "assistant", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-transcript-meta", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("strong", { children: t("transcript.assistant") }),
-            time && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("time", { children: time })
+        return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-transcript-row", "data-role": "assistant", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-transcript-meta", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("strong", { children: t("transcript.assistant") }),
+            time && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("time", { children: time })
           ] }),
-          text && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "dwf-transcript-bubble", children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(MarkdownText2, { text }) })
+          text && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-transcript-bubble", children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(MarkdownText2, { text }) })
         ] }, key);
       }
       case "tool/call": {
         const call = toolCallText(event);
-        return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("details", { className: "dwf-transcript-tool", "data-testid": "transcript-tool-call", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("summary", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-transcript-tool-name", children: call.name || t("transcript.tool") }),
-            time && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("time", { children: time })
+        return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("details", { className: "dwf-transcript-tool", "data-testid": "transcript-tool-call", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("summary", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "dwf-transcript-tool-name", children: call.name || t("transcript.tool") }),
+            time && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("time", { children: time })
           ] }),
-          call.args && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("pre", { className: "dwf-pre", children: call.args })
+          call.args && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("pre", { className: "dwf-pre", children: call.args })
         ] }, key);
       }
       case "tool/result": {
         const text = toolResultText(event);
         const failed = event.data?.error !== void 0 || event.data?.message?.isError === true;
-        return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("details", { className: "dwf-transcript-tool", "data-testid": "transcript-tool-result", "data-kind": failed ? "error" : void 0, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("summary", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "dwf-transcript-tool-name", children: failed ? t("transcript.toolError") : t("transcript.result") }),
-            time && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("time", { children: time })
+        return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("details", { className: "dwf-transcript-tool", "data-testid": "transcript-tool-result", "data-kind": failed ? "error" : void 0, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("summary", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "dwf-transcript-tool-name", children: failed ? t("transcript.toolError") : t("transcript.result") }),
+            time && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("time", { children: time })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("pre", { className: "dwf-pre", children: text || t("transcript.noContent") })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("pre", { className: "dwf-pre", children: text || t("transcript.noContent") })
         ] }, key);
       }
       case "turn/end":
-        return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "dwf-transcript-turn", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-transcript-turn", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { children: [
             t("transcript.turn"),
             event.data?.turn === void 0 ? "" : ` #${String(event.data.turn)}`
           ] }),
-          time && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("time", { children: time })
+          time && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("time", { children: time })
         ] }, key);
       default:
         return null;
@@ -49308,11 +49698,11 @@ function ActorTranscript({ transcript, loading, error, t }) {
 }
 
 // packages/modules/workflow/src/client/holes.tsx
-var import_react41 = require("react");
-var import_jsx_runtime44 = require("react/jsx-runtime");
+var import_react42 = require("react");
+var import_jsx_runtime45 = require("react/jsx-runtime");
 function HoleList({ holes, disabled = false, now = Date.now(), onFill, t }) {
-  const [drafts, setDrafts] = (0, import_react41.useState)(/* @__PURE__ */ new Map());
-  if (!holes.length) return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-message", "data-testid": "holes-empty", children: t("holes.empty") });
+  const [drafts, setDrafts] = (0, import_react42.useState)(/* @__PURE__ */ new Map());
+  if (!holes.length) return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-message", "data-testid": "holes-empty", children: t("holes.empty") });
   const update = (holeId, patch) => {
     setDrafts((current) => {
       const next = new Map(current);
@@ -49338,30 +49728,30 @@ function HoleList({ holes, disabled = false, now = Date.now(), onFill, t }) {
       update(holeId, { busy: false, error: cause instanceof Error ? cause.message : String(cause) });
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-hole-list", "data-testid": "hole-list", children: holes.map((hole) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-hole-list", "data-testid": "hole-list", children: holes.map((hole) => {
     const draft = drafts.get(hole.siteId);
     const waited = formatWaited(hole.since, now);
     const waiting = hole.state === "waiting" || hole.state === "open" || hole.state === void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("section", { className: "dwf-card dwf-hole", "data-hole": hole.siteId, "data-state": hole.state, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-question-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("strong", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(PenLine, { size: 14 }),
+    return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("section", { className: "dwf-card dwf-hole", "data-hole": hole.siteId, "data-state": hole.state, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "dwf-question-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("strong", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PenLine, { size: 14 }),
           " ",
           hole.name ?? hole.siteId
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "dwf-question-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("code", { children: hole.siteId }),
-          hole.type && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "dwf-pill", children: hole.type }),
-          waited && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { "data-testid": "hole-waited", children: t("holes.waited", { value: waited }) })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { className: "dwf-question-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("code", { children: hole.siteId }),
+          hole.type && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "dwf-pill", children: hole.type }),
+          waited && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { "data-testid": "hole-waited", children: t("holes.waited", { value: waited }) })
         ] })
       ] }),
-      hole.prompt && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "dwf-hole-prompt", children: hole.prompt }),
-      hole.draftPath && /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-hole-draft", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("code", { children: hole.draftPath }),
-        hole.line !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { children: t("holes.line", { line: hole.line }) })
+      hole.prompt && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "dwf-hole-prompt", children: hole.prompt }),
+      hole.draftPath && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "dwf-hole-draft", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("code", { children: hole.draftPath }),
+        hole.line !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { children: t("holes.line", { line: hole.line }) })
       ] }),
-      waiting ? /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(
+      waiting ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(
           "textarea",
           {
             className: "dwf-textarea",
@@ -49372,19 +49762,19 @@ function HoleList({ holes, disabled = false, now = Date.now(), onFill, t }) {
             disabled: draft?.busy || disabled
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "dwf-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: draft?.busy || disabled || !(draft?.body ?? "").trim(), onClick: () => void fill(hole.siteId), children: draft?.busy ? t("holes.filling") : t("holes.fill") }),
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "dwf-row-meta", children: t("holes.waitingHint") })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "dwf-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: draft?.busy || disabled || !(draft?.body ?? "").trim(), onClick: () => void fill(hole.siteId), children: draft?.busy ? t("holes.filling") : t("holes.fill") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "dwf-row-meta", children: t("holes.waitingHint") })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-message", "data-kind": "success", children: t("holes.filled", { by: hole.filledBy ?? "" }) }),
-      draft?.error && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "hole-error", children: draft.error })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-message", "data-kind": "success", children: t("holes.filled", { by: hole.filledBy ?? "" }) }),
+      draft?.error && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "hole-error", children: draft.error })
     ] }, `${hole.siteId}@${hole.ordinal ?? 0}`);
   }) });
 }
 
 // packages/modules/workflow/src/client/questions.tsx
-var import_react42 = require("react");
-var import_jsx_runtime45 = require("react/jsx-runtime");
+var import_react43 = require("react");
+var import_jsx_runtime46 = require("react/jsx-runtime");
 function questionId(question) {
   return String(question.qid ?? question.id ?? "");
 }
@@ -49399,8 +49789,8 @@ function askedLabel(question, now) {
   return typeof question.askedAt === "number" && Number.isFinite(question.askedAt) ? new Date(question.askedAt).toLocaleTimeString() : void 0;
 }
 function QuestionList({ questions, live = true, disabled = false, now = Date.now(), onAnswer, t }) {
-  const [answers, setAnswers] = (0, import_react42.useState)(/* @__PURE__ */ new Map());
-  if (!questions.length) return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-message", "data-testid": "questions-empty", children: t("questions.empty") });
+  const [answers, setAnswers] = (0, import_react43.useState)(/* @__PURE__ */ new Map());
+  if (!questions.length) return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-message", "data-testid": "questions-empty", children: t("questions.empty") });
   const update = (qid, patch) => {
     setAnswers((current) => {
       const next = new Map(current);
@@ -49426,29 +49816,29 @@ function QuestionList({ questions, live = true, disabled = false, now = Date.now
       update(qid, { busy: false, error: cause instanceof Error ? cause.message : String(cause) });
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "dwf-question-list", "data-testid": "question-list", children: [
-    (!live || questions.some((question) => question.live === false)) && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-message", "data-kind": "warning", "data-testid": "questions-unavailable", children: t("questions.unavailable") }),
+  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-question-list", "data-testid": "question-list", children: [
+    (!live || questions.some((question) => question.live === false)) && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-message", "data-kind": "warning", "data-testid": "questions-unavailable", children: t("questions.unavailable") }),
     questions.map((question) => {
       const qid = questionId(question);
       const state = answers.get(qid);
       const waited = askedLabel(question, now);
       const rowLive = live && question.live !== false;
-      return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "dwf-question", "data-qid": qid, "data-live": rowLive, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "dwf-question-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("strong", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(MessageCircleQuestion, { size: 14 }),
+      return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-question", "data-qid": qid, "data-live": rowLive, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-question-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("strong", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(MessageCircleQuestion, { size: 14 }),
             " ",
             askerOf(question, t)
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { className: "dwf-question-meta", children: [
-            waited && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { "data-testid": "question-waited", children: t("questions.waited", { value: waited }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("code", { children: qid })
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "dwf-question-meta", children: [
+            waited && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { "data-testid": "question-waited", children: t("questions.waited", { value: waited }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("code", { children: qid })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "dwf-question-body", children: question.question ?? t("questions.noBody") }),
-        question.context && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "dwf-question-context", children: question.context }),
-        rowLive ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "dwf-question-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("p", { className: "dwf-question-body", children: question.question ?? t("questions.noBody") }),
+        question.context && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("p", { className: "dwf-question-context", children: question.context }),
+        rowLive ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-question-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
             "input",
             {
               className: "dwf-input",
@@ -49465,21 +49855,21 @@ function QuestionList({ questions, live = true, disabled = false, now = Date.now
               disabled: state?.busy || disabled
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: state?.busy || disabled || !(state?.text ?? "").trim(), onClick: () => void send(qid), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Send, { size: 13 }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("button", { className: "dwf-btn dwf-btn-primary", type: "button", disabled: state?.busy || disabled || !(state?.text ?? "").trim(), onClick: () => void send(qid), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Send, { size: 13 }),
             state?.busy ? t("questions.sending") : t("questions.send")
           ] })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-question-readonly", children: t("questions.readonly") }),
-        state?.error && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "question-error", children: state.error })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-question-readonly", children: t("questions.readonly") }),
+        state?.error && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-message", "data-kind": "error", "data-testid": "question-error", children: state.error })
       ] }, qid);
     })
   ] });
 }
 
 // packages/modules/workflow/src/client/spine.tsx
-var import_react43 = require("react");
-var import_jsx_runtime46 = require("react/jsx-runtime");
 var import_react44 = require("react");
+var import_jsx_runtime47 = require("react/jsx-runtime");
+var import_react45 = require("react");
 var MAX_CLUSTER_FACES = 3;
 function actorIdOfPill(pill) {
   if (!pill.instance) return void 0;
@@ -49491,11 +49881,11 @@ function SpineLampGroup({
   hasHole
 }) {
   const tone = status === "done" ? "is-done" : status === "running" ? "is-running" : status === "failed" ? "is-failed" : "is-pending";
-  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("g", { className: `dwf-spine-lamp ${tone} ${hasHole ? "has-hole" : ""}`.trim(), children: [
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("circle", { className: "dwf-spine-lamp-cutout", cx, cy: "50%", r: 6.2 }),
-    status === "running" ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("circle", { className: "dwf-spine-lamp-halo-svg", cx, cy: "50%", r: 5.4 }) : null,
-    status === "done" || status === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("circle", { className: "dwf-spine-lamp-ring-svg", cx, cy: "50%", r: 5.1 }) : null,
-    hasHole ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("g", { className: `dwf-spine-lamp ${tone} ${hasHole ? "has-hole" : ""}`.trim(), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("circle", { className: "dwf-spine-lamp-cutout", cx, cy: "50%", r: 6.2 }),
+    status === "running" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("circle", { className: "dwf-spine-lamp-halo-svg", cx, cy: "50%", r: 5.4 }) : null,
+    status === "done" || status === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("circle", { className: "dwf-spine-lamp-ring-svg", cx, cy: "50%", r: 5.1 }) : null,
+    hasHole ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
       "circle",
       {
         className: "dwf-spine-lamp-hole-svg",
@@ -49505,7 +49895,7 @@ function SpineLampGroup({
         strokeDasharray: "2.2 2"
       }
     ) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
       "circle",
       {
         className: "dwf-spine-lamp-core-svg",
@@ -49531,10 +49921,10 @@ function PhaseSummaryCluster({
   const agentPills = pills.filter((p) => p.laneClass === "agent");
   const faces = agentPills.slice(0, MAX_CLUSTER_FACES);
   const overflow = stationOverflowCount(station);
-  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "dwf-spine-cluster", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "dwf-spine-faces-slot", children: [
-      hasWorkspace && faces.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Terminal, { "aria-hidden": "true", className: "dwf-spine-ws-icon", size: 13, strokeWidth: 2 }) : null,
-      faces.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { "aria-hidden": "true", className: "dwf-spine-faces", children: faces.map((pill) => /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "dwf-spine-face-item", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-spine-cluster", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-spine-faces-slot", children: [
+      hasWorkspace && faces.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Terminal, { "aria-hidden": "true", className: "dwf-spine-ws-icon", size: 13, strokeWidth: 2 }) : null,
+      faces.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { "aria-hidden": "true", className: "dwf-spine-faces", children: faces.map((pill) => /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-spine-face-item", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
         WorkflowWhaleAvatar,
         {
           ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -49546,7 +49936,7 @@ function PhaseSummaryCluster({
         }
       ) }, pill.key)) }) : null
     ] }),
-    reserveOverflow || overflow > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "dwf-spine-cluster-more dwf-num", children: overflow > 0 ? `+${overflow}` : "" }) : null
+    reserveOverflow || overflow > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-spine-cluster-more dwf-num", children: overflow > 0 ? `+${overflow}` : "" }) : null
   ] });
 }
 function activeTracksAtRow(stations, idx) {
@@ -49571,11 +49961,11 @@ function WorkflowRunPhaseList({
   selectedActorId,
   onSelectActor,
   onChanged,
-  rpc: rpc12,
+  rpc: rpc13,
   access,
   t
 }) {
-  const model = (0, import_react43.useMemo)(() => {
+  const model = (0, import_react44.useMemo)(() => {
     if (!graph) return null;
     try {
       return buildWorkflowTimeline(normalizeTimelineGraph(graph), timelineRun(snapshot2));
@@ -49583,7 +49973,7 @@ function WorkflowRunPhaseList({
       return null;
     }
   }, [graph, snapshot2]);
-  const stations = (0, import_react43.useMemo)(() => {
+  const stations = (0, import_react44.useMemo)(() => {
     if (model?.stations?.length) return model.stations;
     const phases = snapshot2?.phases ?? [];
     if (phases.length === 0) return [];
@@ -49596,16 +49986,16 @@ function WorkflowRunPhaseList({
       track: 0
     }));
   }, [model, snapshot2?.phases]);
-  const [toggled, setToggled] = (0, import_react43.useState)({});
-  const [rollExpanded, setRollExpanded] = (0, import_react43.useState)({});
-  const questions = (0, import_react43.useMemo)(
+  const [toggled, setToggled] = (0, import_react44.useState)({});
+  const [rollExpanded, setRollExpanded] = (0, import_react44.useState)({});
+  const questions = (0, import_react44.useMemo)(
     () => (snapshot2?.questions ?? []).filter(
       (q) => q && q.live !== false && (q.status === void 0 || q.status === "waiting")
     ),
     [snapshot2?.questions]
   );
-  const holes = (0, import_react43.useMemo)(() => snapshot2?.holes ?? [], [snapshot2?.holes]);
-  const actorModelMap = (0, import_react43.useMemo)(() => {
+  const holes = (0, import_react44.useMemo)(() => snapshot2?.holes ?? [], [snapshot2?.holes]);
+  const actorModelMap = (0, import_react44.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const actor of snapshot2?.actors ?? []) {
       const id2 = `${actor.siteId}@${actor.ordinal}`;
@@ -49613,7 +50003,7 @@ function WorkflowRunPhaseList({
     }
     return map;
   }, [snapshot2?.actors]);
-  const actorStatsMap = (0, import_react43.useMemo)(() => {
+  const actorStatsMap = (0, import_react44.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     const nodeToolCounts = /* @__PURE__ */ new Map();
     for (const node of snapshot2?.nodes ?? []) {
@@ -49633,7 +50023,7 @@ function WorkflowRunPhaseList({
     }
     return map;
   }, [snapshot2?.nodes, snapshot2?.subagents]);
-  const { assignedQuestions, orphanedQuestions, assignedHoles, orphanedHoles } = (0, import_react43.useMemo)(() => {
+  const { assignedQuestions, orphanedQuestions, assignedHoles, orphanedHoles } = (0, import_react44.useMemo)(() => {
     const aq = /* @__PURE__ */ new Map();
     const ah = /* @__PURE__ */ new Map();
     const claimedQ = /* @__PURE__ */ new Set();
@@ -49662,15 +50052,15 @@ function WorkflowRunPhaseList({
       orphanedHoles: holes.filter((h) => !claimedH.has(`${h.siteId}@${h.ordinal}`))
     };
   }, [stations, questions, holes]);
-  const hasAnyOverflow = (0, import_react43.useMemo)(
+  const hasAnyOverflow = (0, import_react44.useMemo)(
     () => stations.some((s) => stationOverflowCount(s) > 0),
     [stations]
   );
-  const hasAnyFraction = (0, import_react43.useMemo)(
+  const hasAnyFraction = (0, import_react44.useMemo)(
     () => stations.some((s) => Boolean(s.fraction && s.fraction.observed > 0)),
     [stations]
   );
-  const maxTrack = (0, import_react43.useMemo)(
+  const maxTrack = (0, import_react44.useMemo)(
     () => stations.reduce((acc, s) => Math.max(acc, s.track ?? 0), 0),
     [stations]
   );
@@ -49679,16 +50069,16 @@ function WorkflowRunPhaseList({
   const trackX = (track) => spineBaseX + track * trackPitch;
   const contentPadLeft = Math.max(40, spineBaseX + maxTrack * trackPitch + 16);
   const answerQuestion = async (qid, answer) => {
-    await rpc12("answer", { qid, answer });
+    await rpc13("answer", { qid, answer });
     await onChanged?.();
   };
   const fillHole = async (holeId, body) => {
-    await rpc12("fill", { runId, holeId, script: body });
+    await rpc13("fill", { runId, holeId, script: body });
     await onChanged?.();
   };
   if (stations.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
-      orphanedQuestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+      orphanedQuestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
         QuestionList,
         {
           disabled: access?.answer === false,
@@ -49697,7 +50087,7 @@ function WorkflowRunPhaseList({
           t
         }
       ) }) : null,
-      orphanedHoles.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+      orphanedHoles.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
         HoleList,
         {
           disabled: access?.fill === false,
@@ -49708,8 +50098,8 @@ function WorkflowRunPhaseList({
       ) }) : null
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-spine-wrap", "data-testid": "workflow-run-phase-list", children: [
-    orphanedQuestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-spine-wrap", "data-testid": "workflow-run-phase-list", children: [
+    orphanedQuestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
       QuestionList,
       {
         disabled: access?.answer === false,
@@ -49718,7 +50108,7 @@ function WorkflowRunPhaseList({
         t
       }
     ) }) : null,
-    orphanedHoles.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+    orphanedHoles.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
       HoleList,
       {
         disabled: access?.fill === false,
@@ -49727,7 +50117,7 @@ function WorkflowRunPhaseList({
         t
       }
     ) }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-spine-list", children: stations.map((station, idx) => {
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-list", children: stations.map((station, idx) => {
       const title = station.naming?.name ?? station.naming?.id ?? station.id;
       const track = station.track ?? 0;
       const stQuestions = assignedQuestions.get(station.id) ?? [];
@@ -49742,14 +50132,14 @@ function WorkflowRunPhaseList({
       const isLast = idx === stations.length - 1;
       const nextTrack = !isLast ? stations[idx + 1]?.track ?? 0 : track;
       const hasTrackTransition = !isLast && nextTrack !== track;
-      return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
         "div",
         {
           className: `dwf-spine-item ${expanded ? "is-expanded" : ""}`.trim(),
           "data-phase-status": station.status ?? "pending",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-spine-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-spine-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
                 "svg",
                 {
                   "aria-hidden": "true",
@@ -49762,14 +50152,14 @@ function WorkflowRunPhaseList({
                       if (tr === track) {
                         const lineClass = `dwf-spine-line ${station.status === "done" ? "is-done" : ""}`;
                         if (!isFirst && !isLast) {
-                          return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("line", { className: lineClass, x1: x, x2: x, y1: "0%", y2: "100%" }, tr);
+                          return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("line", { className: lineClass, x1: x, x2: x, y1: "0%", y2: "100%" }, tr);
                         }
-                        return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("g", { children: [
-                          !isFirst ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("line", { className: lineClass, x1: x, x2: x, y1: "0%", y2: "50%" }) : null,
-                          !isLast ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("line", { className: lineClass, x1: x, x2: x, y1: "50%", y2: "100%" }) : null
+                        return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("g", { children: [
+                          !isFirst ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("line", { className: lineClass, x1: x, x2: x, y1: "0%", y2: "50%" }) : null,
+                          !isLast ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("line", { className: lineClass, x1: x, x2: x, y1: "50%", y2: "100%" }) : null
                         ] }, tr);
                       }
-                      return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                      return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                         "line",
                         {
                           className: "dwf-spine-line",
@@ -49781,7 +50171,7 @@ function WorkflowRunPhaseList({
                         tr
                       );
                     }),
-                    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                       SpineLampGroup,
                       {
                         cx: trackX(track),
@@ -49792,7 +50182,7 @@ function WorkflowRunPhaseList({
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
                 "button",
                 {
                   "aria-expanded": hasChildren ? expanded : void 0,
@@ -49805,29 +50195,29 @@ function WorkflowRunPhaseList({
                   style: { paddingLeft: contentPadLeft },
                   type: "button",
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "dwf-phase-title dwf-spine-title", children: title }),
-                    station.hole && !expanded ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "dwf-spine-hole-pill", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(PenLine, { size: 11 }),
-                      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { children: station.hole.name ?? station.hole.id })
+                    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-phase-title dwf-spine-title", children: title }),
+                    station.hole && !expanded ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-spine-hole-pill", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(PenLine, { size: 11 }),
+                      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: station.hole.name ?? station.hole.id })
                     ] }) : null,
-                    /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "dwf-spine-meta", children: [
-                      !expanded ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(PhaseSummaryCluster, { reserveOverflow: hasAnyOverflow, station }) : null,
-                      hasAnyFraction ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "dwf-spine-frac dwf-num", children: station.fraction && station.fraction.observed > 0 ? `${station.fraction.settled}/${station.fraction.observed}` : "" }) : null,
-                      hasChildren ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-spine-meta", children: [
+                      !expanded ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(PhaseSummaryCluster, { reserveOverflow: hasAnyOverflow, station }) : null,
+                      hasAnyFraction ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-spine-frac dwf-num", children: station.fraction && station.fraction.observed > 0 ? `${station.fraction.settled}/${station.fraction.observed}` : "" }) : null,
+                      hasChildren ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                         ChevronRight,
                         {
                           "aria-hidden": "true",
                           className: `dwf-spine-chev ${expanded ? "is-open" : ""}`,
                           size: 14
                         }
-                      ) : /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { "aria-hidden": "true", className: "dwf-spine-chev-spacer" })
+                      ) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { "aria-hidden": "true", className: "dwf-spine-chev-spacer" })
                     ] })
                   ]
                 }
               )
             ] }),
-            expanded && hasChildren ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-spine-body-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+            expanded && hasChildren ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-spine-body-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                 "svg",
                 {
                   "aria-hidden": "true",
@@ -49837,7 +50227,7 @@ function WorkflowRunPhaseList({
                   children: [...activeTracks].map((tr) => {
                     if (isLast && tr === track) return null;
                     const x = trackX(tr);
-                    return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                    return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                       "line",
                       {
                         className: `dwf-spine-line ${station.status === "done" && tr === track ? "is-done" : ""}`,
@@ -49851,7 +50241,7 @@ function WorkflowRunPhaseList({
                   })
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "dwf-spine-body", style: { paddingLeft: contentPadLeft }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-spine-body", style: { paddingLeft: contentPadLeft }, children: [
                 visible.map((pill, pIdx) => {
                   const aid = actorIdOfPill(pill);
                   const stats = aid ? actorStatsMap.get(aid) : void 0;
@@ -49861,7 +50251,7 @@ function WorkflowRunPhaseList({
                   if (stats && stats.tools > 0) metaParts.push(t("spine.tools", { count: stats.tools }));
                   if (metaParts.length === 0 && modelName) metaParts.push(modelName);
                   const label = pillDisplayName(pill);
-                  return /* @__PURE__ */ (0, import_react44.createElement)(
+                  return /* @__PURE__ */ (0, import_react45.createElement)(
                     WorkflowAgentPill,
                     {
                       ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -49877,8 +50267,8 @@ function WorkflowRunPhaseList({
                     metaParts.length > 0 ? metaParts.join(" \xB7 ") : void 0
                   );
                 }),
-                roster ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                roster ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                     WorkflowMoreRow,
                     {
                       expanded: Boolean(rollExpanded[station.id]),
@@ -49891,7 +50281,7 @@ function WorkflowRunPhaseList({
                       t
                     }
                   ),
-                  rollExpanded[station.id] ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                  rollExpanded[station.id] ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                     WorkflowRoll,
                     {
                       ...onSelectActor ? {
@@ -49905,7 +50295,7 @@ function WorkflowRunPhaseList({
                     }
                   ) : null
                 ] }) : null,
-                stQuestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-spine-inline-ask", "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                stQuestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-inline-ask", "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                   QuestionList,
                   {
                     disabled: access?.answer === false,
@@ -49914,7 +50304,7 @@ function WorkflowRunPhaseList({
                     t
                   }
                 ) }) : null,
-                stHoles.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-spine-inline-hole", "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+                stHoles.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-inline-hole", "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
                   HoleList,
                   {
                     disabled: access?.fill === false,
@@ -49925,7 +50315,7 @@ function WorkflowRunPhaseList({
                 ) }) : null
               ] })
             ] }) : null,
-            hasTrackTransition ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "dwf-spine-joint", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("svg", { "aria-hidden": "true", height: 12, width: contentPadLeft, children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+            hasTrackTransition ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-joint", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("svg", { "aria-hidden": "true", height: 12, width: contentPadLeft, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
               "path",
               {
                 className: "dwf-spine-line",
@@ -49971,7 +50361,7 @@ function activateTabKey(event, keys, active, select) {
 }
 
 // packages/modules/workflow/src/client/run-detail.tsx
-var import_jsx_runtime47 = require("react/jsx-runtime");
+var import_jsx_runtime48 = require("react/jsx-runtime");
 var SECTIONS = ["timeline", "actors", "steps", "events", "artifacts", "source"];
 function nodeStatusLabel(node) {
   if (!node) return "pending";
@@ -49996,11 +50386,11 @@ function formatJson(value) {
   }
 }
 function ResultBody({ value, t }) {
-  if (value === void 0) return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-message", children: t("run.noResult") });
+  if (value === void 0) return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-message", children: t("run.noResult") });
   let resolved = value;
   if (typeof value === "string") {
     const trimmed = value.trim();
-    if (!trimmed) return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-message", children: t("run.noResult") });
+    if (!trimmed) return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-message", children: t("run.noResult") });
     if (trimmed.startsWith("{") && trimmed.endsWith("}") || trimmed.startsWith("[") && trimmed.endsWith("]")) {
       try {
         const parsed = JSON.parse(trimmed);
@@ -50008,17 +50398,17 @@ function ResultBody({ value, t }) {
       } catch {
       }
     }
-    if (typeof resolved === "string") return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(MarkdownText2, { text: resolved });
+    if (typeof resolved === "string") return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(MarkdownText2, { text: resolved });
   }
-  if (Array.isArray(resolved)) return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("pre", { className: "dwf-pre", children: formatJson(resolved) });
+  if (Array.isArray(resolved)) return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("pre", { className: "dwf-pre", children: formatJson(resolved) });
   if (typeof resolved === "object" && resolved !== null) {
     const rows = Object.entries(resolved);
-    return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("table", { className: "dwf-kvtable", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("tbody", { children: rows.map(([key, cell]) => /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("tr", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("th", { children: key }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("td", { children: typeof cell === "string" ? cell.includes("\n") ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(MarkdownText2, { text: cell }) : cell : typeof cell === "number" || typeof cell === "boolean" ? String(cell) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("pre", { className: "dwf-pre", children: formatJson(cell) }) })
+    return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("table", { className: "dwf-kvtable", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("tbody", { children: rows.map(([key, cell]) => /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("tr", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("th", { children: key }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("td", { children: typeof cell === "string" ? cell.includes("\n") ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(MarkdownText2, { text: cell }) : cell : typeof cell === "number" || typeof cell === "boolean" ? String(cell) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("pre", { className: "dwf-pre", children: formatJson(cell) }) })
     ] }, key)) }) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-message", children: String(resolved) });
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-message", children: String(resolved) });
 }
 function deriveArtifacts(snapshot2) {
   const metaMap = extractArtifactMetaFromSnapshot(snapshot2);
@@ -50065,19 +50455,19 @@ function LiveActorTranscript({
   runId,
   actorId,
   refreshKey = 0,
-  rpc: rpc12,
+  rpc: rpc13,
   t
 }) {
-  const [state, setState] = (0, import_react45.useState)({
+  const [state, setState] = (0, import_react46.useState)({
     loading: true,
     error: ""
   });
-  (0, import_react45.useEffect)(() => {
+  (0, import_react46.useEffect)(() => {
     setState({ loading: true, error: "" });
   }, [runId, actorId]);
-  (0, import_react45.useEffect)(() => {
+  (0, import_react46.useEffect)(() => {
     const controller = new AbortController();
-    void rpc12("transcript", { runId, actorId }, controller.signal).then((data) => {
+    void rpc13("transcript", { runId, actorId }, controller.signal).then((data) => {
       if (!controller.signal.aborted) {
         setState({ loading: false, error: "", transcript: data });
       }
@@ -50091,8 +50481,8 @@ function LiveActorTranscript({
       }
     });
     return () => controller.abort();
-  }, [rpc12, runId, actorId, refreshKey]);
-  return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+  }, [rpc13, runId, actorId, refreshKey]);
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
     ActorTranscript,
     {
       error: state.error,
@@ -50108,7 +50498,7 @@ function RunDetail({
   snapshot: snapshot2,
   refreshKey = 0,
   t,
-  rpc: rpc12,
+  rpc: rpc13,
   readRpc,
   onChanged,
   onOpenRun,
@@ -50121,44 +50511,44 @@ function RunDetail({
   loadErrorCode,
   ownerSessionId
 }) {
-  const assetRpc = readRpc ?? rpc12;
-  const [section, setSection] = (0, import_react45.useState)(initialSection);
-  const [inspectorOpen, setInspectorOpen] = (0, import_react45.useState)(initialSection !== "timeline");
-  const [timelineMode, setTimelineMode] = (0, import_react45.useState)("spine");
-  const [artifactsExpanded, setArtifactsExpanded] = (0, import_react45.useState)(true);
-  const [selectedArtifactId, setSelectedArtifactId] = (0, import_react45.useState)("");
-  const [selectedActor, setSelectedActor] = (0, import_react45.useState)(null);
-  const [actorRefreshTick, setActorRefreshTick] = (0, import_react45.useState)(0);
-  const [snippets, setSnippets] = (0, import_react45.useState)({});
-  const [actionError, setActionError] = (0, import_react45.useState)("");
-  const [busyAction, setBusyAction] = (0, import_react45.useState)("");
-  const [configOpen, setConfigOpen] = (0, import_react45.useState)(false);
-  const [runPermissionDraft, setRunPermissionDraft] = (0, import_react45.useState)("inherit");
-  const [runModelDraft, setRunModelDraft] = (0, import_react45.useState)("");
-  const [runConcurrencyDraft, setRunConcurrencyDraft] = (0, import_react45.useState)("");
-  const [actorDrafts, setActorDrafts] = (0, import_react45.useState)({});
-  const [modelGroups, setModelGroups] = (0, import_react45.useState)([]);
-  (0, import_react45.useEffect)(() => {
+  const assetRpc = readRpc ?? rpc13;
+  const [section, setSection] = (0, import_react46.useState)(initialSection);
+  const [inspectorOpen, setInspectorOpen] = (0, import_react46.useState)(initialSection !== "timeline");
+  const [timelineMode, setTimelineMode] = (0, import_react46.useState)("spine");
+  const [artifactsExpanded, setArtifactsExpanded] = (0, import_react46.useState)(true);
+  const [selectedArtifactId, setSelectedArtifactId] = (0, import_react46.useState)("");
+  const [selectedActor, setSelectedActor] = (0, import_react46.useState)(null);
+  const [actorRefreshTick, setActorRefreshTick] = (0, import_react46.useState)(0);
+  const [snippets, setSnippets] = (0, import_react46.useState)({});
+  const [actionError, setActionError] = (0, import_react46.useState)("");
+  const [busyAction, setBusyAction] = (0, import_react46.useState)("");
+  const [configOpen, setConfigOpen] = (0, import_react46.useState)(false);
+  const [runPermissionDraft, setRunPermissionDraft] = (0, import_react46.useState)("inherit");
+  const [runModelDraft, setRunModelDraft] = (0, import_react46.useState)("");
+  const [runConcurrencyDraft, setRunConcurrencyDraft] = (0, import_react46.useState)("");
+  const [actorDrafts, setActorDrafts] = (0, import_react46.useState)({});
+  const [modelGroups, setModelGroups] = (0, import_react46.useState)([]);
+  (0, import_react46.useEffect)(() => {
     setSection(initialSection);
     if (initialSection !== "timeline") setInspectorOpen(true);
     setSelectedActor(null);
   }, [initialSection, run?.runId]);
-  (0, import_react45.useEffect)(() => {
+  (0, import_react46.useEffect)(() => {
     setRunPermissionDraft(snapshot2?.meta?.subagentPermission ?? "inherit");
     setRunModelDraft(snapshot2?.subagentModel ?? "");
     setRunConcurrencyDraft(snapshot2?.maxConcurrency !== void 0 ? String(snapshot2.maxConcurrency) : "");
   }, [run?.runId, snapshot2?.meta?.subagentPermission, snapshot2?.subagentModel, snapshot2?.maxConcurrency]);
-  (0, import_react45.useEffect)(() => {
+  (0, import_react46.useEffect)(() => {
     if (!configOpen && section !== "actors") return;
     const controller = new AbortController();
-    void loadModelCatalog2((signal) => rpc12("models", {}, signal), ctx, controller.signal).then((groups) => {
+    void loadModelCatalog2((signal) => rpc13("models", {}, signal), ctx, controller.signal).then((groups) => {
       if (!controller.signal.aborted) setModelGroups(groups);
     }).catch(() => {
     });
     return () => controller.abort();
-  }, [configOpen, section, ctx, rpc12]);
-  const artifacts = (0, import_react45.useMemo)(() => deriveArtifacts(snapshot2), [snapshot2]);
-  const activeArtifact = (0, import_react45.useMemo)(
+  }, [configOpen, section, ctx, rpc13]);
+  const artifacts = (0, import_react46.useMemo)(() => deriveArtifacts(snapshot2), [snapshot2]);
+  const activeArtifact = (0, import_react46.useMemo)(
     () => artifacts.find((item) => item.id === selectedArtifactId) ?? artifacts[0],
     [artifacts, selectedArtifactId]
   );
@@ -50174,7 +50564,7 @@ function RunDetail({
   const nodesSettled = snapshot2?.usage !== void 0 ? Number(snapshot2.usage.nodesCompleted ?? 0) + Number(snapshot2.usage.nodesFailed ?? 0) : (snapshot2?.nodes ?? []).filter((n) => n.status === "completed" || n.status === "failed").length;
   const actors = snapshot2?.actors ?? [];
   const waitingHolesCount = (snapshot2?.holes ?? []).filter((h) => h.state === "waiting").length;
-  const waitingQuestions = (0, import_react45.useMemo)(
+  const waitingQuestions = (0, import_react46.useMemo)(
     () => (snapshot2?.questions ?? []).filter(
       (q) => q && q.live !== false && (q.status === void 0 || q.status === "waiting")
     ),
@@ -50192,7 +50582,7 @@ function RunDetail({
     setActionError("");
     try {
       const concurrencyNum = runConcurrencyDraft.trim() ? Number(runConcurrencyDraft) : void 0;
-      await rpc12("configureRun", {
+      await rpc13("configureRun", {
         runId,
         subagentPermission: runPermissionDraft,
         subagentModel: runModelDraft.trim() || null,
@@ -50211,7 +50601,7 @@ function RunDetail({
     setBusyAction(`actor:${actorId}`);
     setActionError("");
     try {
-      await rpc12("configureActor", {
+      await rpc13("configureActor", {
         runId,
         actorId,
         model: model.trim() || null,
@@ -50231,7 +50621,7 @@ function RunDetail({
     setBusyAction(kind);
     setActionError("");
     try {
-      await rpc12(kind, { runId });
+      await rpc13(kind, { runId });
       await onChanged?.();
     } catch (cause) {
       setActionError(cause instanceof Error ? cause.message : String(cause));
@@ -50256,7 +50646,7 @@ function RunDetail({
       onOpenActorTab(childSessionId, label);
     }
   };
-  const selectedActorMeta = (0, import_react45.useMemo)(() => {
+  const selectedActorMeta = (0, import_react46.useMemo)(() => {
     if (!selectedActor) return void 0;
     const idx = actors.findIndex(
       (actor2) => `${actor2.siteId}@${actor2.ordinal}` === selectedActor.id || actor2.sessionId === selectedActor.id
@@ -50266,40 +50656,40 @@ function RunDetail({
   }, [actors, selectedActor]);
   if (loadError && !snapshot2) {
     const isClosed = loadErrorCode === "workflow/session-closed";
-    return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-detail dwf-load-state", "data-testid": "run-load-state", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-run-load-title", children: isClosed ? t("errors.sessionClosedTitle") : t("errors.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-error-banner", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: isClosed ? t("errors.sessionClosedBody") : loadError }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-inline-actions", children: [
-        ownerSessionId && onOpenSession ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-detail dwf-load-state", "data-testid": "run-load-state", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-run-load-title", children: isClosed ? t("errors.sessionClosedTitle") : t("errors.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-error-banner", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: isClosed ? t("errors.sessionClosedBody") : loadError }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-inline-actions", children: [
+        ownerSessionId && onOpenSession ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
           "button",
           {
             className: "dwf-outline-btn",
             onClick: () => onOpenSession(ownerSessionId),
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ExternalLink, { size: 13 }),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("errors.openSession") })
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ExternalLink, { size: 13 }),
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("errors.openSession") })
             ]
           }
         ) : null,
-        !isClosed || onChanged ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("button", { className: "dwf-outline-btn", onClick: () => void onChanged?.(), type: "button", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(RefreshCw, { size: 13 }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("refresh") })
+        !isClosed || onChanged ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("button", { className: "dwf-outline-btn", onClick: () => void onChanged?.(), type: "button", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(RefreshCw, { size: 13 }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("refresh") })
         ] }) : null
       ] })
     ] });
   }
   if (!snapshot2) {
-    return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-run-detail dwf-loading", "data-testid": "run-loading", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-message", children: t("run.loading") }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-run-detail dwf-loading", "data-testid": "run-loading", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-message", children: t("run.loading") }) });
   }
   const primaryArtifact = resolvePrimaryArtifact(artifacts);
   const restArtifacts = primaryArtifact ? artifacts.filter((item) => item.id !== primaryArtifact.id) : [];
-  return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-detail", "data-run-id": runId, "data-run-status": runStatus, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("header", { className: "dwf-run-header", "data-testid": "workflow-run-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-head-top", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-run-title", title, children: title }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-actions", children: [
-          canResume ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-detail", "data-run-id": runId, "data-run-status": runStatus, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("header", { className: "dwf-run-header", "data-testid": "workflow-run-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-head-top", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-run-title", title, children: title }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-actions", children: [
+          canResume ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
             "button",
             {
               "aria-label": t("run.resume"),
@@ -50309,12 +50699,12 @@ function RunDetail({
               onClick: () => void runAction("resume"),
               type: "button",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(RotateCcw, { "aria-hidden": "true", size: 13 }),
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("run.resume") })
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(RotateCcw, { "aria-hidden": "true", size: 13 }),
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("run.resume") })
               ]
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
             "button",
             {
               "aria-label": t("run.stop"),
@@ -50325,12 +50715,12 @@ function RunDetail({
               title: canStop ? t("run.stop") : t("run.stopDisabled"),
               type: "button",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Square, { "aria-hidden": "true", className: "dwf-stop-square", size: 11 }),
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("run.stop") })
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Square, { "aria-hidden": "true", className: "dwf-stop-square", size: 11 }),
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("run.stop") })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
             "button",
             {
               "aria-expanded": inspectorOpen,
@@ -50339,10 +50729,10 @@ function RunDetail({
               onClick: () => setInspectorOpen((prev) => !prev),
               title: t("run.inspector"),
               type: "button",
-              children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(CodeXml, { size: 14 })
+              children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(CodeXml, { size: 14 })
             }
           ),
-          canConfigure ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+          canConfigure ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
             "button",
             {
               "aria-expanded": configOpen,
@@ -50351,12 +50741,12 @@ function RunDetail({
               onClick: () => setConfigOpen((prev) => !prev),
               title: t("run.configure"),
               type: "button",
-              children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(SlidersHorizontal, { size: 14 })
+              children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(SlidersHorizontal, { size: 14 })
             }
           ) : null
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
         "div",
         {
           "aria-live": "polite",
@@ -50364,66 +50754,66 @@ function RunDetail({
           "data-testid": "run-status-live",
           role: "status",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-sr-only", children: t("a11y.runStatus", { status: statusLabel(runStatus, t) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(WorkflowStatusDot, { size: 14, tone: statusDotTone(runStatus) }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: `dwf-status-word ${statusDotTone(runStatus)}`, children: statusLabel(runStatus, t) }),
-            stopReason ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-status-reason", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-sr-only", children: t("a11y.runStatus", { status: statusLabel(runStatus, t) }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(WorkflowStatusDot, { size: 14, tone: statusDotTone(runStatus) }),
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: `dwf-status-word ${statusDotTone(runStatus)}`, children: statusLabel(runStatus, t) }),
+            stopReason ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "dwf-status-reason", children: [
               "\xB7 ",
               t(`run.stopReason.${stopReason}`)
             ] }) : null,
-            waitingHolesCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-chip is-warn", children: t("run.waitingHoles", { count: waitingHolesCount }) }) : null,
-            waitingQuestionsCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-chip is-accent", children: t("run.waitingQuestions", { count: waitingQuestionsCount }) }) : null,
-            snapshot2?.maxConcurrency !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-chip is-muted", children: t("run.concurrency", { cap: snapshot2.maxConcurrency }) }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-chip is-muted", "data-testid": "run-sandbox-badge", children: t("run.sandbox", { mode: t(`settings.permission.${effectiveSandbox}.label`) }) }),
-            snapshot2?.possiblyInterrupted ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-chip is-warn", children: t("run.possiblyInterrupted") }) : null
+            waitingHolesCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-chip is-warn", children: t("run.waitingHoles", { count: waitingHolesCount }) }) : null,
+            waitingQuestionsCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-chip is-accent", children: t("run.waitingQuestions", { count: waitingQuestionsCount }) }) : null,
+            snapshot2?.maxConcurrency !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-chip is-muted", children: t("run.concurrency", { cap: snapshot2.maxConcurrency }) }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-chip is-muted", "data-testid": "run-sandbox-badge", children: t("run.sandbox", { mode: t(`settings.permission.${effectiveSandbox}.label`) }) }),
+            snapshot2?.possiblyInterrupted ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-chip is-warn", children: t("run.possiblyInterrupted") }) : null
           ]
         }
       ),
-      resumedFrom ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-lineage", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("run.resumedFrom") }),
-        onOpenRun ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+      resumedFrom ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-lineage", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("run.resumedFrom") }),
+        onOpenRun ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
           "button",
           {
             className: "dwf-run-lineage-link dwf-mono",
             onClick: () => onOpenRun(resumedFrom),
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: resumedFrom }),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowUpRight, { "aria-hidden": "true", size: 12 })
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: resumedFrom }),
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowUpRight, { "aria-hidden": "true", size: 12 })
             ]
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-mono", children: resumedFrom })
+        ) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-mono", children: resumedFrom })
       ] }) : null,
-      supersededBy ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-lineage", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("run.supersededBy") }),
-        onOpenRun ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+      supersededBy ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-lineage", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("run.supersededBy") }),
+        onOpenRun ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
           "button",
           {
             className: "dwf-run-lineage-link dwf-mono",
             onClick: () => onOpenRun(supersededBy),
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: supersededBy }),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowUpRight, { "aria-hidden": "true", size: 12 })
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: supersededBy }),
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowUpRight, { "aria-hidden": "true", size: 12 })
             ]
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-mono", children: supersededBy })
+        ) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-mono", children: supersededBy })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-summary", "data-testid": "workflow-run-summary", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(List, { "aria-hidden": "true", className: "dwf-run-summary-ic", size: 14 }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-summary-items dwf-num", children: [
-          subagentModel ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.subagentModel", { model: subagentModel }) }) : null,
-          actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.agents", { count: actors.length }) }) : null,
-          nodesObserved > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.steps", { settled: nodesSettled, observed: nodesObserved }) }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.tokens", { tokens: Number(spentTokens).toLocaleString() }) }),
-          artifacts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.artifacts", { count: artifacts.length }) }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-summary", "data-testid": "workflow-run-summary", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(List, { "aria-hidden": "true", className: "dwf-run-summary-ic", size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-summary-items dwf-num", children: [
+          subagentModel ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.subagentModel", { model: subagentModel }) }) : null,
+          actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.agents", { count: actors.length }) }) : null,
+          nodesObserved > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.steps", { settled: nodesSettled, observed: nodesObserved }) }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.tokens", { tokens: Number(spentTokens).toLocaleString() }) }),
+          artifacts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-summary-item", children: t("run.summary.artifacts", { count: artifacts.length }) }) : null
         ] })
       ] }),
-      configOpen && canConfigure ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("form", { className: "dwf-run-config-card", "data-testid": "workflow-run-config-panel", onSubmit: (e) => void handleConfigureRun(e), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-config-grid", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-config-field dwf-run-config-field-wide", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-run-config-label", children: t("approval.adjust.model") }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+      configOpen && canConfigure ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("form", { className: "dwf-run-config-card", "data-testid": "workflow-run-config-panel", onSubmit: (e) => void handleConfigureRun(e), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-config-grid", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-config-field dwf-run-config-field-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-run-config-label", children: t("approval.adjust.model") }),
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
               WorkflowModelSelect,
               {
                 ariaLabel: t("approval.adjust.model"),
@@ -50440,9 +50830,9 @@ function RunDetail({
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("label", { className: "dwf-run-config-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-run-config-label", children: t("approval.adjust.permission") }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("label", { className: "dwf-run-config-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-run-config-label", children: t("approval.adjust.permission") }),
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
               "select",
               {
                 "aria-label": t("approval.adjust.permission"),
@@ -50451,18 +50841,18 @@ function RunDetail({
                 onChange: (e) => setRunPermissionDraft(e.target.value),
                 value: runPermissionDraft,
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "inherit", children: t("settings.permission.inherit.label") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "read-only", children: t("settings.permission.read-only.label") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "workspace-write", children: t("settings.permission.workspace-write.label") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "danger-full-access", children: t("settings.permission.danger-full-access.label") })
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "inherit", children: t("settings.permission.inherit.label") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "read-only", children: t("settings.permission.read-only.label") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "workspace-write", children: t("settings.permission.workspace-write.label") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "danger-full-access", children: t("settings.permission.danger-full-access.label") })
                 ]
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-config-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-run-config-label", children: t("approval.adjust.concurrency") }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-config-stepper", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-config-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-run-config-label", children: t("approval.adjust.concurrency") }),
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-config-stepper", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                 "button",
                 {
                   "aria-label": t("approval.adjust.decrease"),
@@ -50473,10 +50863,10 @@ function RunDetail({
                     setRunConcurrencyDraft(String(Math.max(1, current - 1)));
                   },
                   type: "button",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Minus, { size: 13 })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Minus, { size: 13 })
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                 "input",
                 {
                   "aria-label": t("approval.adjust.concurrency"),
@@ -50490,7 +50880,7 @@ function RunDetail({
                   value: runConcurrencyDraft
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                 "button",
                 {
                   "aria-label": t("approval.adjust.increase"),
@@ -50501,14 +50891,14 @@ function RunDetail({
                     setRunConcurrencyDraft(String(current + 1));
                   },
                   type: "button",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Plus, { size: 13 })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Plus, { size: 13 })
                 }
               )
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-config-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-config-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
             "button",
             {
               className: "dwf-outline-btn is-ghost",
@@ -50517,18 +50907,18 @@ function RunDetail({
               children: t("common.close")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("button", { className: "dwf-btn dwf-btn-primary dwf-run-config-apply", disabled: busyAction === "configureRun", type: "submit", children: t("settings.apply") })
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("button", { className: "dwf-btn dwf-btn-primary dwf-run-config-apply", disabled: busyAction === "configureRun", type: "submit", children: t("settings.apply") })
         ] })
       ] }) : null,
-      actionError ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-error-banner", children: actionError }) : null,
-      inspectorOpen ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+      actionError ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-error-banner", children: actionError }) : null,
+      inspectorOpen ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
         "div",
         {
           className: "dwf-inspector-bar",
           onKeyDown: (e) => activateTabKey(e, SECTIONS, section, setSection),
           role: "tablist",
           children: [
-            SECTIONS.map((sec) => /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+            SECTIONS.map((sec) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
               "button",
               {
                 "aria-selected": section === sec,
@@ -50540,7 +50930,7 @@ function RunDetail({
               },
               sec
             )),
-            section === "timeline" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+            section === "timeline" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
               "button",
               {
                 className: "dwf-inspector-mode-btn",
@@ -50553,22 +50943,22 @@ function RunDetail({
         }
       ) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-run-body", children: section === "timeline" && selectedActor ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("section", { className: "dwf-actor-chat-view", "data-testid": "workflow-actor-drawer", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-actor-chat-bar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-run-body", children: section === "timeline" && selectedActor ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("section", { className: "dwf-actor-chat-view", "data-testid": "workflow-actor-drawer", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-actor-chat-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
           "button",
           {
             className: "dwf-back-link",
             onClick: () => setSelectedActor(null),
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowLeft, { size: 14 }),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("common.back") })
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowLeft, { size: 14 }),
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("common.back") })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-actor-chat-identity", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-actor-chat-identity", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
             WorkflowWhaleAvatar,
             {
               avatarIndex: selectedActorMeta?.index ?? 0,
@@ -50576,11 +50966,11 @@ function RunDetail({
               size: 18
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-actor-chat-title", title: selectedActor.label, children: selectedActor.label }),
-          selectedActorMeta?.actor?.resolvedModel ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-chip is-muted dwf-mono", children: selectedActorMeta.actor.resolvedModel }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-actor-chat-title", title: selectedActor.label, children: selectedActor.label }),
+          selectedActorMeta?.actor?.resolvedModel ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-chip is-muted dwf-mono", children: selectedActorMeta.actor.resolvedModel }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-actor-chat-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-actor-chat-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
             "button",
             {
               "aria-label": t("refresh"),
@@ -50588,10 +50978,10 @@ function RunDetail({
               onClick: () => setActorRefreshTick((n) => n + 1),
               title: t("refresh"),
               type: "button",
-              children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(RefreshCw, { size: 13 })
+              children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(RefreshCw, { size: 13 })
             }
           ),
-          onOpenActorTab && selectedActorMeta?.actor?.sessionId ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+          onOpenActorTab && selectedActorMeta?.actor?.sessionId ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
             "button",
             {
               "aria-label": t("actors.open"),
@@ -50599,12 +50989,12 @@ function RunDetail({
               onClick: () => onOpenActorTab(selectedActorMeta.actor.sessionId, selectedActor.label),
               title: t("actors.open"),
               type: "button",
-              children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ExternalLink, { size: 13 })
+              children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ExternalLink, { size: 13 })
             }
           ) : null
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-actor-chat-body", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-actor-chat-body", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
         LiveActorTranscript,
         {
           actorId: selectedActor.id,
@@ -50614,25 +51004,25 @@ function RunDetail({
           t
         }
       ) })
-    ] }) : section === "timeline" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
-      runStatus === "completed" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("section", { className: "dwf-result-section", "data-testid": "workflow-run-result", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-result-label", children: t("run.resultTitle") }),
-        snapshot2?.result !== void 0 && snapshot2?.result !== "" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-result-content", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ResultBody, { t, value: snapshot2.result }) }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "dwf-result-hint", children: t("run.resultCompletedHint") })
-      ] }) : runStatus === "errored" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("section", { className: "dwf-result-section is-error", "data-testid": "workflow-run-error", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-result-label is-error", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("run.resultErrored") }),
-          resultError?.code ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-error-code dwf-mono", children: resultError.code }) : null
+    ] }) : section === "timeline" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      runStatus === "completed" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("section", { className: "dwf-result-section", "data-testid": "workflow-run-result", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-result-label", children: t("run.resultTitle") }),
+        snapshot2?.result !== void 0 && snapshot2?.result !== "" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-result-content", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ResultBody, { t, value: snapshot2.result }) }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "dwf-result-hint", children: t("run.resultCompletedHint") })
+      ] }) : runStatus === "errored" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("section", { className: "dwf-result-section is-error", "data-testid": "workflow-run-error", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-result-label is-error", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("run.resultErrored") }),
+          resultError?.code ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-error-code dwf-mono", children: resultError.code }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "dwf-result-error-msg", children: resultError?.message ?? resultError?.code ?? t("run.noError") })
-      ] }) : runStatus === "stopped" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("section", { className: "dwf-result-section is-stopped", "data-testid": "workflow-run-stopped", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-result-label", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "dwf-result-error-msg", children: resultError?.message ?? resultError?.code ?? t("run.noError") })
+      ] }) : runStatus === "stopped" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("section", { className: "dwf-result-section is-stopped", "data-testid": "workflow-run-stopped", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-result-label", children: [
           t("run.resultStopped"),
           stopReason ? ` \xB7 ${t(`run.stopReason.${stopReason}`)}` : ""
         ] }),
-        resultError?.message ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "dwf-result-error-msg", children: resultError.message }) : null
+        resultError?.message ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "dwf-result-error-msg", children: resultError.message }) : null
       ] }) : null,
-      timelineMode === "horizontal" && graph ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-run-horizontal-tl", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+      timelineMode === "horizontal" && graph ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-run-horizontal-tl", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
           WorkflowTimeline,
           {
             graph,
@@ -50647,52 +51037,52 @@ function RunDetail({
             t
           }
         ),
-        waitingQuestionsCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+        waitingQuestionsCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-questions", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
           QuestionList,
           {
             disabled: access?.answer === false,
             onAnswer: async (qid, answer) => {
-              await rpc12("answer", { qid, answer });
+              await rpc13("answer", { qid, answer });
               await onChanged?.();
             },
             questions: waitingQuestions,
             t
           }
         ) }) : null,
-        waitingHolesCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+        waitingHolesCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-spine-orphan-box", "data-testid": "run-holes", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
           HoleList,
           {
             disabled: access?.fill === false,
             holes: snapshot2.holes,
             onFill: async (holeId, body) => {
-              await rpc12("fill", { runId, holeId, script: body });
+              await rpc13("fill", { runId, holeId, script: body });
               await onChanged?.();
             },
             t
           }
         ) }) : null
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-run-spine-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-run-spine-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
         WorkflowRunPhaseList,
         {
           ...access ? { access } : {},
           graph,
           onChanged,
           ...canOpenActor ? { onSelectActor: openActor } : {},
-          rpc: rpc12,
+          rpc: rpc13,
           runId,
           selectedActorId: selectedActor?.id,
           snapshot: snapshot2,
           t
         }
       ) }),
-      artifacts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+      artifacts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
         "section",
         {
           className: "dwf-artifacts-sec",
           "data-artifacts-open": artifactsExpanded ? "true" : "false",
           "data-testid": "workflow-run-artifacts-section",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
               "button",
               {
                 "aria-expanded": artifactsExpanded,
@@ -50700,13 +51090,13 @@ function RunDetail({
                 onClick: () => setArtifactsExpanded((prev) => !prev),
                 type: "button",
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-artifacts-title", children: t("run.section.artifacts") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-artifacts-count dwf-num", children: artifacts.length }),
-                  !artifactsExpanded && primaryArtifact ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-artifacts-collapsed-name", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-artifacts-title", children: t("run.section.artifacts") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-artifacts-count dwf-num", children: artifacts.length }),
+                  !artifactsExpanded && primaryArtifact ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "dwf-artifacts-collapsed-name", children: [
                     "\xB7 ",
                     artifactDisplayTitle(primaryArtifact)
                   ] }) : null,
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                     ChevronRight,
                     {
                       "aria-hidden": "true",
@@ -50717,14 +51107,14 @@ function RunDetail({
                 ]
               }
             ),
-            artifactsExpanded ? primaryArtifact ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-artifacts-primary-body", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+            artifactsExpanded ? primaryArtifact ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-artifacts-primary-body", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                 WorkflowArtifactRow,
                 {
                   artifact: primaryArtifact,
                   ...snippets[primaryArtifact.id] ? { description: primaryArtifact.description ?? snippets[primaryArtifact.id] } : {},
                   onOpen: handleOpenArtifact,
-                  preview: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+                  preview: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                     WorkflowArtifactTilePreview,
                     {
                       artifact: primaryArtifact,
@@ -50737,7 +51127,7 @@ function RunDetail({
                   t
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                 WorkflowArtifactIndex,
                 {
                   artifacts: restArtifacts,
@@ -50746,12 +51136,12 @@ function RunDetail({
                   t
                 }
               )
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-artifacts-gallery", children: artifacts.map((artifact) => /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-artifacts-gallery", children: artifacts.map((artifact) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
               WorkflowArtifactTile,
               {
                 artifact,
                 onOpen: handleOpenArtifact,
-                preview: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+                preview: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                   WorkflowArtifactTilePreview,
                   {
                     artifact,
@@ -50767,21 +51157,21 @@ function RunDetail({
           ]
         }
       ) : null
-    ] }) : section === "artifacts" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview-bar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+    ] }) : section === "artifacts" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
           "button",
           {
             className: "dwf-back-link",
             onClick: () => setSection("timeline"),
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowLeft, { size: 14 }),
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("common.back") })
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowLeft, { size: 14 }),
+              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("common.back") })
             ]
           }
         ),
-        artifacts.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-artifact-tabs", children: artifacts.map((item) => /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+        artifacts.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-artifact-tabs", children: artifacts.map((item) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
           "button",
           {
             className: `dwf-chip-tab ${activeArtifact?.id === item.id ? "is-active" : ""}`.trim(),
@@ -50792,16 +51182,16 @@ function RunDetail({
           item.id
         )) }) : null
       ] }),
-      activeArtifact ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArtifactView, { artifact: activeArtifact, rpc: assetRpc, runId, snapshot: snapshot2, t }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-empty-subtle", children: t("artifacts.empty") })
-    ] }) : section === "actors" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview-bar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowLeft, { size: 14 }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("common.back") })
+      activeArtifact ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArtifactView, { artifact: activeArtifact, rpc: assetRpc, runId, snapshot: snapshot2, t }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-empty-subtle", children: t("artifacts.empty") })
+    ] }) : section === "actors" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowLeft, { size: 14 }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("common.back") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-subview-label", children: t("run.section.actors") })
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-subview-label", children: t("run.section.actors") })
       ] }),
-      actors.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-empty-subtle", children: t("actors.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-actor-list", children: actors.map((actor, idx) => {
+      actors.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-empty-subtle", children: t("actors.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-actor-list", children: actors.map((actor, idx) => {
         const aid = `${actor.siteId}@${actor.ordinal}`;
         const label = actor.name ?? aid;
         const draft = actorDrafts[aid] ?? {
@@ -50809,8 +51199,8 @@ function RunDetail({
           permission: actor.sandboxMode ?? "inherit"
         };
         const actorSandbox = actor.effectiveSandboxMode ?? effectiveSandbox;
-        return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-actor-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-actor-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
             "button",
             {
               className: `dwf-actor-card ${selectedActor?.id === aid ? "is-active" : ""}`.trim(),
@@ -50818,14 +51208,14 @@ function RunDetail({
               onClick: canOpenActor ? () => openActor(aid, label) : void 0,
               type: "button",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(WorkflowWhaleAvatar, { avatarIndex: idx, name: label, size: 18 }),
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-actor-card-name", children: label }),
-                actor.resolvedModel ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-actor-card-model dwf-mono", children: actor.resolvedModel }) : null,
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-chip is-muted", children: t(`settings.permission.${actorSandbox}.label`) })
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(WorkflowWhaleAvatar, { avatarIndex: idx, name: label, size: 18 }),
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-actor-card-name", children: label }),
+                actor.resolvedModel ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-actor-card-model dwf-mono", children: actor.resolvedModel }) : null,
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-chip is-muted", children: t(`settings.permission.${actorSandbox}.label`) })
               ]
             }
           ),
-          canConfigure ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+          canConfigure ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
             "form",
             {
               className: "dwf-actor-controls",
@@ -50835,7 +51225,7 @@ function RunDetail({
                 void handleConfigureActor(aid, draft.model, draft.permission);
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                   WorkflowModelSelect,
                   {
                     ariaLabel: `${label} ${t("approval.adjust.model")}`,
@@ -50854,7 +51244,7 @@ function RunDetail({
                     value: draft.model
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
                   "select",
                   {
                     "aria-label": `${label} ${t("approval.adjust.permission")}`,
@@ -50865,14 +51255,14 @@ function RunDetail({
                       [aid]: { ...draft, permission: e.target.value }
                     })),
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "inherit", children: t("settings.permission.inherit.label") }),
-                      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "read-only", children: t("settings.permission.read-only.label") }),
-                      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "workspace-write", children: t("settings.permission.workspace-write.label") }),
-                      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "danger-full-access", children: t("settings.permission.danger-full-access.label") })
+                      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "inherit", children: t("settings.permission.inherit.label") }),
+                      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "read-only", children: t("settings.permission.read-only.label") }),
+                      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "workspace-write", children: t("settings.permission.workspace-write.label") }),
+                      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("option", { value: "danger-full-access", children: t("settings.permission.danger-full-access.label") })
                     ]
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
                   "button",
                   {
                     className: "dwf-outline-btn",
@@ -50886,7 +51276,7 @@ function RunDetail({
           ) : null
         ] }, aid);
       }) }),
-      selectedActor ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+      selectedActor ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
         LiveActorTranscript,
         {
           actorId: selectedActor.id,
@@ -50896,15 +51286,15 @@ function RunDetail({
           t
         }
       ) : null
-    ] }) : section === "steps" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview-bar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowLeft, { size: 14 }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("common.back") })
+    ] }) : section === "steps" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowLeft, { size: 14 }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("common.back") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-subview-label", children: t("run.section.steps") })
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-subview-label", children: t("run.section.steps") })
       ] }),
-      (snapshot2.nodes ?? []).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-empty-subtle", children: t("steps.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-steps-list", children: (() => {
+      (snapshot2.nodes ?? []).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-empty-subtle", children: t("steps.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-steps-list", children: (() => {
         const groups = /* @__PURE__ */ new Map();
         for (const node of snapshot2.nodes ?? []) {
           const phaseName = node.phaseName ?? t("steps.unphased");
@@ -50912,31 +51302,31 @@ function RunDetail({
           list.push(node);
           groups.set(phaseName, list);
         }
-        return [...groups.entries()].map(([phaseName, items]) => /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-phase", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h4", { className: "dwf-phase-title", children: phaseName }),
+        return [...groups.entries()].map(([phaseName, items]) => /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-phase", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("h4", { className: "dwf-phase-title", children: phaseName }),
           items.map((node, idx) => {
             const st = nodeStatusLabel(node);
             const err2 = failureOf(node);
             const defaultOpen = st === "running" || st === "errored";
-            return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
+            return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
               "details",
               {
                 className: "dwf-step",
                 open: defaultOpen,
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("summary", { className: "dwf-step-row", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(WorkflowStatusDot, { size: 12, tone: statusDotTone(st) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-step-name", children: node.phaseName ?? node.kind ?? node.siteId }),
-                    /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-step-site dwf-mono", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("summary", { className: "dwf-step-row", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(WorkflowStatusDot, { size: 12, tone: statusDotTone(st) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-step-name", children: node.phaseName ?? node.kind ?? node.siteId }),
+                    /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "dwf-step-site dwf-mono", children: [
                       node.siteId,
                       "@",
                       node.ordinal
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-step-state", children: statusLabel(st, t) }),
-                    node.stats?.durationMs !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-step-dur dwf-num", children: formatDuration(node.stats.durationMs) }) : null
+                    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-step-state", children: statusLabel(st, t) }),
+                    node.stats?.durationMs !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-step-dur dwf-num", children: formatDuration(node.stats.durationMs) }) : null
                   ] }),
-                  err2?.message ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-step-err", children: err2.message }) : null,
-                  node.result !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ResultBody, { t, value: node.result }) : null
+                  err2?.message ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-step-err", children: err2.message }) : null,
+                  node.result !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ResultBody, { t, value: node.result }) : null
                 ]
               },
               `${node.siteId}@${node.ordinal}-${idx}`
@@ -50944,45 +51334,45 @@ function RunDetail({
           })
         ] }, phaseName));
       })() })
-    ] }) : section === "events" ? /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview-bar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowLeft, { size: 14 }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("common.back") })
+    ] }) : section === "events" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowLeft, { size: 14 }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("common.back") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-subview-label", children: t("run.section.events") })
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-subview-label", children: t("run.section.events") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "dwf-events-list", children: (snapshot2.events ?? []).slice(-120).map((stored) => /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-event-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "dwf-event-seq dwf-num", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-events-list", children: (snapshot2.events ?? []).slice(-120).map((stored) => /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-event-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "dwf-event-seq dwf-num", children: [
           "#",
           stored.sequence
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-event-type dwf-mono", children: stored.event?.type ?? "event" }),
-        stored.event?.phaseName ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-event-meta", children: stored.event.phaseName }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-event-type dwf-mono", children: stored.event?.type ?? "event" }),
+        stored.event?.phaseName ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-event-meta", children: stored.event.phaseName }) : null
       ] }, stored.sequence)) })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-subview-bar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ArrowLeft, { size: 14 }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("common.back") })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-subview-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("button", { className: "dwf-back-link", onClick: () => setSection("timeline"), type: "button", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ArrowLeft, { size: 14 }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("common.back") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-subview-label", children: t("run.section.source") }),
-        snapshot2.scriptPath ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "dwf-mono dwf-subview-path", children: snapshot2.scriptPath }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-subview-label", children: t("run.section.source") }),
+        snapshot2.scriptPath ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-mono dwf-subview-path", children: snapshot2.scriptPath }) : null
       ] }),
-      snapshot2.scriptText ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("pre", { className: "dwf-code-block", children: snapshot2.scriptText }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "dwf-empty-subtle", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(FileText, { size: 14 }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: t("run.noScript") })
+      snapshot2.scriptText ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("pre", { className: "dwf-code-block", children: snapshot2.scriptText }) : /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-empty-subtle", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(FileText, { size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: t("run.noScript") })
       ] })
     ] }) })
   ] });
 }
 
 // packages/modules/workflow/src/client/settings.tsx
-var import_react46 = require("react");
-var import_dsh_client_ui_primitives22 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime48 = require("react/jsx-runtime");
+var import_react47 = require("react");
+var import_dsh_client_ui_primitives23 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime49 = require("react/jsx-runtime");
 var AUTO_SUBAGENT_MODEL = "auto";
-var DEFAULT_SETTINGS3 = {
+var DEFAULT_SETTINGS4 = {
   triggerMode: "alwaysOn",
   approvalMode: "ask",
   defaultSubagentPermission: "inherit",
@@ -51006,24 +51396,24 @@ function RichSettingsSelect({
   defaultTag,
   onChange
 }) {
-  const [open, setOpen] = (0, import_react46.useState)(false);
+  const [open, setOpen] = (0, import_react47.useState)(false);
   const selected = options2.find((opt) => opt.value === value) ?? options2[0];
-  const items = (0, import_react46.useMemo)(
+  const items = (0, import_react47.useMemo)(
     () => options2.map((option) => ({
       id: option.value,
       disabled,
-      label: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "dwf-menu-option-top", "data-testid": option.testId, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-menu-option-title", children: option.label }),
-        option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.Tag, { tone: "neutral", children: defaultTag }) : null
+      label: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "dwf-menu-option-top", "data-testid": option.testId, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-menu-option-title", children: option.label }),
+        option.isDefault && defaultTag ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.Tag, { tone: "neutral", children: defaultTag }) : null
       ] })
     })),
     [defaultTag, disabled, options2]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-    import_dsh_client_ui_primitives22.Menu,
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+    import_dsh_client_ui_primitives23.Menu,
     {
       align: "end",
-      anchor: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
+      anchor: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
         "button",
         {
           "aria-expanded": open,
@@ -51035,8 +51425,8 @@ function RichSettingsSelect({
           onClick: () => setOpen((current) => !current),
           type: "button",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-selector-main", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-selector-label", children: selected?.label }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-settings-selector-main", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-settings-selector-label", children: selected?.label }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${open ? "is-open" : ""}`.trim(), size: 14 })
           ]
         }
       ),
@@ -51060,12 +51450,12 @@ function SettingsRow({
   description,
   control
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-row", "data-testid": testId, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-row-copy", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-settings-row-label", children: label }),
-      description ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "dwf-settings-row-desc", children: description }) : null
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-row", "data-testid": testId, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-row-copy", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-settings-row-label", children: label }),
+      description ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "dwf-settings-row-desc", children: description }) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-settings-row-control", children: control })
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-settings-row-control", children: control })
   ] });
 }
 function WorkflowSettingsView({
@@ -51075,22 +51465,22 @@ function WorkflowSettingsView({
   onUpdated
 }) {
   const normalizeClientSettings = (raw) => ({
-    ...DEFAULT_SETTINGS3,
+    ...DEFAULT_SETTINGS4,
     ...raw ?? {},
     subagentModelGuide: typeof raw?.subagentModelGuide === "string" ? raw.subagentModelGuide : "",
     subagentModelNotes: raw?.subagentModelNotes && typeof raw.subagentModelNotes === "object" ? { ...raw.subagentModelNotes } : {}
   });
-  const [settings, setSettings] = (0, import_react46.useState)(() => normalizeClientSettings(initialSettings));
-  const [modelGroups, setModelGroups] = (0, import_react46.useState)([]);
-  const [guideDraft, setGuideDraft] = (0, import_react46.useState)(settings.subagentModelGuide);
-  const [notesDraft, setNotesDraft] = (0, import_react46.useState)(settings.subagentModelNotes);
-  const [browseOpen, setBrowseOpen] = (0, import_react46.useState)(false);
-  const [catalogQuery, setCatalogQuery] = (0, import_react46.useState)("");
-  const [loading, setLoading] = (0, import_react46.useState)(!initialSettings);
-  const [saving, setSaving] = (0, import_react46.useState)(false);
-  const [savedSeq, setSavedSeq] = (0, import_react46.useState)(0);
-  const [error, setError] = (0, import_react46.useState)("");
-  (0, import_react46.useEffect)(() => {
+  const [settings, setSettings] = (0, import_react47.useState)(() => normalizeClientSettings(initialSettings));
+  const [modelGroups, setModelGroups] = (0, import_react47.useState)([]);
+  const [guideDraft, setGuideDraft] = (0, import_react47.useState)(settings.subagentModelGuide);
+  const [notesDraft, setNotesDraft] = (0, import_react47.useState)(settings.subagentModelNotes);
+  const [browseOpen, setBrowseOpen] = (0, import_react47.useState)(false);
+  const [catalogQuery, setCatalogQuery] = (0, import_react47.useState)("");
+  const [loading, setLoading] = (0, import_react47.useState)(!initialSettings);
+  const [saving, setSaving] = (0, import_react47.useState)(false);
+  const [savedSeq, setSavedSeq] = (0, import_react47.useState)(0);
+  const [error, setError] = (0, import_react47.useState)("");
+  (0, import_react47.useEffect)(() => {
     if (initialSettings) {
       const normalized = normalizeClientSettings(initialSettings);
       setSettings(normalized);
@@ -51106,9 +51496,9 @@ function WorkflowSettingsView({
     initialSettings?.subagentModelGuide,
     initialSettings?.subagentModelNotes
   ]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react47.useEffect)(() => {
     const controller = new AbortController();
-    void rpc11(ctx, "", "settings", {}, controller.signal).then((loaded) => {
+    void rpc12(ctx, "", "settings", {}, controller.signal).then((loaded) => {
       if (controller.signal.aborted || !loaded) return;
       const normalized = normalizeClientSettings(loaded);
       setSettings(normalized);
@@ -51120,7 +51510,7 @@ function WorkflowSettingsView({
       setError(cause instanceof Error ? cause.message : String(cause));
       setLoading(false);
     });
-    void loadModelCatalog2((signal) => rpc11(ctx, "", "models", {}, signal), ctx, controller.signal).then((groups) => {
+    void loadModelCatalog2((signal) => rpc12(ctx, "", "models", {}, signal), ctx, controller.signal).then((groups) => {
       if (!controller.signal.aborted) setModelGroups(groups);
     }).catch(() => {
     });
@@ -51132,7 +51522,7 @@ function WorkflowSettingsView({
     const optimistic = normalizeClientSettings({ ...settings, ...patch });
     setSettings(optimistic);
     try {
-      const nextRaw = await rpc11(ctx, "", "updateSettings", patch);
+      const nextRaw = await rpc12(ctx, "", "updateSettings", patch);
       const next = normalizeClientSettings(nextRaw);
       setSettings(next);
       if (patch.subagentModelGuide !== void 0) setGuideDraft(next.subagentModelGuide);
@@ -51142,7 +51532,7 @@ function WorkflowSettingsView({
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
       try {
-        const refreshed = await rpc11(ctx, "", "settings", {});
+        const refreshed = await rpc12(ctx, "", "settings", {});
         if (refreshed) {
           const normalized = normalizeClientSettings(refreshed);
           setSettings(normalized);
@@ -51155,7 +51545,7 @@ function WorkflowSettingsView({
       setSaving(false);
     }
   };
-  const catalogByCanonical = (0, import_react46.useMemo)(() => {
+  const catalogByCanonical = (0, import_react47.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const group of modelGroups) {
       for (const model of group.models) {
@@ -51171,7 +51561,7 @@ function WorkflowSettingsView({
     return map;
   }, [modelGroups]);
   const totalCatalogModels = catalogByCanonical.size;
-  const catalogNoteSearch = (0, import_react46.useMemo)(() => {
+  const catalogNoteSearch = (0, import_react47.useMemo)(() => {
     const combined = {};
     for (const [key, val] of Object.entries(settings.subagentModelNotes)) {
       if (val) combined[key] = val;
@@ -51181,11 +51571,11 @@ function WorkflowSettingsView({
     }
     return combined;
   }, [notesDraft, settings.subagentModelNotes]);
-  const filteredCatalogGroups = (0, import_react46.useMemo)(
+  const filteredCatalogGroups = (0, import_react47.useMemo)(
     () => filterModelGroups(modelGroups, catalogQuery, catalogNoteSearch),
     [modelGroups, catalogQuery, catalogNoteSearch]
   );
-  const savedNoteEntries = (0, import_react46.useMemo)(
+  const savedNoteEntries = (0, import_react47.useMemo)(
     () => Object.entries(settings.subagentModelNotes).filter(([, note]) => note.trim() !== ""),
     [settings.subagentModelNotes]
   );
@@ -51202,7 +51592,7 @@ function WorkflowSettingsView({
     }
     void applyPatch({ subagentModelNotes: nextNotes });
   };
-  const triggerOptions = (0, import_react46.useMemo)(
+  const triggerOptions = (0, import_react47.useMemo)(
     () => TRIGGER_MODES.map((mode) => ({
       value: mode,
       label: t(`settings.trigger.${mode}.label`),
@@ -51211,7 +51601,7 @@ function WorkflowSettingsView({
     })),
     [t]
   );
-  const approvalOptions = (0, import_react46.useMemo)(
+  const approvalOptions = (0, import_react47.useMemo)(
     () => APPROVAL_MODES.map((mode) => ({
       value: mode,
       label: t(`settings.approval.${mode}.label`),
@@ -51220,7 +51610,7 @@ function WorkflowSettingsView({
     })),
     [t]
   );
-  const permissionOptions = (0, import_react46.useMemo)(
+  const permissionOptions = (0, import_react47.useMemo)(
     () => PERMISSION_MODES.map((mode) => ({
       value: mode,
       label: t(`settings.permission.${mode}.label`),
@@ -51229,9 +51619,9 @@ function WorkflowSettingsView({
     })),
     [t]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings", "data-testid": "workflow-settings-view", children: [
-    savedSeq > 0 && typeof document !== "undefined" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-      import_dsh_client_ui_primitives22.Toast,
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings", "data-testid": "workflow-settings-view", children: [
+    savedSeq > 0 && typeof document !== "undefined" ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+      import_dsh_client_ui_primitives23.Toast,
       {
         holdMs: 2500,
         onDone: () => setSavedSeq(0),
@@ -51240,18 +51630,18 @@ function WorkflowSettingsView({
       },
       savedSeq
     ) : null,
-    loading ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "dwf-settings-status", role: "status", children: t("loading") }) : null,
-    error ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-alert", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconWarningOutlineRegular, { size: 14 }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: error })
+    loading ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "dwf-settings-status", role: "status", children: t("loading") }) : null,
+    error ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-alert", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.IconWarningOutlineRegular, { size: 14 }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: error })
     ] }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("section", { className: "dwf-settings-group", "aria-label": t("settings.title"), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("section", { className: "dwf-settings-group", "aria-label": t("settings.title"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         SettingsRow,
         {
           testId: "workflow-setting-trigger",
           label: t("settings.trigger.title"),
-          control: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+          control: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
             RichSettingsSelect,
             {
               ariaLabel: t("settings.trigger.title"),
@@ -51263,12 +51653,12 @@ function WorkflowSettingsView({
           )
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         SettingsRow,
         {
           testId: "workflow-setting-approval",
           label: t("settings.approval.title"),
-          control: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+          control: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
             RichSettingsSelect,
             {
               ariaLabel: t("settings.approval.title"),
@@ -51280,12 +51670,12 @@ function WorkflowSettingsView({
           )
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         SettingsRow,
         {
           testId: "workflow-setting-permission",
           label: t("settings.permission.title"),
-          control: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+          control: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
             RichSettingsSelect,
             {
               ariaLabel: t("settings.permission.title"),
@@ -51297,12 +51687,12 @@ function WorkflowSettingsView({
           )
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         SettingsRow,
         {
           testId: "workflow-setting-model",
           label: t("settings.model.title"),
-          control: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+          control: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
             WorkflowModelSelect,
             {
               ariaLabel: t("settings.model.title"),
@@ -51327,11 +51717,11 @@ function WorkflowSettingsView({
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("section", { className: "dwf-settings-section", "aria-label": t("settings.modelPrefs.title"), "data-testid": "workflow-setting-model-prefs", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("h3", { className: "dwf-settings-section-title", children: t("settings.modelPrefs.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-block", "data-testid": "workflow-setting-model-guide", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("label", { className: "dwf-settings-field-label", htmlFor: "dwf-settings-model-guide-textarea", children: t("settings.modelPrefs.guideTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("section", { className: "dwf-settings-section", "aria-label": t("settings.modelPrefs.title"), "data-testid": "workflow-setting-model-prefs", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h3", { className: "dwf-settings-section-title", children: t("settings.modelPrefs.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-block", "data-testid": "workflow-setting-model-guide", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("label", { className: "dwf-settings-field-label", htmlFor: "dwf-settings-model-guide-textarea", children: t("settings.modelPrefs.guideTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
           "textarea",
           {
             "aria-label": t("settings.modelPrefs.guideTitle"),
@@ -51351,9 +51741,9 @@ function WorkflowSettingsView({
             value: guideDraft
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-guide-actions", children: [
-          guideDraft.trim() !== "" || settings.subagentModelGuide !== "" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-            import_dsh_client_ui_primitives22.Button,
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-guide-actions", children: [
+          guideDraft.trim() !== "" || settings.subagentModelGuide !== "" ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+            import_dsh_client_ui_primitives23.Button,
             {
               disabled: saving,
               onClick: () => {
@@ -51367,8 +51757,8 @@ function WorkflowSettingsView({
               children: t("settings.modelPrefs.clear")
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-            import_dsh_client_ui_primitives22.Button,
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+            import_dsh_client_ui_primitives23.Button,
             {
               "data-testid": "workflow-setting-model-guide-save",
               disabled: saving || !guideDirty,
@@ -51380,28 +51770,28 @@ function WorkflowSettingsView({
           )
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-block", "data-testid": "workflow-setting-model-notes", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-block-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-field-label", children: t("settings.modelPrefs.notesTitle") }),
-          savedNoteEntries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.Tag, { tone: "neutral", children: t("settings.modelPrefs.annotatedCount", { count: savedNoteEntries.length }) }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-block", "data-testid": "workflow-setting-model-notes", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-block-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-settings-field-label", children: t("settings.modelPrefs.notesTitle") }),
+          savedNoteEntries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.Tag, { tone: "neutral", children: t("settings.modelPrefs.annotatedCount", { count: savedNoteEntries.length }) }) : null
         ] }),
-        savedNoteEntries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-settings-notes-list", children: savedNoteEntries.map(([canonical]) => {
+        savedNoteEntries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-settings-notes-list", children: savedNoteEntries.map(([canonical]) => {
           const info = catalogByCanonical.get(canonical);
           const draftVal = notesDraft[canonical] ?? settings.subagentModelNotes[canonical] ?? "";
           const dirty = draftVal.trim() !== (settings.subagentModelNotes[canonical] ?? "").trim();
-          return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-item", "data-testid": `model-note-${canonical}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-meta", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-title", children: [
-                info ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-note-name", children: info.name }) : null,
-                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-note-id dwf-mono", children: canonical })
+          return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-note-item", "data-testid": `model-note-${canonical}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-note-meta", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-note-title", children: [
+                info ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-settings-note-name", children: info.name }) : null,
+                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-settings-note-id dwf-mono", children: canonical })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives22.Button,
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+                import_dsh_client_ui_primitives23.Button,
                 {
                   "aria-label": t("settings.modelPrefs.remove"),
                   className: "dwf-settings-note-remove",
                   disabled: saving,
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconCloseOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.IconCloseOutlineRegular, { size: 14 }),
                   onClick: () => {
                     setNotesDraft((prev) => {
                       const next = { ...prev };
@@ -51416,9 +51806,9 @@ function WorkflowSettingsView({
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-input-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives22.Input,
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-note-input-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+                import_dsh_client_ui_primitives23.Input,
                 {
                   "aria-label": canonical,
                   className: "dwf-settings-note-input",
@@ -51436,8 +51826,8 @@ function WorkflowSettingsView({
                   value: draftVal
                 }
               ),
-              dirty ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives22.Button,
+              dirty ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+                import_dsh_client_ui_primitives23.Button,
                 {
                   disabled: saving,
                   onClick: () => saveModelNote(canonical, draftVal),
@@ -51449,9 +51839,9 @@ function WorkflowSettingsView({
             ] })
           ] }, canonical);
         }) }) : null,
-        totalCatalogModels > 0 ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(
-            import_dsh_client_ui_primitives22.Button,
+        totalCatalogModels > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+            import_dsh_client_ui_primitives23.Button,
             {
               "aria-expanded": browseOpen,
               className: "dwf-settings-browse-toggle",
@@ -51465,20 +51855,20 @@ function WorkflowSettingsView({
               size: "sm",
               variant: "outline",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { children: browseOpen ? t("settings.modelPrefs.hideModels") : t("settings.modelPrefs.browseModels") }),
-                /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${browseOpen ? "is-open" : ""}`.trim(), size: 14 })
+                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: browseOpen ? t("settings.modelPrefs.hideModels") : t("settings.modelPrefs.browseModels") }),
+                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.IconChevronDownOutlineRegular, { className: `dwf-select-chevron ${browseOpen ? "is-open" : ""}`.trim(), size: 14 })
               ]
             }
           ),
-          browseOpen ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-catalog", "data-testid": "workflow-setting-model-catalog", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-catalog-search", "data-testid": "workflow-setting-catalog-search", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                import_dsh_client_ui_primitives22.Input,
+          browseOpen ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-catalog", "data-testid": "workflow-setting-model-catalog", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-catalog-search", "data-testid": "workflow-setting-catalog-search", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+                import_dsh_client_ui_primitives23.Input,
                 {
                   "aria-label": t("settings.model.searchPlaceholder"),
                   className: `dwf-settings-catalog-search-input ${catalogQuery ? "has-query" : ""}`.trim(),
                   "data-testid": "workflow-setting-catalog-search-input",
-                  icon: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconSearchOutlineRegular, { size: 14 }),
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.IconSearchOutlineRegular, { size: 14 }),
                   onChange: (event) => setCatalogQuery(event.target.value),
                   onKeyDown: (event) => {
                     if (event.key === "Escape" && catalogQuery) {
@@ -51492,31 +51882,31 @@ function WorkflowSettingsView({
                   value: catalogQuery
                 }
               ),
-              catalogQuery ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
+              catalogQuery ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
                 "button",
                 {
                   "aria-label": t("settings.model.searchClear"),
                   className: "dwf-model-search-clear",
                   onClick: () => setCatalogQuery(""),
                   type: "button",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_dsh_client_ui_primitives22.IconCloseFillRegular, { size: 14 })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_dsh_client_ui_primitives23.IconCloseFillRegular, { size: 14 })
                 }
               ) : null
             ] }),
-            filteredCatalogGroups.length > 0 ? filteredCatalogGroups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-catalog-group", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-settings-catalog-group-title", children: group.name }),
+            filteredCatalogGroups.length > 0 ? filteredCatalogGroups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-catalog-group", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-settings-catalog-group-title", children: group.name }),
               group.models.map((model) => {
                 const canonical = `${group.id}/${model.id}`;
                 const draftVal = notesDraft[canonical] ?? settings.subagentModelNotes[canonical] ?? "";
                 const dirty = draftVal.trim() !== (settings.subagentModelNotes[canonical] ?? "").trim();
-                return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-item", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf-settings-note-meta", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-title", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-note-name", children: model.name }),
-                    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("span", { className: "dwf-settings-note-id dwf-mono", children: canonical })
+                return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-note-item", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-settings-note-meta", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-note-title", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-settings-note-name", children: model.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-settings-note-id dwf-mono", children: canonical })
                   ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "dwf-settings-note-input-row", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                      import_dsh_client_ui_primitives22.Input,
+                  /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-settings-note-input-row", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+                      import_dsh_client_ui_primitives23.Input,
                       {
                         "aria-label": canonical,
                         className: "dwf-settings-note-input",
@@ -51534,8 +51924,8 @@ function WorkflowSettingsView({
                         value: draftVal
                       }
                     ),
-                    dirty ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(
-                      import_dsh_client_ui_primitives22.Button,
+                    dirty ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+                      import_dsh_client_ui_primitives23.Button,
                       {
                         disabled: saving,
                         onClick: () => saveModelNote(canonical, draftVal),
@@ -51547,7 +51937,7 @@ function WorkflowSettingsView({
                   ] })
                 ] }, canonical);
               })
-            ] }, group.id)) : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "dwf-settings-empty-hint", "data-testid": "workflow-setting-catalog-empty", role: "status", children: t("settings.model.searchEmpty") })
+            ] }, group.id)) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "dwf-settings-empty-hint", "data-testid": "workflow-setting-catalog-empty", role: "status", children: t("settings.model.searchEmpty") })
           ] }) : null
         ] }) : null
       ] })
@@ -51555,7 +51945,7 @@ function WorkflowSettingsView({
   ] });
 }
 function WorkflowSettingsSection({ ctx, t }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "dwf dwf-settings-host", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(WorkflowSettingsView, { ctx, t }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf dwf-settings-host", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(WorkflowSettingsView, { ctx, t }) });
 }
 
 // packages/modules/workflow/src/client/styles.ts
@@ -54346,14 +54736,14 @@ button.dwf-tl-head-btn {
 `;
 
 // packages/modules/workflow/src/client/index.tsx
-var import_jsx_runtime49 = require("react/jsx-runtime");
-var NS12 = "dsh-workflow";
+var import_jsx_runtime50 = require("react/jsx-runtime");
+var NS13 = "dsh-workflow";
 var PANEL_ID2 = "dsh-workflow";
 var TAB_ID = "dsh-workflow-run";
 var TAB_KIND2 = "dshWorkflowRun";
 var WORKFLOW_COMMAND_NAME = "workflow";
 function WorkflowCommandIcon({ size }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Workflow, { size: size ?? 14, strokeWidth: 1.75 });
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Workflow, { size: size ?? 14, strokeWidth: 1.75 });
 }
 function matchesCommandLabel2(label, query) {
   const needle = query.trim().toLowerCase();
@@ -54423,7 +54813,7 @@ function registerWorkflowCommandFace(ctx, t) {
     });
   });
 }
-var inject14 = ["connection", "locale", "slots", "sidebarRight", "sidebarRightTabs", "uiWorkspace"];
+var inject15 = ["connection", "locale", "slots", "sidebarRight", "sidebarRightTabs", "uiWorkspace"];
 function useAccess(props, sessionId, endpoint) {
   const action2 = `dshWorkflow/${endpoint}`;
   const global = typeof props?.useRemoteAccess === "function" ? props.useRemoteAccess(action2) : true;
@@ -54471,11 +54861,11 @@ var SessionStore = class {
     let cursor = 0;
     while (!controller.signal.aborted) {
       try {
-        const result = await rpc11(this.ctx, this.sessionId, "list", {}, controller.signal);
+        const result = await rpc12(this.ctx, this.sessionId, "list", {}, controller.signal);
         if (controller.signal.aborted) return;
         cursor = typeof result?.cursor === "number" ? result.cursor : cursor;
         this.publish({ value: result, error: "", loading: false });
-        const next = await rpc11(this.ctx, this.sessionId, "wait", { cursor }, controller.signal);
+        const next = await rpc12(this.ctx, this.sessionId, "wait", { cursor }, controller.signal);
         if (controller.signal.aborted) return;
         if (typeof next === "number") cursor = next;
         else if (typeof next?.cursor === "number") cursor = next.cursor;
@@ -54495,7 +54885,7 @@ var SessionStore = class {
   async refresh() {
     if (!this.sessionId) return;
     try {
-      const result = await rpc11(this.ctx, this.sessionId, "list", {});
+      const result = await rpc12(this.ctx, this.sessionId, "list", {});
       this.publish({ value: result, error: "", loading: false });
     } catch (cause) {
       this.publish({ ...this.state, error: cause instanceof Error ? cause.message : String(cause), loading: false });
@@ -54520,8 +54910,8 @@ function sessionStoreFor(ctx, sessionId) {
   return store;
 }
 function useWorkflowList(ctx, sessionId) {
-  const [state, setState] = (0, import_react47.useState)({ error: "", loading: Boolean(sessionId) });
-  (0, import_react47.useEffect)(() => {
+  const [state, setState] = (0, import_react48.useState)({ error: "", loading: Boolean(sessionId) });
+  (0, import_react48.useEffect)(() => {
     if (!sessionId) {
       setState({ error: "", loading: false });
       return;
@@ -54539,19 +54929,19 @@ function useWorkflowList(ctx, sessionId) {
   return { ...state, refresh: () => store?.refresh() };
 }
 function useRunSnapshot(ctx, sessionId, runId, cursor) {
-  const [state, setState] = (0, import_react47.useState)({ error: "", code: "", loading: false });
-  (0, import_react47.useEffect)(() => {
+  const [state, setState] = (0, import_react48.useState)({ error: "", code: "", loading: false });
+  (0, import_react48.useEffect)(() => {
     if (!sessionId || !runId) {
       setState({ error: "", code: "", loading: false });
       return;
     }
     const controller = new AbortController();
     setState((current) => ({ ...current, loading: current.value === void 0 }));
-    void rpc11(ctx, sessionId, "get", { runId }, controller.signal).then((value) => {
+    void rpc12(ctx, sessionId, "get", { runId }, controller.signal).then((value) => {
       if (!controller.signal.aborted) setState({ value, error: "", code: "", loading: false });
     }).catch((cause) => {
       if (controller.signal.aborted) return;
-      const code = cause instanceof RemoteCallError13 ? cause.code : "";
+      const code = cause instanceof RemoteCallError14 ? cause.code : "";
       setState((current) => ({
         value: current.value,
         error: cause instanceof Error ? cause.message : String(cause),
@@ -54740,7 +55130,7 @@ function WorkflowTurnRunCard({
   const snapshot2 = useRunSnapshot(ctx, sessionId, view.runId, cursor);
   const snap = snapshot2.value;
   const graph = snap?.meta?.graph;
-  const model = (0, import_react47.useMemo)(() => {
+  const model = (0, import_react48.useMemo)(() => {
     if (!graph) return null;
     try {
       return buildWorkflowTimeline(normalizeTimelineGraph(graph), timelineRun(snap));
@@ -54759,16 +55149,16 @@ function WorkflowTurnRunCard({
   if (agentCount > 0) summaryParts.push(t("card.agents", { count: agentCount }));
   if (subagentModel) summaryParts.push(String(subagentModel));
   const summaryText = summaryParts.length > 0 ? summaryParts.join(" \xB7 ") : view.progressLabel;
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-turncard-z", "data-run-id": view.runId, "data-status": effectiveStatus, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-card-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-card-head-left", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: `dwf-card-icon ${effectiveStatus === "running" ? "is-running" : ""}`.trim(), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Workflow, { size: 15 }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-card-kind", children: t(cardKindKey(effectiveStatus, stopReason, supersededBy)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-card-title", title: view.title, children: view.title })
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-turncard-z", "data-run-id": view.runId, "data-status": effectiveStatus, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-card-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-card-head-left", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: `dwf-card-icon ${effectiveStatus === "running" ? "is-running" : ""}`.trim(), children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Workflow, { size: 15 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-card-kind", children: t(cardKindKey(effectiveStatus, stopReason, supersededBy)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-card-title", title: view.title, children: view.title })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-card-head-right", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-card-stats dwf-num", children: summaryText }),
-        effectiveStatus === "running" ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-card-head-right", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-card-stats dwf-num", children: summaryText }),
+        effectiveStatus === "running" ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
           "button",
           {
             "aria-label": t("run.stop"),
@@ -54777,10 +55167,10 @@ function WorkflowTurnRunCard({
             onClick: () => onAct(view.runId, "stop"),
             title: t("run.stop"),
             type: "button",
-            children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Square, { size: 12 })
+            children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Square, { size: 12 })
           }
         ) : null,
-        effectiveStatus === "stopped" && stopReason !== "superseded" && !supersededBy ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+        effectiveStatus === "stopped" && stopReason !== "superseded" && !supersededBy ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
           "button",
           {
             "aria-label": t("run.resume"),
@@ -54789,10 +55179,10 @@ function WorkflowTurnRunCard({
             onClick: () => onAct(view.runId, "resume"),
             title: t("run.resume"),
             type: "button",
-            children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Play, { size: 12 })
+            children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Play, { size: 12 })
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
           "button",
           {
             "aria-label": t("chat.openRun"),
@@ -54800,12 +55190,12 @@ function WorkflowTurnRunCard({
             onClick: () => openRunTab(ctx, sessionId, view.runId, view.title),
             title: t("chat.openRun"),
             type: "button",
-            children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Maximize2, { size: 14 })
+            children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Maximize2, { size: 14 })
           }
         )
       ] })
     ] }),
-    graph && snap ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+    graph && snap ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       WorkflowTimeline,
       {
         graph,
@@ -54822,11 +55212,11 @@ function WorkflowTurnRunCard({
         snapshot: snap,
         t
       }
-    ) : /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-      view.actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-chat-actors", children: view.actors.map((actor, index) => {
+    ) : /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      view.actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-chat-actors", children: view.actors.map((actor, index) => {
         const st = normalizeActorState(actor.state);
         const canOpen = hasSidebarChatBridge(ctx);
-        return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
           "button",
           {
             className: `dwf-pill dwf-pill-md ${canOpen ? "dwf-pill-openable" : ""}`.trim(),
@@ -54836,7 +55226,7 @@ function WorkflowTurnRunCard({
             style: { width: "auto", maxWidth: 180 },
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
                 WorkflowWhaleAvatar,
                 {
                   avatarIndex: index,
@@ -54846,24 +55236,24 @@ function WorkflowTurnRunCard({
                   status: st
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-pill-name", children: actor.name })
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-pill-name", children: actor.name })
             ]
           },
           `${actor.name}:${index}`
         );
       }) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-card-fallback-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: view.progressLabel }),
-        view.lastEventType ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-card-fallback-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { children: view.progressLabel }),
+        view.lastEventType ? /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { children: [
           "\xB7 ",
           view.lastEventType,
           view.lastEventAt ? ` \xB7 ${new Date(view.lastEventAt).toLocaleTimeString()}` : ""
         ] }) : null,
-        view.pendingQuestions > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-chip is-accent", children: t("chat.questions", { count: view.pendingQuestions }) }) : null,
-        view.holes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-chip is-warn", children: t("chat.holes", { count: view.holes }) }) : null
+        view.pendingQuestions > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-accent", children: t("chat.questions", { count: view.pendingQuestions }) }) : null,
+        view.holes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-warn", children: t("chat.holes", { count: view.holes }) }) : null
       ] })
     ] }),
-    (snap?.artifacts?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+    (snap?.artifacts?.length ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       WorkflowArtifactStrip,
       {
         artifacts: snap.artifacts,
@@ -54871,14 +55261,14 @@ function WorkflowTurnRunCard({
         t
       }
     ) : null,
-    view.error ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-error-banner", children: view.error }) : null
+    view.error ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-error-banner", children: view.error }) : null
   ] });
 }
 function WorkflowTurnCard(props) {
   const { ctx, t } = props;
   const sessionId = typeof props.sessionId === "string" && props.sessionId ? props.sessionId : typeof props.session?.id === "string" ? props.session.id : "";
   const { value, error, refresh } = useWorkflowList(ctx, sessionId);
-  const [actionError, setActionError] = (0, import_react47.useState)("");
+  const [actionError, setActionError] = (0, import_react48.useState)("");
   const canApprove = useAccess(props, sessionId, "approve");
   const canStop = useAccess(props, sessionId, "stop");
   const canResume = useAccess(props, sessionId, "resume");
@@ -54888,21 +55278,21 @@ function WorkflowTurnCard(props) {
   const act = async (runId, endpoint) => {
     setActionError("");
     try {
-      await rpc11(ctx, sessionId, endpoint, { runId });
+      await rpc12(ctx, sessionId, endpoint, { runId });
       await refresh();
     } catch (cause) {
       setActionError(cause instanceof Error ? cause.message : String(cause));
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { "aria-label": t("run.title"), className: "dwf-turncard-list", "data-testid": "workflow-turn-card", children: [
-    error || actionError ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-error-banner", children: actionError || error }) : null,
-    approvals.map((approval) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { "aria-label": t("run.title"), className: "dwf-turncard-list", "data-testid": "workflow-turn-card", children: [
+    error || actionError ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-error-banner", children: actionError || error }) : null,
+    approvals.map((approval) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       ApprovalCard,
       {
         approval,
         ctx,
         t,
-        rpc: (endpoint, payload, signal) => rpc11(ctx, sessionId, endpoint, payload, signal),
+        rpc: (endpoint, payload, signal) => rpc12(ctx, sessionId, endpoint, payload, signal),
         onChanged: refresh,
         onError: setActionError,
         disabled: !canApprove,
@@ -54910,7 +55300,7 @@ function WorkflowTurnCard(props) {
       },
       approval.id
     )),
-    runs.map((run) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+    runs.map((run) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       WorkflowTurnRunCard,
       {
         canResume,
@@ -54951,7 +55341,7 @@ function DockRunTimeline({
   const graph = snap?.meta?.graph;
   const ownerSessionId = run?.ownerSessionId || sessionId;
   if (graph && snap) {
-    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-input-dock-timeline", "data-testid": "workflow-input-dock-timeline", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-input-dock-timeline", "data-testid": "workflow-input-dock-timeline", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       WorkflowTimeline,
       {
         graph,
@@ -54970,10 +55360,10 @@ function DockRunTimeline({
       }
     ) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-input-dock-fallback", children: view.actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-input-dock-actors", children: view.actors.map((actor, index) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-input-dock-fallback", children: view.actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-input-dock-actors", children: view.actors.map((actor, index) => {
     const st = normalizeActorState(actor.state);
     const canOpen = hasSidebarChatBridge(ctx);
-    return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
       "button",
       {
         className: `dwf-pill dwf-pill-row ${canOpen ? "dwf-pill-openable" : ""}`.trim(),
@@ -54983,7 +55373,7 @@ function DockRunTimeline({
         style: { width: "auto", maxWidth: 168, height: 26 },
         type: "button",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
             WorkflowWhaleAvatar,
             {
               avatarIndex: index,
@@ -54993,24 +55383,24 @@ function DockRunTimeline({
               status: st
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-pill-name", children: actor.name })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-pill-name", children: actor.name })
         ]
       },
       `${view.runId}:${actor.name}:${index}`
     );
-  }) }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-input-dock-loading", children: snapshot2.loading ? t("run.loading") : view.progressLabel }) });
+  }) }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-input-dock-loading", children: snapshot2.loading ? t("run.loading") : view.progressLabel }) });
 }
 function WorkflowInputDock(props) {
   const { ctx, t } = props;
   const sessionId = typeof props.sessionId === "string" && props.sessionId ? props.sessionId : typeof props.session?.id === "string" ? props.session.id : "";
   const { value, refresh } = useWorkflowList(ctx, sessionId);
-  const [collapsed, setCollapsed] = (0, import_react47.useState)(true);
-  const [selectedRunId, setSelectedRunId] = (0, import_react47.useState)("");
-  const [dismissedKey, setDismissedKey] = (0, import_react47.useState)("");
-  const [busyRunId, setBusyRunId] = (0, import_react47.useState)("");
+  const [collapsed, setCollapsed] = (0, import_react48.useState)(true);
+  const [selectedRunId, setSelectedRunId] = (0, import_react48.useState)("");
+  const [dismissedKey, setDismissedKey] = (0, import_react48.useState)("");
+  const [busyRunId, setBusyRunId] = (0, import_react48.useState)("");
   const canStop = useAccess(props, sessionId, "stop");
   const canResume = useAccess(props, sessionId, "resume");
-  const runs = (0, import_react47.useMemo)(() => selectDockRuns(value?.runs ?? []), [value?.runs]);
+  const runs = (0, import_react48.useMemo)(() => selectDockRuns(value?.runs ?? []), [value?.runs]);
   const primary = runs.find((item) => item.runId === selectedRunId) ?? runs[0];
   if (!sessionId || !primary) return null;
   const isLive = primary.status === "running" || primary.status === "pending";
@@ -55021,23 +55411,23 @@ function WorkflowInputDock(props) {
   const act = async (runId, endpoint) => {
     setBusyRunId(runId);
     try {
-      await rpc11(ctx, sessionId, endpoint, { runId });
+      await rpc12(ctx, sessionId, endpoint, { runId });
       await refresh();
     } catch {
     } finally {
       setBusyRunId("");
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
     "section",
     {
       "aria-label": t("run.title"),
       className: "dwf-input-dock",
       "data-status": primaryView.status,
       "data-testid": "workflow-input-dock",
-      children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-input-dock-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-input-dock-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
             "button",
             {
               "aria-expanded": !collapsed,
@@ -55045,23 +55435,23 @@ function WorkflowInputDock(props) {
               onClick: () => setCollapsed((prev) => !prev),
               type: "button",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { "aria-hidden": "true", className: "dwf-input-dock-lead", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Workflow, { size: 15 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-input-dock-title", title: primaryView.title, children: primaryView.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "dwf-input-dock-meta dwf-num", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(WorkflowStatusDot, { size: 12, tone }),
-                  /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: statusLabel(primaryView.status, t) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { "aria-hidden": "true", className: "dwf-input-dock-lead", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Workflow, { size: 15 }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-input-dock-title", title: primaryView.title, children: primaryView.title }),
+                /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "dwf-input-dock-meta dwf-num", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WorkflowStatusDot, { size: 12, tone }),
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { children: statusLabel(primaryView.status, t) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { children: [
                     "\xB7 ",
                     primaryView.progressLabel
                   ] }),
-                  primaryView.pendingQuestions > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-chip is-accent", children: t("chat.questions", { count: primaryView.pendingQuestions }) }) : null,
-                  primaryView.holes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-chip is-warn", children: t("chat.holes", { count: primaryView.holes }) }) : null
+                  primaryView.pendingQuestions > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-accent", children: t("chat.questions", { count: primaryView.pendingQuestions }) }) : null,
+                  primaryView.holes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-warn", children: t("chat.holes", { count: primaryView.holes }) }) : null
                 ] })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-input-dock-actions", children: [
-            primaryView.status === "running" && canStop ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-actions", children: [
+            primaryView.status === "running" && canStop ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
               "button",
               {
                 "aria-label": t("run.stop"),
@@ -55070,10 +55460,10 @@ function WorkflowInputDock(props) {
                 onClick: () => void act(primaryView.runId, "stop"),
                 title: t("run.stop"),
                 type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Square, { size: 11 })
+                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Square, { size: 11 })
               }
             ) : null,
-            primaryView.status === "stopped" && primary.stopReason !== "superseded" && canResume ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+            primaryView.status === "stopped" && primary.stopReason !== "superseded" && canResume ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
               "button",
               {
                 "aria-label": t("run.resume"),
@@ -55082,10 +55472,10 @@ function WorkflowInputDock(props) {
                 onClick: () => void act(primaryView.runId, "resume"),
                 title: t("run.resume"),
                 type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Play, { size: 12 })
+                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Play, { size: 12 })
               }
             ) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
               "button",
               {
                 "aria-label": t("chat.openRun"),
@@ -55093,10 +55483,10 @@ function WorkflowInputDock(props) {
                 onClick: () => openRunTab(ctx, sessionId, primaryView.runId, primaryView.title),
                 title: t("chat.openRun"),
                 type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Maximize2, { size: 13 })
+                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Maximize2, { size: 13 })
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
               "button",
               {
                 "aria-label": collapsed ? t("common.expand") : t("common.collapse"),
@@ -55104,10 +55494,10 @@ function WorkflowInputDock(props) {
                 onClick: () => setCollapsed((prev) => !prev),
                 title: collapsed ? t("common.expand") : t("common.collapse"),
                 type: "button",
-                children: collapsed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ChevronUp, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ChevronDown, { size: 14 })
+                children: collapsed ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ChevronUp, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ChevronDown, { size: 14 })
               }
             ),
-            !isLive ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+            !isLive ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
               "button",
               {
                 "aria-label": t("common.close"),
@@ -55115,31 +55505,31 @@ function WorkflowInputDock(props) {
                 onClick: () => setDismissedKey(terminalKey),
                 title: t("common.close"),
                 type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(X, { size: 13 })
+                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(X, { size: 13 })
               }
             ) : null
           ] })
         ] }),
-        !collapsed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf-input-dock-list", children: [
-          runs.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-input-dock-tabs", children: runs.map((run) => {
+        !collapsed ? /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-list", children: [
+          runs.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-input-dock-tabs", children: runs.map((run) => {
             const view = buildTurnCardView(run, t);
             const runTone = dockStatusTone(view.status);
             const active = view.runId === primaryView.runId;
-            return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+            return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
               "button",
               {
                 className: `dwf-input-dock-tab ${active ? "is-active" : ""}`.trim(),
                 onClick: () => setSelectedRunId(view.runId),
                 type: "button",
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(WorkflowStatusDot, { size: 12, tone: runTone }),
-                  /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "dwf-input-dock-tab-name", children: view.title })
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WorkflowStatusDot, { size: 12, tone: runTone }),
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-input-dock-tab-name", children: view.title })
                 ]
               },
               view.runId
             );
           }) }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
             DockRunTimeline,
             {
               ctx,
@@ -55157,9 +55547,9 @@ function WorkflowInputDock(props) {
 function WorkflowRunTab(props) {
   const { tab } = props.useTabInfo();
   const params = tab?.navigation?.params ?? {};
-  const [picked, setPicked] = (0, import_react47.useState)("");
+  const [picked, setPicked] = (0, import_react48.useState)("");
   const { sessionId, runId: requestedRunId } = resolveRunTabIdentity(params, props.sessionId, picked);
-  (0, import_react47.useEffect)(() => {
+  (0, import_react48.useEffect)(() => {
     if (params.sessionId && params.runId) rememberRun(params.sessionId, params.runId, params.runName);
   }, [params.sessionId, params.runId, params.runName]);
   const { value: list, error, refresh } = useWorkflowList(props.ctx, sessionId);
@@ -55167,7 +55557,7 @@ function WorkflowRunTab(props) {
   const run = runs.find((item) => item.runId === requestedRunId) ?? runs[0];
   const runId = run?.runId ?? requestedRunId;
   const snapshot2 = useRunSnapshot(props.ctx, sessionId, runId, list?.cursor ?? 0);
-  (0, import_react47.useEffect)(() => {
+  (0, import_react48.useEffect)(() => {
     const label = run?.label ?? snapshot2.value?.label;
     if (sessionId && runId && label) rememberRun(sessionId, runId, label);
   }, [sessionId, runId, run?.label, snapshot2.value?.label]);
@@ -55177,14 +55567,14 @@ function WorkflowRunTab(props) {
   const canAnswer = useAccess(props, sessionId, "answer");
   const canFill = useAccess(props, sessionId, "fill");
   const canConfigure = useAccess(props, sessionId, "configureRun");
-  const [panelError, setPanelError] = (0, import_react47.useState)("");
-  const call = (0, import_react47.useCallback)(
-    (endpoint, payload = {}, signal) => rpc11(props.ctx, sessionId, endpoint, payload, signal),
+  const [panelError, setPanelError] = (0, import_react48.useState)("");
+  const call = (0, import_react48.useCallback)(
+    (endpoint, payload = {}, signal) => rpc12(props.ctx, sessionId, endpoint, payload, signal),
     [props.ctx, sessionId]
   );
   const runOwnerSessionId = run?.ownerSessionId || sessionId;
-  const readCall = (0, import_react47.useCallback)(
-    (endpoint, payload = {}, signal) => rpc11(props.ctx, runOwnerSessionId, endpoint, payload, signal),
+  const readCall = (0, import_react48.useCallback)(
+    (endpoint, payload = {}, signal) => rpc12(props.ctx, runOwnerSessionId, endpoint, payload, signal),
     [props.ctx, runOwnerSessionId]
   );
   const openRun = (id2) => {
@@ -55192,19 +55582,19 @@ function WorkflowRunTab(props) {
     setPicked(id2);
   };
   const canOpenActorTab = hasSidebarChatBridge(props.ctx);
-  const openActorTab = (0, import_react47.useCallback)((childSessionId, label) => {
+  const openActorTab = (0, import_react48.useCallback)((childSessionId, label) => {
     openActorConversationTab(props.ctx, runOwnerSessionId, childSessionId, label);
   }, [props.ctx, runOwnerSessionId]);
   const t = props.t;
-  if (!sessionId) return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf", style: { padding: 14 }, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("strong", { children: t("tab.unavailableTitle") }),
+  if (!sessionId) return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf", style: { padding: 14 }, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("strong", { children: t("tab.unavailableTitle") }),
     t("tab.unavailable")
   ] }) }) });
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "dwf", style: { overflow: "auto", boxSizing: "border-box" }, children: [
-    runs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-tabs", style: { padding: "8px 14px 0", overflowX: "auto" }, role: "tablist", "aria-label": t("run.title"), children: runs.slice(0, 12).map((item) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf", style: { overflow: "auto", boxSizing: "border-box" }, children: [
+    runs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-tabs", style: { padding: "8px 14px 0", overflowX: "auto" }, role: "tablist", "aria-label": t("run.title"), children: runs.slice(0, 12).map((item) => {
       const itemLabel = cleanRunLabel(item?.name ?? item?.label) || String(item?.runId ?? "");
       const selected = item.runId === run?.runId;
-      return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
         "button",
         {
           type: "button",
@@ -55215,20 +55605,20 @@ function WorkflowRunTab(props) {
           onClick: () => openRun(item.runId),
           title: itemLabel,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(WorkflowStatusDot, { size: 8, tone: dockStatusTone(String(item?.status ?? "pending")) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: itemLabel })
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WorkflowStatusDot, { size: 8, tone: dockStatusTone(String(item?.status ?? "pending")) }),
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { children: itemLabel })
           ]
         },
         item.runId
       );
     }) }),
-    panelError && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-message", "data-kind": "error", style: { margin: "10px 14px 0" }, children: panelError }),
-    (list?.approvals ?? []).map((approval) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { style: { padding: "8px 14px 0" }, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ApprovalCard, { approval, ctx: props.ctx, t, rpc: call, onChanged: refresh, onError: setPanelError, disabled: !canApprove, defaultPermission: list?.settings?.defaultSubagentPermission }) }, approval.id)),
-    run ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(RunDetail, { ctx: props.ctx, run, snapshot: snapshot2.value, refreshKey: list?.cursor ?? 0, t, rpc: call, readRpc: readCall, onChanged: refresh, onOpenRun: openRun, onOpenSession: (id2) => props.ctx.uiWorkspace?.openSession?.(id2), ...canOpenActorTab ? { onOpenActorTab: openActorTab } : {}, access: { stop: canStop && run.ownedByThisSession !== false, resume: canResume && run.ownedByThisSession !== false, answer: canAnswer, fill: canFill, configure: canConfigure }, loadError: snapshot2.error, loadErrorCode: snapshot2.code, ownerSessionId: runOwnerSessionId }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("strong", { children: error ? t("errors.title") : t("runs.select") }),
+    panelError && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-message", "data-kind": "error", style: { margin: "10px 14px 0" }, children: panelError }),
+    (list?.approvals ?? []).map((approval) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { style: { padding: "8px 14px 0" }, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ApprovalCard, { approval, ctx: props.ctx, t, rpc: call, onChanged: refresh, onError: setPanelError, disabled: !canApprove, defaultPermission: list?.settings?.defaultSubagentPermission }) }, approval.id)),
+    run ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(RunDetail, { ctx: props.ctx, run, snapshot: snapshot2.value, refreshKey: list?.cursor ?? 0, t, rpc: call, readRpc: readCall, onChanged: refresh, onOpenRun: openRun, onOpenSession: (id2) => props.ctx.uiWorkspace?.openSession?.(id2), ...canOpenActorTab ? { onOpenActorTab: openActorTab } : {}, access: { stop: canStop && run.ownedByThisSession !== false, resume: canResume && run.ownedByThisSession !== false, answer: canAnswer, fill: canFill, configure: canConfigure }, loadError: snapshot2.error, loadErrorCode: snapshot2.code, ownerSessionId: runOwnerSessionId }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("strong", { children: error ? t("errors.title") : t("runs.select") }),
       error || t("tab.pickRun")
     ] }) }),
-    snapshot2.error && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-message", "data-kind": "error", style: { margin: "8px 14px" }, children: snapshot2.error })
+    snapshot2.error && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-message", "data-kind": "error", style: { margin: "8px 14px" }, children: snapshot2.error })
   ] });
 }
 function WorkflowTabTitle(props) {
@@ -55236,8 +55626,8 @@ function WorkflowTabTitle(props) {
   const params = tab?.navigation?.params ?? {};
   const { runId } = resolveRunTabIdentity(params, props.sessionId, "");
   const label = cleanRunLabel(params?.runName) || lastRunNameFor(runId) || props.t("run.title");
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { title: label, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Workflow, { size: 15, style: { verticalAlign: "middle", marginRight: 5 } }),
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { title: label, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Workflow, { size: 15, style: { verticalAlign: "middle", marginRight: 5 } }),
     label
   ] });
 }
@@ -55325,18 +55715,18 @@ var css2 = `
 .dwf-actor-controls .dwf-input{flex:1;min-width:140px}
 .dwf-actor-controls .dwf-select{width:auto;min-width:140px}
 ` + ZCODE_CSS;
-function apply14(ctx) {
-  ctx.effect(() => ctx.locale.register(NS12, {
-    de: flattenDictionary15(de_default15),
-    en: flattenDictionary15(en_default15),
-    es: flattenDictionary15(es_default15),
-    fr: flattenDictionary15(fr_default15),
-    ja: flattenDictionary15(ja_default15),
-    pt: flattenDictionary15(pt_default15),
-    ru: flattenDictionary15(ru_default15),
-    zh: flattenDictionary15(zh_default15)
+function apply15(ctx) {
+  ctx.effect(() => ctx.locale.register(NS13, {
+    de: flattenDictionary16(de_default16),
+    en: flattenDictionary16(en_default16),
+    es: flattenDictionary16(es_default16),
+    fr: flattenDictionary16(fr_default16),
+    ja: flattenDictionary16(ja_default16),
+    pt: flattenDictionary16(pt_default16),
+    ru: flattenDictionary16(ru_default16),
+    zh: flattenDictionary16(zh_default16)
   }));
-  const t = ctx.locale.bind(NS12);
+  const t = ctx.locale.bind(NS13);
   ctx.effect(() => {
     const style = document.createElement("style");
     style.dataset.plugin = PANEL_ID2;
@@ -55348,21 +55738,21 @@ function apply14(ctx) {
     name: "conversation.chat.turnTail",
     id: "dsh-workflow-active-runs",
     order: 30,
-    locale: NS12,
+    locale: NS13,
     inject: (sessionId) => ({ ctx, t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, WorkflowTurnCard)));
   ctx.effect(() => ctx.slots.inject("conversation.input.dock", () => ctx.slots.register({
     name: "conversation.input.dock",
     id: "dsh-workflow-dock",
     order: 5,
-    locale: NS12,
+    locale: NS13,
     inject: (sessionId) => ({ ctx, t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, WorkflowInputDock)));
   ctx.effect(() => ctx.slots.inject("conversation.approval.detail", () => ctx.slots.register({
     name: "conversation.approval.detail",
     id: "dsh-workflow-approval-detail",
     priority: -1,
-    locale: NS12,
+    locale: NS13,
     inject: (sessionId) => ({ ctx, t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, ApprovalDetail)));
   ctx.effect(() => ctx.sidebarRightTabs.register({
@@ -55381,13 +55771,13 @@ function apply14(ctx) {
   ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({
     name: "sidebar.right.pane.tab",
     key: TAB_ID,
-    locale: NS12,
+    locale: NS13,
     inject: (sessionId) => ({ ctx, t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, WorkflowRunTab)));
   ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab.title", () => ctx.slots.register({
     name: "sidebar.right.pane.tab.title",
     key: TAB_ID,
-    locale: NS12,
+    locale: NS13,
     inject: (sessionId) => ({ t, ...typeof sessionId === "string" && sessionId ? { sessionId } : {} })
   }, WorkflowTabTitle)));
   ctx.effect(() => ctx.slots.inject("settings.section", () => ctx.slots.register({
@@ -55395,14 +55785,14 @@ function apply14(ctx) {
     id: "dsh-workflow",
     order: 25,
     label: () => t("settings.nav"),
-    locale: NS12,
+    locale: NS13,
     inject: () => ({ ctx, t })
   }, WorkflowSettingsSection)));
   ctx.effect(() => ctx.slots.inject("settings.section.icon", () => ctx.slots.register({
     name: "settings.section.icon",
     id: "dsh-workflow",
-    locale: NS12
-  }, ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Workflow, { size: size ?? 16 }))));
+    locale: NS13
+  }, ({ size }) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Workflow, { size: size ?? 16 }))));
   registerWorkflowCommandFace(ctx, t);
 }
 
@@ -55410,12 +55800,13 @@ function apply14(ctx) {
 var WIRED_CLIENT_MODULES = [
   { id: "model-hub", plugin: client_exports5 },
   { id: "orchestrator", plugin: client_exports6 },
-  { id: "workflow", plugin: client_exports14 },
-  { id: "toolsearch", plugin: client_exports12 },
+  { id: "workflow", plugin: client_exports15 },
+  { id: "toolsearch", plugin: client_exports13 },
   { id: "side-question", plugin: client_exports10 },
   { id: "turn-rail", plugin: turn_rail_default },
   { id: "followups", plugin: client_exports4 },
   { id: "output-style", plugin: client_exports7 },
+  { id: "style-memory", plugin: client_exports12 },
   { id: "grill-me", plugin: grill_me_default },
   { id: "office-annotate", plugin: office_annotate_default },
   { id: "active-top", plugin: active_top_default },
@@ -55424,14 +55815,14 @@ var WIRED_CLIENT_MODULES = [
   { id: "share", plugin: client_exports9 },
   { id: "skill-manager", plugin: client_exports11 },
   { id: "agent-md", plugin: client_exports },
-  { id: "usage", plugin: client_exports13 },
+  { id: "usage", plugin: client_exports14 },
   { id: "clean", plugin: client_exports3 }
 ];
 
 // packages/bundle/src/client/index.tsx
-var import_jsx_runtime50 = require("react/jsx-runtime");
-var NS13 = "better-deepseek-harness";
-var PLUGIN_ID4 = "better-deepseek-harness";
+var import_jsx_runtime51 = require("react/jsx-runtime");
+var NS14 = "better-deepseek-harness";
+var PLUGIN_ID5 = "better-deepseek-harness";
 function resolveRootContext(ctx) {
   let fiber = ctx?.fiber;
   while (fiber?.parent?.fiber && fiber.parent.fiber !== fiber) {
@@ -55439,7 +55830,7 @@ function resolveRootContext(ctx) {
   }
   return typeof fiber?.ctx?.plugin === "function" ? fiber.ctx : ctx;
 }
-var inject15 = ["connection", "locale", "slots"];
+var inject16 = ["connection", "locale", "slots"];
 var BUNDLE_CSS = `
 .bdsh-error-box { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 8px; border: 1px solid var(--dsw-alias-border-danger, #dc2626); font-size: 13px; }
 .bdsh-official-switcher-host { padding: 0 24px 6px; }
@@ -55466,19 +55857,19 @@ var BUNDLE_CSS = `
 .bdsh-diagnostics-check { font-size: 12px; color: var(--dsw-alias-label-secondary, #888); }
 .bdsh-modal-submit { width: 100%; height: 44px; border-radius: var(--dsw-radius-lg, 10px); font-size: 14px; font-weight: 500; margin-top: 4px; }
 `;
-function apply15(ctx) {
+function apply16(ctx) {
   if (typeof ctx?.locale?.register === "function") {
     const english = flattenDictionary(en_default);
     const dictionaries = Object.fromEntries(
       Object.entries({ de: de_default, en: en_default, es: es_default, fr: fr_default, ja: ja_default, pt: pt_default, ru: ru_default, zh: zh_default }).map(([locale, dictionary]) => [locale, { ...english, ...flattenDictionary(dictionary) }])
     );
-    ctx.effect(() => ctx.locale.register(NS13, dictionaries));
+    ctx.effect(() => ctx.locale.register(NS14, dictionaries));
   }
-  const t = typeof ctx?.locale?.bind === "function" ? ctx.locale.bind(NS13) : (k) => k;
+  const t = typeof ctx?.locale?.bind === "function" ? ctx.locale.bind(NS14) : (k) => k;
   if (typeof document !== "undefined") {
     ctx.effect(() => {
       const style = document.createElement("style");
-      style.dataset.plugin = PLUGIN_ID4;
+      style.dataset.plugin = PLUGIN_ID5;
       style.textContent = BUNDLE_CSS;
       document.head.append(style);
       return () => style.remove();
@@ -55517,15 +55908,15 @@ function apply15(ctx) {
     }
   }, "better-deepseek-harness: client module lifecycle");
   if (typeof ctx?.slots?.inject === "function") {
-    const WrappedFeedbackBridge = (props) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ModuleErrorBoundary, { label: "Better DeepSeek Harness Feedback", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(OfficialFeedbackBridge, { ctx: props.ctx, t: props.t }) });
+    const WrappedFeedbackBridge = (props) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(ModuleErrorBoundary, { label: "Better DeepSeek Harness Feedback", children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(OfficialFeedbackBridge, { ctx: props.ctx, t: props.t }) });
     ctx.effect(
       () => ctx.slots.inject(
         "shell.overlay",
         () => ctx.slots.register(
           {
             name: "shell.overlay",
-            id: `${PLUGIN_ID4}-feedback`,
-            locale: NS13,
+            id: `${PLUGIN_ID5}-feedback`,
+            locale: NS14,
             inject: () => ({ ctx, t })
           },
           WrappedFeedbackBridge

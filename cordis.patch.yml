@@ -20,6 +20,8 @@
       name: better-deepseek-harness/followups
     - id: bdsh-output-style
       name: better-deepseek-harness/output-style
+    - id: bdsh-style-memory
+      name: better-deepseek-harness/style-memory
     - id: bdsh-grill-me
       name: better-deepseek-harness/grill-me
     - id: bdsh-office-annotate

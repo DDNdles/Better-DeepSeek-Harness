@@ -1,10 +1,10 @@
 {
   "name": "better-deepseek-harness",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "publishConfig": {
     "access": "public"
   },
-  "description": "All-in-one DeepSeek Harness plugin suite combining 20 dsh-* plugins with per-module toggles, fault isolation, and native UI",
+  "description": "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
@@ -53,6 +53,9 @@
     "./output-style": "./dist/host/modules/output-style.js",
     "./output-style/icon": "./dist/meta/output-style/icon.svg",
     "./output-style/locale/*.json": "./dist/meta/output-style/locale/*.json",
+    "./style-memory": "./dist/host/modules/style-memory.js",
+    "./style-memory/icon": "./dist/meta/style-memory/icon.svg",
+    "./style-memory/locale/*.json": "./dist/meta/style-memory/locale/*.json",
     "./grill-me": "./dist/host/modules/grill-me.js",
     "./grill-me/icon": "./dist/meta/grill-me/icon.svg",
     "./grill-me/locale/*.json": "./dist/meta/grill-me/locale/*.json",

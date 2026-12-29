@@ -67,6 +67,10 @@
         "name": "出力スタイル",
         "desc": "Claude Code 風の 6 種類の出力スタイルとカード"
       },
+      "style-memory": {
+        "name": "スタイル記憶",
+        "desc": "話し方・口癖トリガーをローカルで2段階自動学習（一般設定の単一スイッチ）"
+      },
       "grill-me": {
         "name": "Grill Me",
         "desc": "/grill-me の対話形式のヒアリングで要件を明確化"

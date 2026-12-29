@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dsm-front" x1="7" y1="8" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#69B9FF" />
+      <stop offset="100%" stop-color="#324DE2" />
+    </linearGradient>
+    <linearGradient id="dsm-spark" x1="21" y1="7" x2="29" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#45D9E7" />
+      <stop offset="100%" stop-color="#209AA6" />
+    </linearGradient>
+  </defs>
+  <!-- Translucent depth memory card behind main speech bubble -->
+  <rect x="11.5" y="7.5" width="16.5" height="13.5" rx="4" fill="#7FB7FC" fill-opacity="0.52" />
+  <!-- Main speech bubble -->
+  <path
+    d="M11 10.5H23.5C25.433 10.5 27 12.067 27 14V21.5C27 23.433 25.433 25 23.5 25H16.2L11.7 28.4C11.15 28.82 10.35 28.42 10.35 27.73V25H11C9.067 25 7.5 23.433 7.5 21.5V14C7.5 12.067 9.067 10.5 11 10.5Z"
+    fill="url(#dsm-front)"
+  />
+  <!-- Voice cadence wave inside bubble -->
+  <path
+    d="M11.6 17.8H13.3L14.8 14.8L17.1 20.6L19.4 15.8L21 17.8H23"
+    stroke="#FFFFFF"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Subtle teal spark accent (memory distillation) -->
+  <path
+    d="M25.6 7.5L26.35 9.65L28.5 10.4L26.35 11.15L25.6 13.3L24.85 11.15L22.7 10.4L24.85 9.65L25.6 7.5Z"
+    fill="url(#dsm-spark)"
+  />
+</svg>

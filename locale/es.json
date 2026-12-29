@@ -67,6 +67,10 @@
         "name": "Estilo de respuesta",
         "desc": "Seis estilos de salida y tarjetas inspirados en Claude Code"
       },
+      "style-memory": {
+        "name": "Memoria de estilo",
+        "desc": "Memoria local en dos fases de expresiones y tono integrada en Configuración general"
+      },
       "grill-me": {
         "name": "Grill Me",
         "desc": "Aclara los requisitos mediante una entrevista con /grill-me"

@@ -67,6 +67,10 @@
         "name": "Style de réponse",
         "desc": "Six styles et fiches de réponse inspirés de Claude Code"
       },
+      "style-memory": {
+        "name": "Mémoire de style",
+        "desc": "Mémoire locale en deux phases des formulations intégrée dans Paramètres généraux"
+      },
       "grill-me": {
         "name": "Grill Me",
         "desc": "Précisez vos besoins lors d’un entretien interactif avec /grill-me"

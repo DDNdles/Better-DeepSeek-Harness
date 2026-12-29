@@ -67,6 +67,10 @@
         "name": "Ausgabestil",
         "desc": "Sechs Ausgabestile und Karten nach dem Vorbild von Claude Code"
       },
+      "style-memory": {
+        "name": "Stil-Gedächtnis",
+        "desc": "Zweistufiges lokales Sprachstil- und Formulierungs-Gedächtnis in den allgemeinen Einstellungen"
+      },
       "grill-me": {
         "name": "Grill Me",
         "desc": "Anforderungen im interaktiven Interview mit /grill-me klären"
