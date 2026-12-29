@@ -1,10 +1,10 @@
 {
   "name": "better-deepseek-harness",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "publishConfig": {
     "access": "public"
   },
-  "description": "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
+  "description": "All-in-one DeepSeek Harness plugin suite combining 20 dsh-* plugins with per-module toggles, fault isolation, and native UI",
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
@@ -41,9 +41,6 @@
     "./toolsearch": "./dist/host/modules/toolsearch.js",
     "./toolsearch/icon": "./dist/meta/toolsearch/icon.svg",
     "./toolsearch/locale/*.json": "./dist/meta/toolsearch/locale/*.json",
-    "./sidebar-chat": "./dist/host/modules/sidebar-chat.js",
-    "./sidebar-chat/icon": "./dist/meta/sidebar-chat/icon.svg",
-    "./sidebar-chat/locale/*.json": "./dist/meta/sidebar-chat/locale/*.json",
     "./side-question": "./dist/host/modules/side-question.js",
     "./side-question/icon": "./dist/meta/side-question/icon.svg",
     "./side-question/locale/*.json": "./dist/meta/side-question/locale/*.json",

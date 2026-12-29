@@ -108,16 +108,6 @@ var MODULE_CATALOG = [
   },
   // Chat & Sidebar
   {
-    id: "sidebar-chat",
-    legacyPackageName: "dsh-sidebar-chat",
-    category: "chat-sidebar",
-    stage: "active",
-    kind: "legacy-js",
-    hasHost: true,
-    hasClient: true,
-    defaultEnabled: true
-  },
-  {
     id: "side-question",
     legacyPackageName: "dsh-side-question",
     category: "chat-sidebar",
@@ -415,10 +405,6 @@ var de_default = {
         name: "Werkzeugsuche",
         desc: "Werkzeuge bei Bedarf suchen und ihre Schemas nachladen"
       },
-      "sidebar-chat": {
-        name: "Seitenleistenchat",
-        desc: "Chats und Unteragenten in der rechten Seitenleiste anzeigen"
-      },
       "side-question": {
         name: "Nebenfrage",
         desc: "Fragen zu markiertem Text mit Zitat in der Seitenleiste stellen"
@@ -579,10 +565,6 @@ var en_default = {
       toolsearch: {
         name: "Tool Search",
         desc: "Deferred tool search and lazy schema loading"
-      },
-      "sidebar-chat": {
-        name: "Sidebar Chat",
-        desc: "Native right-sidebar chat viewer & subagent redirect"
       },
       "side-question": {
         name: "Side Question",
@@ -748,10 +730,6 @@ var es_default = {
         name: "Buscador de herramientas",
         desc: "Busca herramientas y carga sus esquemas bajo demanda"
       },
-      "sidebar-chat": {
-        name: "Chat lateral",
-        desc: "Muestra chats y redirige subagentes a la barra derecha"
-      },
       "side-question": {
         name: "Pregunta lateral",
         desc: "Pregunta sobre el texto seleccionado con citas en la barra lateral"
@@ -912,10 +890,6 @@ var fr_default = {
       toolsearch: {
         name: "Recherche d\u2019outils",
         desc: "Recherchez des outils et chargez leurs sch\xE9mas \xE0 la demande"
-      },
-      "sidebar-chat": {
-        name: "Discussion lat\xE9rale",
-        desc: "Affichez les discussions et les sous-agents dans la barre de droite"
       },
       "side-question": {
         name: "Question en marge",
@@ -1078,10 +1052,6 @@ var ja_default = {
         name: "\u30C4\u30FC\u30EB\u691C\u7D22",
         desc: "\u5FC5\u8981\u306A\u3068\u304D\u306B\u30C4\u30FC\u30EB\u3092\u691C\u7D22\u3057\u3066\u30B9\u30AD\u30FC\u30DE\u3092\u8AAD\u307F\u8FBC\u3080"
       },
-      "sidebar-chat": {
-        name: "\u30B5\u30A4\u30C9\u30D0\u30FC\u30C1\u30E3\u30C3\u30C8",
-        desc: "\u53F3\u30B5\u30A4\u30C9\u30D0\u30FC\u306B\u4F1A\u8A71\u3084\u30B5\u30D6\u30A8\u30FC\u30B8\u30A7\u30F3\u30C8\u3092\u8868\u793A"
-      },
       "side-question": {
         name: "\u30B5\u30A4\u30C9\u8CEA\u554F",
         desc: "\u9078\u629E\u3057\u305F\u6587\u7AE0\u3092\u5F15\u7528\u3057\u3066\u53F3\u30B5\u30A4\u30C9\u30D0\u30FC\u3067\u8CEA\u554F"
@@ -1242,10 +1212,6 @@ var pt_default = {
       toolsearch: {
         name: "Busca de ferramentas",
         desc: "Busque ferramentas e carregue esquemas sob demanda"
-      },
-      "sidebar-chat": {
-        name: "Chat lateral",
-        desc: "Veja conversas e redirecione subagentes para a barra direita"
       },
       "side-question": {
         name: "Pergunta lateral",
@@ -1408,10 +1374,6 @@ var ru_default = {
         name: "\u041F\u043E\u0438\u0441\u043A \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u0432",
         desc: "\u041F\u043E\u0438\u0441\u043A \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0438\u0445 \u0441\u0445\u0435\u043C \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443"
       },
-      "sidebar-chat": {
-        name: "\u0411\u043E\u043A\u043E\u0432\u043E\u0439 \u0447\u0430\u0442",
-        desc: "\u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0447\u0430\u0442\u043E\u0432 \u0438 \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u0441\u0443\u0431\u0430\u0433\u0435\u043D\u0442\u043E\u0432 \u043D\u0430 \u043F\u0440\u0430\u0432\u0443\u044E \u043F\u0430\u043D\u0435\u043B\u044C"
-      },
       "side-question": {
         name: "\u041E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0432\u043E\u043F\u0440\u043E\u0441",
         desc: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B \u043D\u0430 \u0431\u043E\u043A\u043E\u0432\u043E\u0439 \u043F\u0430\u043D\u0435\u043B\u0438 \u0441 \u0446\u0438\u0442\u0430\u0442\u043E\u0439 \u0432\u044B\u0434\u0435\u043B\u0435\u043D\u043D\u043E\u0433\u043E \u0442\u0435\u043A\u0441\u0442\u0430"
@@ -1573,10 +1535,6 @@ var zh_default = {
         name: "\u5DE5\u5177\u6309\u9700\u68C0\u7D22",
         desc: "\u5EF6\u8FDF\u5DE5\u5177\u68C0\u7D22\u4E0E\u6309\u9700\u52A0\u8F7D schema"
       },
-      "sidebar-chat": {
-        name: "\u53F3\u4FA7\u680F\u5BF9\u8BDD",
-        desc: "\u539F\u751F\u53F3\u4FA7\u8FB9\u680F\u4F1A\u8BDD\u67E5\u770B\u5668\u4E0E\u5B50 Agent \u8DF3\u8F6C"
-      },
       "side-question": {
         name: "\u5212\u8BCD\u4FA7\u95EE",
         desc: "\u9009\u4E2D\u6587\u672C\u5728\u53F3\u4FA7\u680F\u53D1\u8D77\u5E26\u5F15\u7528\u4E0A\u4E0B\u6587\u7684\u4FA7\u95EE"
@@ -1717,11 +1675,11 @@ var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primit
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.6.0",
+  version: "0.6.1",
   publishConfig: {
     access: "public"
   },
-  description: "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
+  description: "All-in-one DeepSeek Harness plugin suite combining 20 dsh-* plugins with per-module toggles, fault isolation, and native UI",
   keywords: [
     "deepseek-harness",
     "dsh-plugin",
@@ -1758,9 +1716,6 @@ var package_default = {
     "./toolsearch": "./dist/host/modules/toolsearch.js",
     "./toolsearch/icon": "./dist/meta/toolsearch/icon.svg",
     "./toolsearch/locale/*.json": "./dist/meta/toolsearch/locale/*.json",
-    "./sidebar-chat": "./dist/host/modules/sidebar-chat.js",
-    "./sidebar-chat/icon": "./dist/meta/sidebar-chat/icon.svg",
-    "./sidebar-chat/locale/*.json": "./dist/meta/sidebar-chat/locale/*.json",
     "./side-question": "./dist/host/modules/side-question.js",
     "./side-question/icon": "./dist/meta/side-question/icon.svg",
     "./side-question/locale/*.json": "./dist/meta/side-question/locale/*.json",
@@ -3309,8 +3264,8 @@ var __shimRequire2 = (id2) => {
 var __registered2 = {
   id: "@ddnoodles/dsh-grill-me",
   factory(require2) {
-    const React40 = require2("react");
-    const h = React40.createElement;
+    const React39 = require2("react");
+    const h = React39.createElement;
     const NS14 = "dsh-grill-me";
     const COMMAND_NAME3 = "grill-me";
     const CORDIS_ORIGINAL = Symbol.for("cordis.original");
@@ -3602,9 +3557,9 @@ var __shimRequire3 = (id2) => {
 var __registered3 = {
   id: "@ddnoodles/dsh-office-annotate",
   factory(require2) {
-    const React40 = require2("react");
-    const ReactDOM6 = require2("react-dom");
-    const h = React40.createElement;
+    const React39 = require2("react");
+    const ReactDOM5 = require2("react-dom");
+    const h = React39.createElement;
     const {
       useState: useState32,
       useEffect: useEffect27,
@@ -3612,7 +3567,7 @@ var __registered3 = {
       useCallback: useCallback14,
       useMemo: useMemo29,
       Fragment: Fragment27
-    } = React40;
+    } = React39;
     const PLUGIN_ID5 = "dsh-office-annotate";
     const NS14 = "dsh-office-annotate";
     const STYLE_ID = "dsh-office-annotate/styles";
@@ -6281,7 +6236,7 @@ ${composePrompt}` : composePrompt;
             h(MarqueeCursorIcon, { size: 15 }),
             savedCount > 0 && h("span", { className: "dsh-oa-header-badge" }, String(savedCount))
           ),
-          canPortalControls && ReactDOM6.createPortal(
+          canPortalControls && ReactDOM5.createPortal(
             h(FloatingControls, {
               contentEl: domState.contentEl,
               selecting,
@@ -6306,7 +6261,7 @@ ${composePrompt}` : composePrompt;
           annotatable && domState.surfaces.map((surface) => {
             const surfaceAnnotations = annotations.filter((a) => a.surfaceId === surface.id);
             if (!selecting && surfaceAnnotations.length === 0) return null;
-            return ReactDOM6.createPortal(
+            return ReactDOM5.createPortal(
               h(SurfaceOverlay, {
                 key: surface.id,
                 surface,
@@ -6443,7 +6398,7 @@ ${composePrompt}` : composePrompt;
             h(AnnotationBubbleIcon, { size: 15 }),
             h("span", null, label)
           ),
-          isOpen && cardPos && typeof document !== "undefined" && ReactDOM6.createPortal(
+          isOpen && cardPos && typeof document !== "undefined" && ReactDOM5.createPortal(
             h(
               "div",
               {
@@ -6696,487 +6651,15 @@ if (!__registered3 || typeof __registered3.factory !== "function") {
 var __exports3 = __registered3.factory(__shimRequire3);
 var office_annotate_default = __exports3;
 
-// bdsh-legacy-client:sidebar-chat
+// bdsh-legacy-client:turn-rail
 var import_react6 = __toESM(require("react"));
 var import_react_dom5 = __toESM(require("react-dom"));
 var __shimRequire4 = (id2) => {
   if (id2 === "react") return import_react6.default;
   if (id2 === "react-dom") return import_react_dom5.default;
-  throw new Error('[bdsh] legacy client "sidebar-chat" requested unsupported external: ' + id2);
-};
-var __registered4 = {
-  id: "@ddnoodles/dsh-sidebar-chat",
-  factory(require2) {
-    const React40 = require2("react");
-    const h = React40.createElement;
-    const Fragment27 = React40.Fragment;
-    const PLUGIN_ID5 = "dsh-sidebar-chat";
-    const TAB_KIND3 = "dshSidebarChat";
-    const RESOURCE_PROTOCOL = "sidebarchat";
-    const ADDRESS_PREFIX2 = "dsh-resource://sidebarchat/session/";
-    const CONVERSATION_SLOT2 = "dsh-sidebar-chat.conversation";
-    const NS14 = "dsh-sidebar-chat";
-    const STYLE_TAG_ID2 = "dsh-sidebar-chat/styles";
-    const CSS = [
-      ".dsc-root{width:100%;min-width:0;height:100%;min-height:0;display:flex;position:relative;}",
-      ".dsc-root.dsc-readonly [data-composer-seat]{display:none !important;}",
-      '.dsc-root.dsc-readonly [data-conversation-region="composer"]{display:none !important;}',
-      ".dsc-root.dsc-readonly [data-conversation-scroll]{padding-bottom:16px;}",
-      ".dsc-root.dsc-interactive [data-conversation-content]{width:100%;height:100%;min-height:0;}",
-      ".dsc-empty{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:24px;color:var(--dsw-alias-label-secondary,#888);font-size:13px;text-align:center;}"
-    ].join("\n");
-    const LOCALES = {
-      zh: {
-        "tab.fallback": "\u4FA7\u8FB9\u680F\u5BF9\u8BDD",
-        "state.loading": "\u6B63\u5728\u52A0\u8F7D\u5BF9\u8BDD\u2026",
-        "state.error": "\u65E0\u6CD5\u52A0\u8F7D\u8BE5\u4F1A\u8BDD"
-      },
-      en: {
-        "tab.fallback": "Sidebar Chat",
-        "state.loading": "Loading conversation\u2026",
-        "state.error": "Unable to load this session"
-      },
-      ja: {
-        "tab.fallback": "\u30B5\u30A4\u30C9\u30D0\u30FC\u30C1\u30E3\u30C3\u30C8",
-        "state.loading": "\u4F1A\u8A71\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026",
-        "state.error": "\u3053\u306E\u30BB\u30C3\u30B7\u30E7\u30F3\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F"
-      },
-      de: {
-        "tab.fallback": "Seitenleisten-Chat",
-        "state.loading": "Unterhaltung wird geladen\u2026",
-        "state.error": "Diese Sitzung konnte nicht geladen werden"
-      },
-      es: {
-        "tab.fallback": "Chat lateral",
-        "state.loading": "Cargando conversaci\xF3n\u2026",
-        "state.error": "No se pudo cargar esta sesi\xF3n"
-      },
-      fr: {
-        "tab.fallback": "Chat lat\xE9ral",
-        "state.loading": "Chargement de la conversation\u2026",
-        "state.error": "Impossible de charger cette session"
-      },
-      pt: {
-        "tab.fallback": "Chat lateral",
-        "state.loading": "Carregando conversa\u2026",
-        "state.error": "N\xE3o foi poss\xEDvel carregar esta sess\xE3o"
-      },
-      ru: {
-        "tab.fallback": "\u0411\u043E\u043A\u043E\u0432\u043E\u0439 \u0447\u0430\u0442",
-        "state.loading": "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0430\u2026",
-        "state.error": "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u044D\u0442\u0443 \u0441\u0435\u0441\u0441\u0438\u044E"
-      }
-    };
-    const VALID_MODES = /* @__PURE__ */ new Set(["one-shot", "continuable", "unknown"]);
-    const CORDIS_ORIGINAL = Symbol.for("cordis.original");
-    function unwrapCordisService(service) {
-      if (!service || typeof service !== "object" && typeof service !== "function") {
-        return service;
-      }
-      try {
-        return service[CORDIS_ORIGINAL] ?? service;
-      } catch {
-        return service;
-      }
-    }
-    function resolveSubagentTarget(target, sessions) {
-      if (target && typeof target === "object") {
-        const childSessionId = typeof target.childSessionId === "string" ? target.childSessionId.trim() : "";
-        const parentSessionId = typeof target.parentSessionId === "string" ? target.parentSessionId.trim() : "";
-        if (childSessionId && parentSessionId) {
-          return {
-            sessionId: childSessionId,
-            parentSessionId,
-            mode: VALID_MODES.has(target.mode) ? target.mode : "unknown"
-          };
-        }
-        return void 0;
-      }
-      if (typeof target !== "string") return void 0;
-      const sessionId = target.trim();
-      if (!sessionId) return void 0;
-      if (typeof sessions?.subagentAddress === "function") {
-        const resolved = sessions.subagentAddress(sessionId);
-        const childSessionId = typeof resolved?.childSessionId === "string" ? resolved.childSessionId.trim() : "";
-        const parentSessionId = typeof resolved?.parentSessionId === "string" ? resolved.parentSessionId.trim() : "";
-        if (childSessionId && parentSessionId) {
-          return {
-            sessionId: childSessionId,
-            parentSessionId,
-            mode: VALID_MODES.has(resolved.mode) ? resolved.mode : "unknown"
-          };
-        }
-      }
-      const snapshot2 = sessions?.list?.getSnapshot?.();
-      if (!snapshot2) return void 0;
-      const summary = snapshot2.byId?.[sessionId];
-      if (summary?.origin === "subagent" && typeof summary.parentId === "string" && summary.parentId.trim()) {
-        const parentSessionId = summary.parentId.trim();
-        const catalogEntry = snapshot2.projectionsBySession?.[parentSessionId]?.values?.subagentCatalog?.find(
-          (entry) => entry?.id === sessionId
-        );
-        const mode = catalogEntry?.mode && VALID_MODES.has(catalogEntry.mode) ? catalogEntry.mode : "unknown";
-        return {
-          sessionId,
-          parentSessionId,
-          mode
-        };
-      }
-      const projections = snapshot2.projectionsBySession;
-      if (projections && typeof projections === "object") {
-        for (const [parentId, proj] of Object.entries(projections)) {
-          const entry = proj?.values?.subagentCatalog?.find((item) => item?.id === sessionId);
-          if (entry && entry.mode !== "external") {
-            return {
-              sessionId,
-              parentSessionId: parentId,
-              mode: VALID_MODES.has(entry.mode) ? entry.mode : "unknown"
-            };
-          }
-        }
-      }
-      return void 0;
-    }
-    function resolveSessionTitle(sessions, sessionId, parentSessionId) {
-      const snapshot2 = sessions?.list?.getSnapshot?.();
-      if (!snapshot2) return void 0;
-      if (parentSessionId) {
-        const entry = snapshot2.projectionsBySession?.[parentSessionId]?.values?.subagentCatalog?.find(
-          (item) => item?.id === sessionId
-        );
-        if (typeof entry?.label === "string" && entry.label.trim()) {
-          return entry.label.trim();
-        }
-      }
-      const summary = snapshot2.byId?.[sessionId];
-      if (typeof summary?.projectionValues?.subagent?.label === "string" && summary.projectionValues.subagent.label.trim()) {
-        return summary.projectionValues.subagent.label.trim();
-      }
-      if (typeof summary?.title === "string" && summary.title.trim()) {
-        return summary.title.trim();
-      }
-      return void 0;
-    }
-    function patchOpenSession(uiWorkspace, sessions, openInSidebar) {
-      const targetService = unwrapCordisService(uiWorkspace);
-      if (!targetService || typeof targetService.openSession !== "function") {
-        return void 0;
-      }
-      const hadOwn = Object.prototype.hasOwnProperty.call(targetService, "openSession");
-      const ownDescriptor = hadOwn ? Object.getOwnPropertyDescriptor(targetService, "openSession") : void 0;
-      const originalOpenSession = targetService.openSession;
-      function interceptedOpenSession(target) {
-        const subagent = resolveSubagentTarget(target, sessions);
-        if (subagent) {
-          try {
-            const title = resolveSessionTitle(
-              sessions,
-              subagent.sessionId,
-              subagent.parentSessionId
-            );
-            openInSidebar({
-              sessionId: subagent.sessionId,
-              parentSessionId: subagent.parentSessionId,
-              mode: subagent.mode,
-              ...title ? { title } : {},
-              preferNewPane: false
-            });
-            return;
-          } catch {
-          }
-        }
-        return originalOpenSession.call(this, target);
-      }
-      targetService.openSession = interceptedOpenSession;
-      return () => {
-        if (targetService.openSession !== interceptedOpenSession) return;
-        if (hadOwn && ownDescriptor) {
-          Object.defineProperty(targetService, "openSession", ownDescriptor);
-        } else {
-          delete targetService.openSession;
-        }
-      };
-    }
-    function buildSidebarChatAddress(options2) {
-      const sessionId = typeof options2?.sessionId === "string" ? options2.sessionId.trim() : "";
-      if (!sessionId) throw new Error("dsh-sidebar-chat: sessionId is required");
-      const query = new URLSearchParams();
-      if (typeof options2.parentSessionId === "string" && options2.parentSessionId.trim()) {
-        query.set("parent", options2.parentSessionId.trim());
-        const mode = VALID_MODES.has(options2.mode) ? options2.mode : "unknown";
-        query.set("mode", mode);
-      }
-      if (typeof options2.title === "string" && options2.title.trim()) {
-        query.set("title", options2.title.trim());
-      }
-      if (options2.interactive === true) {
-        query.set("interactive", "1");
-      }
-      const qs = query.toString();
-      return `${ADDRESS_PREFIX2}${encodeURIComponent(sessionId)}${qs ? `?${qs}` : ""}`;
-    }
-    function parseSidebarChatAddress(value) {
-      if (typeof value !== "string" || !value) return void 0;
-      let url;
-      try {
-        url = new URL(value);
-      } catch {
-        return void 0;
-      }
-      if (url.protocol !== "dsh-resource:" || url.hostname.toLowerCase() !== RESOURCE_PROTOCOL) {
-        return void 0;
-      }
-      const parts = url.pathname.split("/").filter(Boolean);
-      if (parts.length !== 2 || parts[0] !== "session") return void 0;
-      let sessionId;
-      try {
-        sessionId = decodeURIComponent(parts[1]);
-      } catch {
-        return void 0;
-      }
-      if (!sessionId) return void 0;
-      const parentSessionId = url.searchParams.get("parent") || void 0;
-      const rawMode = url.searchParams.get("mode") || "unknown";
-      const mode = VALID_MODES.has(rawMode) ? rawMode : "unknown";
-      const title = url.searchParams.get("title") || void 0;
-      const rawInteractive = url.searchParams.get("interactive");
-      const interactive = rawInteractive === "1" || rawInteractive === "true";
-      return {
-        sessionId,
-        ...parentSessionId ? { parentSessionId, mode } : {},
-        ...title ? { title } : {},
-        ...interactive ? { interactive: true } : {}
-      };
-    }
-    function waitForAbort(signal) {
-      if (!signal || signal.aborted) return Promise.resolve();
-      return new Promise((resolve) => {
-        signal.addEventListener("abort", () => resolve(), { once: true });
-      });
-    }
-    function createResourceProvider(sessions) {
-      return {
-        protocol: RESOURCE_PROTOCOL,
-        async *open(resourceAddress, { signal }) {
-          const parsed = parseSidebarChatAddress(resourceAddress);
-          if (!parsed) {
-            throw new Error(`dsh-sidebar-chat: invalid resource address "${resourceAddress}"`);
-          }
-          if (signal?.aborted) return;
-          const target = parsed.parentSessionId ? {
-            parentSessionId: parsed.parentSessionId,
-            childSessionId: parsed.sessionId,
-            mode: parsed.mode || "unknown"
-          } : parsed.sessionId;
-          const reference = sessions.retain(target, {
-            source: "sidebarChat",
-            facets: { conversation: true },
-            signal
-          });
-          try {
-            yield {
-              ok: true,
-              value: {
-                parsed,
-                reference
-              }
-            };
-            await waitForAbort(signal);
-          } finally {
-            reference.release();
-          }
-        }
-      };
-    }
-    function FixedChatConversationView(props) {
-      return h(Fragment27, null, props.renderSlot("conversation.session", { view: "chat" }));
-    }
-    function SidebarConversationPanel(props) {
-      const { sessionId, interactive, useSession, useConversation, useSessions, renderFactorySlot } = props;
-      const session = useSession((value) => value);
-      const conversation = useConversation((value) => value);
-      const summaryBlank = useSessions((state) => state.byId[sessionId]?.blank);
-      const activeCount = conversation?.activeTargets?.size ?? 0;
-      const shellPhase = activeCount > 0 || !session?.blank && !session?.awaitingFirstTurn || session?.running ? "active" : session?.promptAttempted ? "engaging" : "blank";
-      const settling = shellPhase === "blank" && session?.openState === "loading" && summaryBlank !== true;
-      const hero = interactive !== true && shellPhase === "blank" && (session?.openState === "open" || summaryBlank === true);
-      return renderFactorySlot(
-        "conversation.content",
-        {
-          variant: "embedded",
-          phase: settling ? "settling" : hero ? "hero" : "active",
-          hero
-        },
-        {
-          slots: { views: FixedChatConversationView }
-        }
-      );
-    }
-    function SidebarChatTab(props) {
-      const { useResource, useTabInfo, SessionProvider, renderSlot, t } = props;
-      const { tab } = useTabInfo();
-      const resource = useResource(tab.contentId);
-      const value = resource?.value;
-      const interactive = value?.parsed?.interactive === true || parseSidebarChatAddress(tab.contentId)?.interactive === true;
-      const rootClass = interactive ? "dsc-root dsc-interactive" : "dsc-root dsc-readonly";
-      const modeAttr = interactive ? "interactive" : "readonly";
-      if (resource?.error) {
-        const message = typeof resource.error === "string" ? resource.error : resource.error?.message || t("state.error");
-        return h(
-          "div",
-          { className: rootClass, "data-sidebar-chat": modeAttr },
-          h("div", { className: "dsc-empty" }, message)
-        );
-      }
-      return h(
-        "div",
-        { className: rootClass, "data-sidebar-chat": modeAttr },
-        value === void 0 ? h("div", { className: "dsc-empty" }, t("state.loading")) : h(
-          SessionProvider,
-          { session: value.reference },
-          renderSlot(CONVERSATION_SLOT2, { interactive })
-        )
-      );
-    }
-    const inject16 = ["sessions", "slots", "locale", "sidebarRight", "resources", "sidebarRightTabs"];
-    function apply16(ctx) {
-      ctx.effect(() => {
-        if (typeof document === "undefined") return void 0;
-        let tag = document.querySelector(`style[data-plugin-css=${JSON.stringify(STYLE_TAG_ID2)}]`);
-        if (tag) return void 0;
-        tag = document.createElement("style");
-        tag.dataset.plugin = PLUGIN_ID5;
-        tag.dataset.pluginCss = STYLE_TAG_ID2;
-        tag.textContent = CSS;
-        document.head.appendChild(tag);
-        return () => tag.remove();
-      }, "dsh-sidebar-chat: styles");
-      ctx.effect(() => ctx.locale.register(NS14, LOCALES), "dsh-sidebar-chat: locale");
-      const t = ctx.locale.bind(NS14);
-      ctx.effect(
-        () => ctx.resources.register(createResourceProvider(ctx.sessions)),
-        "dsh-sidebar-chat: resource provider"
-      );
-      ctx.effect(
-        () => ctx.sidebarRightTabs.register({
-          id: PLUGIN_ID5,
-          kind: TAB_KIND3,
-          patterns: [`${ADDRESS_PREFIX2}**`],
-          priority: "extension",
-          canOpen: (address) => parseSidebarChatAddress(address) !== void 0,
-          title: (address) => {
-            const parsed = parseSidebarChatAddress(address);
-            if (!parsed) return t("tab.fallback");
-            if (parsed.title) return parsed.title;
-            return resolveSessionTitle(ctx.sessions, parsed.sessionId, parsed.parentSessionId) || parsed.sessionId;
-          }
-        }),
-        "dsh-sidebar-chat: sidebar tab type"
-      );
-      ctx.effect(
-        () => ctx.slots.inject(
-          "sidebar.right.pane.tab",
-          () => ctx.slots.register(
-            {
-              name: "sidebar.right.pane.tab",
-              key: PLUGIN_ID5,
-              locale: NS14,
-              inject: () => ({ t }),
-              children: {
-                [CONVERSATION_SLOT2]: {
-                  kind: "single",
-                  scope: "session"
-                }
-              }
-            },
-            SidebarChatTab
-          )
-        ),
-        "dsh-sidebar-chat: sidebar tab body"
-      );
-      ctx.effect(
-        () => ctx.slots.inject(
-          CONVERSATION_SLOT2,
-          () => ctx.slots.register({ name: CONVERSATION_SLOT2 }, SidebarConversationPanel)
-        ),
-        "dsh-sidebar-chat: embedded conversation panel"
-      );
-      const api = {
-        version: "0.1.3",
-        kind: TAB_KIND3,
-        protocol: RESOURCE_PROTOCOL,
-        buildAddress: buildSidebarChatAddress,
-        parseAddress: parseSidebarChatAddress,
-        openSession(options2) {
-          const address = buildSidebarChatAddress(options2);
-          ctx.sidebarRight.openResource(address, {
-            kind: TAB_KIND3,
-            preferNewPane: options2?.preferNewPane === true
-          });
-          return address;
-        }
-      };
-      if (typeof ctx.reflect?.provide === "function") {
-        const disposeService = ctx.reflect.provide("dshSidebarChat", api);
-        ctx.effect(() => () => {
-          void disposeService();
-        }, "dsh-sidebar-chat: service");
-      }
-      ctx.effect(() => {
-        if (typeof globalThis !== "undefined") {
-          globalThis.__DSH_SIDEBAR_CHAT__ = api;
-          globalThis.__DSH_READONLY_CHAT__ = api;
-        }
-        return () => {
-          if (typeof globalThis !== "undefined") {
-            if (globalThis.__DSH_SIDEBAR_CHAT__ === api) delete globalThis.__DSH_SIDEBAR_CHAT__;
-            if (globalThis.__DSH_READONLY_CHAT__ === api) delete globalThis.__DSH_READONLY_CHAT__;
-          }
-        };
-      }, "dsh-sidebar-chat: bridge");
-      const installSubagentRedirect = (scope) => {
-        scope.effect(
-          () => patchOpenSession(scope.uiWorkspace, ctx.sessions, api.openSession),
-          "dsh-sidebar-chat: redirect subagent clicks"
-        );
-      };
-      if (typeof ctx.inject === "function") {
-        ctx.inject(["uiWorkspace"], installSubagentRedirect);
-      } else if (ctx.uiWorkspace) {
-        installSubagentRedirect(ctx);
-      }
-    }
-    return {
-      inject: inject16,
-      apply: apply16,
-      TAB_KIND: TAB_KIND3,
-      RESOURCE_PROTOCOL,
-      ADDRESS_PREFIX: ADDRESS_PREFIX2,
-      buildSidebarChatAddress,
-      parseSidebarChatAddress,
-      resolveSubagentTarget,
-      resolveSessionTitle,
-      patchOpenSession,
-      buildReadonlyChatAddress: buildSidebarChatAddress,
-      parseReadonlyChatAddress: parseSidebarChatAddress
-    };
-  }
-};
-if (!__registered4 || typeof __registered4.factory !== "function") {
-  throw new Error('[bdsh] legacy client "sidebar-chat" did not register a factory');
-}
-var __exports4 = __registered4.factory(__shimRequire4);
-var sidebar_chat_default = __exports4;
-
-// bdsh-legacy-client:turn-rail
-var import_react7 = __toESM(require("react"));
-var import_react_dom6 = __toESM(require("react-dom"));
-var __shimRequire5 = (id2) => {
-  if (id2 === "react") return import_react7.default;
-  if (id2 === "react-dom") return import_react_dom6.default;
   throw new Error('[bdsh] legacy client "turn-rail" requested unsupported external: ' + id2);
 };
-var __registered5 = {
+var __registered4 = {
   id: "@ddnoodles/dsh-turn-rail",
   factory() {
     const PLUGIN_ID5 = "dsh-turn-rail";
@@ -9635,11 +9118,11 @@ var __registered5 = {
     };
   }
 };
-if (!__registered5 || typeof __registered5.factory !== "function") {
+if (!__registered4 || typeof __registered4.factory !== "function") {
   throw new Error('[bdsh] legacy client "turn-rail" did not register a factory');
 }
-var __exports5 = __registered5.factory(__shimRequire5);
-var turn_rail_default = __exports5;
+var __exports4 = __registered4.factory(__shimRequire4);
+var turn_rail_default = __exports4;
 
 // packages/modules/agent-md/src/client/index.tsx
 var client_exports = {};
@@ -10355,7 +9838,7 @@ var zh_default2 = {
 };
 
 // packages/modules/agent-md/src/client/AgentMdSettingsRow.tsx
-var import_react8 = require("react");
+var import_react7 = require("react");
 var import_dsh_client_ui_primitives2 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/agent-md/src/core/templates.ts
@@ -10514,30 +9997,30 @@ function activeLocaleCode(ctx) {
   return typeof navigator !== "undefined" ? navigator.language || "en" : "en";
 }
 function AgentMdSettingsRow({ ctx, t }) {
-  const [overview, setOverview] = (0, import_react8.useState)(null);
-  const [overviewError, setOverviewError] = (0, import_react8.useState)("");
-  const [modalOpen, setModalOpen] = (0, import_react8.useState)(false);
-  const [targetMenuOpen, setTargetMenuOpen] = (0, import_react8.useState)(false);
-  const [activeTargetId, setActiveTargetId] = (0, import_react8.useState)(GLOBAL_DSH_TARGET_ID);
-  const [doc, setDoc] = (0, import_react8.useState)(null);
-  const [draft, setDraft] = (0, import_react8.useState)("");
-  const [docLoading, setDocLoading] = (0, import_react8.useState)(false);
-  const [saving, setSaving] = (0, import_react8.useState)(false);
-  const [editorError, setEditorError] = (0, import_react8.useState)("");
-  const [conflictActive, setConflictActive] = (0, import_react8.useState)(false);
-  const [viewMode, setViewMode] = (0, import_react8.useState)("split");
-  const [pendingTargetId, setPendingTargetId] = (0, import_react8.useState)(null);
-  const [confirmDiscardClose, setConfirmDiscardClose] = (0, import_react8.useState)(false);
-  const [confirmDeleteOpen, setConfirmDeleteOpen] = (0, import_react8.useState)(false);
-  const [deleteAcknowledged, setDeleteAcknowledged] = (0, import_react8.useState)(false);
-  const [toast, setToast] = (0, import_react8.useState)(null);
-  const textareaRef = (0, import_react8.useRef)(null);
-  const toastSeq = (0, import_react8.useRef)(0);
-  const pushToast = (0, import_react8.useCallback)((text, tone = "default") => {
+  const [overview, setOverview] = (0, import_react7.useState)(null);
+  const [overviewError, setOverviewError] = (0, import_react7.useState)("");
+  const [modalOpen, setModalOpen] = (0, import_react7.useState)(false);
+  const [targetMenuOpen, setTargetMenuOpen] = (0, import_react7.useState)(false);
+  const [activeTargetId, setActiveTargetId] = (0, import_react7.useState)(GLOBAL_DSH_TARGET_ID);
+  const [doc, setDoc] = (0, import_react7.useState)(null);
+  const [draft, setDraft] = (0, import_react7.useState)("");
+  const [docLoading, setDocLoading] = (0, import_react7.useState)(false);
+  const [saving, setSaving] = (0, import_react7.useState)(false);
+  const [editorError, setEditorError] = (0, import_react7.useState)("");
+  const [conflictActive, setConflictActive] = (0, import_react7.useState)(false);
+  const [viewMode, setViewMode] = (0, import_react7.useState)("split");
+  const [pendingTargetId, setPendingTargetId] = (0, import_react7.useState)(null);
+  const [confirmDiscardClose, setConfirmDiscardClose] = (0, import_react7.useState)(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = (0, import_react7.useState)(false);
+  const [deleteAcknowledged, setDeleteAcknowledged] = (0, import_react7.useState)(false);
+  const [toast, setToast] = (0, import_react7.useState)(null);
+  const textareaRef = (0, import_react7.useRef)(null);
+  const toastSeq = (0, import_react7.useRef)(0);
+  const pushToast = (0, import_react7.useCallback)((text, tone = "default") => {
     toastSeq.current += 1;
     setToast({ seq: toastSeq.current, text, tone });
   }, []);
-  const loadOverview = (0, import_react8.useCallback)(
+  const loadOverview = (0, import_react7.useCallback)(
     async (signal) => {
       try {
         const data = await rpc(ctx, "overview", {}, signal);
@@ -10551,12 +10034,12 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [ctx, t]
   );
-  (0, import_react8.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     const controller = new AbortController();
     void loadOverview(controller.signal);
     return () => controller.abort();
   }, [loadOverview]);
-  const loadDocument = (0, import_react8.useCallback)(
+  const loadDocument = (0, import_react7.useCallback)(
     async (targetId, signal) => {
       setDocLoading(true);
       setEditorError("");
@@ -10576,11 +10059,11 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [ctx, t]
   );
-  const isDirty = (0, import_react8.useMemo)(() => {
+  const isDirty = (0, import_react7.useMemo)(() => {
     if (!doc) return false;
     return draft !== doc.content;
   }, [doc, draft]);
-  const openEditor = (0, import_react8.useCallback)(
+  const openEditor = (0, import_react7.useCallback)(
     (initialTargetId) => {
       const targetId = initialTargetId ?? activeTargetId ?? GLOBAL_DSH_TARGET_ID;
       setModalOpen(true);
@@ -10592,7 +10075,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [activeTargetId, loadDocument, loadOverview]
   );
-  const requestCloseModal = (0, import_react8.useCallback)(() => {
+  const requestCloseModal = (0, import_react7.useCallback)(() => {
     if (saving) return;
     if (isDirty) {
       setConfirmDiscardClose(true);
@@ -10603,7 +10086,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     setPendingTargetId(null);
     setConflictActive(false);
   }, [isDirty, saving]);
-  const requestSwitchTarget = (0, import_react8.useCallback)(
+  const requestSwitchTarget = (0, import_react7.useCallback)(
     (nextTargetId) => {
       setTargetMenuOpen(false);
       if (nextTargetId === activeTargetId) return;
@@ -10615,7 +10098,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [activeTargetId, isDirty, loadDocument]
   );
-  const confirmPendingAction = (0, import_react8.useCallback)(() => {
+  const confirmPendingAction = (0, import_react7.useCallback)(() => {
     if (confirmDiscardClose) {
       setConfirmDiscardClose(false);
       setModalOpen(false);
@@ -10629,7 +10112,7 @@ function AgentMdSettingsRow({ ctx, t }) {
       void loadDocument(next);
     }
   }, [confirmDiscardClose, doc, loadDocument, pendingTargetId]);
-  const handleSave = (0, import_react8.useCallback)(
+  const handleSave = (0, import_react7.useCallback)(
     async (force = false) => {
       if (!doc || saving) return;
       setSaving(true);
@@ -10659,7 +10142,7 @@ function AgentMdSettingsRow({ ctx, t }) {
     },
     [ctx, doc, draft, loadOverview, pushToast, saving, t]
   );
-  const handleDelete = (0, import_react8.useCallback)(async () => {
+  const handleDelete = (0, import_react7.useCallback)(async () => {
     if (!doc || saving) return;
     setSaving(true);
     setEditorError("");
@@ -10688,7 +10171,7 @@ function AgentMdSettingsRow({ ctx, t }) {
       setSaving(false);
     }
   }, [ctx, doc, loadDocument, loadOverview, pushToast, saving, t]);
-  const handleInsertTemplate = (0, import_react8.useCallback)(() => {
+  const handleInsertTemplate = (0, import_react7.useCallback)(() => {
     if (!doc) return;
     const template = getStarterTemplate(doc.target.scope, activeLocaleCode(ctx));
     setDraft((current) => current.trim().length === 0 ? template : `${current.trimEnd()}
@@ -10696,7 +10179,7 @@ function AgentMdSettingsRow({ ctx, t }) {
 ${template}`);
     textareaRef.current?.focus();
   }, [ctx, doc]);
-  const handleCopyPath = (0, import_react8.useCallback)(async () => {
+  const handleCopyPath = (0, import_react7.useCallback)(async () => {
     if (!doc) return;
     try {
       await (0, import_dsh_client_ui_primitives2.writeClipboard)(doc.target.absolutePath);
@@ -10708,7 +10191,7 @@ ${template}`);
       }
     }
   }, [doc, pushToast, t]);
-  const handleModalKeyDown = (0, import_react8.useCallback)(
+  const handleModalKeyDown = (0, import_react7.useCallback)(
     (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
@@ -10720,7 +10203,7 @@ ${template}`);
     },
     [doc, handleSave, isDirty]
   );
-  const handleTextareaKeyDown = (0, import_react8.useCallback)((event) => {
+  const handleTextareaKeyDown = (0, import_react7.useCallback)((event) => {
     if (event.key !== "Tab") return;
     event.preventDefault();
     const el = event.currentTarget;
@@ -10732,11 +10215,11 @@ ${template}`);
       el.selectionEnd = start + 2;
     });
   }, []);
-  const activeWorkspace = (0, import_react8.useMemo)(() => {
+  const activeWorkspace = (0, import_react7.useMemo)(() => {
     if (!overview || !doc?.target.workspaceId) return void 0;
     return overview.workspaces.find((ws) => ws.id === doc.target.workspaceId);
   }, [doc?.target.workspaceId, overview]);
-  const menuEntries = (0, import_react8.useMemo)(() => {
+  const menuEntries = (0, import_react7.useMemo)(() => {
     const entries = [];
     const globalTargets = (overview?.targets ?? []).filter(
       (item) => item.scope === "global-dsh" || item.scope === "global-agents"
@@ -10777,7 +10260,7 @@ ${template}`);
     }
     return entries;
   }, [overview, t]);
-  const viewOptions = (0, import_react8.useMemo)(
+  const viewOptions = (0, import_react7.useMemo)(
     () => [
       { value: "edit", label: t("editor.mode.edit") },
       { value: "split", label: t("editor.mode.split") },
@@ -10785,13 +10268,13 @@ ${template}`);
     ],
     [t]
   );
-  const liveDraftBytes = (0, import_react8.useMemo)(() => measureUtf8Bytes(draft), [draft]);
-  const liveDraftLines = (0, import_react8.useMemo)(() => measureLines(draft), [draft]);
+  const liveDraftBytes = (0, import_react7.useMemo)(() => measureUtf8Bytes(draft), [draft]);
+  const liveDraftLines = (0, import_react7.useMemo)(() => measureLines(draft), [draft]);
   const chainMaxBytes = doc?.chainMaxBytes ?? overview?.budget.chainMaxBytes ?? DEFAULT_CHAIN_BUDGET_BYTES;
   const maxSourceBytes = doc?.maxSourceBytes ?? overview?.budget.maxSourceBytes ?? DEFAULT_MAX_SOURCE_BYTES;
   const liveBudgetPercent = Math.round(liveDraftBytes / Math.max(1, chainMaxBytes) * 100);
   const budgetTone = liveDraftBytes > chainMaxBytes || liveDraftBytes > maxSourceBytes ? "danger" : liveBudgetPercent >= 80 ? "warning" : "outline";
-  const currentSelectorLabel = (0, import_react8.useMemo)(() => {
+  const currentSelectorLabel = (0, import_react7.useMemo)(() => {
     if (!doc) return t("targets.primaryGlobal");
     if (doc.target.id === GLOBAL_DSH_TARGET_ID) return `${t("targets.primaryGlobal")} \xB7 ${doc.target.displayPath}`;
     if (doc.target.id === GLOBAL_AGENTS_TARGET_ID) return `${t("targets.sharedGlobal")} \xB7 ${doc.target.displayPath}`;
@@ -11957,7 +11440,7 @@ var zh_default3 = {
 };
 
 // packages/modules/archive-manager/src/client/settings.tsx
-var import_react9 = require("react");
+var import_react8 = require("react");
 var import_dsh_client_ui_primitives3 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/archive-manager/src/client/archives.ts
@@ -12096,9 +11579,9 @@ var import_jsx_runtime4 = require("react/jsx-runtime");
 var restoreEndpoint = "workspace/unarchiveSession";
 var MAX_DELETE_PREVIEW = 5;
 function useSource(source) {
-  const subscribe = (0, import_react9.useCallback)((listener) => source.subscribe(listener), [source]);
-  const snapshot2 = (0, import_react9.useCallback)(() => source.getSnapshot(), [source]);
-  return (0, import_react9.useSyncExternalStore)(subscribe, snapshot2);
+  const subscribe = (0, import_react8.useCallback)((listener) => source.subscribe(listener), [source]);
+  const snapshot2 = (0, import_react8.useCallback)(() => source.getSnapshot(), [source]);
+  return (0, import_react8.useSyncExternalStore)(subscribe, snapshot2);
 }
 function ProjectGroup({
   group,
@@ -12115,20 +11598,20 @@ function ProjectGroup({
   restore,
   requestDelete
 }) {
-  const titleId = (0, import_react9.useId)();
+  const titleId = (0, import_react8.useId)();
   const { project, rows } = group;
-  const sources = (0, import_react9.useMemo)(
+  const sources = (0, import_react8.useMemo)(
     () => rows.map((row) => ctx.remoteAccess.source("session", row.id, restoreEndpoint)),
     [ctx, rows]
   );
-  const subscribe = (0, import_react9.useCallback)((listener) => {
+  const subscribe = (0, import_react8.useCallback)((listener) => {
     const dispose = sources.map((source) => source.subscribe(listener));
     return () => dispose.forEach((unsubscribe) => unsubscribe());
   }, [sources]);
-  const snapshot2 = (0, import_react9.useCallback)(() => sources.map((source) => source.getSnapshot() ? "1" : "0").join(""), [sources]);
-  const access = (0, import_react9.useSyncExternalStore)(subscribe, snapshot2);
+  const snapshot2 = (0, import_react8.useCallback)(() => sources.map((source) => source.getSnapshot() ? "1" : "0").join(""), [sources]);
+  const access = (0, import_react8.useSyncExternalStore)(subscribe, snapshot2);
   const restorable = rows.filter((_, index) => access[index] === "1");
-  const rowIds = (0, import_react9.useMemo)(() => rows.map((row) => row.id), [rows]);
+  const rowIds = (0, import_react8.useMemo)(() => rows.map((row) => row.id), [rows]);
   const selectedInGroup = rows.reduce((count, row) => count + (selectedIds.has(row.id) ? 1 : 0), 0);
   const allGroupSelected = rows.length > 0 && selectedInGroup === rows.length;
   return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "dam-project", "aria-labelledby": titleId, children: [
@@ -12222,44 +11705,44 @@ function ArchiveSettings({ ctx, t }) {
   const workspace = useSource(ctx.workspaces.list);
   const sessions = useSource(ctx.sessions.list);
   const { active } = useSource(ctx.locale);
-  const dateFormat = (0, import_react9.useMemo)(() => new Intl.DateTimeFormat(active, { dateStyle: "medium", timeStyle: "short" }), [active]);
-  const [query, setQuery] = (0, import_react9.useState)("");
-  const [order2, setOrder] = (0, import_react9.useState)("newest");
-  const [busyMode, setBusyMode] = (0, import_react9.useState)(null);
-  const [feedback, setFeedback] = (0, import_react9.useState)();
-  const [collapsedGroups, setCollapsedGroups] = (0, import_react9.useState)(null);
-  const [selectedIds, setSelectedIds] = (0, import_react9.useState)(() => /* @__PURE__ */ new Set());
-  const [pendingDelete, setPendingDelete] = (0, import_react9.useState)([]);
-  const mutating = (0, import_react9.useRef)(false);
-  const sortId = (0, import_react9.useId)();
+  const dateFormat = (0, import_react8.useMemo)(() => new Intl.DateTimeFormat(active, { dateStyle: "medium", timeStyle: "short" }), [active]);
+  const [query, setQuery] = (0, import_react8.useState)("");
+  const [order2, setOrder] = (0, import_react8.useState)("newest");
+  const [busyMode, setBusyMode] = (0, import_react8.useState)(null);
+  const [feedback, setFeedback] = (0, import_react8.useState)();
+  const [collapsedGroups, setCollapsedGroups] = (0, import_react8.useState)(null);
+  const [selectedIds, setSelectedIds] = (0, import_react8.useState)(() => /* @__PURE__ */ new Set());
+  const [pendingDelete, setPendingDelete] = (0, import_react8.useState)([]);
+  const mutating = (0, import_react8.useRef)(false);
+  const sortId = (0, import_react8.useId)();
   const busy = busyMode !== null;
-  const deleteEnabled = (0, import_react9.useMemo)(() => canDeleteArchived(ctx), [ctx]);
+  const deleteEnabled = (0, import_react8.useMemo)(() => canDeleteArchived(ctx), [ctx]);
   const { items, archivedSessionIds } = workspace;
-  const groups = (0, import_react9.useMemo)(
+  const groups = (0, import_react8.useMemo)(
     () => groupArchives(items, archivedSessionIds, sessions.byId, order2),
     [items, archivedSessionIds, sessions.byId, order2]
   );
   const filtered = query.trim().length > 0;
   const ungrouped = t("ungrouped");
-  const visible = (0, import_react9.useMemo)(
+  const visible = (0, import_react8.useMemo)(
     () => filtered ? filterArchives(groups, query, ungrouped) : groups,
     [filtered, groups, query, ungrouped]
   );
-  const visibleRows = (0, import_react9.useMemo)(() => visible.flatMap((group) => group.rows), [visible]);
-  const visibleRowIds = (0, import_react9.useMemo)(() => visibleRows.map((row) => row.id), [visibleRows]);
-  const selectedVisibleRows = (0, import_react9.useMemo)(
+  const visibleRows = (0, import_react8.useMemo)(() => visible.flatMap((group) => group.rows), [visible]);
+  const visibleRowIds = (0, import_react8.useMemo)(() => visibleRows.map((row) => row.id), [visibleRows]);
+  const selectedVisibleRows = (0, import_react8.useMemo)(
     () => visibleRows.filter((row) => selectedIds.has(row.id)),
     [visibleRows, selectedIds]
   );
-  const selectedVisibleIds = (0, import_react9.useMemo)(
+  const selectedVisibleIds = (0, import_react8.useMemo)(
     () => selectedVisibleRows.map((row) => row.id),
     [selectedVisibleRows]
   );
   const allVisibleSelected = visibleRows.length > 0 && selectedVisibleRows.length === visibleRows.length;
-  const visibleGroupKeys = (0, import_react9.useMemo)(() => visible.map(archiveGroupKey), [visible]);
+  const visibleGroupKeys = (0, import_react8.useMemo)(() => visible.map(archiveGroupKey), [visible]);
   const effectiveCollapsedGroups = collapsedGroups ?? new Set(visibleGroupKeys);
   const allVisibleCollapsed = visibleGroupKeys.length > 0 && visibleGroupKeys.every((key) => effectiveCollapsedGroups.has(key));
-  const toggleGroupCollapse = (0, import_react9.useCallback)((key) => {
+  const toggleGroupCollapse = (0, import_react8.useCallback)((key) => {
     setCollapsedGroups((prev) => {
       const next = new Set(prev ?? visibleGroupKeys);
       if (next.has(key)) next.delete(key);
@@ -12267,7 +11750,7 @@ function ArchiveSettings({ ctx, t }) {
       return next;
     });
   }, [visibleGroupKeys]);
-  const toggleAllGroupsCollapse = (0, import_react9.useCallback)(() => {
+  const toggleAllGroupsCollapse = (0, import_react8.useCallback)(() => {
     setCollapsedGroups((prev) => {
       const next = new Set(prev ?? visibleGroupKeys);
       if (allVisibleCollapsed) {
@@ -12278,10 +11761,10 @@ function ArchiveSettings({ ctx, t }) {
       return next;
     });
   }, [allVisibleCollapsed, visibleGroupKeys]);
-  const handleToggleSelection = (0, import_react9.useCallback)((ids, selected) => {
+  const handleToggleSelection = (0, import_react8.useCallback)((ids, selected) => {
     setSelectedIds((prev) => updateSelection(prev, ids, selected));
   }, []);
-  const clearSelection = (0, import_react9.useCallback)(() => {
+  const clearSelection = (0, import_react8.useCallback)(() => {
     setSelectedIds(/* @__PURE__ */ new Set());
   }, []);
   async function restore(ids) {
@@ -12626,7 +12109,7 @@ __export(client_exports3, {
 });
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.js
-var import_react11 = require("react");
+var import_react10 = require("react");
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/shared/src/utils.js
 var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
@@ -12635,7 +12118,7 @@ var mergeClasses = (...classes) => classes.filter((className, index, array) => {
 }).join(" ").trim();
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/Icon.js
-var import_react10 = require("react");
+var import_react9 = require("react");
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/defaultAttributes.js
 var defaultAttributes = {
@@ -12651,7 +12134,7 @@ var defaultAttributes = {
 };
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/Icon.js
-var Icon = (0, import_react10.forwardRef)(
+var Icon = (0, import_react9.forwardRef)(
   ({
     color = "currentColor",
     size = 24,
@@ -12662,7 +12145,7 @@ var Icon = (0, import_react10.forwardRef)(
     iconNode,
     ...rest
   }, ref) => {
-    return (0, import_react10.createElement)(
+    return (0, import_react9.createElement)(
       "svg",
       {
         ref,
@@ -12675,7 +12158,7 @@ var Icon = (0, import_react10.forwardRef)(
         ...rest
       },
       [
-        ...iconNode.map(([tag, attrs]) => (0, import_react10.createElement)(tag, attrs)),
+        ...iconNode.map(([tag, attrs]) => (0, import_react9.createElement)(tag, attrs)),
         ...Array.isArray(children) ? children : [children]
       ]
     );
@@ -12684,8 +12167,8 @@ var Icon = (0, import_react10.forwardRef)(
 
 // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.js
 var createLucideIcon = (iconName, iconNode) => {
-  const Component = (0, import_react11.forwardRef)(
-    ({ className, ...props }, ref) => (0, import_react11.createElement)(Icon, {
+  const Component = (0, import_react10.forwardRef)(
+    ({ className, ...props }, ref) => (0, import_react10.createElement)(Icon, {
       ref,
       iconNode,
       className: mergeClasses(`lucide-${toKebabCase(iconName)}`, className),
@@ -13900,8 +13383,8 @@ function flattenDictionary4(tree, prefix = "") {
 }
 
 // packages/modules/clean/src/client/StorageModal.tsx
-var import_react12 = require("react");
-var import_react_dom7 = require("react-dom");
+var import_react11 = require("react");
+var import_react_dom6 = require("react-dom");
 
 // packages/modules/clean/src/client/format.ts
 var UNITS = ["B", "KB", "MB", "GB", "TB"];
@@ -14012,29 +13495,29 @@ function StorageModalOverlay({
   t,
   store
 }) {
-  const [modalState, setModalState] = (0, import_react12.useState)(() => store.getSnapshot());
-  (0, import_react12.useEffect)(() => store.subscribe(() => setModalState(store.getSnapshot())), [store]);
-  const [snapshot2, setSnapshot] = (0, import_react12.useState)(null);
-  const [scanning, setScanning] = (0, import_react12.useState)(false);
-  const [cleaning, setCleaning] = (0, import_react12.useState)(false);
-  const [error, setError] = (0, import_react12.useState)(null);
-  const [notice, setNotice] = (0, import_react12.useState)(null);
-  const [copiedPath, setCopiedPath] = (0, import_react12.useState)(null);
-  const [activeDriveId, setActiveDriveId] = (0, import_react12.useState)();
-  const [selectedCategoryId, setSelectedCategoryId] = (0, import_react12.useState)(null);
-  const [subFolder, setSubFolder] = (0, import_react12.useState)(null);
-  const [loadingSubFolder, setLoadingSubFolder] = (0, import_react12.useState)(false);
-  const [query, setQuery] = (0, import_react12.useState)("");
-  const [sortBy, setSortBy] = (0, import_react12.useState)("size");
-  const [visibleLimit, setVisibleLimit] = (0, import_react12.useState)(120);
-  const [selectedPaths, setSelectedPaths] = (0, import_react12.useState)(() => /* @__PURE__ */ new Set());
-  const [pendingConfirm, setPendingConfirm] = (0, import_react12.useState)(null);
-  const abortRef = (0, import_react12.useRef)(null);
-  const bodyRef = (0, import_react12.useRef)(null);
-  (0, import_react12.useEffect)(() => {
+  const [modalState, setModalState] = (0, import_react11.useState)(() => store.getSnapshot());
+  (0, import_react11.useEffect)(() => store.subscribe(() => setModalState(store.getSnapshot())), [store]);
+  const [snapshot2, setSnapshot] = (0, import_react11.useState)(null);
+  const [scanning, setScanning] = (0, import_react11.useState)(false);
+  const [cleaning, setCleaning] = (0, import_react11.useState)(false);
+  const [error, setError] = (0, import_react11.useState)(null);
+  const [notice, setNotice] = (0, import_react11.useState)(null);
+  const [copiedPath, setCopiedPath] = (0, import_react11.useState)(null);
+  const [activeDriveId, setActiveDriveId] = (0, import_react11.useState)();
+  const [selectedCategoryId, setSelectedCategoryId] = (0, import_react11.useState)(null);
+  const [subFolder, setSubFolder] = (0, import_react11.useState)(null);
+  const [loadingSubFolder, setLoadingSubFolder] = (0, import_react11.useState)(false);
+  const [query, setQuery] = (0, import_react11.useState)("");
+  const [sortBy, setSortBy] = (0, import_react11.useState)("size");
+  const [visibleLimit, setVisibleLimit] = (0, import_react11.useState)(120);
+  const [selectedPaths, setSelectedPaths] = (0, import_react11.useState)(() => /* @__PURE__ */ new Set());
+  const [pendingConfirm, setPendingConfirm] = (0, import_react11.useState)(null);
+  const abortRef = (0, import_react11.useRef)(null);
+  const bodyRef = (0, import_react11.useRef)(null);
+  (0, import_react11.useEffect)(() => {
     bodyRef.current?.scrollTo({ top: 0 });
   }, [selectedCategoryId, subFolder]);
-  const runScan = (0, import_react12.useCallback)(
+  const runScan = (0, import_react11.useCallback)(
     async (force) => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
@@ -14063,7 +13546,7 @@ function StorageModalOverlay({
     },
     [ctx]
   );
-  (0, import_react12.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     if (!modalState.open) {
       abortRef.current?.abort();
       return;
@@ -14072,7 +13555,7 @@ function StorageModalOverlay({
     setError(null);
     void runScan(true);
   }, [modalState.open, runScan]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     if (!modalState.open) return;
     const onKeyDown = (e) => {
       if (e.key !== "Escape") return;
@@ -14097,7 +13580,7 @@ function StorageModalOverlay({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [modalState.open, pendingConfirm, cleaning, subFolder, selectedCategoryId, store]);
-  const handleClose = (0, import_react12.useCallback)(() => {
+  const handleClose = (0, import_react11.useCallback)(() => {
     if (cleaning) return;
     setPendingConfirm(null);
     setSubFolder(null);
@@ -14106,7 +13589,7 @@ function StorageModalOverlay({
     setSelectedPaths(/* @__PURE__ */ new Set());
     store.close();
   }, [cleaning, store]);
-  const copyText = (0, import_react12.useCallback)(async (value) => {
+  const copyText = (0, import_react11.useCallback)(async (value) => {
     try {
       if (!navigator.clipboard) return;
       await navigator.clipboard.writeText(value);
@@ -14117,7 +13600,7 @@ function StorageModalOverlay({
     } catch {
     }
   }, []);
-  const openCategory = (0, import_react12.useCallback)((id2) => {
+  const openCategory = (0, import_react11.useCallback)((id2) => {
     setSelectedCategoryId(id2);
     setSubFolder(null);
     setQuery("");
@@ -14125,7 +13608,7 @@ function StorageModalOverlay({
     setVisibleLimit(120);
     setSelectedPaths(/* @__PURE__ */ new Set());
   }, []);
-  const openSubFolder = (0, import_react12.useCallback)(
+  const openSubFolder = (0, import_react11.useCallback)(
     async (item) => {
       if (!item.isDirectory) return;
       setLoadingSubFolder(true);
@@ -14146,7 +13629,7 @@ function StorageModalOverlay({
     },
     [ctx]
   );
-  const loadMoreChildren = (0, import_react12.useCallback)(async () => {
+  const loadMoreChildren = (0, import_react11.useCallback)(async () => {
     if (!subFolder || subFolder.listing.nextOffset === void 0) return;
     setLoadingSubFolder(true);
     try {
@@ -14168,7 +13651,7 @@ function StorageModalOverlay({
       setLoadingSubFolder(false);
     }
   }, [ctx, subFolder]);
-  const executeClean = (0, import_react12.useCallback)(async () => {
+  const executeClean = (0, import_react11.useCallback)(async () => {
     if (!pendingConfirm || cleaning) return;
     setCleaning(true);
     setError(null);
@@ -14224,11 +13707,11 @@ function StorageModalOverlay({
       setCleaning(false);
     }
   }, [pendingConfirm, cleaning, ctx, subFolder, t]);
-  const activeCategory = (0, import_react12.useMemo)(() => {
+  const activeCategory = (0, import_react11.useMemo)(() => {
     if (!snapshot2 || !selectedCategoryId) return null;
     return snapshot2.categories.find((c) => c.id === selectedCategoryId) ?? null;
   }, [snapshot2, selectedCategoryId]);
-  const filteredCategoryItems = (0, import_react12.useMemo)(() => {
+  const filteredCategoryItems = (0, import_react11.useMemo)(() => {
     if (!activeCategory) return [];
     const needle = query.trim().toLowerCase();
     const list = activeCategory.items.filter((item) => {
@@ -14241,7 +13724,7 @@ function StorageModalOverlay({
       return b.bytes - a.bytes || a.name.localeCompare(b.name);
     });
   }, [activeCategory, query, sortBy]);
-  const filteredSubEntries = (0, import_react12.useMemo)(() => {
+  const filteredSubEntries = (0, import_react11.useMemo)(() => {
     if (!subFolder) return [];
     const needle = query.trim().toLowerCase();
     const list = subFolder.listing.entries.filter((entry) => {
@@ -14254,13 +13737,13 @@ function StorageModalOverlay({
       return b.bytes - a.bytes || a.name.localeCompare(b.name);
     });
   }, [subFolder, query, sortBy]);
-  const currentSelectableItems = (0, import_react12.useMemo)(() => {
+  const currentSelectableItems = (0, import_react11.useMemo)(() => {
     if (subFolder) {
       return filteredSubEntries.filter((e) => e.cleanable).map((e) => ({ path: e.path, name: e.name, bytes: e.bytes }));
     }
     return filteredCategoryItems.filter((i) => i.cleanable).map((i) => ({ path: i.path, name: i.name, bytes: i.bytes }));
   }, [subFolder, filteredSubEntries, filteredCategoryItems]);
-  const selectedSummary = (0, import_react12.useMemo)(() => {
+  const selectedSummary = (0, import_react11.useMemo)(() => {
     let bytes = 0;
     let count = 0;
     const paths = [];
@@ -14275,7 +13758,7 @@ function StorageModalOverlay({
     }
     return { bytes, count, paths, labels };
   }, [currentSelectableItems, selectedPaths]);
-  const toggleSelectPath = (0, import_react12.useCallback)((p) => {
+  const toggleSelectPath = (0, import_react11.useCallback)((p) => {
     setSelectedPaths((prev) => {
       const next = new Set(prev);
       if (next.has(p)) next.delete(p);
@@ -14283,7 +13766,7 @@ function StorageModalOverlay({
       return next;
     });
   }, []);
-  const toggleSelectAll = (0, import_react12.useCallback)(() => {
+  const toggleSelectAll = (0, import_react11.useCallback)(() => {
     if (currentSelectableItems.length === 0) return;
     setSelectedPaths((prev) => {
       const allSelected = currentSelectableItems.every((i) => prev.has(i.path));
@@ -14291,7 +13774,7 @@ function StorageModalOverlay({
       return new Set(currentSelectableItems.map((i) => i.path));
     });
   }, [currentSelectableItems]);
-  const requestQuickCleanCategory = (0, import_react12.useCallback)(
+  const requestQuickCleanCategory = (0, import_react11.useCallback)(
     (cat) => {
       const targets = cat.items.filter((i) => i.cleanable && i.quickClean);
       setPendingConfirm({
@@ -14309,7 +13792,7 @@ function StorageModalOverlay({
     },
     [t]
   );
-  const requestSafeAllClean = (0, import_react12.useCallback)(() => {
+  const requestSafeAllClean = (0, import_react11.useCallback)(() => {
     if (!snapshot2 || snapshot2.reclaimableBytes <= 0) return;
     const targets = [];
     for (const cat of snapshot2.categories) {
@@ -14329,7 +13812,7 @@ function StorageModalOverlay({
       count: targets.length
     });
   }, [snapshot2, t]);
-  const requestDeleteSingle = (0, import_react12.useCallback)(
+  const requestDeleteSingle = (0, import_react11.useCallback)(
     (target, caution) => {
       setPendingConfirm({
         kind: "paths",
@@ -14344,7 +13827,7 @@ function StorageModalOverlay({
     },
     [t]
   );
-  const requestDeleteSelected = (0, import_react12.useCallback)(() => {
+  const requestDeleteSelected = (0, import_react11.useCallback)(() => {
     if (selectedSummary.count === 0) return;
     const caution = activeCategory?.safety !== "safe";
     setPendingConfirm({
@@ -14379,7 +13862,7 @@ function StorageModalOverlay({
     if (!reason) return t("protected.generic");
     return t(`protected.${reason}`);
   };
-  return (0, import_react_dom7.createPortal)(
+  return (0, import_react_dom6.createPortal)(
     /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dcl-backdrop", role: "presentation", children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dcl-mask", onMouseDown: handleClose, "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
@@ -16178,7 +15661,7 @@ var zh_default5 = {
 };
 
 // packages/modules/followups/src/client/FollowUpBar.tsx
-var import_react13 = require("react");
+var import_react12 = require("react");
 var import_dsh_client_ui_primitives5 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/followups/src/core/types.ts
@@ -16294,7 +15777,7 @@ var noChat = (select) => select(void 0);
 var noInput = (select) => select({ draft: "" });
 var noSession = (select) => select(void 0);
 var noProjection = (_key, select) => select(void 0);
-var useBrowserLayoutEffect = typeof document === "undefined" ? import_react13.useEffect : import_react13.useLayoutEffect;
+var useBrowserLayoutEffect = typeof document === "undefined" ? import_react12.useEffect : import_react12.useLayoutEffect;
 function CornerArrow() {
   return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
     "svg",
@@ -16338,25 +15821,25 @@ function FollowUpBar({
   const projectionMode = useProjection("subagent", (value) => value?.mode);
   const canHaveComposer = sessionAllowsInput && projectionMode !== "one-shot";
   const entry = useChat((snapshot2) => completedTurn(snapshot2, turnNumber));
-  const closing = (0, import_react13.useMemo)(() => visibleReply(entry, seq), [entry, seq]);
+  const closing = (0, import_react12.useMemo)(() => visibleReply(entry, seq), [entry, seq]);
   const userText = useChat((snapshot2) => closing ? userTextForTurn(snapshot2, turnNumber) : "");
   const currentDraft = useInput((state) => state.draft);
   const keySeq = closing?.seq;
   const assistantText = closing?.assistantText;
-  const [composerFor, setComposerFor] = (0, import_react13.useState)();
+  const [composerFor, setComposerFor] = (0, import_react12.useState)();
   const composerVisible = typeof document === "undefined" ? true : composerFor?.sessionId === sessionId ? composerFor.visible : void 0;
-  const request2 = (0, import_react13.useMemo)(() => canHaveComposer && composerVisible === true && keySeq !== void 0 ? {
+  const request2 = (0, import_react12.useMemo)(() => canHaveComposer && composerVisible === true && keySeq !== void 0 ? {
     sessionId,
     turn: turnNumber,
     seq: keySeq,
     userText,
     assistantText
   } : void 0, [canHaveComposer, composerVisible, sessionId, turnNumber, keySeq, userText, assistantText]);
-  const [loaded, setLoaded] = (0, import_react13.useState)();
-  const [inserted, setInserted] = (0, import_react13.useState)();
-  const probe = (0, import_react13.useRef)(null);
-  const root = (0, import_react13.useRef)(null);
-  const feedbackTimer = (0, import_react13.useRef)(void 0);
+  const [loaded, setLoaded] = (0, import_react12.useState)();
+  const [inserted, setInserted] = (0, import_react12.useState)();
+  const probe = (0, import_react12.useRef)(null);
+  const root = (0, import_react12.useRef)(null);
+  const feedbackTimer = (0, import_react12.useRef)(void 0);
   useBrowserLayoutEffect(() => {
     if (!canHaveComposer || keySeq === void 0) return;
     const el = root.current ?? probe.current;
@@ -16364,7 +15847,7 @@ function FollowUpBar({
     const visible = hasVisibleComposer(el);
     setComposerFor((prev) => prev?.sessionId === sessionId && prev.visible === visible ? prev : { sessionId, visible });
   }, [canHaveComposer, keySeq, sessionId]);
-  (0, import_react13.useEffect)(() => {
+  (0, import_react12.useEffect)(() => {
     if (!request2) return;
     const controller = new AbortController();
     void rpc3(ctx, "getForTurn", request2, controller.signal).then((record) => {
@@ -16374,7 +15857,7 @@ function FollowUpBar({
     });
     return () => controller.abort();
   }, [ctx, request2]);
-  (0, import_react13.useEffect)(() => () => {
+  (0, import_react12.useEffect)(() => () => {
     clearTimeout(feedbackTimer.current);
   }, []);
   if (!canHaveComposer || keySeq === void 0 || composerVisible === false) return null;
@@ -17670,7 +17153,7 @@ function flattenDictionary6(input, prefix = "") {
 }
 
 // packages/modules/model-hub/src/client/ModelsHubSection.tsx
-var import_react19 = require("react");
+var import_react18 = require("react");
 var import_dsh_client_ui_primitives9 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/model-hub/src/core/types.ts
@@ -18338,10 +17821,10 @@ function parseTokenCapacity(text) {
 }
 
 // packages/modules/model-hub/src/client/AuxiliaryModelsCard.tsx
-var import_react15 = require("react");
+var import_react14 = require("react");
 
 // packages/modules/model-hub/src/client/OptionMenu.tsx
-var import_react14 = require("react");
+var import_react13 = require("react");
 var import_dsh_client_ui_primitives6 = require("@deepseek-ai/dsh-client-ui-primitives");
 var import_jsx_runtime9 = require("react/jsx-runtime");
 function OptionMenu({
@@ -18352,9 +17835,9 @@ function OptionMenu({
   onChange,
   className
 }) {
-  const [open, setOpen] = (0, import_react14.useState)(false);
+  const [open, setOpen] = (0, import_react13.useState)(false);
   const selected = options2.find((opt) => opt.value === value) ?? options2[0];
-  const items = (0, import_react14.useMemo)(
+  const items = (0, import_react13.useMemo)(
     () => options2.map((opt) => ({
       id: opt.value,
       disabled,
@@ -18462,8 +17945,8 @@ function AuxiliaryModelsCard({
   onReload,
   showToast
 }) {
-  const [busyNs, setBusyNs] = (0, import_react15.useState)();
-  const localeId = (0, import_react15.useMemo)(() => {
+  const [busyNs, setBusyNs] = (0, import_react14.useState)();
+  const localeId = (0, import_react14.useMemo)(() => {
     try {
       const snap = ctx?.locale?.getSnapshot?.();
       if (typeof snap?.locale === "string" && snap.locale) return snap.locale;
@@ -18472,7 +17955,7 @@ function AuxiliaryModelsCard({
     }
     return typeof navigator !== "undefined" ? navigator.language || "en" : "en";
   }, [ctx]);
-  const { routeOptions, effortMap } = (0, import_react15.useMemo)(() => {
+  const { routeOptions, effortMap } = (0, import_react14.useMemo)(() => {
     const options2 = [];
     const efforts = /* @__PURE__ */ new Map();
     for (const group of state?.catalogGroups ?? []) {
@@ -18490,7 +17973,7 @@ function AuxiliaryModelsCard({
     }
     return { routeOptions: options2, effortMap: efforts };
   }, [state?.catalogGroups]);
-  const mutateAuxiliary = (0, import_react15.useCallback)(
+  const mutateAuxiliary = (0, import_react14.useCallback)(
     async (ns, edits) => {
       if (!ctx?.remote?.settings?.mutate) return;
       setBusyNs(ns.ns);
@@ -18621,7 +18104,7 @@ function AuxiliaryModelsCard({
 }
 
 // packages/modules/model-hub/src/client/ModelRowCompact.tsx
-var import_react16 = require("react");
+var import_react15 = require("react");
 var import_dsh_client_ui_primitives7 = require("@deepseek-ai/dsh-client-ui-primitives");
 var import_jsx_runtime11 = require("react/jsx-runtime");
 function ModelRowCompact({
@@ -18716,11 +18199,11 @@ function ModelEditorModal({
   onClose,
   onApply
 }) {
-  const [draft, setDraft] = (0, import_react16.useState)(() => model ?? { id: "" });
-  const [contextText, setContextText] = (0, import_react16.useState)(() => capacityText(model?.contextWindow));
-  const [outputText, setOutputText] = (0, import_react16.useState)(() => capacityText(model?.maxTokens));
-  const [showWire, setShowWire] = (0, import_react16.useState)(false);
-  (0, import_react16.useEffect)(() => {
+  const [draft, setDraft] = (0, import_react15.useState)(() => model ?? { id: "" });
+  const [contextText, setContextText] = (0, import_react15.useState)(() => capacityText(model?.contextWindow));
+  const [outputText, setOutputText] = (0, import_react15.useState)(() => capacityText(model?.maxTokens));
+  const [showWire, setShowWire] = (0, import_react15.useState)(false);
+  (0, import_react15.useEffect)(() => {
     if (!model) return;
     setDraft(model);
     setContextText(capacityText(model.contextWindow));
@@ -18931,11 +18414,11 @@ function ModelEditorModal({
 }
 
 // packages/modules/model-hub/src/client/ProxyHubPanel.tsx
-var import_react18 = require("react");
+var import_react17 = require("react");
 var import_dsh_client_ui_primitives8 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/model-hub/src/client/proxy-logos.tsx
-var import_react17 = require("react");
+var import_react16 = require("react");
 
 // packages/modules/model-hub/src/client/assets/logos/claude-code.svg
 var claude_code_default = '<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Claude Code</title><path clip-rule="evenodd" d="M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z" fill="#D97757" fill-rule="evenodd"></path></svg>';
@@ -19005,9 +18488,9 @@ var PROXY_LOGOS = {
   "kimi-code": parseSvgAsset(kimi_code_default)
 };
 function ProxyLogo({ id: id2, size = 18, className }) {
-  const uid = (0, import_react17.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const uid = (0, import_react16.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
   const asset = PROXY_LOGOS[id2];
-  const scopedHtml = (0, import_react17.useMemo)(
+  const scopedHtml = (0, import_react16.useMemo)(
     () => asset.hasIds ? scopeSvgIds(asset.innerHtml, `dmh-${uid}`) : asset.innerHtml,
     [asset, uid]
   );
@@ -19092,30 +18575,30 @@ function createLaunchTicket() {
   return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 14)}${Math.random().toString(36).slice(2, 14)}`;
 }
 function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
-  const [accountsProvider, setAccountsProvider] = (0, import_react18.useState)();
-  const syncRequestId = (0, import_react18.useRef)(0);
+  const [accountsProvider, setAccountsProvider] = (0, import_react17.useState)();
+  const syncRequestId = (0, import_react17.useRef)(0);
   const accountLabel = (account) => `${t("proxy.accountNumber").replace("{number}", String(account.index))}${account.label ? ` \xB7 ${account.label}` : ""}`;
-  const [loading, setLoading] = (0, import_react18.useState)(true);
-  const [refreshing, setRefreshing] = (0, import_react18.useState)(false);
-  const [gateway, setGateway] = (0, import_react18.useState)();
-  const [, setPreferences] = (0, import_react18.useState)();
-  const [proxies, setProxies] = (0, import_react18.useState)([]);
-  const [busyId, setBusyId] = (0, import_react18.useState)();
-  const [authProvider, setAuthProvider] = (0, import_react18.useState)();
-  const [authMode, setAuthMode] = (0, import_react18.useState)("session");
-  const [authSession, setAuthSession] = (0, import_react18.useState)();
-  const [authError, setAuthError] = (0, import_react18.useState)();
-  const [codeInput, setCodeInput] = (0, import_react18.useState)("");
-  const [authBusy, setAuthBusy] = (0, import_react18.useState)(false);
-  const [promptMethod, setPromptMethod] = (0, import_react18.useState)();
-  const [promptValues, setPromptValues] = (0, import_react18.useState)({});
-  const [syncProvider, setSyncProvider] = (0, import_react18.useState)();
-  const [discovered, setDiscovered] = (0, import_react18.useState)([]);
-  const [selectedIds, setSelectedIds] = (0, import_react18.useState)(/* @__PURE__ */ new Set());
-  const [modelSearch, setModelSearch] = (0, import_react18.useState)("");
-  const [syncLoading, setSyncLoading] = (0, import_react18.useState)(false);
-  const [syncSaving, setSyncSaving] = (0, import_react18.useState)(false);
-  const [autoConfigOnSync, setAutoConfigOnSync] = (0, import_react18.useState)(true);
+  const [loading, setLoading] = (0, import_react17.useState)(true);
+  const [refreshing, setRefreshing] = (0, import_react17.useState)(false);
+  const [gateway, setGateway] = (0, import_react17.useState)();
+  const [, setPreferences] = (0, import_react17.useState)();
+  const [proxies, setProxies] = (0, import_react17.useState)([]);
+  const [busyId, setBusyId] = (0, import_react17.useState)();
+  const [authProvider, setAuthProvider] = (0, import_react17.useState)();
+  const [authMode, setAuthMode] = (0, import_react17.useState)("session");
+  const [authSession, setAuthSession] = (0, import_react17.useState)();
+  const [authError, setAuthError] = (0, import_react17.useState)();
+  const [codeInput, setCodeInput] = (0, import_react17.useState)("");
+  const [authBusy, setAuthBusy] = (0, import_react17.useState)(false);
+  const [promptMethod, setPromptMethod] = (0, import_react17.useState)();
+  const [promptValues, setPromptValues] = (0, import_react17.useState)({});
+  const [syncProvider, setSyncProvider] = (0, import_react17.useState)();
+  const [discovered, setDiscovered] = (0, import_react17.useState)([]);
+  const [selectedIds, setSelectedIds] = (0, import_react17.useState)(/* @__PURE__ */ new Set());
+  const [modelSearch, setModelSearch] = (0, import_react17.useState)("");
+  const [syncLoading, setSyncLoading] = (0, import_react17.useState)(false);
+  const [syncSaving, setSyncSaving] = (0, import_react17.useState)(false);
+  const [autoConfigOnSync, setAutoConfigOnSync] = (0, import_react17.useState)(true);
   const loadProxies = async (isManual = false) => {
     if (isManual) setRefreshing(true);
     try {
@@ -19131,10 +18614,10 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
       setRefreshing(false);
     }
   };
-  (0, import_react18.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     void loadProxies(false);
   }, []);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     if (!authSession || authSession.status !== "pending") return;
     const timer = window.setInterval(async () => {
       try {
@@ -19391,7 +18874,7 @@ function ProxyHubPanel({ ctx, t, writable, onSyncRoute, onToast }) {
       setSyncSaving(false);
     }
   };
-  const filteredDiscovered = (0, import_react18.useMemo)(() => {
+  const filteredDiscovered = (0, import_react17.useMemo)(() => {
     const q = modelSearch.trim().toLowerCase();
     if (!q) return discovered;
     return discovered.filter(
@@ -19911,44 +19394,44 @@ function normalizeModelsArray(raw) {
 }
 function ModelsHubSection({ ctx, t: translate, renderSlot }) {
   const t = translate ?? ((k) => k);
-  const topTabsId = (0, import_react19.useId)();
-  const providerSubTabId = (0, import_react19.useId)();
-  const [tab, setTab] = (0, import_react19.useState)("configured");
-  const [loading, setLoading] = (0, import_react19.useState)(true);
-  const [writable, setWritable] = (0, import_react19.useState)(true);
-  const [rows, setRows] = (0, import_react19.useState)([]);
-  const [auxiliaryState, setAuxiliaryState] = (0, import_react19.useState)();
-  const [piAiRevision, setPiAiRevision] = (0, import_react19.useState)();
-  const [toast, setToast] = (0, import_react19.useState)();
-  const [expandedProvider, setExpandedProvider] = (0, import_react19.useState)();
-  const [providerSection, setProviderSection] = (0, import_react19.useState)("models");
-  const [catalogSearch, setCatalogSearch] = (0, import_react19.useState)("");
-  const [draftModels, setDraftModels] = (0, import_react19.useState)([]);
-  const [editingModelId, setEditingModelId] = (0, import_react19.useState)();
-  const [draftBaseURL, setDraftBaseURL] = (0, import_react19.useState)("");
-  const [draftDisplayName, setDraftDisplayName] = (0, import_react19.useState)("");
-  const [draftApi, setDraftApi] = (0, import_react19.useState)("openai-completions");
-  const [draftApiKey, setDraftApiKey] = (0, import_react19.useState)("");
-  const [savingProvider, setSavingProvider] = (0, import_react19.useState)(false);
-  const [modelSearch, setModelSearch] = (0, import_react19.useState)("");
-  const [modelFilter, setModelFilter] = (0, import_react19.useState)("all");
-  const [modelLimit2, setModelLimit] = (0, import_react19.useState)(MODEL_PAGE_SIZE);
-  const [newModelId, setNewModelId] = (0, import_react19.useState)("");
-  const [discoverOpen, setDiscoverOpen] = (0, import_react19.useState)(false);
-  const [discoverBusy, setDiscoverBusy] = (0, import_react19.useState)(false);
-  const [discoverList, setDiscoverList] = (0, import_react19.useState)([]);
-  const [discoverSelected, setDiscoverSelected] = (0, import_react19.useState)(/* @__PURE__ */ new Set());
-  const [discoverSearch, setDiscoverSearch] = (0, import_react19.useState)("");
-  const [autoOnDiscover, setAutoOnDiscover] = (0, import_react19.useState)(true);
-  const [deleteRow, setDeleteRow] = (0, import_react19.useState)();
-  const [deleting, setDeleting] = (0, import_react19.useState)(false);
-  const [customRouteId, setCustomRouteId] = (0, import_react19.useState)("");
-  const [customDisplayName, setCustomDisplayName] = (0, import_react19.useState)("");
-  const [customProtocol, setCustomProtocol] = (0, import_react19.useState)("openai-completions");
-  const [customBaseURL, setCustomBaseURL] = (0, import_react19.useState)("");
-  const [customApiKey, setCustomApiKey] = (0, import_react19.useState)("");
-  const [addingProvider, setAddingProvider] = (0, import_react19.useState)(false);
-  const [providerOrder, setProviderOrder] = (0, import_react19.useState)(() => {
+  const topTabsId = (0, import_react18.useId)();
+  const providerSubTabId = (0, import_react18.useId)();
+  const [tab, setTab] = (0, import_react18.useState)("configured");
+  const [loading, setLoading] = (0, import_react18.useState)(true);
+  const [writable, setWritable] = (0, import_react18.useState)(true);
+  const [rows, setRows] = (0, import_react18.useState)([]);
+  const [auxiliaryState, setAuxiliaryState] = (0, import_react18.useState)();
+  const [piAiRevision, setPiAiRevision] = (0, import_react18.useState)();
+  const [toast, setToast] = (0, import_react18.useState)();
+  const [expandedProvider, setExpandedProvider] = (0, import_react18.useState)();
+  const [providerSection, setProviderSection] = (0, import_react18.useState)("models");
+  const [catalogSearch, setCatalogSearch] = (0, import_react18.useState)("");
+  const [draftModels, setDraftModels] = (0, import_react18.useState)([]);
+  const [editingModelId, setEditingModelId] = (0, import_react18.useState)();
+  const [draftBaseURL, setDraftBaseURL] = (0, import_react18.useState)("");
+  const [draftDisplayName, setDraftDisplayName] = (0, import_react18.useState)("");
+  const [draftApi, setDraftApi] = (0, import_react18.useState)("openai-completions");
+  const [draftApiKey, setDraftApiKey] = (0, import_react18.useState)("");
+  const [savingProvider, setSavingProvider] = (0, import_react18.useState)(false);
+  const [modelSearch, setModelSearch] = (0, import_react18.useState)("");
+  const [modelFilter, setModelFilter] = (0, import_react18.useState)("all");
+  const [modelLimit2, setModelLimit] = (0, import_react18.useState)(MODEL_PAGE_SIZE);
+  const [newModelId, setNewModelId] = (0, import_react18.useState)("");
+  const [discoverOpen, setDiscoverOpen] = (0, import_react18.useState)(false);
+  const [discoverBusy, setDiscoverBusy] = (0, import_react18.useState)(false);
+  const [discoverList, setDiscoverList] = (0, import_react18.useState)([]);
+  const [discoverSelected, setDiscoverSelected] = (0, import_react18.useState)(/* @__PURE__ */ new Set());
+  const [discoverSearch, setDiscoverSearch] = (0, import_react18.useState)("");
+  const [autoOnDiscover, setAutoOnDiscover] = (0, import_react18.useState)(true);
+  const [deleteRow, setDeleteRow] = (0, import_react18.useState)();
+  const [deleting, setDeleting] = (0, import_react18.useState)(false);
+  const [customRouteId, setCustomRouteId] = (0, import_react18.useState)("");
+  const [customDisplayName, setCustomDisplayName] = (0, import_react18.useState)("");
+  const [customProtocol, setCustomProtocol] = (0, import_react18.useState)("openai-completions");
+  const [customBaseURL, setCustomBaseURL] = (0, import_react18.useState)("");
+  const [customApiKey, setCustomApiKey] = (0, import_react18.useState)("");
+  const [addingProvider, setAddingProvider] = (0, import_react18.useState)(false);
+  const [providerOrder, setProviderOrder] = (0, import_react18.useState)(() => {
     try {
       const stored = typeof window === "undefined" ? null : window.localStorage.getItem("dsh-model-hub.provider-order");
       const value = stored ? JSON.parse(stored) : [];
@@ -19957,11 +19440,11 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       return [];
     }
   });
-  const [dragProvider, setDragProvider] = (0, import_react19.useState)();
-  const [dragOverProvider, setDragOverProvider] = (0, import_react19.useState)();
-  const providerElements = (0, import_react19.useRef)(/* @__PURE__ */ new Map());
-  const previousProviderTops = (0, import_react19.useRef)(void 0);
-  (0, import_react19.useEffect)(() => {
+  const [dragProvider, setDragProvider] = (0, import_react18.useState)();
+  const [dragOverProvider, setDragOverProvider] = (0, import_react18.useState)();
+  const providerElements = (0, import_react18.useRef)(/* @__PURE__ */ new Map());
+  const previousProviderTops = (0, import_react18.useRef)(void 0);
+  (0, import_react18.useEffect)(() => {
     try {
       if (typeof window !== "undefined") {
         window.localStorage.setItem("dsh-model-hub.provider-order", JSON.stringify(providerOrder));
@@ -19969,10 +19452,10 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
     } catch {
     }
   }, [providerOrder]);
-  const showToast = (0, import_react19.useCallback)((text, isError = false) => {
+  const showToast = (0, import_react18.useCallback)((text, isError = false) => {
     setToast({ text, isError });
   }, []);
-  const loadSnapshot = (0, import_react19.useCallback)(async () => {
+  const loadSnapshot = (0, import_react18.useCallback)(async () => {
     if (!ctx?.remote) {
       setLoading(false);
       return;
@@ -20175,7 +19658,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       setLoading(false);
     }
   }, [ctx, showToast]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     void loadSnapshot();
     if (!ctx?.remote?.$on) return;
     const refresh = () => void loadSnapshot();
@@ -20190,7 +19673,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       for (const dispose of disposers) dispose();
     };
   }, [ctx, loadSnapshot]);
-  const configuredRows = (0, import_react19.useMemo)(() => {
+  const configuredRows = (0, import_react18.useMemo)(() => {
     const listed = rows.filter(
       (r) => r.configured && r.provider !== "deepseek-official" && r.provider !== "deepseek"
     );
@@ -20203,7 +19686,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
       return ai - bi;
     });
   }, [rows, providerOrder]);
-  (0, import_react19.useLayoutEffect)(() => {
+  (0, import_react18.useLayoutEffect)(() => {
     const previousTops = previousProviderTops.current;
     if (!previousTops) return;
     previousProviderTops.current = void 0;
@@ -20483,7 +19966,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
   const activeExpandedRow = configuredRows.find((r) => r.provider === expandedProvider);
   const editingModel = editingModelId === void 0 ? void 0 : draftModels.find((model) => model.id === editingModelId);
   const readOnlyModels = activeExpandedRow?.provider === "deepseek-account" || !activeExpandedRow?.settingsNs ? activeExpandedRow?.catalogModels : void 0;
-  const isExpandedDirty = (0, import_react19.useMemo)(() => {
+  const isExpandedDirty = (0, import_react18.useMemo)(() => {
     if (!activeExpandedRow || activeExpandedRow.provider === "deepseek-account" || !activeExpandedRow.settingsNs) {
       return false;
     }
@@ -20497,7 +19980,7 @@ function ModelsHubSection({ ctx, t: translate, renderSlot }) {
     if (draftApi !== savedApi) return true;
     return JSON.stringify(draftModels) !== JSON.stringify(savedModels);
   }, [activeExpandedRow, draftApi, draftApiKey, draftBaseURL, draftDisplayName, draftModels]);
-  const filteredModels = (0, import_react19.useMemo)(() => {
+  const filteredModels = (0, import_react18.useMemo)(() => {
     const q = modelSearch.trim().toLowerCase();
     return (readOnlyModels ?? draftModels).filter((m) => {
       if (!matchesModel(m, q)) return false;
@@ -22127,7 +21610,7 @@ __export(client_exports6, {
   apply: () => apply6,
   inject: () => inject6
 });
-var import_react20 = require("react");
+var import_react19 = require("react");
 var import_dsh_client_ui_primitives10 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // node_modules/.pnpm/fuzzysort@4.0.2/node_modules/fuzzysort/fuzzysort.js
@@ -23893,12 +23376,12 @@ function createSessionStateStore(ctx) {
   };
 }
 function ModelLabel({ sessionId, available, store, resolveText, model, placement }) {
-  const snapshot2 = (0, import_react20.useSyncExternalStore)(
+  const snapshot2 = (0, import_react19.useSyncExternalStore)(
     (listener) => store.subscribe(sessionId, listener),
     () => store.get(sessionId),
     () => store.get(sessionId)
   );
-  (0, import_react20.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     if (!available || placement !== "trigger") return;
     const abort = new AbortController();
     void store.refresh(sessionId, abort.signal).catch(() => {
@@ -23958,31 +23441,31 @@ function Choice({ label, selected, choose }) {
   ] }) });
 }
 function ModelMenu({ ctx, t, sessionId, store, locked }) {
-  const [pane, setPane] = (0, import_react20.useState)({ kind: "root" });
-  const [snapshot2, setSnapshot] = (0, import_react20.useState)(() => store.get(sessionId));
-  const [draft, setDraft] = (0, import_react20.useState)(() => store.get(sessionId)?.pair ?? {});
-  const [catalog, setCatalog] = (0, import_react20.useState)();
-  const [query, setQuery] = (0, import_react20.useState)("");
-  const [error, setError] = (0, import_react20.useState)("");
-  const [loadError, setLoadError] = (0, import_react20.useState)("");
-  const [saved, setSaved] = (0, import_react20.useState)(false);
-  const [pending, setPending] = (0, import_react20.useState)(false);
-  const [statusAttempt, setStatusAttempt] = (0, import_react20.useState)(0);
-  const [catalogAttempt, setCatalogAttempt] = (0, import_react20.useState)(0);
-  const [loadCatalog, setLoadCatalog] = (0, import_react20.useState)(false);
-  const seat = (0, import_react20.useRef)(null);
-  const modelOptions = (0, import_react20.useRef)(null);
-  const returnTo = (0, import_react20.useRef)("");
-  const initial = (0, import_react20.useRef)(true);
-  const writing = (0, import_react20.useRef)(false);
-  const filtered = (0, import_react20.useMemo)(() => (catalog?.groups ?? []).map((group) => {
+  const [pane, setPane] = (0, import_react19.useState)({ kind: "root" });
+  const [snapshot2, setSnapshot] = (0, import_react19.useState)(() => store.get(sessionId));
+  const [draft, setDraft] = (0, import_react19.useState)(() => store.get(sessionId)?.pair ?? {});
+  const [catalog, setCatalog] = (0, import_react19.useState)();
+  const [query, setQuery] = (0, import_react19.useState)("");
+  const [error, setError] = (0, import_react19.useState)("");
+  const [loadError, setLoadError] = (0, import_react19.useState)("");
+  const [saved, setSaved] = (0, import_react19.useState)(false);
+  const [pending, setPending] = (0, import_react19.useState)(false);
+  const [statusAttempt, setStatusAttempt] = (0, import_react19.useState)(0);
+  const [catalogAttempt, setCatalogAttempt] = (0, import_react19.useState)(0);
+  const [loadCatalog, setLoadCatalog] = (0, import_react19.useState)(false);
+  const seat = (0, import_react19.useRef)(null);
+  const modelOptions = (0, import_react19.useRef)(null);
+  const returnTo = (0, import_react19.useRef)("");
+  const initial = (0, import_react19.useRef)(true);
+  const writing = (0, import_react19.useRef)(false);
+  const filtered = (0, import_react19.useMemo)(() => (catalog?.groups ?? []).map((group) => {
     const index = new TextSearchIndex(group.models, (model) => ({ fuzzy: [model.name, model.id] }));
     return { ...group, models: index.search(query.trim()) };
   }).filter((group) => group.models.length), [catalog, query]);
-  (0, import_react20.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     if (pane.kind === "model" && modelOptions.current) return (0, import_dsh_client_ui_primitives10.observeStickyMenuGroups)(modelOptions.current);
   }, [filtered, pane.kind]);
-  (0, import_react20.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     const abort = new AbortController();
     setLoadError("");
     void store.refresh(sessionId, abort.signal).then((current) => {
@@ -23994,7 +23477,7 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
     });
     return () => abort.abort();
   }, [ctx, sessionId, statusAttempt, store]);
-  (0, import_react20.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     if (!loadCatalog) return;
     const abort = new AbortController();
     setError("");
@@ -24006,7 +23489,7 @@ function ModelMenu({ ctx, t, sessionId, store, locked }) {
     });
     return () => abort.abort();
   }, [ctx, loadCatalog, catalogAttempt]);
-  (0, import_react20.useLayoutEffect)(() => {
+  (0, import_react19.useLayoutEffect)(() => {
     if (initial.current) {
       initial.current = false;
       return;
@@ -24780,7 +24263,7 @@ function OutputStyleIcon({ size = 16 }) {
 }
 
 // packages/modules/output-style/src/client/OutputCard.tsx
-var import_react21 = require("react");
+var import_react20 = require("react");
 
 // packages/modules/output-style/src/client/cards.ts
 var CARD_KINDS = ["insight", "learn", "suggest"];
@@ -24835,12 +24318,12 @@ function inline(text) {
   });
 }
 function OutputCard({ card, label }) {
-  const titleId = (0, import_react21.useId)();
+  const titleId = (0, import_react20.useId)();
   const List2 = card.kind === "suggest" ? "ol" : "ul";
   return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("aside", { className: "dos-card", "data-dos-card": card.kind, "aria-labelledby": titleId, children: [
     /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "dos-card-kicker", id: card.title ? void 0 : titleId, children: label }),
     card.title && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "dos-card-title", id: titleId, children: inline(card.title) }),
-    card.fields.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("dl", { className: "dos-card-fields", children: card.fields.map(({ label: field, body }, index) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_react21.Fragment, { children: [
+    card.fields.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("dl", { className: "dos-card-fields", children: card.fields.map(({ label: field, body }, index) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_react20.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("dt", { children: field }),
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("dd", { children: inline(body) })
     ] }, `${field}-${index}`)) }),
@@ -24867,7 +24350,7 @@ function registerCardFences(ctx, locale) {
 }
 
 // packages/modules/output-style/src/client/settings.tsx
-var import_react23 = require("react");
+var import_react22 = require("react");
 var import_dsh_client_ui_primitives11 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/output-style/src/core/styles.ts
@@ -25043,7 +24526,7 @@ async function rpc5(ctx, endpoint, payload = {}, signal) {
 }
 
 // packages/modules/output-style/src/client/StylePicker.tsx
-var import_react22 = require("react");
+var import_react21 = require("react");
 
 // packages/modules/output-style/src/core/types.ts
 var OUTPUT_STYLE_IDS = [
@@ -25099,16 +24582,16 @@ function glassSpring(progress) {
 // packages/modules/output-style/src/client/StylePicker.tsx
 var import_jsx_runtime18 = require("react/jsx-runtime");
 function StylePicker({ value, onChange, t }) {
-  const name = (0, import_react22.useId)();
+  const name = (0, import_react21.useId)();
   const filterId = `dos-refraction-${name.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const gridRef = (0, import_react22.useRef)(null);
-  const lensRef = (0, import_react22.useRef)(null);
-  const mapRef = (0, import_react22.useRef)(null);
-  const motion = (0, import_react22.useRef)(void 0);
-  (0, import_react22.useLayoutEffect)(() => {
+  const gridRef = (0, import_react21.useRef)(null);
+  const lensRef = (0, import_react21.useRef)(null);
+  const mapRef = (0, import_react21.useRef)(null);
+  const motion = (0, import_react21.useRef)(void 0);
+  (0, import_react21.useLayoutEffect)(() => {
     return () => motion.current?.cancel();
   }, []);
-  (0, import_react22.useLayoutEffect)(() => {
+  (0, import_react21.useLayoutEffect)(() => {
     const grid = gridRef.current;
     const lens = lensRef.current;
     const map = mapRef.current;
@@ -25192,17 +24675,17 @@ function StylePicker({ value, onChange, t }) {
 // packages/modules/output-style/src/client/settings.tsx
 var import_jsx_runtime19 = require("react/jsx-runtime");
 function OutputStyleSettingsSection({ ctx, t }) {
-  const [settings, setSettings] = (0, import_react23.useState)(DEFAULT_SETTINGS);
-  const [appendix, setAppendix] = (0, import_react23.useState)("");
-  const [status, setStatus] = (0, import_react23.useState)(null);
-  const [loaded, setLoaded] = (0, import_react23.useState)(false);
-  const appendixId = (0, import_react23.useId)();
-  const timer = (0, import_react23.useRef)(void 0);
-  const committed = (0, import_react23.useRef)(DEFAULT_SETTINGS);
-  const saves = (0, import_react23.useRef)(Promise.resolve());
-  const revision = (0, import_react23.useRef)(0);
+  const [settings, setSettings] = (0, import_react22.useState)(DEFAULT_SETTINGS);
+  const [appendix, setAppendix] = (0, import_react22.useState)("");
+  const [status, setStatus] = (0, import_react22.useState)(null);
+  const [loaded, setLoaded] = (0, import_react22.useState)(false);
+  const appendixId = (0, import_react22.useId)();
+  const timer = (0, import_react22.useRef)(void 0);
+  const committed = (0, import_react22.useRef)(DEFAULT_SETTINGS);
+  const saves = (0, import_react22.useRef)(Promise.resolve());
+  const revision = (0, import_react22.useRef)(0);
   const preview = renderStylePrompt({ ...settings, customAppendix: appendix });
-  (0, import_react23.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     const controller = new AbortController();
     rpc5(ctx, "settings", {}, controller.signal).then((value) => {
       if (controller.signal.aborted) return;
@@ -26565,7 +26048,7 @@ function flattenDictionary9(source, prefix = "") {
 }
 
 // packages/modules/session-import/src/client/settings.tsx
-var import_react25 = require("react");
+var import_react24 = require("react");
 var import_dsh_client_ui_primitives12 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/session-import/src/core/types.ts
@@ -26581,7 +26064,7 @@ var DEFAULT_MAX_TOOL_OUTPUT_CHARS = 64 * 1024;
 var DEFAULT_MAX_MESSAGE_TEXT_CHARS = 256 * 1024;
 
 // packages/modules/session-import/src/client/harness-logos.tsx
-var import_react24 = require("react");
+var import_react23 = require("react");
 
 // packages/modules/session-import/src/client/assets/logos/antigravity.svg
 var antigravity_default = '<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Antigravity</title><mask height="23" id="lobe-icons-antigravity-0-_R_0_" maskUnits="userSpaceOnUse" width="24" x="0" y="1"><path d="M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z" fill="#fff"></path></mask><g mask="url(#lobe-icons-antigravity-0-_R_0_)"><g filter="url(#lobe-icons-antigravity-1-_R_0_)"><path d="M-1.018-3.992c-.408 3.591 2.686 6.89 6.91 7.37 4.225.48 7.98-2.043 8.387-5.633.408-3.59-2.686-6.89-6.91-7.37-4.225-.479-7.98 2.043-8.387 5.633z" fill="#FFE432"></path></g><g filter="url(#lobe-icons-antigravity-2-_R_0_)"><path d="M15.269 7.747c1.058 4.557 5.691 7.374 10.348 6.293 4.657-1.082 7.575-5.653 6.516-10.21-1.058-4.556-5.691-7.374-10.348-6.292-4.657 1.082-7.575 5.653-6.516 10.21z" fill="#FC413D"></path></g><g filter="url(#lobe-icons-antigravity-3-_R_0_)"><path d="M-12.443 10.804c1.338 4.703 7.36 7.11 13.453 5.378 6.092-1.733 9.947-6.95 8.61-11.652C8.282-.173 2.26-2.58-3.833-.848-9.925.884-13.78 6.1-12.443 10.804z" fill="#00B95C"></path></g><g filter="url(#lobe-icons-antigravity-4-_R_0_)"><path d="M-12.443 10.804c1.338 4.703 7.36 7.11 13.453 5.378 6.092-1.733 9.947-6.95 8.61-11.652C8.282-.173 2.26-2.58-3.833-.848-9.925.884-13.78 6.1-12.443 10.804z" fill="#00B95C"></path></g><g filter="url(#lobe-icons-antigravity-5-_R_0_)"><path d="M-7.608 14.703c3.352 3.424 9.126 3.208 12.896-.483 3.77-3.69 4.108-9.459.756-12.883C2.69-2.087-3.083-1.871-6.853 1.82c-3.77 3.69-4.108 9.458-.755 12.883z" fill="#00B95C"></path></g><g filter="url(#lobe-icons-antigravity-6-_R_0_)"><path d="M9.932 27.617c1.04 4.482 5.384 7.303 9.7 6.3 4.316-1.002 6.971-5.448 5.93-9.93-1.04-4.483-5.384-7.304-9.7-6.301-4.316 1.002-6.971 5.448-5.93 9.93z" fill="#3186FF"></path></g><g filter="url(#lobe-icons-antigravity-7-_R_0_)"><path d="M2.572-8.185C.392-3.329 2.778 2.472 7.9 4.771c5.122 2.3 11.042.227 13.222-4.63 2.18-4.855-.205-10.656-5.327-12.955-5.122-2.3-11.042-.227-13.222 4.63z" fill="#FBBC04"></path></g><g filter="url(#lobe-icons-antigravity-8-_R_0_)"><path d="M-3.267 38.686c-5.277-2.072 3.742-19.117 5.984-24.83 2.243-5.712 8.34-8.664 13.616-6.592 5.278 2.071 11.533 13.482 9.29 19.195-2.242 5.713-23.613 14.298-28.89 12.227z" fill="#3186FF"></path></g><g filter="url(#lobe-icons-antigravity-9-_R_0_)"><path d="M28.71 17.471c-1.413 1.649-5.1.808-8.236-1.878-3.135-2.687-4.531-6.201-3.118-7.85 1.412-1.649 5.1-.808 8.235 1.878s4.532 6.2 3.119 7.85z" fill="#749BFF"></path></g><g filter="url(#lobe-icons-antigravity-10-_R_0_)"><path d="M18.163 9.077c5.81 3.93 12.502 4.19 14.946.577 2.443-3.612-.287-9.727-6.098-13.658-5.81-3.931-12.502-4.19-14.946-.577-2.443 3.612.287 9.727 6.098 13.658z" fill="#FC413D"></path></g><g filter="url(#lobe-icons-antigravity-11-_R_0_)"><path d="M-.915 2.684c-1.44 3.473-.97 6.967 1.05 7.804 2.02.837 4.824-1.3 6.264-4.772 1.44-3.473.97-6.967-1.05-7.804-2.02-.837-4.824 1.3-6.264 4.772z" fill="#FFEE48"></path></g></g><defs><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="17.587" id="lobe-icons-antigravity-1-_R_0_" width="19.838" x="-3.288" y="-11.917"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="1.117"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="38.565" id="lobe-icons-antigravity-2-_R_0_" width="38.9" x="4.251" y="-13.493"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="5.4"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="36.517" id="lobe-icons-antigravity-3-_R_0_" width="40.955" x="-21.889" y="-10.592"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="4.591"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="36.517" id="lobe-icons-antigravity-4-_R_0_" width="40.955" x="-21.889" y="-10.592"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="4.591"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="36.595" id="lobe-icons-antigravity-5-_R_0_" width="36.632" x="-19.099" y="-10.278"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="4.591"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="34.087" id="lobe-icons-antigravity-6-_R_0_" width="33.533" x=".981" y="8.758"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="4.363"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="35.276" id="lobe-icons-antigravity-7-_R_0_" width="35.978" x="-6.143" y="-21.659"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="3.954"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="46.523" id="lobe-icons-antigravity-8-_R_0_" width="45.114" x="-11.96" y="-.46"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="3.531"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="24.054" id="lobe-icons-antigravity-9-_R_0_" width="25.094" x="10.485" y=".58"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="3.159"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="30.007" id="lobe-icons-antigravity-10-_R_0_" width="33.508" x="5.833" y="-12.467"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="2.669"></feGaussianBlur></filter><filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="26.151" id="lobe-icons-antigravity-11-_R_0_" width="22.194" x="-8.355" y="-8.876"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feGaussianBlur result="effect1_foregroundBlur_977_115" stdDeviation="3.303"></feGaussianBlur></filter></defs></svg>';
@@ -26663,10 +26146,10 @@ var OFFICIAL_LOGOS = {
   "kimi-code": parseSvgAsset2(kimi_code_default2)
 };
 function HarnessLogo({ id: id2, size = 15, muted = false, className }) {
-  const uid = (0, import_react24.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const uid = (0, import_react23.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
   const asset = OFFICIAL_LOGOS[id2];
   const cls = ["dsi-harness-logo", muted ? "dsi-harness-logo--muted" : "", className ?? ""].filter(Boolean).join(" ");
-  const scopedHtml = (0, import_react24.useMemo)(
+  const scopedHtml = (0, import_react23.useMemo)(
     () => asset.hasIds ? scopeSvgIds2(asset.innerHtml, `dsi-${uid}`) : asset.innerHtml,
     [asset, uid]
   );
@@ -26744,17 +26227,17 @@ function formatRelativeOrDate(ts, locale) {
   }
 }
 function SessionImportSettingsSection({ ctx, t }) {
-  const [snapshot2, setSnapshot] = (0, import_react25.useState)(() => cachedClientSnapshot);
-  const [loading, setLoading] = (0, import_react25.useState)(() => cachedClientSnapshot === null);
-  const [scanning, setScanning] = (0, import_react25.useState)(false);
-  const [importing, setImporting] = (0, import_react25.useState)(false);
-  const [error, setError] = (0, import_react25.useState)("");
-  const [notice, setNotice] = (0, import_react25.useState)("");
-  const [activeHarness, setActiveHarness] = (0, import_react25.useState)("all");
-  const [query, setQuery] = (0, import_react25.useState)("");
-  const [sortOrder, setSortOrder] = (0, import_react25.useState)("newest");
-  const [showAdvanced, setShowAdvanced] = (0, import_react25.useState)(false);
-  const [customPathDrafts, setCustomPathDrafts] = (0, import_react25.useState)(() => {
+  const [snapshot2, setSnapshot] = (0, import_react24.useState)(() => cachedClientSnapshot);
+  const [loading, setLoading] = (0, import_react24.useState)(() => cachedClientSnapshot === null);
+  const [scanning, setScanning] = (0, import_react24.useState)(false);
+  const [importing, setImporting] = (0, import_react24.useState)(false);
+  const [error, setError] = (0, import_react24.useState)("");
+  const [notice, setNotice] = (0, import_react24.useState)("");
+  const [activeHarness, setActiveHarness] = (0, import_react24.useState)("all");
+  const [query, setQuery] = (0, import_react24.useState)("");
+  const [sortOrder, setSortOrder] = (0, import_react24.useState)("newest");
+  const [showAdvanced, setShowAdvanced] = (0, import_react24.useState)(false);
+  const [customPathDrafts, setCustomPathDrafts] = (0, import_react24.useState)(() => {
     const drafts = {};
     if (cachedClientSnapshot) {
       for (const h of cachedClientSnapshot.harnesses) {
@@ -26763,13 +26246,13 @@ function SessionImportSettingsSection({ ctx, t }) {
     }
     return drafts;
   });
-  const [selectedKeys, setSelectedKeys] = (0, import_react25.useState)(() => /* @__PURE__ */ new Set());
-  const [expandedProjects, setExpandedProjects] = (0, import_react25.useState)(() => /* @__PURE__ */ new Set());
-  const [previewLoading, setPreviewLoading] = (0, import_react25.useState)(false);
-  const [previewData, setPreviewData] = (0, import_react25.useState)(null);
-  const sortId = (0, import_react25.useId)();
+  const [selectedKeys, setSelectedKeys] = (0, import_react24.useState)(() => /* @__PURE__ */ new Set());
+  const [expandedProjects, setExpandedProjects] = (0, import_react24.useState)(() => /* @__PURE__ */ new Set());
+  const [previewLoading, setPreviewLoading] = (0, import_react24.useState)(false);
+  const [previewData, setPreviewData] = (0, import_react24.useState)(null);
+  const sortId = (0, import_react24.useId)();
   const activeLocale = ctx?.locale?.getSnapshot?.()?.active ?? "zh";
-  const runScan = (0, import_react25.useCallback)(
+  const runScan = (0, import_react24.useCallback)(
     async (force = false, signal) => {
       if (force || !cachedClientSnapshot) {
         setScanning(true);
@@ -26808,19 +26291,19 @@ function SessionImportSettingsSection({ ctx, t }) {
     },
     [ctx, t]
   );
-  (0, import_react25.useEffect)(() => {
+  (0, import_react24.useEffect)(() => {
     const controller = new AbortController();
     void runScan(false, controller.signal);
     return () => controller.abort();
   }, [runScan]);
   const settings = snapshot2?.settings ?? DEFAULT_IMPORT_SETTINGS;
   const harnesses = snapshot2?.harnesses ?? [];
-  const harnessNameMap = (0, import_react25.useMemo)(() => {
+  const harnessNameMap = (0, import_react24.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const h of harnesses) map.set(h.id, { shortName: h.shortName, accent: h.accent });
     return map;
   }, [harnesses]);
-  const filteredProjects = (0, import_react25.useMemo)(() => {
+  const filteredProjects = (0, import_react24.useMemo)(() => {
     if (!snapshot2) return [];
     const needle = query.trim().toLowerCase();
     const out = [];
@@ -26846,11 +26329,11 @@ function SessionImportSettingsSection({ ctx, t }) {
     out.sort((a, b) => sortOrder === "newest" ? b.updatedAt - a.updatedAt : a.updatedAt - b.updatedAt);
     return out;
   }, [activeHarness, query, snapshot2, sortOrder]);
-  const visibleSessions = (0, import_react25.useMemo)(
+  const visibleSessions = (0, import_react24.useMemo)(
     () => filteredProjects.flatMap((p) => p.sessions),
     [filteredProjects]
   );
-  const toggleSession = (0, import_react25.useCallback)((sourceKey, checked) => {
+  const toggleSession = (0, import_react24.useCallback)((sourceKey, checked) => {
     setSelectedKeys((prev) => {
       const next = new Set(prev);
       if (checked) next.add(sourceKey);
@@ -26858,7 +26341,7 @@ function SessionImportSettingsSection({ ctx, t }) {
       return next;
     });
   }, []);
-  const toggleProject = (0, import_react25.useCallback)((project, checked) => {
+  const toggleProject = (0, import_react24.useCallback)((project, checked) => {
     setSelectedKeys((prev) => {
       const next = new Set(prev);
       for (const s of project.sessions) {
@@ -26868,7 +26351,7 @@ function SessionImportSettingsSection({ ctx, t }) {
       return next;
     });
   }, []);
-  const toggleExpandProject = (0, import_react25.useCallback)((projectKey) => {
+  const toggleExpandProject = (0, import_react24.useCallback)((projectKey) => {
     setExpandedProjects((prev) => {
       const next = new Set(prev);
       if (next.has(projectKey)) next.delete(projectKey);
@@ -26876,7 +26359,7 @@ function SessionImportSettingsSection({ ctx, t }) {
       return next;
     });
   }, []);
-  const selectAllVisibleUnimported = (0, import_react25.useCallback)(() => {
+  const selectAllVisibleUnimported = (0, import_react24.useCallback)(() => {
     setSelectedKeys((prev) => {
       const next = new Set(prev);
       for (const s of visibleSessions) {
@@ -26885,10 +26368,10 @@ function SessionImportSettingsSection({ ctx, t }) {
       return next;
     });
   }, [visibleSessions]);
-  const clearSelection = (0, import_react25.useCallback)(() => {
+  const clearSelection = (0, import_react24.useCallback)(() => {
     setSelectedKeys(/* @__PURE__ */ new Set());
   }, []);
-  const patchSettings = (0, import_react25.useCallback)(
+  const patchSettings = (0, import_react24.useCallback)(
     async (patch, rescanAfter = false) => {
       setError("");
       try {
@@ -26907,7 +26390,7 @@ function SessionImportSettingsSection({ ctx, t }) {
     },
     [ctx, runScan, t]
   );
-  const refreshHostCatalogs = (0, import_react25.useCallback)(async () => {
+  const refreshHostCatalogs = (0, import_react24.useCallback)(async () => {
     try {
       const sessionsSvc = ctx?.get?.("sessions") ?? ctx?.sessions;
       const workspacesSvc = ctx?.get?.("workspaces") ?? ctx?.workspaces;
@@ -26918,7 +26401,7 @@ function SessionImportSettingsSection({ ctx, t }) {
     } catch {
     }
   }, [ctx]);
-  const handleImportProjectOnly = (0, import_react25.useCallback)(
+  const handleImportProjectOnly = (0, import_react24.useCallback)(
     async (cwd) => {
       setImporting(true);
       setError("");
@@ -26940,7 +26423,7 @@ function SessionImportSettingsSection({ ctx, t }) {
     },
     [ctx, refreshHostCatalogs, runScan, t]
   );
-  const handleImportSelected = (0, import_react25.useCallback)(async () => {
+  const handleImportSelected = (0, import_react24.useCallback)(async () => {
     if (!snapshot2 || selectedKeys.size === 0) return;
     const allSessionsByKey = /* @__PURE__ */ new Map();
     for (const p of snapshot2.projects) {
@@ -26995,7 +26478,7 @@ function SessionImportSettingsSection({ ctx, t }) {
     snapshot2,
     t
   ]);
-  const handlePreview = (0, import_react25.useCallback)(
+  const handlePreview = (0, import_react24.useCallback)(
     async (session) => {
       setPreviewLoading(true);
       setPreviewData(null);
@@ -27014,7 +26497,7 @@ function SessionImportSettingsSection({ ctx, t }) {
     },
     [ctx, t]
   );
-  const handleClearHistory = (0, import_react25.useCallback)(async () => {
+  const handleClearHistory = (0, import_react24.useCallback)(async () => {
     setError("");
     setNotice("");
     try {
@@ -27025,7 +26508,7 @@ function SessionImportSettingsSection({ ctx, t }) {
       setError(cause instanceof Error ? cause.message : t("errors.save"));
     }
   }, [ctx, runScan, t]);
-  const selectedStats = (0, import_react25.useMemo)(() => {
+  const selectedStats = (0, import_react24.useMemo)(() => {
     if (!snapshot2 || selectedKeys.size === 0) return { sessions: 0, newProjects: 0 };
     const newProjKeys = /* @__PURE__ */ new Set();
     let count = 0;
@@ -27955,7 +27438,7 @@ __export(client_exports9, {
   inject: () => inject9,
   rpc: () => rpc7
 });
-var import_react28 = require("react");
+var import_react27 = require("react");
 var import_dsh_client_ui_primitives16 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/share/locale/de.json
@@ -28727,7 +28210,7 @@ var zh_default10 = {
 };
 
 // packages/modules/share/src/client/ExportModal.tsx
-var import_react26 = require("react");
+var import_react25 = require("react");
 var import_dsh_client_ui_primitives14 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/share/src/core/types.ts
@@ -29481,30 +28964,30 @@ function ExportModal({
   onClose,
   onNotify
 }) {
-  const [loading, setLoading] = (0, import_react26.useState)(true);
-  const [loadError, setLoadError] = (0, import_react26.useState)(null);
-  const [info, setInfo] = (0, import_react26.useState)(null);
-  const [titleDraft, setTitleDraft] = (0, import_react26.useState)("");
-  const [mode, setMode] = (0, import_react26.useState)("all");
-  const [selectedSet, setSelectedSet] = (0, import_react26.useState)(/* @__PURE__ */ new Set());
-  const [rangeText, setRangeText] = (0, import_react26.useState)("");
-  const [rangeError, setRangeError] = (0, import_react26.useState)(false);
-  const [includeDescendants, setIncludeDescendants] = (0, import_react26.useState)(settings.defaultIncludeDescendants);
-  const [exporting, setExporting] = (0, import_react26.useState)(false);
-  const [exportError, setExportError] = (0, import_react26.useState)(null);
-  const [doneFilename, setDoneFilename] = (0, import_react26.useState)(null);
-  const [scrollFade, setScrollFade] = (0, import_react26.useState)({ top: false, bottom: false });
-  const lastClickedTurnRef = (0, import_react26.useRef)(null);
-  const abortRef = (0, import_react26.useRef)(null);
-  const turnListRef = (0, import_react26.useRef)(null);
-  const updateScrollFade = (0, import_react26.useCallback)(() => {
+  const [loading, setLoading] = (0, import_react25.useState)(true);
+  const [loadError, setLoadError] = (0, import_react25.useState)(null);
+  const [info, setInfo] = (0, import_react25.useState)(null);
+  const [titleDraft, setTitleDraft] = (0, import_react25.useState)("");
+  const [mode, setMode] = (0, import_react25.useState)("all");
+  const [selectedSet, setSelectedSet] = (0, import_react25.useState)(/* @__PURE__ */ new Set());
+  const [rangeText, setRangeText] = (0, import_react25.useState)("");
+  const [rangeError, setRangeError] = (0, import_react25.useState)(false);
+  const [includeDescendants, setIncludeDescendants] = (0, import_react25.useState)(settings.defaultIncludeDescendants);
+  const [exporting, setExporting] = (0, import_react25.useState)(false);
+  const [exportError, setExportError] = (0, import_react25.useState)(null);
+  const [doneFilename, setDoneFilename] = (0, import_react25.useState)(null);
+  const [scrollFade, setScrollFade] = (0, import_react25.useState)({ top: false, bottom: false });
+  const lastClickedTurnRef = (0, import_react25.useRef)(null);
+  const abortRef = (0, import_react25.useRef)(null);
+  const turnListRef = (0, import_react25.useRef)(null);
+  const updateScrollFade = (0, import_react25.useCallback)(() => {
     const el = turnListRef.current;
     if (!el) return;
     const top = el.scrollTop > 4;
     const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 4;
     setScrollFade((prev) => prev.top === top && prev.bottom === bottom ? prev : { top, bottom });
   }, []);
-  (0, import_react26.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     const ac = new AbortController();
     abortRef.current = ac;
     setLoading(true);
@@ -29530,15 +29013,15 @@ function ExportModal({
     };
   }, [ctx, sessionId]);
   const totalTurns = info?.turns.length ?? 0;
-  (0, import_react26.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     const raf = requestAnimationFrame(updateScrollFade);
     return () => cancelAnimationFrame(raf);
   }, [totalTurns, mode, loading, doneFilename, updateScrollFade]);
-  const selectedSorted = (0, import_react26.useMemo)(
+  const selectedSorted = (0, import_react25.useMemo)(
     () => [...selectedSet].sort((a, b) => a - b),
     [selectedSet]
   );
-  const applyMode = (0, import_react26.useCallback)(
+  const applyMode = (0, import_react25.useCallback)(
     (nextMode) => {
       setMode(nextMode);
       setRangeError(false);
@@ -29866,7 +29349,7 @@ function ExportModal({
 }
 
 // packages/modules/share/src/client/ImportModal.tsx
-var import_react27 = require("react");
+var import_react26 = require("react");
 var import_dsh_client_ui_primitives15 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // node_modules/.pnpm/fflate@0.8.4/node_modules/fflate/esm/browser.js
@@ -30497,11 +29980,11 @@ function previewShareArchive(bytes, filename, options2) {
 // packages/modules/share/src/client/ImportModal.tsx
 var import_jsx_runtime24 = require("react/jsx-runtime");
 function useFallbackWorkspaces(ctx) {
-  const [items, setItems] = (0, import_react27.useState)(() => {
+  const [items, setItems] = (0, import_react26.useState)(() => {
     const ws = ctx?.get?.("workspaces") ?? ctx?.workspaces;
     return ws?.list?.getSnapshot?.()?.items ?? [];
   });
-  (0, import_react27.useEffect)(() => {
+  (0, import_react26.useEffect)(() => {
     const ws = ctx?.get?.("workspaces") ?? ctx?.workspaces;
     const list = ws?.list;
     if (!list?.subscribe) return;
@@ -30526,7 +30009,7 @@ function ImportModal({
   const slotWorkspaces = useWorkspaces ? useWorkspaces((s) => s.items) : void 0;
   const workspaces = slotWorkspaces ?? fallbackWorkspaces;
   const activeSessionId = useSessions ? useSessions((s) => Object.values(s.byId ?? {}).find((item) => (item?.retainedBy?.mainView ?? 0) > 0)?.id) : void 0;
-  const [workspaceId, setWorkspaceId] = (0, import_react27.useState)(() => {
+  const [workspaceId, setWorkspaceId] = (0, import_react26.useState)(() => {
     if (initialWorkspaceId) return initialWorkspaceId;
     if (activeSessionId) {
       const match = workspaces.find((w) => w.sessionIds?.includes(activeSessionId));
@@ -30534,7 +30017,7 @@ function ImportModal({
     }
     return workspaces[0]?.workspaceId;
   });
-  (0, import_react27.useEffect)(() => {
+  (0, import_react26.useEffect)(() => {
     if (!workspaceId && workspaces.length > 0) {
       if (initialWorkspaceId && workspaces.some((w) => w.workspaceId === initialWorkspaceId)) {
         setWorkspaceId(initialWorkspaceId);
@@ -30550,40 +30033,40 @@ function ImportModal({
       setWorkspaceId(workspaces[0]?.workspaceId);
     }
   }, [activeSessionId, initialWorkspaceId, workspaceId, workspaces]);
-  const [file, setFile] = (0, import_react27.useState)(null);
-  const [preview, setPreview] = (0, import_react27.useState)(null);
-  const [previewing, setPreviewing] = (0, import_react27.useState)(false);
-  const [dragOver, setDragOver] = (0, import_react27.useState)(false);
-  const [titleDraft, setTitleDraft] = (0, import_react27.useState)("");
-  const [showTurnFilter, setShowTurnFilter] = (0, import_react27.useState)(false);
-  const [selectedTurns, setSelectedTurns] = (0, import_react27.useState)(/* @__PURE__ */ new Set());
-  const [pickerOpen, setPickerOpen] = (0, import_react27.useState)(false);
-  const [phase, setPhase] = (0, import_react27.useState)({ kind: "editing", error: null });
-  const [scrollFade, setScrollFade] = (0, import_react27.useState)({ top: false, bottom: false });
-  const fileInputRef = (0, import_react27.useRef)(null);
-  const workspaceBtnRef = (0, import_react27.useRef)(null);
-  const requestAbortRef = (0, import_react27.useRef)(null);
-  const turnListRef = (0, import_react27.useRef)(null);
-  const updateScrollFade = (0, import_react27.useCallback)(() => {
+  const [file, setFile] = (0, import_react26.useState)(null);
+  const [preview, setPreview] = (0, import_react26.useState)(null);
+  const [previewing, setPreviewing] = (0, import_react26.useState)(false);
+  const [dragOver, setDragOver] = (0, import_react26.useState)(false);
+  const [titleDraft, setTitleDraft] = (0, import_react26.useState)("");
+  const [showTurnFilter, setShowTurnFilter] = (0, import_react26.useState)(false);
+  const [selectedTurns, setSelectedTurns] = (0, import_react26.useState)(/* @__PURE__ */ new Set());
+  const [pickerOpen, setPickerOpen] = (0, import_react26.useState)(false);
+  const [phase, setPhase] = (0, import_react26.useState)({ kind: "editing", error: null });
+  const [scrollFade, setScrollFade] = (0, import_react26.useState)({ top: false, bottom: false });
+  const fileInputRef = (0, import_react26.useRef)(null);
+  const workspaceBtnRef = (0, import_react26.useRef)(null);
+  const requestAbortRef = (0, import_react26.useRef)(null);
+  const turnListRef = (0, import_react26.useRef)(null);
+  const updateScrollFade = (0, import_react26.useCallback)(() => {
     const el = turnListRef.current;
     if (!el) return;
     const top = el.scrollTop > 4;
     const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 4;
     setScrollFade((prev) => prev.top === top && prev.bottom === bottom ? prev : { top, bottom });
   }, []);
-  (0, import_react27.useEffect)(() => {
+  (0, import_react26.useEffect)(() => {
     if (!showTurnFilter) return;
     const raf = requestAnimationFrame(updateScrollFade);
     return () => cancelAnimationFrame(raf);
   }, [showTurnFilter, preview, updateScrollFade]);
-  (0, import_react27.useEffect)(() => () => {
+  (0, import_react26.useEffect)(() => () => {
     requestAbortRef.current?.abort();
   }, []);
-  const selectedWorkspace = (0, import_react27.useMemo)(
+  const selectedWorkspace = (0, import_react26.useMemo)(
     () => workspaces.find((w) => w.workspaceId === workspaceId),
     [workspaceId, workspaces]
   );
-  const workspaceMenuItems = (0, import_react27.useMemo)(
+  const workspaceMenuItems = (0, import_react26.useMemo)(
     () => workspaces.map((w) => ({
       id: w.workspaceId,
       icon: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_dsh_client_ui_primitives15.IconFolderCloseRegular, { size: 16 }),
@@ -31760,8 +31243,8 @@ function hookNativeExportMenuLabel(ctx) {
 }
 function ShareOverlayHost(props) {
   const { ctx, store, t, useWorkspaces, useSessions, renderFactorySlot } = props;
-  const [snap, setSnap] = (0, import_react28.useState)(() => store.getSnapshot());
-  (0, import_react28.useEffect)(() => store.subscribe(() => setSnap(store.getSnapshot())), [store]);
+  const [snap, setSnap] = (0, import_react27.useState)(() => store.getSnapshot());
+  (0, import_react27.useEffect)(() => store.subscribe(() => setSnap(store.getSnapshot())), [store]);
   return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
     snap.exportRequest && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       ExportModal,
@@ -32161,7 +31644,7 @@ async function attachSideContext(ctx, payload, signal) {
 }
 
 // packages/modules/side-question/src/client/SelectionPill.tsx
-var import_react29 = require("react");
+var import_react28 = require("react");
 var import_jsx_runtime26 = require("react/jsx-runtime");
 var MAX_DOM_EXCERPT_CHARS = 6e3;
 function captureSelectedMessageExcerpt() {
@@ -34142,7 +33625,7 @@ function flattenDictionary12(source, prefix = "", target = {}) {
 }
 
 // packages/modules/skill-manager/src/client/SkillsSettingsPage.tsx
-var import_react30 = __toESM(require("react"), 1);
+var import_react29 = __toESM(require("react"), 1);
 var import_dsh_client_ui_primitives17 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/skill-manager/src/client/rpc.ts
@@ -34244,8 +33727,8 @@ function SkillRow({
   onOpenDir,
   onRequestUninstall
 }) {
-  const [overrideMenuOpen, setOverrideMenuOpen] = (0, import_react30.useState)(false);
-  const [moreMenuOpen, setMoreMenuOpen] = (0, import_react30.useState)(false);
+  const [overrideMenuOpen, setOverrideMenuOpen] = (0, import_react29.useState)(false);
+  const [moreMenuOpen, setMoreMenuOpen] = (0, import_react29.useState)(false);
   const overrideLabel = t(`skills.override.mode.${skill.workspaceOverride}`);
   const targetDir = skill.baseDir ?? skill.entryPath;
   const hasSecondaryActions = Boolean(targetDir) || skill.removable;
@@ -34400,53 +33883,53 @@ function SkillRow({
   ] });
 }
 function SkillsSettingsPage({ ctx, t }) {
-  const viewId = import_react30.default.useId();
-  const [activeView, setActiveView] = (0, import_react30.useState)("installed");
-  const [catalog, setCatalog] = (0, import_react30.useState)(null);
-  const [selectedWorkspace, setSelectedWorkspace] = (0, import_react30.useState)(null);
-  const [loading, setLoading] = (0, import_react30.useState)(true);
-  const [busyKey, setBusyKey] = (0, import_react30.useState)(null);
-  const [error, setError] = (0, import_react30.useState)("");
-  const [toast, setToast] = (0, import_react30.useState)(null);
-  const [scopeMenuOpen, setScopeMenuOpen] = (0, import_react30.useState)(false);
-  const [filterMenuOpen, setFilterMenuOpen] = (0, import_react30.useState)(false);
-  const [filterTab, setFilterTab] = (0, import_react30.useState)("all");
-  const [query, setQuery] = (0, import_react30.useState)("");
-  const [expandedKey, setExpandedKey] = (0, import_react30.useState)(null);
-  const [detailMap, setDetailMap] = (0, import_react30.useState)({});
-  const [detailLoading, setDetailLoading] = (0, import_react30.useState)(null);
-  const [uninstallTarget, setUninstallTarget] = (0, import_react30.useState)(null);
-  const [showAddWs, setShowAddWs] = (0, import_react30.useState)(false);
-  const [newWsPath, setNewWsPath] = (0, import_react30.useState)("");
-  const [newWsTitle, setNewWsTitle] = (0, import_react30.useState)("");
-  const pageTopRef = (0, import_react30.useRef)(null);
-  const marketForceRefreshRef = (0, import_react30.useRef)(false);
-  const [marketPageData, setMarketPageData] = (0, import_react30.useState)(null);
-  const [marketSources, setMarketSources] = (0, import_react30.useState)(null);
-  const [marketLoading, setMarketLoading] = (0, import_react30.useState)(false);
-  const [marketLoaded, setMarketLoaded] = (0, import_react30.useState)(false);
-  const [marketReloadSeq, setMarketReloadSeq] = (0, import_react30.useState)(0);
-  const [marketPage, setMarketPage] = (0, import_react30.useState)(1);
-  const [marketFilter, setMarketFilter] = (0, import_react30.useState)("all");
-  const [marketFilterMenuOpen, setMarketFilterMenuOpen] = (0, import_react30.useState)(false);
-  const [marketQuery, setMarketQuery] = (0, import_react30.useState)("");
-  const [debouncedMarketQuery, setDebouncedMarketQuery] = (0, import_react30.useState)("");
-  const [marketLoadError, setMarketLoadError] = (0, import_react30.useState)("");
-  const [marketActionError, setMarketActionError] = (0, import_react30.useState)("");
-  const [staleHost, setStaleHost] = (0, import_react30.useState)(false);
-  const [marketBusy, setMarketBusy] = (0, import_react30.useState)(null);
-  const [showSourcesModal, setShowSourcesModal] = (0, import_react30.useState)(false);
-  const [sourceRepoInput, setSourceRepoInput] = (0, import_react30.useState)("");
-  const [sourceDirInput, setSourceDirInput] = (0, import_react30.useState)("");
-  const [sourceModalError, setSourceModalError] = (0, import_react30.useState)("");
-  const pushToast = (0, import_react30.useCallback)((text, tone = "success") => {
+  const viewId = import_react29.default.useId();
+  const [activeView, setActiveView] = (0, import_react29.useState)("installed");
+  const [catalog, setCatalog] = (0, import_react29.useState)(null);
+  const [selectedWorkspace, setSelectedWorkspace] = (0, import_react29.useState)(null);
+  const [loading, setLoading] = (0, import_react29.useState)(true);
+  const [busyKey, setBusyKey] = (0, import_react29.useState)(null);
+  const [error, setError] = (0, import_react29.useState)("");
+  const [toast, setToast] = (0, import_react29.useState)(null);
+  const [scopeMenuOpen, setScopeMenuOpen] = (0, import_react29.useState)(false);
+  const [filterMenuOpen, setFilterMenuOpen] = (0, import_react29.useState)(false);
+  const [filterTab, setFilterTab] = (0, import_react29.useState)("all");
+  const [query, setQuery] = (0, import_react29.useState)("");
+  const [expandedKey, setExpandedKey] = (0, import_react29.useState)(null);
+  const [detailMap, setDetailMap] = (0, import_react29.useState)({});
+  const [detailLoading, setDetailLoading] = (0, import_react29.useState)(null);
+  const [uninstallTarget, setUninstallTarget] = (0, import_react29.useState)(null);
+  const [showAddWs, setShowAddWs] = (0, import_react29.useState)(false);
+  const [newWsPath, setNewWsPath] = (0, import_react29.useState)("");
+  const [newWsTitle, setNewWsTitle] = (0, import_react29.useState)("");
+  const pageTopRef = (0, import_react29.useRef)(null);
+  const marketForceRefreshRef = (0, import_react29.useRef)(false);
+  const [marketPageData, setMarketPageData] = (0, import_react29.useState)(null);
+  const [marketSources, setMarketSources] = (0, import_react29.useState)(null);
+  const [marketLoading, setMarketLoading] = (0, import_react29.useState)(false);
+  const [marketLoaded, setMarketLoaded] = (0, import_react29.useState)(false);
+  const [marketReloadSeq, setMarketReloadSeq] = (0, import_react29.useState)(0);
+  const [marketPage, setMarketPage] = (0, import_react29.useState)(1);
+  const [marketFilter, setMarketFilter] = (0, import_react29.useState)("all");
+  const [marketFilterMenuOpen, setMarketFilterMenuOpen] = (0, import_react29.useState)(false);
+  const [marketQuery, setMarketQuery] = (0, import_react29.useState)("");
+  const [debouncedMarketQuery, setDebouncedMarketQuery] = (0, import_react29.useState)("");
+  const [marketLoadError, setMarketLoadError] = (0, import_react29.useState)("");
+  const [marketActionError, setMarketActionError] = (0, import_react29.useState)("");
+  const [staleHost, setStaleHost] = (0, import_react29.useState)(false);
+  const [marketBusy, setMarketBusy] = (0, import_react29.useState)(null);
+  const [showSourcesModal, setShowSourcesModal] = (0, import_react29.useState)(false);
+  const [sourceRepoInput, setSourceRepoInput] = (0, import_react29.useState)("");
+  const [sourceDirInput, setSourceDirInput] = (0, import_react29.useState)("");
+  const [sourceModalError, setSourceModalError] = (0, import_react29.useState)("");
+  const pushToast = (0, import_react29.useCallback)((text, tone = "success") => {
     setToast({ seq: Date.now(), text, tone });
   }, []);
-  const refreshMarket = (0, import_react30.useCallback)((force = false) => {
+  const refreshMarket = (0, import_react29.useCallback)((force = false) => {
     if (force) marketForceRefreshRef.current = true;
     setMarketReloadSeq((seq) => seq + 1);
   }, []);
-  (0, import_react30.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     const trimmed = marketQuery.trim();
     if (!trimmed) {
       setDebouncedMarketQuery("");
@@ -34457,10 +33940,10 @@ function SkillsSettingsPage({ ctx, t }) {
     }, 200);
     return () => clearTimeout(timer);
   }, [marketQuery]);
-  (0, import_react30.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     setMarketPage(1);
   }, [debouncedMarketQuery, marketFilter]);
-  const loadCatalog = (0, import_react30.useCallback)(
+  const loadCatalog = (0, import_react29.useCallback)(
     async (workspacePath, signal) => {
       try {
         const res = await rpc8(
@@ -34481,7 +33964,7 @@ function SkillsSettingsPage({ ctx, t }) {
     },
     [ctx, t]
   );
-  (0, import_react30.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     const controller = new AbortController();
     setLoading(true);
     setExpandedKey(null);
@@ -34489,7 +33972,7 @@ function SkillsSettingsPage({ ctx, t }) {
     void loadCatalog(selectedWorkspace, controller.signal);
     return () => controller.abort();
   }, [loadCatalog, selectedWorkspace]);
-  (0, import_react30.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     if (activeView !== "market" && !marketLoaded) return;
     const controller = new AbortController();
     const signal = controller.signal;
@@ -34535,11 +34018,11 @@ function SkillsSettingsPage({ ctx, t }) {
     );
     return () => controller.abort();
   }, [activeView, ctx, debouncedMarketQuery, marketFilter, marketLoaded, marketPage, marketReloadSeq]);
-  const activeWorkspace = (0, import_react30.useMemo)(
+  const activeWorkspace = (0, import_react29.useMemo)(
     () => catalog?.workspaces.find((w) => w.path === selectedWorkspace) ?? null,
     [catalog?.workspaces, selectedWorkspace]
   );
-  const handleToggleGlobal = (0, import_react30.useCallback)(
+  const handleToggleGlobal = (0, import_react29.useCallback)(
     async (skill, enabled) => {
       setBusyKey(skill.key);
       setError("");
@@ -34563,7 +34046,7 @@ function SkillsSettingsPage({ ctx, t }) {
     },
     [ctx, t]
   );
-  const handleSetOverride = (0, import_react30.useCallback)(
+  const handleSetOverride = (0, import_react29.useCallback)(
     async (skill, override) => {
       if (!selectedWorkspace) return;
       setBusyKey(skill.key);
@@ -34589,7 +34072,7 @@ function SkillsSettingsPage({ ctx, t }) {
     },
     [activeWorkspace?.title, ctx, selectedWorkspace, t]
   );
-  const handleResetWorkspace = (0, import_react30.useCallback)(async () => {
+  const handleResetWorkspace = (0, import_react29.useCallback)(async () => {
     if (!selectedWorkspace) return;
     setBusyKey("__reset_ws__");
     setError("");
@@ -34605,7 +34088,7 @@ function SkillsSettingsPage({ ctx, t }) {
       setBusyKey(null);
     }
   }, [ctx, pushToast, selectedWorkspace, t]);
-  const handleAddWorkspace = (0, import_react30.useCallback)(async () => {
+  const handleAddWorkspace = (0, import_react29.useCallback)(async () => {
     const trimmed = newWsPath.trim();
     if (!trimmed) return;
     setBusyKey("__add_ws__");
@@ -34626,7 +34109,7 @@ function SkillsSettingsPage({ ctx, t }) {
       setBusyKey(null);
     }
   }, [ctx, newWsPath, newWsTitle, t]);
-  const handleUninstall = (0, import_react30.useCallback)(async () => {
+  const handleUninstall = (0, import_react29.useCallback)(async () => {
     if (!uninstallTarget) return;
     const skill = uninstallTarget;
     setBusyKey(skill.key);
@@ -34650,7 +34133,7 @@ function SkillsSettingsPage({ ctx, t }) {
       setBusyKey(null);
     }
   }, [ctx, expandedKey, marketLoaded, pushToast, refreshMarket, selectedWorkspace, t, uninstallTarget]);
-  const handleToggleDetail = (0, import_react30.useCallback)(
+  const handleToggleDetail = (0, import_react29.useCallback)(
     async (skill) => {
       if (expandedKey === skill.key) {
         setExpandedKey(null);
@@ -34673,7 +34156,7 @@ function SkillsSettingsPage({ ctx, t }) {
     },
     [ctx, detailMap, expandedKey, selectedWorkspace, t]
   );
-  const handleOpenDir = (0, import_react30.useCallback)(
+  const handleOpenDir = (0, import_react29.useCallback)(
     async (dirPath) => {
       try {
         await rpc8(ctx, "openSkillDirectory", { path: dirPath, workspacePath: selectedWorkspace });
@@ -34683,7 +34166,7 @@ function SkillsSettingsPage({ ctx, t }) {
     },
     [ctx, selectedWorkspace, t]
   );
-  const filteredSkills = (0, import_react30.useMemo)(() => {
+  const filteredSkills = (0, import_react29.useMemo)(() => {
     const list = catalog?.skills ?? [];
     const needle = query.trim().toLowerCase();
     return list.filter((skill) => {
@@ -34695,7 +34178,7 @@ function SkillsSettingsPage({ ctx, t }) {
       return skill.name.toLowerCase().includes(needle) || skill.description.toLowerCase().includes(needle) || skill.source.toLowerCase().includes(needle) || (skill.path?.toLowerCase().includes(needle) ?? false);
     });
   }, [catalog?.skills, filterTab, query]);
-  const groupedSkills = (0, import_react30.useMemo)(() => {
+  const groupedSkills = (0, import_react29.useMemo)(() => {
     const groups = [
       { id: "workspace", items: [] },
       { id: "user", items: [] },
@@ -34707,7 +34190,7 @@ function SkillsSettingsPage({ ctx, t }) {
     }
     return groups.filter((g) => g.items.length > 0);
   }, [filteredSkills]);
-  const handleInstallMarketSkill = (0, import_react30.useCallback)(
+  const handleInstallMarketSkill = (0, import_react29.useCallback)(
     async (item) => {
       if (marketBusy !== null || staleHost) return;
       setMarketBusy(item.id);
@@ -34734,7 +34217,7 @@ function SkillsSettingsPage({ ctx, t }) {
     },
     [ctx, loadCatalog, marketBusy, pushToast, refreshMarket, selectedWorkspace, staleHost, t]
   );
-  const handleAddMarketSource = (0, import_react30.useCallback)(async () => {
+  const handleAddMarketSource = (0, import_react29.useCallback)(async () => {
     if (marketBusy !== null || staleHost || !sourceRepoInput.trim()) return;
     setMarketBusy("__add_source__");
     setSourceModalError("");
@@ -34762,7 +34245,7 @@ function SkillsSettingsPage({ ctx, t }) {
       setMarketBusy(null);
     }
   }, [ctx, marketBusy, pushToast, refreshMarket, sourceDirInput, sourceRepoInput, staleHost, t]);
-  const handleRemoveMarketSource = (0, import_react30.useCallback)(
+  const handleRemoveMarketSource = (0, import_react29.useCallback)(
     async (sourceId) => {
       if (marketBusy !== null || staleHost) return;
       setMarketBusy(sourceId);
@@ -34785,7 +34268,7 @@ function SkillsSettingsPage({ ctx, t }) {
     },
     [ctx, marketBusy, marketFilter, refreshMarket, staleHost]
   );
-  const marketSourceNames = (0, import_react30.useMemo)(() => {
+  const marketSourceNames = (0, import_react29.useMemo)(() => {
     const names = new Map(Object.entries(BUILTIN_MARKET_SOURCES));
     for (const source of marketSources ?? []) {
       names.set(source.id, [source.repository, source.directory].filter(Boolean).join(" / "));
@@ -34797,11 +34280,11 @@ function SkillsSettingsPage({ ctx, t }) {
   const marketItems = staleHost ? [] : marketPageData?.items ?? [];
   const marketTotal = staleHost ? 0 : marketPageData?.total ?? 0;
   const marketTotalPages = staleHost ? 1 : marketPageData?.totalPages ?? 1;
-  const paginationSlots = (0, import_react30.useMemo)(
+  const paginationSlots = (0, import_react29.useMemo)(
     () => buildPaginationRange(marketPage, marketTotalPages),
     [marketPage, marketTotalPages]
   );
-  const handleChangeMarketPage = (0, import_react30.useCallback)((nextPage) => {
+  const handleChangeMarketPage = (0, import_react29.useCallback)((nextPage) => {
     setMarketPage(nextPage);
     pageTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
@@ -35001,7 +34484,7 @@ function SkillsSettingsPage({ ctx, t }) {
           catalog.diagnostics.map((d) => `${d.path} (${d.message})`).join(" \xB7 ")
         ] })
       ] }) : null,
-      loading && !catalog ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-empty", children: t("common.loading") }) : groupedSkills.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-empty", children: t("skills.empty") }) : groupedSkills.map((group) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_react30.default.Fragment, { children: [
+      loading && !catalog ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-empty", children: t("common.loading") }) : groupedSkills.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dsm-empty", children: t("skills.empty") }) : groupedSkills.map((group) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_react29.default.Fragment, { children: [
         groupedSkills.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "dsm-group-heading", children: [
           t(`skills.group.${group.id}`),
           " (",
@@ -37034,7 +36517,7 @@ function flattenDictionary13(value, prefix = "") {
 }
 
 // packages/modules/toolsearch/src/client/settings.tsx
-var import_react31 = require("react");
+var import_react30 = require("react");
 var import_dsh_client_ui_primitives18 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/toolsearch/src/client/rpc.ts
@@ -37103,9 +36586,9 @@ function OptionSelector({
   defaultTag,
   onChange
 }) {
-  const [open, setOpen] = (0, import_react31.useState)(false);
+  const [open, setOpen] = (0, import_react30.useState)(false);
   const selected = options2.find((opt) => opt.value === value) ?? options2[0];
-  const menuItems = (0, import_react31.useMemo)(
+  const menuItems = (0, import_react30.useMemo)(
     () => options2.map((option) => ({
       id: option.value,
       disabled,
@@ -37156,16 +36639,16 @@ function safeDomId(name) {
   return `dts-ov-${name.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
 }
 function ToolSearchSettingsSection({ ctx, t }) {
-  const [snapshot2, setSnapshot] = (0, import_react31.useState)(null);
-  const [loading, setLoading] = (0, import_react31.useState)(true);
-  const [saving, setSaving] = (0, import_react31.useState)(false);
-  const [error, setError] = (0, import_react31.useState)("");
-  const [catalogFilter, setCatalogFilter] = (0, import_react31.useState)("all");
-  const [catalogSearch, setCatalogSearch] = (0, import_react31.useState)("");
-  const [simQuery, setSimQuery] = (0, import_react31.useState)("");
-  const [simResults, setSimResults] = (0, import_react31.useState)(null);
-  const [simRunning, setSimRunning] = (0, import_react31.useState)(false);
-  const loadSnapshot = (0, import_react31.useCallback)(
+  const [snapshot2, setSnapshot] = (0, import_react30.useState)(null);
+  const [loading, setLoading] = (0, import_react30.useState)(true);
+  const [saving, setSaving] = (0, import_react30.useState)(false);
+  const [error, setError] = (0, import_react30.useState)("");
+  const [catalogFilter, setCatalogFilter] = (0, import_react30.useState)("all");
+  const [catalogSearch, setCatalogSearch] = (0, import_react30.useState)("");
+  const [simQuery, setSimQuery] = (0, import_react30.useState)("");
+  const [simResults, setSimResults] = (0, import_react30.useState)(null);
+  const [simRunning, setSimRunning] = (0, import_react30.useState)(false);
+  const loadSnapshot = (0, import_react30.useCallback)(
     async (signal) => {
       try {
         const data = await rpc9(ctx, "catalog", {}, signal);
@@ -37181,12 +36664,12 @@ function ToolSearchSettingsSection({ ctx, t }) {
     },
     [ctx, t]
   );
-  (0, import_react31.useEffect)(() => {
+  (0, import_react30.useEffect)(() => {
     const controller = new AbortController();
     void loadSnapshot(controller.signal);
     return () => controller.abort();
   }, [loadSnapshot]);
-  (0, import_react31.useEffect)(() => {
+  (0, import_react30.useEffect)(() => {
     if (catalogFilter !== "mcp") return;
     let cancelled = false;
     let timer;
@@ -37208,7 +36691,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     };
   }, [catalogFilter, loadSnapshot]);
   const settings = snapshot2?.settings ?? DEFAULT_SETTINGS2;
-  const patchSettings = (0, import_react31.useCallback)(
+  const patchSettings = (0, import_react30.useCallback)(
     async (patch) => {
       setSaving(true);
       setError("");
@@ -37223,7 +36706,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     },
     [ctx, loadSnapshot, t]
   );
-  const handlePinOverride = (0, import_react31.useCallback)(
+  const handlePinOverride = (0, import_react30.useCallback)(
     (tool, target) => {
       const nextLoad = settings.alwaysLoad.filter((item) => item !== tool.name);
       const nextDefer = settings.alwaysDefer.filter((item) => item !== tool.name);
@@ -37233,7 +36716,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     },
     [patchSettings, settings.alwaysDefer, settings.alwaysLoad]
   );
-  const runSimulation = (0, import_react31.useCallback)(async () => {
+  const runSimulation = (0, import_react30.useCallback)(async () => {
     const query = simQuery.trim();
     if (!query) {
       setSimResults([]);
@@ -37252,7 +36735,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
       setSimRunning(false);
     }
   }, [ctx, settings.maxResults, simQuery, t]);
-  const modeOptions = (0, import_react31.useMemo)(
+  const modeOptions = (0, import_react30.useMemo)(
     () => [
       {
         value: "auto",
@@ -37278,7 +36761,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     ],
     [t]
   );
-  const policyOptions = (0, import_react31.useMemo)(
+  const policyOptions = (0, import_react30.useMemo)(
     () => [
       {
         value: "core-resident",
@@ -37299,7 +36782,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     ],
     [t]
   );
-  const overrideOptions = (0, import_react31.useMemo)(
+  const overrideOptions = (0, import_react30.useMemo)(
     () => [
       { value: "policy", label: t("catalog.override.policy") },
       { value: "pinned-resident", label: t("catalog.override.resident") },
@@ -37307,7 +36790,7 @@ function ToolSearchSettingsSection({ ctx, t }) {
     ],
     [t]
   );
-  const filteredTools = (0, import_react31.useMemo)(() => {
+  const filteredTools = (0, import_react30.useMemo)(() => {
     const list = snapshot2?.tools ?? [];
     const needle = catalogSearch.trim().toLowerCase();
     return list.filter((tool) => {
@@ -40156,11 +39639,11 @@ div:has(> .du-hover-card) {
 `;
 
 // packages/modules/usage/src/client/UsagePage.tsx
-var import_react33 = require("react");
+var import_react32 = require("react");
 var import_dsh_client_ui_primitives20 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // packages/modules/usage/src/client/charts.tsx
-var import_react32 = require("react");
+var import_react31 = require("react");
 
 // packages/modules/usage/src/client/format.ts
 var CNY_PER_USD = 7.2;
@@ -40341,11 +39824,11 @@ function GradientTrendChart({
   currency,
   t
 }) {
-  const uid = (0, import_react32.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [hoverIdx, setHoverIdx] = (0, import_react32.useState)(null);
-  const wrapRef = (0, import_react32.useRef)(null);
-  const [box, setBox] = (0, import_react32.useState)({ width: 520, height: 280 });
-  (0, import_react32.useEffect)(() => {
+  const uid = (0, import_react31.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const [hoverIdx, setHoverIdx] = (0, import_react31.useState)(null);
+  const wrapRef = (0, import_react31.useRef)(null);
+  const [box, setBox] = (0, import_react31.useState)({ width: 520, height: 280 });
+  (0, import_react31.useEffect)(() => {
     const el = wrapRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const applySize = (w, h) => {
@@ -40375,14 +39858,14 @@ function GradientTrendChart({
   const plotW = Math.max(100, width - padLeft - padRight);
   const plotH = Math.max(100, height - padTop - padBottom);
   const baselineY = padTop + plotH;
-  const values = (0, import_react32.useMemo)(
+  const values = (0, import_react31.useMemo)(
     () => series.map((bucket) => metric === "cost" ? bucket.costUsd : bucket.tokens.total),
     [series, metric]
   );
-  const rawMax = (0, import_react32.useMemo)(() => values.reduce((acc, v) => v > acc ? v : acc, 0), [values]);
-  const maxVal = (0, import_react32.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
+  const rawMax = (0, import_react31.useMemo)(() => values.reduce((acc, v) => v > acc ? v : acc, 0), [values]);
+  const maxVal = (0, import_react31.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
   const hasAnyData = rawMax > 0;
-  const points = (0, import_react32.useMemo)(() => {
+  const points = (0, import_react31.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     return values.map((v, i) => {
@@ -40392,14 +39875,14 @@ function GradientTrendChart({
       return { x, y };
     });
   }, [series.length, values, maxVal, padLeft, plotW, chartStyle, baselineY, plotH]);
-  const linePath = (0, import_react32.useMemo)(() => buildMonotonePath(points), [points]);
-  const areaPath = (0, import_react32.useMemo)(() => {
+  const linePath = (0, import_react31.useMemo)(() => buildMonotonePath(points), [points]);
+  const areaPath = (0, import_react31.useMemo)(() => {
     if (points.length === 0 || !linePath) return "";
     const first = points[0];
     const last = points[points.length - 1];
     return `${linePath} L ${last.x.toFixed(2)} ${baselineY.toFixed(2)} L ${first.x.toFixed(2)} ${baselineY.toFixed(2)} Z`;
   }, [points, linePath, baselineY]);
-  const yTicks = (0, import_react32.useMemo)(() => {
+  const yTicks = (0, import_react31.useMemo)(() => {
     const steps = 4;
     return Array.from({ length: steps + 1 }, (_, i) => {
       const ratio = i / steps;
@@ -40409,7 +39892,7 @@ function GradientTrendChart({
       return { y, label, ratio };
     });
   }, [maxVal, padTop, plotH, metric, currency]);
-  const xTickIndices = (0, import_react32.useMemo)(() => {
+  const xTickIndices = (0, import_react31.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     if (count <= 7) return series.map((_, i) => i);
@@ -40686,8 +40169,8 @@ function ModelDonutChart({
   onSelectModel,
   t
 }) {
-  const [hoveredId, setHoveredId] = (0, import_react32.useState)(null);
-  const slices = (0, import_react32.useMemo)(
+  const [hoveredId, setHoveredId] = (0, import_react31.useState)(null);
+  const slices = (0, import_react31.useMemo)(
     () => buildDonutSlices(models, metric, t("chart.others")),
     [models, metric, t]
   );
@@ -40807,13 +40290,13 @@ function UsageHeatmap({
   currency,
   t
 }) {
-  const wrapRef = (0, import_react32.useRef)(null);
-  const [hoverState, setHoverState] = (0, import_react32.useState)(null);
+  const wrapRef = (0, import_react31.useRef)(null);
+  const [hoverState, setHoverState] = (0, import_react31.useState)(null);
   const days = heatmap.days;
   const weekCount = Math.max(1, Math.ceil(days.length / 7));
   const svgW = HEATMAP_PAD_LEFT + weekCount * HEATMAP_PITCH + HEATMAP_PAD_RIGHT;
   const svgH = HEATMAP_PAD_TOP + 7 * HEATMAP_PITCH + 2;
-  const monthLabels = (0, import_react32.useMemo)(() => {
+  const monthLabels = (0, import_react31.useMemo)(() => {
     const rawMonths = t("heatmap.months").split(",");
     const labels = [];
     let lastMonth = -1;
@@ -40833,7 +40316,7 @@ function UsageHeatmap({
     }
     return labels;
   }, [days, weekCount, t]);
-  const weekdays = (0, import_react32.useMemo)(() => {
+  const weekdays = (0, import_react31.useMemo)(() => {
     const parts = t("heatmap.weekdays").split(",");
     return [
       { row: 1, label: parts[0]?.trim() || "Mon" },
@@ -40956,11 +40439,11 @@ function PerfTrendChart({
   scope,
   t
 }) {
-  const uid = (0, import_react32.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [hoverIdx, setHoverIdx] = (0, import_react32.useState)(null);
-  const wrapRef = (0, import_react32.useRef)(null);
-  const [box, setBox] = (0, import_react32.useState)({ width: 560, height: 196 });
-  (0, import_react32.useEffect)(() => {
+  const uid = (0, import_react31.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const [hoverIdx, setHoverIdx] = (0, import_react31.useState)(null);
+  const wrapRef = (0, import_react31.useRef)(null);
+  const [box, setBox] = (0, import_react31.useState)({ width: 560, height: 196 });
+  (0, import_react31.useEffect)(() => {
     const el = wrapRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const applySize = (w, h) => {
@@ -40990,7 +40473,7 @@ function PerfTrendChart({
   const plotW = Math.max(100, width - padLeft - padRight);
   const plotH = Math.max(80, height - padTop - padBottom);
   const baselineY = padTop + plotH;
-  const values = (0, import_react32.useMemo)(() => {
+  const values = (0, import_react31.useMemo)(() => {
     return series.map((bucket) => {
       const p = bucket.perf;
       if (!p) return null;
@@ -41002,13 +40485,13 @@ function PerfTrendChart({
       return p[s] ?? null;
     });
   }, [series, kind, scope]);
-  const rawMax = (0, import_react32.useMemo)(
+  const rawMax = (0, import_react31.useMemo)(
     () => values.reduce((acc, v) => v !== null && v > acc ? v : acc, 0),
     [values]
   );
-  const maxVal = (0, import_react32.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
+  const maxVal = (0, import_react31.useMemo)(() => niceUpperBound(rawMax), [rawMax]);
   const hasAnyData = rawMax > 0;
-  const coords = (0, import_react32.useMemo)(() => {
+  const coords = (0, import_react31.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     return values.map((v, i) => {
@@ -41019,7 +40502,7 @@ function PerfTrendChart({
       return { x, y };
     });
   }, [series.length, values, maxVal, padLeft, plotW, baselineY, plotH]);
-  const segments = (0, import_react32.useMemo)(() => {
+  const segments = (0, import_react31.useMemo)(() => {
     const out = [];
     let current = [];
     for (const pt of coords) {
@@ -41033,7 +40516,7 @@ function PerfTrendChart({
     if (current.length > 0) out.push(current);
     return out;
   }, [coords]);
-  const yTicks = (0, import_react32.useMemo)(() => {
+  const yTicks = (0, import_react31.useMemo)(() => {
     const steps = 4;
     return Array.from({ length: steps + 1 }, (_, i) => {
       const ratio = i / steps;
@@ -41043,7 +40526,7 @@ function PerfTrendChart({
       return { y, label };
     });
   }, [maxVal, padTop, plotH, kind]);
-  const xTickIndices = (0, import_react32.useMemo)(() => {
+  const xTickIndices = (0, import_react31.useMemo)(() => {
     const count = series.length;
     if (count === 0) return [];
     if (count <= 7) return series.map((_, i) => i);
@@ -41373,34 +40856,34 @@ function currentTzOffsetMinutes() {
   return -(/* @__PURE__ */ new Date()).getTimezoneOffset();
 }
 function UsageDashboardPage({ ctx, t }) {
-  const [snapshot2, setSnapshot] = (0, import_react33.useState)(
+  const [snapshot2, setSnapshot] = (0, import_react32.useState)(
     () => loadInitialSnapshot()
   );
-  const [period, setPeriod] = (0, import_react33.useState)(() => loadInitialPeriod());
-  const [currency, setCurrency] = (0, import_react33.useState)(() => loadInitialCurrency());
-  const [trendMetric, setTrendMetric] = (0, import_react33.useState)("tokens");
-  const [chartStyle, setChartStyle] = (0, import_react33.useState)("area");
-  const [donutMetric, setDonutMetric] = (0, import_react33.useState)("tokens");
-  const [selectedModel, setSelectedModel] = (0, import_react33.useState)(null);
-  const [sortKey, setSortKey] = (0, import_react33.useState)("tokens");
-  const [sortDesc, setSortDesc] = (0, import_react33.useState)(true);
-  const [perfModal, setPerfModal] = (0, import_react33.useState)(null);
-  const [tpsScope, setTpsScope] = (0, import_react33.useState)("avgTps");
-  const [ttftScope, setTtftScope] = (0, import_react33.useState)("avgTtftMs");
-  const [loading, setLoading] = (0, import_react33.useState)(snapshot2 === null);
-  const [refreshing, setRefreshing] = (0, import_react33.useState)(false);
-  const [error, setError] = (0, import_react33.useState)("");
-  const mountedRef = (0, import_react33.useRef)(true);
-  const updatePeriod = (0, import_react33.useCallback)((next) => {
+  const [period, setPeriod] = (0, import_react32.useState)(() => loadInitialPeriod());
+  const [currency, setCurrency] = (0, import_react32.useState)(() => loadInitialCurrency());
+  const [trendMetric, setTrendMetric] = (0, import_react32.useState)("tokens");
+  const [chartStyle, setChartStyle] = (0, import_react32.useState)("area");
+  const [donutMetric, setDonutMetric] = (0, import_react32.useState)("tokens");
+  const [selectedModel, setSelectedModel] = (0, import_react32.useState)(null);
+  const [sortKey, setSortKey] = (0, import_react32.useState)("tokens");
+  const [sortDesc, setSortDesc] = (0, import_react32.useState)(true);
+  const [perfModal, setPerfModal] = (0, import_react32.useState)(null);
+  const [tpsScope, setTpsScope] = (0, import_react32.useState)("avgTps");
+  const [ttftScope, setTtftScope] = (0, import_react32.useState)("avgTtftMs");
+  const [loading, setLoading] = (0, import_react32.useState)(snapshot2 === null);
+  const [refreshing, setRefreshing] = (0, import_react32.useState)(false);
+  const [error, setError] = (0, import_react32.useState)("");
+  const mountedRef = (0, import_react32.useRef)(true);
+  const updatePeriod = (0, import_react32.useCallback)((next) => {
     setPeriod(next);
     setSelectedModel(null);
     writeStorage(PERIOD_STORAGE_KEY, next);
   }, []);
-  const updateCurrency = (0, import_react33.useCallback)((next) => {
+  const updateCurrency = (0, import_react32.useCallback)((next) => {
     setCurrency(next);
     writeStorage(CURRENCY_STORAGE_KEY, next);
   }, []);
-  (0, import_react33.useEffect)(() => {
+  (0, import_react32.useEffect)(() => {
     mountedRef.current = true;
     const controller = new AbortController();
     const tzOffsetMinutes = currentTzOffsetMinutes();
@@ -41440,7 +40923,7 @@ function UsageDashboardPage({ ctx, t }) {
       controller.abort();
     };
   }, [ctx]);
-  const handleManualRefresh = (0, import_react33.useCallback)(async () => {
+  const handleManualRefresh = (0, import_react32.useCallback)(async () => {
     if (refreshing) return;
     setRefreshing(true);
     setError("");
@@ -41463,7 +40946,7 @@ function UsageDashboardPage({ ctx, t }) {
     }
   }, [ctx, refreshing]);
   const activePeriod = snapshot2?.periods[period] ?? null;
-  const modelColorIndex = (0, import_react33.useMemo)(() => {
+  const modelColorIndex = (0, import_react32.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     const list = activePeriod?.models ?? [];
     for (const row of list) {
@@ -41471,7 +40954,7 @@ function UsageDashboardPage({ ctx, t }) {
     }
     return map;
   }, [activePeriod]);
-  const sortedModels = (0, import_react33.useMemo)(() => {
+  const sortedModels = (0, import_react32.useMemo)(() => {
     const rows = [...activePeriod?.models ?? []];
     const dir = sortDesc ? -1 : 1;
     rows.sort((a, b) => {
@@ -41501,7 +40984,7 @@ function UsageDashboardPage({ ctx, t }) {
     });
     return rows;
   }, [activePeriod, sortKey, sortDesc]);
-  const toggleSort = (0, import_react33.useCallback)(
+  const toggleSort = (0, import_react32.useCallback)(
     (nextKey) => {
       if (sortKey === nextKey) {
         setSortDesc((prev) => !prev);
@@ -41512,7 +40995,7 @@ function UsageDashboardPage({ ctx, t }) {
     },
     [sortKey]
   );
-  const fmtTok = (0, import_react33.useCallback)((value) => formatTokensCompact(value), []);
+  const fmtTok = (0, import_react32.useCallback)((value) => formatTokensCompact(value), []);
   return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-page", "data-testid": "dsh-usage-page", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "du-content", children: [
     /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("header", { className: "du-head", children: [
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-head-copy", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "du-title-row", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "du-title", children: t("page.title") }) }) }),
@@ -41983,7 +41466,7 @@ function TpsDetailContent({
   t
 }) {
   const perf = period.performance;
-  const rows = (0, import_react33.useMemo)(
+  const rows = (0, import_react32.useMemo)(
     () => period.models.filter((m) => m.performance.tpsSamples > 0).sort((a, b) => (b.performance.avgTps ?? 0) - (a.performance.avgTps ?? 0)),
     [period.models]
   );
@@ -42085,7 +41568,7 @@ function TtftDetailContent({
   t
 }) {
   const perf = period.performance;
-  const rows = (0, import_react33.useMemo)(
+  const rows = (0, import_react32.useMemo)(
     () => period.models.filter((m) => m.performance.ttftSamples > 0).sort(
       (a, b) => (a.performance.avgTtftMs ?? Number.MAX_SAFE_INTEGER) - (b.performance.avgTtftMs ?? Number.MAX_SAFE_INTEGER)
     ),
@@ -42268,7 +41751,9 @@ __export(client_exports14, {
   __resetLastRunTabs: () => __resetLastRunTabs,
   __resetWorkflowStores: () => __resetWorkflowStores,
   apply: () => apply14,
+  buildNativeSubagentChatAddress: () => buildNativeSubagentChatAddress,
   buildTurnCardView: () => buildTurnCardView,
+  hasNativeSubagentSidebarChat: () => hasNativeSubagentSidebarChat,
   hasSidebarChatBridge: () => hasSidebarChatBridge,
   inject: () => inject14,
   lastRunFor: () => lastRunFor,
@@ -42283,7 +41768,7 @@ __export(client_exports14, {
   sessionStoreFor: () => sessionStoreFor,
   useAccess: () => useAccess
 });
-var import_react48 = require("react");
+var import_react47 = require("react");
 
 // packages/modules/workflow/locale/de.json
 var de_default15 = {
@@ -46994,11 +46479,11 @@ function flattenDictionary15(value, prefix = "") {
 }
 
 // packages/modules/workflow/src/client/approval.tsx
-var import_react39 = require("react");
+var import_react38 = require("react");
 
 // packages/modules/workflow/src/client/model-select.tsx
-var import_react34 = require("react");
-var import_react_dom8 = require("react-dom");
+var import_react33 = require("react");
+var import_react_dom7 = require("react-dom");
 var import_dsh_client_ui_primitives21 = require("@deepseek-ai/dsh-client-ui-primitives");
 var import_jsx_runtime36 = require("react/jsx-runtime");
 function normalizeModelGroups(raw) {
@@ -47112,20 +46597,20 @@ function WorkflowModelSelect({
   testId,
   onChange
 }) {
-  const [open, setOpen] = (0, import_react34.useState)(false);
-  const [effortOpen, setEffortOpen] = (0, import_react34.useState)(false);
-  const [query, setQuery] = (0, import_react34.useState)("");
-  const rootRef = (0, import_react34.useRef)(null);
-  const triggerRef = (0, import_react34.useRef)(null);
-  const menuRef = (0, import_react34.useRef)(null);
-  const groupsRef = (0, import_react34.useRef)(null);
-  const searchInputRef = (0, import_react34.useRef)(null);
-  const reactId = (0, import_react34.useId)();
+  const [open, setOpen] = (0, import_react33.useState)(false);
+  const [effortOpen, setEffortOpen] = (0, import_react33.useState)(false);
+  const [query, setQuery] = (0, import_react33.useState)("");
+  const rootRef = (0, import_react33.useRef)(null);
+  const triggerRef = (0, import_react33.useRef)(null);
+  const menuRef = (0, import_react33.useRef)(null);
+  const groupsRef = (0, import_react33.useRef)(null);
+  const searchInputRef = (0, import_react33.useRef)(null);
+  const reactId = (0, import_react33.useId)();
   const anchorName = `--dwf-model-${reactId.replaceAll(":", "")}`;
   const anchorStyle = { "--dwf-model-anchor": anchorName };
   const { base, effort } = splitModelValue(value);
   const isAuto = Boolean(autoOption && base.toLowerCase() === autoOption.value.toLowerCase());
-  (0, import_react34.useEffect)(() => {
+  (0, import_react33.useEffect)(() => {
     if (!open) {
       setQuery("");
       return;
@@ -47151,7 +46636,7 @@ function WorkflowModelSelect({
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
-  const filteredGroups = (0, import_react34.useMemo)(() => filterModelGroups(groups, query), [groups, query]);
+  const filteredGroups = (0, import_react33.useMemo)(() => filterModelGroups(groups, query), [groups, query]);
   const showInherit = matchesModelQuery(query, inheritLabel);
   const showAuto = Boolean(
     autoOption && matchesModelQuery(query, autoOption.label, autoOption.description, autoOption.value)
@@ -47160,11 +46645,11 @@ function WorkflowModelSelect({
     base && !isAuto && !groups.some((g) => g.models.some((m) => `${g.id}/${m.id}` === base || m.id === base)) && matchesModelQuery(query, base)
   );
   const hasAnyOption = showInherit || showAuto || filteredGroups.length > 0 || showCustomBase;
-  (0, import_react34.useEffect)(() => {
+  (0, import_react33.useEffect)(() => {
     if (!open || !groupsRef.current) return;
     return (0, import_dsh_client_ui_primitives21.observeStickyMenuGroups)(groupsRef.current);
   }, [open, filteredGroups]);
-  const matched = (0, import_react34.useMemo)(() => {
+  const matched = (0, import_react33.useMemo)(() => {
     if (!base || isAuto) return void 0;
     for (const group of groups) {
       for (const model of group.models) {
@@ -47212,7 +46697,7 @@ function WorkflowModelSelect({
           ]
         }
       ),
-      open && typeof document !== "undefined" ? (0, import_react_dom8.createPortal)(
+      open && typeof document !== "undefined" ? (0, import_react_dom7.createPortal)(
         /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
           import_dsh_client_ui_primitives21.MenuSurface,
           {
@@ -47429,10 +46914,10 @@ async function rpc11(ctx, sessionId, endpoint, payload = {}, signal) {
 }
 
 // packages/modules/workflow/src/client/timeline.tsx
-var import_react37 = require("react");
+var import_react36 = require("react");
 
 // packages/modules/workflow/src/client/pill.tsx
-var import_react35 = require("react");
+var import_react34 = require("react");
 
 // packages/modules/workflow/src/client/whale-avatar.tsx
 var import_jsx_runtime37 = require("react/jsx-runtime");
@@ -47587,7 +47072,7 @@ function PillStatusMark({
 
 // packages/modules/workflow/src/client/pill.tsx
 var import_jsx_runtime38 = require("react/jsx-runtime");
-var import_react36 = require("react");
+var import_react35 = require("react");
 var ROSTER_THRESHOLD = 6;
 var PINNED_PILLS = 5;
 function pillDisplayName(pill) {
@@ -47705,7 +47190,7 @@ function WorkflowAgentPill({
     }
   );
 }
-var RosterMeter = (0, import_react35.memo)(function RosterMeter2({
+var RosterMeter = (0, import_react34.memo)(function RosterMeter2({
   pills,
   unlisted,
   width = 44
@@ -47789,7 +47274,7 @@ function WorkflowRoll({
         /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { children: t(`status.${group.status === "failed" ? "errored" : group.status === "done" ? "completed" : group.status}`) }),
         /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "dwf-num", children: group.items.length })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("div", { className: "dwf-roll-grid", children: group.items.map((pill) => /* @__PURE__ */ (0, import_react36.createElement)(
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("div", { className: "dwf-roll-grid", children: group.items.map((pill) => /* @__PURE__ */ (0, import_react35.createElement)(
         WorkflowAgentPill,
         {
           ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -47931,7 +47416,7 @@ function computeLedges(stations, scrollLeft, viewportWidth) {
 
 // packages/modules/workflow/src/client/timeline.tsx
 var import_jsx_runtime39 = require("react/jsx-runtime");
-var import_react38 = require("react");
+var import_react37 = require("react");
 function statusLabel(status, t) {
   const normalized = status === "failed" || status === "error" ? "errored" : status === "done" ? "completed" : status;
   const key = `status.${normalized}`;
@@ -48095,13 +47580,13 @@ function WorkflowTimeline({
   selectedPillKey,
   className = ""
 }) {
-  const uid = (0, import_react37.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
-  const scrollerRef = (0, import_react37.useRef)(null);
-  const [viewportWidth, setViewportWidth] = (0, import_react37.useState)(0);
-  const [scrollLeft, setScrollLeft] = (0, import_react37.useState)(0);
-  const [scrollWidth, setScrollWidth] = (0, import_react37.useState)(0);
-  const [expandedRollId, setExpandedRollId] = (0, import_react37.useState)(null);
-  const model = (0, import_react37.useMemo)(() => {
+  const uid = (0, import_react36.useId)().replace(/[^a-zA-Z0-9_-]/g, "");
+  const scrollerRef = (0, import_react36.useRef)(null);
+  const [viewportWidth, setViewportWidth] = (0, import_react36.useState)(0);
+  const [scrollLeft, setScrollLeft] = (0, import_react36.useState)(0);
+  const [scrollWidth, setScrollWidth] = (0, import_react36.useState)(0);
+  const [expandedRollId, setExpandedRollId] = (0, import_react36.useState)(null);
+  const model = (0, import_react36.useMemo)(() => {
     if (!graph) return null;
     try {
       const built = buildWorkflowTimeline(normalizeTimelineGraph(graph), timelineRun(snapshot2), holeLabels);
@@ -48110,8 +47595,8 @@ function WorkflowTimeline({
       return null;
     }
   }, [graph, snapshot2, holeLabels, focusHoleId]);
-  const now = (0, import_react37.useMemo)(() => Date.now(), [snapshot2?.generatedAt, model]);
-  (0, import_react37.useEffect)(() => {
+  const now = (0, import_react36.useMemo)(() => Date.now(), [snapshot2?.generatedAt, model]);
+  (0, import_react36.useEffect)(() => {
     const el = scrollerRef.current;
     if (!el || typeof window === "undefined") return;
     const sync = () => {
@@ -48376,7 +47861,7 @@ function WorkflowTimeline({
                               /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-tl-hole-label", children: station.hole.name ?? station.hole.id }),
                               waited ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dwf-tl-hole-wait dwf-num", children: waited }) : null
                             ] }) : null,
-                            visible.map((pill, pIdx) => /* @__PURE__ */ (0, import_react38.createElement)(
+                            visible.map((pill, pIdx) => /* @__PURE__ */ (0, import_react37.createElement)(
                               WorkflowAgentPill,
                               {
                                 ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -48478,7 +47963,7 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
   const initialConcurrency = Number(approval.maxConcurrency ?? defaultConcurrency) || 1;
   const initialModel = typeof approval.subagentModel === "string" ? approval.subagentModel : "";
   const baselinePermission = typeof approval.subagentPermission === "string" ? approval.subagentPermission : typeof defaultPermission === "string" && defaultPermission ? defaultPermission : "inherit";
-  const hasStations = (0, import_react39.useMemo)(() => {
+  const hasStations = (0, import_react38.useMemo)(() => {
     if (!graph || !Array.isArray(graph.steps) || graph.steps.length === 0) return false;
     try {
       const model2 = buildWorkflowTimeline(graph, { nodes: [], actors: [], pendingQuestions: [], holes: [] });
@@ -48487,20 +47972,20 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
       return false;
     }
   }, [graph]);
-  const [sourceOpen, setSourceOpen] = (0, import_react39.useState)(!hasStations);
-  const [feedback, setFeedback] = (0, import_react39.useState)("");
-  const [refining, setRefining] = (0, import_react39.useState)(false);
-  const [busy, setBusy] = (0, import_react39.useState)(false);
-  const [error, setError] = (0, import_react39.useState)("");
-  const [adjusted, setAdjusted] = (0, import_react39.useState)(false);
-  const [concurrency, setConcurrency] = (0, import_react39.useState)(initialConcurrency);
-  const [model, setModel] = (0, import_react39.useState)(initialModel);
-  const [permission, setPermission] = (0, import_react39.useState)(baselinePermission);
-  const [modelGroups, setModelGroups] = (0, import_react39.useState)([]);
-  (0, import_react39.useEffect)(() => {
+  const [sourceOpen, setSourceOpen] = (0, import_react38.useState)(!hasStations);
+  const [feedback, setFeedback] = (0, import_react38.useState)("");
+  const [refining, setRefining] = (0, import_react38.useState)(false);
+  const [busy, setBusy] = (0, import_react38.useState)(false);
+  const [error, setError] = (0, import_react38.useState)("");
+  const [adjusted, setAdjusted] = (0, import_react38.useState)(false);
+  const [concurrency, setConcurrency] = (0, import_react38.useState)(initialConcurrency);
+  const [model, setModel] = (0, import_react38.useState)(initialModel);
+  const [permission, setPermission] = (0, import_react38.useState)(baselinePermission);
+  const [modelGroups, setModelGroups] = (0, import_react38.useState)([]);
+  (0, import_react38.useEffect)(() => {
     setSourceOpen(!hasStations);
   }, [hasStations, approval.id]);
-  (0, import_react39.useEffect)(() => {
+  (0, import_react38.useEffect)(() => {
     setConcurrency(Number(approval.maxConcurrency ?? approval.defaultConcurrency ?? 1) || 1);
     setModel(typeof approval.subagentModel === "string" ? approval.subagentModel : "");
     setPermission(baselinePermission);
@@ -48509,7 +47994,7 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
     setError("");
     setAdjusted(false);
   }, [approval.id, baselinePermission]);
-  (0, import_react39.useEffect)(() => {
+  (0, import_react38.useEffect)(() => {
     if (!canAdjustModel) return;
     const controller = new AbortController();
     void loadModelCatalog2((signal) => rpc12("models", {}, signal), ctx, controller.signal).then((groups) => {
@@ -48518,8 +48003,8 @@ function ApprovalCard({ approval, ctx, t, rpc: rpc12, onChanged, onError, disabl
     });
     return () => controller.abort();
   }, [canAdjustModel, ctx, rpc12]);
-  const holeLabels = (0, import_react39.useMemo)(() => new Map(holes.map((hole) => [hole.siteId, { name: hole.name, type: hole.type }])), [holes]);
-  const timelineSnapshot = (0, import_react39.useMemo)(() => ({ nodes: [], actors: [], events: [], pendingQuestions: [], holes }), [holes]);
+  const holeLabels = (0, import_react38.useMemo)(() => new Map(holes.map((hole) => [hole.siteId, { name: hole.name, type: hole.type }])), [holes]);
+  const timelineSnapshot = (0, import_react38.useMemo)(() => ({ nodes: [], actors: [], events: [], pendingQuestions: [], holes }), [holes]);
   const waitingHoles = holes.filter((hole) => hole.state === "waiting");
   const focusHoleId = approval.operation === "fill" ? waitingHoles.length === 1 ? waitingHoles[0].siteId : holes.length === 1 ? holes[0].siteId : void 0 : void 0;
   const bindings = modelBindingLines(approval.modelBindings);
@@ -48708,8 +48193,8 @@ function commandOf(call) {
 }
 function ApprovalDetail(props) {
   const { ctx, t, sessionId, callId, useChat } = props;
-  const [state, setState] = (0, import_react39.useState)({ loading: true, error: "" });
-  (0, import_react39.useEffect)(() => {
+  const [state, setState] = (0, import_react38.useState)({ loading: true, error: "" });
+  (0, import_react38.useEffect)(() => {
     if (!sessionId || !callId) {
       setState({ loading: false, error: "" });
       return;
@@ -48747,10 +48232,10 @@ function ApprovalDetail(props) {
 }
 
 // packages/modules/workflow/src/client/artifacts-ui.tsx
-var import_react41 = require("react");
+var import_react40 = require("react");
 
 // packages/modules/workflow/src/client/artifacts.tsx
-var import_react40 = __toESM(require("react"), 1);
+var import_react39 = __toESM(require("react"), 1);
 var import_jsx_runtime41 = require("react/jsx-runtime");
 function isRecord4(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -48969,7 +48454,7 @@ function MarkdownText2({ text }) {
   const inline2 = (value) => value.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).filter(Boolean).map((part, partIndex) => {
     if (part.startsWith("`") && part.endsWith("`")) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("code", { children: part.slice(1, -1) }, partIndex);
     if (part.startsWith("**") && part.endsWith("**")) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("strong", { children: part.slice(2, -2) }, partIndex);
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_react40.default.Fragment, { children: part }, partIndex);
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_react39.default.Fragment, { children: part }, partIndex);
   });
   while (index < lines.length) {
     const line = lines[index];
@@ -48986,7 +48471,7 @@ function MarkdownText2({ text }) {
     if (heading) {
       const level = heading[1].length;
       const content = inline2(heading[2]);
-      blocks.push(import_react40.default.createElement(`h${Math.min(6, level + 2)}`, { key: blocks.length, className: "dwf-md-heading" }, content));
+      blocks.push(import_react39.default.createElement(`h${Math.min(6, level + 2)}`, { key: blocks.length, className: "dwf-md-heading" }, content));
       index += 1;
       continue;
     }
@@ -49161,7 +48646,7 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
   const id2 = String(artifact.id ?? node?.result?.id ?? "");
   const kind = node?.result?.kind ?? artifact.kind ?? "file";
   const isPreset = kind === "chart" || kind === "table" || kind === "metrics" || kind === "board";
-  const versions = (0, import_react40.useMemo)(() => {
+  const versions = (0, import_react39.useMemo)(() => {
     const set = /* @__PURE__ */ new Set();
     if (Number.isFinite(artifact.version)) set.add(Number(artifact.version));
     for (const candidate of snapshot2?.nodes ?? []) {
@@ -49169,13 +48654,13 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
     }
     return [...set].sort((left, right) => right - left);
   }, [artifact.version, id2, snapshot2]);
-  const [version, setVersion] = (0, import_react40.useState)(Number(artifact.version) || versions[0] || 1);
-  const [content, setContent] = (0, import_react40.useState)({ loading: !isPreset, error: "" });
-  const [reports, setReports] = (0, import_react40.useState)({ loading: false, error: "", items: [], truncated: false });
-  (0, import_react40.useEffect)(() => {
+  const [version, setVersion] = (0, import_react39.useState)(Number(artifact.version) || versions[0] || 1);
+  const [content, setContent] = (0, import_react39.useState)({ loading: !isPreset, error: "" });
+  const [reports, setReports] = (0, import_react39.useState)({ loading: false, error: "", items: [], truncated: false });
+  (0, import_react39.useEffect)(() => {
     setVersion(Number(artifact.version) || versions[0] || 1);
   }, [id2, artifact.version]);
-  (0, import_react40.useEffect)(() => {
+  (0, import_react39.useEffect)(() => {
     if (isPreset) return;
     const controller = new AbortController();
     setContent({ loading: true, error: "" });
@@ -49194,11 +48679,11 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
     });
     return () => controller.abort();
   }, [rpc12, runId, id2, version, isPreset, kind]);
-  (0, import_react40.useEffect)(() => () => {
+  (0, import_react39.useEffect)(() => () => {
     if (content.url) URL.revokeObjectURL(content.url);
   }, [content.url]);
   const rawSpec = artifact.spec ?? node?.result?.spec;
-  const spec = (0, import_react40.useMemo)(() => {
+  const spec = (0, import_react39.useMemo)(() => {
     if (!isPreset) return void 0;
     let value = rawSpec;
     if (typeof value === "string") {
@@ -49210,11 +48695,11 @@ function ArtifactView({ artifact, node, snapshot: snapshot2, runId, rpc: rpc12, 
     }
     return parseArtifactSpec(kind, value);
   }, [isPreset, kind, rawSpec]);
-  const inlineItems = (0, import_react40.useMemo)(() => isPreset ? collectReportItems(snapshot2, id2) : [], [isPreset, snapshot2, id2]);
+  const inlineItems = (0, import_react39.useMemo)(() => isPreset ? collectReportItems(snapshot2, id2) : [], [isPreset, snapshot2, id2]);
   const itemCount = artifact.itemCount ?? node?.result?.itemCount;
   const expectedItems = Number(itemCount);
   const inlineComplete = isPreset && inlineItems.length > 0 && (!Number.isFinite(expectedItems) || inlineItems.length >= expectedItems);
-  (0, import_react40.useEffect)(() => {
+  (0, import_react39.useEffect)(() => {
     if (!isPreset || !spec) return;
     if (inlineComplete) {
       setReports({ loading: false, error: "", items: [], truncated: false });
@@ -49451,8 +48936,8 @@ function WorkflowArtifactTilePreview({
   const version = Number(artifact.version ?? 1);
   const cacheKey = `${runId}:${artifact.id}:${version}`;
   const mode = isArtifactPresetKind(artifact.kind) ? void 0 : previewModeFor(artifact);
-  const [cached, setCached] = (0, import_react41.useState)(() => previewCache.get(cacheKey));
-  (0, import_react41.useEffect)(() => {
+  const [cached, setCached] = (0, import_react40.useState)(() => previewCache.get(cacheKey));
+  (0, import_react40.useEffect)(() => {
     if (!rpc12 || !mode || typeof window === "undefined") return;
     if (previewCache.has(cacheKey)) {
       const hit = previewCache.get(cacheKey);
@@ -49498,7 +48983,7 @@ function WorkflowArtifactTilePreview({
     return () => controller.abort();
   }, [rpc12, runId, artifact.id, artifact.kind, artifact.contentType, version, mode, cacheKey]);
   const badge = artifact.kind === "file" ? artifactFileBadge(artifact) : void 0;
-  const presetSpec = (0, import_react41.useMemo)(() => {
+  const presetSpec = (0, import_react40.useMemo)(() => {
     if (!isArtifactPresetKind(artifact.kind) || !artifact.spec) return void 0;
     let raw = artifact.spec;
     if (typeof raw === "string") {
@@ -49712,7 +49197,7 @@ function WorkflowArtifactStrip({
 }
 
 // packages/modules/workflow/src/client/run-detail.tsx
-var import_react46 = require("react");
+var import_react45 = require("react");
 
 // packages/modules/workflow/src/client/transcript.tsx
 var import_jsx_runtime43 = require("react/jsx-runtime");
@@ -49823,10 +49308,10 @@ function ActorTranscript({ transcript, loading, error, t }) {
 }
 
 // packages/modules/workflow/src/client/holes.tsx
-var import_react42 = require("react");
+var import_react41 = require("react");
 var import_jsx_runtime44 = require("react/jsx-runtime");
 function HoleList({ holes, disabled = false, now = Date.now(), onFill, t }) {
-  const [drafts, setDrafts] = (0, import_react42.useState)(/* @__PURE__ */ new Map());
+  const [drafts, setDrafts] = (0, import_react41.useState)(/* @__PURE__ */ new Map());
   if (!holes.length) return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "dwf-message", "data-testid": "holes-empty", children: t("holes.empty") });
   const update = (holeId, patch) => {
     setDrafts((current) => {
@@ -49898,7 +49383,7 @@ function HoleList({ holes, disabled = false, now = Date.now(), onFill, t }) {
 }
 
 // packages/modules/workflow/src/client/questions.tsx
-var import_react43 = require("react");
+var import_react42 = require("react");
 var import_jsx_runtime45 = require("react/jsx-runtime");
 function questionId(question) {
   return String(question.qid ?? question.id ?? "");
@@ -49914,7 +49399,7 @@ function askedLabel(question, now) {
   return typeof question.askedAt === "number" && Number.isFinite(question.askedAt) ? new Date(question.askedAt).toLocaleTimeString() : void 0;
 }
 function QuestionList({ questions, live = true, disabled = false, now = Date.now(), onAnswer, t }) {
-  const [answers, setAnswers] = (0, import_react43.useState)(/* @__PURE__ */ new Map());
+  const [answers, setAnswers] = (0, import_react42.useState)(/* @__PURE__ */ new Map());
   if (!questions.length) return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "dwf-message", "data-testid": "questions-empty", children: t("questions.empty") });
   const update = (qid, patch) => {
     setAnswers((current) => {
@@ -49992,9 +49477,9 @@ function QuestionList({ questions, live = true, disabled = false, now = Date.now
 }
 
 // packages/modules/workflow/src/client/spine.tsx
-var import_react44 = require("react");
+var import_react43 = require("react");
 var import_jsx_runtime46 = require("react/jsx-runtime");
-var import_react45 = require("react");
+var import_react44 = require("react");
 var MAX_CLUSTER_FACES = 3;
 function actorIdOfPill(pill) {
   if (!pill.instance) return void 0;
@@ -50090,7 +49575,7 @@ function WorkflowRunPhaseList({
   access,
   t
 }) {
-  const model = (0, import_react44.useMemo)(() => {
+  const model = (0, import_react43.useMemo)(() => {
     if (!graph) return null;
     try {
       return buildWorkflowTimeline(normalizeTimelineGraph(graph), timelineRun(snapshot2));
@@ -50098,7 +49583,7 @@ function WorkflowRunPhaseList({
       return null;
     }
   }, [graph, snapshot2]);
-  const stations = (0, import_react44.useMemo)(() => {
+  const stations = (0, import_react43.useMemo)(() => {
     if (model?.stations?.length) return model.stations;
     const phases = snapshot2?.phases ?? [];
     if (phases.length === 0) return [];
@@ -50111,16 +49596,16 @@ function WorkflowRunPhaseList({
       track: 0
     }));
   }, [model, snapshot2?.phases]);
-  const [toggled, setToggled] = (0, import_react44.useState)({});
-  const [rollExpanded, setRollExpanded] = (0, import_react44.useState)({});
-  const questions = (0, import_react44.useMemo)(
+  const [toggled, setToggled] = (0, import_react43.useState)({});
+  const [rollExpanded, setRollExpanded] = (0, import_react43.useState)({});
+  const questions = (0, import_react43.useMemo)(
     () => (snapshot2?.questions ?? []).filter(
       (q) => q && q.live !== false && (q.status === void 0 || q.status === "waiting")
     ),
     [snapshot2?.questions]
   );
-  const holes = (0, import_react44.useMemo)(() => snapshot2?.holes ?? [], [snapshot2?.holes]);
-  const actorModelMap = (0, import_react44.useMemo)(() => {
+  const holes = (0, import_react43.useMemo)(() => snapshot2?.holes ?? [], [snapshot2?.holes]);
+  const actorModelMap = (0, import_react43.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const actor of snapshot2?.actors ?? []) {
       const id2 = `${actor.siteId}@${actor.ordinal}`;
@@ -50128,7 +49613,7 @@ function WorkflowRunPhaseList({
     }
     return map;
   }, [snapshot2?.actors]);
-  const actorStatsMap = (0, import_react44.useMemo)(() => {
+  const actorStatsMap = (0, import_react43.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     const nodeToolCounts = /* @__PURE__ */ new Map();
     for (const node of snapshot2?.nodes ?? []) {
@@ -50148,7 +49633,7 @@ function WorkflowRunPhaseList({
     }
     return map;
   }, [snapshot2?.nodes, snapshot2?.subagents]);
-  const { assignedQuestions, orphanedQuestions, assignedHoles, orphanedHoles } = (0, import_react44.useMemo)(() => {
+  const { assignedQuestions, orphanedQuestions, assignedHoles, orphanedHoles } = (0, import_react43.useMemo)(() => {
     const aq = /* @__PURE__ */ new Map();
     const ah = /* @__PURE__ */ new Map();
     const claimedQ = /* @__PURE__ */ new Set();
@@ -50177,15 +49662,15 @@ function WorkflowRunPhaseList({
       orphanedHoles: holes.filter((h) => !claimedH.has(`${h.siteId}@${h.ordinal}`))
     };
   }, [stations, questions, holes]);
-  const hasAnyOverflow = (0, import_react44.useMemo)(
+  const hasAnyOverflow = (0, import_react43.useMemo)(
     () => stations.some((s) => stationOverflowCount(s) > 0),
     [stations]
   );
-  const hasAnyFraction = (0, import_react44.useMemo)(
+  const hasAnyFraction = (0, import_react43.useMemo)(
     () => stations.some((s) => Boolean(s.fraction && s.fraction.observed > 0)),
     [stations]
   );
-  const maxTrack = (0, import_react44.useMemo)(
+  const maxTrack = (0, import_react43.useMemo)(
     () => stations.reduce((acc, s) => Math.max(acc, s.track ?? 0), 0),
     [stations]
   );
@@ -50376,7 +49861,7 @@ function WorkflowRunPhaseList({
                   if (stats && stats.tools > 0) metaParts.push(t("spine.tools", { count: stats.tools }));
                   if (metaParts.length === 0 && modelName) metaParts.push(modelName);
                   const label = pillDisplayName(pill);
-                  return /* @__PURE__ */ (0, import_react45.createElement)(
+                  return /* @__PURE__ */ (0, import_react44.createElement)(
                     WorkflowAgentPill,
                     {
                       ...pill.avatarIndex === void 0 ? {} : { avatarIndex: pill.avatarIndex },
@@ -50583,14 +50068,14 @@ function LiveActorTranscript({
   rpc: rpc12,
   t
 }) {
-  const [state, setState] = (0, import_react46.useState)({
+  const [state, setState] = (0, import_react45.useState)({
     loading: true,
     error: ""
   });
-  (0, import_react46.useEffect)(() => {
+  (0, import_react45.useEffect)(() => {
     setState({ loading: true, error: "" });
   }, [runId, actorId]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react45.useEffect)(() => {
     const controller = new AbortController();
     void rpc12("transcript", { runId, actorId }, controller.signal).then((data) => {
       if (!controller.signal.aborted) {
@@ -50637,33 +50122,33 @@ function RunDetail({
   ownerSessionId
 }) {
   const assetRpc = readRpc ?? rpc12;
-  const [section, setSection] = (0, import_react46.useState)(initialSection);
-  const [inspectorOpen, setInspectorOpen] = (0, import_react46.useState)(initialSection !== "timeline");
-  const [timelineMode, setTimelineMode] = (0, import_react46.useState)("spine");
-  const [artifactsExpanded, setArtifactsExpanded] = (0, import_react46.useState)(true);
-  const [selectedArtifactId, setSelectedArtifactId] = (0, import_react46.useState)("");
-  const [selectedActor, setSelectedActor] = (0, import_react46.useState)(null);
-  const [actorRefreshTick, setActorRefreshTick] = (0, import_react46.useState)(0);
-  const [snippets, setSnippets] = (0, import_react46.useState)({});
-  const [actionError, setActionError] = (0, import_react46.useState)("");
-  const [busyAction, setBusyAction] = (0, import_react46.useState)("");
-  const [configOpen, setConfigOpen] = (0, import_react46.useState)(false);
-  const [runPermissionDraft, setRunPermissionDraft] = (0, import_react46.useState)("inherit");
-  const [runModelDraft, setRunModelDraft] = (0, import_react46.useState)("");
-  const [runConcurrencyDraft, setRunConcurrencyDraft] = (0, import_react46.useState)("");
-  const [actorDrafts, setActorDrafts] = (0, import_react46.useState)({});
-  const [modelGroups, setModelGroups] = (0, import_react46.useState)([]);
-  (0, import_react46.useEffect)(() => {
+  const [section, setSection] = (0, import_react45.useState)(initialSection);
+  const [inspectorOpen, setInspectorOpen] = (0, import_react45.useState)(initialSection !== "timeline");
+  const [timelineMode, setTimelineMode] = (0, import_react45.useState)("spine");
+  const [artifactsExpanded, setArtifactsExpanded] = (0, import_react45.useState)(true);
+  const [selectedArtifactId, setSelectedArtifactId] = (0, import_react45.useState)("");
+  const [selectedActor, setSelectedActor] = (0, import_react45.useState)(null);
+  const [actorRefreshTick, setActorRefreshTick] = (0, import_react45.useState)(0);
+  const [snippets, setSnippets] = (0, import_react45.useState)({});
+  const [actionError, setActionError] = (0, import_react45.useState)("");
+  const [busyAction, setBusyAction] = (0, import_react45.useState)("");
+  const [configOpen, setConfigOpen] = (0, import_react45.useState)(false);
+  const [runPermissionDraft, setRunPermissionDraft] = (0, import_react45.useState)("inherit");
+  const [runModelDraft, setRunModelDraft] = (0, import_react45.useState)("");
+  const [runConcurrencyDraft, setRunConcurrencyDraft] = (0, import_react45.useState)("");
+  const [actorDrafts, setActorDrafts] = (0, import_react45.useState)({});
+  const [modelGroups, setModelGroups] = (0, import_react45.useState)([]);
+  (0, import_react45.useEffect)(() => {
     setSection(initialSection);
     if (initialSection !== "timeline") setInspectorOpen(true);
     setSelectedActor(null);
   }, [initialSection, run?.runId]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react45.useEffect)(() => {
     setRunPermissionDraft(snapshot2?.meta?.subagentPermission ?? "inherit");
     setRunModelDraft(snapshot2?.subagentModel ?? "");
     setRunConcurrencyDraft(snapshot2?.maxConcurrency !== void 0 ? String(snapshot2.maxConcurrency) : "");
   }, [run?.runId, snapshot2?.meta?.subagentPermission, snapshot2?.subagentModel, snapshot2?.maxConcurrency]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react45.useEffect)(() => {
     if (!configOpen && section !== "actors") return;
     const controller = new AbortController();
     void loadModelCatalog2((signal) => rpc12("models", {}, signal), ctx, controller.signal).then((groups) => {
@@ -50672,8 +50157,8 @@ function RunDetail({
     });
     return () => controller.abort();
   }, [configOpen, section, ctx, rpc12]);
-  const artifacts = (0, import_react46.useMemo)(() => deriveArtifacts(snapshot2), [snapshot2]);
-  const activeArtifact = (0, import_react46.useMemo)(
+  const artifacts = (0, import_react45.useMemo)(() => deriveArtifacts(snapshot2), [snapshot2]);
+  const activeArtifact = (0, import_react45.useMemo)(
     () => artifacts.find((item) => item.id === selectedArtifactId) ?? artifacts[0],
     [artifacts, selectedArtifactId]
   );
@@ -50689,7 +50174,7 @@ function RunDetail({
   const nodesSettled = snapshot2?.usage !== void 0 ? Number(snapshot2.usage.nodesCompleted ?? 0) + Number(snapshot2.usage.nodesFailed ?? 0) : (snapshot2?.nodes ?? []).filter((n) => n.status === "completed" || n.status === "failed").length;
   const actors = snapshot2?.actors ?? [];
   const waitingHolesCount = (snapshot2?.holes ?? []).filter((h) => h.state === "waiting").length;
-  const waitingQuestions = (0, import_react46.useMemo)(
+  const waitingQuestions = (0, import_react45.useMemo)(
     () => (snapshot2?.questions ?? []).filter(
       (q) => q && q.live !== false && (q.status === void 0 || q.status === "waiting")
     ),
@@ -50771,7 +50256,7 @@ function RunDetail({
       onOpenActorTab(childSessionId, label);
     }
   };
-  const selectedActorMeta = (0, import_react46.useMemo)(() => {
+  const selectedActorMeta = (0, import_react45.useMemo)(() => {
     if (!selectedActor) return void 0;
     const idx = actors.findIndex(
       (actor2) => `${actor2.siteId}@${actor2.ordinal}` === selectedActor.id || actor2.sessionId === selectedActor.id
@@ -51493,7 +50978,7 @@ function RunDetail({
 }
 
 // packages/modules/workflow/src/client/settings.tsx
-var import_react47 = require("react");
+var import_react46 = require("react");
 var import_dsh_client_ui_primitives22 = require("@deepseek-ai/dsh-client-ui-primitives");
 var import_jsx_runtime48 = require("react/jsx-runtime");
 var AUTO_SUBAGENT_MODEL = "auto";
@@ -51521,9 +51006,9 @@ function RichSettingsSelect({
   defaultTag,
   onChange
 }) {
-  const [open, setOpen] = (0, import_react47.useState)(false);
+  const [open, setOpen] = (0, import_react46.useState)(false);
   const selected = options2.find((opt) => opt.value === value) ?? options2[0];
-  const items = (0, import_react47.useMemo)(
+  const items = (0, import_react46.useMemo)(
     () => options2.map((option) => ({
       id: option.value,
       disabled,
@@ -51595,17 +51080,17 @@ function WorkflowSettingsView({
     subagentModelGuide: typeof raw?.subagentModelGuide === "string" ? raw.subagentModelGuide : "",
     subagentModelNotes: raw?.subagentModelNotes && typeof raw.subagentModelNotes === "object" ? { ...raw.subagentModelNotes } : {}
   });
-  const [settings, setSettings] = (0, import_react47.useState)(() => normalizeClientSettings(initialSettings));
-  const [modelGroups, setModelGroups] = (0, import_react47.useState)([]);
-  const [guideDraft, setGuideDraft] = (0, import_react47.useState)(settings.subagentModelGuide);
-  const [notesDraft, setNotesDraft] = (0, import_react47.useState)(settings.subagentModelNotes);
-  const [browseOpen, setBrowseOpen] = (0, import_react47.useState)(false);
-  const [catalogQuery, setCatalogQuery] = (0, import_react47.useState)("");
-  const [loading, setLoading] = (0, import_react47.useState)(!initialSettings);
-  const [saving, setSaving] = (0, import_react47.useState)(false);
-  const [savedSeq, setSavedSeq] = (0, import_react47.useState)(0);
-  const [error, setError] = (0, import_react47.useState)("");
-  (0, import_react47.useEffect)(() => {
+  const [settings, setSettings] = (0, import_react46.useState)(() => normalizeClientSettings(initialSettings));
+  const [modelGroups, setModelGroups] = (0, import_react46.useState)([]);
+  const [guideDraft, setGuideDraft] = (0, import_react46.useState)(settings.subagentModelGuide);
+  const [notesDraft, setNotesDraft] = (0, import_react46.useState)(settings.subagentModelNotes);
+  const [browseOpen, setBrowseOpen] = (0, import_react46.useState)(false);
+  const [catalogQuery, setCatalogQuery] = (0, import_react46.useState)("");
+  const [loading, setLoading] = (0, import_react46.useState)(!initialSettings);
+  const [saving, setSaving] = (0, import_react46.useState)(false);
+  const [savedSeq, setSavedSeq] = (0, import_react46.useState)(0);
+  const [error, setError] = (0, import_react46.useState)("");
+  (0, import_react46.useEffect)(() => {
     if (initialSettings) {
       const normalized = normalizeClientSettings(initialSettings);
       setSettings(normalized);
@@ -51621,7 +51106,7 @@ function WorkflowSettingsView({
     initialSettings?.subagentModelGuide,
     initialSettings?.subagentModelNotes
   ]);
-  (0, import_react47.useEffect)(() => {
+  (0, import_react46.useEffect)(() => {
     const controller = new AbortController();
     void rpc11(ctx, "", "settings", {}, controller.signal).then((loaded) => {
       if (controller.signal.aborted || !loaded) return;
@@ -51670,7 +51155,7 @@ function WorkflowSettingsView({
       setSaving(false);
     }
   };
-  const catalogByCanonical = (0, import_react47.useMemo)(() => {
+  const catalogByCanonical = (0, import_react46.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const group of modelGroups) {
       for (const model of group.models) {
@@ -51686,7 +51171,7 @@ function WorkflowSettingsView({
     return map;
   }, [modelGroups]);
   const totalCatalogModels = catalogByCanonical.size;
-  const catalogNoteSearch = (0, import_react47.useMemo)(() => {
+  const catalogNoteSearch = (0, import_react46.useMemo)(() => {
     const combined = {};
     for (const [key, val] of Object.entries(settings.subagentModelNotes)) {
       if (val) combined[key] = val;
@@ -51696,11 +51181,11 @@ function WorkflowSettingsView({
     }
     return combined;
   }, [notesDraft, settings.subagentModelNotes]);
-  const filteredCatalogGroups = (0, import_react47.useMemo)(
+  const filteredCatalogGroups = (0, import_react46.useMemo)(
     () => filterModelGroups(modelGroups, catalogQuery, catalogNoteSearch),
     [modelGroups, catalogQuery, catalogNoteSearch]
   );
-  const savedNoteEntries = (0, import_react47.useMemo)(
+  const savedNoteEntries = (0, import_react46.useMemo)(
     () => Object.entries(settings.subagentModelNotes).filter(([, note]) => note.trim() !== ""),
     [settings.subagentModelNotes]
   );
@@ -51717,7 +51202,7 @@ function WorkflowSettingsView({
     }
     void applyPatch({ subagentModelNotes: nextNotes });
   };
-  const triggerOptions = (0, import_react47.useMemo)(
+  const triggerOptions = (0, import_react46.useMemo)(
     () => TRIGGER_MODES.map((mode) => ({
       value: mode,
       label: t(`settings.trigger.${mode}.label`),
@@ -51726,7 +51211,7 @@ function WorkflowSettingsView({
     })),
     [t]
   );
-  const approvalOptions = (0, import_react47.useMemo)(
+  const approvalOptions = (0, import_react46.useMemo)(
     () => APPROVAL_MODES.map((mode) => ({
       value: mode,
       label: t(`settings.approval.${mode}.label`),
@@ -51735,7 +51220,7 @@ function WorkflowSettingsView({
     })),
     [t]
   );
-  const permissionOptions = (0, import_react47.useMemo)(
+  const permissionOptions = (0, import_react46.useMemo)(
     () => PERMISSION_MODES.map((mode) => ({
       value: mode,
       label: t(`settings.permission.${mode}.label`),
@@ -55035,8 +54520,8 @@ function sessionStoreFor(ctx, sessionId) {
   return store;
 }
 function useWorkflowList(ctx, sessionId) {
-  const [state, setState] = (0, import_react48.useState)({ error: "", loading: Boolean(sessionId) });
-  (0, import_react48.useEffect)(() => {
+  const [state, setState] = (0, import_react47.useState)({ error: "", loading: Boolean(sessionId) });
+  (0, import_react47.useEffect)(() => {
     if (!sessionId) {
       setState({ error: "", loading: false });
       return;
@@ -55054,8 +54539,8 @@ function useWorkflowList(ctx, sessionId) {
   return { ...state, refresh: () => store?.refresh() };
 }
 function useRunSnapshot(ctx, sessionId, runId, cursor) {
-  const [state, setState] = (0, import_react48.useState)({ error: "", code: "", loading: false });
-  (0, import_react48.useEffect)(() => {
+  const [state, setState] = (0, import_react47.useState)({ error: "", code: "", loading: false });
+  (0, import_react47.useEffect)(() => {
     if (!sessionId || !runId) {
       setState({ error: "", code: "", loading: false });
       return;
@@ -55180,12 +54665,31 @@ function openRunTab(ctx, sessionId, runId, runName) {
   rememberRun(sessionId, runId, label);
   ctx.sidebarRight?.openTab?.(TAB_KIND2, { params: { sessionId, runId, ...label ? { runName: label } : {} } });
 }
-function hasSidebarChatBridge() {
+var NATIVE_SUBAGENT_CHAT_KIND = "subagentchat";
+var NATIVE_SUBAGENT_CHAT_ADDRESS = "dsh-resource://subagentchat/session/";
+function buildNativeSubagentChatAddress(childSessionId, parentSessionId, mode = "unknown") {
+  const base = `${NATIVE_SUBAGENT_CHAT_ADDRESS}${encodeURIComponent(childSessionId)}`;
+  if (!parentSessionId) return base;
+  const query = new URLSearchParams({ parent: parentSessionId, mode });
+  return `${base}?${query}`;
+}
+function hasNativeSubagentSidebarChat(ctx) {
+  return typeof ctx?.sidebarRight?.openResource === "function" && typeof ctx?.sidebarRightTabs?.get === "function" && ctx.sidebarRightTabs.get(NATIVE_SUBAGENT_CHAT_KIND) !== void 0;
+}
+function hasSidebarChatBridge(ctx) {
+  if (hasNativeSubagentSidebarChat(ctx)) return true;
   const bridges = globalThis;
   return typeof bridges.__DSH_SIDEBAR_CHAT__?.openSession === "function" || typeof bridges.__DSH_READONLY_CHAT__?.openSession === "function";
 }
-function openActorConversationTab(_ctx, parentSessionId, childSessionId, label) {
+function openActorConversationTab(ctx, parentSessionId, childSessionId, label) {
   if (!childSessionId) return false;
+  if (hasNativeSubagentSidebarChat(ctx)) {
+    ctx.sidebarRight.openResource(
+      buildNativeSubagentChatAddress(childSessionId, parentSessionId, "unknown"),
+      { kind: NATIVE_SUBAGENT_CHAT_KIND, preferNewPane: false }
+    );
+    return true;
+  }
   const globalBridges = globalThis;
   const sidebarBridge = globalBridges.__DSH_SIDEBAR_CHAT__ ?? globalBridges.__DSH_READONLY_CHAT__;
   if (typeof sidebarBridge?.openSession !== "function") {
@@ -55236,7 +54740,7 @@ function WorkflowTurnRunCard({
   const snapshot2 = useRunSnapshot(ctx, sessionId, view.runId, cursor);
   const snap = snapshot2.value;
   const graph = snap?.meta?.graph;
-  const model = (0, import_react48.useMemo)(() => {
+  const model = (0, import_react47.useMemo)(() => {
     if (!graph) return null;
     try {
       return buildWorkflowTimeline(normalizeTimelineGraph(graph), timelineRun(snap));
@@ -55306,7 +54810,7 @@ function WorkflowTurnRunCard({
       {
         graph,
         onOpenMore: () => openRunTab(ctx, sessionId, view.runId, view.title),
-        ...hasSidebarChatBridge() ? {
+        ...hasSidebarChatBridge(ctx) ? {
           onOpenPill: (pill) => {
             const childSessionId = actorSessionIdForPill(snap, pill);
             if (childSessionId) {
@@ -55321,7 +54825,7 @@ function WorkflowTurnRunCard({
     ) : /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
       view.actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-chat-actors", children: view.actors.map((actor, index) => {
         const st = normalizeActorState(actor.state);
-        const canOpen = hasSidebarChatBridge();
+        const canOpen = hasSidebarChatBridge(ctx);
         return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
           "button",
           {
@@ -55374,7 +54878,7 @@ function WorkflowTurnCard(props) {
   const { ctx, t } = props;
   const sessionId = typeof props.sessionId === "string" && props.sessionId ? props.sessionId : typeof props.session?.id === "string" ? props.session.id : "";
   const { value, error, refresh } = useWorkflowList(ctx, sessionId);
-  const [actionError, setActionError] = (0, import_react48.useState)("");
+  const [actionError, setActionError] = (0, import_react47.useState)("");
   const canApprove = useAccess(props, sessionId, "approve");
   const canStop = useAccess(props, sessionId, "stop");
   const canResume = useAccess(props, sessionId, "resume");
@@ -55452,7 +54956,7 @@ function DockRunTimeline({
       {
         graph,
         onOpenMore: () => openRunTab(ctx, sessionId, view.runId, view.title),
-        ...hasSidebarChatBridge() ? {
+        ...hasSidebarChatBridge(ctx) ? {
           onOpenPill: (pill) => {
             const childSessionId = actorSessionIdForPill(snap, pill);
             if (childSessionId) {
@@ -55468,7 +54972,7 @@ function DockRunTimeline({
   }
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-input-dock-fallback", children: view.actors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "dwf-input-dock-actors", children: view.actors.map((actor, index) => {
     const st = normalizeActorState(actor.state);
-    const canOpen = hasSidebarChatBridge();
+    const canOpen = hasSidebarChatBridge(ctx);
     return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
       "button",
       {
@@ -55500,13 +55004,13 @@ function WorkflowInputDock(props) {
   const { ctx, t } = props;
   const sessionId = typeof props.sessionId === "string" && props.sessionId ? props.sessionId : typeof props.session?.id === "string" ? props.session.id : "";
   const { value, refresh } = useWorkflowList(ctx, sessionId);
-  const [collapsed, setCollapsed] = (0, import_react48.useState)(true);
-  const [selectedRunId, setSelectedRunId] = (0, import_react48.useState)("");
-  const [dismissedKey, setDismissedKey] = (0, import_react48.useState)("");
-  const [busyRunId, setBusyRunId] = (0, import_react48.useState)("");
+  const [collapsed, setCollapsed] = (0, import_react47.useState)(true);
+  const [selectedRunId, setSelectedRunId] = (0, import_react47.useState)("");
+  const [dismissedKey, setDismissedKey] = (0, import_react47.useState)("");
+  const [busyRunId, setBusyRunId] = (0, import_react47.useState)("");
   const canStop = useAccess(props, sessionId, "stop");
   const canResume = useAccess(props, sessionId, "resume");
-  const runs = (0, import_react48.useMemo)(() => selectDockRuns(value?.runs ?? []), [value?.runs]);
+  const runs = (0, import_react47.useMemo)(() => selectDockRuns(value?.runs ?? []), [value?.runs]);
   const primary = runs.find((item) => item.runId === selectedRunId) ?? runs[0];
   if (!sessionId || !primary) return null;
   const isLive = primary.status === "running" || primary.status === "pending";
@@ -55653,9 +55157,9 @@ function WorkflowInputDock(props) {
 function WorkflowRunTab(props) {
   const { tab } = props.useTabInfo();
   const params = tab?.navigation?.params ?? {};
-  const [picked, setPicked] = (0, import_react48.useState)("");
+  const [picked, setPicked] = (0, import_react47.useState)("");
   const { sessionId, runId: requestedRunId } = resolveRunTabIdentity(params, props.sessionId, picked);
-  (0, import_react48.useEffect)(() => {
+  (0, import_react47.useEffect)(() => {
     if (params.sessionId && params.runId) rememberRun(params.sessionId, params.runId, params.runName);
   }, [params.sessionId, params.runId, params.runName]);
   const { value: list, error, refresh } = useWorkflowList(props.ctx, sessionId);
@@ -55663,7 +55167,7 @@ function WorkflowRunTab(props) {
   const run = runs.find((item) => item.runId === requestedRunId) ?? runs[0];
   const runId = run?.runId ?? requestedRunId;
   const snapshot2 = useRunSnapshot(props.ctx, sessionId, runId, list?.cursor ?? 0);
-  (0, import_react48.useEffect)(() => {
+  (0, import_react47.useEffect)(() => {
     const label = run?.label ?? snapshot2.value?.label;
     if (sessionId && runId && label) rememberRun(sessionId, runId, label);
   }, [sessionId, runId, run?.label, snapshot2.value?.label]);
@@ -55673,13 +55177,13 @@ function WorkflowRunTab(props) {
   const canAnswer = useAccess(props, sessionId, "answer");
   const canFill = useAccess(props, sessionId, "fill");
   const canConfigure = useAccess(props, sessionId, "configureRun");
-  const [panelError, setPanelError] = (0, import_react48.useState)("");
-  const call = (0, import_react48.useCallback)(
+  const [panelError, setPanelError] = (0, import_react47.useState)("");
+  const call = (0, import_react47.useCallback)(
     (endpoint, payload = {}, signal) => rpc11(props.ctx, sessionId, endpoint, payload, signal),
     [props.ctx, sessionId]
   );
   const runOwnerSessionId = run?.ownerSessionId || sessionId;
-  const readCall = (0, import_react48.useCallback)(
+  const readCall = (0, import_react47.useCallback)(
     (endpoint, payload = {}, signal) => rpc11(props.ctx, runOwnerSessionId, endpoint, payload, signal),
     [props.ctx, runOwnerSessionId]
   );
@@ -55687,8 +55191,8 @@ function WorkflowRunTab(props) {
     rememberRun(sessionId, id2);
     setPicked(id2);
   };
-  const canOpenActorTab = hasSidebarChatBridge();
-  const openActorTab = (0, import_react48.useCallback)((childSessionId, label) => {
+  const canOpenActorTab = hasSidebarChatBridge(props.ctx);
+  const openActorTab = (0, import_react47.useCallback)((childSessionId, label) => {
     openActorConversationTab(props.ctx, runOwnerSessionId, childSessionId, label);
   }, [props.ctx, runOwnerSessionId]);
   const t = props.t;
@@ -55908,7 +55412,6 @@ var WIRED_CLIENT_MODULES = [
   { id: "orchestrator", plugin: client_exports6 },
   { id: "workflow", plugin: client_exports14 },
   { id: "toolsearch", plugin: client_exports12 },
-  { id: "sidebar-chat", plugin: sidebar_chat_default },
   { id: "side-question", plugin: client_exports10 },
   { id: "turn-rail", plugin: turn_rail_default },
   { id: "followups", plugin: client_exports4 },

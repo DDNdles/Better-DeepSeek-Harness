@@ -51,10 +51,6 @@
         "name": "Werkzeugsuche",
         "desc": "Werkzeuge bei Bedarf suchen und ihre Schemas nachladen"
       },
-      "sidebar-chat": {
-        "name": "Seitenleistenchat",
-        "desc": "Chats und Unteragenten in der rechten Seitenleiste anzeigen"
-      },
       "side-question": {
         "name": "Nebenfrage",
         "desc": "Fragen zu markiertem Text mit Zitat in der Seitenleiste stellen"

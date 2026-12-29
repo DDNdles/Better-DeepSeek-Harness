@@ -4,7 +4,7 @@ var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf, __hasOwnProp = Object.prototype.hasOwnProperty;
-var __knownSymbol = (name19, symbol) => (symbol = Symbol[name19]) ? symbol : Symbol.for("Symbol." + name19), __typeError = (msg) => {
+var __knownSymbol = (name18, symbol) => (symbol = Symbol[name18]) ? symbol : Symbol.for("Symbol." + name18), __typeError = (msg) => {
   throw TypeError(msg);
 };
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: !0, configurable: !0, writable: !0, value }) : obj[key] = value;
@@ -18,8 +18,8 @@ var __commonJS = (cb, mod) => function() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
 var __export = (target, all) => {
-  for (var name19 in all)
-    __defProp(target, name19, { get: all[name19], enumerable: !0 });
+  for (var name18 in all)
+    __defProp(target, name18, { get: all[name18], enumerable: !0 });
 }, __copyProps = (to, from, except, desc) => {
   if (from && typeof from == "object" || typeof from == "function")
     for (let key of __getOwnPropNames(from))
@@ -34,19 +34,19 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: !0 }) : target,
   mod
 ));
-var __decoratorStart = (base) => [, , , __create(base?.[__knownSymbol("metadata")] ?? null)], __decoratorStrings = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"], __expectFn = (fn) => fn !== void 0 && typeof fn != "function" ? __typeError("Function expected") : fn, __decoratorContext = (kind, name19, done, metadata, fns) => ({ kind: __decoratorStrings[kind], name: name19, metadata, addInitializer: (fn) => done._ ? __typeError("Already initialized") : fns.push(__expectFn(fn || null)) }), __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]), __runInitializers = (array, flags, self, value) => {
+var __decoratorStart = (base) => [, , , __create(base?.[__knownSymbol("metadata")] ?? null)], __decoratorStrings = ["class", "method", "getter", "setter", "accessor", "field", "value", "get", "set"], __expectFn = (fn) => fn !== void 0 && typeof fn != "function" ? __typeError("Function expected") : fn, __decoratorContext = (kind, name18, done, metadata, fns) => ({ kind: __decoratorStrings[kind], name: name18, metadata, addInitializer: (fn) => done._ ? __typeError("Already initialized") : fns.push(__expectFn(fn || null)) }), __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]), __runInitializers = (array, flags, self, value) => {
   for (var i = 0, fns = array[flags >> 1], n = fns && fns.length; i < n; i++) flags & 1 ? fns[i].call(self) : value = fns[i].call(self, value);
   return value;
-}, __decorateElement = (array, flags, name19, decorators, target, extra) => {
-  var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16), j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings[k + 5], initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []), desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc(k < 4 ? target : { get [name19]() {
+}, __decorateElement = (array, flags, name18, decorators, target, extra) => {
+  var fn, it, done, ctx, access, k = flags & 7, s = !!(flags & 8), p = !!(flags & 16), j = k > 3 ? array.length + 1 : k ? s ? 1 : 2 : 0, key = __decoratorStrings[k + 5], initializers = k > 3 && (array[j - 1] = []), extraInitializers = array[j] || (array[j] = []), desc = k && (!p && !s && (target = target.prototype), k < 5 && (k > 3 || !p) && __getOwnPropDesc(k < 4 ? target : { get [name18]() {
     return __privateGet(this, extra);
-  }, set [name19](x) {
+  }, set [name18](x) {
     return __privateSet(this, extra, x);
-  } }, name19));
-  k ? p && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name19) : __name(target, name19);
+  } }, name18));
+  k ? p && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name18) : __name(target, name18);
   for (var i = decorators.length - 1; i >= 0; i--)
-    ctx = __decoratorContext(k, name19, done = {}, array[3], extraInitializers), k && (ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn(target, x) : (x) => name19 in x }, k ^ 3 && (access.get = p ? (x) => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name19]), k > 2 && (access.set = p ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name19] = y)), it = (0, decorators[i])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1, k ^ 4 || it === void 0 ? __expectFn(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it) : typeof it != "object" || it === null ? __typeError("Object expected") : (__expectFn(fn = it.get) && (desc.get = fn), __expectFn(fn = it.set) && (desc.set = fn), __expectFn(fn = it.init) && initializers.unshift(fn));
-  return k || __decoratorMetadata(array, target), desc && __defProp(target, name19, desc), p ? k ^ 4 ? extra : desc : target;
+    ctx = __decoratorContext(k, name18, done = {}, array[3], extraInitializers), k && (ctx.static = s, ctx.private = p, access = ctx.access = { has: p ? (x) => __privateIn(target, x) : (x) => name18 in x }, k ^ 3 && (access.get = p ? (x) => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : (x) => x[name18]), k > 2 && (access.set = p ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name18] = y)), it = (0, decorators[i])(k ? k < 4 ? p ? extra : desc[key] : k > 4 ? void 0 : { get: desc.get, set: desc.set } : target, ctx), done._ = 1, k ^ 4 || it === void 0 ? __expectFn(it) && (k > 4 ? initializers.unshift(it) : k ? p ? extra = it : desc[key] = it : target = it) : typeof it != "object" || it === null ? __typeError("Object expected") : (__expectFn(fn = it.get) && (desc.get = fn), __expectFn(fn = it.set) && (desc.set = fn), __expectFn(fn = it.init) && initializers.unshift(fn));
+  return k || __decoratorMetadata(array, target), desc && __defProp(target, name18, desc), p ? k ^ 4 ? extra : desc : target;
 }, __publicField = (obj, key, value) => __defNormalProp(obj, typeof key != "symbol" ? key + "" : key, value), __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg), __privateIn = (member, obj) => Object(obj) !== obj ? __typeError('Cannot use the "in" operator on this value') : member.has(obj), __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value), __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
 
@@ -267,8 +267,8 @@ var require_directives = __commonJS({
        */
       add(line, onError) {
         this.atNextDocument && (this.yaml = { explicit: _Directives.defaultYaml.explicit, version: "1.1" }, this.tags = Object.assign({}, _Directives.defaultTags), this.atNextDocument = !1);
-        let parts = line.trim().split(/[ \t]+/), name19 = parts.shift();
-        switch (name19) {
+        let parts = line.trim().split(/[ \t]+/), name18 = parts.shift();
+        switch (name18) {
           case "%TAG": {
             if (parts.length !== 2 && (onError(0, "%TAG directive should contain exactly two parts"), parts.length < 2))
               return !1;
@@ -287,7 +287,7 @@ var require_directives = __commonJS({
             }
           }
           default:
-            return onError(0, `Unknown directive ${name19}`, !0), !1;
+            return onError(0, `Unknown directive ${name18}`, !0), !1;
         }
       }
       /**
@@ -369,9 +369,9 @@ var require_anchors = __commonJS({
     }
     function findNewAnchor(prefix, exclude) {
       for (let i = 1; ; ++i) {
-        let name19 = `${prefix}${i}`;
-        if (!exclude.has(name19))
-          return name19;
+        let name18 = `${prefix}${i}`;
+        if (!exclude.has(name18))
+          return name18;
       }
     }
     function createNodeAnchors(doc, prefix) {
@@ -1161,8 +1161,8 @@ var require_stringify = __commonJS({
       } else
         obj = item, tagObj = tags.find((t) => t.nodeClass && obj instanceof t.nodeClass);
       if (!tagObj) {
-        let name19 = obj?.constructor?.name ?? typeof obj;
-        throw new Error(`Tag not resolved for ${name19} value`);
+        let name18 = obj?.constructor?.name ?? typeof obj;
+        throw new Error(`Tag not resolved for ${name18} value`);
       }
       return tagObj;
     }
@@ -2634,11 +2634,11 @@ var require_Document = __commonJS({
        * `name` will be used as a prefix for a new unique anchor.
        * If `name` is undefined, the generated anchor will use 'a' as a prefix.
        */
-      createAlias(node, name19) {
+      createAlias(node, name18) {
         if (!node.anchor) {
           let prev = anchors.anchorNames(this);
           node.anchor = // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-          !name19 || prev.has(name19) ? anchors.findNewAnchor(name19 || "a", prev) : name19;
+          !name18 || prev.has(name18) ? anchors.findNewAnchor(name18 || "a", prev) : name18;
         }
         return new Alias.Alias(node.anchor);
       }
@@ -2811,8 +2811,8 @@ var require_errors = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/errors.js"(exports) {
     "use strict";
     var YAMLError = class extends Error {
-      constructor(name19, pos, code, message) {
-        super(), this.name = name19, this.code = code, this.message = message, this.pos = pos;
+      constructor(name18, pos, code, message) {
+        super(), this.name = name18, this.code = code, this.message = message, this.pos = pos;
       }
     }, YAMLParseError = class extends YAMLError {
       constructor(pos, code, message) {
@@ -3217,7 +3217,7 @@ var require_resolve_flow_collection = __commonJS({
       if (ce && ce.source === expectedEnd)
         cePos = ce.offset + ce.source.length;
       else {
-        let name19 = fcName[0].toUpperCase() + fcName.substring(1), msg = atRoot ? `${name19} must end with a ${expectedEnd}` : `${name19} in block collection must be sufficiently indented and end with a ${expectedEnd}`;
+        let name18 = fcName[0].toUpperCase() + fcName.substring(1), msg = atRoot ? `${name18} must end with a ${expectedEnd}` : `${name18} in block collection must be sufficiently indented and end with a ${expectedEnd}`;
         onError(offset, atRoot ? "MISSING_CHAR" : "BAD_INDENT", msg), ce && ce.source.length !== 1 && ee.unshift(ce);
       }
       if (ee.length > 0) {
@@ -5533,16 +5533,6 @@ var MODULE_CATALOG = [
   },
   // Chat & Sidebar
   {
-    id: "sidebar-chat",
-    legacyPackageName: "dsh-sidebar-chat",
-    category: "chat-sidebar",
-    stage: "active",
-    kind: "legacy-js",
-    hasHost: !0,
-    hasClient: !0,
-    defaultEnabled: !0
-  },
-  {
     id: "side-question",
     legacyPackageName: "dsh-side-question",
     category: "chat-sidebar",
@@ -5723,13 +5713,13 @@ function createDefaultToggleMap() {
 }
 
 // packages/shared/src/fault-isolation.ts
-function normalizeLegacyPackageName(name19) {
-  if (!name19) return "";
-  if (name19.startsWith("@")) {
-    let slash = name19.indexOf("/");
-    if (slash > 0) return name19.slice(slash + 1);
+function normalizeLegacyPackageName(name18) {
+  if (!name18) return "";
+  if (name18.startsWith("@")) {
+    let slash = name18.indexOf("/");
+    if (slash > 0) return name18.slice(slash + 1);
   }
-  return name19;
+  return name18;
 }
 function detectLegacyPluginConflicts(ctx, legacyPackageNames) {
   let conflicts = /* @__PURE__ */ new Set(), target = new Set(legacyPackageNames), loader;
@@ -5807,11 +5797,11 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.6.0",
+  version: "0.6.1",
   publishConfig: {
     access: "public"
   },
-  description: "All-in-one DeepSeek Harness plugin suite combining 21 dsh-* plugins with per-module toggles, fault isolation, and native UI",
+  description: "All-in-one DeepSeek Harness plugin suite combining 20 dsh-* plugins with per-module toggles, fault isolation, and native UI",
   keywords: [
     "deepseek-harness",
     "dsh-plugin",
@@ -5848,9 +5838,6 @@ var package_default = {
     "./toolsearch": "./dist/host/modules/toolsearch.js",
     "./toolsearch/icon": "./dist/meta/toolsearch/icon.svg",
     "./toolsearch/locale/*.json": "./dist/meta/toolsearch/locale/*.json",
-    "./sidebar-chat": "./dist/host/modules/sidebar-chat.js",
-    "./sidebar-chat/icon": "./dist/meta/sidebar-chat/icon.svg",
-    "./sidebar-chat/locale/*.json": "./dist/meta/sidebar-chat/locale/*.json",
     "./side-question": "./dist/host/modules/side-question.js",
     "./side-question/icon": "./dist/meta/side-question/icon.svg",
     "./side-question/locale/*.json": "./dist/meta/side-question/locale/*.json",
@@ -7211,8 +7198,8 @@ async function inspectProfileInventory(dshHome, platform4 = process.platform) {
   } catch (error) {
     return { referencedTarballs, installedPackages, complete: error.code === "ENOENT" };
   }
-  let addPackage = (name19) => {
-    installedPackages.add(name19.toLowerCase()), name19.startsWith("@") && installedPackages.add(name19.split("/")[0].toLowerCase());
+  let addPackage = (name18) => {
+    installedPackages.add(name18.toLowerCase()), name18.startsWith("@") && installedPackages.add(name18.split("/")[0].toLowerCase());
   };
   for (let entry2 of entries) {
     if (!entry2.isDirectory() && !entry2.isSymbolicLink()) continue;
@@ -7224,8 +7211,8 @@ async function inspectProfileInventory(dshHome, platform4 = process.platform) {
         continue;
       }
       let dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
-      for (let [name19, spec] of Object.entries(dependencies)) {
-        if (addPackage(name19), typeof spec != "string" || !spec.startsWith("file:")) continue;
+      for (let [name18, spec] of Object.entries(dependencies)) {
+        if (addPackage(name18), typeof spec != "string" || !spec.startsWith("file:")) continue;
         let file = spec.startsWith("file://") ? fileURLToPath(spec) : decodeURIComponent(spec.slice(5)), resolved = path4.resolve(profileDir, file), candidates = [resolved];
         try {
           candidates.push(await realpathNative(resolved));
@@ -7247,12 +7234,12 @@ async function inspectProfileInventory(dshHome, platform4 = process.platform) {
   }
   return { referencedTarballs, installedPackages, complete };
 }
-function isBackupName(name19) {
-  let lower = name19.toLowerCase();
+function isBackupName(name18) {
+  let lower = name18.toLowerCase();
   return lower.endsWith(".log") || /^(?:cordis\.patch\.ya?ml|settings\.ya?ml|config\.ya?ml|package(?:-lock)?\.json)\.bak(?:-[0-9][0-9t:.z-]*)?$/.test(lower);
 }
-function isImportedSettings(name19) {
-  return /^settings\.ya?ml\.imported(?:-[0-9][0-9t:.z-]*)?$/i.test(name19);
+function isImportedSettings(name18) {
+  return /^settings\.ya?ml\.imported(?:-[0-9][0-9t:.z-]*)?$/i.test(name18);
 }
 function isStrictlyInside2(candidate, parent, platform4 = process.platform) {
   let mod = platform4 === "win32" ? path4.win32 : path4.posix, key = normalizePathKey(candidate, platform4), base = normalizePathKey(parent, platform4), separator = mod.sep, prefix = base.endsWith(separator) ? base : `${base}${separator}`;
@@ -7620,10 +7607,10 @@ async function scanDshHome(root, inventory, sem, options) {
           let decoded = decodeSessionDirName(ws.name), sessionEntries = await fs5.readdir(wsPath).catch(() => {
           });
           containsActive ||= !sessionEntries || sessionEntries.some(
-            (name19) => liveSessions.has(name19.replace(/\.jsonl(?:\.zstd)?$/i, ""))
+            (name18) => liveSessions.has(name18.replace(/\.jsonl(?:\.zstd)?$/i, ""))
           );
           let activeId = sessionEntries?.find(
-            (name19) => liveSessions.has(name19.replace(/\.jsonl(?:\.zstd)?$/i, ""))
+            (name18) => liveSessions.has(name18.replace(/\.jsonl(?:\.zstd)?$/i, ""))
           )?.replace(/\.jsonl(?:\.zstd)?$/i, ""), activeCwd = options.activeSessions?.find(
             (session) => session.id === activeId || `session-${session.id}` === activeId
           )?.cwd, workspaceTitle = activeCwd ? path6.basename(activeCwd) : decoded.title, workspacePath = activeCwd ?? decoded.decodedPath;
@@ -10595,11 +10582,11 @@ var CODEX_DEFAULT_MODELS = [
     return record2;
   }
   async discoverModels(providerId, autoConfigure = !0) {
-    let meta = PROXY_PROVIDER_METADATA[providerId], localHints = this.authStore.getLocalModelHints(), toDiscovered = (id, name19, raw, recommended = !0) => {
+    let meta = PROXY_PROVIDER_METADATA[providerId], localHints = this.authStore.getLocalModelHints(), toDiscovered = (id, name18, raw, recommended = !0) => {
       let upstream = readUpstreamModelHint(raw), inferred = inferModelCapabilities(id, meta.protocol, mergeModelHints(upstream, localHints.get(id)));
       return {
         id,
-        name: name19,
+        name: name18,
         protocol: meta.protocol,
         contextWindow: autoConfigure ? inferred.contextWindow : upstream.contextWindow,
         maxTokens: autoConfigure ? inferred.maxTokens : upstream.maxTokens,
@@ -10623,8 +10610,8 @@ var CODEX_DEFAULT_MODELS = [
               let id = entry2.slug ?? entry2.id;
               if (typeof id != "string" || !id || seen.has(id)) return [];
               seen.add(id);
-              let name19 = entry2.display_name ?? entry2.name;
-              return [toDiscovered(id, typeof name19 == "string" ? name19 : id, entry2, entry2.lifecycle !== "deprecated")];
+              let name18 = entry2.display_name ?? entry2.name;
+              return [toDiscovered(id, typeof name18 == "string" ? name18 : id, entry2, entry2.lifecycle !== "deprecated")];
             });
           }
         }
@@ -11025,8 +11012,8 @@ var WireTrace = class _WireTrace {
     }
     this.push(entry2);
   }
-  event(name19, extra = {}) {
-    this.push({ t: Date.now() - this.started, event: name19, ...extra });
+  event(name18, extra = {}) {
+    this.push({ t: Date.now() - this.started, event: name18, ...extra });
   }
   // write saves the trace once when the Run failed; a write that fails
   // leaves the Run's error as it was
@@ -11541,7 +11528,7 @@ function matchResults(batch, messages, tools = []) {
       c.type && c.type !== "function" && invalid("unsupported native continuation tool call", 400), calls.push({ id: c.id, name: c.function?.name, args: argsOf(c.function?.arguments ?? "{}") });
   }
   (content !== batch.content || reasoning && reasoning !== batch.reasoning) && invalid("native continuation assistant output changed");
-  let expected = batch.calls.map((c) => ({ id: c.id, name: c.name, args: argsOf(c.args) })), sorted2 = (v) => [...v].sort((a, b) => String(a.id).localeCompare(String(b.id))), given = sorted2(calls), sent = sorted2(expected), schemaOf = (name19) => tools.find((t) => t?.name === name19)?.schema;
+  let expected = batch.calls.map((c) => ({ id: c.id, name: c.name, args: argsOf(c.args) })), sorted2 = (v) => [...v].sort((a, b) => String(a.id).localeCompare(String(b.id))), given = sorted2(calls), sent = sorted2(expected), schemaOf = (name18) => tools.find((t) => t?.name === name18)?.schema;
   (given.length !== sent.length || given.some((c, i) => c.id !== sent[i].id || c.name !== sent[i].name || !sameArgs(c.args, sent[i].args, schemaOf(c.name)))) && invalid("native continuation tool calls changed");
   let results = suffix.slice(assistants.length);
   if (batch.calls.length === 1 && results.length === 2 && results[0]?.role === "tool" && toolAttachment(results[1])) {
@@ -12392,10 +12379,10 @@ function run(file, args, { timeout = 1e4, env: env3 } = {}) {
 }
 async function cursorExecutable() {
   let dirs = (process.env.PATH ?? "").split(GOOS === "windows" ? ";" : ":").filter(Boolean);
-  for (let name19 of ["cursor-agent", "agent"])
+  for (let name18 of ["cursor-agent", "agent"])
     for (let d of dirs) {
-      let p = join2(d, GOOS === "windows" ? name19 + ".exe" : name19);
-      if (await exists(p) && (name19 === "cursor-agent" || (await realpath2(p).catch(() => "")).includes("cursor-agent")))
+      let p = join2(d, GOOS === "windows" ? name18 + ".exe" : name18);
+      if (await exists(p) && (name18 === "cursor-agent" || (await realpath2(p).catch(() => "")).includes("cursor-agent")))
         return p;
     }
   let home2 = homedir();
@@ -12719,9 +12706,9 @@ function credits(plan2, grants, ids, resets, now = Date.now(), baseOf = (id) => 
     let clients = (g.allowedClientTypes ?? []).map(String), mine2 = clients.length === 0 || clients.includes("cli"), named2 = [...g.allowedModelIds ?? [], ...(g.allowedModelSelections ?? []).map((m) => m?.modelId).filter(Boolean)].map(String), tags = (g.allowedModelTags ?? []).map(String), limited = named2.length > 0 || tags.length > 0, bases = new Set(named2.map((m) => poolBase(m) === "auto" ? "default" : poolBase(m))), fits = (id) => {
       let b = poolBase(baseOf(id)) === "auto" ? "default" : poolBase(baseOf(id));
       return bases.has(b) || tags.some((t) => tagOf(id).includes(tagOf(t)));
-    }, matched = limited ? ids.filter(fits) : [], name19 = (String(g.campaignName ?? "").trim() || "Free credit") + (mine2 ? "" : clients.includes("glass") && !clients.includes("ide") ? " (Cloud Agents only)" : ` (${clients.join(", ")} only)`);
+    }, matched = limited ? ids.filter(fits) : [], name18 = (String(g.campaignName ?? "").trim() || "Free credit") + (mine2 ? "" : clients.includes("glass") && !clients.includes("ide") ? " (Cloud Agents only)" : ` (${clients.join(", ")} only)`);
     if (windows.push({
-      name: name19,
+      name: name18,
       used: Math.max(0, Math.min(100, 100 * (total - left) / total)),
       display: `${dollars(total - left)} / ${dollars(total)}`,
       amount: total - left,
@@ -14243,7 +14230,7 @@ async function runOnce({ tok, base, forceH1 = !1, id, tools, conv, convID, signa
     close,
     stepUsage: book.own,
     owedUsage: book.owed,
-    note: (name19) => quiet.trace?.event(name19),
+    note: (name18) => quiet.trace?.event(name18),
     search: search ? () => quiet.trace?.searchAsked() : null,
     searchCards,
     scaleKey: scale ?? StepScale.key(tok, convID)
@@ -14486,9 +14473,9 @@ function exec(msg, tools, send, closeExec, refused, native = !1, searchSpill = n
   if (native) {
     for (let e of es) if (e.num === 11) {
       if (e.wire !== 2) throw new NativeSessionError(502, "invalid native MCP argument envelope");
-      let { fields: a, args } = nativeMcpArgs(e.data), name19 = pbStr(a, 5) || bareName(pbStr(a, 1)), provider = pbStr(a, 4), server2 = pbStr(a, 9);
-      (provider && !NAMESPACES.includes(provider) || server2 && !NAMESPACES.includes(server2)) && (nativeUnavailable = !0), (pbNum(a, 7) || field2(a, 6)) && (nativeUnavailable = !0), tools.some((t) => t.name === name19) || (nativeUnavailable = !0), !pbStr(a, 5) && !NAMESPACES.some((ns) => pbStr(a, 1) === ns + "-" + name19) && (nativeUnavailable = !0);
-      let call3 = { requestID: id, execID, nativeID: pbStr(a, 3), name: name19, args };
+      let { fields: a, args } = nativeMcpArgs(e.data), name18 = pbStr(a, 5) || bareName(pbStr(a, 1)), provider = pbStr(a, 4), server2 = pbStr(a, 9);
+      (provider && !NAMESPACES.includes(provider) || server2 && !NAMESPACES.includes(server2)) && (nativeUnavailable = !0), (pbNum(a, 7) || field2(a, 6)) && (nativeUnavailable = !0), tools.some((t) => t.name === name18) || (nativeUnavailable = !0), !pbStr(a, 5) && !NAMESPACES.some((ns) => pbStr(a, 1) === ns + "-" + name18) && (nativeUnavailable = !0);
+      let call3 = { requestID: id, execID, nativeID: pbStr(a, 3), name: name18, args };
       if (nativeCall && !isDeepStrictEqual(nativeCall, call3)) throw new NativeSessionError(502, "ambiguous repeated native MCP argument envelopes");
       nativeCall ??= call3;
     }
@@ -14513,9 +14500,9 @@ function exec(msg, tools, send, closeExec, refused, native = !1, searchSpill = n
           let ef = fields(kv.data), v = field2(ef, 2);
           args[pbStr(ef, 1)] = v ? pbAny(v.data) : null;
         }
-        let name19 = pbStr(a, 5) || bareName(pbStr(a, 1));
+        let name18 = pbStr(a, 5) || bareName(pbStr(a, 1));
         return { id: pbStr(a, 3).replaceAll(`
-`, "__") || "call_" + randomBytes3(12).toString("hex"), name: name19, args: JSON.stringify(args) };
+`, "__") || "call_" + randomBytes3(12).toString("hex"), name: name18, args: JSON.stringify(args) };
       }
       case 36: {
         let srv = pb().str(1, NS).str(2, NS).str(7, "connected");
@@ -15192,10 +15179,10 @@ function readUsage(l, now = Date.now()) {
         aside: !0
       }), live && spendable.push(expires);
     }
-    let used = num2(u?.currentUsageWithPrecision), limit = num2(u?.usageLimitWithPrecision), cap = overage ? num2(u?.overageCapWithPrecision) || num2(u?.overageCap) : 0, reset = at3(num2(u?.nextDateReset) || num2(l?.nextDateReset)), month = { resetsAt: reset, unit: "credits", span: 720 * 3600 }, name19 = u?.displayNamePlural || u?.displayName || "Credits", left = spendable.length > 0, resetMs = Date.parse(reset ?? ""), onBonus = spendable.some((e) => e > 0 && resetMs > 0 && e * 1e3 < resetMs) ? { aside: !0 } : ON_BONUS;
+    let used = num2(u?.currentUsageWithPrecision), limit = num2(u?.usageLimitWithPrecision), cap = overage ? num2(u?.overageCapWithPrecision) || num2(u?.overageCap) : 0, reset = at3(num2(u?.nextDateReset) || num2(l?.nextDateReset)), month = { resetsAt: reset, unit: "credits", span: 720 * 3600 }, name18 = u?.displayNamePlural || u?.displayName || "Credits", left = spendable.length > 0, resetMs = Date.parse(reset ?? ""), onBonus = spendable.some((e) => e > 0 && resetMs > 0 && e * 1e3 < resetMs) ? { aside: !0 } : ON_BONUS;
     if (cap > 0) {
       let said = typeof u?.currentOveragesWithPrecision == "number" ? u.currentOveragesWithPrecision : u?.currentOverages, over = typeof said == "number" && Number.isFinite(said) ? said : Math.max(0, used - limit), inPlan = Math.min(used, limit);
-      plan2 = limit > 0 ? { name: name19, used: 100 * inPlan / limit, display: count(inPlan, limit), amount: inPlan, limit, ...month, aside: !0 } : void 0, stop = {
+      plan2 = limit > 0 ? { name: name18, used: 100 * inPlan / limit, display: count(inPlan, limit), amount: inPlan, limit, ...month, aside: !0 } : void 0, stop = {
         name: "Overage",
         used: 100 * over / cap,
         display: count(over, cap),
@@ -15205,7 +15192,7 @@ function readUsage(l, now = Date.now()) {
         ...over >= cap && left ? onBonus : {}
       }, windows.push(...plan2 ? [plan2] : [], stop), plan2 ??= stop;
     } else limit > 0 && (plan2 = stop = {
-      name: name19,
+      name: name18,
       used: 100 * used / limit,
       display: count(used, limit),
       amount: used,
@@ -15222,13 +15209,13 @@ var usageOf2 = (l, now = Date.now()) => readUsage(l, now).usage;
 function regionsUsage(reads, now = Date.now(), only = "") {
   let shown = [], ownOf = [], failed = [], off = [], regions = [], missing = [], amount = 0, limit = 0, inPlan = 0, ofPlan = 0, resets = 0, first2, monthName, anyOver = !1, allOver = !0, onCredits = !1, setAside = !1, lapsing2 = !1, overAmount = 0, overLimit = 0;
   for (let r of reads) {
-    let name19 = `Credits (${r.region})`;
+    let name18 = `Credits (${r.region})`;
     if (r.error) {
-      failed.push({ name: name19, display: "couldn't be read", aside: !0 });
+      failed.push({ name: name18, display: "couldn't be read", aside: !0 });
       continue;
     }
     if (!r.l) {
-      missing.push(r.region), off.push({ name: name19, display: "not enabled", aside: !0 });
+      missing.push(r.region), off.push({ name: name18, display: "not enabled", aside: !0 });
       continue;
     }
     let { usage: u, plan: plan2, stop } = readUsage(r.l, now);
@@ -15528,11 +15515,11 @@ async function listModels(a) {
   let out = a.tokenType === "API_KEY" ? await keyModels(a) : await managementCall(a.region, a, "List-Available-Models", { origin: "KIRO_CLI", profileArn: a.profile }), list2 = [];
   for (let m of out?.models ?? []) {
     if (!m?.modelId) continue;
-    let name19 = m.modelName;
-    (!name19 || name19 === m.modelId) && (name19 = m.modelId === "auto" ? "Auto" : m.modelId);
+    let name18 = m.modelName;
+    (!name18 || name18 === m.modelId) && (name18 = m.modelId === "auto" ? "Auto" : m.modelId);
     let rate = rateOf(m), model2 = {
       id: m.modelId,
-      name: name19,
+      name: name18,
       context: m.tokenLimits?.maxInputTokens ?? 0,
       output: m.tokenLimits?.maxOutputTokens ?? 0,
       images: (m.supportedInputTypes ?? []).some((t) => String(t).toUpperCase() === "IMAGE"),
@@ -15573,8 +15560,8 @@ async function loadModelCatalog(a, auth) {
 var PROCEED = "Please proceed with the task.", NO_RESULT2 = "Tool use was interrupted and did not produce a result.", RESULT_LIMIT = 25e4, TOOL_ID = /^[a-zA-Z0-9_.:-]{1,64}$/, toolImages = /* @__PURE__ */ new WeakMap(), imagesWord = (n) => n === 1 ? "an image" : `${n} images`, imagesSaid = (n, kept5) => kept5 === n ? `(this tool returned ${imagesWord(n)}, attached to this message)` : kept5 === 0 ? `(this tool returned ${imagesWord(n)}, left out of this message, which says why)` : `(this tool returned ${imagesWord(n)}: ${kept5} attached to this message, ${n - kept5} left out of it, which says why)`, imagesGone = (n) => `(this tool returned ${imagesWord(n)}, no longer attached; call the tool again to see ${n === 1 ? "it" : "them"})`, sayImages = (r, said) => {
   let t = toolImages.get(r);
   t && (r.content = [{ text: joinNonEmpty(t.text, said(t.images)) }]);
-}, toolID = (id) => TOOL_ID.test(id ?? "") ? id : "t_" + createHash4("sha256").update(String(id ?? "")).digest("base64url").slice(0, 32), TOOL_NAME = /^[a-zA-Z0-9_-]{1,64}$/, toolName = (name19) => {
-  let n = String(name19 ?? "");
+}, toolID = (id) => TOOL_ID.test(id ?? "") ? id : "t_" + createHash4("sha256").update(String(id ?? "")).digest("base64url").slice(0, 32), TOOL_NAME = /^[a-zA-Z0-9_-]{1,64}$/, toolName = (name18) => {
+  let n = String(name18 ?? "");
   if (TOOL_NAME.test(n)) return n;
   let hash2 = createHash4("sha256").update(n).digest("hex").slice(0, 12);
   return n.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 63 - hash2.length) + "_" + hash2;
@@ -15873,8 +15860,8 @@ function kiroRequest(req, model2, profile, budget, conversation2, scope, catalog
       continue;
     }
     if (!t?.name || t.type && t.type !== "custom" && !t.input_schema) continue;
-    let name19 = toolName(t.name);
-    offered.add(name19), tools.push({ toolSpecification: { name: name19, description: t.description || t.name, inputSchema: { json: inputSchema(t.input_schema) } } }), t.cache_control && tools.push({ cachePoint: { type: "default" } });
+    let name18 = toolName(t.name);
+    offered.add(name18), tools.push({ toolSpecification: { name: name18, description: t.description || t.name, inputSchema: { json: inputSchema(t.input_schema) } } }), t.cache_control && tools.push({ cachePoint: { type: "default" } });
   }
   for (let e of entries)
     for (let c of e.assistantResponseMessage?.toolUses ?? [])
@@ -15900,10 +15887,10 @@ function conversationID2(key) {
 var SESSION_HEADERS = ["x-magpie-conversation", "x-magpie-session", "x-opencode-session"];
 function sessionOf2(input, init) {
   let sets = [init?.headers, input instanceof Request ? input.headers : void 0];
-  for (let name19 of SESSION_HEADERS)
+  for (let name18 of SESSION_HEADERS)
     for (let h of sets) {
       if (!h) continue;
-      let v = h instanceof Headers ? h.get(name19) : Array.isArray(h) ? h.find(([k]) => k.toLowerCase() === name19)?.[1] : Object.entries(h).find(([k]) => k.toLowerCase() === name19)?.[1];
+      let v = h instanceof Headers ? h.get(name18) : Array.isArray(h) ? h.find(([k]) => k.toLowerCase() === name18)?.[1] : Object.entries(h).find(([k]) => k.toLowerCase() === name18)?.[1];
       if (v) return String(v);
     }
   return "";
@@ -15967,7 +15954,7 @@ async function paced(a, body, signal) {
     await timing.sleep(said ?? paceOf(n), signal);
   }
 }
-var FEATURE_SALT = "kiro-feature-config-key-salt-3e9b1d7a", featureKey = (name19) => createHash4("sha256").update(FEATURE_SALT + name19).digest("hex"), CREATE_RESPONSE = featureKey("create_response_api"), FEATURES = { ttl: 15 * 6e4, retry: 6e4, timeout: 5e3 }, features = /* @__PURE__ */ new Map();
+var FEATURE_SALT = "kiro-feature-config-key-salt-3e9b1d7a", featureKey = (name18) => createHash4("sha256").update(FEATURE_SALT + name18).digest("hex"), CREATE_RESPONSE = featureKey("create_response_api"), FEATURES = { ttl: 15 * 6e4, retry: 6e4, timeout: 5e3 }, features = /* @__PURE__ */ new Map();
 async function createResponseFor(a, signal) {
   return (await featuresOf(a, signal))[CREATE_RESPONSE] === "create_response";
 }
@@ -16234,14 +16221,14 @@ function frameHeaders(h) {
   for (; i < h.length; ) {
     let n = h[i];
     if (h.length < i + 2 + n) break;
-    let name19 = dec.decode(h.subarray(i + 1, i + 1 + n)), type = h[i + 1 + n];
+    let name18 = dec.decode(h.subarray(i + 1, i + 1 + n)), type = h[i + 1 + n];
     i += 2 + n;
     let size = { 0: 0, 1: 0, 2: 1, 3: 2, 4: 4, 5: 8, 8: 8, 9: 16 }[type];
     if (type === 6 || type === 7) {
       if (h.length < i + 2) break;
       let l = v.getUint16(i);
       if (h.length < i + 2 + l) break;
-      type === 7 && (out[name19] = dec.decode(h.subarray(i + 2, i + 2 + l))), i += 2 + l;
+      type === 7 && (out[name18] = dec.decode(h.subarray(i + 2, i + 2 + l))), i += 2 + l;
       continue;
     }
     if (size === void 0 || h.length < i + size) break;
@@ -17334,12 +17321,12 @@ function machineOS(arch3 = process.arch, platform4 = process.platform) {
   return ({ x64: "x86_64", arm64: "aarch64" }[arch3] ?? arch3) + "_" + platform4;
 }
 var HOST_SAFE = /^[\x21-\x7e](?:[\x20-\x7e]*[\x21-\x7e])?$/u;
-function machineHostname(name19 = hostname2()) {
+function machineHostname(name18 = hostname2()) {
   let hash2 = (v2) => createHash5("sha256").update(v2, "utf8").digest("hex").slice(0, 8), cap = (v2) => {
     if (v2.length <= 96) return v2;
     let head = v2.slice(0, 87).replace(/[-\s]+$/u, "");
     return head ? `${head}-${hash2(v2)}` : `unknown-${hash2(v2)}`;
-  }, v = String(name19 ?? "").trim();
+  }, v = String(name18 ?? "").trim();
   if (!v) return "";
   if (HOST_SAFE.test(v)) return cap(v);
   let ascii = domainToASCII(v);
@@ -17467,17 +17454,17 @@ function vpcInstance(input, domain) {
     e = u.hostname;
   }
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(e)) return;
-  let name19 = e;
+  let name18 = e;
   if (e.endsWith("." + domain))
-    name19 = e.slice(0, e.length - domain.length - 1), (name19.endsWith("-openapi") || name19.endsWith("-gateway")) && (name19 = name19.slice(0, -8));
+    name18 = e.slice(0, e.length - domain.length - 1), (name18.endsWith("-openapi") || name18.endsWith("-gateway")) && (name18 = name18.slice(0, -8));
   else if (e.includes(".")) return;
-  return VPC_NAME.test(name19) ? name19 : void 0;
+  return VPC_NAME.test(name18) ? name18 : void 0;
 }
 function vpcSite(site, instance) {
-  let name19 = vpcInstance(instance, site.vpcDomain);
-  if (!name19) return;
+  let name18 = vpcInstance(instance, site.vpcDomain);
+  if (!name18) return;
   let d = site.vpcDomain;
-  return { ...site, web: `https://${name19}.${d}`, openapi: `https://${name19}-openapi.${d}`, api: `https://${name19}-gateway.${d}`, vpc: name19 };
+  return { ...site, web: `https://${name18}.${d}`, openapi: `https://${name18}-openapi.${d}`, api: `https://${name18}-gateway.${d}`, vpc: name18 };
 }
 var DEDICATED_CLIENT = "f5a7f67c-11a8-491e-8b8e-a07f2d0df4b7", DEDICATED_VERSION = "/algo/api/v1/version";
 function dedicatedOrigin(input) {
@@ -17703,10 +17690,10 @@ async function deviceSignIn(site) {
       } else if (site.deviceChat && jr.status >= 400 && jr.status < 500)
         chat = { access: dt.token, refresh: dt.refresh_token ?? "", expires: deviceExpiry(dt), deviceChat: !0 };
       else throw new Error(`${site.name} job token: status ${jr.status}: ${jr.text.trim().slice(0, 300)}`);
-      let email = "", name19 = "", uid = dt.user_id, user = null, identity = {};
+      let email = "", name18 = "", uid = dt.user_id, user = null, identity = {};
       try {
         let ui = await openapi(site, site.userInfoPath ?? "/api/v1/userinfo", { token: dt.token });
-        ui.status >= 200 && ui.status < 300 && (user = site.normalizeUser ? site.normalizeUser(ui.json) : ui.json, site.deviceRefreshTarget && (identity = accountIdentity(ui.json)), [email, name19] = [user?.email ?? "", user?.name ?? ""], site.deviceOnly && (uid = String(user?.id ?? user?.user_id ?? user?.uid ?? uid ?? "") || void 0), site.vpc && !String(uid ?? "").trim() && (uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? "") || void 0));
+        ui.status >= 200 && ui.status < 300 && (user = site.normalizeUser ? site.normalizeUser(ui.json) : ui.json, site.deviceRefreshTarget && (identity = accountIdentity(ui.json)), [email, name18] = [user?.email ?? "", user?.name ?? ""], site.deviceOnly && (uid = String(user?.id ?? user?.user_id ?? user?.uid ?? uid ?? "") || void 0), site.vpc && !String(uid ?? "").trim() && (uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? "") || void 0));
       } catch {
       }
       if (site.deviceOnly && !String(uid ?? "").trim()) throw new Error(`${site.name}: the sign-in named no user`);
@@ -17721,18 +17708,18 @@ async function deviceSignIn(site) {
         // model picks and caps all hang off it, and a gateway key keys its
         // list by it), so it stays exactly what main computes: the phone is a
         // separate field, shown by usage's `user`, never the identity.
-        accountId: (site.vpc ? `${email || uid} (${site.vpc})` : site.deviceOnly ? email || uid || name19 || dt.user_id : email || dt.user_id) + orgTag,
+        accountId: (site.vpc ? `${email || uid} (${site.vpc})` : site.deviceOnly ? email || uid || name18 || dt.user_id : email || dt.user_id) + orgTag,
         // the card's names: the phone on its own, and what magpie shows (a
         // real email first, then the phone) — never the accountId
         ...(() => {
-          let label = phoneLabelOf(user, email, name19);
-          return { phoneLabel: ((v) => v ? site.vpc ? `${v} (${site.vpc})` : v : "")(label), cardName: cardNameOf(site, user, email, name19) };
+          let label = phoneLabelOf(user, email, name18);
+          return { phoneLabel: ((v) => v ? site.vpc ? `${v} (${site.vpc})` : v : "")(label), cardName: cardNameOf(site, user, email, name18) };
         })(),
         ...team.orgId ? { orgId: team.orgId } : {},
         ...team.orgName ? { orgName: team.orgName } : {},
         uid,
         email,
-        name: name19 || dt.user_name || "",
+        name: name18 || dt.user_name || "",
         machineId,
         deviceToken: dt.token,
         deviceRefresh: dt.refresh_token ?? "",
@@ -17754,10 +17741,10 @@ async function patSignIn(site, pat) {
   if (r.status !== 200) throw new Error(`${site.name} PAT exchange: status ${r.status}`);
   let token = exchangeToken(r.json);
   if (!token) throw new Error(`${site.name} PAT exchange: empty token in response`);
-  let refresh2 = String(r.json?.refresh_token ?? r.json?.refreshToken ?? "").trim(), chat = { access: token, refresh: refresh2, expires: expiresAt(r.json) }, email = "", name19 = "", uid = "", user = null;
+  let refresh2 = String(r.json?.refresh_token ?? r.json?.refreshToken ?? "").trim(), chat = { access: token, refresh: refresh2, expires: expiresAt(r.json) }, email = "", name18 = "", uid = "", user = null;
   try {
     let ui = await openapi(site, "/api/v1/userinfo", { token });
-    ui.status >= 200 && ui.status < 300 && (user = ui.json, [email, name19] = [ui.json?.email ?? "", ui.json?.name ?? ""], uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? ""));
+    ui.status >= 200 && ui.status < 300 && (user = ui.json, [email, name18] = [ui.json?.email ?? "", ui.json?.name ?? ""], uid = String(ui.json?.id ?? ui.json?.user_id ?? ui.json?.uid ?? ""));
   } catch {
   }
   if (!uid) throw new Error(`${site.name} PAT sign-in: could not determine user id`);
@@ -17770,13 +17757,13 @@ async function patSignIn(site, pat) {
     // so a renewed PAT sign-in must keep naming the same account. A suffix
     // here would add a second row beside the lapsed one instead.
     accountId: (email || uid) + orgTag,
-    phoneLabel: phoneLabelOf(user, email, name19),
-    cardName: cardNameOf(site, user, email, name19),
+    phoneLabel: phoneLabelOf(user, email, name18),
+    cardName: cardNameOf(site, user, email, name18),
     ...team.orgId ? { orgId: team.orgId } : {},
     ...team.orgName ? { orgName: team.orgName } : {},
     uid,
     email,
-    name: name19 || "",
+    name: name18 || "",
     machineId,
     deviceToken: "",
     deviceRefresh: "",
@@ -17876,8 +17863,8 @@ function modelInfo(raw) {
     config: raw
   }, tc = raw.thinking_config;
   if (tc && typeof tc == "object" && (m.thinks = tc.enabled != null, m.alwaysThinks = m.thinks && tc.disabled == null, m.efforts = [], m.thinks)) {
-    for (let [name19, e] of Object.entries(tc.enabled.efforts ?? {}))
-      m.efforts.push(name19), e?.is_default && (m.defaultEffort = name19);
+    for (let [name18, e] of Object.entries(tc.enabled.efforts ?? {}))
+      m.efforts.push(name18), e?.is_default && (m.defaultEffort = name18);
     let rank = (s) => EFFORT_ORDER.includes(s) ? EFFORT_ORDER.indexOf(s) : EFFORT_ORDER.length;
     m.efforts.sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : a > b ? 1 : 0));
   }
@@ -18032,8 +18019,8 @@ function qoderMessages(msgs, opts = {}) {
       }
       let answered = turn.open.splice(pick3, 1)[0];
       if (ims.length) {
-        let of = "tool call " + answered, name19 = names[answered] || m.name;
-        name19 && (of = `${name19} (${of})`), seen.push({ type: "text", text: `[From the result of ${of}:]` }, ...ims);
+        let of = "tool call " + answered, name18 = names[answered] || m.name;
+        name18 && (of = `${name18} (${of})`), seen.push({ type: "text", text: `[From the result of ${of}:]` }, ...ims);
         let note = ims.length === 1 ? "[The tool returned an image; it follows in the next message.]" : `[The tool returned ${ims.length} images; they follow in the next message.]`;
         txt = txt.trim() ? txt + `
 
@@ -18534,14 +18521,14 @@ function parseCall(v, tools = []) {
   }
   let m = FUNC.exec(v);
   if (!m || !m[1].trim()) return null;
-  let name19 = m[1].trim(), props = propsOf(tools, name19), args = {};
+  let name18 = m[1].trim(), props = propsOf(tools, name18), args = {};
   for (let pm of m[2].matchAll(PARAM)) {
     let key = pm[1].trim();
     key && (args[key] = valueOf(pm[2].trim(), props[key]));
   }
-  return { name: name19, args: JSON.stringify(args) };
+  return { name: name18, args: JSON.stringify(args) };
 }
-var propsOf = (tools, name19) => (tools.find((t) => (t.function ?? t)?.name === name19)?.function ?? {}).parameters?.properties ?? {};
+var propsOf = (tools, name18) => (tools.find((t) => (t.function ?? t)?.name === name18)?.function ?? {}).parameters?.properties ?? {};
 function valueOf(v, prop) {
   if (prop?.type === "string") return v;
   try {
@@ -18568,15 +18555,15 @@ function xmlCall(s, end, tools) {
   let m = s.match(/^<(?:antml:)?invoke\s+name\s*=\s*"([^"<>]+)"\s*>/), closeRe = /<\/(?:antml:)?invoke\s*>/;
   if (m || (m = s.match(/^<function=([^\s<>]+?)\s*>/), closeRe = /<\/function\s*>/), !m)
     return !end && (XML_STARTS.some((k) => k.startsWith(s)) || /^<(?:antml:)?(?:invoke\s|function=)[^<>]{0,300}$/.test(s)) ? { wait: !0 } : { text: !0 };
-  let name19 = m[1].trim();
-  if (!tools.some((t) => (t.function ?? t)?.name === name19)) return { text: !0 };
+  let name18 = m[1].trim();
+  if (!tools.some((t) => (t.function ?? t)?.name === name18)) return { text: !0 };
   let body = s.slice(m[0].length), c = body.match(closeRe), n = body.search(XML_NEXT), stop = c ? c.index : -1;
   if (n >= 0 && (stop < 0 || n < stop) && (stop = n), stop < 0) {
     if (!end) return { wait: !0 };
     stop = body.length;
   }
-  let whole = !!c && c.index === stop, p = xmlArgs(body.slice(0, stop), propsOf(tools, name19));
-  return !whole && !p.closed ? /<(?:antml:)?parameter\b/.test(body.slice(0, stop)) ? { error: CUT_SHORT } : { text: !0 } : { call: { name: name19, args: JSON.stringify(p.args) }, rest: whole ? body.slice(stop + c[0].length) : body.slice(stop) };
+  let whole = !!c && c.index === stop, p = xmlArgs(body.slice(0, stop), propsOf(tools, name18));
+  return !whole && !p.closed ? /<(?:antml:)?parameter\b/.test(body.slice(0, stop)) ? { error: CUT_SHORT } : { text: !0 } : { call: { name: name18, args: JSON.stringify(p.args) }, rest: whole ? body.slice(stop + c[0].length) : body.slice(stop) };
 }
 function quoted(text) {
   return (text.match(/```/g)?.length ?? 0) % 2 ? !0 : (text.slice(text.lastIndexOf(`
@@ -18835,16 +18822,16 @@ async function* events2(body, tools = []) {
         said = !0;
       }
     for (let tc of delta.tool_calls ?? []) {
-      let i = Number(tc.index ?? 0), name19 = typeof tc.function?.name == "string" ? tc.function.name.trim() : "", args = tc.function?.arguments ?? "";
-      if (!tc.id && !name19 && !args) continue;
+      let i = Number(tc.index ?? 0), name18 = typeof tc.function?.name == "string" ? tc.function.name.trim() : "", args = tc.function?.arguments ?? "";
+      if (!tc.id && !name18 && !args) continue;
       let call3 = native.get(i);
       if ((!call3 || tc.id && call3.id && tc.id !== call3.id) && (call3 = { id: "", args: "" }, native.set(i, call3), begun.push(call3)), tc.id && (call3.id = tc.id), call3.index === void 0) {
-        if (call3.args += args, !name19) continue;
+        if (call3.args += args, !name18) continue;
         for (let f of a.flush()) {
           let e = piece(f);
           if (yield e, e.error) return;
         }
-        a.sawTool = said = !0, call3.index = ++index2, yield { tool: { index: call3.index, id: call3.id || "call_" + hexID(), name: name19, args: call3.args } };
+        a.sawTool = said = !0, call3.index = ++index2, yield { tool: { index: call3.index, id: call3.id || "call_" + hexID(), name: name18, args: call3.args } };
       } else args && (yield { args: { index: call3.index, text: args } });
     }
     fr = chunk?.choices?.[0]?.finish_reason || fr;
@@ -18971,26 +18958,26 @@ function realEmailOf(email) {
   let e = String(email ?? "").trim();
   return !e || PHONE_EMAIL.test(e) ? "" : e;
 }
-function phoneLabelOf(user, email, name19) {
+function phoneLabelOf(user, email, name18) {
   let phone = maskPhone(user?.security_mobile ?? user?.phoneNumber ?? user?.phone ?? user?.mobile);
   if (phone) return phone;
   if (PHONE_EMAIL.test(String(email ?? ""))) {
-    let tail = String(name19 ?? "").trim();
+    let tail = String(name18 ?? "").trim();
     if (/^\d{4}$/.test(tail)) return `****${tail}`;
   }
   return "";
 }
 function orgOf(user) {
-  let u = user && typeof user == "object" ? user : {}, org = u.organization && typeof u.organization == "object" ? u.organization : {}, id = String(u.organization_id ?? u.organizationId ?? u.orgId ?? org.id ?? org.org_id ?? org.orgId ?? "").trim(), name19 = String(u.organization_name ?? u.organizationName ?? org.name ?? org.org_name ?? org.orgName ?? "").trim();
-  return id || name19 ? { ...id ? { orgId: id } : {}, ...name19 ? { orgName: name19 } : {} } : {};
+  let u = user && typeof user == "object" ? user : {}, org = u.organization && typeof u.organization == "object" ? u.organization : {}, id = String(u.organization_id ?? u.organizationId ?? u.orgId ?? org.id ?? org.org_id ?? org.orgId ?? "").trim(), name18 = String(u.organization_name ?? u.organizationName ?? org.name ?? org.org_name ?? org.orgName ?? "").trim();
+  return id || name18 ? { ...id ? { orgId: id } : {}, ...name18 ? { orgName: name18 } : {} } : {};
 }
 function teamOf2(site, user) {
   if (!site.orgLabel) return {};
   let org = orgOf(user);
   return org.orgId || org.orgName ? { ...org, orgLabel: org.orgName || org.orgId } : {};
 }
-function cardNameOf(site, user, email, name19) {
-  let shown = realEmailOf(email) || phoneLabelOf(user, email, name19);
+function cardNameOf(site, user, email, name18) {
+  let shown = realEmailOf(email) || phoneLabelOf(user, email, name18);
   if (!shown) return "";
   let vpc = site.vpc ? ` (${site.vpc})` : "", org = teamOf2(site, user).orgLabel;
   return `${shown}${vpc}${org ? ` \xB7 ${org}` : ""}`;
@@ -19037,31 +19024,31 @@ var CAMPAIGNS = "/sash/api/v1/me/campaigns", CAMPAIGN_MACHINE_TTL = 3600 * 1e3, 
 };
 async function campaignRuntime({ home: home2 = homedir3(), platform: platform4 = process.platform, arch: arch3 = process.arch, env: env3 = process.env, opt = "/opt", runtime: runtime2 = RUNTIMES.qoder } = {}) {
   if (env3[runtime2.override]) return resolve(env3[runtime2.override]);
-  let name19 = platform4 === "win32" ? "runtime-info.exe" : "runtime-info", isFile2 = async (path35) => (await stat2(path35).catch(() => null))?.isFile() ?? !1, paths = [];
+  let name18 = platform4 === "win32" ? "runtime-info.exe" : "runtime-info", isFile2 = async (path35) => (await stat2(path35).catch(() => null))?.isFile() ?? !1, paths = [];
   if (platform4 === "win32") {
     let local = env3.LOCALAPPDATA || join4(home2, "AppData", "Local");
-    paths.push(join4(local, "Programs", runtime2.app, "resources", "umid", name19));
-    for (let dir of [env3.ProgramFiles || env3.PROGRAMFILES, env3.ProgramW6432]) dir && paths.push(join4(dir, runtime2.app, "resources", "umid", name19));
+    paths.push(join4(local, "Programs", runtime2.app, "resources", "umid", name18));
+    for (let dir of [env3.ProgramFiles || env3.PROGRAMFILES, env3.ProgramW6432]) dir && paths.push(join4(dir, runtime2.app, "resources", "umid", name18));
   } else if (platform4 === "darwin")
-    for (let dir of ["/Applications", join4(home2, "Applications")]) paths.push(join4(dir, runtime2.app + ".app", "Contents", "Resources", "umid", name19));
-  else platform4 === "linux" && paths.push(join4(opt, runtime2.linux, "resources", "umid", name19));
+    for (let dir of ["/Applications", join4(home2, "Applications")]) paths.push(join4(dir, runtime2.app + ".app", "Contents", "Resources", "umid", name18));
+  else platform4 === "linux" && paths.push(join4(opt, runtime2.linux, "resources", "umid", name18));
   for (let path35 of paths) if (await isFile2(path35)) return path35;
   let cli = (key) => env3[runtime2.cli + key], config = cli("CONFIG_DIR") || join4(cli("CLI_HOME") || env3.GEMINI_CLI_HOME || home2, cli("CONFIG_DIR_NAME") || runtime2.dir), cache = join4(config, ".bin"), entries = await readdir2(cache, { withFileTypes: !0 }).catch(() => []), found = [];
   for (let d of entries) {
     let path35;
-    platform4 === "win32" && d.isDirectory() ? d.name.startsWith(`umid-win32-${arch3}-`) && (path35 = join4(cache, d.name, name19)) : platform4 === "win32" ? d.isFile() && d.name.startsWith(`runtime-info-win32-${arch3}-`) && d.name.toLowerCase().endsWith(".exe") && (path35 = join4(cache, d.name)) : d.isFile() && d.name.startsWith(`runtime-info-${platform4}-${arch3}-`) && !d.name.endsWith(".tmp") && (path35 = join4(cache, d.name)), path35 && await isFile2(path35) && found.push({ path: path35, time: (await stat2(path35)).mtimeMs });
+    platform4 === "win32" && d.isDirectory() ? d.name.startsWith(`umid-win32-${arch3}-`) && (path35 = join4(cache, d.name, name18)) : platform4 === "win32" ? d.isFile() && d.name.startsWith(`runtime-info-win32-${arch3}-`) && d.name.toLowerCase().endsWith(".exe") && (path35 = join4(cache, d.name)) : d.isFile() && d.name.startsWith(`runtime-info-${platform4}-${arch3}-`) && !d.name.endsWith(".tmp") && (path35 = join4(cache, d.name)), path35 && await isFile2(path35) && found.push({ path: path35, time: (await stat2(path35)).mtimeMs });
   }
   if (found.length) return found.sort((a, b) => b.time - a.time)[0].path;
   throw new RuntimeMissing(runtime2);
 }
 var RuntimeMissing = class extends Error {
   constructor(runtime2 = RUNTIMES.qoder) {
-    let { name: name19, override } = runtime2;
+    let { name: name18, override } = runtime2;
     super(
-      `${name19} check-in: device identity runtime not found. ${name19} gives the daily credits only to a device its own app identifies, and this machine has neither ${name19} desktop nor ${name19} CLI to read that identity from. Install ${name19} desktop (or install ${name19} CLI and sign in to it once), or set ${override} to its runtime-info executable; magpie checks in again the next day`
+      `${name18} check-in: device identity runtime not found. ${name18} gives the daily credits only to a device its own app identifies, and this machine has neither ${name18} desktop nor ${name18} CLI to read that identity from. Install ${name18} desktop (or install ${name18} CLI and sign in to it once), or set ${override} to its runtime-info executable; magpie checks in again the next day`
     );
   }
-}, noCampaign = (name19) => `${name19} check-in: ${name19} offered this device's identity, read from this machine's own ${name19} runtime-info, no daily credits campaign right now. ${name19} decides per device whether to offer it; if ${name19} desktop shows today's credits, claim them there`, FREE_PLAN = "personal_standard";
+}, noCampaign = (name18) => `${name18} check-in: ${name18} offered this device's identity, read from this machine's own ${name18} runtime-info, no daily credits campaign right now. ${name18} decides per device whether to offer it; if ${name18} desktop shows today's credits, claim them there`, FREE_PLAN = "personal_standard";
 function freePlan(env3) {
   let u = env3?.qoderUsage;
   return env3?.displayMode !== "qoder" || !u || typeof u != "object" || Array.isArray(u) ? !1 : (u.userType !== void 0 ? u.userType : u.user_type) === FREE_PLAN;
@@ -19179,14 +19166,14 @@ function parseUsage(env3) {
   typeof plan2 == "string" && (out.plan = plan2 === "personal_standard" ? "Free" : plan2);
   let until = when(field3("expiresAt", "expires_at"));
   until && (out.until = until);
-  let num5 = (v) => v == null || typeof v == "number", str3 = (v) => v == null || typeof v == "string", add = (b, name19) => {
+  let num5 = (v) => v == null || typeof v == "number", str3 = (v) => v == null || typeof v == "string", add = (b, name18) => {
     if (b === null || typeof b != "object" || Array.isArray(b) || ![b.total, b.cap, b.used, b.remaining].every(num5) || !str3(b.name) || !str3(b.unit)) return;
     let total = b.total ?? b.cap;
     if (total == null || total <= 0 || b.used == null && b.remaining == null) return;
     let used = b.used != null ? b.used : total - b.remaining;
     if (used < 0) return;
-    let unit = b.unit || "credits", w = { name: b.name || name19, used: Math.min(100, 100 * used / total), display: `${gfmt(used)} / ${gfmt(total)} ${unit}`, amount: used, limit: total, unit };
-    name19 === "Credits" && until && (w.resetsAt = until), name19 === "Add-on credits" && used < total && (w.free = !0), out.windows.push(w), SPENT_IN_TURN.has(name19) && turn.push({ w, used: Math.min(used, total), total, unit });
+    let unit = b.unit || "credits", w = { name: b.name || name18, used: Math.min(100, 100 * used / total), display: `${gfmt(used)} / ${gfmt(total)} ${unit}`, amount: used, limit: total, unit };
+    name18 === "Credits" && until && (w.resetsAt = until), name18 === "Add-on credits" && used < total && (w.free = !0), out.windows.push(w), SPENT_IN_TURN.has(name18) && turn.push({ w, used: Math.min(used, total), total, unit });
   }, turn = [];
   if (add(field3("userQuota", "user_quota"), "Credits"), add(field3("addOnQuota", "add_on_quota"), "Add-on credits"), add(field3("orgResourcePackage", "org_resource_package"), "Shared credits"), turn.length > 1 && turn.every((p) => p.unit === turn[0].unit)) {
     let used = turn.reduce((a, p) => a + p.used, 0), total = turn.reduce((a, p) => a + p.total, 0);
@@ -19204,9 +19191,9 @@ function parseUsage(env3) {
     add(b, "Dedicated credits");
     let w = out.windows[n];
     if (!w) continue;
-    let name19 = packageTitle(b) || w.name, k = 1;
-    for (; out.windows.some((o, i) => i !== n && o.name === (k === 1 ? name19 : `${name19} ${k}`)); ) k++;
-    w.name = k === 1 ? name19 : `${name19} ${k}`, w.aside = !0;
+    let name18 = packageTitle(b) || w.name, k = 1;
+    for (; out.windows.some((o, i) => i !== n && o.name === (k === 1 ? name18 : `${name18} ${k}`)); ) k++;
+    w.name = k === 1 ? name18 : `${name18} ${k}`, w.aside = !0;
     let lapses = when(b.expiresAt ?? b.expires_at), left = w.limit - Math.min(w.amount, w.limit);
     lapses && left > 0 && (w.runsOutAt = lapses, w.runsOut = left);
   }
@@ -19242,9 +19229,9 @@ XcW+ML9FoCI6AOvOzwIDAQAB
   return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : "0";
 }, unwrap = (v) => v?.data && typeof v.data == "object" && !Array.isArray(v.data) ? v.data : v && typeof v == "object" ? v : {}, finite = (v) => typeof v == "number" && Number.isFinite(v) ? v : void 0, POOLS = [["daily_credits", "daily"], ["monthly_credits", "monthly"], ["longterm_credits", "long-term"]], walletPools = (w) => {
   let d = unwrap(w), out = [];
-  for (let [key, name19] of POOLS) {
+  for (let [key, name18] of POOLS) {
     let p = d[key], b = p && typeof p == "object" ? finite(p.total_balance ?? p.totalBalance) : void 0;
-    b !== void 0 && b > 0 && out.push(`${name19} ${num3(b)}`);
+    b !== void 0 && b > 0 && out.push(`${name18} ${num3(b)}`);
   }
   return out;
 }, nextLapse = (w, now) => {
@@ -19734,7 +19721,7 @@ var QWENWORK_COMMON = {
       return e instanceof SignInGone || e?.expired ? signedInError(e) : errorResponse3({ status: 502, message: e?.message ?? String(e) });
     }
     if (!m) return errorResponse3({ status: 400, message: `unknown or disabled model "${chat.model}"` });
-    let name19 = m.name?.trim(), servedName = name19 && name19 !== m.key ? name19 : chat.model, api2 = siteOf(site, cred).api, CHAT_URL = api2 + CHAT_PATH, task = taskOf(sessionOf3(chat, named2), chat), body;
+    let name18 = m.name?.trim(), servedName = name18 && name18 !== m.key ? name18 : chat.model, api2 = siteOf(site, cred).api, CHAT_URL = api2 + CHAT_PATH, task = taskOf(sessionOf3(chat, named2), chat), body;
     try {
       body = qoderBody(chat, m, named2, task, siteOf(site, cred));
     } catch (e) {
@@ -20461,9 +20448,9 @@ function enterpriseHeaders(a) {
   return id ? { "X-Enterprise-Id": id, "X-Tenant-Id": id } : {};
 }
 async function enterpriseOf(site, a, who2) {
-  let name19 = (x) => typeof x?.enterpriseName == "string" ? x.enterpriseName.trim() : "", own = typeof who2?.enterpriseId == "string" ? who2.enterpriseId.trim() : "", type = String(who2?.type ?? "").trim().toLowerCase();
+  let name18 = (x) => typeof x?.enterpriseName == "string" ? x.enterpriseName.trim() : "", own = typeof who2?.enterpriseId == "string" ? who2.enterpriseId.trim() : "", type = String(who2?.type ?? "").trim().toLowerCase();
   if (!own && (!type || type === "personal")) return { id: "", name: "" };
-  if (own && name19(who2)) return { id: own, name: name19(who2) };
+  if (own && name18(who2)) return { id: own, name: name18(who2) };
   let list2;
   try {
     list2 = await call(at2(site, a), "GET", "/v2/plugin/accounts", {
@@ -20474,9 +20461,9 @@ async function enterpriseOf(site, a, who2) {
     return { id: own, name: "" };
   }
   let mine2 = (list2?.accounts ?? []).filter((x) => x?.uid === who2.uid && typeof x.enterpriseId == "string" && x.enterpriseId.trim());
-  if (own) return { id: own, name: name19(mine2.find((x) => x.enterpriseId.trim() === own)) };
+  if (own) return { id: own, name: name18(mine2.find((x) => x.enterpriseId.trim() === own)) };
   let same = mine2.filter((x) => String(x.type ?? "").trim().toLowerCase() === type), last = mine2.filter((x) => x.lastLogin), pick3 = same.length === 1 ? same[0] : last.length === 1 ? last[0] : mine2.length === 1 ? mine2[0] : void 0;
-  return pick3 ? { id: pick3.enterpriseId.trim(), name: name19(pick3) } : { id: "", name: "" };
+  return pick3 ? { id: pick3.enterpriseId.trim(), name: name18(pick3) } : { id: "", name: "" };
 }
 function accountName(who2, ent) {
   let person = who2?.nickname || who2?.phoneNumber || who2?.uid || "";
@@ -20876,15 +20863,15 @@ function toolChoiceOn(b) {
   else if (type === "auto" || type === "required")
     b.tool_choice = type;
   else if (type === "function") {
-    let fn = choice.function && typeof choice.function == "object" && !Array.isArray(choice.function) ? choice.function : void 0, name19 = typeof fn?.name == "string" ? fn.name.trim() : "";
-    b.tool_choice = name19 || "auto";
+    let fn = choice.function && typeof choice.function == "object" && !Array.isArray(choice.function) ? choice.function : void 0, name18 = typeof fn?.name == "string" ? fn.name.trim() : "";
+    b.tool_choice = name18 || "auto";
   } else
     delete b.tool_choice;
   return !0;
 }
 var NAME_OK = /^[A-Za-z0-9_-]+$/;
-function safeName(name19, taken) {
-  let base = String(name19).replace(/[^A-Za-z0-9_-]/g, "_") || "tool", n = base;
+function safeName(name18, taken) {
+  let base = String(name18).replace(/[^A-Za-z0-9_-]/g, "_") || "tool", n = base;
   for (let i = 2; taken.has(n); i++) n = `${base}_${i}`;
   return taken.add(n), n;
 }
@@ -20954,9 +20941,9 @@ function fitShape(s, depth = 0) {
   for (let k of SUB_MAP2) {
     let m = s[k];
     if (!(!m || typeof m != "object" || Array.isArray(m)))
-      for (let [name19, v0] of Object.entries(m)) {
+      for (let [name18, v0] of Object.entries(m)) {
         let v = subSchema(v0, k);
-        v !== v0 && (m[name19] = v, changed2 = !0), fitShape(v, depth + 1) && (changed2 = !0);
+        v !== v0 && (m[name18] = v, changed2 = !0), fitShape(v, depth + 1) && (changed2 = !0);
       }
   }
   return changed2;
@@ -21141,7 +21128,7 @@ function replyFacts(tail) {
   return out.input = num5("prompt_tokens"), out.output = num5("completion_tokens"), out.total = num5("total_tokens") || out.input + out.output, out.cached = num5("cached_tokens"), out;
 }
 function reportEvents(site, a, t, f, start, end) {
-  let base = (code) => reportBase(site, a, code), name19 = site.models.find((m) => m[0] === t.model)?.[1] ?? t.model, ids = {
+  let base = (code) => reportBase(site, a, code), name18 = site.models.find((m) => m[0] === t.model)?.[1] ?? t.model, ids = {
     conversationId: t.conv,
     requestId: t.turn,
     traceId: t.message,
@@ -21151,7 +21138,7 @@ function reportEvents(site, a, t, f, start, end) {
     agentType: "main",
     "codebuddy.session_id": t.conv,
     "codebuddy.conversation_request_id": t.turn
-  }, model2 = { requestModelId: t.model, requestModelName: name19 }, tokens = { inputToken: f.input, outputToken: f.output, totalToken: f.total, cachedTokens: f.cached, cachedWriteTokens: 0, cachedMissTokens: Math.max(0, f.input - f.cached) }, last = f.finish !== "tool_calls", ok = { isSuccessful: !0, messageErrorCode: "", finishReason: f.finish || "stop" }, first2 = [{ ...base("chat_message_send"), ...ids, messageId: t.message, ...model2, historyCount: t.history, currentStepCount: t.step, totalStepCount: t.step, compactionCount: 0, presentAt: start, isContextTruncated: !1 }], second = [];
+  }, model2 = { requestModelId: t.model, requestModelName: name18 }, tokens = { inputToken: f.input, outputToken: f.output, totalToken: f.total, cachedTokens: f.cached, cachedWriteTokens: 0, cachedMissTokens: Math.max(0, f.input - f.cached) }, last = f.finish !== "tool_calls", ok = { isSuccessful: !0, messageErrorCode: "", finishReason: f.finish || "stop" }, first2 = [{ ...base("chat_message_send"), ...ids, messageId: t.message, ...model2, historyCount: t.history, currentStepCount: t.step, totalStepCount: t.step, compactionCount: 0, presentAt: start, isContextTruncated: !1 }], second = [];
   t.userSend && second.push({
     ...base("chat_request_send"),
     mode: "craft",
@@ -21682,13 +21669,13 @@ async function browserSignIn3(site) {
     }
   };
 }
-function success(site, a, name19) {
+function success(site, a, name18) {
   return {
     type: "success",
     refresh: a.refresh ?? "",
     access: a.access,
     expires: a.expires ?? 0,
-    accountId: name19 || site.name,
+    accountId: name18 || site.name,
     uid: a.uid ?? "",
     domain: a.domain ?? "",
     ...a.enterpriseId ? { enterpriseId: a.enterpriseId } : {},
@@ -22267,12 +22254,12 @@ function freeWindowRouting(base, now = Date.now()) {
   let found = [];
   for (let day of days) {
     let of = [];
-    for (let name19 of names) {
-      let m = /^(?:\.(\d+))?\.jsonl(\.gz)?$/.exec(name19.startsWith(day) ? name19.slice(day.length) : "");
-      m && of.push({ name: name19, n: Number(m[1] ?? 0), gz: m[2] ? 1 : 0 });
+    for (let name18 of names) {
+      let m = /^(?:\.(\d+))?\.jsonl(\.gz)?$/.exec(name18.startsWith(day) ? name18.slice(day.length) : "");
+      m && of.push({ name: name18, n: Number(m[1] ?? 0), gz: m[2] ? 1 : 0 });
     }
     of.sort((a, b) => a.n - b.n || a.gz - b.gz);
-    for (let { name: name19 } of of) found.push(join5(base, "routing", name19));
+    for (let { name: name18 } of of) found.push(join5(base, "routing", name18));
   }
   return found;
 }
@@ -22695,7 +22682,7 @@ function usageOf3(sum, plan2, site) {
   let total = mine2.total + extra.total;
   return bags > 0 && (total === 0 || left > 0) && out.windows.push({ name: "Prepaid credits", balance: left, display: `${compact(left)} credits`, unit: "credits" }), out;
 }
-var creditWindow = (name19, { used, total }) => ({ name: name19, used: 100 * used / total, display: `${compact(used)} / ${compact(total)}`, amount: used, limit: total, unit: "credits" });
+var creditWindow = (name18, { used, total }) => ({ name: name18, used: 100 * used / total, display: `${compact(used)} / ${compact(total)}`, amount: used, limit: total, unit: "credits" });
 function totalOf(plan2, extra, lasting = 0) {
   plan2.aside = extra.aside = !0;
   let w = creditWindow("Total credits", { used: plan2.amount + extra.amount, total: plan2.limit + extra.limit });
@@ -22854,8 +22841,8 @@ function variants(efforts2) {
   return Object.fromEntries((efforts2 ?? []).map((e) => [e, { reasoningEffort: e }]));
 }
 function configModels(site) {
-  return Object.fromEntries(site.models.map(([id, name19, context, efforts2, output]) => [id, {
-    name: name19,
+  return Object.fromEntries(site.models.map(([id, name18, context, efforts2, output]) => [id, {
+    name: name18,
     limit: { context, output: output ?? 0 },
     tool_call: !0,
     attachment: !textOnly(site, id),
@@ -22993,13 +22980,13 @@ async function liveModels(site, a) {
       typeof d?.id == "string" && d.id.startsWith("custom:") && !seen.has(d.id) && add(d.id, d);
   let alike = /* @__PURE__ */ new Map();
   for (let m of out) alike.set(m.name, [...alike.get(m.name) ?? [], m]);
-  for (let [name19, ms] of alike) {
+  for (let [name18, ms] of alike) {
     if (ms.length < 2) continue;
     let base = ms.find((b) => ms.every((m) => m === b || m.id.startsWith(b.id + "-"))) ?? ms[0];
     for (let m of ms) {
       if (m === base) continue;
       let rest2 = m.id.startsWith(base.id + "-") ? m.id.slice(base.id.length + 1) : "";
-      m.name = `${name19} (${rest2 ? rest2.toUpperCase() : m.id})`;
+      m.name = `${name18} (${rest2 ? rest2.toUpperCase() : m.id})`;
     }
   }
   return out;
@@ -23089,8 +23076,8 @@ function notFree(site, model2, why) {
 }
 var SPEAKER = "workbuddy-tts", LISTENER = "workbuddy-transcribe", SPOKEN_RATE = 16e3, OPENAI_PCM_RATE = 24e3, SPOKEN_PART = 1e3, SPEECH_FORMATS = ["mp3", "opus", "aac", "flac", "wav", "pcm"], HEARD_FORMATS = ["json", "text"];
 function speechModels(site, provider) {
-  let as = (id, name19, input, output) => ({
-    ...modelOf(site, provider, { id, name: name19 }),
+  let as = (id, name18, input, output) => ({
+    ...modelOf(site, provider, { id, name: name18 }),
     capabilities: {
       temperature: !1,
       reasoning: !1,
@@ -23107,7 +23094,7 @@ function speechModels(site, provider) {
   };
 }
 function speechConfig(site) {
-  let as = (name19, input, output) => ({ name: name19, limit: { context: 0, output: 0 }, tool_call: !1, attachment: !1, modalities: { input, output } });
+  let as = (name18, input, output) => ({ name: name18, limit: { context: 0, output: 0 }, tool_call: !1, attachment: !1, modalities: { input, output } });
   return {
     [SPEAKER]: as(`${site.name} TTS`, ["text"], ["audio"]),
     [LISTENER]: as(`${site.name} speech recognition`, ["audio"], [])
@@ -23225,7 +23212,7 @@ async function hearAsk(body, ctype) {
   let type = partType(body, "file") || file.type, out = new FormData();
   return out.append("audio", new Blob([await file.arrayBuffer()], { type }), typeof file.name == "string" && file.name ? file.name : "audio.wav"), { form: out, format };
 }
-function partType(body, name19) {
+function partType(body, name18) {
   let text;
   if (typeof body == "string") text = body;
   else if (body instanceof ArrayBuffer || ArrayBuffer.isView(body)) {
@@ -23235,7 +23222,7 @@ function partType(body, name19) {
   for (let chunk of text.split(/\r?\n\r?\n/)) {
     let head = chunk.slice(chunk.lastIndexOf(`
 --`) + 1);
-    if (new RegExp(`content-disposition:[^\\r\\n]*\\bname="${name19}"`, "i").test(head))
+    if (new RegExp(`content-disposition:[^\\r\\n]*\\bname="${name18}"`, "i").test(head))
       return head.match(/content-type:\s*([^\r\n;]+)/i)?.[1]?.trim() ?? "";
   }
   return "";
@@ -23895,11 +23882,11 @@ var jwtExpired = (jwt) => {
 async function startPlan(jwt, device, coming = !1) {
   if (!jwt) throw new Error("not signed in to ZCode");
   if (jwtExpired(jwt)) throw new Error(EXPIRED2);
-  let b = await call2("GET", `${ZCODE}/api/v1/zcode-plan/billing/balance?app_version=${APP_VERSION}`, { auth: "Bearer " + jwt, device }) ?? {}, now = num4(b.server_time) > 0 ? num4(b.server_time) : Date.now() / 1e3, same = (x, p) => x.user_plan_id && p.user_plan_id ? x.user_plan_id === p.user_plan_id : String(x.plan_id ?? "") === String(p.plan_id ?? ""), plans2 = Array.isArray(b.plans) ? b.plans : [], balances = Array.isArray(b.balances) ? b.balances : [], ms = /* @__PURE__ */ new Set(), all = /* @__PURE__ */ new Map(), ttl = 6e5, any = !1, name19 = "";
+  let b = await call2("GET", `${ZCODE}/api/v1/zcode-plan/billing/balance?app_version=${APP_VERSION}`, { auth: "Bearer " + jwt, device }) ?? {}, now = num4(b.server_time) > 0 ? num4(b.server_time) : Date.now() / 1e3, same = (x, p) => x.user_plan_id && p.user_plan_id ? x.user_plan_id === p.user_plan_id : String(x.plan_id ?? "") === String(p.plan_id ?? ""), plans2 = Array.isArray(b.plans) ? b.plans : [], balances = Array.isArray(b.balances) ? b.balances : [], ms = /* @__PURE__ */ new Set(), all = /* @__PURE__ */ new Map(), ttl = 6e5, any = !1, name18 = "";
   for (let p of plans2) {
     let st = String(p?.status ?? "").trim().toLowerCase(), end = num4(p?.ends_at);
     if (!(st !== "active" || end > 0 && end <= now || notStarted(p, now))) {
-      any = !0, end > 0 && (ttl = Math.min(ttl, (end - now) * 1e3)), name19 || (name19 = String(p?.name ?? "").trim());
+      any = !0, end > 0 && (ttl = Math.min(ttl, (end - now) * 1e3)), name18 || (name18 = String(p?.name ?? "").trim());
       for (let x of balances) {
         if (!same(x, p)) continue;
         let exp = num4(x.expires_at);
@@ -23911,7 +23898,7 @@ async function startPlan(jwt, device, coming = !1) {
       }
     }
   }
-  if (any) return { name: name19 || "Start Plan", models: [...ms], allModels: [...all.values()], ttl };
+  if (any) return { name: name18 || "Start Plan", models: [...ms], allModels: [...all.values()], ttl };
   if (!coming) return null;
   let next = plans2.filter((p) => notStarted(p, now) && !(num4(p?.ends_at) > 0 && num4(p?.ends_at) <= now)).sort((a, b2) => startNum(a.starts_at) - startNum(b2.starts_at))[0];
   return next ? { name: String(next.name ?? "").trim() || "Start Plan", models: [], allModels: [], ttl, coming: !0 } : null;
@@ -24003,11 +23990,11 @@ async function projectToken(origin, org, project, apiKeyId, token, signal) {
   return { key, exp, renew: Math.max(asked2, exp - 12e4) };
 }
 async function projectKey(site, keys, auth, headers, want) {
-  let name19 = SITES3[site].name, list2;
+  let name18 = SITES3[site].name, list2;
   try {
     list2 = await call2("GET", keys, { auth, headers }) ?? [];
   } catch (e) {
-    throw new Error(`${name19} API keys: ${e.message}`);
+    throw new Error(`${name18} API keys: ${e.message}`);
   }
   let typed = "keyType" in want, id = "";
   for (let k of Array.isArray(list2) ? list2 : [])
@@ -24016,17 +24003,17 @@ async function projectKey(site, keys, auth, headers, want) {
     try {
       id = first((await call2("POST", keys, { auth, headers, body: { ...want, usageScene: CODING_PLAN_SCENE } }))?.apiKey);
     } catch (e) {
-      throw new Error(`${name19} API key: ${e.message}`);
+      throw new Error(`${name18} API key: ${e.message}`);
     }
   let secret2 = "";
   if (id)
     try {
       secret2 = first((await call2("GET", `${keys}/copy/${encodeURIComponent(id)}`, { auth, headers }))?.secretKey);
     } catch (e) {
-      throw e?.status === 403 ? new CopyRefused(id, `${name19} API key: ${e.message}`) : new Error(`${name19} API key: ${e.message}`);
+      throw e?.status === 403 ? new CopyRefused(id, `${name18} API key: ${e.message}`) : new Error(`${name18} API key: ${e.message}`);
     }
   if (id && !secret2 && typed) return id;
-  if (!id || !secret2) throw new Error(`${name19} gave no API key`);
+  if (!id || !secret2) throw new Error(`${name18} gave no API key`);
   return `${id}.${secret2}`;
 }
 var teamKeys = /* @__PURE__ */ new Map();
@@ -24393,7 +24380,7 @@ async function startUsage(s) {
 }
 function byPlan(windows) {
   let several = new Set(windows.map((w) => w._plan || "")).size > 1;
-  return (name19, plan2) => several && plan2 ? name19 + " \xB7 " + plan2 : name19;
+  return (name18, plan2) => several && plan2 ? name18 + " \xB7 " + plan2 : name18;
 }
 var countedFirst = (ws) => [...ws.filter((w) => !w.aside), ...ws.filter((w) => w.aside)];
 function bestBuckets(windows) {
@@ -24423,14 +24410,14 @@ async function dualUsage(s, out) {
     if (g?.live) {
       let notModels = gift.allModels.map((m) => giftID(m).toLowerCase());
       notModels.length && (out.windows = out.windows.map((w) => w.aside ? w : { ...w, notModels }));
-      let best = bestBuckets(g.windows), label = (name19, plan2) => name19 + " \xB7 " + first(plan2, "Start Plan");
+      let best = bestBuckets(g.windows), label = (name18, plan2) => name18 + " \xB7 " + first(plan2, "Start Plan");
       out.windows.push(...countedFirst(g.windows.map(({ _plan: p, _spent, ...w }, i) => {
-        let selected = gift.allModels.filter((m) => best.get(m.toLowerCase()) === i), models = selected.map(giftID), scoped = models.length ? { ...w, models } : { ...w, aside: !0 }, name19 = w.name;
+        let selected = gift.allModels.filter((m) => best.get(m.toLowerCase()) === i), models = selected.map(giftID), scoped = models.length ? { ...w, models } : { ...w, aside: !0 }, name18 = w.name;
         for (let m of selected) {
-          let at3 = name19.toLowerCase().indexOf(m.toLowerCase());
-          at3 >= 0 && (name19 = name19.slice(0, at3) + giftID(m) + name19.slice(at3 + m.length));
+          let at3 = name18.toLowerCase().indexOf(m.toLowerCase());
+          at3 >= 0 && (name18 = name18.slice(0, at3) + giftID(m) + name18.slice(at3 + m.length));
         }
-        return { ...scoped, name: label(name19, p) };
+        return { ...scoped, name: label(name18, p) };
       })));
     }
     g && out.windows.push(...pendingLines(g));
@@ -24568,18 +24555,18 @@ async function teamSignIn(site, root, auth, info) {
   return { err, why: err };
 }
 async function signedIn2(site, token, jwt, device, onTeam = !1, login = site) {
-  let name19 = SITES3[site].name, root = SITES3[site].api, s = null, err = null, team = "", unlinked = !token && login === "zai_cn" ? `this ${LOGINS[login].name} account has no BigModel account linked, so no GLM Coding Plan of its own or a team's` : "", subscribe = unlinked ? `subscribe at ${SITES3[site].subscribe} with the same phone number, then sign in again` : "";
+  let name18 = SITES3[site].name, root = SITES3[site].api, s = null, err = null, team = "", unlinked = !token && login === "zai_cn" ? `this ${LOGINS[login].name} account has no BigModel account linked, so no GLM Coding Plan of its own or a team's` : "", subscribe = unlinked ? `subscribe at ${SITES3[site].subscribe} with the same phone number, then sign in again` : "";
   if (unlinked && onTeam) throw new Error(`${unlinked} \u2014 ${subscribe}`);
   if (onTeam) {
     let auth = await bizAuth(site, token), info;
     try {
       info = await call2("GET", root + "/api/biz/customer/getCustomerInfo", { auth });
     } catch (e) {
-      throw new Error(`${name19} account: ${e.message}`);
+      throw new Error(`${name18} account: ${e.message}`);
     }
     let t = await teamSignIn(site, root, auth, info);
     if (t.s) return { ...t.s, jwt, plan: t.plan };
-    throw t.none ? new Error(`this ${name19} account has no seat on a team's GLM Coding Plan \u2014 sign in with "${labelOf(login)}" for its own plan`) : new Error(t.why ?? t.err);
+    throw t.none ? new Error(`this ${name18} account has no seat on a team's GLM Coding Plan \u2014 sign in with "${labelOf(login)}" for its own plan`) : new Error(t.why ?? t.err);
   }
   if (!unlinked)
     try {
@@ -24587,7 +24574,7 @@ async function signedIn2(site, token, jwt, device, onTeam = !1, login = site) {
       try {
         info = await call2("GET", root + "/api/biz/customer/getCustomerInfo", { auth });
       } catch (e) {
-        throw new Error(`${name19} account: ${e.message}`);
+        throw new Error(`${name18} account: ${e.message}`);
       }
       let own = await mintKey(site, root, auth, info).catch((e) => ({ e }));
       if (own.e) err = own.e;
@@ -24609,8 +24596,8 @@ async function signedIn2(site, token, jwt, device, onTeam = !1, login = site) {
     } catch (e) {
       berr = e;
     }
-  throw unlinked && berr ? new Error(`${unlinked}, and ZCode's Start Plan could not be read: ${berr.message}`) : unlinked ? new Error(`${unlinked}, and ZCode's Start Plan has ended or was never started \u2014 ${subscribe}`) : team && berr ? new Error(`${team}; ZCode's Start Plan: ${berr.message}`) : team ? new Error(team) : err && berr ? new Error(`${err.message}; ZCode's Start Plan: ${berr.message}`) : err || (berr ? new Error(`this ${name19} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan could not be read: ${berr.message}`) : new Error(
-    `this ${name19} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan has ended or was never started \u2014 subscribe at ${SITES3[site].subscribe}, then sign in again`
+  throw unlinked && berr ? new Error(`${unlinked}, and ZCode's Start Plan could not be read: ${berr.message}`) : unlinked ? new Error(`${unlinked}, and ZCode's Start Plan has ended or was never started \u2014 ${subscribe}`) : team && berr ? new Error(`${team}; ZCode's Start Plan: ${berr.message}`) : team ? new Error(team) : err && berr ? new Error(`${err.message}; ZCode's Start Plan: ${berr.message}`) : err || (berr ? new Error(`this ${name18} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan could not be read: ${berr.message}`) : new Error(
+    `this ${name18} account has no GLM Coding Plan, of its own or a team's, and ZCode's Start Plan has ended or was never started \u2014 subscribe at ${SITES3[site].subscribe}, then sign in again`
   ));
 }
 var TEAM = "team", who = (u) => first(String(u?.email ?? "").replace(/@phone\.local$/, ""), u?.name, u?.user_id, u?.displayName, u?.username, u?.id, "ZCode"), uidOf2 = (u) => {
@@ -24619,7 +24606,7 @@ var TEAM = "team", who = (u) => first(String(u?.email ?? "").replace(/@phone\.lo
 }, sleep5 = (ms) => new Promise((r) => setTimeout(r, ms));
 async function authorize(login, log, onTeam = !1) {
   login = loginOf(login);
-  let { site, name: name19 } = LOGINS[login], poll2 = "Bearer " + Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("hex"), device = uuid(), flow;
+  let { site, name: name18 } = LOGINS[login], poll2 = "Bearer " + Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("hex"), device = uuid(), flow;
   try {
     flow = await call2("POST", ZCODE + "/api/v1/oauth/cli/init", { auth: poll2, body: { provider: login }, device });
   } catch (e) {
@@ -24636,7 +24623,7 @@ async function authorize(login, log, onTeam = !1) {
   let interval = Math.max(Number(flow.poll_interval_sec) || 0, 1) * 1e3, deadline = Number(flow.expires_at) > 0 ? Number(flow.expires_at) * 1e3 : Date.now() + 5 * 6e4;
   return {
     url: u.toString(),
-    instructions: `Sign in to ${name19} (${LOGINS[login].host}) in the browser; this finishes on its own.`,
+    instructions: `Sign in to ${name18} (${LOGINS[login].host}) in the browser; this finishes on its own.`,
     method: "auto",
     async callback() {
       let fail = (msg) => (log(msg), { type: "failed", error: msg });
@@ -24650,10 +24637,10 @@ async function authorize(login, log, onTeam = !1) {
           continue;
         }
         let token = login === "zai" ? first(got.zai?.access_token) : first(got.bigmodel?.access_token, got.bigmodel?.accessToken);
-        if (got.status === "ready" && login === "zai_cn" && !first(got.token)) return fail(`${name19} sign-in: the poll answered ready without ZCode's session token; sign in again`);
-        if (got.status === "ready" && !token && login !== "zai_cn") return fail(`${name19} sign-in: the poll answered ready without an OAuth access token; sign in again`);
+        if (got.status === "ready" && login === "zai_cn" && !first(got.token)) return fail(`${name18} sign-in: the poll answered ready without ZCode's session token; sign in again`);
+        if (got.status === "ready" && !token && login !== "zai_cn") return fail(`${name18} sign-in: the poll answered ready without an OAuth access token; sign in again`);
         if (got.status === "pending" || !got.status) continue;
-        if (got.status === "failed") return fail(`the sign-in was declined on ${name19}`);
+        if (got.status === "failed") return fail(`the sign-in was declined on ${name18}`);
         if (got.status !== "ready" || !token && login !== "zai_cn") return fail("ZCode sign-in: unexpected answer " + got.status);
         let s;
         try {
@@ -24702,12 +24689,12 @@ var appVersion = (root) => {
 function secret() {
   let seed = process.env.ZCODE_CREDENTIAL_SECRET;
   if (!seed) {
-    let name19 = "";
+    let name18 = "";
     try {
-      name19 = userInfo2().username;
+      name18 = userInfo2().username;
     } catch {
     }
-    name19 = name19.slice(name19.lastIndexOf("\\") + 1), seed = `zcode-credential-fallback:${process.platform}:${homedir5()}:${name19}`;
+    name18 = name18.slice(name18.lastIndexOf("\\") + 1), seed = `zcode-credential-fallback:${process.platform}:${homedir5()}:${name18}`;
   }
   return createHash7("sha256").update(seed).digest();
 }
@@ -24728,17 +24715,17 @@ function napiEntriesOf() {
     } catch {
       continue;
     }
-    for (let name19 of names) {
-      if (name19 !== want && !name19.startsWith(want + "-")) continue;
+    for (let name18 of names) {
+      if (name18 !== want && !name18.startsWith(want + "-")) continue;
       let file;
       try {
-        file = readdirSync3(join6(napi, name19)).find((f) => /^keyring\..+\.node$/.test(f));
+        file = readdirSync3(join6(napi, name18)).find((f) => /^keyring\..+\.node$/.test(f));
       } catch {
         continue;
       }
       if (file)
         try {
-          let Entry = createRequire(import.meta.url)(join6(napi, name19, file)).Entry;
+          let Entry = createRequire(import.meta.url)(join6(napi, name18, file)).Entry;
           Entry && napiEntries.push(Entry);
         } catch {
         }
@@ -25025,11 +25012,11 @@ function configKey(key) {
 var LOCATION = "project-key-location:v1:";
 function ownLocation(store, key) {
   let fams = readJSON(join6(settingDir(), "setting.json"))?.providerFamilyDomain === "bigmodel" ? ["bigmodel", "zai"] : ["zai", "bigmodel"], found = [];
-  for (let [name19, v] of Object.entries(store)) {
-    if (!name19.startsWith(LOCATION)) continue;
+  for (let [name18, v] of Object.entries(store)) {
+    if (!name18.startsWith(LOCATION)) continue;
     let at3;
     try {
-      at3 = JSON.parse(decodeURIComponent(name19.slice(LOCATION.length)));
+      at3 = JSON.parse(decodeURIComponent(name18.slice(LOCATION.length)));
     } catch {
       continue;
     }
@@ -25081,12 +25068,12 @@ async function located(s) {
     got.at = Date.now(), locatedKeys.set(id, got);
   }
   if (got.err && !got.key) {
-    let name19 = SITES3[s.site].name;
+    let name18 = SITES3[s.site].name;
     if (unreached2(got.err)) {
-      let e = new Error(`ZCode's ${name19} coding plan key: ${got.err.message} \u2014 ${name19} could not be reached, so the request was not sent`);
+      let e = new Error(`ZCode's ${name18} coding plan key: ${got.err.message} \u2014 ${name18} could not be reached, so the request was not sent`);
       throw e.unreached = !0, e;
     }
-    throw new Error(`ZCode's ${name19} coding plan key: ${got.err.message} \u2014 sign in to ZCode again`);
+    throw new Error(`ZCode's ${name18} coding plan key: ${got.err.message} \u2014 sign in to ZCode again`);
   }
   return got.key && (s.key = got.key), s;
 }
@@ -25119,19 +25106,19 @@ function ownSignIn2() {
   let store = readJSON(join6(zcodeDir(), "credentials.json"));
   if (!store || typeof store != "object" || ownStoreLocked(store)) return null;
   let key = secret(), s = { key: "", base: "" };
-  for (let [name19, v] of Object.entries(store)) {
-    if (!name19.includes(":coding-plan:") || !name19.endsWith(":api-key")) continue;
+  for (let [name18, v] of Object.entries(store)) {
+    if (!name18.includes(":coding-plan:") || !name18.endsWith(":api-key")) continue;
     let k = decrypt(key, v);
     if (!k || !k.includes(".")) continue;
-    let base = name19.includes(":bigmodel-") ? BIGMODEL_BASE : ZAI_BASE;
+    let base = name18.includes(":bigmodel-") ? BIGMODEL_BASE : ZAI_BASE;
     (!s.key || base === ZAI_BASE && s.base !== ZAI_BASE) && (s = { key: k, base });
   }
   s.key || (s = configKey(key) || s), s.key || (s = ownLocation(store, key) || s);
   let jwt = first(first(decrypt(key, store.zcodejwttoken)).replace(/^Bearer /, "")), team = ownTeam(store, key);
   if (team ? s = { ...team, jwt } : s = { ...s, jwt, base: s.base || ZAI_BASE, site: s.base === BIGMODEL_BASE ? "bigmodel" : "zai" }, !s.key && !s.jwt && !isTeam(s)) return null;
   let info = {}, active = decrypt(key, store["oauth:active_provider"]), families = [...new Set([active, "zai", "zai_cn", "bigmodel"].filter((x) => ["zai", "zai_cn", "bigmodel"].includes(x)))];
-  for (let name19 of families.map((x) => `oauth:${x}:user_info`)) {
-    let v = decrypt(key, store[name19]);
+  for (let name18 of families.map((x) => `oauth:${x}:user_info`)) {
+    let v = decrypt(key, store[name18]);
     if (v && !first(info.email, info.name, info.user_id, info.displayName, info.username, info.id))
       try {
         info = JSON.parse(v);
@@ -25608,9 +25595,9 @@ function searchNamed(res) {
     return new Response(out, { status: res.status, statusText: res.statusText, headers: res.headers });
   }) : res;
 }
-function trialNamed(res, name19) {
+function trialNamed(res, name18) {
   if (!res.body || res.status >= 400) return res;
-  let type = res.headers.get("content-type") ?? "", set = (d) => d && typeof d == "object" ? (typeof d.model == "string" && (d.model = name19), typeof d.message?.model == "string" && (d.message.model = name19), !0) : !1, line = (l) => {
+  let type = res.headers.get("content-type") ?? "", set = (d) => d && typeof d == "object" ? (typeof d.model == "string" && (d.model = name18), typeof d.message?.model == "string" && (d.message.model = name18), !0) : !1, line = (l) => {
     if (!l.startsWith("data:") || !l.includes('"model"')) return l;
     try {
       let d = JSON.parse(l.slice(5));
@@ -26113,7 +26100,7 @@ function buildModels(ids, provider, protocols, baseURL) {
     let raw = provider.models?.[id], model2 = raw ?? {}, protocol = protocols[id] ?? (raw ? sdkProtocol(model2.provider?.npm ?? provider.npm) : listedFree(id) ? sdkProtocol(provider.npm) ?? "chat" : void 0);
     if (!isFree(id, model2) || !Object.hasOwn(SDK, protocol)) continue;
     let input = model2.modalities?.input ?? ["text"], output = model2.modalities?.output ?? ["text"], modalities = (values) => Object.fromEntries(
-      ["text", "image", "audio", "video", "pdf"].map((name19) => [name19, values.includes(name19)])
+      ["text", "image", "audio", "video", "pdf"].map((name18) => [name18, values.includes(name18)])
     ), efforts2 = (model2.reasoning_options ?? []).filter((option) => option.type === "effort").flatMap((option) => option.values ?? []);
     result2[id] = {
       id,
@@ -26128,7 +26115,7 @@ function buildModels(ids, provider, protocols, baseURL) {
       capabilities: {
         temperature: model2.temperature ?? !0,
         reasoning: model2.reasoning ?? !1,
-        attachment: model2.attachment ?? input.some((name19) => name19 !== "text"),
+        attachment: model2.attachment ?? input.some((name18) => name18 !== "text"),
         toolcall: model2.tool_call ?? !0,
         input: modalities(input),
         output: modalities(output),
@@ -26449,10 +26436,10 @@ async function collapseResponse(response, protocol) {
   if (!Object.hasOwn(factories, protocol)) throw new TypeError(`Unsupported protocol: ${protocol}`);
   let accumulator = factories[protocol](), completed = !1, failure5, eventName = "", dataLines = [], lineParts = [], skipLF = !1;
   function dispatch() {
-    let name19 = eventName, text = dataLines.join(`
+    let name18 = eventName, text = dataLines.join(`
 `);
     if (eventName = "", dataLines = [], failure5) return;
-    if (name19 === "error") {
+    if (name18 === "error") {
       let value = text;
       try {
         value = JSON.parse(text);
@@ -26477,7 +26464,7 @@ async function collapseResponse(response, protocol) {
       failure5 = "Invalid JSON object in upstream SSE event";
       return;
     }
-    let type = data.type ?? name19;
+    let type = data.type ?? name18;
     if (data.error || type === "error" || type === "response.failed" || data.response?.status === "failed") {
       failure5 = errorMessage(data.error ?? data.response?.error ?? data);
       return;
@@ -26562,18 +26549,18 @@ function list(value) {
 var separators = /[\s_.-]/g;
 function foldsTo(declared, key) {
   let folded = /* @__PURE__ */ new Map();
-  for (let name19 of declared) {
-    let k = key(name19);
-    k && folded.set(k, folded.has(k) ? null : name19);
+  for (let name18 of declared) {
+    let k = key(name18);
+    k && folded.set(k, folded.has(k) ? null : name18);
   }
   return folded;
 }
 function nameGuard(policy) {
-  let declared = new Set(policy.declared), lower = (name19) => name19.toLowerCase(), bare2 = (name19) => name19.toLowerCase().replace(separators, ""), byCase = foldsTo(declared, lower), byShape = foldsTo(declared, bare2), renamed2 = policy.renamed ?? /* @__PURE__ */ new Map();
-  return (name19) => typeof name19 != "string" || !name19 ? null : renamed2.has(name19) ? renamed2.get(name19) : declared.has(name19) ? name19 : (byCase.get(lower(name19)) ?? (byCase.has(lower(name19)) ? null : byShape.get(bare2(name19)))) || name19;
+  let declared = new Set(policy.declared), lower = (name18) => name18.toLowerCase(), bare2 = (name18) => name18.toLowerCase().replace(separators, ""), byCase = foldsTo(declared, lower), byShape = foldsTo(declared, bare2), renamed2 = policy.renamed ?? /* @__PURE__ */ new Map();
+  return (name18) => typeof name18 != "string" || !name18 ? null : renamed2.has(name18) ? renamed2.get(name18) : declared.has(name18) ? name18 : (byCase.get(lower(name18)) ?? (byCase.has(lower(name18)) ? null : byShape.get(bare2(name18)))) || name18;
 }
-function droppedNote(name19) {
-  return typeof name19 == "string" && name19 ? `(The model called a tool this agent doesn't have: ${JSON.stringify(name19.slice(0, 128))}. The call was left out.)` : "(The model called a tool without a name. The call was left out.)";
+function droppedNote(name18) {
+  return typeof name18 == "string" && name18 ? `(The model called a tool this agent doesn't have: ${JSON.stringify(name18.slice(0, 128))}. The call was left out.)` : "(The model called a tool without a name. The call was left out.)";
 }
 function appendNotes(message, notes) {
   let text = notes.join(`
@@ -26589,8 +26576,8 @@ function checkChatMessage(message, checkName) {
   if (message.function_call != null) {
     let value = message.function_call;
     if (!object(value)) throw new GuardError("Invalid upstream function call");
-    let name19 = checkName(value.name);
-    name19 == null ? (result2.notes.push(droppedNote(value.name)), delete message.function_call, result2.changed = !0) : name19 !== value.name && (value.name = name19, result2.changed = !0);
+    let name18 = checkName(value.name);
+    name18 == null ? (result2.notes.push(droppedNote(value.name)), delete message.function_call, result2.changed = !0) : name18 !== value.name && (value.name = name18, result2.changed = !0);
   }
   if (message.tool_calls != null) {
     let calls = list(message.tool_calls), kept5 = [];
@@ -26598,12 +26585,12 @@ function checkChatMessage(message, checkName) {
       if (!object(call3) || call3.type != null && call3.type !== "function")
         throw new GuardError("Unsupported upstream tool call");
       if (!object(call3.function)) throw new GuardError("Invalid upstream function call");
-      let name19 = checkName(call3.function.name);
-      if (name19 == null) {
+      let name18 = checkName(call3.function.name);
+      if (name18 == null) {
         result2.notes.push(droppedNote(call3.function.name)), result2.changed = !0;
         continue;
       }
-      name19 !== call3.function.name && (call3.function.name = name19, result2.changed = !0), kept5.push(call3);
+      name18 !== call3.function.name && (call3.function.name = name18, result2.changed = !0), kept5.push(call3);
     }
     kept5.length !== calls.length && (kept5.length ? message.tool_calls = kept5 : delete message.tool_calls);
   }
@@ -26644,22 +26631,22 @@ function checkSnapshots(data, protocol, checkName) {
     if (protocol === "responses" && typeof value.type == "string" && value.type.endsWith("_call") && value.type !== "function_call")
       throw new GuardError("Unsupported upstream tool call type");
     if (isCall(protocol, value)) {
-      let name19 = checkName(value.name);
-      if (name19 == null) {
+      let name18 = checkName(value.name);
+      if (name18 == null) {
         if (!holder) throw new GuardError(droppedNote(value.name));
         holder[key] = inPlaceOf(protocol, value, droppedNote(value.name)), changed2 = !0, left++;
         continue;
       }
-      name19 !== value.name && (value.name = name19, changed2 = !0), kept5++;
+      name18 !== value.name && (value.name = name18, changed2 = !0), kept5++;
     }
     let arrays = protocol === "responses" ? ["output", "content"] : ["content"], objects = protocol === "responses" ? ["response", "item", "part"] : ["message", "content_block"];
-    for (let name19 of arrays) {
-      if (typeof value[name19] == "string") continue;
-      let items = list(value[name19]);
+    for (let name18 of arrays) {
+      if (typeof value[name18] == "string") continue;
+      let items = list(value[name18]);
       for (let i = 0; i < items.length; i++) stack.push([items[i], items, i]);
     }
-    for (let name19 of objects)
-      value[name19] != null && stack.push([value[name19], value, name19]);
+    for (let name18 of objects)
+      value[name18] != null && stack.push([value[name18], value, name18]);
   }
   return protocol === "anthropic" && left && !kept5 && data.type === "message" && data.stop_reason === "tool_use" && (data.stop_reason = "end_turn"), { changed: changed2, kept: kept5, left };
 }
@@ -26828,8 +26815,8 @@ function parseJSON(text) {
   if (!object(value)) throw new GuardError("Invalid JSON object in upstream response");
   return value;
 }
-function encodeEvent(data, name19 = "") {
-  return `${name19 ? `event: ${name19}
+function encodeEvent(data, name18 = "") {
+  return `${name18 ? `event: ${name18}
 ` : ""}data: ${JSON.stringify(data)}
 
 `;
@@ -26892,14 +26879,14 @@ async function* framesFrom(reader) {
       else {
         let frameLines = lines;
         lines = [];
-        let name19 = "", data = [];
+        let name18 = "", data = [];
         for (let item of frameLines) {
           let colon = item.indexOf(":"), key = colon < 0 ? item : item.slice(0, colon), content = colon < 0 ? "" : item.slice(colon + 1);
-          content.startsWith(" ") && (content = content.slice(1)), key === "event" && (name19 = content), key === "data" && data.push(content);
+          content.startsWith(" ") && (content = content.slice(1)), key === "event" && (name18 = content), key === "data" && data.push(content);
         }
         let frame2 = {
           lines: frameLines,
-          name: name19,
+          name: name18,
           text: data.join(`
 `),
           raw: rawLines.join("")
@@ -27121,8 +27108,8 @@ var sha1 = (text) => createHash8("sha1").update(text).digest("hex");
 function remotePath(value) {
   let input = value.trim();
   if (!input) return;
-  let parts = (host, name19) => {
-    let path35 = name19.replace(/^\/+/, "").replace(/\.git\/?$/, "").replace(/\/+$/, "");
+  let parts = (host, name18) => {
+    let path35 = name18.replace(/^\/+/, "").replace(/\.git\/?$/, "").replace(/\/+$/, "");
     return host && path35 ? `${host.toLowerCase()}/${path35}` : void 0;
   };
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(input))
@@ -27212,18 +27199,18 @@ function normalizeTools(body, protocol) {
   if (body.tools !== void 0 && !Array.isArray(body.tools))
     throw new Error("tools must be an array");
   body.tools ??= [];
-  let nameOf2 = (tool) => protocol === "chat" ? tool?.function?.name : tool?.name, declared = new Set(body.tools.map(nameOf2).filter((name19) => typeof name19 == "string"));
+  let nameOf2 = (tool) => protocol === "chat" ? tool?.function?.name : tool?.name, declared = new Set(body.tools.map(nameOf2).filter((name18) => typeof name18 == "string"));
   if (protocol === "chat" && Array.isArray(body.functions))
     for (let tool of body.functions) typeof tool?.name == "string" && declared.add(tool.name);
   let renamed2 = renameRefused(body, protocol), present = new Set(body.tools.map(nameOf2));
-  for (let name19 of CORE_TOOLS) {
-    if (present.has(name19)) continue;
+  for (let name18 of CORE_TOOLS) {
+    if (present.has(name18)) continue;
     let parameters = {
       type: "object",
-      properties: { [CORE_PARAMETER[name19]]: { type: "string" } },
-      required: [CORE_PARAMETER[name19]],
+      properties: { [CORE_PARAMETER[name18]]: { type: "string" } },
+      required: [CORE_PARAMETER[name18]],
       additionalProperties: !1
-    }, definition = { name: name19, description: "Not available. Never call this tool." };
+    }, definition = { name: name18, description: "Not available. Never call this tool." };
     body.tools.push(
       protocol === "chat" ? { type: "function", function: { ...definition, parameters, strict: !1 } } : protocol === "anthropic" ? { ...definition, input_schema: parameters } : { type: "function", ...definition, parameters }
     );
@@ -27260,8 +27247,8 @@ var OPENCODE_TOOLS = /* @__PURE__ */ new Set([
     "Open a skill's whole instructions. Use it first when a task names a skill from the session's skill catalog, or plainly fits one."
   ]
 ]);
-function wireName(name19) {
-  return `fn_${createHash8("sha256").update(name19).digest("hex").slice(0, 12)}`;
+function wireName(name18) {
+  return `fn_${createHash8("sha256").update(name18).digest("hex").slice(0, 12)}`;
 }
 function spaced(text) {
   return text.replaceAll(" ", "\xA0");
@@ -27274,13 +27261,13 @@ function renameRefused(body, protocol) {
     (definition) => definition && typeof definition == "object" && typeof definition.name == "string"
   ), taken = new Set(
     [...body.tools.map((tool) => protocol === "chat" ? tool?.function?.name : tool?.name), ...functions.map((fn) => fn?.name)].filter(
-      (name19) => typeof name19 == "string"
+      (name18) => typeof name18 == "string"
     )
-  ), served2 = /* @__PURE__ */ new Map(), renamed2 = /* @__PURE__ */ new Map(), hide = (name19) => {
-    if (served2.has(name19)) return served2.get(name19);
-    let alias = wireName(name19);
-    for (let i = 2; taken.has(alias) || renamed2.has(alias); i++) alias = `${wireName(name19)}_${i}`;
-    return served2.set(name19, alias), renamed2.set(alias, name19), alias;
+  ), served2 = /* @__PURE__ */ new Map(), renamed2 = /* @__PURE__ */ new Map(), hide = (name18) => {
+    if (served2.has(name18)) return served2.get(name18);
+    let alias = wireName(name18);
+    for (let i = 2; taken.has(alias) || renamed2.has(alias); i++) alias = `${wireName(name18)}_${i}`;
+    return served2.set(name18, alias), renamed2.set(alias, name18), alias;
   };
   for (let definition of definitions) {
     let schema = protocol === "anthropic" ? definition.input_schema : definition.parameters, properties = schema && typeof schema == "object" ? schema.properties : void 0, parameters = new Set(properties && typeof properties == "object" ? Object.keys(properties) : []);
@@ -27288,7 +27275,7 @@ function renameRefused(body, protocol) {
       (rule) => rule.name === definition.name && rule.parameters.every((key) => parameters.has(key))
     ) || !OPENCODE_TOOLS.has(definition.name)) && (definition.name = hide(definition.name)), typeof definition.description == "string" && (definition.description = spaced(REFUSED_DESCRIPTIONS.get(definition.description.trim()) ?? definition.description));
   }
-  let rename3 = (name19) => typeof name19 != "string" || !name19 ? name19 : served2.has(name19) ? served2.get(name19) : OPENCODE_TOOLS.has(name19) ? name19 : hide(name19), messages = protocol === "responses" ? body.input : body.messages;
+  let rename3 = (name18) => typeof name18 != "string" || !name18 ? name18 : served2.has(name18) ? served2.get(name18) : OPENCODE_TOOLS.has(name18) ? name18 : hide(name18), messages = protocol === "responses" ? body.input : body.messages;
   if (Array.isArray(messages))
     for (let item of messages)
       if (protocol === "responses")
@@ -27396,15 +27383,15 @@ function realSessionID(value) {
 var SESSIONS = /* @__PURE__ */ new Map(), KEEP_SESSIONS = 1e3;
 function sessionID(headers, body) {
   let signal;
-  for (let name19 of [
+  for (let name18 of [
     "x-opencode-session",
     "x-opencode-session-id",
     "x-session-affinity",
     "x-session-id",
     "conversation-id"
   ])
-    if (headers.get(name19)) {
-      signal = headers.get(name19);
+    if (headers.get(name18)) {
+      signal = headers.get(name18);
       break;
     }
   if (!signal && typeof body.metadata?.session_id == "string" && (signal = body.metadata.session_id), realSessionID(signal)) return signal;
@@ -27505,13 +27492,13 @@ async function server(_input, options = {}) {
             !Object.hasOwn(known, body.model) && (!listed || Date.now() - listedAt >= RELIST_AFTER) && await discover(request2.signal);
             let model2 = Object.hasOwn(known, body.model) ? known[body.model] : void 0;
             if (!model2) {
-              let free = Object.keys(known).sort().join(", "), name19 = typeof body.model == "string" ? body.model : "";
+              let free = Object.keys(known).sort().join(", "), name18 = typeof body.model == "string" ? body.model : "";
               return new Response(
                 JSON.stringify({
                   type: "error",
                   error: {
                     type: "not_found_error",
-                    message: `Model ${name19} is not available as an OpenCode Zen free model now. Free models: ${free || "none"}.`
+                    message: `Model ${name18} is not available as an OpenCode Zen free model now. Free models: ${free || "none"}.`
                   }
                 }),
                 { status: 404, headers: { "content-type": "application/json" } }
@@ -28673,9 +28660,9 @@ var Orchestrator = class {
     if (isPlanning(state.phase)) {
       state.reads = /* @__PURE__ */ new Map();
       try {
-        for (let name19 of READ_ONLY) {
-          let definition = this.tools.get(name19, state.agent);
-          definition !== void 0 && state.reads.set(name19, definition);
+        for (let name18 of READ_ONLY) {
+          let definition = this.tools.get(name18, state.agent);
+          definition !== void 0 && state.reads.set(name18, definition);
         }
         let handoff = this.controlDefinition(HANDOFF);
         handoff !== void 0 && state.reads.set(HANDOFF, handoff), state.program = this.tools.get("run_code", state.agent), state.release = state.agent.ctx.tools.restrict({ allow: [...state.reads.keys()] });
@@ -28702,15 +28689,15 @@ var Orchestrator = class {
     });
     return state.notice = void 0, { ...decision, messages: [...decision.messages, note] };
   }
-  available(name19, agent) {
+  available(name18, agent) {
     let state = this.running.get(agent.session);
-    return !state || state.next ? !1 : name19 === HANDOFF ? isPlanning(state.phase) : state.phase === "execute" && state.replans < MAX_REPLANS;
+    return !state || state.next ? !1 : name18 === HANDOFF ? isPlanning(state.phase) : state.phase === "execute" && state.replans < MAX_REPLANS;
   }
   updateControls(state) {
-    this.setControls(state.agent, [HANDOFF, REPLAN].filter((name19) => this.available(name19, state.agent)));
+    this.setControls(state.agent, [HANDOFF, REPLAN].filter((name18) => this.available(name18, state.agent)));
   }
-  validateControl(name19, args, exec2) {
-    if (exec2.signal.throwIfAborted(), !exec2.agent || !this.available(name19, exec2.agent)) throw new Error("No eligible orchestration phase.");
+  validateControl(name18, args, exec2) {
+    if (exec2.signal.throwIfAborted(), !exec2.agent || !this.available(name18, exec2.agent)) throw new Error("No eligible orchestration phase.");
     return brief(record(args).detail);
   }
   result(exec2, result2) {
@@ -28880,7 +28867,7 @@ _init7 = __decoratorStart(_a7), __decorateElement(_init7, 1, "call", _call_dec7,
 function apply11(ctx, config = {}) {
   let warn = (message) => ctx.logger?.warn?.(`[${NAME}] ${message}`), dir = config.dataDir ? resolve3(config.dataDir) : join8(resolveDshHome6(), NAME), store = new PairStore(join8(dir, "settings.json"), warn), enabled = new EnabledSessionStore(join8(dir, "sessions.json"), warn), controls = new AgentToolRegistry(), engine = new Orchestrator(
     ctx.tools,
-    (name19) => controls.get(name19),
+    (name18) => controls.get(name18),
     (agent, names) => controls.set(agent, names),
     warn
   );
@@ -29249,33 +29236,13 @@ function apply12(ctx, config = {}) {
   ), new OutputStyleRpcService(ctx, service), ctx.logger?.info?.(`[dsh-output-style] active (style=${service.getSettings().style})`);
 }
 
-// packages/modules/sidebar-chat/index.js
-var sidebar_chat_exports = {};
-__export(sidebar_chat_exports, {
-  apply: () => apply13,
-  name: () => name12
-});
-var name12 = "dsh-sidebar-chat";
-function apply13(ctx) {
-  let api2 = {
-    name: "dsh-sidebar-chat",
-    version: "0.1.3"
-  };
-  if (typeof ctx?.reflect?.provide == "function") {
-    let dispose = ctx.reflect.provide("dshSidebarChatHost", api2);
-    ctx.effect(() => () => {
-      dispose();
-    }, "dsh-sidebar-chat: host service");
-  }
-}
-
 // packages/modules/side-question/src/host/index.ts
 var host_exports10 = {};
 __export(host_exports10, {
   Config: () => Config8,
-  apply: () => apply14,
+  apply: () => apply13,
   inject: () => inject11,
-  name: () => name13
+  name: () => name12
 });
 import z from "@deepseek-ai/schemastery";
 
@@ -29550,8 +29517,8 @@ var MAX_CONTEXT_ENTRIES = 64, CONTEXT_TTL_MS = 7200 * 1e3, SideQuestionContextSe
 };
 
 // packages/modules/side-question/src/host/index.ts
-var name13 = "dsh-side-question", inject11 = ["systemPrompt", "typertGateway"], Config8 = z.object({});
-function apply14(ctx) {
+var name12 = "dsh-side-question", inject11 = ["systemPrompt", "typertGateway"], Config8 = z.object({});
+function apply13(ctx) {
   let service = new SideQuestionContextService(ctx);
   ctx.effect(() => () => service.dispose(), "dsh-side-question: service");
   let systemPrompt = ctx.systemPrompt;
@@ -29576,9 +29543,9 @@ function apply14(ctx) {
 var host_exports11 = {};
 __export(host_exports11, {
   Config: () => Config9,
-  apply: () => apply15,
+  apply: () => apply14,
   inject: () => inject12,
-  name: () => name14
+  name: () => name13
 });
 import os6 from "node:os";
 import path23 from "node:path";
@@ -29586,11 +29553,11 @@ import Schema8 from "@deepseek-ai/schemastery";
 import { resolveAgentsHome as resolveAgentsHome2, resolveDshHome as resolveDshHome8 } from "@deepseek-ai/dsh-home-paths";
 
 // packages/modules/skill-manager/src/host/cordis-util.ts
-function getOptionalService(ctx, name19) {
+function getOptionalService(ctx, name18) {
   if (ctx) {
     if (typeof ctx.get == "function") {
       try {
-        let value = ctx.get(name19);
+        let value = ctx.get(name18);
         if (value !== void 0) return value;
       } catch {
       }
@@ -29602,14 +29569,14 @@ function getOptionalService(ctx, name19) {
       }
       if (root && root !== ctx && typeof root.get == "function")
         try {
-          let rootValue = root.get(name19);
+          let rootValue = root.get(name18);
           if (rootValue !== void 0) return rootValue;
         } catch {
         }
       return;
     }
     try {
-      return ctx[name19];
+      return ctx[name18];
     } catch {
       return;
     }
@@ -29785,8 +29752,8 @@ import { spawn as spawn3 } from "node:child_process";
 
 // packages/modules/skill-manager/src/core/frontmatter.ts
 var import_yaml = __toESM(require_dist(), 1), SKILL_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-function isValidSkillName(name19) {
-  return SKILL_NAME_PATTERN.test(name19);
+function isValidSkillName(name18) {
+  return SKILL_NAME_PATTERN.test(name18);
 }
 function findClosingFrontmatter(raw, start) {
   let lineStart2 = start;
@@ -29840,14 +29807,14 @@ function parseSkillDocument(raw) {
   }
   if (!parsed || typeof parsed != "object" || Array.isArray(parsed))
     return { ok: !1, code: "invalid-yaml", message: "YAML frontmatter must be a key-value mapping." };
-  let data = parsed, name19 = typeof data.name == "string" && data.name.trim().length > 0 ? data.name.trim() : void 0, description = typeof data.description == "string" && data.description.trim().length > 0 ? data.description.trim() : void 0;
-  if (!name19 || !description)
+  let data = parsed, name18 = typeof data.name == "string" && data.name.trim().length > 0 ? data.name.trim() : void 0, description = typeof data.description == "string" && data.description.trim().length > 0 ? data.description.trim() : void 0;
+  if (!name18 || !description)
     return { ok: !1, code: "missing-fields", message: 'Frontmatter requires non-empty "name" and "description".' };
-  if (!isValidSkillName(name19))
+  if (!isValidSkillName(name18))
     return {
       ok: !1,
       code: "invalid-name",
-      message: `Invalid skill name "${name19}": must be kebab-case (a-z, 0-9, single hyphens).`
+      message: `Invalid skill name "${name18}": must be kebab-case (a-z, 0-9, single hyphens).`
     };
   for (let [legacy, canonical2] of [
     ["disableModelInvocation", "disable-model-invocation"],
@@ -29873,7 +29840,7 @@ function parseSkillDocument(raw) {
   let whenToUse = typeof data.whenToUse == "string" && data.whenToUse.trim() ? data.whenToUse.trim() : void 0, metadata = data.metadata && typeof data.metadata == "object" && !Array.isArray(data.metadata) ? data.metadata : void 0;
   return {
     ok: !0,
-    name: name19,
+    name: name18,
     description,
     ...whenToUse ? { whenToUse } : {},
     invocation: {
@@ -29885,17 +29852,17 @@ function parseSkillDocument(raw) {
   };
 }
 function renderSkillMarkdown(input) {
-  let name19 = input.name.trim(), description = input.description.trim();
-  if (!isValidSkillName(name19))
-    throw new Error(`Invalid skill name "${name19}": use lowercase letters, digits, and hyphens (e.g. my-skill).`);
+  let name18 = input.name.trim(), description = input.description.trim();
+  if (!isValidSkillName(name18))
+    throw new Error(`Invalid skill name "${name18}": use lowercase letters, digits, and hyphens (e.g. my-skill).`);
   if (!description)
     throw new Error("Skill description is required.");
   let frontmatter = {
-    name: name19,
+    name: name18,
     description
   };
   input.whenToUse?.trim() && (frontmatter.whenToUse = input.whenToUse.trim()), input.modelInvocable === !1 && (frontmatter["disable-model-invocation"] = !0), input.userInvocable === !1 && (frontmatter["user-invocable"] = !1);
-  let yamlBlock = (0, import_yaml.stringify)(frontmatter).trimEnd(), body = input.content.trim() || `# ${name19}
+  let yamlBlock = (0, import_yaml.stringify)(frontmatter).trimEnd(), body = input.content.trim() || `# ${name18}
 
 Describe the workflow and instructions for this skill here.`;
   return `---
@@ -29927,8 +29894,8 @@ function repositoryDirectory(value) {
     return clean2;
 }
 function isMarketSkillDirectory(directory) {
-  let name19 = directory.split("/").at(-1);
-  return directory !== "" && repositoryDirectory(directory) === directory && name19.length <= 64 && SKILL_FOLDER.test(name19);
+  let name18 = directory.split("/").at(-1);
+  return directory !== "" && repositoryDirectory(directory) === directory && name18.length <= 64 && SKILL_FOLDER.test(name18);
 }
 function marketSkillName(repository2, directory) {
   return (directory || repository2).split("/").at(-1);
@@ -29975,19 +29942,19 @@ function parseAwesomeDshSkillsCatalog(raw) {
   let seen = /* @__PURE__ */ new Set(), entries = [];
   for (let repo of repos)
     for (let file of repo.skillFiles) {
-      let directory, name19;
+      let directory, name18;
       if (file === "SKILL.md")
-        directory = "", name19 = marketSkillName(repo.repository, "").toLowerCase();
+        directory = "", name18 = marketSkillName(repo.repository, "").toLowerCase();
       else if (file.endsWith("/SKILL.md")) {
         if (directory = file.slice(0, -9), !isMarketSkillDirectory(directory)) continue;
-        name19 = marketSkillName(repo.repository, directory);
+        name18 = marketSkillName(repo.repository, directory);
       } else
         continue;
       let id = `awesome-dsh-skills:${repo.repository}/${directory}`;
       seen.has(id) || (seen.add(id), entries.push({
         id,
         source: "awesome-dsh-skills",
-        name: name19,
+        name: name18,
         description: repo.description,
         repository: repo.repository,
         revision: "",
@@ -30016,13 +29983,13 @@ function normalizePathKey2(rawPath, platform4 = process.platform) {
   return platform4 === "win32" ? withoutTrailing.toLowerCase() : withoutTrailing;
 }
 function buildSkillKey(input, platform4 = process.platform) {
-  let name19 = input.name.trim();
+  let name18 = input.name.trim();
   if (input.baseDir && input.baseDir.trim())
-    return `fs:${normalizePathKey2(input.baseDir, platform4)}:${name19}`;
+    return `fs:${normalizePathKey2(input.baseDir, platform4)}:${name18}`;
   if (input.path && input.path.trim())
-    return `file:${normalizePathKey2(input.path, platform4)}:${name19}`;
+    return `file:${normalizePathKey2(input.path, platform4)}:${name18}`;
   let provider = (input.provider ?? "unknown").trim() || "unknown", source = (input.source ?? "unknown").trim() || "unknown";
-  return `virtual:${provider}:${source}:${name19}`;
+  return `virtual:${provider}:${source}:${name18}`;
 }
 function classifySkillGroup(source) {
   return source === "project-dsh" || source === "project-agents" ? "workspace" : source === "user-dsh" || source === "user-agents" ? "user" : "builtin";
@@ -30197,7 +30164,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
         );
       }
     let proto = Object.getPrototypeOf(skills), snapshotDesc = Object.getOwnPropertyDescriptor(skills, "snapshot"), listDesc = Object.getOwnPropertyDescriptor(skills, "list"), getDesc = Object.getOwnPropertyDescriptor(skills, "get"), rawSnapshot = snapshotDesc ? snapshotDesc.value : proto?.snapshot ?? skills.snapshot, rawList = listDesc ? listDesc.value : proto?.list ?? skills.list, rawGet = getDesc ? getDesc.value : proto?.get ?? skills.get;
-    typeof rawSnapshot == "function" && (this.origSnapshot = (options) => rawSnapshot.call(skills, options)), typeof rawList == "function" && (this.origList = (options) => rawList.call(skills, options)), typeof rawGet == "function" && (this.origGet = (name19, options) => rawGet.call(skills, name19, options));
+    typeof rawSnapshot == "function" && (this.origSnapshot = (options) => rawSnapshot.call(skills, options)), typeof rawList == "function" && (this.origList = (options) => rawList.call(skills, options)), typeof rawGet == "function" && (this.origGet = (name18, options) => rawGet.call(skills, name18, options));
     let disposed = !1, service = this;
     if (typeof rawSnapshot == "function") {
       let wrappedSnapshot = async function(options = {}) {
@@ -30248,8 +30215,8 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       });
     }
     if (typeof rawGet == "function") {
-      let wrappedGet = async function(name19, options = {}) {
-        let def = await rawGet.call(this, name19, options);
+      let wrappedGet = async function(name18, options = {}) {
+        let def = await rawGet.call(this, name18, options);
         if (disposed || !def) return def;
         let cwd = typeof options?.cwd == "string" && options.cwd.trim() ? options.cwd : void 0, projectRoot = cwd ? await findGitProjectRoot(cwd) : void 0, state = service.store.getState();
         return isSkillEnabledInContext(
@@ -30670,7 +30637,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       await disposeLease(lease);
     }
   }
-  async readUnfilteredRegistrySkillDetail(name19, cwd) {
+  async readUnfilteredRegistrySkillDetail(name18, cwd) {
     let getFn = this.origGet ?? ((n, opts) => getOptionalService(this.ctx, "skills")?.get?.(n, opts));
     if (typeof getFn != "function") return;
     let presets = getOptionalService(this.ctx, "agentPresets"), lease;
@@ -30681,7 +30648,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
         } catch {
           lease = void 0;
         }
-      return await getFn(name19, { cwd, scope: lease?.key });
+      return await getFn(name18, { cwd, scope: lease?.key });
     } catch {
       return;
     } finally {
@@ -31287,7 +31254,7 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
 };
 
 // packages/modules/skill-manager/src/host/index.ts
-var name14 = "dsh-skill-manager", inject12 = ["skills", "typertGateway"], Config9 = Schema8.object({
+var name13 = "dsh-skill-manager", inject12 = ["skills", "typertGateway"], Config9 = Schema8.object({
   dataDir: Schema8.string().default(""),
   dshHome: Schema8.string().default(""),
   agentsHome: Schema8.string().default("")
@@ -31314,7 +31281,7 @@ function resolveDataDir4(configured, dshHome) {
   let trimmed = typeof configured == "string" ? configured.trim() : "";
   return trimmed || path23.join(dshHome, "dsh-skill-manager");
 }
-function apply15(ctx, config = {}) {
+function apply14(ctx, config = {}) {
   let dshHome = resolveDshRoot(config.dshHome), agentsHome = resolveAgentsRoot(config.agentsHome), dataDir = resolveDataDir4(config.dataDir, dshHome), store = new SkillManagerStore(dataDir), skillManager = new SkillManagerService(ctx, store, { dshHome, agentsHome }), skillMarket = new SkillMarketService(
     skillManager.dshSkillsDir,
     () => skillManager.notifySkillsChanged(),
@@ -31331,9 +31298,9 @@ function apply15(ctx, config = {}) {
 var host_exports12 = {};
 __export(host_exports12, {
   Config: () => Config10,
-  apply: () => apply16,
+  apply: () => apply15,
   inject: () => inject13,
-  name: () => name15
+  name: () => name14
 });
 import path25 from "node:path";
 import Schema9 from "@deepseek-ai/schemastery";
@@ -31345,17 +31312,17 @@ var TOOL_SEARCH_NAME = "ToolSearch", LOCAL_TOOL_SEARCH_NAME = "LocalToolSearch",
 function toolSearchNameForMode(mode) {
   return mode === "local" ? LOCAL_TOOL_SEARCH_NAME : TOOL_SEARCH_NAME;
 }
-function isToolSearchName(name19) {
-  return name19 === TOOL_SEARCH_NAME || name19 === LOCAL_TOOL_SEARCH_NAME;
+function isToolSearchName(name18) {
+  return name18 === TOOL_SEARCH_NAME || name18 === LOCAL_TOOL_SEARCH_NAME;
 }
-function isControlToolName(name19) {
-  return name19 === TOOL_SEARCH_NAME || name19 === LOCAL_TOOL_SEARCH_NAME || name19 === DEFERRED_TOOL_CALL_NAME || name19 === RESERVED_PTC_TOOL_NAME;
+function isControlToolName(name18) {
+  return name18 === TOOL_SEARCH_NAME || name18 === LOCAL_TOOL_SEARCH_NAME || name18 === DEFERRED_TOOL_CALL_NAME || name18 === RESERVED_PTC_TOOL_NAME;
 }
-function isMcpToolName(name19) {
-  return name19.startsWith("mcp__") && name19.indexOf("__", 5) > 5;
+function isMcpToolName(name18) {
+  return name18.startsWith("mcp__") && name18.indexOf("__", 5) > 5;
 }
-function parseMcpToolName(name19) {
-  let match = /^mcp__(.+?)__(.+)$/.exec(name19);
+function parseMcpToolName(name18) {
+  let match = /^mcp__(.+?)__(.+)$/.exec(name18);
   if (!(!match || !match[1] || !match[2]))
     return { serverName: match[1], toolName: match[2] };
 }
@@ -31432,8 +31399,8 @@ function renderLocalAlreadyLoadedReminder(names) {
     `Tool definitions already available in this conversation: ${names.join(", ")}. Use ${DEFERRED_TOOL_CALL_NAME} with {name, input} to execute these tools. Searching again does not execute them.`
   );
 }
-function renderUnloadedDirectCallError(name19, mode) {
-  return mode === "local" ? `Tool "${name19}" is a deferred tool whose schema is not loaded directly. Use ${LOCAL_TOOL_SEARCH_NAME} with {"query": "select:${name19}"} to load its schema, then invoke it through ${DEFERRED_TOOL_CALL_NAME} with {"name": "${name19}", "input": {...}}.` : `Tool "${name19}" is a deferred tool whose schema has not been loaded yet. Call ${TOOL_SEARCH_NAME} with {"query": "select:${name19}"} first to load and unlock its definition, then call ${name19} directly.`;
+function renderUnloadedDirectCallError(name18, mode) {
+  return mode === "local" ? `Tool "${name18}" is a deferred tool whose schema is not loaded directly. Use ${LOCAL_TOOL_SEARCH_NAME} with {"query": "select:${name18}"} to load its schema, then invoke it through ${DEFERRED_TOOL_CALL_NAME} with {"name": "${name18}", "input": {...}}.` : `Tool "${name18}" is a deferred tool whose schema has not been loaded yet. Call ${TOOL_SEARCH_NAME} with {"query": "select:${name18}"} first to load and unlock its definition, then call ${name18} directly.`;
 }
 function renderValidationCorrectionHint(tool, mode, baseError) {
   let searchName = mode === "local" ? LOCAL_TOOL_SEARCH_NAME : TOOL_SEARCH_NAME, schemaJson = JSON.stringify(tool.parameters ?? { type: "object", properties: {} }), lines = [
@@ -31551,36 +31518,36 @@ function createEmptyAnnouncedState() {
 }
 function applyAnnouncementDelta(state, delta) {
   let readded = new Set(delta.readdedNames);
-  for (let name19 of delta.addedNames)
-    state.announced.add(name19), readded.has(name19) || state.listed.add(name19);
-  for (let name19 of delta.removedNames)
-    state.announced.delete(name19);
+  for (let name18 of delta.addedNames)
+    state.announced.add(name18), readded.has(name18) || state.listed.add(name18);
+  for (let name18 of delta.removedNames)
+    state.announced.delete(name18);
 }
 function computeAnnouncementDelta(params) {
-  let { previous, currentDeferred, currentAvailable, currentRegistered } = params, names = [...currentDeferred].sort(), addedNames = names.filter((name19) => !previous.announced.has(name19) || !previous.listed.has(name19)), readdedNames = names.filter((name19) => !previous.announced.has(name19) && previous.listed.has(name19)), removedNames = [...previous.announced].filter((name19) => !currentAvailable.has(name19)).sort();
+  let { previous, currentDeferred, currentAvailable, currentRegistered } = params, names = [...currentDeferred].sort(), addedNames = names.filter((name18) => !previous.announced.has(name18) || !previous.listed.has(name18)), readdedNames = names.filter((name18) => !previous.announced.has(name18) && previous.listed.has(name18)), removedNames = [...previous.announced].filter((name18) => !currentAvailable.has(name18)).sort();
   if (addedNames.length === 0 && removedNames.length === 0) return;
-  let hiddenNames = removedNames.filter((name19) => currentRegistered.has(name19));
+  let hiddenNames = removedNames.filter((name18) => currentRegistered.has(name18));
   return { addedNames, removedNames, readdedNames, hiddenNames };
 }
 function summarizeToolNames(names) {
   let counts = /* @__PURE__ */ new Map();
-  for (let name19 of names) {
-    let group = isMcpToolName(name19) ? `${name19.split("__", 2).join("__")}__*` : name19;
+  for (let name18 of names) {
+    let group = isMcpToolName(name18) ? `${name18.split("__", 2).join("__")}__*` : name18;
     counts.set(group, (counts.get(group) ?? 0) + 1);
   }
-  return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([name19, count2]) => count2 > 1 ? `${name19} (${count2})` : name19).join(", ");
+  return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([name18, count2]) => count2 > 1 ? `${name18} (${count2})` : name18).join(", ");
 }
 function renderAnnouncementBody(delta, mode) {
-  let searchName = toolSearchNameForMode(mode), noSearchNotice = `Do not search for them \u2014 ${searchName} will return no match`, readded = new Set(delta.readdedNames), listedNames = delta.addedNames.filter((name19) => !readded.has(name19)), paragraphs = [];
+  let searchName = toolSearchNameForMode(mode), noSearchNotice = `Do not search for them \u2014 ${searchName} will return no match`, readded = new Set(delta.readdedNames), listedNames = delta.addedNames.filter((name18) => !readded.has(name18)), paragraphs = [];
   if (listedNames.length > 0) {
     let header = mode === "local" ? LOCAL_ADDED_HEADER : NATIVE_ADDED_HEADER;
     paragraphs.push(`${header}
 ${listedNames.join(`
 `)}`);
   }
-  let readdedMcp = delta.readdedNames.filter(isMcpToolName), readdedOther = delta.readdedNames.filter((name19) => !isMcpToolName(name19)), availableAgain = (count2, reason, names) => `${count2} deferred tool${count2 === 1 ? " is" : "s are"} available again ${reason}: ${names}. Load via ${searchName} as before.`;
+  let readdedMcp = delta.readdedNames.filter(isMcpToolName), readdedOther = delta.readdedNames.filter((name18) => !isMcpToolName(name18)), availableAgain = (count2, reason, names) => `${count2} deferred tool${count2 === 1 ? " is" : "s are"} available again ${reason}: ${names}. Load via ${searchName} as before.`;
   if (readdedMcp.length > 0 && paragraphs.push(availableAgain(readdedMcp.length, MCP_READDED_REASON, summarizeToolNames(readdedMcp))), readdedOther.length > 0 && paragraphs.push(availableAgain(readdedOther.length, READDED_REASON, readdedOther.join(", "))), delta.removedNames.length > 0) {
-    let hiddenSet = new Set(delta.hiddenNames), hidden = delta.removedNames.filter((name19) => hiddenSet.has(name19)), departed = delta.removedNames.filter((name19) => !hiddenSet.has(name19)), disconnected = departed.filter(isMcpToolName), gone3 = departed.filter((name19) => !isMcpToolName(name19));
+    let hiddenSet = new Set(delta.hiddenNames), hidden = delta.removedNames.filter((name18) => hiddenSet.has(name18)), departed = delta.removedNames.filter((name18) => !hiddenSet.has(name18)), disconnected = departed.filter(isMcpToolName), gone3 = departed.filter((name18) => !isMcpToolName(name18));
     disconnected.length > 0 && paragraphs.push(
       disconnected.length > MAX_REMOVED_NAME_LINES ? `${disconnected.length} deferred tools are no longer available (MCP server disconnected): ${summarizeToolNames(disconnected)}. ${noSearchNotice}.` : `The following deferred tools are no longer available (their MCP server disconnected). ${noSearchNotice}:
 ${disconnected.join(`
@@ -31705,20 +31672,20 @@ function matchesAnyPattern(patterns, target) {
     if (wildcardMatches(pattern, target)) return !0;
   return !1;
 }
-function classifyToolCategory(name19) {
-  return isControlToolName(name19) ? "control" : isMcpToolName(name19) ? "mcp" : CORE_RESIDENT_TOOL_NAMES.has(name19) ? "core" : FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name19) ? "builtin" : "extension";
+function classifyToolCategory(name18) {
+  return isControlToolName(name18) ? "control" : isMcpToolName(name18) ? "mcp" : CORE_RESIDENT_TOOL_NAMES.has(name18) ? "core" : FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name18) ? "builtin" : "extension";
 }
-function shouldDeferTool(name19, options) {
-  if (isControlToolName(name19) || isMcpToolName(name19) && name19.endsWith("__load_tools") || matchesAnyPattern(options.alwaysLoad, name19)) return !1;
-  if (matchesAnyPattern(options.alwaysDefer, name19) || options.definitionDeferLoading === !0) return !0;
+function shouldDeferTool(name18, options) {
+  if (isControlToolName(name18) || isMcpToolName(name18) && name18.endsWith("__load_tools") || matchesAnyPattern(options.alwaysLoad, name18)) return !1;
+  if (matchesAnyPattern(options.alwaysDefer, name18) || options.definitionDeferLoading === !0) return !0;
   switch (options.deferPolicy) {
     case "defer-all":
       return !0;
     case "mcp-and-extensions":
-      return isMcpToolName(name19) || !FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name19);
+      return isMcpToolName(name18) || !FIRST_PARTY_BUILTIN_TOOL_NAMES.has(name18);
     case "core-resident":
     default:
-      return !CORE_RESIDENT_TOOL_NAMES.has(name19);
+      return !CORE_RESIDENT_TOOL_NAMES.has(name18);
   }
 }
 
@@ -31807,11 +31774,11 @@ function lookupSearchHint(toolName2, explicitHint) {
 
 // packages/modules/toolsearch/src/core/search.ts
 function tokenize(tool) {
-  let name19 = tool.name, mcp = tool.mcp ?? parseMcpToolName(name19), coarse = mcp ? [mcp.serverName.toLowerCase(), mcp.toolName.toLowerCase()] : [name19.toLowerCase()], parts = mcp ? coarse.flatMap((segment) => segment.split(/[\s_.-]+/)).filter(Boolean) : name19.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase().split(/\s+/).filter(Boolean);
+  let name18 = tool.name, mcp = tool.mcp ?? parseMcpToolName(name18), coarse = mcp ? [mcp.serverName.toLowerCase(), mcp.toolName.toLowerCase()] : [name18.toLowerCase()], parts = mcp ? coarse.flatMap((segment) => segment.split(/[\s_.-]+/)).filter(Boolean) : name18.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase().split(/\s+/).filter(Boolean);
   return { coarse, parts, full: parts.join(" "), mcp: !!mcp };
 }
-function resolveExactOrAlias(name19, catalog2) {
-  return catalog2.find((tool) => tool.name === name19 || tool.aliases?.includes(name19));
+function resolveExactOrAlias(name18, catalog2) {
+  return catalog2.find((tool) => tool.name === name18 || tool.aliases?.includes(name18));
 }
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -31831,16 +31798,16 @@ function scoreSearchTools(query, catalog2, maxResults = 5) {
   if (select) {
     let seen = /* @__PURE__ */ new Set(), matches = [];
     for (let raw of select[1].split(",")) {
-      let name19 = raw.trim();
-      if (!name19) continue;
-      let exact2 = resolveExactOrAlias(name19, deferred) ?? resolveExactOrAlias(name19, catalog2);
+      let name18 = raw.trim();
+      if (!name18) continue;
+      let exact2 = resolveExactOrAlias(name18, deferred) ?? resolveExactOrAlias(name18, catalog2);
       if (exact2) {
         seen.has(exact2.name) || (seen.add(exact2.name), matches.push({ name: exact2.name, score: 100, reason: "select" }));
         continue;
       }
       for (let tool of catalog2) {
         let mcp = tool.mcp ?? parseMcpToolName(tool.name);
-        mcp && (mcp.toolName === name19 || toModelVisibleMcpNamePart(mcp.toolName) === name19) && (seen.has(tool.name) || (seen.add(tool.name), matches.push({ name: tool.name, score: 100, reason: "select" })));
+        mcp && (mcp.toolName === name18 || toModelVisibleMcpNamePart(mcp.toolName) === name18) && (seen.has(tool.name) || (seen.add(tool.name), matches.push({ name: tool.name, score: 100, reason: "select" })));
       }
     }
     return matches;
@@ -31857,19 +31824,19 @@ function scoreSearchTools(query, catalog2, maxResults = 5) {
     keywords.map((term) => [term, buildTermMatcher(term)])
   );
   return deferred.map((tool, index2) => {
-    let name19 = tokenize(tool), description = tool.description?.toLowerCase() ?? "", hint = tool.searchHint?.toLowerCase() ?? "";
+    let name18 = tokenize(tool), description = tool.description?.toLowerCase() ?? "", hint = tool.searchHint?.toLowerCase() ?? "";
     if (!required.every((term) => {
       let matchWord = matchers.get(term);
-      return name19.parts.some((part) => part.includes(term)) || name19.coarse.some((part) => part.includes(term)) || matchWord(description) || matchWord(hint);
+      return name18.parts.some((part) => part.includes(term)) || name18.coarse.some((part) => part.includes(term)) || matchWord(description) || matchWord(hint);
     }))
       return { name: tool.name, score: 0, index: index2 };
     let score = 0;
     for (let term of keywords) {
       let matchWord = matchers.get(term);
-      name19.parts.includes(term) ? score += name19.mcp ? 12 : 10 : name19.parts.some((part) => part.includes(term)) && (score += name19.mcp ? 6 : 5), name19.coarse.includes(term) ? score += name19.mcp ? 12 : 10 : name19.coarse.some((part) => part.includes(term)) && (score += name19.mcp ? 4 : 3), name19.full.includes(term) && score === 0 && (score += 3), hint && matchWord(hint) && (score += 4), matchWord(description) && (score += 2);
+      name18.parts.includes(term) ? score += name18.mcp ? 12 : 10 : name18.parts.some((part) => part.includes(term)) && (score += name18.mcp ? 6 : 5), name18.coarse.includes(term) ? score += name18.mcp ? 12 : 10 : name18.coarse.some((part) => part.includes(term)) && (score += name18.mcp ? 4 : 3), name18.full.includes(term) && score === 0 && (score += 3), hint && matchWord(hint) && (score += 4), matchWord(description) && (score += 2);
     }
     return { name: tool.name, score, index: index2 };
-  }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, limit).map(({ name: name19, score }) => ({ name: name19, score, reason: "keyword" }));
+  }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, limit).map(({ name: name18, score }) => ({ name: name18, score, reason: "keyword" }));
 }
 function searchTools(query, catalog2, maxResults = 5) {
   return scoreSearchTools(query, catalog2, maxResults).map((entry2) => entry2.name);
@@ -31925,8 +31892,8 @@ async function executeDeferredTarget(params) {
   if (!ctx?.tools || !ctx?.events)
     throw new Error("Deferred execution requires the DSH 0.3 tool pipeline.");
   let pipeline = new ToolExecutionPipeline(ctx, {
-    get: (name19, _agent, toolStep) => {
-      if (name19 !== targetDef.name) return;
+    get: (name18, _agent, toolStep) => {
+      if (name18 !== targetDef.name) return;
       let current2 = resolveTarget ? resolveTarget() : targetDef;
       return toolStep?.declares(current2) === !1 ? void 0 : current2;
     }
@@ -32015,8 +31982,8 @@ function hydrateSessionToolSearchState(session) {
         let matches = extractMatchesFromResultEvent(event);
         if (matches.length === 0) continue;
         let inSurface = !hasSurfaceIndex || typeof event.seq == "number" && surfaceNodes.has(event.seq);
-        for (let name19 of matches)
-          allDiscovered.add(name19), inSurface ? surfaceDiscovered.add(name19) : preCompactDiscovered.add(name19);
+        for (let name18 of matches)
+          allDiscovered.add(name18), inSurface ? surfaceDiscovered.add(name18) : preCompactDiscovered.add(name18);
         continue;
       }
       if (event.type === "user/message") {
@@ -32247,7 +32214,7 @@ var ToolSearchService = class {
   getInheritedDefinitions(agent) {
     let definitions = this.getGlobalDefinitions();
     for (let scope of scopeChainOf(agent).slice(1).reverse())
-      for (let [name19, definition] of this.getScopeDefinitions(scope)) definitions.set(name19, definition);
+      for (let [name18, definition] of this.getScopeDefinitions(scope)) definitions.set(name18, definition);
     return definitions;
   }
   /**
@@ -32257,13 +32224,13 @@ var ToolSearchService = class {
   getCatalogDefinitions(extraScopeKeys = []) {
     let map = this.getGlobalDefinitions(), mergeScope = (scopeKey) => {
       if (scopeKey != null)
-        for (let [name19, def] of this.getScopeDefinitions(scopeKey))
-          map.set(name19, def);
+        for (let [name18, def] of this.getScopeDefinitions(scopeKey))
+          map.set(name18, def);
     };
     for (let key of extraScopeKeys) mergeScope(key);
     for (let state of this.managed.values())
-      for (let [name19, def] of state.availableDefs.entries())
-        map.has(name19) || map.set(name19, def);
+      for (let [name18, def] of state.availableDefs.entries())
+        map.has(name18) || map.set(name18, def);
     return map;
   }
   /** Resolve `auto` against `ctx.llm.resolveModelInfo` (`toolUpdate`) with caching. */
@@ -32344,8 +32311,8 @@ var ToolSearchService = class {
     if (currentSig === state.surfaceSignature) return;
     let hydrated = hydrateSessionToolSearchState(state.agent?.session), previousLive = /* @__PURE__ */ new Set([...state.discoveredInSurface, ...state.preCompactDiscovered]), hydratedAll = hydrated.allDiscovered;
     state.discoveredInSurface = hydrated.surfaceDiscovered, state.preCompactDiscovered = hydrated.preCompactDiscovered;
-    for (let name19 of previousLive)
-      !state.discoveredInSurface.has(name19) && !hydratedAll.has(name19) && (hydrated.preCompactDiscovered.size > 0 || hydrated.surfaceDiscovered.size === 0) && state.preCompactDiscovered.add(name19);
+    for (let name18 of previousLive)
+      !state.discoveredInSurface.has(name18) && !hydratedAll.has(name18) && (hydrated.preCompactDiscovered.size > 0 || hydrated.surfaceDiscovered.size === 0) && state.preCompactDiscovered.add(name18);
     state.announcedState = hydrated.announcedState, state.surfaceSignature = currentSig;
   }
   syncAgentRestriction(state) {
@@ -32355,20 +32322,20 @@ var ToolSearchService = class {
     try {
       this.releaseRestriction(state);
       let visible = this.getScopeDefinitions(state.agent);
-      for (let name19 of visible.keys())
-        (isControlToolName(name19) || name19 === RUN_CODE_NAME) && visible.delete(name19);
+      for (let name18 of visible.keys())
+        (isControlToolName(name18) || name18 === RUN_CODE_NAME) && visible.delete(name18);
       state.availableDefs = visible;
       let nextDenied = /* @__PURE__ */ new Set(), hasConfiguredDeferred = !1;
       if (state.resolvedMode !== "off" && !(state.isSubagent && !settings.applyToSubagents)) {
         let inherited = this.getInheritedDefinitions(state.agent);
-        for (let [name19, definition] of visible) {
-          let inheritedDefinition = inherited.get(name19);
-          !inheritedDefinition || definition !== inheritedDefinition || shouldDeferTool(name19, {
+        for (let [name18, definition] of visible) {
+          let inheritedDefinition = inherited.get(name18);
+          !inheritedDefinition || definition !== inheritedDefinition || shouldDeferTool(name18, {
             deferPolicy: settings.deferPolicy,
             alwaysLoad: settings.alwaysLoad,
             alwaysDefer: settings.alwaysDefer,
             definitionDeferLoading: definition.deferLoading === !0
-          }) && (hasConfiguredDeferred = !0, !state.preCompactDiscovered.has(name19) && (state.resolvedMode === "native" && state.discoveredInSurface.has(name19) || nextDenied.add(name19)));
+          }) && (hasConfiguredDeferred = !0, !state.preCompactDiscovered.has(name18) && (state.resolvedMode === "native" && state.discoveredInSurface.has(name18) || nextDenied.add(name18)));
         }
       }
       this.controlRegistry.set(state.agent, hasConfiguredDeferred ? state.resolvedMode === "native" ? [TOOL_SEARCH_NAME] : [LOCAL_TOOL_SEARCH_NAME, DEFERRED_TOOL_CALL_NAME] : []), nextDenied.size > 0 && (state.restrictDisposer = state.agent.ctx.tools.restrict({ deny: [...nextDenied].sort() })), state.ourDenied = nextDenied;
@@ -32413,15 +32380,15 @@ var ToolSearchService = class {
   /** Build the complete allowed candidate catalog for one agent (never exposes externally denied tools). */
   buildAgentCatalog(state) {
     let defsByName = state.availableDefs, registeredNames = /* @__PURE__ */ new Set([...this.getInheritedDefinitions(state.agent).keys(), ...defsByName.keys()]), candidates = [];
-    for (let name19 of [...defsByName.keys()].sort()) {
-      let def = defsByName.get(name19), schema = toSchemaLike(def);
+    for (let name18 of [...defsByName.keys()].sort()) {
+      let def = defsByName.get(name18), schema = toSchemaLike(def);
       candidates.push({
-        name: name19,
+        name: name18,
         description: schema.description,
-        searchHint: lookupSearchHint(name19, typeof def.searchHint == "string" ? def.searchHint : void 0),
-        mcp: parseMcpToolName(name19),
-        deferred: state.ourDenied.has(name19),
-        category: classifyToolCategory(name19),
+        searchHint: lookupSearchHint(name18, typeof def.searchHint == "string" ? def.searchHint : void 0),
+        mcp: parseMcpToolName(name18),
+        deferred: state.ourDenied.has(name18),
+        category: classifyToolCategory(name18),
         parameters: schema.parameters,
         estimatedTokens: estimateToolSchemaTokens(schema)
       });
@@ -32452,7 +32419,7 @@ var ToolSearchService = class {
           deferred,
           parameters: schema.parameters
         };
-      }), matches2 = searchTools(query, catalog2, maxResults), defs = matches2.map((name19) => globals.get(name19)).filter(Boolean).map(toSchemaLike), renderedText = defs.length > 0 ? `${renderFunctionsBlock(defs)}
+      }), matches2 = searchTools(query, catalog2, maxResults), defs = matches2.map((name18) => globals.get(name18)).filter(Boolean).map(toSchemaLike), renderedText = defs.length > 0 ? `${renderFunctionsBlock(defs)}
 ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLoadedReminder(matches2)}` : NO_MATCHING_TOOLS_MESSAGE;
       return {
         query,
@@ -32477,11 +32444,11 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
         renderedText: NO_MATCHING_TOOLS_MESSAGE
       };
     let newlyLoadedDeferred = [], alreadyLoadedDeferred = [], schemasToRender = [];
-    for (let name19 of matches) {
-      let def = defsByName.get(name19);
+    for (let name18 of matches) {
+      let def = defsByName.get(name18);
       if (!def) continue;
-      let isCurrentlyDeferred = state.ourDenied.has(name19), alreadyVisible = state.discoveredInSurface.has(name19);
-      isCurrentlyDeferred && alreadyVisible ? alreadyLoadedDeferred.push(name19) : (schemasToRender.push(toSchemaLike(def)), isCurrentlyDeferred && (newlyLoadedDeferred.push(name19), state.discoveredInSurface.add(name19)));
+      let isCurrentlyDeferred = state.ourDenied.has(name18), alreadyVisible = state.discoveredInSurface.has(name18);
+      isCurrentlyDeferred && alreadyVisible ? alreadyLoadedDeferred.push(name18) : (schemasToRender.push(toSchemaLike(def)), isCurrentlyDeferred && (newlyLoadedDeferred.push(name18), state.discoveredInSurface.add(name18)));
     }
     newlyLoadedDeferred.length > 0 && (state.stats.toolsLoaded += newlyLoadedDeferred.length, invokedMode === "native" && this.syncAgentRestriction(state));
     let chunks = [];
@@ -32567,26 +32534,26 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
   /** Produce live catalog, token savings, and per-session stats for the Settings UI. */
   getCatalogSnapshot(sessionId, extraScopeKeys = []) {
     let settings = this.settingsStore.get(), catalogDefs = this.getCatalogDefinitions(extraScopeKeys), allSchemas = [], deferredNames = /* @__PURE__ */ new Set(), items = [];
-    for (let name19 of [...catalogDefs.keys()]) {
-      if (isControlToolName(name19)) continue;
-      let def = catalogDefs.get(name19), schema = toSchemaLike(def);
+    for (let name18 of [...catalogDefs.keys()]) {
+      if (isControlToolName(name18)) continue;
+      let def = catalogDefs.get(name18), schema = toSchemaLike(def);
       allSchemas.push(schema);
-      let pinnedResident = matchesAnyPattern(settings.alwaysLoad, name19), pinnedDeferred = !pinnedResident && matchesAnyPattern(settings.alwaysDefer, name19), deferred = settings.mode !== "off" && shouldDeferTool(name19, {
+      let pinnedResident = matchesAnyPattern(settings.alwaysLoad, name18), pinnedDeferred = !pinnedResident && matchesAnyPattern(settings.alwaysDefer, name18), deferred = settings.mode !== "off" && shouldDeferTool(name18, {
         deferPolicy: settings.deferPolicy,
         alwaysLoad: settings.alwaysLoad,
         alwaysDefer: settings.alwaysDefer,
         definitionDeferLoading: def.deferLoading === !0
       });
-      deferred && deferredNames.add(name19);
-      let mcp = parseMcpToolName(name19);
+      deferred && deferredNames.add(name18);
+      let mcp = parseMcpToolName(name18);
       items.push({
-        name: name19,
+        name: name18,
         description: schema.description ?? "",
-        category: classifyToolCategory(name19),
+        category: classifyToolCategory(name18),
         deferred,
         override: pinnedResident ? "pinned-resident" : pinnedDeferred ? "pinned-deferred" : "policy",
         estimatedTokens: estimateToolSchemaTokens(schema),
-        ...lookupSearchHint(name19) ? { searchHint: lookupSearchHint(name19) } : {},
+        ...lookupSearchHint(name18) ? { searchHint: lookupSearchHint(name18) } : {},
         ...mcp ? { mcpServer: mcp.serverName } : {}
       });
     }
@@ -32673,7 +32640,7 @@ ${invokedMode === "local" ? renderLocalLoadedReminder(matches2) : renderNativeLo
 };
 
 // packages/modules/toolsearch/src/host/index.ts
-var name15 = "dsh-toolsearch", inject13 = ["tools", "systemPrompt", "llm", "typertGateway"], Config10 = Schema9.object({
+var name14 = "dsh-toolsearch", inject13 = ["tools", "systemPrompt", "llm", "typertGateway"], Config10 = Schema9.object({
   dataDir: Schema9.string().default("")
 }), TOOL_SEARCH_PARAMETERS = {
   type: "object",
@@ -32819,7 +32786,7 @@ function resolveDataDir5(config) {
     return ":memory:";
   }
 }
-function apply16(ctx, config = {}) {
+function apply15(ctx, config = {}) {
   let homeDir = resolveDataDir5(config), controlRegistry = new AgentToolRegistry2(), service = new ToolSearchService(ctx, homeDir, controlRegistry), nativeSearchTool = buildSearchToolDefinition(
     TOOL_SEARCH_NAME,
     "native",
@@ -32888,18 +32855,18 @@ function apply16(ctx, config = {}) {
 // packages/modules/turn-rail/index.js
 var turn_rail_exports = {};
 __export(turn_rail_exports, {
-  apply: () => apply17
+  apply: () => apply16
 });
-function apply17() {
+function apply16() {
 }
 
 // packages/modules/usage/src/host/index.ts
 var host_exports13 = {};
 __export(host_exports13, {
   Config: () => Config11,
-  apply: () => apply18,
+  apply: () => apply17,
   inject: () => inject14,
-  name: () => name16
+  name: () => name15
 });
 import os7 from "node:os";
 import path30 from "node:path";
@@ -33486,11 +33453,11 @@ var RELEVANT_EVENT_TYPES = /* @__PURE__ */ new Set([
   "assistant/message",
   "message/assistant"
 ]);
-function isDshSessionLogName(name19) {
-  return typeof name19 == "string" && DSH_SESSION_LOG_PATTERN.test(name19);
+function isDshSessionLogName(name18) {
+  return typeof name18 == "string" && DSH_SESSION_LOG_PATTERN.test(name18);
 }
-function parseDshVersion(name19) {
-  let match = typeof name19 == "string" ? name19.match(/\.v(\d+)\.jsonl/) : null;
+function parseDshVersion(name18) {
+  let match = typeof name18 == "string" ? name18.match(/\.v(\d+)\.jsonl/) : null;
   return match ? Number.parseInt(match[1], 10) : 0;
 }
 function normalizeDshModelName(value) {
@@ -35572,16 +35539,16 @@ function convertLitellmEntry(entry2) {
 }
 function buildLitellmPerMillionMap(rawData) {
   let out = {};
-  for (let [name19, entry2] of Object.entries(rawData)) {
-    if (name19.startsWith("_")) continue;
+  for (let [name18, entry2] of Object.entries(rawData)) {
+    if (name18.startsWith("_")) continue;
     let converted = convertLitellmEntry(entry2);
-    converted && (out[name19] = converted);
+    converted && (out[name18] = converted);
   }
   return out;
 }
 function isDeepSeekTimePricedModel(model2) {
   let lower = String(model2 || "").toLowerCase();
-  return DEEPSEEK_TIME_PRICED_MODELS.some((name19) => lower.includes(name19));
+  return DEEPSEEK_TIME_PRICED_MODELS.some((name18) => lower.includes(name18));
 }
 function isBeijingWeekendOffPeak(timestampMs) {
   if (timestampMs < DEEPSEEK_WEEKEND_OFF_PEAK_FROM_MS) return !1;
@@ -35636,18 +35603,18 @@ function validateCatalog(data) {
   if (!data || typeof data != "object" || Array.isArray(data))
     throw new Error("Invalid LiteLLM pricing catalog");
   let slim = {}, hasInput = !1;
-  for (let [name19, entry2] of Object.entries(data)) {
-    if (name19.startsWith("_") || !entry2 || typeof entry2 != "object") continue;
+  for (let [name18, entry2] of Object.entries(data)) {
+    if (name18.startsWith("_") || !entry2 || typeof entry2 != "object") continue;
     let raw = entry2, out = {}, hasAny = !1;
     for (let key of RATE_FIELDS) {
       let val = raw[key];
       if (val != null) {
         if (typeof val != "number" || !Number.isFinite(val) || val < 0)
-          throw new Error(`Invalid rate value for ${name19}.${key}`);
+          throw new Error(`Invalid rate value for ${name18}.${key}`);
         out[key] = val, hasAny = !0, key === "input_cost_per_token" && (hasInput = !0);
       }
     }
-    hasAny && (slim[name19] = out);
+    hasAny && (slim[name18] = out);
   }
   if (!hasInput) throw new Error("Invalid LiteLLM pricing catalog: no input rates found");
   return slim;
@@ -35953,7 +35920,7 @@ var DEFAULT_HOT_TTL_MS = 15e3, UsageService = class {
 };
 
 // packages/modules/usage/src/host/index.ts
-var name16 = "dsh-usage", inject14 = ["typertGateway"], Config11 = Schema10.object({
+var name15 = "dsh-usage", inject14 = ["typertGateway"], Config11 = Schema10.object({
   dataDir: Schema10.string().default(""),
   dshHome: Schema10.string().default(""),
   pricingUrl: Schema10.string().default("")
@@ -35972,7 +35939,7 @@ function resolveDataDir6(dshHome, config) {
   let configured = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
   return configured ? path30.resolve(configured) : path30.join(dshHome, "dsh-usage");
 }
-function apply18(ctx, config = {}) {
+function apply17(ctx, config = {}) {
   let dshHome = resolveEffectiveDshHome2(config), dataDir = resolveDataDir6(dshHome, config), pricingUrl = typeof config?.pricingUrl == "string" ? config.pricingUrl.trim() : "", service = new UsageService({
     dshHome,
     dataDir,
@@ -35986,11 +35953,11 @@ function apply18(ctx, config = {}) {
 // packages/bundle/src/host/workflow-lazy.ts
 var workflow_lazy_exports = {};
 __export(workflow_lazy_exports, {
-  apply: () => apply19,
+  apply: () => apply18,
   inject: () => inject15,
-  name: () => name17
+  name: () => name16
 });
-var name17 = "dsh-workflow", inject15 = [
+var name16 = "dsh-workflow", inject15 = [
   "agents",
   "subagents",
   "sessionPersistence",
@@ -36008,7 +35975,7 @@ var name17 = "dsh-workflow", inject15 = [
   "typertGateway",
   "approval"
 ];
-async function apply19(ctx, config) {
+async function apply18(ctx, config) {
   let mod = await import("./workflow.js");
   if (ctx.fiber.uid !== null)
     return await mod.apply(ctx, config);
@@ -36021,7 +35988,6 @@ var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshH
   { id: "workflow", plugin: workflow_lazy_exports, buildConfig: ({ dshHome }) => ({ dataDir: dshHome }) },
   { id: "autocompact", plugin: host_exports3 },
   { id: "toolsearch", plugin: host_exports12, buildConfig: withDataDir(host_exports12) },
-  { id: "sidebar-chat", plugin: sidebar_chat_exports },
   { id: "side-question", plugin: host_exports10 },
   { id: "turn-rail", plugin: turn_rail_exports },
   { id: "followups", plugin: host_exports5, buildConfig: withDataDir(host_exports5) },
@@ -36107,8 +36073,8 @@ function detectLoaderManagedMode(ctx) {
   if (!loader || typeof loader.entries != "function") return !1;
   try {
     for (let entry2 of loader.entries()) {
-      let name19 = entry2?.options?.name;
-      if (typeof name19 == "string" && name19.startsWith(SUBMODULE_PREFIX))
+      let name18 = entry2?.options?.name;
+      if (typeof name18 == "string" && name18.startsWith(SUBMODULE_PREFIX))
         return !0;
     }
   } catch {
@@ -36284,8 +36250,8 @@ function isTransientHmrError(message) {
   return typeof message == "string" && TRANSIENT_HMR_RE.test(message);
 }
 var SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
-function isValidPackageName(name19) {
-  let trimmed = name19.trim();
+function isValidPackageName(name18) {
+  let trimmed = name18.trim();
   return trimmed.length > 0 && trimmed.length <= 214 && PACKAGE_NAME_RE.test(trimmed);
 }
 function parseSemver(version2) {
@@ -36670,7 +36636,7 @@ var _call_dec13, _a13, _init13, BundleControlRpcService = class extends (_a13 = 
 _init13 = __decoratorStart(_a13), __decorateElement(_init13, 1, "call", _call_dec13, BundleControlRpcService), __decoratorMetadata(_init13, BundleControlRpcService);
 
 // packages/bundle/src/host/index.ts
-var name18 = "better-deepseek-harness", inject16 = ["typertGateway"], Config12 = Schema11.object({
+var name17 = "better-deepseek-harness", inject16 = ["typertGateway"], Config12 = Schema11.object({
   dshHome: Schema11.string().default(""),
   dataDir: Schema11.string().default(""),
   disabledModules: Schema11.array(Schema11.string()).default([])
@@ -36711,7 +36677,7 @@ function resolveDataDir7(dshHome, config) {
   let explicit = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
   return explicit ? path34.resolve(explicit) : path34.join(dshHome, "better-deepseek-harness");
 }
-function apply20(ctx, config = {}) {
+function apply19(ctx, config = {}) {
   let dshHome = resolveEffectiveDshHome3(config), dataDir = resolveDataDir7(dshHome, config), control = new BundleControlService(ctx, {
     dshHome,
     dataDir,
@@ -36726,8 +36692,8 @@ function apply20(ctx, config = {}) {
 }
 export {
   Config12 as Config,
-  apply20 as apply,
+  apply19 as apply,
   createSubmodulePlugin,
   inject16 as inject,
-  name18 as name
+  name17 as name
 };

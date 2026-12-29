@@ -51,10 +51,6 @@
         "name": "Recherche d’outils",
         "desc": "Recherchez des outils et chargez leurs schémas à la demande"
       },
-      "sidebar-chat": {
-        "name": "Discussion latérale",
-        "desc": "Affichez les discussions et les sous-agents dans la barre de droite"
-      },
       "side-question": {
         "name": "Question en marge",
         "desc": "Posez une question en citant la sélection dans le volet latéral"

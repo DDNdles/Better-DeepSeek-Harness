@@ -51,10 +51,6 @@
         "name": "Tool Search",
         "desc": "Deferred tool search and lazy schema loading"
       },
-      "sidebar-chat": {
-        "name": "Sidebar Chat",
-        "desc": "Native right-sidebar chat viewer & subagent redirect"
-      },
       "side-question": {
         "name": "Side Question",
         "desc": "Selection-driven right-sidebar side questions with quote chips"
