@@ -207,7 +207,7 @@ const bundleDocsDir = path.join(BUNDLE_DIR, 'docs');
 await fs.rm(bundleDocsDir, { recursive: true, force: true });
 await fs.cp(path.join(ROOT, 'docs'), bundleDocsDir, { recursive: true });
 
-// Emit 21 lightweight subpath Cordis component entries + their native icons & meta locales
+// Emit 20 lightweight subpath Cordis component entries + their native icons & meta locales
 const hostModulesDir = path.join(DIST_DIR, 'host/modules');
 const metaRootDir = path.join(DIST_DIR, 'meta');
 await fs.mkdir(hostModulesDir, { recursive: true });

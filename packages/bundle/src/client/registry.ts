@@ -2,7 +2,6 @@ import type { CordisPluginLike, ModuleId } from '@bdsh/shared';
 import activeTopClient from 'virtual:legacy-client/active-top';
 import grillMeClient from 'virtual:legacy-client/grill-me';
 import officeAnnotateClient from 'virtual:legacy-client/office-annotate';
-import sidebarChatClient from 'virtual:legacy-client/sidebar-chat';
 import turnRailClient from 'virtual:legacy-client/turn-rail';
 import * as agentMdClient from '../../../modules/agent-md/src/client/index.js';
 import * as archiveManagerClient from '../../../modules/archive-manager/src/client/index.js';
@@ -25,15 +24,13 @@ export interface ClientModuleRegistration {
 }
 
 /**
- * Ordered list of wired client modules. Providers (`sidebar-chat`) are
- * mounted before their consumers (`side-question`).
+ * Ordered list of wired client modules.
  */
 export const WIRED_CLIENT_MODULES: readonly ClientModuleRegistration[] = [
   { id: 'model-hub', plugin: modelHubClient },
   { id: 'orchestrator', plugin: orchestratorClient },
   { id: 'workflow', plugin: workflowClient },
   { id: 'toolsearch', plugin: toolsearchClient },
-  { id: 'sidebar-chat', plugin: sidebarChatClient },
   { id: 'side-question', plugin: sideQuestionClient },
   { id: 'turn-rail', plugin: turnRailClient },
   { id: 'followups', plugin: followupsClient },

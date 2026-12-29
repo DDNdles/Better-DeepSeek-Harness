@@ -51,10 +51,6 @@
         "name": "Busca de ferramentas",
         "desc": "Busque ferramentas e carregue esquemas sob demanda"
       },
-      "sidebar-chat": {
-        "name": "Chat lateral",
-        "desc": "Veja conversas e redirecione subagentes para a barra direita"
-      },
       "side-question": {
         "name": "Pergunta lateral",
         "desc": "Faça perguntas na barra lateral citando o trecho selecionado"

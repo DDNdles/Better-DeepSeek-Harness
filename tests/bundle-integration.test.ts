@@ -75,12 +75,12 @@ async function withHost(test: (ctx: Context, home: string) => Promise<void>) {
 }
 
 describe('better-deepseek-harness Phase 3 bundle', () => {
-  it('enables 21 modules, waits for workflow services and keeps lightweight questions independent', () =>
+  it('enables 20 modules, waits for workflow services and keeps lightweight questions independent', () =>
     withHost(async (ctx, home) => {
       const { bundle, call, control, sections, skills, commands, tools } = await startHost(ctx, home);
       const status = await control('status');
       expect(status.legacyConflicts).toEqual([]);
-      expect(status.modules.filter((item) => item.status === 'active')).toHaveLength(21);
+      expect(status.modules.filter((item) => item.status === 'active')).toHaveLength(20);
       expect(status.modules.filter((item) => item.status === 'planned')).toHaveLength(0);
       const fibers = [...ctx.registry.values()].flatMap((runtime) => [...runtime.fibers]);
       for (const { id, rpcNamespace } of ACTIVE_MODULES) {
@@ -123,12 +123,12 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(await call('bdshControl', 'setAutoUpdateEnabled', { packageName: 'better-deepseek-harness', enabled: true }))
         .toMatchObject({ packageName: 'better-deepseek-harness', enabled: true });
 
-      const disabled = await control('toggleModule', { id: 'sidebar-chat', enabled: false });
-      expect(disabled.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('disabled');
+      const disabled = await control('toggleModule', { id: 'turn-rail', enabled: false });
+      expect(disabled.modules.find((item) => item.id === 'turn-rail')?.status).toBe('disabled');
       expect(disabled.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
       expect(sections.entries.has('dsh-side-question:context')).toBe(true);
       const restored = await control('resetDefaults');
-      expect(restored.modules.filter((item) => item.status === 'active')).toHaveLength(21);
+      expect(restored.modules.filter((item) => item.status === 'active')).toHaveLength(20);
       expect(sections.entries.has('dsh-side-question:context')).toBe(true);
     }));
 
@@ -229,7 +229,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       expect(await call('dshOutputStyle', 'settings')).toMatchObject({ style: 'default' });
     }));
 
-  it('mounts 21 subpath Cordis components in loader-managed mode and reacts to native disposal', () =>
+  it('mounts 20 subpath Cordis components in loader-managed mode and reacts to native disposal', () =>
     withHost(async (ctx, home) => {
       const loaderEntries = [
         // Mirrors cordis-plugin-include ensureInsertIds() for the id-less core bridge row
@@ -246,7 +246,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       const initial = await control('status');
       expect(initial.modules.every((item) => item.status === 'disabled')).toBe(true);
 
-      // Mount all 21 built subpath component modules just like DSH Cordis Loader does
+      // Mount all 20 built subpath component modules just like DSH Cordis Loader does
       const fibers = new Map<string, { dispose: () => unknown }>();
       for (const { id } of ACTIVE_MODULES) {
         const mod = await import(pathToFileURL(path.join(dist, 'host/modules', `${id}.js`)).href);
@@ -256,25 +256,25 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
       await new Promise((resolve) => setTimeout(resolve, 60));
 
       const afterAttach = await control('status');
-      expect(afterAttach.modules.filter((item) => item.status === 'active').length).toBe(21);
+      expect(afterAttach.modules.filter((item) => item.status === 'active').length).toBe(20);
       expect(ctx.get('dshWorkflow' as never)).toBeUndefined();
 
-      // Disposing a native component in DSH Plugins disables it and cascades to dependents
-      await fibers.get('sidebar-chat')!.dispose();
+      // Disposing a native component in DSH Plugins disables it without affecting sibling modules
+      await fibers.get('turn-rail')!.dispose();
       await new Promise((resolve) => setTimeout(resolve, 30));
       const afterDispose = await control('status');
-      expect(afterDispose.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('disabled');
+      expect(afterDispose.modules.find((item) => item.id === 'turn-rail')?.status).toBe('disabled');
       expect(afterDispose.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
 
-      const sidebarMod = await import(pathToFileURL(path.join(dist, 'host/modules/sidebar-chat.js')).href);
-      ctx.plugin(sidebarMod);
+      const turnRailMod = await import(pathToFileURL(path.join(dist, 'host/modules/turn-rail.js')).href);
+      ctx.plugin(turnRailMod);
       await new Promise((resolve) => setTimeout(resolve, 30));
       const afterRestore = await control('status');
-      expect(afterRestore.modules.find((item) => item.id === 'sidebar-chat')?.status).toBe('active');
+      expect(afterRestore.modules.find((item) => item.id === 'turn-rail')?.status).toBe('active');
       expect(afterRestore.modules.find((item) => item.id === 'side-question')?.status).toBe('active');
     }));
 
-  it('registers only a lazy client factory, then mounts 19 modules in dependency order', async () => {
+  it('registers only a lazy client factory, then mounts 18 modules in dependency order', async () => {
     const code = await fs.readFile(path.join(dist, 'client.js'), 'utf8');
     const load = vi.fn();
     const window = Object.freeze({ __ModuleLoader__: Object.freeze({ load }) });
@@ -335,7 +335,7 @@ describe('better-deepseek-harness Phase 3 bundle', () => {
     const [, dictionaries] = register.mock.calls[0];
     expect(Object.keys(dictionaries).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']);
     expect(mounted).toEqual([]);
-    expect(rootMounted).toHaveLength(19);
+    expect(rootMounted).toHaveLength(18);
     expect(rootMounted).toContain('bdsh:workflow');
     expect(rootMounted).toEqual(ACTIVE_MODULES.filter(({ hasClient }) => hasClient).map(({ id }) => `bdsh:${id}`));
     expect(rootMounted).toContain('bdsh:side-question');

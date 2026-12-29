@@ -51,10 +51,6 @@
         "name": "Buscador de herramientas",
         "desc": "Busca herramientas y carga sus esquemas bajo demanda"
       },
-      "sidebar-chat": {
-        "name": "Chat lateral",
-        "desc": "Muestra chats y redirige subagentes a la barra derecha"
-      },
       "side-question": {
         "name": "Pregunta lateral",
         "desc": "Pregunta sobre el texto seleccionado con citas en la barra lateral"

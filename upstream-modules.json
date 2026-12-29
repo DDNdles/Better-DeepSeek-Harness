@@ -42,14 +42,6 @@
       "syncedAt": "2026-12-27T16:47:21.048Z"
     },
     {
-      "id": "sidebar-chat",
-      "repo": "DDNdles/dsh-sidebar-chat",
-      "branch": "main",
-      "prefix": "packages/modules/sidebar-chat",
-      "commit": "68da68996a83ceb500b6d84278fcdf6c85d5c02e",
-      "syncedAt": "2026-12-27T16:47:30.273Z"
-    },
-    {
       "id": "side-question",
       "repo": "DDNdles/dsh-side-question",
       "branch": "main",

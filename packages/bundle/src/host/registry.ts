@@ -12,7 +12,6 @@ import * as notifyHost from '../../../modules/notify/src/host/index.js';
 import * as officeAnnotateHost from '../../../modules/office-annotate/index.js';
 import * as orchestratorHost from '../../../modules/orchestrator/src/host/index.js';
 import * as outputStyleHost from '../../../modules/output-style/src/host/index.js';
-import * as sidebarChatHost from '../../../modules/sidebar-chat/index.js';
 import * as sideQuestionHost from '../../../modules/side-question/src/host/index.js';
 import * as skillManagerHost from '../../../modules/skill-manager/src/host/index.js';
 import * as toolsearchHost from '../../../modules/toolsearch/src/host/index.js';
@@ -34,8 +33,7 @@ const withDataDir = (plugin: { name: string }) =>
   ({ dshHome }: { dshHome: string }) => ({ dataDir: path.join(dshHome, plugin.name) });
 
 /**
- * Ordered list of wired host modules. Dependencies (e.g. `sidebar-chat`)
- * appear before their consumers (e.g. `side-question`).
+ * Ordered list of wired host modules.
  */
 export const WIRED_HOST_MODULES: readonly HostModuleRegistration[] = [
   { id: 'model-hub', plugin: modelHubHost, buildConfig: withDataDir(modelHubHost) },
@@ -43,7 +41,6 @@ export const WIRED_HOST_MODULES: readonly HostModuleRegistration[] = [
   { id: 'workflow', plugin: workflowHost, buildConfig: ({ dshHome }) => ({ dataDir: dshHome }) },
   { id: 'autocompact', plugin: autocompactHost },
   { id: 'toolsearch', plugin: toolsearchHost, buildConfig: withDataDir(toolsearchHost) },
-  { id: 'sidebar-chat', plugin: sidebarChatHost },
   { id: 'side-question', plugin: sideQuestionHost },
   { id: 'turn-rail', plugin: turnRailHost },
   { id: 'followups', plugin: followupsHost, buildConfig: withDataDir(followupsHost) },

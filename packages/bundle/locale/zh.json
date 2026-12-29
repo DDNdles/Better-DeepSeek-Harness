@@ -51,10 +51,6 @@
         "name": "工具按需检索",
         "desc": "延迟工具检索与按需加载 schema"
       },
-      "sidebar-chat": {
-        "name": "右侧栏对话",
-        "desc": "原生右侧边栏会话查看器与子 Agent 跳转"
-      },
       "side-question": {
         "name": "划词侧问",
         "desc": "选中文本在右侧栏发起带引用上下文的侧问"

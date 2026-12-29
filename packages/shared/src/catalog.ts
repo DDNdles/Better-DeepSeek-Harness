@@ -14,7 +14,6 @@ export type ModuleId =
   | 'workflow'
   | 'autocompact'
   | 'toolsearch'
-  | 'sidebar-chat'
   | 'side-question'
   | 'turn-rail'
   | 'followups'
@@ -118,16 +117,6 @@ export const MODULE_CATALOG: readonly ModuleDescriptor[] = [
   },
 
   // Chat & Sidebar
-  {
-    id: 'sidebar-chat',
-    legacyPackageName: 'dsh-sidebar-chat',
-    category: 'chat-sidebar',
-    stage: 'active',
-    kind: 'legacy-js',
-    hasHost: true,
-    hasClient: true,
-    defaultEnabled: true,
-  },
   {
     id: 'side-question',
     legacyPackageName: 'dsh-side-question',

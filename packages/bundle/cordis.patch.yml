@@ -12,8 +12,6 @@
       name: better-deepseek-harness/autocompact
     - id: bdsh-toolsearch
       name: better-deepseek-harness/toolsearch
-    - id: bdsh-sidebar-chat
-      name: better-deepseek-harness/sidebar-chat
     - id: bdsh-side-question
       name: better-deepseek-harness/side-question
     - id: bdsh-turn-rail
