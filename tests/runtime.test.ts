@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import vm from 'node:vm';
+import ts from 'typescript';
 import { InMemoryJournalStore } from '@zcode/dynamic-workflow';
 import {compile} from '../src/core/compile.js';
 import {guestProgram,startManagedRun} from '../src/runtime/managed.js';
@@ -7,6 +8,14 @@ import {AutoDriver} from '../vendor/zcode/dynamic-workflow-runtime/tests/auto-dr
 
 const executor={async run(program:string,exchange:any,_signal:AbortSignal){const execute=vm.compileFunction(`return (async()=>{${program}})();`,['workflow'],{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});await execute({exchange});}};
 describe('DSH managed transport',()=>{
+  it('emits a top-level program without illegal top-level return statements (DSH 0.4 scoped-repl)',()=>{
+    const compilation=compile('return {ok: true};');
+    const program=guestProgram(compilation,'run-top-level',{});
+    const sourceFile=ts.createSourceFile('guest.mjs',program,ts.ScriptTarget.ESNext,true,ts.ScriptKind.JS);
+    const topLevelReturns=sourceFile.statements.filter(stmt=>ts.isReturnStatement(stmt));
+    expect(topLevelReturns).toHaveLength(0);
+    expect(program.trimEnd().endsWith('if(transportError) throw transportError;')).toBe(true);
+  });
   it('preserves typed actors, phases, reports, streams and journal replay',async()=>{
     const compilation=compile('interface Answer { value:number }; const a=agent("same"); phase("First"); const x=await a.ask<Answer>("one"); report(x); phase("Second"); const y=await a.ask<Answer>("two"); return x.value+y.value;');
     const journal=new InMemoryJournalStore();let starts=0;
