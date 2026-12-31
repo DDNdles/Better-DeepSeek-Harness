@@ -22,8 +22,8 @@
       "repo": "DDNdles/dsh-workflow",
       "branch": "main",
       "prefix": "packages/modules/workflow",
-      "commit": "5fb836f404ab57d4dc2084c04e2e2b7de2cfa52a",
-      "syncedAt": "2026-12-29T09:18:05.592Z"
+      "commit": "d7c964ac092e987fce7dba9b32f0610524bf98fb",
+      "syncedAt": "2026-12-31T14:30:53.064Z"
     },
     {
       "id": "autocompact",
