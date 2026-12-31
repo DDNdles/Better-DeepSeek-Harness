@@ -4,6 +4,12 @@ import { fileURLToPath } from 'node:url';
 import Schema from '@deepseek-ai/schemastery';
 import { resolveDshHome } from '@deepseek-ai/dsh-home-paths';
 import { createUserMessage } from '@deepseek-ai/dsh-llm';
+
+declare module '@deepseek-ai/dsh-llm' {
+  interface MessageSourceMap {
+    'dsh-workflow': { kind: 'dsh-workflow'; form: 'notice'; summary: string };
+  }
+}
 import { WorkflowService } from './service.js';
 import { WorkflowRpcService } from './rpc.js';
 import { parseSkill } from './skill.js';
