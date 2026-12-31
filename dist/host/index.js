@@ -107,15 +107,15 @@ var require_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    function visit_(key, node, visitor, path37) {
-      let ctrl = callVisitor(key, node, visitor, path37);
+    function visit_(key, node, visitor, path38) {
+      let ctrl = callVisitor(key, node, visitor, path38);
       if (identity.isNode(ctrl) || identity.isPair(ctrl))
-        return replaceNode(key, path37, ctrl), visit_(key, ctrl, visitor, path37);
+        return replaceNode(key, path38, ctrl), visit_(key, ctrl, visitor, path38);
       if (typeof ctrl != "symbol") {
         if (identity.isCollection(node)) {
-          path37 = Object.freeze(path37.concat(node));
+          path38 = Object.freeze(path38.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            let ci = visit_(i, node.items[i], visitor, path37);
+            let ci = visit_(i, node.items[i], visitor, path38);
             if (typeof ci == "number")
               i = ci - 1;
             else {
@@ -125,12 +125,12 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path37 = Object.freeze(path37.concat(node));
-          let ck = visit_("key", node.key, visitor, path37);
+          path38 = Object.freeze(path38.concat(node));
+          let ck = visit_("key", node.key, visitor, path38);
           if (ck === BREAK)
             return BREAK;
           ck === REMOVE && (node.key = null);
-          let cv = visit_("value", node.value, visitor, path37);
+          let cv = visit_("value", node.value, visitor, path38);
           if (cv === BREAK)
             return BREAK;
           cv === REMOVE && (node.value = null);
@@ -145,15 +145,15 @@ var require_visit = __commonJS({
     visitAsync.BREAK = BREAK;
     visitAsync.SKIP = SKIP;
     visitAsync.REMOVE = REMOVE;
-    async function visitAsync_(key, node, visitor, path37) {
-      let ctrl = await callVisitor(key, node, visitor, path37);
+    async function visitAsync_(key, node, visitor, path38) {
+      let ctrl = await callVisitor(key, node, visitor, path38);
       if (identity.isNode(ctrl) || identity.isPair(ctrl))
-        return replaceNode(key, path37, ctrl), visitAsync_(key, ctrl, visitor, path37);
+        return replaceNode(key, path38, ctrl), visitAsync_(key, ctrl, visitor, path38);
       if (typeof ctrl != "symbol") {
         if (identity.isCollection(node)) {
-          path37 = Object.freeze(path37.concat(node));
+          path38 = Object.freeze(path38.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            let ci = await visitAsync_(i, node.items[i], visitor, path37);
+            let ci = await visitAsync_(i, node.items[i], visitor, path38);
             if (typeof ci == "number")
               i = ci - 1;
             else {
@@ -163,12 +163,12 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path37 = Object.freeze(path37.concat(node));
-          let ck = await visitAsync_("key", node.key, visitor, path37);
+          path38 = Object.freeze(path38.concat(node));
+          let ck = await visitAsync_("key", node.key, visitor, path38);
           if (ck === BREAK)
             return BREAK;
           ck === REMOVE && (node.key = null);
-          let cv = await visitAsync_("value", node.value, visitor, path37);
+          let cv = await visitAsync_("value", node.value, visitor, path38);
           if (cv === BREAK)
             return BREAK;
           cv === REMOVE && (node.value = null);
@@ -191,22 +191,22 @@ var require_visit = __commonJS({
         Seq: visitor.Collection
       }, visitor) : visitor;
     }
-    function callVisitor(key, node, visitor, path37) {
+    function callVisitor(key, node, visitor, path38) {
       if (typeof visitor == "function")
-        return visitor(key, node, path37);
+        return visitor(key, node, path38);
       if (identity.isMap(node))
-        return visitor.Map?.(key, node, path37);
+        return visitor.Map?.(key, node, path38);
       if (identity.isSeq(node))
-        return visitor.Seq?.(key, node, path37);
+        return visitor.Seq?.(key, node, path38);
       if (identity.isPair(node))
-        return visitor.Pair?.(key, node, path37);
+        return visitor.Pair?.(key, node, path38);
       if (identity.isScalar(node))
-        return visitor.Scalar?.(key, node, path37);
+        return visitor.Scalar?.(key, node, path38);
       if (identity.isAlias(node))
-        return visitor.Alias?.(key, node, path37);
+        return visitor.Alias?.(key, node, path38);
     }
-    function replaceNode(key, path37, node) {
-      let parent = path37[path37.length - 1];
+    function replaceNode(key, path38, node) {
+      let parent = path38[path38.length - 1];
       if (identity.isCollection(parent))
         parent.items[key] = node;
       else if (identity.isPair(parent))
@@ -653,10 +653,10 @@ var require_Collection = __commonJS({
   "node_modules/.pnpm/yaml@2.7.1/node_modules/yaml/dist/nodes/Collection.js"(exports) {
     "use strict";
     var createNode = require_createNode(), identity = require_identity(), Node = require_Node();
-    function collectionFromPath(schema, path37, value) {
+    function collectionFromPath(schema, path38, value) {
       let v = value;
-      for (let i = path37.length - 1; i >= 0; --i) {
-        let k = path37[i];
+      for (let i = path38.length - 1; i >= 0; --i) {
+        let k = path38[i];
         if (typeof k == "number" && Number.isInteger(k) && k >= 0) {
           let a = [];
           a[k] = v, v = a;
@@ -673,7 +673,7 @@ var require_Collection = __commonJS({
         sourceObjects: /* @__PURE__ */ new Map()
       });
     }
-    var isEmptyPath = (path37) => path37 == null || typeof path37 == "object" && !!path37[Symbol.iterator]().next().done, Collection = class extends Node.NodeBase {
+    var isEmptyPath = (path38) => path38 == null || typeof path38 == "object" && !!path38[Symbol.iterator]().next().done, Collection = class extends Node.NodeBase {
       constructor(type, schema) {
         super(type), Object.defineProperty(this, "schema", {
           value: schema,
@@ -696,11 +696,11 @@ var require_Collection = __commonJS({
        * be a Pair instance or a `{ key, value }` object, which may not have a key
        * that already exists in the map.
        */
-      addIn(path37, value) {
-        if (isEmptyPath(path37))
+      addIn(path38, value) {
+        if (isEmptyPath(path38))
           this.add(value);
         else {
-          let [key, ...rest2] = path37, node = this.get(key, !0);
+          let [key, ...rest2] = path38, node = this.get(key, !0);
           if (identity.isCollection(node))
             node.addIn(rest2, value);
           else if (node === void 0 && this.schema)
@@ -713,8 +713,8 @@ var require_Collection = __commonJS({
        * Removes a value from the collection.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path37) {
-        let [key, ...rest2] = path37;
+      deleteIn(path38) {
+        let [key, ...rest2] = path38;
         if (rest2.length === 0)
           return this.delete(key);
         let node = this.get(key, !0);
@@ -727,8 +727,8 @@ var require_Collection = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path37, keepScalar) {
-        let [key, ...rest2] = path37, node = this.get(key, !0);
+      getIn(path38, keepScalar) {
+        let [key, ...rest2] = path38, node = this.get(key, !0);
         return rest2.length === 0 ? !keepScalar && identity.isScalar(node) ? node.value : node : identity.isCollection(node) ? node.getIn(rest2, keepScalar) : void 0;
       }
       hasAllNullValues(allowScalar) {
@@ -742,8 +742,8 @@ var require_Collection = __commonJS({
       /**
        * Checks if the collection includes a value with the key `key`.
        */
-      hasIn(path37) {
-        let [key, ...rest2] = path37;
+      hasIn(path38) {
+        let [key, ...rest2] = path38;
         if (rest2.length === 0)
           return this.has(key);
         let node = this.get(key, !0);
@@ -753,8 +753,8 @@ var require_Collection = __commonJS({
        * Sets a value in this collection. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path37, value) {
-        let [key, ...rest2] = path37;
+      setIn(path38, value) {
+        let [key, ...rest2] = path38;
         if (rest2.length === 0)
           this.set(key, value);
         else {
@@ -2622,8 +2622,8 @@ var require_Document = __commonJS({
         assertCollection(this.contents) && this.contents.add(value);
       }
       /** Adds a value to the document. */
-      addIn(path37, value) {
-        assertCollection(this.contents) && this.contents.addIn(path37, value);
+      addIn(path38, value) {
+        assertCollection(this.contents) && this.contents.addIn(path38, value);
       }
       /**
        * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
@@ -2684,8 +2684,8 @@ var require_Document = __commonJS({
        * Removes a value from the document.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path37) {
-        return Collection.isEmptyPath(path37) ? this.contents == null ? !1 : (this.contents = null, !0) : assertCollection(this.contents) ? this.contents.deleteIn(path37) : !1;
+      deleteIn(path38) {
+        return Collection.isEmptyPath(path38) ? this.contents == null ? !1 : (this.contents = null, !0) : assertCollection(this.contents) ? this.contents.deleteIn(path38) : !1;
       }
       /**
        * Returns item at `key`, or `undefined` if not found. By default unwraps
@@ -2700,8 +2700,8 @@ var require_Document = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path37, keepScalar) {
-        return Collection.isEmptyPath(path37) ? !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents : identity.isCollection(this.contents) ? this.contents.getIn(path37, keepScalar) : void 0;
+      getIn(path38, keepScalar) {
+        return Collection.isEmptyPath(path38) ? !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents : identity.isCollection(this.contents) ? this.contents.getIn(path38, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
@@ -2712,8 +2712,8 @@ var require_Document = __commonJS({
       /**
        * Checks if the document includes a value at `path`.
        */
-      hasIn(path37) {
-        return Collection.isEmptyPath(path37) ? this.contents !== void 0 : identity.isCollection(this.contents) ? this.contents.hasIn(path37) : !1;
+      hasIn(path38) {
+        return Collection.isEmptyPath(path38) ? this.contents !== void 0 : identity.isCollection(this.contents) ? this.contents.hasIn(path38) : !1;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -2726,8 +2726,8 @@ var require_Document = __commonJS({
        * Sets a value in this document. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path37, value) {
-        Collection.isEmptyPath(path37) ? this.contents = value : this.contents == null ? this.contents = Collection.collectionFromPath(this.schema, Array.from(path37), value) : assertCollection(this.contents) && this.contents.setIn(path37, value);
+      setIn(path38, value) {
+        Collection.isEmptyPath(path38) ? this.contents = value : this.contents == null ? this.contents = Collection.collectionFromPath(this.schema, Array.from(path38), value) : assertCollection(this.contents) && this.contents.setIn(path38, value);
       }
       /**
        * Change the YAML version and schema used by the document.
@@ -4109,9 +4109,9 @@ var require_cst_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    visit.itemAtPath = (cst, path37) => {
+    visit.itemAtPath = (cst, path38) => {
       let item = cst;
-      for (let [field3, index2] of path37) {
+      for (let [field3, index2] of path38) {
         let tok = item?.[field3];
         if (tok && "items" in tok)
           item = tok.items[index2];
@@ -4120,21 +4120,21 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit.parentCollection = (cst, path37) => {
-      let parent = visit.itemAtPath(cst, path37.slice(0, -1)), field3 = path37[path37.length - 1][0], coll = parent?.[field3];
+    visit.parentCollection = (cst, path38) => {
+      let parent = visit.itemAtPath(cst, path38.slice(0, -1)), field3 = path38[path38.length - 1][0], coll = parent?.[field3];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
     };
-    function _visit(path37, item, visitor) {
-      let ctrl = visitor(item, path37);
+    function _visit(path38, item, visitor) {
+      let ctrl = visitor(item, path38);
       if (typeof ctrl == "symbol")
         return ctrl;
       for (let field3 of ["key", "value"]) {
         let token = item[field3];
         if (token && "items" in token) {
           for (let i = 0; i < token.items.length; ++i) {
-            let ci = _visit(Object.freeze(path37.concat([[field3, i]])), token.items[i], visitor);
+            let ci = _visit(Object.freeze(path38.concat([[field3, i]])), token.items[i], visitor);
             if (typeof ci == "number")
               i = ci - 1;
             else {
@@ -4143,10 +4143,10 @@ var require_cst_visit = __commonJS({
               ci === REMOVE && (token.items.splice(i, 1), i -= 1);
             }
           }
-          typeof ctrl == "function" && field3 === "key" && (ctrl = ctrl(item, path37));
+          typeof ctrl == "function" && field3 === "key" && (ctrl = ctrl(item, path38));
         }
       }
-      return typeof ctrl == "function" ? ctrl(item, path37) : ctrl;
+      return typeof ctrl == "function" ? ctrl(item, path38) : ctrl;
     }
     exports.visit = visit;
   }
@@ -5134,8 +5134,8 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              let fs20 = this.flowScalar(this.type);
-              atNextItem || it.value ? (map.items.push({ start, key: fs20, sep: [] }), this.onKeyLine = !0) : it.sep ? this.stack.push(fs20) : (Object.assign(it, { key: fs20, sep: [] }), this.onKeyLine = !0);
+              let fs21 = this.flowScalar(this.type);
+              atNextItem || it.value ? (map.items.push({ start, key: fs21, sep: [] }), this.onKeyLine = !0) : it.sep ? this.stack.push(fs21) : (Object.assign(it, { key: fs21, sep: [] }), this.onKeyLine = !0);
               return;
             }
             default: {
@@ -5233,8 +5233,8 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              let fs20 = this.flowScalar(this.type);
-              !it || it.value ? fc.items.push({ start: [], key: fs20, sep: [] }) : it.sep ? this.stack.push(fs20) : Object.assign(it, { key: fs20, sep: [] });
+              let fs21 = this.flowScalar(this.type);
+              !it || it.value ? fc.items.push({ start: [], key: fs21, sep: [] }) : it.sep ? this.stack.push(fs21) : Object.assign(it, { key: fs21, sep: [] });
               return;
             }
             case "flow-map-end":
@@ -5463,7 +5463,7 @@ var require_dist = __commonJS({
 
 // packages/bundle/src/host/index.ts
 import os9 from "node:os";
-import path36 from "node:path";
+import path37 from "node:path";
 import { Service } from "@deepseek-ai/cordis";
 import Schema12 from "@deepseek-ai/schemastery";
 import { resolveDshHome as resolveDshHome12 } from "@deepseek-ai/dsh-home-paths";
@@ -5809,7 +5809,7 @@ function mountIsolatedSubPlugin(ctx, moduleId, plugin, config, onStatus) {
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.6.3",
+  version: "0.6.4",
   publishConfig: {
     access: "public"
   },
@@ -5974,7 +5974,7 @@ var package_default = {
 };
 
 // packages/bundle/src/host/registry.ts
-import path33 from "node:path";
+import path34 from "node:path";
 
 // packages/modules/active-top/index.js
 var active_top_exports = {};
@@ -10779,10 +10779,10 @@ var NATIVE_LIMITS = {
 function kindOf(f) {
   if (f.end) return "stream end";
   try {
-    let fs20 = nativeFields(f.data), updates = fs20.filter((m) => m.num === 1).flatMap((m) => nativeFields(m.data));
-    if (fs20.length && fs20.every((m) => m.num === 1) && updates.length && updates.every((u2) => u2.num === 13)) return null;
+    let fs21 = nativeFields(f.data), updates = fs21.filter((m) => m.num === 1).flatMap((m) => nativeFields(m.data));
+    if (fs21.length && fs21.every((m) => m.num === 1) && updates.length && updates.every((u2) => u2.num === 13)) return null;
     let u = updates.find((u2) => u2.num !== 13);
-    return u ? UPDATES[u.num] ?? `update #${u.num}` : MESSAGES[fs20[0]?.num] ?? `message #${fs20[0]?.num}`;
+    return u ? UPDATES[u.num] ?? `update #${u.num}` : MESSAGES[fs21[0]?.num] ?? `message #${fs21[0]?.num}`;
   } catch {
     return "malformed message";
   }
@@ -10946,9 +10946,9 @@ var StepScale = class _StepScale {
 }, stepScale = new StepScale();
 function webSearchQuery(data, parse = nativeFields) {
   try {
-    let fs20 = parse(data), id = fs20.find((f) => f.num === 1);
+    let fs21 = parse(data), id = fs21.find((f) => f.num === 1);
     if (id && (id.wire !== 0 || !Number.isInteger(id.n) || id.n < 0 || id.n > 4294967295)) return null;
-    let q = fs20.filter((f) => f.num !== 1).at(-1);
+    let q = fs21.filter((f) => f.num !== 1).at(-1);
     if (!q || q.num !== 2 && q.num !== 9 || q.wire !== 2) return null;
     let args = parse(q.data).some((f) => f.num === 1 && f.wire === 2);
     return { id: id?.n ?? 0, field: q.num, args };
@@ -11092,8 +11092,8 @@ function nativeFields(input, maxFields = 1 / 0) {
 function nativeMcpArgs(input, limits = NATIVE_LIMITS) {
   input.length > limits.argumentBytes && invalid("native MCP argument byte limit reached", 502);
   let remaining = limits.argumentFields, read = (b) => {
-    let fs21 = nativeFields(b, remaining);
-    return remaining -= fs21.length, fs21;
+    let fs22 = nativeFields(b, remaining);
+    return remaining -= fs22.length, fs22;
   }, typed = (f, wire) => {
     f.wire !== wire && invalid("invalid native MCP argument field type", 502);
   }, utf8 = (b) => {
@@ -11142,12 +11142,12 @@ function nativeMcpArgs(input, limits = NATIVE_LIMITS) {
         }
     return value;
   }
-  let fs20 = read(input), entries = [];
-  for (let f of fs20)
+  let fs21 = read(input), entries = [];
+  for (let f of fs21)
     [1, 3, 4, 5, 9].includes(f.num) ? (typed(f, 2), utf8(f.data)) : f.num === 2 ? (typed(f, 2), entries.push(mapEntry(f.data, 0))) : f.num === 6 ? typed(f, 2) : f.num === 7 && typed(f, 0);
-  return { fields: fs20, args: Object.fromEntries(entries) };
+  return { fields: fs21, args: Object.fromEntries(entries) };
 }
-var field = (fs20, n) => fs20.find((f) => f.num === n), str = (fs20, n) => field(fs20, n)?.data.toString("utf8") ?? "", num = (fs20, n) => field(fs20, n)?.n ?? 0, EXEC_META = /* @__PURE__ */ new Set([1, 15, 19, 55, 57, 58, 59]), CITED_TEXT_MAX = 150;
+var field = (fs21, n) => fs21.find((f) => f.num === n), str = (fs21, n) => field(fs21, n)?.data.toString("utf8") ?? "", num = (fs21, n) => field(fs21, n)?.n ?? 0, EXEC_META = /* @__PURE__ */ new Set([1, 15, 19, 55, 57, 58, 59]), CITED_TEXT_MAX = 150;
 function trimCited(s) {
   let t = String(s ?? "").trim();
   if (!t) return "";
@@ -11340,8 +11340,8 @@ var StepCalls = class {
       if (!w) return null;
       let wf = this.parse(w.data), callId = str(wf, 3);
       if (!callId || !this.searches.has(callId)) return null;
-      let path37 = str(wf, 1);
-      return this.listedAfter = !1, { path: path37 };
+      let path38 = str(wf, 1);
+      return this.listedAfter = !1, { path: path38 };
     } catch {
       return null;
     }
@@ -12529,8 +12529,8 @@ async function headersFor(tok) {
     ...await teamHeader(tok)
   };
 }
-async function unary(base, path37, tok, body = {}, timeout = 15e3) {
-  let res = await fetch(base + "/" + path37, {
+async function unary(base, path38, tok, body = {}, timeout = 15e3) {
+  let res = await fetch(base + "/" + path38, {
     method: "POST",
     headers: await headersFor(tok),
     body: JSON.stringify(body),
@@ -13288,7 +13288,7 @@ function fields(b) {
   }
   return out;
 }
-var field2 = (fs20, num5) => fs20.find((f) => f.num === num5), pbStr = (fs20, num5) => field2(fs20, num5)?.data.toString("utf8") ?? "", pbNum = (fs20, num5) => field2(fs20, num5)?.n ?? 0;
+var field2 = (fs21, num5) => fs21.find((f) => f.num === num5), pbStr = (fs21, num5) => field2(fs21, num5)?.data.toString("utf8") ?? "", pbNum = (fs21, num5) => field2(fs21, num5)?.n ?? 0;
 function pbValue(v) {
   if (v == null) return pb().varint(1, 0);
   if (typeof v == "number") return pb().double(2, v);
@@ -14862,26 +14862,26 @@ function isFile(p) {
     return !1;
   }
 }
-async function openDB(path37, readonly) {
+async function openDB(path38, readonly) {
   try {
     let { Database } = await import("bun:sqlite");
-    return new Database(path37, readonly ? { readonly: !0 } : { readwrite: !0 });
+    return new Database(path38, readonly ? { readonly: !0 } : { readwrite: !0 });
   } catch (e) {
     if (typeof Bun < "u") throw e;
   }
   let { DatabaseSync } = await import("node:sqlite");
-  return new DatabaseSync(path37, { readOnly: readonly });
+  return new DatabaseSync(path38, { readOnly: readonly });
 }
 var time = (s) => {
   let t = Date.parse(s ?? "");
   return Number.isFinite(t) ? t : 0;
 };
 async function readCLI() {
-  let path37 = cliDB();
-  if (!existsSync(path37)) return null;
+  let path38 = cliDB();
+  if (!existsSync(path38)) return null;
   let db;
   try {
-    db = await openDB(path37, !0);
+    db = await openDB(path38, !0);
     let get = (key) => {
       let stmt = db.prepare("SELECT value FROM auth_kv WHERE key = ?"), row;
       try {
@@ -14924,9 +14924,9 @@ async function readCLI() {
 }
 var scopeOf = (s) => Array.isArray(s) ? s.filter((x) => typeof x == "string" && x).join(" ") : typeof s == "string" ? s.trim() : "";
 async function readIDE() {
-  let path37 = join3(ideDir(), "kiro-auth-token.json"), t;
+  let path38 = join3(ideDir(), "kiro-auth-token.json"), t;
   try {
-    t = JSON.parse(await readFile2(path37, "utf8"));
+    t = JSON.parse(await readFile2(path38, "utf8"));
   } catch {
     return null;
   }
@@ -14938,7 +14938,7 @@ async function readIDE() {
     region: t.region || "us-east-1",
     profile: arnOf(t.profileArn),
     method: "idc",
-    idePath: path37,
+    idePath: path38,
     builderID: isBuilderID(t.provider)
   };
   if (t.clientIdHash)
@@ -15457,9 +15457,9 @@ var natives = /* @__PURE__ */ new Map(), catalogLookups = /* @__PURE__ */ new Ma
 function nativeOf(s) {
   if (!s || typeof s != "object" || Array.isArray(s)) return;
   let types = s.properties?.thinking?.properties?.type?.enum, adaptive = Array.isArray(types) && types.includes("adaptive");
-  for (let path37 of ["output_config", "reasoning"]) {
-    let levels = s.properties?.[path37]?.properties?.effort?.enum;
-    if (Array.isArray(levels) && levels.length && (adaptive || path37 === "reasoning")) return { path: path37, levels, adaptive };
+  for (let path38 of ["output_config", "reasoning"]) {
+    let levels = s.properties?.[path38]?.properties?.effort?.enum;
+    if (Array.isArray(levels) && levels.length && (adaptive || path38 === "reasoning")) return { path: path38, levels, adaptive };
   }
 }
 var thinks = (id) => /claude/i.test(id) || id === "auto", BUDGETS = { low: 1e4, medium: 2e4, high: 3e4, xhigh: 5e4, max: 5e4 };
@@ -16523,8 +16523,8 @@ function hostedSearch(req) {
   return allowed.length && blocked2.length ? { error: "web_search takes allowed_domains or blocked_domains, not both" } : tool.max_uses != null && !(Number.isInteger(tool.max_uses) && tool.max_uses > 0) ? { error: "web_search's max_uses must be a whole number of at least 1" } : { tool, uses: Math.min(tool.max_uses ?? SEARCH_USES, SEARCH_USES), allowed, blocked: blocked2 };
 }
 function inDomain(url, domain) {
-  let slash = domain.indexOf("/"), host = (slash < 0 ? domain : domain.slice(0, slash)).replace(/^\*\./, "").toLowerCase(), path37 = slash < 0 ? "" : domain.slice(slash), h = url.hostname.toLowerCase();
-  return (h === host || h.endsWith("." + host)) && (!path37 || url.pathname.startsWith(path37));
+  let slash = domain.indexOf("/"), host = (slash < 0 ? domain : domain.slice(0, slash)).replace(/^\*\./, "").toLowerCase(), path38 = slash < 0 ? "" : domain.slice(slash), h = url.hostname.toLowerCase();
+  return (h === host || h.endsWith("." + host)) && (!path38 || url.pathname.startsWith(path38));
 }
 var searched = /* @__PURE__ */ new Map(), SEARCHED_KEEP = 64, keepSearched = (id, text) => {
   searched.set(id, text), searched.size > SEARCHED_KEEP && searched.delete(searched.keys().next().value);
@@ -17359,13 +17359,13 @@ function cosyHeaders(url, u, body, site, ts = Math.floor(Date.now() / 1e3)) {
     // the request id is a dashed UUID, as Qoder's signer makes it; its
     // ideVersion is "" too
     JSON.stringify({ version: "v1", requestId: randomUUID4(), info: blob.info, cosyVersion, ideVersion: "" })
-  ).toString("base64"), path37 = new URL(url).pathname;
-  path37.startsWith("/algo") && (path37 = path37.slice(5));
+  ).toString("base64"), path38 = new URL(url).pathname;
+  path38.startsWith("/algo") && (path38 = path38.slice(5));
   let sig = createHash5("md5").update(`${payload}
 ${blob.key}
 ${ts}
 ${body}
-${path37}`).digest("hex"), m = u.machineId;
+${path38}`).digest("hex"), m = u.machineId;
   return {
     Accept: "application/json",
     "Accept-Encoding": "identity",
@@ -17420,8 +17420,8 @@ function decodeBody(wire) {
   return Buffer.from(out).toString("utf8");
 }
 var b64url = (buf) => buf.toString("base64url");
-async function openapi(site, path37, { method = "GET", token, body, query } = {}) {
-  let url = new URL(site.openapi + path37);
+async function openapi(site, path38, { method = "GET", token, body, query } = {}) {
+  let url = new URL(site.openapi + path38);
   for (let [k, v] of Object.entries(query ?? {})) url.searchParams.set(k, v);
   let headers = { Accept: "application/json", ...site.clientHeaders?.() ?? {} };
   body && (headers["Content-Type"] = "application/json"), token && (headers.Authorization = `Bearer ${token}`);
@@ -19039,7 +19039,7 @@ var CAMPAIGNS = "/sash/api/v1/me/campaigns", CAMPAIGN_MACHINE_TTL = 3600 * 1e3, 
 };
 async function campaignRuntime({ home: home2 = homedir3(), platform: platform4 = process.platform, arch: arch3 = process.arch, env: env3 = process.env, opt = "/opt", runtime: runtime2 = RUNTIMES.qoder } = {}) {
   if (env3[runtime2.override]) return resolve(env3[runtime2.override]);
-  let name19 = platform4 === "win32" ? "runtime-info.exe" : "runtime-info", isFile2 = async (path37) => (await stat2(path37).catch(() => null))?.isFile() ?? !1, paths = [];
+  let name19 = platform4 === "win32" ? "runtime-info.exe" : "runtime-info", isFile2 = async (path38) => (await stat2(path38).catch(() => null))?.isFile() ?? !1, paths = [];
   if (platform4 === "win32") {
     let local = env3.LOCALAPPDATA || join4(home2, "AppData", "Local");
     paths.push(join4(local, "Programs", runtime2.app, "resources", "umid", name19));
@@ -19047,11 +19047,11 @@ async function campaignRuntime({ home: home2 = homedir3(), platform: platform4 =
   } else if (platform4 === "darwin")
     for (let dir of ["/Applications", join4(home2, "Applications")]) paths.push(join4(dir, runtime2.app + ".app", "Contents", "Resources", "umid", name19));
   else platform4 === "linux" && paths.push(join4(opt, runtime2.linux, "resources", "umid", name19));
-  for (let path37 of paths) if (await isFile2(path37)) return path37;
+  for (let path38 of paths) if (await isFile2(path38)) return path38;
   let cli = (key) => env3[runtime2.cli + key], config = cli("CONFIG_DIR") || join4(cli("CLI_HOME") || env3.GEMINI_CLI_HOME || home2, cli("CONFIG_DIR_NAME") || runtime2.dir), cache = join4(config, ".bin"), entries = await readdir2(cache, { withFileTypes: !0 }).catch(() => []), found = [];
   for (let d of entries) {
-    let path37;
-    platform4 === "win32" && d.isDirectory() ? d.name.startsWith(`umid-win32-${arch3}-`) && (path37 = join4(cache, d.name, name19)) : platform4 === "win32" ? d.isFile() && d.name.startsWith(`runtime-info-win32-${arch3}-`) && d.name.toLowerCase().endsWith(".exe") && (path37 = join4(cache, d.name)) : d.isFile() && d.name.startsWith(`runtime-info-${platform4}-${arch3}-`) && !d.name.endsWith(".tmp") && (path37 = join4(cache, d.name)), path37 && await isFile2(path37) && found.push({ path: path37, time: (await stat2(path37)).mtimeMs });
+    let path38;
+    platform4 === "win32" && d.isDirectory() ? d.name.startsWith(`umid-win32-${arch3}-`) && (path38 = join4(cache, d.name, name19)) : platform4 === "win32" ? d.isFile() && d.name.startsWith(`runtime-info-win32-${arch3}-`) && d.name.toLowerCase().endsWith(".exe") && (path38 = join4(cache, d.name)) : d.isFile() && d.name.startsWith(`runtime-info-${platform4}-${arch3}-`) && !d.name.endsWith(".tmp") && (path38 = join4(cache, d.name)), path38 && await isFile2(path38) && found.push({ path: path38, time: (await stat2(path38)).mtimeMs });
   }
   if (found.length) return found.sort((a, b) => b.time - a.time)[0].path;
   throw new RuntimeMissing(runtime2);
@@ -19588,8 +19588,8 @@ var QWENWORK_COMMON = {
       let who2 = cred?.cardName ? { user: cred.cardName } : {};
       if (cred.lingma) return { windows: [], signIn, ...who2 };
       if (site.usagePath) {
-        let read = async (token2, path37 = site.usagePath) => {
-          let s = siteOf(site, cred), res = await fetch(`${s.openapi}${path37}`, {
+        let read = async (token2, path38 = site.usagePath) => {
+          let s = siteOf(site, cred), res = await fetch(`${s.openapi}${path38}`, {
             headers: { Accept: "application/json", ...s.clientHeaders?.() ?? {}, Authorization: `Bearer ${token2}` },
             signal: AbortSignal.timeout(2e4)
           });
@@ -20212,8 +20212,8 @@ var WBError = class extends Error {
     super(message), this.code = code, this.status = status, this.said = said;
   }
 };
-async function call(site, method, path37, headers = {}, body, signal = AbortSignal.timeout(3e4)) {
-  let res = await fetch(site.endpoint + path37, {
+async function call(site, method, path38, headers = {}, body, signal = AbortSignal.timeout(3e4)) {
+  let res = await fetch(site.endpoint + path38, {
     method,
     headers: {
       "Content-Type": "application/json",
@@ -20609,14 +20609,14 @@ function conversationParts(chat, session) {
   return [];
 }
 function isMessages(url, body) {
-  let path37 = (() => {
+  let path38 = (() => {
     try {
       return new URL(String(url ?? "")).pathname;
     } catch {
       return "";
     }
   })();
-  if (path37) return /\/messages(\/count_tokens)?$/.test(path37);
+  if (path38) return /\/messages(\/count_tokens)?$/.test(path38);
   let b = chatOf(body);
   return b ? Array.isArray(b.system) ? !0 : (Array.isArray(b.tools) ? b.tools : []).some((t) => t && typeof t == "object" && "input_schema" in t && !t.function) : !1;
 }
@@ -21609,17 +21609,17 @@ function unreached(site, err, times = 1) {
     `${site.name} (${host}) didn't answer ${asked2}: ${why}. A proxy, VPN or firewall between magpie and ${host} is holding the request: pick another proxy for this subscription, or none, and sign in again.`
   );
 }
-async function asked(site, path37, headers, signal, ms) {
+async function asked(site, path38, headers, signal, ms) {
   let timeout = AbortSignal.timeout(ms), either = signal ? AbortSignal.any([signal, timeout]) : timeout, timer, held = new Promise((_, reject) => {
     timer = setTimeout(() => reject(new DOMException("The operation timed out.", "TimeoutError")), ms + 1e3);
   });
   try {
-    return await Promise.race([call(site, "GET", path37, headers, void 0, either), held]);
+    return await Promise.race([call(site, "GET", path38, headers, void 0, either), held]);
   } finally {
     clearTimeout(timer);
   }
 }
-async function poll(site, path37, headers, retry, deadline, signal, page2 = "") {
+async function poll(site, path38, headers, retry, deadline, signal, page2 = "") {
   let missed = 0, notYet = 0, last;
   for (; ; ) {
     if (signal?.aborted) throw signal.reason ?? new DOMException("the sign-in was cancelled", "AbortError");
@@ -21632,7 +21632,7 @@ async function poll(site, path37, headers, retry, deadline, signal, page2 = "") 
       ) : new Error(`${site.name} didn't confirm the sign-in within ${mins} minutes; sign in again`);
     }
     try {
-      let data = await asked(site, path37, headers, signal, Math.min(SIGN_IN.ask, left));
+      let data = await asked(site, path38, headers, signal, Math.min(SIGN_IN.ask, left));
       if (missed = 0, data && Object.keys(data).length) return data;
     } catch (e) {
       if (signal?.aborted) throw e;
@@ -21922,8 +21922,8 @@ var STATUS_TEXT2 = {
   510: "Not Extended",
   511: "Network Authentication Required"
 }, statusText2 = (n) => STATUS_TEXT2[n] || `HTTP ${n}`;
-function meterAsked(site, a, path37, body = {}, signal = AbortSignal.timeout(2e4)) {
-  return fetch(endpointOf(site, a) + path37, {
+function meterAsked(site, a, path38, body = {}, signal = AbortSignal.timeout(2e4)) {
+  return fetch(endpointOf(site, a) + path38, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -22024,8 +22024,8 @@ function signedOut(site, a, why, expired, note) {
     headers: { "content-type": "application/json", "X-Magpie-Sign-In": expired ? "expired" : "kept" }
   });
 }
-async function meter(site, a, path37, body = {}) {
-  let res = await meterAsked(site, a, path37, body), raw = await res.text(), env3 = {}, parsed = !0;
+async function meter(site, a, path38, body = {}) {
+  let res = await meterAsked(site, a, path38, body), raw = await res.text(), env3 = {}, parsed = !0;
   try {
     env3 = JSON.parse(raw) ?? {};
   } catch {
@@ -22327,12 +22327,12 @@ function routingRefusal(win, line, rows) {
   }
 }
 var ROUTING_LINE_MAX = 4 << 20;
-async function routingLines(path37, compressed, from, each) {
+async function routingLines(path38, compressed, from, each) {
   let offset = from, line = [], lineBytes = 0, add = (piece) => {
     lineBytes + piece.length <= ROUTING_LINE_MAX ? line.push(piece) : line = null, lineBytes += piece.length;
   }, done = () => {
     line && lineBytes && each(Buffer.concat(line, lineBytes).toString("utf8")), offset += lineBytes, line = [], lineBytes = 0;
-  }, file = createReadStream(path37, compressed ? void 0 : { start: from }), stream = compressed ? file.pipe(createGunzip()) : file;
+  }, file = createReadStream(path38, compressed ? void 0 : { start: from }), stream = compressed ? file.pipe(createGunzip()) : file;
   compressed && file.on("error", (e) => stream.destroy(e));
   try {
     for await (let chunk of stream) {
@@ -22348,21 +22348,21 @@ async function routingLines(path37, compressed, from, each) {
   return offset;
 }
 var routingReading = /* @__PURE__ */ new Map();
-async function readRoutingRefusals(path37, compressed, win) {
+async function readRoutingRefusals(path38, compressed, win) {
   let st;
   try {
-    st = statSync2(path37);
+    st = statSync2(path38);
   } catch {
     return [];
   }
-  let key = `${path37}|${win.provider}|${win.model}`, held = routingParsed.get(key), fingerprint = `${st.mtimeMs}:${st.size}`;
+  let key = `${path38}|${win.provider}|${win.model}`, held = routingParsed.get(key), fingerprint = `${st.mtimeMs}:${st.size}`;
   if (held?.fingerprint === fingerprint) return held.rows;
   let going = routingReading.get(key);
   if (going) return going;
   let read = (async () => {
     routingReads.count++;
-    let grown = !compressed && held && held.ino === st.ino && st.size > held.size, rows = grown ? [...held.rows] : [], offset = await routingLines(path37, compressed, grown ? held.offset : 0, (line) => routingRefusal(win, line, rows));
-    return routingParsed.set(key, { key, path: path37, fingerprint, size: st.size, ino: st.ino, offset, rows }), rows;
+    let grown = !compressed && held && held.ino === st.ino && st.size > held.size, rows = grown ? [...held.rows] : [], offset = await routingLines(path38, compressed, grown ? held.offset : 0, (line) => routingRefusal(win, line, rows));
+    return routingParsed.set(key, { key, path: path38, fingerprint, size: st.size, ino: st.ino, offset, rows }), rows;
   })();
   routingReading.set(key, read);
   try {
@@ -22371,8 +22371,8 @@ async function readRoutingRefusals(path37, compressed, win) {
     routingReading.delete(key);
   }
 }
-async function routingRefusalRows(path37, compressed, now, account2, win = FREE_WINDOW_AI, text) {
-  let parsed = text === void 0 ? await readRoutingRefusals(path37, compressed, win) : routingRefusals(win, text), rows = [], oldest = now - 2 * FREE_WINDOW_SPAN;
+async function routingRefusalRows(path38, compressed, now, account2, win = FREE_WINDOW_AI, text) {
+  let parsed = text === void 0 ? await readRoutingRefusals(path38, compressed, win) : routingRefusals(win, text), rows = [], oldest = now - 2 * FREE_WINDOW_SPAN;
   for (let attempt of parsed) {
     let t = Date.parse(attempt.t);
     !Number.isFinite(t) || t < oldest || t > now || attempt.providerAccount.toLowerCase() === account2.toLowerCase() && rows.push({ ...attempt, providerAccount: attempt.keyedOnly ? account2 : attempt.providerAccount });
@@ -22382,22 +22382,22 @@ async function routingRefusalRows(path37, compressed, now, account2, win = FREE_
 async function freeWindowRows(account2, now = Date.now(), cwd = process.cwd(), env3 = process.env, home2 = homedir4(), win = FREE_WINDOW_AI) {
   if (!account2) return null;
   let found = null;
-  for (let path38 of freeWindowLedger(cwd, env3, home2))
+  for (let path39 of freeWindowLedger(cwd, env3, home2))
     try {
-      let st2 = statSync2(path38);
+      let st2 = statSync2(path39);
       if (!st2.size) continue;
-      found = { path: path38, st: st2 };
+      found = { path: path39, st: st2 };
       break;
     } catch {
     }
   if (!found) return null;
-  let { path: path37, st } = found, held;
+  let { path: path38, st } = found, held;
   try {
-    held = await freeWindowIndex(path37, st, now, win);
+    held = await freeWindowIndex(path38, st, now, win);
   } catch {
     return null;
   }
-  let own = held.rows.get(ledgerKey(win, account2)) ?? [], routes2 = freeWindowRouting(dirname2(path37), now), current2 = new Set(routes2);
+  let own = held.rows.get(ledgerKey(win, account2)) ?? [], routes2 = freeWindowRouting(dirname2(path38), now), current2 = new Set(routes2);
   for (let [key, held2] of routingParsed) current2.has(held2.path) || routingParsed.delete(key);
   let refused = [];
   for (let route of routes2) refused.push(...await routingRefusalRows(route, route.endsWith(".gz"), now, account2, win));
@@ -22424,8 +22424,8 @@ function rowAccount(line) {
 function ofAccount(row, account2, win = FREE_WINDOW_AI) {
   return row?.provider === win.provider && row.providerAccount === account2 && typeof row.model == "string" && windowModel(row.model, win);
 }
-function readLedgerTail(path37, st, now, chunks, account2, win = FREE_WINDOW_AI) {
-  return drained(ledgerBack(path37, st, now, [win], account2, chunks), (got) => ({ rows: got.rows.get(ledgerKey(win, account2)) ?? [], bad: got.bad }));
+function readLedgerTail(path38, st, now, chunks, account2, win = FREE_WINDOW_AI) {
+  return drained(ledgerBack(path38, st, now, [win], account2, chunks), (got) => ({ rows: got.rows.get(ledgerKey(win, account2)) ?? [], bad: got.bad }));
 }
 function drained(reader, then) {
   for (; ; ) {
@@ -22473,8 +22473,8 @@ function ledgerOf(line, account2, tracks) {
   for (let win of tracks) if (ofAccount(row, account2, win)) return { win, row: ledgerRow(row, win, account2) };
   return null;
 }
-function* ledgerBack(path37, st, now, tracks, only, chunks) {
-  let lapsed = now - FREE_WINDOW_SPAN, fd = openSync(path37, "r");
+function* ledgerBack(path38, st, now, tracks, only, chunks) {
+  let lapsed = now - FREE_WINDOW_SPAN, fd = openSync(path38, "r");
   try {
     let end = st.size;
     if (end > 0) {
@@ -22539,8 +22539,8 @@ function* ledgerBack(path37, st, now, tracks, only, chunks) {
     closeSync(fd);
   }
 }
-function* ledgerOn(path37, offset, size, tracks, rows) {
-  let fd = openSync(path37, "r"), bad = 0;
+function* ledgerOn(path38, offset, size, tracks, rows) {
+  let fd = openSync(path38, "r"), bad = 0;
   try {
     let pos = offset, carry = Buffer.alloc(0);
     for (; pos < size; ) {
@@ -22584,8 +22584,8 @@ function ledgerPrune(held) {
     held.rows.set(key, kept5), held.pruned.set(key, kept5.length);
   }
 }
-async function freeWindowIndex(path37, st, now, win) {
-  let tracks = LEDGER_TRACKS.some((w) => trackOf(w) === trackOf(win)) ? LEDGER_TRACKS : [win], key = tracks === LEDGER_TRACKS ? path37 : `${path37}|${trackOf(win)}`, going = ledgerReading.get(key);
+async function freeWindowIndex(path38, st, now, win) {
+  let tracks = LEDGER_TRACKS.some((w) => trackOf(w) === trackOf(win)) ? LEDGER_TRACKS : [win], key = tracks === LEDGER_TRACKS ? path38 : `${path38}|${trackOf(win)}`, going = ledgerReading.get(key);
   if (going) return going;
   let read = (async () => {
     let held = ledgerHeld.get(key), step = async (reader) => {
@@ -22597,19 +22597,19 @@ async function freeWindowIndex(path37, st, now, win) {
       }
     }, said = (bad) => {
       bad && console.error(
-        `workbuddy: ${bad} whole line${bad === 1 ? "" : "s"} of ${path37} could not be decoded (not the last line, so not a write in progress); the free-token window may read short`
+        `workbuddy: ${bad} whole line${bad === 1 ? "" : "s"} of ${path38} could not be decoded (not the last line, so not a write in progress); the free-token window may read short`
       );
     };
-    if (held && held.ino === st.ino && st.size >= held.offset && lastByte(path37, held.offset) === held.last) {
+    if (held && held.ino === st.ino && st.size >= held.offset && lastByte(path38, held.offset) === held.last) {
       if (st.size === held.offset) return held;
       ledgerReads.appended++;
-      let got2 = await step(ledgerOn(path37, held.offset, st.size, held.tracks, held.rows));
-      return held.offset = got2.offset, held.last = lastByte(path37, got2.offset), said(got2.bad), ledgerPrune(held), held;
+      let got2 = await step(ledgerOn(path38, held.offset, st.size, held.tracks, held.rows));
+      return held.offset = got2.offset, held.last = lastByte(path38, got2.offset), said(got2.bad), ledgerPrune(held), held;
     }
     ledgerReads.count++;
-    let got = await step(ledgerBack(path37, st, now, tracks, void 0, void 0));
+    let got = await step(ledgerBack(path38, st, now, tracks, void 0, void 0));
     said(got.bad);
-    let fresh3 = { ino: st.ino, offset: got.offset, last: lastByte(path37, got.offset), tracks, rows: got.rows, pruned: /* @__PURE__ */ new Map() };
+    let fresh3 = { ino: st.ino, offset: got.offset, last: lastByte(path38, got.offset), tracks, rows: got.rows, pruned: /* @__PURE__ */ new Map() };
     for (let [k, own] of fresh3.rows) fresh3.pruned.set(k, own.length);
     for (ledgerHeld.delete(key), ledgerHeld.set(key, fresh3); ledgerHeld.size > 4; ) ledgerHeld.delete(ledgerHeld.keys().next().value);
     return fresh3;
@@ -22633,10 +22633,10 @@ function lineStart(fd, end) {
   }
   return 0;
 }
-function lastByte(path37, offset) {
+function lastByte(path38, offset) {
   if (!(offset > 0)) return -1;
   try {
-    let fd = openSync(path37, "r");
+    let fd = openSync(path38, "r");
     try {
       let one = Buffer.allocUnsafe(1);
       return readSync(fd, one, 0, 1, offset - 1) === 1 ? one[0] : -1;
@@ -22800,9 +22800,9 @@ async function packagesOf(site, a, now = Date.now()) {
     ["/billing/meter/get-user-resource-paid-packages", { PackageCodes: PAID_CODES, NeedRenewInfo: !0 }],
     ["/billing/meter/get-user-resource-free-packages", { PackageCodes: FREE_CODES, SlicePeriodStartTime: day + " 00:00:00", SlicePeriodEndTime: day + " 23:59:59" }]
   ], out = [];
-  for (let [path37, extra] of lists2)
+  for (let [path38, extra] of lists2)
     for (let page2 = 1; page2 <= 10; page2++) {
-      let d = await meter(site, a, path37, { PageNumber: page2, PageSize: 200, Status: [0, 3], ...extra }), got = d?.Accounts ?? [];
+      let d = await meter(site, a, path38, { PageNumber: page2, PageSize: 200, Status: [0, 3], ...extra }), got = d?.Accounts ?? [];
       if (out.push(...got), got.length < 200 || out.length >= (d?.TotalCount ?? 0)) break;
     }
   return out;
@@ -22942,12 +22942,12 @@ function effortsOf2(d, site, id) {
   return EFFORT_ORDER2.filter((e) => set.has(e));
 }
 function isCompletion(url, chat) {
-  let path37 = "";
+  let path38 = "";
   try {
-    path37 = new URL(String(url ?? "")).pathname;
+    path38 = new URL(String(url ?? "")).pathname;
   } catch {
   }
-  return path37 ? /\/chat\/completions$/.test(path37) : Array.isArray(chat?.messages);
+  return path38 ? /\/chat\/completions$/.test(path38) : Array.isArray(chat?.messages);
 }
 function defaultEffortOf(d, efforts2) {
   let own = d.reasoning?.defaultEffort ?? d.reasoning?.effort;
@@ -23116,13 +23116,13 @@ function speechConfig(site) {
   };
 }
 function speechRoute(url) {
-  let path37;
+  let path38;
   try {
-    path37 = new URL(String(url)).pathname;
+    path38 = new URL(String(url)).pathname;
   } catch {
     return "";
   }
-  return path37.match(/\/audio\/(speech|transcriptions|translations)$/)?.[1] ?? "";
+  return path38.match(/\/audio\/(speech|transcriptions|translations)$/)?.[1] ?? "";
 }
 function speechHeaders(a, json) {
   let h = new Headers();
@@ -23289,9 +23289,9 @@ function makePlugin2(site) {
       if (freeOnly()) return speechFailure(404, `${site.name} names no price for its ${what}, so with "Free models only" on it isn't sent. Turn the switch off in ${site.name}'s provider settings to use it`);
       let ctype = new Headers(init?.headers ?? req?.headers).get("content-type") ?? "", body = init?.body;
       if (body === void 0 && req && (body = route === "speech" ? await req.clone().text() : await req.clone().arrayBuffer()), body == null) return speechFailure(400, "the request has no body");
-      let ours = /* @__PURE__ */ new WeakSet(), mark = (r) => (ours.add(r), r), ask2 = async (path37, headers, b) => {
+      let ours = /* @__PURE__ */ new WeakSet(), mark = (r) => (ours.add(r), r), ask2 = async (path38, headers, b) => {
         try {
-          return await fetch(endpointOf(site, a) + path37, { method: "POST", headers, body: b, signal: init?.signal });
+          return await fetch(endpointOf(site, a) + path38, { method: "POST", headers, body: b, signal: init?.signal });
         } catch (e) {
           if (init?.signal?.aborted) throw e;
           return mark(speechFailure(502, `${site.name} didn't answer the ${what} request: ${e?.message ?? e}`, "api_error"));
@@ -24959,9 +24959,9 @@ function ownStoreUnreadable() {
     return !0;
   }
 }
-function readJSON(path37) {
+function readJSON(path38) {
   try {
-    return JSON.parse(readFileSync3(path37, "utf8"));
+    return JSON.parse(readFileSync3(path38, "utf8"));
   } catch {
     return null;
   }
@@ -27124,8 +27124,8 @@ function remotePath(value) {
   let input = value.trim();
   if (!input) return;
   let parts = (host, name19) => {
-    let path37 = name19.replace(/^\/+/, "").replace(/\.git\/?$/, "").replace(/\/+$/, "");
-    return host && path37 ? `${host.toLowerCase()}/${path37}` : void 0;
+    let path38 = name19.replace(/^\/+/, "").replace(/\.git\/?$/, "").replace(/\/+$/, "");
+    return host && path38 ? `${host.toLowerCase()}/${path38}` : void 0;
   };
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(input))
     try {
@@ -28170,7 +28170,7 @@ __export(host_exports7, {
   name: () => name8
 });
 import os4 from "node:os";
-import path16 from "node:path";
+import path17 from "node:path";
 import Schema5 from "@deepseek-ai/schemastery";
 import { resolveDshHome as resolveDshHome5 } from "@deepseek-ai/dsh-home-paths";
 
@@ -28278,42 +28278,199 @@ function extractVisibleText(blocks, limit = 240) {
   return sanitizeText(parts.join(" "), limit);
 }
 function buildCompletionNotification(info, sound) {
-  let zh = isChineseLocale(info.locale), project = extractProjectName(info.cwd), baseTitle = zh ? "\u4EFB\u52A1\u5DF2\u5B8C\u6210" : "Task Completed", title = sanitizeText(project ? `${baseTitle} \xB7 ${project}` : baseTitle, 80), duration = formatDuration(info.elapsedMs, zh), snippet = sanitizeText(info.assistantText, 180 - duration.length - 4), body = sanitizeText(snippet ? `${snippet} \xB7 ${duration}` : zh ? `DeepSeek Harness \u4F1A\u8BDD\u5DF2\u5B8C\u6210\uFF08${duration}\uFF09` : `DeepSeek Harness session finished (${duration})`, 180);
+  let zh = isChineseLocale(info.locale), project = extractProjectName(info.cwd), baseTitle = zh ? "\u4EFB\u52A1\u5DF2\u5168\u90E8\u5B8C\u6210" : "All Tasks Completed", title = sanitizeText(project ? `${baseTitle} \xB7 ${project}` : baseTitle, 80), duration = formatDuration(info.elapsedMs, zh), snippet = sanitizeText(info.assistantText, 180 - duration.length - 4), body = sanitizeText(snippet ? `${snippet} \xB7 ${duration}` : zh ? `DeepSeek Harness \u4F1A\u8BDD\u5DF2\u5168\u90E8\u5B8C\u6210\uFF08${duration}\uFF09` : `DeepSeek Harness session completed (${duration})`, 180);
   return { title, body, sound };
+}
+function buildChoiceNotification(info, sound) {
+  let zh = isChineseLocale(info.locale), project = extractProjectName(info.cwd), baseTitle = zh ? "\u9700\u8981\u60A8\u7684\u9009\u62E9" : "Action Needed", title = sanitizeText(project ? `${baseTitle} \xB7 ${project}` : baseTitle, 80), toolName2 = sanitizeText(info.toolName, 48), summary = sanitizeText(info.summary, 180), count2 = typeof info.questionCount == "number" && info.questionCount > 1 ? Math.floor(info.questionCount) : 0, rawBody;
+  switch (info.kind) {
+    case "approval":
+      toolName2 && summary ? rawBody = zh ? `\u8BF7\u786E\u8BA4\u64CD\u4F5C\uFF1A${toolName2}\uFF08${summary}\uFF09` : `Confirm action: ${toolName2} (${summary})` : toolName2 ? rawBody = zh ? `\u8BF7\u786E\u8BA4\u5DE5\u5177\u64CD\u4F5C\uFF1A${toolName2}` : `Confirm tool action: ${toolName2}` : summary ? rawBody = zh ? `\u8BF7\u786E\u8BA4\u64CD\u4F5C\uFF1A${summary}` : `Confirm action: ${summary}` : rawBody = zh ? "\u6709\u4E00\u4E2A\u64CD\u4F5C\u6B63\u7B49\u5F85\u60A8\u7684\u786E\u8BA4\u3002" : "An action is waiting for your approval.";
+      break;
+    case "plan-review":
+      rawBody = summary ? zh ? `\u8BA1\u5212\u65B9\u6848\u7B49\u5F85\u60A8\u786E\u8BA4\uFF1A${summary}` : `Plan awaiting your confirmation: ${summary}` : zh ? "\u8BA1\u5212\u65B9\u6848\u6B63\u7B49\u5F85\u60A8\u7684\u786E\u8BA4\u3002" : "A plan is waiting for your confirmation.";
+      break;
+    case "question":
+      summary && count2 > 1 ? rawBody = zh ? `${summary}\uFF08\u5171 ${count2} \u9879\uFF09` : `${summary} (${count2} questions)` : summary ? rawBody = summary : count2 > 1 ? rawBody = zh ? `\u6709 ${count2} \u4E2A\u95EE\u9898\u6B63\u7B49\u5F85\u60A8\u9009\u62E9\u3002` : `${count2} questions are waiting for your choice.` : rawBody = zh ? "\u6A21\u578B\u6B63\u5728\u7B49\u5F85\u60A8\u7684\u9009\u62E9\u3002" : "DeepSeek Harness is waiting for your choice.";
+      break;
+    case "run-request":
+      rawBody = summary ? zh ? `\u63D2\u4EF6\u8FD0\u884C\u786E\u8BA4\uFF1A${summary}` : `Confirm plugin run: ${summary}` : zh ? "\u6709\u4E00\u4E2A\u52A8\u6001\u63D2\u4EF6\u6B63\u7B49\u5F85\u60A8\u786E\u8BA4\u8FD0\u884C\u3002" : "A dynamic plugin is waiting for your confirmation.";
+      break;
+    case "pause":
+    default:
+      rawBody = summary || (zh ? "\u5F53\u524D\u4F1A\u8BDD\u6B63\u5728\u7B49\u5F85\u60A8\u7684\u9009\u62E9\u6216\u786E\u8BA4\u3002" : "Current session is waiting for your decision.");
+      break;
+  }
+  return {
+    title,
+    body: sanitizeText(rawBody, 180),
+    sound
+  };
 }
 function buildTestNotification(sound, locale) {
   let zh = isChineseLocale(locale);
   return {
     title: zh ? "DeepSeek Harness \xB7 \u901A\u77E5\u5DF2\u5C31\u7EEA" : "DeepSeek Harness \xB7 Notifications Ready",
-    body: zh ? "\u4EFB\u52A1\u5B8C\u6210\u540E\u5C06\u901A\u8FC7\u7CFB\u7EDF\u684C\u9762\u901A\u77E5\u63D0\u9192\u60A8\u3002" : "You will receive a desktop alert whenever a task completes.",
+    body: zh ? "\u5E94\u7528\u5728\u540E\u53F0\u65F6\uFF0C\u9700\u8981\u60A8\u9009\u62E9\u6216\u4EFB\u52A1\u5168\u90E8\u5B8C\u6210\u5C06\u53D1\u9001\u7CFB\u7EDF\u684C\u9762\u901A\u77E5\u3002" : "You will receive a desktop alert in the background when a choice is needed or all tasks complete.",
     sound
   };
 }
 
 // packages/modules/notify/src/core/notifier.ts
 import { spawn as spawn2 } from "node:child_process";
-var WINDOWS_DSH_AUMID = "electron.app.DeepSeek Harness", WINDOWS_FALLBACK_AUMID = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe";
-function buildWindowsToastScript(payload) {
-  let title = escapeXml(sanitizeText(payload.title, 80) || "DeepSeek Harness"), body = escapeXml(sanitizeText(payload.body, 180) || "Task completed"), audioNode = payload.sound ? "" : '<audio silent="true"/>';
-  return [
-    "$ErrorActionPreference = 'Stop'",
+
+// packages/modules/notify/src/core/foreground.ts
+import { execFile as execFile5 } from "node:child_process";
+import fs11 from "node:fs";
+import { createRequire as createRequire2 } from "node:module";
+import path15 from "node:path";
+var PROCESS_QUERY_LIMITED_INFORMATION = 4096, DSH_PROCESS_NAMES = /* @__PURE__ */ new Set(["deepseek harness", "deepseek-harness"]);
+function isDshProcessName(nameOrPath) {
+  let trimmed = nameOrPath.trim();
+  if (!trimmed) return !1;
+  let base = path15.win32.basename(trimmed).replace(/\.exe$/i, "").trim().toLowerCase();
+  return DSH_PROCESS_NAMES.has(base);
+}
+var cachedWin32Bindings;
+function candidateKoffiPaths() {
+  let candidates = ["koffi"], seen = new Set(candidates), add = (candidate) => {
+    let resolved = path15.resolve(candidate);
+    !seen.has(resolved) && fs11.existsSync(resolved) && (seen.add(resolved), candidates.push(resolved));
+  }, entry2 = typeof process.argv[1] == "string" ? process.argv[1] : "";
+  if (entry2) {
+    let asarMatch = entry2.match(/^(.*?resources[\\/])app\.asar(?:[\\/]|$)/i);
+    asarMatch && add(path15.join(asarMatch[1], "app.asar.unpacked", "dsh", "node_modules", "koffi"));
+  }
+  let execDir = path15.dirname(process.execPath);
+  return add(path15.join(execDir, "resources", "app.asar.unpacked", "dsh", "node_modules", "koffi")), add(path15.join(execDir, "..", "resources", "app.asar.unpacked", "dsh", "node_modules", "koffi")), candidates;
+}
+function loadWin32Bindings() {
+  if (cachedWin32Bindings !== void 0) return cachedWin32Bindings;
+  try {
+    let req = createRequire2(import.meta.url), koffi = null;
+    for (let candidate of candidateKoffiPaths())
+      try {
+        if (koffi = req(candidate), koffi && typeof koffi.load == "function") break;
+      } catch {
+        koffi = null;
+      }
+    if (!koffi || typeof koffi.load != "function")
+      return cachedWin32Bindings = null, null;
+    let user32 = koffi.load("user32.dll"), kernel32 = koffi.load("kernel32.dll");
+    return cachedWin32Bindings = {
+      getForegroundWindow: user32.func("void* __stdcall GetForegroundWindow()"),
+      getWindowThreadProcessId: user32.func(
+        "uint32 __stdcall GetWindowThreadProcessId(void* hWnd, _Out_ uint32* lpdwProcessId)"
+      ),
+      openProcess: kernel32.func(
+        "void* __stdcall OpenProcess(uint32 dwDesiredAccess, bool bInheritHandle, uint32 dwProcessId)"
+      ),
+      queryFullProcessImageNameW: kernel32.func(
+        "bool __stdcall QueryFullProcessImageNameW(void* hProcess, uint32 dwFlags, _Out_ uint16* lpExeName, _Inout_ uint32* lpdwSize)"
+      ),
+      closeHandle: kernel32.func("bool __stdcall CloseHandle(void* hObject)")
+    }, cachedWin32Bindings;
+  } catch {
+    return cachedWin32Bindings = null, null;
+  }
+}
+function isNullHandle(handle) {
+  return handle == null || handle === 0 || handle === 0n;
+}
+function probeWin32BackgroundState() {
+  let bindings = loadWin32Bindings();
+  if (!bindings) return "unknown";
+  try {
+    let hwnd = bindings.getForegroundWindow();
+    if (isNullHandle(hwnd)) return "background";
+    let pidOut = [0];
+    bindings.getWindowThreadProcessId(hwnd, pidOut);
+    let pid = pidOut[0] ?? 0;
+    if (pid <= 0) return "background";
+    let procHandle = bindings.openProcess(PROCESS_QUERY_LIMITED_INFORMATION, !1, pid);
+    if (isNullHandle(procHandle)) return "unknown";
+    try {
+      let buf = new Uint16Array(512), size = [buf.length];
+      if (!bindings.queryFullProcessImageNameW(procHandle, 0, buf, size))
+        return "unknown";
+      let exePath = Buffer.from(buf.buffer, 0, size[0] * 2).toString("utf16le");
+      return isDshProcessName(exePath) ? "foreground" : "background";
+    } finally {
+      bindings.closeHandle(procHandle);
+    }
+  } catch {
+    return "unknown";
+  }
+}
+function probeLinuxBackgroundState() {
+  return new Promise((resolve4) => {
+    execFile5(
+      "xdotool",
+      ["getactivewindow", "getwindowpid"],
+      { timeout: 1500, windowsHide: !0 },
+      (error, stdout) => {
+        if (error) {
+          resolve4("unknown");
+          return;
+        }
+        let pid = Number.parseInt(String(stdout).trim(), 10);
+        if (!Number.isFinite(pid) || pid <= 0) {
+          resolve4("background");
+          return;
+        }
+        try {
+          let comm = fs11.readFileSync(`/proc/${pid}/comm`, "utf8").trim();
+          resolve4(isDshProcessName(comm) ? "foreground" : "background");
+        } catch {
+          resolve4("unknown");
+        }
+      }
+    );
+  });
+}
+async function probeAppBackgroundState(platform4 = process.platform) {
+  return platform4 === "win32" ? probeWin32BackgroundState() : platform4 === "linux" ? probeLinuxBackgroundState() : "unknown";
+}
+
+// packages/modules/notify/src/core/notifier.ts
+var WINDOWS_DSH_AUMID = "electron.app.DeepSeek Harness", WINDOWS_FALLBACK_AUMID = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe", FOREGROUND_SKIP_MARKER = "DSH_NOTIFY_SKIPPED_FOREGROUND", WINDOWS_FOREGROUND_GUARD = [
+  "try {",
+  `  Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class DshNotifyFg { [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid); }'`,
+  "  $hwnd = [DshNotifyFg]::GetForegroundWindow()",
+  "  if ($hwnd -ne [IntPtr]::Zero) {",
+  "    [uint32]$fgPid = 0",
+  "    [void][DshNotifyFg]::GetWindowThreadProcessId($hwnd, [ref]$fgPid)",
+  "    if ($fgPid -gt 0) {",
+  "      $fgProc = Get-Process -Id $fgPid -ErrorAction SilentlyContinue",
+  "      if ($fgProc -and ($fgProc.ProcessName -ieq 'DeepSeek Harness' -or $fgProc.ProcessName -ieq 'deepseek-harness')) {",
+  `        Write-Output '${FOREGROUND_SKIP_MARKER}'`,
+  "        exit 0",
+  "      }",
+  "    }",
+  "  }",
+  "} catch {}"
+].join(`
+`);
+function buildWindowsToastScript(payload, options = {}) {
+  let title = escapeXml(sanitizeText(payload.title, 80) || "DeepSeek Harness"), body = escapeXml(sanitizeText(payload.body, 180) || "Task completed"), audioNode = payload.sound ? "" : '<audio silent="true"/>', psLiteral = `<toast><visual><binding template="ToastGeneric"><text>${title}</text><text>${body}</text></binding></visual>${audioNode}</toast>`.replaceAll("'", "''"), lines = ["$ErrorActionPreference = 'Stop'"];
+  return options.onlyWhenBackground && lines.push(WINDOWS_FOREGROUND_GUARD), lines.push(
     "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null",
     "[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null",
     "$xml = New-Object Windows.Data.Xml.Dom.XmlDocument",
-    `$xml.LoadXml('${`<toast><visual><binding template="ToastGeneric"><text>${title}</text><text>${body}</text></binding></visual>${audioNode}</toast>`.replaceAll("'", "''")}')`,
+    `$xml.LoadXml('${psLiteral}')`,
     "$toast = [Windows.UI.Notifications.ToastNotification]::new($xml)",
     "try {",
     `  [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('${WINDOWS_DSH_AUMID}').Show($toast)`,
     "} catch {",
     `  [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('${WINDOWS_FALLBACK_AUMID}').Show($toast)`,
     "}"
-  ].join(`
+  ), lines.join(`
 `);
 }
-function buildPlatformCommand(payload, platform4 = process.platform) {
+function buildPlatformCommand(payload, platform4 = process.platform, options = {}) {
   let title = sanitizeText(payload.title, 80) || "DeepSeek Harness", body = sanitizeText(payload.body, 180) || "Task completed", normalized = { title, body, sound: payload.sound === !0 };
   if (platform4 === "win32") {
-    let script = buildWindowsToastScript(normalized);
+    let script = buildWindowsToastScript(normalized, options);
     return {
       channel: "windows-toast",
       command: "powershell.exe",
@@ -28327,38 +28484,70 @@ function buildPlatformCommand(payload, platform4 = process.platform) {
       ]
     };
   }
-  return platform4 === "darwin" ? {
-    channel: "macos-osascript",
-    command: "osascript",
-    args: ["-e", normalized.sound ? `on run argv
-display notification (item 1 of argv) with title (item 2 of argv) sound name "Glass"
-end run` : `on run argv
-display notification (item 1 of argv) with title (item 2 of argv)
+  if (platform4 === "darwin") {
+    let notifyLine = normalized.sound ? 'display notification (item 1 of argv) with title (item 2 of argv) sound name "Glass"' : "display notification (item 1 of argv) with title (item 2 of argv)";
+    return {
+      channel: "macos-osascript",
+      command: "osascript",
+      args: ["-e", options.onlyWhenBackground ? [
+        "on run argv",
+        "  try",
+        '    tell application "System Events"',
+        "      set frontApp to name of first application process whose frontmost is true",
+        "    end tell",
+        `    if frontApp is "DeepSeek Harness" then return "${FOREGROUND_SKIP_MARKER}"`,
+        "  end try",
+        `  ${notifyLine}`,
+        "end run"
+      ].join(`
+`) : `on run argv
+${notifyLine}
 end run`, "--", normalized.body, normalized.title]
-  } : platform4 === "linux" ? {
+    };
+  }
+  return platform4 === "linux" ? {
     channel: "linux-notify-send",
     command: "notify-send",
     args: ["--app-name=DeepSeek Harness", "--", normalized.title, normalized.body]
   } : null;
 }
-function sendDesktopNotification(payload, options = {}) {
-  let spec = buildPlatformCommand(payload, options.platform ?? process.platform);
-  if (!spec)
-    return Promise.resolve({
+function channelForPlatform(platform4) {
+  return platform4 === "win32" ? "windows-toast" : platform4 === "darwin" ? "macos-osascript" : platform4 === "linux" ? "linux-notify-send" : "unsupported";
+}
+async function sendDesktopNotification(payload, options = {}) {
+  let platform4 = options.platform ?? process.platform, channel = channelForPlatform(platform4);
+  if (channel === "unsupported")
+    return {
       ok: !1,
       channel: "unsupported",
-      error: `Desktop notifications are not supported on ${options.platform ?? process.platform}.`
-    });
+      error: `Desktop notifications are not supported on ${platform4}.`
+    };
+  let inlineBackgroundGuard = !1;
+  if (options.onlyWhenBackground) {
+    let state = await (options.probeBackground ?? (() => probeAppBackgroundState(platform4)))();
+    if (state === "foreground")
+      return { ok: !0, channel, skipped: "foreground" };
+    state === "unknown" && (inlineBackgroundGuard = !0);
+  }
+  let spec = buildPlatformCommand(payload, platform4, {
+    onlyWhenBackground: inlineBackgroundGuard
+  });
+  if (!spec)
+    return {
+      ok: !1,
+      channel: "unsupported",
+      error: `Desktop notifications are not supported on ${platform4}.`
+    };
   let timeoutMs = options.timeoutMs ?? 8e3;
   return new Promise((resolve4) => {
-    let settled = !1, stderr = "", finish = (result2) => {
+    let settled = !1, stdout = "", stderr = "", finish = (result2) => {
       settled || (settled = !0, clearTimeout(timer), resolve4(result2));
     }, child;
     try {
       child = spawn2(spec.command, spec.args, {
         shell: !1,
         windowsHide: !0,
-        stdio: ["ignore", "ignore", "pipe"]
+        stdio: ["ignore", "pipe", "pipe"]
       });
     } catch (error) {
       finish({
@@ -28379,7 +28568,9 @@ function sendDesktopNotification(payload, options = {}) {
         error: `Notification command timed out after ${timeoutMs}ms.`
       });
     }, timeoutMs);
-    typeof timer.unref == "function" && timer.unref(), child.stderr?.on("data", (chunk) => {
+    typeof timer.unref == "function" && timer.unref(), child.stdout?.on("data", (chunk) => {
+      stdout.length < 1024 && (stdout += String(chunk));
+    }), child.stderr?.on("data", (chunk) => {
       stderr.length < 2048 && (stderr += String(chunk));
     }), child.once("error", (error) => {
       finish({
@@ -28388,7 +28579,7 @@ function sendDesktopNotification(payload, options = {}) {
         error: error instanceof Error ? error.message : String(error)
       });
     }), child.once("close", (code) => {
-      finish(code === 0 ? { ok: !0, channel: spec.channel } : {
+      code === 0 ? stdout.includes(FOREGROUND_SKIP_MARKER) ? finish({ ok: !0, channel: spec.channel, skipped: "foreground" }) : finish({ ok: !0, channel: spec.channel }) : finish({
         ok: !1,
         channel: spec.channel,
         error: stderr.trim() || `${spec.command} exited with code ${code ?? -1}`
@@ -28398,8 +28589,8 @@ function sendDesktopNotification(payload, options = {}) {
 }
 
 // packages/modules/notify/src/host/settings.ts
-import fs11 from "node:fs";
-import path15 from "node:path";
+import fs12 from "node:fs";
+import path16 from "node:path";
 
 // packages/modules/notify/src/core/types.ts
 var DEFAULT_SETTINGS = Object.freeze({
@@ -28419,13 +28610,13 @@ var NotifySettingsStore = class {
   filePath;
   cache = null;
   constructor(dataDir) {
-    this.filePath = dataDir && dataDir !== ":memory:" ? path15.join(dataDir, "settings.json") : null;
+    this.filePath = dataDir && dataDir !== ":memory:" ? path16.join(dataDir, "settings.json") : null;
   }
   get() {
     if (!this.cache) {
       let raw = {};
       try {
-        this.filePath && fs11.existsSync(this.filePath) && (raw = JSON.parse(fs11.readFileSync(this.filePath, "utf8")));
+        this.filePath && fs12.existsSync(this.filePath) && (raw = JSON.parse(fs12.readFileSync(this.filePath, "utf8")));
       } catch {
         raw = {};
       }
@@ -28445,35 +28636,87 @@ var NotifySettingsStore = class {
   }
   persist(value) {
     if (!this.filePath) return;
-    fs11.mkdirSync(path15.dirname(this.filePath), { recursive: !0 });
+    fs12.mkdirSync(path16.dirname(this.filePath), { recursive: !0 });
     let text = `${JSON.stringify(value, null, 2)}
 `, tmp = `${this.filePath}.tmp-${process.pid}-${Date.now()}`;
     try {
-      fs11.writeFileSync(tmp, text, "utf8"), fs11.renameSync(tmp, this.filePath);
+      fs12.writeFileSync(tmp, text, "utf8"), fs12.renameSync(tmp, this.filePath);
     } catch {
       try {
-        fs11.rmSync(tmp, { force: !0 });
+        fs12.rmSync(tmp, { force: !0 });
       } catch {
       }
-      fs11.writeFileSync(this.filePath, text, "utf8");
+      fs12.writeFileSync(this.filePath, text, "utf8");
     }
   }
 };
 
 // packages/modules/notify/src/host/service.ts
+var DEFAULT_COMPLETION_SETTLE_MS = 800, DEFAULT_CHOICE_DELAY_MS = 250, DEFAULT_PAUSE_FALLBACK_EXTRA_MS = 150, DEFAULT_CHOICE_COOLDOWN_MS = 2e3, BLOCKING_ACTIVITY_KINDS = /* @__PURE__ */ new Set(["turn", "subagent", "job"]);
 function isSubagentSession2(session) {
   return session ? session.header?.origin === "subagent" || (session.header?.delegationDepth ?? 0) > 0 : !1;
+}
+function unrefTimer(timer) {
+  typeof timer.unref == "function" && timer.unref();
+}
+function extractSessionFromAgent(agent) {
+  if (!agent || typeof agent != "object") return;
+  let typed = agent;
+  if (typed.session && typeof typed.session.id == "string" && typed.session.id)
+    return typed.session;
+  if (typeof typed.id == "string" && typed.id)
+    return { id: typed.id };
+}
+function hasPendingInbox(agent) {
+  let inbox = agent?.inbox;
+  return inbox ? !!(inbox.hasPending === !0 || Array.isArray(inbox.nextTurn) && inbox.nextTurn.length > 0 || Array.isArray(inbox.nextStep) && inbox.nextStep.length > 0) : !1;
+}
+function isPendingAskUserResult(data) {
+  let message = data.message && typeof data.message == "object" ? data.message : void 0;
+  if ((typeof message?.toolName == "string" && message.toolName || typeof message?.name == "string" && message.name || typeof data.toolName == "string" && data.toolName || "") !== "ask_user_question") return !1;
+  let text = extractVisibleText(message?.content, 512);
+  if (!text) return !1;
+  try {
+    return JSON.parse(text)?.pending === !0;
+  } catch {
+    return /"pending"\s*:\s*true\b/.test(text);
+  }
+}
+function extractQuestionChoiceSummary(questions) {
+  if (!Array.isArray(questions) || questions.length === 0)
+    return { kind: "question" };
+  let first2 = questions[0] && typeof questions[0] == "object" ? questions[0] : void 0, intent = first2?.intent && typeof first2.intent == "object" ? first2.intent : void 0, intentKind = typeof intent?.kind == "string" ? intent.kind : "", kind = intentKind === "plan-review" ? "plan-review" : intentKind === "approval" ? "approval" : "question", header = typeof first2?.header == "string" ? sanitizeText(first2.header, 60) : "", question = typeof first2?.question == "string" ? sanitizeText(first2.question, 140) : "", summary = header && question && !question.startsWith(header) ? `${header}\uFF1A${question}` : question || header || void 0;
+  return {
+    kind,
+    summary,
+    questionCount: questions.length
+  };
 }
 var NotifyService = class {
   constructor(options) {
     this.options = options;
-    this.store = new NotifySettingsStore(options.dataDir), this.now = options.now ?? (() => Date.now()), this.sendImpl = options.send ?? ((payload) => sendDesktopNotification(payload));
+    this.store = new NotifySettingsStore(options.dataDir), this.now = options.now ?? (() => Date.now()), this.sendImpl = options.send ?? ((payload, sendOpts) => sendDesktopNotification(payload, sendOpts)), this.completionSettleMs = Math.max(0, options.completionSettleMs ?? DEFAULT_COMPLETION_SETTLE_MS), this.choiceDelayMs = Math.max(0, options.choiceDelayMs ?? DEFAULT_CHOICE_DELAY_MS), this.choiceCooldownMs = Math.max(0, options.choiceCooldownMs ?? DEFAULT_CHOICE_COOLDOWN_MS);
   }
   store;
   now;
   sendImpl;
+  completionSettleMs;
+  choiceDelayMs;
+  choiceCooldownMs;
   activeTurns = /* @__PURE__ */ new Map();
+  taskStartTimes = /* @__PURE__ */ new Map();
+  pendingCompletions = /* @__PURE__ */ new Map();
   lastNotifiedTurn = /* @__PURE__ */ new Map();
+  activeJobs = /* @__PURE__ */ new Map();
+  activeWorkflows = /* @__PURE__ */ new Map();
+  activeSubagents = /* @__PURE__ */ new Map();
+  subagentParents = /* @__PURE__ */ new Map();
+  activeGoals = /* @__PURE__ */ new Set();
+  activePauses = /* @__PURE__ */ new Map();
+  knownSessions = /* @__PURE__ */ new Map();
+  pendingChoices = /* @__PURE__ */ new Map();
+  lastChoiceNotifiedAt = /* @__PURE__ */ new Map();
+  choiceSeq = 0;
   disposed = !1;
   getSettings() {
     return this.store.get();
@@ -28483,67 +28726,394 @@ var NotifyService = class {
   }
   async sendTest(locale) {
     let settings = this.store.get(), payload = buildTestNotification(settings.sound, locale ?? this.options.locale);
-    return this.sendImpl(payload);
+    return this.sendImpl(payload, { onlyWhenBackground: !1 });
   }
   onSessionDisposed(session) {
     let id = session?.id;
-    typeof id != "string" || !id || (this.activeTurns.delete(id), this.lastNotifiedTurn.delete(id));
+    typeof id != "string" || !id || (this.cancelPendingCompletion(id), this.cancelSessionChoices(id), this.activeTurns.delete(id), this.taskStartTimes.delete(id), this.lastNotifiedTurn.delete(id), this.activeJobs.delete(id), this.activeWorkflows.delete(id), this.activeSubagents.delete(id), this.activeGoals.delete(id), this.activePauses.delete(id), this.knownSessions.delete(id), this.lastChoiceNotifiedAt.delete(id), this.subagentParents.delete(id));
+  }
+  onAgentStatus(payload) {
+    if (this.disposed || !payload || typeof payload != "object") return;
+    let record2 = payload, session = extractSessionFromAgent(record2.agent);
+    !session || isSubagentSession2(session) || (this.rememberSession(session), record2.status === "running" && this.cancelPendingCompletion(session.id));
+  }
+  onAgentInboxInserted(payload) {
+    if (this.disposed || !payload || typeof payload != "object") return;
+    let session = extractSessionFromAgent(payload.agent);
+    !session || isSubagentSession2(session) || (this.rememberSession(session), this.cancelPendingCompletion(session.id));
+  }
+  onAgentError(payload) {
+    if (this.disposed || !payload || typeof payload != "object") return;
+    let session = extractSessionFromAgent(payload.agent);
+    if (!session || isSubagentSession2(session)) return;
+    this.cancelPendingCompletion(session.id);
+    let active = this.activeTurns.get(session.id);
+    active ? active.hadError = !0 : this.taskStartTimes.delete(session.id);
+  }
+  onSubagentStart(info) {
+    if (this.disposed || !info || typeof info != "object") return;
+    let record2 = info, childId = typeof record2.id == "string" ? record2.id : "", parentId = typeof record2.parentSessionId == "string" ? record2.parentSessionId : "", runKey = typeof record2.runId == "string" && record2.runId || childId;
+    if (!parentId || !runKey) return;
+    childId && this.subagentParents.set(childId, parentId);
+    let rootId = this.resolveRootSessionId(parentId);
+    this.addTrackedId(this.activeSubagents, rootId, runKey), this.cancelPendingCompletion(rootId);
+  }
+  onSubagentEnd(info) {
+    if (this.disposed || !info || typeof info != "object") return;
+    let record2 = info, childId = typeof record2.id == "string" ? record2.id : "", parentId = typeof record2.parentSessionId == "string" ? record2.parentSessionId : "", runKey = typeof record2.runId == "string" && record2.runId || childId;
+    if (!runKey) return;
+    let rootId = parentId ? this.resolveRootSessionId(parentId) : childId ? this.resolveRootSessionId(childId) : "";
+    if (rootId)
+      this.removeTrackedId(this.activeSubagents, rootId, runKey);
+    else
+      for (let [owner, set] of this.activeSubagents.entries())
+        set.delete(runKey) && set.size === 0 && this.activeSubagents.delete(owner);
+  }
+  onGoalActivationChanged(payload) {
+    if (this.disposed || !payload || typeof payload != "object") return;
+    let record2 = payload, sessionId = typeof record2.sessionId == "string" ? record2.sessionId : "";
+    if (!sessionId) return;
+    let goal = record2.goal && typeof record2.goal == "object" ? record2.goal : void 0, activation = typeof goal?.activation == "string" ? goal.activation : "";
+    activation && activation !== "disarmed" && activation !== "completed" && activation !== "stopped" ? (this.activeGoals.add(sessionId), this.cancelPendingCompletion(sessionId)) : this.activeGoals.delete(sessionId);
+  }
+  onAgentPaused(payload) {
+    if (this.disposed || !payload || typeof payload != "object") return;
+    let record2 = payload, session = extractSessionFromAgent(record2.agent), pauseId = typeof record2.id == "string" ? record2.id : "";
+    if (!session || !pauseId) return;
+    this.rememberSession(session);
+    let rootId = this.resolveRootSessionId(session.id);
+    this.addTrackedId(this.activePauses, rootId, pauseId), this.cancelPendingCompletion(rootId);
+    let requestKey = `pause:${session.id}:${pauseId}`;
+    this.scheduleChoiceNotification(
+      requestKey,
+      {
+        sessionId: rootId,
+        kind: "pause",
+        cwd: this.resolveSessionCwd(session),
+        locale: this.options.locale
+      },
+      {
+        delayMs: this.choiceDelayMs + DEFAULT_PAUSE_FALLBACK_EXTRA_MS,
+        isFallbackPause: !0
+      }
+    );
+  }
+  onAgentResumed(payload) {
+    if (this.disposed || !payload || typeof payload != "object") return;
+    let record2 = payload, session = extractSessionFromAgent(record2.agent), pauseId = typeof record2.id == "string" ? record2.id : "";
+    if (!session || !pauseId) return;
+    let rootId = this.resolveRootSessionId(session.id);
+    this.removeTrackedId(this.activePauses, rootId, pauseId), this.cancelPendingChoice(`pause:${session.id}:${pauseId}`);
+  }
+  /**
+   * Non-blocking observer for `approval/request` waterfall.
+   * Returns a cleanup function that must be invoked when `next()` settles.
+   */
+  observeApprovalRequest(req) {
+    if (this.disposed || !req || typeof req != "object") return () => {
+    };
+    let record2 = req, signal = record2.signal;
+    if (signal?.aborted) return () => {
+    };
+    let session = extractSessionFromAgent(record2.agent), sessionId = session ? this.resolveRootSessionId(session.id) : "global";
+    session && this.rememberSession(session), this.cancelPendingCompletion(sessionId), this.cancelFallbackPauses(sessionId);
+    let key = `approval:${++this.choiceSeq}`, toolName2 = typeof record2.toolName == "string" ? record2.toolName : void 0, reason = typeof record2.reason == "string" ? record2.reason : void 0;
+    this.scheduleChoiceNotification(key, {
+      sessionId,
+      kind: "approval",
+      cwd: this.resolveSessionCwd(session),
+      toolName: toolName2,
+      summary: reason,
+      locale: this.options.locale
+    });
+    let cancel = () => {
+      this.cancelPendingChoice(key);
+    };
+    return signal && typeof signal.addEventListener == "function" ? (signal.addEventListener("abort", cancel, { once: !0 }), () => {
+      signal.removeEventListener("abort", cancel), cancel();
+    }) : cancel;
+  }
+  /**
+   * Non-blocking observer for `user-questions/request` waterfall.
+   * Returns a cleanup function that must be invoked when `next()` settles.
+   */
+  observeUserQuestionsRequest(req) {
+    if (this.disposed || !req || typeof req != "object") return () => {
+    };
+    let record2 = req, signal = record2.signal;
+    if (signal?.aborted) return () => {
+    };
+    let session = extractSessionFromAgent(record2.agent), sessionId = session ? this.resolveRootSessionId(session.id) : "global";
+    session && this.rememberSession(session), this.cancelPendingCompletion(sessionId), this.cancelFallbackPauses(sessionId);
+    let extracted = extractQuestionChoiceSummary(record2.questions), key = `question:${++this.choiceSeq}`;
+    this.scheduleChoiceNotification(key, {
+      sessionId,
+      kind: extracted.kind,
+      cwd: this.resolveSessionCwd(session),
+      summary: extracted.summary,
+      questionCount: extracted.questionCount,
+      locale: this.options.locale
+    });
+    let cancel = () => {
+      this.cancelPendingChoice(key);
+    };
+    return signal && typeof signal.addEventListener == "function" ? (signal.addEventListener("abort", cancel, { once: !0 }), () => {
+      signal.removeEventListener("abort", cancel), cancel();
+    }) : cancel;
+  }
+  onCordisRequestRun(request2) {
+    if (this.disposed || !request2 || typeof request2 != "object") return;
+    let record2 = request2;
+    if (record2.requiresApproval !== !0) return;
+    let requestId = typeof record2.requestId == "string" ? record2.requestId : "";
+    if (!requestId) return;
+    let agentId = typeof record2.agentId == "string" ? record2.agentId : "global", sessionId = this.resolveRootSessionId(agentId), name19 = typeof record2.name == "string" ? record2.name : "", purpose = typeof record2.purpose == "string" ? record2.purpose : "", summary = name19 && purpose ? `${name19} \u2014 ${purpose}` : name19 || purpose || void 0;
+    this.cancelPendingCompletion(sessionId), this.scheduleChoiceNotification(`cordis-run:${requestId}`, {
+      sessionId,
+      kind: "run-request",
+      cwd: this.resolveSessionCwd(this.knownSessions.get(sessionId)),
+      summary,
+      locale: this.options.locale
+    });
+  }
+  onCordisRequestRunResolved(resolved) {
+    if (this.disposed || !resolved || typeof resolved != "object") return;
+    let record2 = resolved, requestId = typeof record2.requestId == "string" ? record2.requestId : "";
+    requestId && this.cancelPendingChoice(`cordis-run:${requestId}`);
   }
   onSessionEvent(session, event) {
     if (this.disposed || !session || typeof session != "object" || !event || typeof event != "object")
       return;
     let typedSession = session;
-    if (typeof typedSession.id != "string" || !typedSession.id || isSubagentSession2(typedSession))
+    if (typeof typedSession.id != "string" || !typedSession.id)
       return;
+    if (this.rememberSession(typedSession), isSubagentSession2(typedSession)) {
+      typedSession.header?.parentSession && this.subagentParents.set(typedSession.id, typedSession.header.parentSession);
+      return;
+    }
     let record2 = event, type = record2.type, data = record2.data && typeof record2.data == "object" ? record2.data : {};
+    if (type === "job/registered") {
+      let jobId = typeof data.jobId == "string" && data.jobId || typeof data.id == "string" && data.id || "";
+      jobId && (this.addTrackedId(this.activeJobs, typedSession.id, jobId), this.cancelPendingCompletion(typedSession.id));
+      return;
+    }
+    if (type === "job/settled") {
+      let jobId = typeof data.jobId == "string" && data.jobId || typeof data.id == "string" && data.id || "";
+      jobId && this.removeTrackedId(this.activeJobs, typedSession.id, jobId);
+      return;
+    }
+    if (type === "tool-workflow/run-start") {
+      let runId = typeof data.runId == "string" ? data.runId : "";
+      runId && (this.addTrackedId(this.activeWorkflows, typedSession.id, runId), this.cancelPendingCompletion(typedSession.id));
+      return;
+    }
+    if (type === "tool-workflow/run-end") {
+      let runId = typeof data.runId == "string" ? data.runId : "";
+      runId && this.removeTrackedId(this.activeWorkflows, typedSession.id, runId);
+      return;
+    }
     if (type === "turn/start") {
-      let turn2 = typeof data.turn == "number" ? data.turn : 0;
-      this.activeTurns.set(typedSession.id, {
+      this.cancelPendingCompletion(typedSession.id);
+      let turn2 = typeof data.turn == "number" ? data.turn : 0, now = this.now(), taskStartedAt = this.taskStartTimes.get(typedSession.id) ?? now;
+      this.taskStartTimes.set(typedSession.id, taskStartedAt), this.activeTurns.set(typedSession.id, {
         turn: turn2,
-        startedAt: this.now(),
-        assistantText: ""
+        startedAt: now,
+        taskStartedAt,
+        assistantText: "",
+        hasStep: !1,
+        hasAssistantMessage: !1,
+        interrupted: !1,
+        hadError: !1,
+        hasPendingQuestion: !1
       });
+      return;
+    }
+    if (type === "step/start") {
+      let active2 = this.activeTurns.get(typedSession.id);
+      active2 && (active2.hasStep = !0);
+      return;
+    }
+    if (type === "tool/result") {
+      let active2 = this.activeTurns.get(typedSession.id);
+      active2 && isPendingAskUserResult(data) && (active2.hasPendingQuestion = !0);
       return;
     }
     if (type === "assistant/message") {
       let active2 = this.activeTurns.get(typedSession.id);
-      if (!active2 || typeof data.turn == "number" && data.turn !== active2.turn || data.interrupted === !0) return;
+      if (!active2 || typeof data.turn == "number" && data.turn !== active2.turn) return;
+      if (data.interrupted === !0) {
+        active2.interrupted = !0;
+        return;
+      }
+      active2.interrupted = !1, active2.hasAssistantMessage = !0;
       let message = data.message && typeof data.message == "object" ? data.message : {}, text = extractVisibleText(message.content, 240);
       text && (active2.assistantText = text);
       return;
     }
     if (type !== "turn/end") return;
     let active = this.activeTurns.get(typedSession.id);
-    if (this.activeTurns.delete(typedSession.id), (data.reason && typeof data.reason == "object" ? data.reason : {}).kind !== "completed") return;
-    let turn = typeof data.turn == "number" ? data.turn : active?.turn ?? 0;
+    if (this.activeTurns.delete(typedSession.id), this.cancelPendingCompletion(typedSession.id), (data.reason && typeof data.reason == "object" ? data.reason : {}).kind !== "completed") {
+      this.taskStartTimes.delete(typedSession.id);
+      return;
+    }
+    if (!active || active.hadError || active.interrupted || active.hasPendingQuestion || !active.hasStep && !active.hasAssistantMessage) {
+      (!active || active.hadError || active.interrupted) && this.taskStartTimes.delete(typedSession.id);
+      return;
+    }
+    let turn = typeof data.turn == "number" ? data.turn : active.turn;
     if (this.lastNotifiedTurn.get(typedSession.id) === turn) return;
-    if (this.lastNotifiedTurn.set(typedSession.id, turn), this.lastNotifiedTurn.size > 200) {
+    let elapsedMs = Math.max(0, this.now() - active.taskStartedAt), pending = {
+      timer: setTimeout(() => {
+        this.finalizeCompletion(typedSession.id, pending);
+      }, this.completionSettleMs),
+      sessionId: typedSession.id,
+      turn,
+      cwd: this.resolveSessionCwd(typedSession),
+      assistantText: active.assistantText,
+      elapsedMs
+    };
+    unrefTimer(pending.timer), this.pendingCompletions.set(typedSession.id, pending);
+  }
+  async finalizeCompletion(sessionId, pending) {
+    if (this.disposed || this.pendingCompletions.get(sessionId) !== pending || (this.pendingCompletions.delete(sessionId), this.activeTurns.has(sessionId)) || this.hasLocalBlockingWork(sessionId)) return;
+    let agent = this.options.getAgent?.(sessionId);
+    if (agent?.status === "running" || hasPendingInbox(agent) || await this.hasHostBlockingActivity(sessionId) || this.disposed || this.activeTurns.has(sessionId) || this.hasLocalBlockingWork(sessionId) || (this.taskStartTimes.delete(sessionId), this.lastNotifiedTurn.get(sessionId) === pending.turn)) return;
+    if (this.lastNotifiedTurn.set(sessionId, pending.turn), this.lastNotifiedTurn.size > 200) {
       let oldest = this.lastNotifiedTurn.keys().next().value;
       oldest !== void 0 && this.lastNotifiedTurn.delete(oldest);
     }
     let settings = this.store.get();
     if (!settings.enabled) return;
-    let elapsedMs = active ? Math.max(0, this.now() - active.startedAt) : 0, payload = buildCompletionNotification(
+    let payload = buildCompletionNotification(
       {
-        sessionId: typedSession.id,
-        turn,
-        cwd: typedSession.header?.cwd,
-        assistantText: active?.assistantText,
-        elapsedMs,
+        sessionId,
+        turn: pending.turn,
+        cwd: pending.cwd,
+        assistantText: pending.assistantText,
+        elapsedMs: pending.elapsedMs,
         locale: this.options.locale
       },
       settings.sound
     );
-    this.sendImpl(payload).then((result2) => {
-      !result2.ok && result2.error && this.options.logger?.warn?.(`[dsh-notify] notification failed (${result2.channel}): ${result2.error}`);
-    }).catch((error) => {
+    await this.dispatchBackgroundNotification(payload);
+  }
+  scheduleChoiceNotification(key, info, options = {}) {
+    this.cancelPendingChoice(key);
+    let delayMs = options.delayMs ?? this.choiceDelayMs, isFallbackPause = options.isFallbackPause === !0, timer = setTimeout(() => {
+      this.fireChoiceNotification(key, info, isFallbackPause);
+    }, delayMs);
+    unrefTimer(timer), this.pendingChoices.set(key, {
+      timer,
+      sessionId: info.sessionId,
+      kind: info.kind,
+      isFallbackPause
+    });
+  }
+  async fireChoiceNotification(key, info, isFallbackPause) {
+    if (this.disposed || !this.pendingChoices.has(key) || (this.pendingChoices.delete(key), isFallbackPause && this.hasSpecificPendingChoice(info.sessionId)))
+      return;
+    let now = this.now(), lastSent = this.lastChoiceNotifiedAt.get(info.sessionId);
+    if (lastSent !== void 0 && now - lastSent < this.choiceCooldownMs)
+      return;
+    let settings = this.store.get();
+    if (!settings.enabled) return;
+    if (this.lastChoiceNotifiedAt.set(info.sessionId, now), this.lastChoiceNotifiedAt.size > 200) {
+      let oldest = this.lastChoiceNotifiedAt.keys().next().value;
+      oldest !== void 0 && this.lastChoiceNotifiedAt.delete(oldest);
+    }
+    let payload = buildChoiceNotification(info, settings.sound);
+    await this.dispatchBackgroundNotification(payload);
+  }
+  async dispatchBackgroundNotification(payload) {
+    let onlyWhenBackground = !0;
+    if (this.options.isBackground)
+      try {
+        if (!await this.options.isBackground()) return;
+        onlyWhenBackground = !1;
+      } catch {
+      }
+    try {
+      let result2 = await this.sendImpl(payload, { onlyWhenBackground });
+      !result2.ok && result2.error && this.options.logger?.warn?.(
+        `[dsh-notify] notification failed (${result2.channel}): ${result2.error}`
+      );
+    } catch (error) {
       this.options.logger?.warn?.(
         `[dsh-notify] notification error: ${error instanceof Error ? error.message : String(error)}`
       );
-    });
+    }
+  }
+  hasLocalBlockingWork(sessionId) {
+    return !!((this.activeJobs.get(sessionId)?.size ?? 0) > 0 || (this.activeWorkflows.get(sessionId)?.size ?? 0) > 0 || (this.activeSubagents.get(sessionId)?.size ?? 0) > 0 || this.activeGoals.has(sessionId) || (this.activePauses.get(sessionId)?.size ?? 0) > 0);
+  }
+  async hasHostBlockingActivity(sessionId) {
+    if (!this.options.querySessionActivity) return !1;
+    try {
+      let entries = await this.options.querySessionActivity(sessionId);
+      return Array.isArray(entries) ? entries.some(
+        (entry2) => typeof entry2?.kind == "string" && BLOCKING_ACTIVITY_KINDS.has(entry2.kind)
+      ) : !1;
+    } catch {
+      return !1;
+    }
+  }
+  hasSpecificPendingChoice(sessionId) {
+    for (let pending of this.pendingChoices.values())
+      if (pending.sessionId === sessionId && !pending.isFallbackPause) return !0;
+    return !1;
+  }
+  cancelFallbackPauses(sessionId) {
+    for (let [key, pending] of this.pendingChoices.entries())
+      pending.sessionId === sessionId && pending.isFallbackPause && (clearTimeout(pending.timer), this.pendingChoices.delete(key));
+  }
+  cancelPendingChoice(key) {
+    let existing = this.pendingChoices.get(key);
+    existing && (clearTimeout(existing.timer), this.pendingChoices.delete(key));
+  }
+  cancelSessionChoices(sessionId) {
+    for (let [key, pending] of this.pendingChoices.entries())
+      pending.sessionId === sessionId && (clearTimeout(pending.timer), this.pendingChoices.delete(key));
+  }
+  cancelPendingCompletion(sessionId) {
+    let existing = this.pendingCompletions.get(sessionId);
+    existing && (clearTimeout(existing.timer), this.pendingCompletions.delete(sessionId));
+  }
+  rememberSession(session) {
+    let prev = this.knownSessions.get(session.id);
+    (!prev || session.header?.cwd && !prev.header?.cwd) && this.knownSessions.set(session.id, session);
+  }
+  resolveSessionCwd(session) {
+    if (!session) return;
+    if (session.header?.cwd) return session.header.cwd;
+    let rootId = this.resolveRootSessionId(session.id);
+    return this.knownSessions.get(session.id)?.header?.cwd ?? this.knownSessions.get(rootId)?.header?.cwd;
+  }
+  resolveRootSessionId(sessionId) {
+    let current2 = sessionId, seen = /* @__PURE__ */ new Set();
+    for (; this.subagentParents.has(current2) && !seen.has(current2); ) {
+      seen.add(current2);
+      let parent = this.subagentParents.get(current2);
+      if (!parent) break;
+      current2 = parent;
+    }
+    return current2;
+  }
+  addTrackedId(map, owner, itemId) {
+    let set = map.get(owner);
+    set || (set = /* @__PURE__ */ new Set(), map.set(owner, set)), set.add(itemId);
+  }
+  removeTrackedId(map, owner, itemId) {
+    let set = map.get(owner);
+    set && (set.delete(itemId), set.size === 0 && map.delete(owner));
   }
   dispose() {
-    this.disposed = !0, this.activeTurns.clear(), this.lastNotifiedTurn.clear();
+    this.disposed = !0;
+    for (let pending of this.pendingCompletions.values())
+      clearTimeout(pending.timer);
+    this.pendingCompletions.clear();
+    for (let pending of this.pendingChoices.values())
+      clearTimeout(pending.timer);
+    this.pendingChoices.clear(), this.activeTurns.clear(), this.taskStartTimes.clear(), this.lastNotifiedTurn.clear(), this.activeJobs.clear(), this.activeWorkflows.clear(), this.activeSubagents.clear(), this.subagentParents.clear(), this.activeGoals.clear(), this.activePauses.clear(), this.knownSessions.clear(), this.lastChoiceNotifiedAt.clear();
   }
 };
 
@@ -28554,27 +29124,92 @@ var name8 = "dsh-notify", inject8 = ["typertGateway"], Config5 = Schema5.object(
 });
 function resolveEffectiveDshHome(config) {
   let explicit = typeof config?.dshHome == "string" ? config.dshHome.trim() : "";
-  if (explicit) return path16.resolve(explicit);
+  if (explicit) return path17.resolve(explicit);
   try {
     return resolveDshHome5();
   } catch {
     let envHome = typeof process.env.DSH_HOME == "string" ? process.env.DSH_HOME.trim() : "";
-    return envHome ? path16.resolve(envHome) : path16.join(os4.homedir(), ".dsh");
+    return envHome ? path17.resolve(envHome) : path17.join(os4.homedir(), ".dsh");
   }
 }
 function resolveDataDir2(dshHome, config) {
   let configured = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
-  return configured ? path16.resolve(configured) : path16.join(dshHome, "dsh-notify");
+  return configured ? path17.resolve(configured) : path17.join(dshHome, "dsh-notify");
+}
+function resolveLiveAgent(ctx, sessionId) {
+  try {
+    let agents = typeof ctx?.get == "function" ? ctx.get("agents") : ctx?.agents;
+    if (agents && typeof agents.get == "function")
+      return agents.get(sessionId);
+  } catch {
+  }
+}
+async function queryHostSessionActivity(ctx, sessionId) {
+  if (typeof ctx?.waterfall != "function") return [];
+  try {
+    let result2 = await ctx.waterfall(
+      "workspace/session-activity",
+      { sessionId },
+      () => Promise.resolve([])
+    );
+    return Array.isArray(result2) ? result2 : [];
+  } catch {
+    return [];
+  }
 }
 function apply9(ctx, config = {}) {
   let dshHome = resolveEffectiveDshHome(config), dataDir = resolveDataDir2(dshHome, config), service = new NotifyService({
     dataDir,
-    logger: ctx.logger
+    logger: ctx.logger,
+    getAgent: (sessionId) => resolveLiveAgent(ctx, sessionId),
+    querySessionActivity: (sessionId) => queryHostSessionActivity(ctx, sessionId)
   });
   ctx.effect(() => () => service.dispose(), "dsh-notify: service lifecycle"), typeof ctx.on == "function" && (ctx.on("session/event", (session, event) => {
     service.onSessionEvent(session, event);
   }), ctx.on("session/disposed", (session) => {
     service.onSessionDisposed(session);
+  }), ctx.on("agent/status", (payload) => {
+    service.onAgentStatus(payload);
+  }), ctx.on("agent/inbox/inserted", (payload) => {
+    service.onAgentInboxInserted(payload);
+  }), ctx.on("agent/error", (payload) => {
+    service.onAgentError(payload);
+  }), ctx.on("subagent/start", (info) => {
+    service.onSubagentStart(info);
+  }), ctx.on("subagent/end", (info) => {
+    service.onSubagentEnd(info);
+  }), ctx.on("goal/activation-changed", (payload) => {
+    service.onGoalActivationChanged(payload);
+  }), ctx.on(
+    "approval/request",
+    async (req, next) => {
+      let stop = service.observeApprovalRequest(req);
+      try {
+        return await next();
+      } finally {
+        stop();
+      }
+    },
+    { prepend: !0 }
+  ), ctx.on(
+    "user-questions/request",
+    async (req, next) => {
+      let stop = service.observeUserQuestionsRequest(req);
+      try {
+        return await next();
+      } finally {
+        stop();
+      }
+    },
+    { prepend: !0 }
+  ), ctx.on("agent/paused", (payload) => {
+    service.onAgentPaused(payload);
+  }), ctx.on("agent/resumed", (payload) => {
+    service.onAgentResumed(payload);
+  }), ctx.on("cordis/request-run", (request2) => {
+    service.onCordisRequestRun(request2);
+  }), ctx.on("cordis/request-run-resolved", (resolved) => {
+    service.onCordisRequestRunResolved(resolved);
   })), new NotifyRpcService(ctx, service), ctx.logger?.info?.(`[dsh-notify] active (dataDir=${dataDir})`);
 }
 
@@ -28918,7 +29553,7 @@ __export(host_exports9, {
   name: () => name11
 });
 import os5 from "node:os";
-import path18 from "node:path";
+import path19 from "node:path";
 import Schema7 from "@deepseek-ai/schemastery";
 import { resolveDshHome as resolveDshHome7 } from "@deepseek-ai/dsh-home-paths";
 
@@ -29125,8 +29760,8 @@ var _call_dec8, _a8, _init8, OutputStyleRpcService = class extends (_a8 = Typert
 _init8 = __decoratorStart(_a8), __decorateElement(_init8, 1, "call", _call_dec8, OutputStyleRpcService), __decoratorMetadata(_init8, OutputStyleRpcService);
 
 // packages/modules/output-style/src/host/settings.ts
-import fs12 from "node:fs";
-import path17 from "node:path";
+import fs13 from "node:fs";
+import path18 from "node:path";
 function normalizeStyle(value) {
   if (typeof value != "string") return;
   let lower = value.trim().toLowerCase();
@@ -29145,13 +29780,13 @@ var OutputStyleSettingsStore = class {
   filePath;
   cache = null;
   constructor(dataDir) {
-    this.filePath = dataDir && dataDir !== ":memory:" ? path17.join(dataDir, "settings.json") : null;
+    this.filePath = dataDir && dataDir !== ":memory:" ? path18.join(dataDir, "settings.json") : null;
   }
   get() {
     if (!this.cache) {
       let raw = {};
       try {
-        this.filePath && fs12.existsSync(this.filePath) && (raw = JSON.parse(fs12.readFileSync(this.filePath, "utf8")));
+        this.filePath && fs13.existsSync(this.filePath) && (raw = JSON.parse(fs13.readFileSync(this.filePath, "utf8")));
       } catch {
         raw = {};
       }
@@ -29181,19 +29816,19 @@ var OutputStyleSettingsStore = class {
   }
   persist(value) {
     if (!this.filePath) return;
-    fs12.mkdirSync(path17.dirname(this.filePath), { recursive: !0 });
+    fs13.mkdirSync(path18.dirname(this.filePath), { recursive: !0 });
     let text = `${JSON.stringify(value, null, 2)}
 `, tmp = `${this.filePath}.tmp-${process.pid}-${Date.now()}`;
     try {
-      fs12.writeFileSync(tmp, text, "utf8");
+      fs13.writeFileSync(tmp, text, "utf8");
       try {
-        fs12.renameSync(tmp, this.filePath);
+        fs13.renameSync(tmp, this.filePath);
       } catch {
-        fs12.writeFileSync(this.filePath, text, "utf8");
+        fs13.writeFileSync(this.filePath, text, "utf8");
       }
     } finally {
       try {
-        fs12.existsSync(tmp) && fs12.unlinkSync(tmp);
+        fs13.existsSync(tmp) && fs13.unlinkSync(tmp);
       } catch {
       }
     }
@@ -29206,14 +29841,14 @@ var name11 = "dsh-output-style", inject10 = ["systemPrompt", "typertGateway"], C
 });
 function resolveDataDir3(configured) {
   let explicit = configured?.trim();
-  if (explicit) return path18.resolve(explicit);
+  if (explicit) return path19.resolve(explicit);
   let home2;
   try {
     home2 = resolveDshHome7();
   } catch {
-    home2 = process.env.DSH_HOME?.trim() || path18.join(os5.homedir(), ".dsh");
+    home2 = process.env.DSH_HOME?.trim() || path19.join(os5.homedir(), ".dsh");
   }
-  return path18.join(home2, "dsh-output-style");
+  return path19.join(home2, "dsh-output-style");
 }
 var OutputStyleService = class {
   constructor(ctx, store) {
@@ -29563,7 +30198,7 @@ __export(host_exports11, {
   name: () => name13
 });
 import os6 from "node:os";
-import path23 from "node:path";
+import path24 from "node:path";
 import Schema8 from "@deepseek-ai/schemastery";
 import { resolveAgentsHome as resolveAgentsHome2, resolveDshHome as resolveDshHome8 } from "@deepseek-ai/dsh-home-paths";
 
@@ -29760,9 +30395,9 @@ function normalizeOverride(raw) {
 }
 
 // packages/modules/skill-manager/src/host/skill-manager.ts
-import fs13 from "node:fs/promises";
+import fs14 from "node:fs/promises";
 import { existsSync as existsSync4 } from "node:fs";
-import path20 from "node:path";
+import path21 from "node:path";
 import { spawn as spawn3 } from "node:child_process";
 
 // packages/modules/skill-manager/src/core/frontmatter.ts
@@ -29889,7 +30524,7 @@ ${body}
 }
 
 // packages/modules/skill-manager/src/core/policy.ts
-import path19 from "node:path";
+import path20 from "node:path";
 
 // packages/modules/skill-manager/src/core/market.ts
 var AWESOME_DSH_SKILLS_ENDPOINTS = [
@@ -29994,7 +30629,7 @@ var EMPTY_STATE = {
 function normalizePathKey2(rawPath, platform4 = process.platform) {
   let trimmed = rawPath.trim();
   if (!trimmed) return "";
-  let resolved = platform4 === "win32" ? path19.win32.resolve(trimmed).replaceAll("\\", "/") : path19.posix.resolve(trimmed), withoutTrailing = resolved.length > 1 && !/^[A-Za-z]:\/$/.test(resolved) ? resolved.replace(/\/+$/, "") : resolved;
+  let resolved = platform4 === "win32" ? path20.win32.resolve(trimmed).replaceAll("\\", "/") : path20.posix.resolve(trimmed), withoutTrailing = resolved.length > 1 && !/^[A-Za-z]:\/$/.test(resolved) ? resolved.replace(/\/+$/, "") : resolved;
   return platform4 === "win32" ? withoutTrailing.toLowerCase() : withoutTrailing;
 }
 function buildSkillKey(input, platform4 = process.platform) {
@@ -30139,7 +30774,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   constructor(ctx, store, options) {
     this.ctx = ctx;
     this.store = store;
-    this.dshSkillsDir = path20.join(path20.resolve(options.dshHome), "skills"), this.agentsSkillsDir = path20.join(path20.resolve(options.agentsHome), "skills");
+    this.dshSkillsDir = path21.join(path21.resolve(options.dshHome), "skills"), this.agentsSkillsDir = path21.join(path21.resolve(options.agentsHome), "skills");
   }
   invalidateRegistry = null;
   origList = null;
@@ -30278,7 +30913,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
           let exists3 = await isExistingDirectory(ws.path), overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = exists3 ? await this.countProjectSkills(ws.path) : 0;
           byKey.set(key, {
             id: String(ws.id ?? key),
-            title: String(ws.title || path20.basename(ws.path) || ws.path),
+            title: String(ws.title || path21.basename(ws.path) || ws.path),
             path: ws.path,
             canonicalKey: key,
             origin: "registry",
@@ -30296,7 +30931,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       let exists3 = await isExistingDirectory(custom.path), overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = exists3 ? await this.countProjectSkills(custom.path) : 0;
       byKey.set(key, {
         id: `custom:${key}`,
-        title: custom.title || path20.basename(custom.path) || custom.path,
+        title: custom.title || path21.basename(custom.path) || custom.path,
         path: custom.path,
         canonicalKey: key,
         origin: "custom",
@@ -30311,7 +30946,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       let exists3 = await isExistingDirectory(record2.path), projectSkillCount = exists3 ? await this.countProjectSkills(record2.path) : 0;
       byKey.set(key, {
         id: `policy:${key}`,
-        title: record2.title || path20.basename(record2.path) || record2.path,
+        title: record2.title || path21.basename(record2.path) || record2.path,
         path: record2.path,
         canonicalKey: key,
         origin: "custom",
@@ -30328,7 +30963,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
         let overrides = state.workspaces[key]?.overrides ?? {}, projectSkillCount = await this.countProjectSkills(defaultDir);
         byKey.set(key, {
           id: `default:${key}`,
-          title: path20.basename(defaultDir) || defaultDir,
+          title: path21.basename(defaultDir) || defaultDir,
           path: defaultDir,
           canonicalKey: key,
           origin: "default",
@@ -30346,8 +30981,8 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
    * or a specific Workspace (`workspacePath = '/abs/path'`).
    */
   async getCatalog(rawWorkspacePath) {
-    let workspaces = await this.listWorkspaces(), workspacePath = typeof rawWorkspacePath == "string" && rawWorkspacePath.trim() ? path20.resolve(rawWorkspacePath.trim()) : null, workspaceCanonicalKey = workspacePath ? normalizePathKey2(workspacePath) : null, matchedWorkspace = workspaceCanonicalKey ? workspaces.find((ws) => ws.canonicalKey === workspaceCanonicalKey) : void 0, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, state = this.store.getState(), rootSpecs = [], projectDshSkillsDir, projectAgentsSkillsDir;
-    projectRoot && (projectDshSkillsDir = path20.join(projectRoot, ".dsh", "skills"), projectAgentsSkillsDir = path20.join(projectRoot, ".agents", "skills"), rootSpecs.push(
+    let workspaces = await this.listWorkspaces(), workspacePath = typeof rawWorkspacePath == "string" && rawWorkspacePath.trim() ? path21.resolve(rawWorkspacePath.trim()) : null, workspaceCanonicalKey = workspacePath ? normalizePathKey2(workspacePath) : null, matchedWorkspace = workspaceCanonicalKey ? workspaces.find((ws) => ws.canonicalKey === workspaceCanonicalKey) : void 0, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, state = this.store.getState(), rootSpecs = [], projectDshSkillsDir, projectAgentsSkillsDir;
+    projectRoot && (projectDshSkillsDir = path21.join(projectRoot, ".dsh", "skills"), projectAgentsSkillsDir = path21.join(projectRoot, ".agents", "skills"), rootSpecs.push(
       { dir: projectDshSkillsDir, source: "project-dsh", rank: 100 },
       { dir: projectAgentsSkillsDir, source: "project-agents", rank: 200 }
     )), rootSpecs.push(
@@ -30447,7 +31082,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     };
     return {
       workspacePath,
-      workspaceTitle: matchedWorkspace?.title ?? (workspacePath ? path20.basename(workspacePath) || workspacePath : null),
+      workspaceTitle: matchedWorkspace?.title ?? (workspacePath ? path21.basename(workspacePath) || workspacePath : null),
       workspaceCanonicalKey,
       workspaces,
       skills: items,
@@ -30470,7 +31105,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
     let content = "", files = [];
     if (item.path)
       try {
-        let raw = await fs13.readFile(item.path, "utf8"), parsed = parseSkillDocument(raw);
+        let raw = await fs14.readFile(item.path, "utf8"), parsed = parseSkillDocument(raw);
         content = parsed.ok ? parsed.body : raw;
       } catch {
       }
@@ -30478,7 +31113,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       let regDef = await this.readUnfilteredRegistrySkillDetail(item.name, workspacePath ?? void 0);
       regDef?.content && (content = regDef.content);
     }
-    return item.baseDir && item.format === "directory" ? files = await listRelativeFiles(item.baseDir, MAX_BUNDLE_FILES) : item.path && (files = [path20.basename(item.path)]), {
+    return item.baseDir && item.format === "directory" ? files = await listRelativeFiles(item.baseDir, MAX_BUNDLE_FILES) : item.path && (files = [path21.basename(item.path)]), {
       key: item.key,
       name: item.name,
       description: item.description,
@@ -30506,7 +31141,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   async toggleSkill(params) {
     let key = params.key.trim();
     if (!key) throw new Error("Skill key is required.");
-    let workspacePath = params.workspacePath?.trim() ? path20.resolve(params.workspacePath.trim()) : null;
+    let workspacePath = params.workspacePath?.trim() ? path21.resolve(params.workspacePath.trim()) : null;
     return this.store.update((current2) => {
       if (!workspacePath)
         return setGlobalSkillEnabled(current2, key, params.enabled);
@@ -30516,7 +31151,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   }
   /** Explicitly set a workspace override (`inherit` / `enabled` / `disabled`). */
   async setWorkspaceOverride(params) {
-    let key = params.key.trim(), workspacePath = path20.resolve(params.workspacePath.trim());
+    let key = params.key.trim(), workspacePath = path21.resolve(params.workspacePath.trim());
     if (!key || !workspacePath) throw new Error("Both skill key and workspacePath are required.");
     return this.store.update(
       (current2) => setWorkspaceSkillOverride(current2, workspacePath, key, params.override, params.workspaceTitle)
@@ -30524,12 +31159,12 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   }
   /** Reset all per-workspace overrides for one workspace back to global defaults. */
   async resetWorkspace(workspacePath) {
-    let resolved = path20.resolve(workspacePath.trim());
+    let resolved = path21.resolve(workspacePath.trim());
     return this.store.update((current2) => resetWorkspaceOverrides(current2, resolved)), this.notifySkillsChanged(), this.getCatalog(resolved);
   }
   /** Register a custom workspace directory for per-workspace skill management. */
   async addCustomWorkspace(rawPath, title) {
-    let resolved = path20.resolve(rawPath.trim());
+    let resolved = path21.resolve(rawPath.trim());
     if (!await isExistingDirectory(resolved))
       throw new Error(`Directory does not exist or is not accessible: ${resolved}`);
     let canonical2 = normalizePathKey2(resolved);
@@ -30543,7 +31178,7 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
   }
   /** Remove a custom workspace bookmark (also resets its overrides if requested). */
   async removeCustomWorkspace(rawPath) {
-    let resolved = path20.resolve(rawPath.trim()), canonical2 = normalizePathKey2(resolved);
+    let resolved = path21.resolve(rawPath.trim()), canonical2 = normalizePathKey2(resolved);
     return this.store.update((current2) => {
       let next = resetWorkspaceOverrides(current2, resolved);
       return next.customWorkspaces = next.customWorkspaces.filter((w) => normalizePathKey2(w.path) !== canonical2), next;
@@ -30557,23 +31192,23 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
    * directory elsewhere on disk is NEVER modified or deleted.
    */
   async uninstallSkill(params) {
-    let workspacePath = params.workspacePath?.trim() ? path20.resolve(params.workspacePath.trim()) : null, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, item = (await this.getCatalog(workspacePath)).skills.find((s) => s.key === params.key);
+    let workspacePath = params.workspacePath?.trim() ? path21.resolve(params.workspacePath.trim()) : null, projectRoot = workspacePath ? await findGitProjectRoot(workspacePath) : void 0, item = (await this.getCatalog(workspacePath)).skills.find((s) => s.key === params.key);
     if (!item)
       throw new Error(`Skill "${params.key}" not found.`);
     if (!item.removable || !item.entryPath)
       throw new Error(`Skill "${item.name}" is built-in or read-only and cannot be uninstalled (you can disable it instead).`);
-    let entryPath = path20.resolve(item.entryPath);
+    let entryPath = path21.resolve(item.entryPath);
     if (!this.isAllowedRemovablePath(entryPath, projectRoot))
       throw new Error(`Refusing to uninstall path outside managed skill roots: ${entryPath}`);
-    if (path20.basename(entryPath) === ".system")
+    if (path21.basename(entryPath) === ".system")
       throw new Error('Refusing to remove protected ".system" directory.');
-    let wasSymlink = !1, info = await fs13.lstat(entryPath);
+    let wasSymlink = !1, info = await fs14.lstat(entryPath);
     if (info.isSymbolicLink())
       wasSymlink = !0, await removeSymlinkOrJunction(entryPath);
     else if (info.isDirectory())
-      await fs13.rm(entryPath, { recursive: !0, force: !0 });
+      await fs14.rm(entryPath, { recursive: !0, force: !0 });
     else if (info.isFile())
-      await fs13.rm(entryPath, { force: !0 });
+      await fs14.rm(entryPath, { force: !0 });
     else
       throw new Error(`Unsupported filesystem entry type at ${entryPath}`);
     return this.store.update((current2) => purgeSkillKey(current2, item.key)), this.notifySkillsChanged(), {
@@ -30591,45 +31226,45 @@ var SYNC_PROVIDER_NAME = "dsh-skill-manager-sync", MAX_BUNDLE_FILES = 64, SkillM
       content: input.content,
       modelInvocable: input.modelInvocable,
       userInvocable: input.userInvocable
-    }), skillName = input.name.trim(), workspacePath = input.workspacePath?.trim() ? path20.resolve(input.workspacePath.trim()) : null, targetRoot = this.dshSkillsDir;
+    }), skillName = input.name.trim(), workspacePath = input.workspacePath?.trim() ? path21.resolve(input.workspacePath.trim()) : null, targetRoot = this.dshSkillsDir;
     if (input.target === "workspace") {
       if (!workspacePath) throw new Error("Select a workspace before creating a workspace-scoped skill.");
       let projectRoot = await findGitProjectRoot(workspacePath);
-      targetRoot = path20.join(projectRoot, ".dsh", "skills");
+      targetRoot = path21.join(projectRoot, ".dsh", "skills");
     }
-    let skillDir = path20.join(targetRoot, skillName);
+    let skillDir = path21.join(targetRoot, skillName);
     if (!isDirectChildOfRoot(targetRoot, skillDir))
       throw new Error(`Invalid skill directory path: ${skillDir}`);
     if (existsSync4(skillDir))
       throw new Error(`A skill named "${skillName}" already exists in ${targetRoot}.`);
-    await fs13.mkdir(skillDir, { recursive: !0 });
-    let skillFile = path20.join(skillDir, "SKILL.md");
-    return await fs13.writeFile(skillFile, markdown, "utf8"), this.notifySkillsChanged(), {
+    await fs14.mkdir(skillDir, { recursive: !0 });
+    let skillFile = path21.join(skillDir, "SKILL.md");
+    return await fs14.writeFile(skillFile, markdown, "utf8"), this.notifySkillsChanged(), {
       createdPath: skillFile,
       catalog: await this.getCatalog(workspacePath)
     };
   }
   /** Open a managed skill directory or root in the host OS file manager. */
   async openSkillDirectory(targetPath, workspacePath) {
-    let resolved = path20.resolve(targetPath.trim()), projectRoot = workspacePath?.trim() ? await findGitProjectRoot(path20.resolve(workspacePath.trim())) : void 0, allowedRoots = this.getAllowedRoots(projectRoot), resolvedKey = normalizePathKey2(resolved);
+    let resolved = path21.resolve(targetPath.trim()), projectRoot = workspacePath?.trim() ? await findGitProjectRoot(path21.resolve(workspacePath.trim())) : void 0, allowedRoots = this.getAllowedRoots(projectRoot), resolvedKey = normalizePathKey2(resolved);
     if (!allowedRoots.some((root) => {
       let rk = normalizePathKey2(root);
       return resolvedKey === rk || resolvedKey.startsWith(`${rk}/`);
     }))
       throw new Error(`Refusing to open path outside skill directories: ${resolved}`);
-    return await fs13.mkdir(resolved, { recursive: !0 }), openNativeDirectory(resolved), { opened: resolved };
+    return await fs14.mkdir(resolved, { recursive: !0 }), openNativeDirectory(resolved), { opened: resolved };
   }
   getAllowedRoots(projectRoot) {
     let roots = [this.dshSkillsDir, this.agentsSkillsDir];
-    return projectRoot && roots.push(path20.join(projectRoot, ".dsh", "skills"), path20.join(projectRoot, ".agents", "skills")), roots;
+    return projectRoot && roots.push(path21.join(projectRoot, ".dsh", "skills"), path21.join(projectRoot, ".agents", "skills")), roots;
   }
   isAllowedRemovablePath(entryPath, projectRoot) {
     return this.getAllowedRoots(projectRoot).some((root) => isDirectChildOfRoot(root, entryPath));
   }
   async countProjectSkills(workspacePath) {
     let projectRoot = await findGitProjectRoot(workspacePath), [dshRes, agentsRes] = await Promise.all([
-      scanSkillRoot({ dir: path20.join(projectRoot, ".dsh", "skills"), source: "project-dsh", rank: 100 }),
-      scanSkillRoot({ dir: path20.join(projectRoot, ".agents", "skills"), source: "project-agents", rank: 200 })
+      scanSkillRoot({ dir: path21.join(projectRoot, ".dsh", "skills"), source: "project-dsh", rank: 100 }),
+      scanSkillRoot({ dir: path21.join(projectRoot, ".agents", "skills"), source: "project-agents", rank: 200 })
     ]);
     return dshRes.skills.length + agentsRes.skills.length;
   }
@@ -30700,27 +31335,27 @@ function sourceRank(source) {
 }
 async function isExistingDirectory(dirPath) {
   try {
-    return (await fs13.stat(dirPath)).isDirectory();
+    return (await fs14.stat(dirPath)).isDirectory();
   } catch {
     return !1;
   }
 }
 async function findGitProjectRoot(cwd) {
-  let current2 = path20.resolve(cwd);
+  let current2 = path21.resolve(cwd);
   for (; ; ) {
     try {
-      return await fs13.access(path20.join(current2, ".git")), current2;
+      return await fs14.access(path21.join(current2, ".git")), current2;
     } catch {
     }
-    let parent = path20.dirname(current2);
-    if (parent === current2) return path20.resolve(cwd);
+    let parent = path21.dirname(current2);
+    if (parent === current2) return path21.resolve(cwd);
     current2 = parent;
   }
 }
 async function scanSkillRoot(root) {
   let skills = [], diagnostics = [], entries;
   try {
-    entries = await fs13.readdir(root.dir, { withFileTypes: !0, encoding: "utf8" });
+    entries = await fs14.readdir(root.dir, { withFileTypes: !0, encoding: "utf8" });
   } catch (error) {
     return error?.code === "ENOENT" || error?.code === "ENOTDIR" ? { skills, diagnostics } : (diagnostics.push({
       path: root.dir,
@@ -30731,11 +31366,11 @@ async function scanSkillRoot(root) {
   }
   for (let entry2 of entries.sort((a, b) => a.name.localeCompare(b.name))) {
     if (root.skipSystem && entry2.name === ".system") continue;
-    let entryPath = path20.join(root.dir, entry2.name), isSymlink = entry2.isSymbolicLink(), symlinkTarget, effectiveType = "other";
+    let entryPath = path21.join(root.dir, entry2.name), isSymlink = entry2.isSymbolicLink(), symlinkTarget, effectiveType = "other";
     if (isSymlink)
       try {
-        symlinkTarget = await fs13.readlink(entryPath);
-        let targetStat = await fs13.stat(entryPath);
+        symlinkTarget = await fs14.readlink(entryPath);
+        let targetStat = await fs14.stat(entryPath);
         targetStat.isDirectory() ? effectiveType = "directory" : targetStat.isFile() && (effectiveType = "file");
       } catch (error) {
         diagnostics.push({
@@ -30752,25 +31387,25 @@ async function scanSkillRoot(root) {
       effectiveType = "file";
     else
       try {
-        isSymlink = (await fs13.lstat(entryPath)).isSymbolicLink();
-        let sinfo = await fs13.stat(entryPath);
+        isSymlink = (await fs14.lstat(entryPath)).isSymbolicLink();
+        let sinfo = await fs14.stat(entryPath);
         sinfo.isDirectory() ? effectiveType = "directory" : sinfo.isFile() && (effectiveType = "file");
       } catch {
         continue;
       }
     let logicalFilePath, baseDir, format;
     if (effectiveType === "directory")
-      logicalFilePath = path20.join(entryPath, "SKILL.md"), baseDir = entryPath, format = "directory";
+      logicalFilePath = path21.join(entryPath, "SKILL.md"), baseDir = entryPath, format = "directory";
     else if (effectiveType === "file" && entry2.name.endsWith(".md"))
       logicalFilePath = entryPath, baseDir = root.dir, format = "file";
     else
       continue;
     let rawContent, resolvedFilePath, sizeBytes;
     try {
-      resolvedFilePath = await fs13.realpath(logicalFilePath);
-      let fileStat = await fs13.stat(resolvedFilePath);
+      resolvedFilePath = await fs14.realpath(logicalFilePath);
+      let fileStat = await fs14.stat(resolvedFilePath);
       if (!fileStat.isFile()) continue;
-      sizeBytes = fileStat.size, rawContent = await fs13.readFile(resolvedFilePath, "utf8");
+      sizeBytes = fileStat.size, rawContent = await fs14.readFile(resolvedFilePath, "utf8");
     } catch (error) {
       if (error?.code === "ENOENT" || error?.code === "ENOTDIR")
         continue;
@@ -30826,7 +31461,7 @@ async function listRelativeFiles(baseDir, limit) {
     if (results.length >= limit) return;
     let entries;
     try {
-      entries = await fs13.readdir(current2, { withFileTypes: !0, encoding: "utf8" });
+      entries = await fs14.readdir(current2, { withFileTypes: !0, encoding: "utf8" });
     } catch {
       return;
     }
@@ -30834,17 +31469,17 @@ async function listRelativeFiles(baseDir, limit) {
       if (results.length >= limit) return;
       if (entry2.name === "node_modules" || entry2.name === ".git") continue;
       let rel = prefix ? `${prefix}/${entry2.name}` : entry2.name;
-      entry2.isDirectory() ? await walk(path20.join(current2, entry2.name), rel) : results.push(rel);
+      entry2.isDirectory() ? await walk(path21.join(current2, entry2.name), rel) : results.push(rel);
     }
   }
   return await walk(baseDir, ""), results;
 }
 async function removeSymlinkOrJunction(linkPath) {
   try {
-    await fs13.unlink(linkPath);
+    await fs14.unlink(linkPath);
   } catch (error) {
     if (process.platform === "win32" && (error?.code === "EPERM" || error?.code === "EISDIR")) {
-      await fs13.rmdir(linkPath);
+      await fs14.rmdir(linkPath);
       return;
     }
     throw error;
@@ -30856,8 +31491,8 @@ function openNativeDirectory(dirPath) {
 
 // packages/modules/skill-manager/src/host/skill-market.ts
 import { createHash as createHash9 } from "node:crypto";
-import fs14 from "node:fs/promises";
-import path21 from "node:path";
+import fs15 from "node:fs/promises";
+import path22 from "node:path";
 var MAX_UPSTREAM_BYTES = 4 * 1024 * 1024, MAX_TREE_BYTES = 8 * 1024 * 1024, MAX_SKILL_BYTES = 8 * 1024 * 1024, MAX_FILE_BYTES = 4 * 1024 * 1024, MAX_FILES = 256, UPSTREAM_TTL_MS = 600 * 1e3, DISK_CACHE_MAX_AGE_MS = 1440 * 60 * 1e3, DISK_CACHE_FILE = "market-catalog-cache.json";
 async function readBounded(response, maxBytes) {
   if (!response.ok)
@@ -30898,7 +31533,7 @@ function manifestFor(tree, directory) {
     }
   }
   for (let [key] of paths) {
-    let parent = path21.posix.dirname(key);
+    let parent = path22.posix.dirname(key);
     if (parent !== "." && paths.get(parent) !== "tree") throw new Error("The upstream skill has an incomplete directory tree.");
   }
   if (!files.some((file) => file.relative === "SKILL.md")) throw new Error("The pinned upstream does not contain SKILL.md.");
@@ -30921,14 +31556,14 @@ function discoverSkills(tree, repository2, directory) {
   ].sort();
 }
 async function exists2(file) {
-  return fs14.lstat(file).then(() => !0, (error) => {
+  return fs15.lstat(file).then(() => !0, (error) => {
     if (error.code === "ENOENT") return !1;
     throw error;
   });
 }
 async function listInstalledSkillNames(skillsRoot) {
   try {
-    let entries = await fs14.readdir(skillsRoot);
+    let entries = await fs15.readdir(skillsRoot);
     return new Set(entries);
   } catch (error) {
     if (error.code === "ENOENT") return /* @__PURE__ */ new Set();
@@ -30951,7 +31586,7 @@ var SkillMarketService = class {
     this.fetchOp = fetchOp;
     this.store = store;
     let trimmed = typeof cacheDir == "string" ? cacheDir.trim() : "";
-    this.cacheFilePath = trimmed && trimmed !== ":memory:" ? path21.join(trimmed, DISK_CACHE_FILE) : null;
+    this.cacheFilePath = trimmed && trimmed !== ":memory:" ? path22.join(trimmed, DISK_CACHE_FILE) : null;
   }
   installing = /* @__PURE__ */ new Set();
   trees = /* @__PURE__ */ new Map();
@@ -30985,7 +31620,7 @@ var SkillMarketService = class {
     if (!(this.diskCacheLoaded || !this.cacheFilePath)) {
       this.diskCacheLoaded = !0;
       try {
-        let raw = await fs14.readFile(this.cacheFilePath, "utf8"), parsed = JSON.parse(raw);
+        let raw = await fs15.readFile(this.cacheFilePath, "utf8"), parsed = JSON.parse(raw);
         typeof parsed?.fetchedAt == "number" && Number.isFinite(parsed.fetchedAt) && Array.isArray(parsed.entries) && parsed.entries.length > 0 && Date.now() - parsed.fetchedAt < DISK_CACHE_MAX_AGE_MS && (this.upstreamCatalog = parsed.entries, this.upstreamFetchedAt = parsed.fetchedAt);
       } catch {
       }
@@ -30994,13 +31629,13 @@ var SkillMarketService = class {
   async writeDiskCache(entries, fetchedAt) {
     if (this.cacheFilePath)
       try {
-        await fs14.mkdir(path21.dirname(this.cacheFilePath), { recursive: !0 });
+        await fs15.mkdir(path22.dirname(this.cacheFilePath), { recursive: !0 });
         let tmp = `${this.cacheFilePath}.${process.pid}.${Date.now()}.tmp`;
-        await fs14.writeFile(tmp, JSON.stringify({ fetchedAt, entries }), "utf8");
+        await fs15.writeFile(tmp, JSON.stringify({ fetchedAt, entries }), "utf8");
         try {
-          await fs14.rename(tmp, this.cacheFilePath);
+          await fs15.rename(tmp, this.cacheFilePath);
         } catch {
-          await fs14.writeFile(this.cacheFilePath, JSON.stringify({ fetchedAt, entries }), "utf8"), await fs14.rm(tmp, { force: !0 }).catch(() => {
+          await fs15.writeFile(this.cacheFilePath, JSON.stringify({ fetchedAt, entries }), "utf8"), await fs15.rm(tmp, { force: !0 }).catch(() => {
           });
         }
       } catch {
@@ -31172,7 +31807,7 @@ var SkillMarketService = class {
     ]);
     signal.throwIfAborted(), this.installing.add(entry2.id);
     try {
-      if (entry2.directory !== "" && await exists2(path21.join(this.skillsRoot, entry2.name)))
+      if (entry2.directory !== "" && await exists2(path22.join(this.skillsRoot, entry2.name)))
         throw new Error(`A global skill named "${entry2.name}" already exists.`);
       let revision = entry2.revision || await this.resolveRevision(entry2.repository, entry2.branch, signal), pinned2 = { repository: entry2.repository, revision }, files = manifestFor(await this.tree(pinned2, signal), entry2.directory), queue = [...files], downloaded = /* @__PURE__ */ new Map(), transfers = new AbortController(), transferSignal = AbortSignal.any([signal, transfers.signal]);
       try {
@@ -31191,26 +31826,26 @@ var SkillMarketService = class {
       if (entry2.directory !== "" && skill.name !== entry2.name)
         throw new Error("The upstream SKILL.md does not match the market entry.");
       let targetName = entry2.directory === "" ? skill.name : entry2.name;
-      if (await exists2(path21.join(this.skillsRoot, targetName)))
+      if (await exists2(path22.join(this.skillsRoot, targetName)))
         throw new Error(`A global skill named "${targetName}" already exists.`);
-      await fs14.mkdir(this.skillsRoot, { recursive: !0 });
-      let rootInfo = await fs14.lstat(this.skillsRoot);
+      await fs15.mkdir(this.skillsRoot, { recursive: !0 });
+      let rootInfo = await fs15.lstat(this.skillsRoot);
       if (!rootInfo.isDirectory() || rootInfo.isSymbolicLink())
         throw new Error("The global skill root is not an ordinary directory.");
-      let root = await fs14.realpath(this.skillsRoot), stage = await fs14.mkdtemp(path21.join(root, ".market-")), target = path21.join(root, targetName);
+      let root = await fs15.realpath(this.skillsRoot), stage = await fs15.mkdtemp(path22.join(root, ".market-")), target = path22.join(root, targetName);
       try {
         for (let file of files) {
           signal.throwIfAborted();
-          let destination = path21.join(stage, ...file.relative.split("/"));
-          await fs14.mkdir(path21.dirname(destination), { recursive: !0 }), await fs14.writeFile(destination, downloaded.get(file.relative), {
+          let destination = path22.join(stage, ...file.relative.split("/"));
+          await fs15.mkdir(path22.dirname(destination), { recursive: !0 }), await fs15.writeFile(destination, downloaded.get(file.relative), {
             flag: "wx",
             mode: file.mode === "100755" ? 493 : 420
           });
         }
         if (signal.throwIfAborted(), await exists2(target)) throw new Error(`A global skill named "${targetName}" already exists.`);
-        await fs14.rename(stage, target);
+        await fs15.rename(stage, target);
       } finally {
-        await fs14.rm(stage, { recursive: !0, force: !0 });
+        await fs15.rm(stage, { recursive: !0, force: !0 });
       }
       return this.onInstalled(), { name: targetName };
     } finally {
@@ -31220,8 +31855,8 @@ var SkillMarketService = class {
 };
 
 // packages/modules/skill-manager/src/host/store.ts
-import fs15 from "node:fs";
-import path22 from "node:path";
+import fs16 from "node:fs";
+import path23 from "node:path";
 var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   filePath;
   state;
@@ -31230,7 +31865,7 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
       this.filePath = null, this.state = structuredClone(EMPTY_STATE);
       return;
     }
-    this.filePath = path22.join(dataDir, STATE_FILE_NAME), this.state = this.loadFromDisk();
+    this.filePath = path23.join(dataDir, STATE_FILE_NAME), this.state = this.loadFromDisk();
   }
   getState() {
     return this.state;
@@ -31242,8 +31877,8 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   loadFromDisk() {
     if (!this.filePath) return structuredClone(EMPTY_STATE);
     try {
-      if (!fs15.existsSync(this.filePath)) return structuredClone(EMPTY_STATE);
-      let raw = fs15.readFileSync(this.filePath, "utf8");
+      if (!fs16.existsSync(this.filePath)) return structuredClone(EMPTY_STATE);
+      let raw = fs16.readFileSync(this.filePath, "utf8");
       return sanitizeState(JSON.parse(raw));
     } catch {
       return structuredClone(EMPTY_STATE);
@@ -31251,17 +31886,17 @@ var STATE_FILE_NAME = "state.json", SkillManagerStore = class {
   }
   saveToDisk(state) {
     if (!this.filePath) return;
-    let dir = path22.dirname(this.filePath);
-    fs15.mkdirSync(dir, { recursive: !0 });
+    let dir = path23.dirname(this.filePath);
+    fs16.mkdirSync(dir, { recursive: !0 });
     let serialized = `${JSON.stringify(state, null, 2)}
 `, tmpPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
-    fs15.writeFileSync(tmpPath, serialized, { encoding: "utf8", mode: 384 });
+    fs16.writeFileSync(tmpPath, serialized, { encoding: "utf8", mode: 384 });
     try {
-      fs15.renameSync(tmpPath, this.filePath);
+      fs16.renameSync(tmpPath, this.filePath);
     } catch {
-      fs15.writeFileSync(this.filePath, serialized, { encoding: "utf8", mode: 384 });
+      fs16.writeFileSync(this.filePath, serialized, { encoding: "utf8", mode: 384 });
       try {
-        fs15.rmSync(tmpPath, { force: !0 });
+        fs16.rmSync(tmpPath, { force: !0 });
       } catch {
       }
     }
@@ -31276,25 +31911,25 @@ var name13 = "dsh-skill-manager", inject12 = ["skills", "typertGateway"], Config
 });
 function resolveDshRoot(configured) {
   let trimmed = typeof configured == "string" ? configured.trim() : "";
-  if (trimmed) return path23.resolve(trimmed);
+  if (trimmed) return path24.resolve(trimmed);
   try {
     return resolveDshHome8();
   } catch {
-    return path23.join(os6.homedir(), ".dsh");
+    return path24.join(os6.homedir(), ".dsh");
   }
 }
 function resolveAgentsRoot(configured) {
   let trimmed = typeof configured == "string" ? configured.trim() : "";
-  if (trimmed) return path23.resolve(trimmed);
+  if (trimmed) return path24.resolve(trimmed);
   try {
     return resolveAgentsHome2();
   } catch {
-    return path23.join(os6.homedir(), ".agents");
+    return path24.join(os6.homedir(), ".agents");
   }
 }
 function resolveDataDir4(configured, dshHome) {
   let trimmed = typeof configured == "string" ? configured.trim() : "";
-  return trimmed || path23.join(dshHome, "dsh-skill-manager");
+  return trimmed || path24.join(dshHome, "dsh-skill-manager");
 }
 function apply14(ctx, config = {}) {
   let dshHome = resolveDshRoot(config.dshHome), agentsHome = resolveAgentsRoot(config.agentsHome), dataDir = resolveDataDir4(config.dataDir, dshHome), store = new SkillManagerStore(dataDir), skillManager = new SkillManagerService(ctx, store, { dshHome, agentsHome }), skillMarket = new SkillMarketService(
@@ -31318,7 +31953,7 @@ __export(host_exports12, {
   name: () => name14
 });
 import os7 from "node:os";
-import path25 from "node:path";
+import path26 from "node:path";
 import Schema9 from "@deepseek-ai/schemastery";
 import { resolveDshHome as resolveDshHome9 } from "@deepseek-ai/dsh-home-paths";
 
@@ -32241,8 +32876,8 @@ _init11 = __decoratorStart(_a11), __decorateElement(_init11, 1, "call", _call_de
 
 // packages/modules/style-memory/src/host/storage.ts
 import crypto6 from "node:crypto";
-import fs16 from "node:fs";
-import path24 from "node:path";
+import fs17 from "node:fs";
+import path25 from "node:path";
 function clampInt(value, fallback, min, max) {
   return typeof value != "number" || !Number.isFinite(value) ? fallback : Math.max(min, Math.min(max, Math.round(value)));
 }
@@ -32260,9 +32895,9 @@ function normalizeSettings3(raw) {
   };
 }
 function atomicWrite(filePath, content) {
-  fs16.mkdirSync(path24.dirname(filePath), { recursive: !0 });
+  fs17.mkdirSync(path25.dirname(filePath), { recursive: !0 });
   let tempPath = `${filePath}.tmp.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2, 8)}`;
-  fs16.writeFileSync(tempPath, content, "utf8"), fs16.renameSync(tempPath, filePath);
+  fs17.writeFileSync(tempPath, content, "utf8"), fs17.renameSync(tempPath, filePath);
 }
 function safeRolloutFileName(sessionId) {
   let hash2 = crypto6.createHash("sha256").update(sessionId).digest("hex").slice(0, 12);
@@ -32271,7 +32906,7 @@ function safeRolloutFileName(sessionId) {
 var StyleMemoryStorage = class {
   constructor(dataDir) {
     this.dataDir = dataDir;
-    this.statePath = path24.join(dataDir, "state.json"), this.summaryPath = path24.join(dataDir, "memory_summary.md"), this.handbookPath = path24.join(dataDir, "MEMORY.md"), this.rolloutsDir = path24.join(dataDir, "rollouts"), this.notesMarkdownPath = path24.join(dataDir, "notes", "ad_hoc.md"), this.state = this.loadState(), this.loadRollouts(), this.summaryMarkdown = this.readTextFile(this.summaryPath), this.handbookMarkdown = this.readTextFile(this.handbookPath);
+    this.statePath = path25.join(dataDir, "state.json"), this.summaryPath = path25.join(dataDir, "memory_summary.md"), this.handbookPath = path25.join(dataDir, "MEMORY.md"), this.rolloutsDir = path25.join(dataDir, "rollouts"), this.notesMarkdownPath = path25.join(dataDir, "notes", "ad_hoc.md"), this.state = this.loadState(), this.loadRollouts(), this.summaryMarkdown = this.readTextFile(this.summaryPath), this.handbookMarkdown = this.readTextFile(this.handbookPath);
   }
   statePath;
   summaryPath;
@@ -32284,14 +32919,14 @@ var StyleMemoryStorage = class {
   handbookMarkdown = "";
   readTextFile(filePath) {
     try {
-      return fs16.readFileSync(filePath, "utf8");
+      return fs17.readFileSync(filePath, "utf8");
     } catch {
       return "";
     }
   }
   loadState() {
     try {
-      let raw = JSON.parse(fs16.readFileSync(this.statePath, "utf8")), notes = Array.isArray(raw.notes) ? raw.notes.filter(
+      let raw = JSON.parse(fs17.readFileSync(this.statePath, "utf8")), notes = Array.isArray(raw.notes) ? raw.notes.filter(
         (n) => !!(n && typeof n.id == "string" && typeof n.text == "string" && typeof n.createdAt == "number")
       ) : [];
       return {
@@ -32312,10 +32947,10 @@ var StyleMemoryStorage = class {
     }
   }
   loadRollouts() {
-    if (this.rollouts.clear(), !fs16.existsSync(this.rolloutsDir)) return;
+    if (this.rollouts.clear(), !fs17.existsSync(this.rolloutsDir)) return;
     let entries;
     try {
-      entries = fs16.readdirSync(this.rolloutsDir);
+      entries = fs17.readdirSync(this.rolloutsDir);
     } catch {
       return;
     }
@@ -32323,7 +32958,7 @@ var StyleMemoryStorage = class {
       if (entry2.endsWith(".json"))
         try {
           let parsed = JSON.parse(
-            fs16.readFileSync(path24.join(this.rolloutsDir, entry2), "utf8")
+            fs17.readFileSync(path25.join(this.rolloutsDir, entry2), "utf8")
           );
           parsed && typeof parsed.sessionId == "string" && this.rollouts.set(parsed.sessionId, parsed);
         } catch {
@@ -32383,16 +33018,16 @@ var StyleMemoryStorage = class {
       lastUsedAt: record2.lastUsedAt ?? existing?.lastUsedAt
     };
     return this.rollouts.set(merged2.sessionId, merged2), atomicWrite(
-      path24.join(this.rolloutsDir, safeRolloutFileName(merged2.sessionId)),
+      path25.join(this.rolloutsDir, safeRolloutFileName(merged2.sessionId)),
       JSON.stringify(merged2, null, 2) + `
 `
     ), this.pruneExcessRollouts(), merged2;
   }
   deleteRollout(sessionId) {
     if (!this.rollouts.delete(sessionId)) return !1;
-    let filePath = path24.join(this.rolloutsDir, safeRolloutFileName(sessionId));
+    let filePath = path25.join(this.rolloutsDir, safeRolloutFileName(sessionId));
     try {
-      fs16.rmSync(filePath, { force: !0 });
+      fs17.rmSync(filePath, { force: !0 });
     } catch {
     }
     return !0;
@@ -32410,7 +33045,7 @@ var StyleMemoryStorage = class {
     for (let id of sessionIds) {
       let r = this.rollouts.get(id);
       r && (r.usageCount += 1, r.lastUsedAt = now, atomicWrite(
-        path24.join(this.rolloutsDir, safeRolloutFileName(r.sessionId)),
+        path25.join(this.rolloutsDir, safeRolloutFileName(r.sessionId)),
         JSON.stringify(r, null, 2) + `
 `
       ), changed2 = !0);
@@ -32438,7 +33073,7 @@ var StyleMemoryStorage = class {
       this.deleteRollout(id);
     this.state.notes = [], this.state.lastConsolidatedAt = null, this.state.totalLookups = 0, this.summaryMarkdown = "", this.handbookMarkdown = "";
     try {
-      fs16.rmSync(this.summaryPath, { force: !0 }), fs16.rmSync(this.handbookPath, { force: !0 });
+      fs17.rmSync(this.summaryPath, { force: !0 }), fs17.rmSync(this.handbookPath, { force: !0 });
     } catch {
     }
     this.persistState();
@@ -32451,14 +33086,14 @@ var name14 = PLUGIN_ID, inject13 = ["systemPrompt", "typertGateway"], Config10 =
 });
 function resolveDataDir5(configured) {
   let explicit = configured?.trim();
-  if (explicit) return path25.resolve(explicit);
+  if (explicit) return path26.resolve(explicit);
   let home2;
   try {
     home2 = resolveDshHome9();
   } catch {
-    home2 = process.env.DSH_HOME?.trim() || path25.join(os7.homedir(), ".dsh");
+    home2 = process.env.DSH_HOME?.trim() || path26.join(os7.homedir(), ".dsh");
   }
-  return path25.join(home2, PLUGIN_ID);
+  return path26.join(home2, PLUGIN_ID);
 }
 function registerTools(scope, service) {
   let tools = scope?.tools ?? scope?.get?.("tools");
@@ -32590,7 +33225,7 @@ __export(host_exports13, {
   inject: () => inject14,
   name: () => name15
 });
-import path27 from "node:path";
+import path28 from "node:path";
 import Schema10 from "@deepseek-ai/schemastery";
 import { resolveDshHome as resolveDshHome10 } from "@deepseek-ai/dsh-home-paths";
 import { AgentToolRegistry as AgentToolRegistry2 } from "@deepseek-ai/dsh-tools/pipeline";
@@ -33290,8 +33925,8 @@ function hydrateSessionToolSearchState(session) {
 }
 
 // packages/modules/toolsearch/src/host/settings.ts
-import fs17 from "node:fs";
-import path26 from "node:path";
+import fs18 from "node:fs";
+import path27 from "node:path";
 var DEFAULT_TOOLSEARCH_SETTINGS = {
   mode: "off",
   deferPolicy: "core-resident",
@@ -33343,7 +33978,7 @@ var ToolSearchSettingsStore = class {
   loaded = !1;
   cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
   constructor(homeDir) {
-    this.homeDir = homeDir, this.filePath = homeDir && homeDir !== ":memory:" ? path26.join(homeDir, "settings.json") : null;
+    this.homeDir = homeDir, this.filePath = homeDir && homeDir !== ":memory:" ? path27.join(homeDir, "settings.json") : null;
   }
   ensureLoaded() {
     if (!this.loaded) {
@@ -33352,11 +33987,11 @@ var ToolSearchSettingsStore = class {
         return;
       }
       try {
-        if (!fs17.existsSync(this.filePath)) {
+        if (!fs18.existsSync(this.filePath)) {
           this.cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
           return;
         }
-        let raw = fs17.readFileSync(this.filePath, "utf8");
+        let raw = fs18.readFileSync(this.filePath, "utf8");
         this.cache = normalizeToolSearchSettings(JSON.parse(raw));
       } catch {
         this.cache = cloneSettings(DEFAULT_TOOLSEARCH_SETTINGS);
@@ -33365,20 +34000,20 @@ var ToolSearchSettingsStore = class {
   }
   persist() {
     if (!this.filePath) return;
-    let dir = path26.dirname(this.filePath);
-    fs17.mkdirSync(dir, { recursive: !0 });
+    let dir = path27.dirname(this.filePath);
+    fs18.mkdirSync(dir, { recursive: !0 });
     let serialized = `${JSON.stringify(this.cache, null, 2)}
 `, tmpPath = `${this.filePath}.tmp-${process.pid}-${Date.now()}`;
     try {
-      fs17.writeFileSync(tmpPath, serialized, "utf8");
+      fs18.writeFileSync(tmpPath, serialized, "utf8");
       try {
-        fs17.renameSync(tmpPath, this.filePath);
+        fs18.renameSync(tmpPath, this.filePath);
       } catch {
-        fs17.writeFileSync(this.filePath, serialized, "utf8");
+        fs18.writeFileSync(this.filePath, serialized, "utf8");
       }
     } finally {
       try {
-        fs17.existsSync(tmpPath) && fs17.unlinkSync(tmpPath);
+        fs18.existsSync(tmpPath) && fs18.unlinkSync(tmpPath);
       } catch {
       }
     }
@@ -34069,7 +34704,7 @@ function resolveDataDir6(config) {
   let configured = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
   if (configured) return configured;
   try {
-    return path27.join(resolveDshHome10(), "dsh-toolsearch");
+    return path28.join(resolveDshHome10(), "dsh-toolsearch");
   } catch {
     return ":memory:";
   }
@@ -34157,7 +34792,7 @@ __export(host_exports14, {
   name: () => name16
 });
 import os8 from "node:os";
-import path32 from "node:path";
+import path33 from "node:path";
 import Schema11 from "@deepseek-ai/schemastery";
 import { resolveDshHome as resolveDshHome11 } from "@deepseek-ai/dsh-home-paths";
 
@@ -34270,7 +34905,7 @@ var _status_dec3, _refreshPricing_dec, _refresh_dec, _snapshot_dec2, _call_dec13
 _init13 = __decoratorStart(_a13), __decorateElement(_init13, 1, "call", _call_dec13, UsageRpcService), __decorateElement(_init13, 1, "snapshot", _snapshot_dec2, UsageRpcService), __decorateElement(_init13, 1, "refresh", _refresh_dec, UsageRpcService), __decorateElement(_init13, 1, "refreshPricing", _refreshPricing_dec, UsageRpcService), __decorateElement(_init13, 1, "status", _status_dec3, UsageRpcService), __decoratorMetadata(_init13, UsageRpcService);
 
 // packages/modules/usage/src/host/service.ts
-import path31 from "node:path";
+import path32 from "node:path";
 
 // packages/modules/usage/src/core/types.ts
 function emptyTokens() {
@@ -34610,11 +35245,11 @@ function buildDashboardSnapshot(params) {
 
 // packages/modules/usage/src/core/index-cache.ts
 import fsp2 from "node:fs/promises";
-import path29 from "node:path";
+import path30 from "node:path";
 
 // packages/modules/usage/src/core/dsh-parser.ts
 import fsp from "node:fs/promises";
-import path28 from "node:path";
+import path29 from "node:path";
 
 // packages/modules/usage/src/core/zstd.ts
 import zlib from "node:zlib";
@@ -34857,15 +35492,15 @@ function selectDshTranscriptName(sessionDir, candidates) {
 }
 async function discoverDshSessionFiles(dshHome, signal) {
   signal?.throwIfAborted();
-  let sessionsRoot = path28.join(dshHome, "sessions"), projects = await safeReaddir2(sessionsRoot);
+  let sessionsRoot = path29.join(dshHome, "sessions"), projects = await safeReaddir2(sessionsRoot);
   if (signal?.throwIfAborted(), projects.length === 0) return [];
-  let projectDirs = projects.filter((entry2) => entry2.isDirectory()).map((entry2) => path28.join(sessionsRoot, entry2.name)), perProject = await mapWithConcurrency(
+  let projectDirs = projects.filter((entry2) => entry2.isDirectory()).map((entry2) => path29.join(sessionsRoot, entry2.name)), perProject = await mapWithConcurrency(
     projectDirs,
     async (projectDir) => {
       signal?.throwIfAborted();
       let sessions = await safeReaddir2(projectDir);
       signal?.throwIfAborted();
-      let sessionDirs = sessions.filter((entry2) => entry2.isDirectory()).map((entry2) => path28.join(projectDir, entry2.name));
+      let sessionDirs = sessions.filter((entry2) => entry2.isDirectory()).map((entry2) => path29.join(projectDir, entry2.name));
       return mapWithConcurrency(
         sessionDirs,
         async (sessionDir) => {
@@ -34877,7 +35512,7 @@ async function discoverDshSessionFiles(dshHome, signal) {
           );
           if (matching.length === 0) return [];
           if (matching.length === 1) {
-            let full = path28.join(sessionDir, matching[0].name);
+            let full = path29.join(sessionDir, matching[0].name);
             try {
               let stat3 = await fsp.stat(full);
               return stat3.isFile() ? [
@@ -34895,7 +35530,7 @@ async function discoverDshSessionFiles(dshHome, signal) {
           let ranked = (await mapWithConcurrency(
             matching,
             async (artifact) => {
-              let full = path28.join(sessionDir, artifact.name);
+              let full = path29.join(sessionDir, artifact.name);
               try {
                 let stat3 = await fsp.stat(full);
                 return stat3.isFile() ? {
@@ -35038,7 +35673,7 @@ function parseDshTranscriptText(text, filePath, sig, signal) {
     let key = item.tuple[1];
     seenKeys.has(key) || (seenKeys.add(key), seedComplete && (inheritedThrough >= 0 && item.line <= inheritedThrough || seedLength !== null && (item.seq === null || item.seq < seedLength) || events3.push(item.tuple)));
   }
-  return sessionId || (sessionId = normalizeSessionId(path28.basename(path28.dirname(filePath)))), {
+  return sessionId || (sessionId = normalizeSessionId(path29.basename(path29.dirname(filePath)))), {
     filePath,
     sig,
     sessionId,
@@ -35090,7 +35725,7 @@ function isParsedSessionSummary(filePath, value) {
 }
 var atomicWriteSeq = 0;
 async function writeAtomicJson(filePath, payload) {
-  await fsp2.mkdir(path29.dirname(filePath), { recursive: !0 });
+  await fsp2.mkdir(path30.dirname(filePath), { recursive: !0 });
   let tempPath = `${filePath}.${process.pid}.${Date.now()}.${++atomicWriteSeq}.tmp`;
   await fsp2.writeFile(tempPath, JSON.stringify(payload), "utf8");
   try {
@@ -35204,7 +35839,7 @@ var SessionIndexCache = class {
 
 // packages/modules/usage/src/core/pricing-engine.ts
 import fsp3 from "node:fs/promises";
-import path30 from "node:path";
+import path31 from "node:path";
 
 // packages/modules/usage/src/core/data/curated-overrides.json
 var curated_overrides_default = {
@@ -36909,7 +37544,7 @@ function validateCatalog(data) {
 }
 var atomicWriteSeq2 = 0;
 async function writeAtomicJson2(filePath, payload) {
-  await fsp3.mkdir(path30.dirname(filePath), { recursive: !0 });
+  await fsp3.mkdir(path31.dirname(filePath), { recursive: !0 });
   let tempPath = `${filePath}.${process.pid}.${Date.now()}.${++atomicWriteSeq2}.tmp`;
   await fsp3.writeFile(tempPath, `${JSON.stringify(payload)}
 `, "utf8");
@@ -37059,9 +37694,9 @@ var DEFAULT_HOT_TTL_MS = 15e3, UsageService = class {
     this.hotTtlMs = options.hotTtlMs ?? DEFAULT_HOT_TTL_MS;
     let persistent = !!(options.dataDir && options.dataDir !== ":memory:");
     this.indexCache = new SessionIndexCache(
-      persistent ? path31.join(options.dataDir, "session-index-v2.json") : null
+      persistent ? path32.join(options.dataDir, "session-index-v2.json") : null
     ), this.pricingEngine = new PricingEngine({
-      ...persistent ? { cachePath: path31.join(options.dataDir, "pricing-cache.json") } : {},
+      ...persistent ? { cachePath: path32.join(options.dataDir, "pricing-cache.json") } : {},
       upstreamUrl: options.pricingUrl || LITELLM_PRICING_URL,
       ...options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}
     });
@@ -37215,17 +37850,17 @@ var name16 = "dsh-usage", inject15 = ["typertGateway"], Config12 = Schema11.obje
 });
 function resolveEffectiveDshHome2(config) {
   let explicit = typeof config?.dshHome == "string" ? config.dshHome.trim() : "";
-  if (explicit) return path32.resolve(explicit);
+  if (explicit) return path33.resolve(explicit);
   try {
     return resolveDshHome11();
   } catch {
     let envHome = typeof process.env.DSH_HOME == "string" ? process.env.DSH_HOME.trim() : "";
-    return envHome ? path32.resolve(envHome) : path32.join(os8.homedir(), ".dsh");
+    return envHome ? path33.resolve(envHome) : path33.join(os8.homedir(), ".dsh");
   }
 }
 function resolveDataDir7(dshHome, config) {
   let configured = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
-  return configured ? path32.resolve(configured) : path32.join(dshHome, "dsh-usage");
+  return configured ? path33.resolve(configured) : path33.join(dshHome, "dsh-usage");
 }
 function apply18(ctx, config = {}) {
   let dshHome = resolveEffectiveDshHome2(config), dataDir = resolveDataDir7(dshHome, config), pricingUrl = typeof config?.pricingUrl == "string" ? config.pricingUrl.trim() : "", service = new UsageService({
@@ -37270,7 +37905,7 @@ async function apply19(ctx, config) {
 }
 
 // packages/bundle/src/host/registry.ts
-var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshHome }) => ({ dataDir: path33.join(dshHome, plugin.name) }), WIRED_HOST_MODULES = [
+var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshHome }) => ({ dataDir: path34.join(dshHome, plugin.name) }), WIRED_HOST_MODULES = [
   { id: "model-hub", plugin: host_exports6, buildConfig: withDataDir(host_exports6) },
   { id: "orchestrator", plugin: host_exports8, buildConfig: withDataDir(host_exports8) },
   { id: "workflow", plugin: workflow_lazy_exports, buildConfig: ({ dshHome }) => ({ dataDir: dshHome }) },
@@ -37303,20 +37938,20 @@ var withHome = ({ dshHome }) => ({ dshHome }), withDataDir = (plugin) => ({ dshH
 ];
 
 // packages/bundle/src/host/store.ts
-import fs18 from "node:fs";
-import path34 from "node:path";
+import fs19 from "node:fs";
+import path35 from "node:path";
 var BundleSettingsStore = class {
   filePath;
   state;
   constructor(dataDir, configDisabled = []) {
-    this.filePath = path34.join(dataDir, "settings.json"), this.state = this.load(configDisabled);
+    this.filePath = path35.join(dataDir, "settings.json"), this.state = this.load(configDisabled);
   }
   load(configDisabled) {
     let base = createDefaultToggleMap();
     for (let id of configDisabled)
       id in MODULE_BY_ID && (base[id] = !1);
     try {
-      let raw = fs18.readFileSync(this.filePath, "utf8"), parsed = JSON.parse(raw);
+      let raw = fs19.readFileSync(this.filePath, "utf8"), parsed = JSON.parse(raw);
       if (parsed && typeof parsed == "object" && parsed.modules && typeof parsed.modules == "object")
         for (let item of MODULE_CATALOG) {
           let val = parsed.modules[item.id];
@@ -37339,14 +37974,14 @@ var BundleSettingsStore = class {
     return this.state = createDefaultToggleMap(), this.save(), this.getToggles();
   }
   save() {
-    let dir = path34.dirname(this.filePath);
-    fs18.mkdirSync(dir, { recursive: !0 });
+    let dir = path35.dirname(this.filePath);
+    fs19.mkdirSync(dir, { recursive: !0 });
     let tmpPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`, payload = {
       version: 1,
       modules: this.state
     };
-    fs18.writeFileSync(tmpPath, `${JSON.stringify(payload, null, 2)}
-`, "utf8"), fs18.renameSync(tmpPath, this.filePath);
+    fs19.writeFileSync(tmpPath, `${JSON.stringify(payload, null, 2)}
+`, "utf8"), fs19.renameSync(tmpPath, this.filePath);
   }
 };
 
@@ -37532,8 +38167,8 @@ var BundleControlService = class {
 import { Remote as Remote14, RemoteError as RemoteError14, TypertRemoteService as TypertRemoteService14 } from "@deepseek-ai/dsh-typert-protocol";
 
 // packages/bundle/src/host/auto-updater.ts
-import fs19 from "node:fs";
-import path35 from "node:path";
+import fs20 from "node:fs";
+import path36 from "node:path";
 var AUTO_UPDATE_PACKAGE_NAME = "better-deepseek-harness", DEFAULT_STARTUP_DELAY_MS = 45e3, DEFAULT_CHECK_INTERVAL_MS = 360 * 60 * 1e3, DEFAULT_RETRY_COOLDOWN_MS = 360 * 60 * 1e3, DEFAULT_TRANSIENT_RETRY_DELAY_MS = 3e4, MAX_TRANSIENT_RETRIES = 3, STATE_FILENAME = "auto-update-state.json", PACKAGE_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i, TRANSIENT_HMR_RE = /HMR transactions cannot be nested|transaction.*in progress|\bbusy\b|\blocked\b/i;
 function isTransientHmrError(message) {
   return typeof message == "string" && TRANSIENT_HMR_RE.test(message);
@@ -37581,7 +38216,7 @@ function pickNewestCompatibleVersion(versions, currentVersion) {
 }
 function readState2(stateFile2) {
   try {
-    let raw = fs19.readFileSync(stateFile2, "utf8"), parsed = JSON.parse(raw);
+    let raw = fs20.readFileSync(stateFile2, "utf8"), parsed = JSON.parse(raw);
     return parsed && typeof parsed == "object" ? parsed : {};
   } catch {
     return {};
@@ -37589,10 +38224,10 @@ function readState2(stateFile2) {
 }
 function writeState(stateFile2, state) {
   try {
-    fs19.mkdirSync(path35.dirname(stateFile2), { recursive: !0 });
+    fs20.mkdirSync(path36.dirname(stateFile2), { recursive: !0 });
     let tmp = `${stateFile2}.tmp-${process.pid}-${Date.now()}`;
-    fs19.writeFileSync(tmp, `${JSON.stringify(state, null, 2)}
-`, "utf8"), fs19.renameSync(tmp, stateFile2);
+    fs20.writeFileSync(tmp, `${JSON.stringify(state, null, 2)}
+`, "utf8"), fs20.renameSync(tmp, stateFile2);
   } catch {
   }
 }
@@ -37641,7 +38276,7 @@ var BundleAutoUpdater = class {
   inFlightPackages = /* @__PURE__ */ new Set();
   disposed = !1;
   constructor(pluginManager, options) {
-    this.pluginManager = pluginManager ?? null, this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.transientRetryDelayMs = options.transientRetryDelayMs ?? DEFAULT_TRANSIENT_RETRY_DELAY_MS, this.maxTransientRetries = options.maxTransientRetries ?? MAX_TRANSIENT_RETRIES, this.stateFile = path35.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
+    this.pluginManager = pluginManager ?? null, this.packageName = options.packageName ?? AUTO_UPDATE_PACKAGE_NAME, this.currentVersion = options.currentVersion ?? (typeof package_default.version == "string" ? package_default.version : "0.0.0"), this.startupDelayMs = options.startupDelayMs ?? DEFAULT_STARTUP_DELAY_MS, this.checkIntervalMs = options.checkIntervalMs ?? DEFAULT_CHECK_INTERVAL_MS, this.retryCooldownMs = options.retryCooldownMs ?? DEFAULT_RETRY_COOLDOWN_MS, this.transientRetryDelayMs = options.transientRetryDelayMs ?? DEFAULT_TRANSIENT_RETRY_DELAY_MS, this.maxTransientRetries = options.maxTransientRetries ?? MAX_TRANSIENT_RETRIES, this.stateFile = path36.join(options.dataDir, STATE_FILENAME), this.now = options.now ?? (() => Date.now()), this.logger = options.logger;
   }
   attachPluginManager(pluginManager, logger) {
     this.pluginManager = pluginManager, logger && (this.logger = logger), pluginManager && !this.disposed ? this.start() : this.stop();
@@ -37954,17 +38589,17 @@ function createSubmodulePlugin(id) {
 }
 function resolveEffectiveDshHome3(config) {
   let explicit = typeof config?.dshHome == "string" ? config.dshHome.trim() : "";
-  if (explicit) return path36.resolve(explicit);
+  if (explicit) return path37.resolve(explicit);
   try {
     return resolveDshHome12();
   } catch {
     let envHome = typeof process.env.DSH_HOME == "string" ? process.env.DSH_HOME.trim() : "";
-    return envHome ? path36.resolve(envHome) : path36.join(os9.homedir(), ".dsh");
+    return envHome ? path37.resolve(envHome) : path37.join(os9.homedir(), ".dsh");
   }
 }
 function resolveDataDir8(dshHome, config) {
   let explicit = typeof config?.dataDir == "string" ? config.dataDir.trim() : "";
-  return explicit ? path36.resolve(explicit) : path36.join(dshHome, "better-deepseek-harness");
+  return explicit ? path37.resolve(explicit) : path37.join(dshHome, "better-deepseek-harness");
 }
 function apply20(ctx, config = {}) {
   let dshHome = resolveEffectiveDshHome3(config), dataDir = resolveDataDir8(dshHome, config), control = new BundleControlService(ctx, {

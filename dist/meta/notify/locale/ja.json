@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "タスク完了通知",
-    "description": "DeepSeek Harness 向けの軽量デスクトップ通知プラグイン。メインセッションのタスク完了時に OS ネイティブ通知（Windows / macOS / Linux）を送信します"
+    "title": "タスク通知",
+    "description": "DeepSeek Harness 向けの軽量デスクトップ通知プラグイン。アプリがバックグラウンドにあり、選択が必要なときや全タスク完了時のみ OS ネイティブ通知を送信し、途中中断では通知しません"
   }
 }
