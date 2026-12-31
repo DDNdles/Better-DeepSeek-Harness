@@ -150,8 +150,8 @@
       "repo": "DDNdles/dsh-notify",
       "branch": "main",
       "prefix": "packages/modules/notify",
-      "commit": "d737e95ad923c53d25f06213b7bcc0abf8328b34",
-      "syncedAt": "2026-12-27T16:49:35.458Z"
+      "commit": "f3065eef3b96a070d916b1d5a898d5e05fe90900",
+      "syncedAt": "2026-12-31T15:24:14.718Z"
     },
     {
       "id": "usage",
