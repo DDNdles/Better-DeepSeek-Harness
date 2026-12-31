@@ -191010,7 +191010,6 @@ await childMain({
 });
 await Promise.all(pending);
 if(transportError) throw transportError;
-return null;
 `;
 }
 function startManagedRun(options) {
@@ -193393,6 +193392,8 @@ var WorkflowService = class {
   quotaAutoResume;
   change = Promise.withResolvers();
   closed = !1;
+  activeUiWaiters = 0;
+  recentUiSeenAt = /* @__PURE__ */ new Map();
   /** 每个 owner 只收敛一次（同一插件实例可能服务多个会话）。 */
   reconciledOwners = /* @__PURE__ */ new Set();
   activatedSessions = /* @__PURE__ */ new Set();
@@ -193517,14 +193518,21 @@ var WorkflowService = class {
   }
   async wait(cursor, signal) {
     let before = this.sequence();
-    return this.closed || before !== cursor ? before : (await Promise.race([this.change.promise, new Promise((resolve, reject) => {
-      let timer = setTimeout(resolve, 25e3), abort = () => {
-        clearTimeout(timer), reject(signal.reason);
-      };
-      signal.addEventListener("abort", abort, { once: !0 }), this.change.promise.finally(() => {
-        clearTimeout(timer), signal.removeEventListener("abort", abort);
-      });
-    })]), this.sequence());
+    if (this.closed || before !== cursor) return before;
+    this.activeUiWaiters += 1;
+    try {
+      await Promise.race([this.change.promise, new Promise((resolve, reject) => {
+        let timer = setTimeout(resolve, 25e3), abort = () => {
+          clearTimeout(timer), reject(signal.reason);
+        };
+        signal.addEventListener("abort", abort, { once: !0 }), this.change.promise.finally(() => {
+          clearTimeout(timer), signal.removeEventListener("abort", abort);
+        });
+      })]);
+    } finally {
+      this.activeUiWaiters = Math.max(0, this.activeUiWaiters - 1);
+    }
+    return this.sequence();
   }
   version = 0;
   sequence() {
@@ -193970,7 +193978,7 @@ ${catalogText}` : "Available DSH models: (none)"), {
       ...subagentModel === void 0 ? {} : { subagentModel },
       ...modelBindings === void 0 ? {} : { modelBindings },
       allowAlways: policy.allowAlways
-    }), origin = options.opts?.origin ?? "tool", usePanelBypassForNeverPolicy = this.hasPanelSubscribers() && isSessionApprovalPolicyNever(this.ctx, agent);
+    }), origin = options.opts?.origin ?? "tool", usePanelBypassForNeverPolicy = this.hasInteractiveApprovalUi(owner) && isSessionApprovalPolicyNever(this.ctx, agent);
     if (origin === "tool" && this.approvalPort?.available() === !0 && !usePanelBypassForNeverPolicy) {
       let toolName = options.opts?.toolName ?? operation, key2 = hostPendingKey(owner, toolName, options.opts?.toolCallId), entry = { key: key2, owner, operation, payload, prepared, parent: agent, signal }, callId = options.opts?.toolCallId;
       callId !== void 0 && callId !== "" && (entry.previewKey = approvalPreviewKey(owner, callId), this.approvalPreviews.set(entry.previewKey, { owner, payload, entry }), this.publish());
@@ -194073,6 +194081,15 @@ ${catalogText}` : "Available DSH models: (none)"), {
   /** WorkflowCenter 是否有人在看：有订阅者时面板就是审批应答者。 */
   hasPanelSubscribers() {
     return this.panels.size > 0;
+  }
+  /** 当前是否有交互式 UI 客户端在监听工作流状态（用于 full-access / policy=never 时回退到插件内审批卡）。 */
+  hasInteractiveApprovalUi(owner) {
+    if (this.hasPanelSubscribers() || this.activeUiWaiters > 0) return !0;
+    if (owner) {
+      let seenAt = this.recentUiSeenAt.get(owner);
+      if (seenAt !== void 0 && Date.now() - seenAt < 45e3) return !0;
+    }
+    return !1;
   }
   previewEntry(owner, id) {
     for (let preview of this.approvalPreviews.values())
@@ -194806,6 +194823,11 @@ ${detail}`);
       };
     });
     if (projection === "tool") return { runs, ...truncated ? { truncated: !0 } : {} };
+    if (owner && (this.recentUiSeenAt.set(owner, Date.now()), this.recentUiSeenAt.size > 128)) {
+      let cutoff = Date.now() - 6e4;
+      for (let [k, ts42] of this.recentUiSeenAt)
+        ts42 < cutoff && this.recentUiSeenAt.delete(k);
+    }
     let uiRows = runs.map((run, idx) => {
       let record = page[idx], events = this.journal.listEvents(run.runId, { types: "all", reportItems: { limit: 0 }, limit: 4e3 }), nodes = this.journal.listNodes(run.runId, { kinds: "all", withResult: !1, limit: 1e3 }), actors = this.journal.listActors(run.runId, { withPersona: !0 }), index = indexEvents(events, this.defaultConcurrency), questions = this.liveQuestions(run.runId), subagents = projectSubagents(record, index, actors, nodes, questions.map((question) => ({ qid: question.qid, actor: question.actor }))), holes = rebuildHoles(this.snapshotSource(), record, index), last = events.at(-1), counts = countNodeStatuses(nodes);
       return {
@@ -195038,7 +195060,7 @@ ${detail}`);
     if (!this.closed) {
       this.closed = !0, this.quotaAutoResume.dispose(), this.concurrencyGovernor.dispose();
       for (let approval of [...this.approvals.values()]) approval.reject(new Error("Workflow plugin unloaded"));
-      this.approvals.clear(), this.hostPending.clear(), this.approvalPreviews.clear(), this.rejectedFills.clear();
+      this.approvals.clear(), this.hostPending.clear(), this.approvalPreviews.clear(), this.recentUiSeenAt.clear(), this.activeUiWaiters = 0, this.rejectedFills.clear();
       for (let disposer of this.sessionRestrictionDisposers.values())
         try {
           disposer();
@@ -195184,7 +195206,11 @@ function transformSkillBody(body) {
 }
 
 // packages/modules/workflow/src/host/command.ts
-var WORKFLOW_COMMAND_USAGE = "Usage: /workflow <what the workflow should do>. Example: /workflow review the uncommitted changes and report only confirmed defects.";
+var WORKFLOW_COMMAND_NAME = "workflow", WORKFLOW_COMMAND_USAGE = "Usage: /workflow <what the workflow should do>. Example: /workflow review the uncommitted changes and report only confirmed defects.";
+function WORKFLOW_COMMAND_DISPLAY(rawInput) {
+  let argumentsText = rawInput.trim();
+  return argumentsText ? `/${WORKFLOW_COMMAND_NAME} ${argumentsText}` : WORKFLOW_COMMAND_USAGE;
+}
 function WORKFLOW_COMMAND_BODY(rawInput) {
   let argumentsText = rawInput.trim();
   return argumentsText ? [
@@ -195664,6 +195690,37 @@ ${body}` : body;
         return currentSettings.triggerMode === "disabled" || !isAutoSubagentModel(currentSettings.defaultSubagentModel) ? "" : service.getAutoModelGuidanceSync?.() ?? "";
       }
     });
+  });
+  let pendingCommandById = /* @__PURE__ */ new Map(), pendingCommandByRef = /* @__PURE__ */ new WeakMap();
+  ctx.effect(() => () => pendingCommandById.clear());
+  let rememberCommandInstruction = (message, instruction) => {
+    if (typeof message?.id == "string" && message.id)
+      for (pendingCommandById.set(message.id, instruction); pendingCommandById.size > 64; ) {
+        let oldest = pendingCommandById.keys().next().value;
+        if (oldest === void 0) break;
+        pendingCommandById.delete(oldest);
+      }
+    message && typeof message == "object" && pendingCommandByRef.set(message, instruction);
+  }, takeCommandInstruction = (message) => {
+    let instruction;
+    return typeof message?.id == "string" && pendingCommandById.has(message.id) && (instruction = pendingCommandById.get(message.id), pendingCommandById.delete(message.id)), message && typeof message == "object" && pendingCommandByRef.has(message) && (instruction ??= pendingCommandByRef.get(message), pendingCommandByRef.delete(message)), instruction;
+  };
+  typeof ctx?.on == "function" && ctx.on("agent/pre-step", async (payload, next) => {
+    let decision = await next();
+    if (!decision || decision.kind === "reject" || payload?.signal?.aborted || !Array.isArray(decision.messages))
+      return decision;
+    let injections = [];
+    for (let message of decision.messages) {
+      let instruction = takeCommandInstruction(message);
+      instruction && injections.push(createUserMessage({
+        content: [{ type: "text", text: instruction }],
+        source: { kind: "dsh-workflow", form: "notice", summary: "/workflow" }
+      }));
+    }
+    return injections.length === 0 ? decision : {
+      ...decision,
+      messages: [...decision.messages, ...injections]
+    };
   }), ctx.commands.find?.(void 0, "workflow") ? ctx.logger.warn("dsh-workflow: a /workflow command is already registered in this profile; skipping the workflow command to avoid replacing it") : ctx.effect(() => ctx.commands.register({
     name: "workflow",
     description: "Design and launch a typed workflow",
@@ -195677,13 +195734,13 @@ ${body}` : body;
       if (!String(rawInput ?? "").trim())
         return { kind: "success", text: WORKFLOW_COMMAND_USAGE };
       typeof agent?.id == "string" && service.activateSession(agent.id);
-      let baseBody = WORKFLOW_COMMAND_BODY(String(rawInput)), autoGuidance = isAutoSubagentModel(service.getSettings().defaultSubagentModel) ? await service.buildAutoModelGuidance?.().catch(() => "") ?? "" : "";
-      return await agent.followup(createUserMessage({
-        content: [{ type: "text", text: autoGuidance ? `${baseBody}
+      let baseBody = WORKFLOW_COMMAND_BODY(String(rawInput)), autoGuidance = isAutoSubagentModel(service.getSettings().defaultSubagentModel) ? await service.buildAutoModelGuidance?.().catch(() => "") ?? "" : "", instructionText = autoGuidance ? `${baseBody}
 ${autoGuidance}
-` : baseBody }],
+` : baseBody, userMessage = createUserMessage({
+        content: [{ type: "text", text: WORKFLOW_COMMAND_DISPLAY(String(rawInput)) }],
         source: { kind: "user" }
-      })), { kind: "success" };
+      });
+      return rememberCommandInstruction(userMessage, instructionText), await agent.followup(userMessage), { kind: "success" };
     }
   })), new WorkflowRpcService(ctx, (endpoint, payload, signal, peer) => dispatch(ctx, service, endpoint, payload, signal, peer));
 }

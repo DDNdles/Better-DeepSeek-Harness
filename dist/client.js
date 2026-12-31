@@ -1719,7 +1719,7 @@ var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primit
 // packages/bundle/package.json
 var package_default = {
   name: "better-deepseek-harness",
-  version: "0.6.2",
+  version: "0.6.3",
   publishConfig: {
     access: "public"
   },
@@ -55269,12 +55269,10 @@ function WorkflowTurnCard(props) {
   const sessionId = typeof props.sessionId === "string" && props.sessionId ? props.sessionId : typeof props.session?.id === "string" ? props.session.id : "";
   const { value, error, refresh } = useWorkflowList(ctx, sessionId);
   const [actionError, setActionError] = (0, import_react48.useState)("");
-  const canApprove = useAccess(props, sessionId, "approve");
   const canStop = useAccess(props, sessionId, "stop");
   const canResume = useAccess(props, sessionId, "resume");
-  const approvals = (value?.approvals ?? []).filter((approval) => approval?.native !== true);
   const runs = selectActiveRuns(value?.runs ?? []).filter((run) => run.ownedByThisSession !== false).slice(0, 3);
-  if (!runs.length && !approvals.length) return null;
+  if (!runs.length) return null;
   const act = async (runId, endpoint) => {
     setActionError("");
     try {
@@ -55286,20 +55284,6 @@ function WorkflowTurnCard(props) {
   };
   return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { "aria-label": t("run.title"), className: "dwf-turncard-list", "data-testid": "workflow-turn-card", children: [
     error || actionError ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-error-banner", children: actionError || error }) : null,
-    approvals.map((approval) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
-      ApprovalCard,
-      {
-        approval,
-        ctx,
-        t,
-        rpc: (endpoint, payload, signal) => rpc12(ctx, sessionId, endpoint, payload, signal),
-        onChanged: refresh,
-        onError: setActionError,
-        disabled: !canApprove,
-        defaultPermission: value?.settings?.defaultSubagentPermission
-      },
-      approval.id
-    )),
     runs.map((run) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       WorkflowTurnRunCard,
       {
@@ -55398,16 +55382,19 @@ function WorkflowInputDock(props) {
   const [selectedRunId, setSelectedRunId] = (0, import_react48.useState)("");
   const [dismissedKey, setDismissedKey] = (0, import_react48.useState)("");
   const [busyRunId, setBusyRunId] = (0, import_react48.useState)("");
+  const [approvalError, setApprovalError] = (0, import_react48.useState)("");
+  const canApprove = useAccess(props, sessionId, "approve");
   const canStop = useAccess(props, sessionId, "stop");
   const canResume = useAccess(props, sessionId, "resume");
+  const approvals = (value?.approvals ?? []).filter((approval) => approval?.native !== true);
   const runs = (0, import_react48.useMemo)(() => selectDockRuns(value?.runs ?? []), [value?.runs]);
   const primary = runs.find((item) => item.runId === selectedRunId) ?? runs[0];
-  if (!sessionId || !primary) return null;
-  const isLive = primary.status === "running" || primary.status === "pending";
-  const terminalKey = `${primary.runId}:${primary.status}:${primary.updatedAt ?? 0}`;
-  if (!isLive && dismissedKey === terminalKey) return null;
-  const primaryView = buildTurnCardView(primary, t);
-  const tone = dockStatusTone(primaryView.status);
+  const isLive = primary ? primary.status === "running" || primary.status === "pending" : false;
+  const terminalKey = primary ? `${primary.runId}:${primary.status}:${primary.updatedAt ?? 0}` : "";
+  const showRun = Boolean(primary && (isLive || dismissedKey !== terminalKey));
+  if (!sessionId || !showRun && approvals.length === 0) return null;
+  const primaryView = showRun && primary ? buildTurnCardView(primary, t) : void 0;
+  const tone = primaryView ? dockStatusTone(primaryView.status) : "is-pending";
   const act = async (runId, endpoint) => {
     setBusyRunId(runId);
     try {
@@ -55418,131 +55405,153 @@ function WorkflowInputDock(props) {
       setBusyRunId("");
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
-    "section",
-    {
-      "aria-label": t("run.title"),
-      className: "dwf-input-dock",
-      "data-status": primaryView.status,
-      "data-testid": "workflow-input-dock",
-      children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
-            "button",
-            {
-              "aria-expanded": !collapsed,
-              className: "dwf-input-dock-toggle",
-              onClick: () => setCollapsed((prev) => !prev),
-              type: "button",
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { "aria-hidden": "true", className: "dwf-input-dock-lead", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Workflow, { size: 15 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-input-dock-title", title: primaryView.title, children: primaryView.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "dwf-input-dock-meta dwf-num", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WorkflowStatusDot, { size: 12, tone }),
-                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { children: statusLabel(primaryView.status, t) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { children: [
-                    "\xB7 ",
-                    primaryView.progressLabel
-                  ] }),
-                  primaryView.pendingQuestions > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-accent", children: t("chat.questions", { count: primaryView.pendingQuestions }) }) : null,
-                  primaryView.holes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-warn", children: t("chat.holes", { count: primaryView.holes }) }) : null
-                ] })
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-actions", children: [
-            primaryView.status === "running" && canStop ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-stack", "data-testid": "workflow-input-dock-stack", children: [
+    approvals.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-turncard-list", "data-testid": "workflow-input-dock-approvals", children: [
+      approvalError ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-error-banner", children: approvalError }) : null,
+      approvals.map((approval) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+        ApprovalCard,
+        {
+          approval,
+          ctx,
+          t,
+          rpc: (endpoint, payload, signal) => rpc12(ctx, sessionId, endpoint, payload, signal),
+          onChanged: () => {
+            setApprovalError("");
+            void refresh();
+          },
+          onError: setApprovalError,
+          disabled: !canApprove,
+          defaultPermission: value?.settings?.defaultSubagentPermission
+        },
+        approval.id
+      ))
+    ] }) : null,
+    showRun && primary && primaryView ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+      "section",
+      {
+        "aria-label": t("run.title"),
+        className: "dwf-input-dock",
+        "data-status": primaryView.status,
+        "data-testid": "workflow-input-dock",
+        children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-body", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
               "button",
               {
-                "aria-label": t("run.stop"),
-                className: "dwf-input-dock-btn",
-                disabled: busyRunId === primaryView.runId,
-                onClick: () => void act(primaryView.runId, "stop"),
-                title: t("run.stop"),
-                type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Square, { size: 11 })
-              }
-            ) : null,
-            primaryView.status === "stopped" && primary.stopReason !== "superseded" && canResume ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
-              "button",
-              {
-                "aria-label": t("run.resume"),
-                className: "dwf-input-dock-btn",
-                disabled: busyRunId === primaryView.runId,
-                onClick: () => void act(primaryView.runId, "resume"),
-                title: t("run.resume"),
-                type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Play, { size: 12 })
-              }
-            ) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
-              "button",
-              {
-                "aria-label": t("chat.openRun"),
-                className: "dwf-input-dock-btn",
-                onClick: () => openRunTab(ctx, sessionId, primaryView.runId, primaryView.title),
-                title: t("chat.openRun"),
-                type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Maximize2, { size: 13 })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
-              "button",
-              {
-                "aria-label": collapsed ? t("common.expand") : t("common.collapse"),
-                className: "dwf-input-dock-btn",
+                "aria-expanded": !collapsed,
+                className: "dwf-input-dock-toggle",
                 onClick: () => setCollapsed((prev) => !prev),
-                title: collapsed ? t("common.expand") : t("common.collapse"),
-                type: "button",
-                children: collapsed ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ChevronUp, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ChevronDown, { size: 14 })
-              }
-            ),
-            !isLive ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
-              "button",
-              {
-                "aria-label": t("common.close"),
-                className: "dwf-input-dock-btn",
-                onClick: () => setDismissedKey(terminalKey),
-                title: t("common.close"),
-                type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(X, { size: 13 })
-              }
-            ) : null
-          ] })
-        ] }),
-        !collapsed ? /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-list", children: [
-          runs.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-input-dock-tabs", children: runs.map((run) => {
-            const view = buildTurnCardView(run, t);
-            const runTone = dockStatusTone(view.status);
-            const active = view.runId === primaryView.runId;
-            return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
-              "button",
-              {
-                className: `dwf-input-dock-tab ${active ? "is-active" : ""}`.trim(),
-                onClick: () => setSelectedRunId(view.runId),
                 type: "button",
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WorkflowStatusDot, { size: 12, tone: runTone }),
-                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-input-dock-tab-name", children: view.title })
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { "aria-hidden": "true", className: "dwf-input-dock-lead", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Workflow, { size: 15 }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-input-dock-title", title: primaryView.title, children: primaryView.title }),
+                  /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "dwf-input-dock-meta dwf-num", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WorkflowStatusDot, { size: 12, tone }),
+                    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { children: statusLabel(primaryView.status, t) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { children: [
+                      "\xB7 ",
+                      primaryView.progressLabel
+                    ] }),
+                    primaryView.pendingQuestions > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-accent", children: t("chat.questions", { count: primaryView.pendingQuestions }) }) : null,
+                    primaryView.holes > 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-chip is-warn", children: t("chat.holes", { count: primaryView.holes }) }) : null
+                  ] })
                 ]
-              },
-              view.runId
-            );
-          }) }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
-            DockRunTimeline,
-            {
-              ctx,
-              cursor: value?.cursor ?? 0,
-              run: primary,
-              sessionId,
-              t
-            }
-          )
-        ] }) : null
-      ] })
-    }
-  );
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-actions", children: [
+              primaryView.status === "running" && canStop ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+                "button",
+                {
+                  "aria-label": t("run.stop"),
+                  className: "dwf-input-dock-btn",
+                  disabled: busyRunId === primaryView.runId,
+                  onClick: () => void act(primaryView.runId, "stop"),
+                  title: t("run.stop"),
+                  type: "button",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Square, { size: 11 })
+                }
+              ) : null,
+              primaryView.status === "stopped" && primary.stopReason !== "superseded" && canResume ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+                "button",
+                {
+                  "aria-label": t("run.resume"),
+                  className: "dwf-input-dock-btn",
+                  disabled: busyRunId === primaryView.runId,
+                  onClick: () => void act(primaryView.runId, "resume"),
+                  title: t("run.resume"),
+                  type: "button",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Play, { size: 12 })
+                }
+              ) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+                "button",
+                {
+                  "aria-label": t("chat.openRun"),
+                  className: "dwf-input-dock-btn",
+                  onClick: () => openRunTab(ctx, sessionId, primaryView.runId, primaryView.title),
+                  title: t("chat.openRun"),
+                  type: "button",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Maximize2, { size: 13 })
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+                "button",
+                {
+                  "aria-label": collapsed ? t("common.expand") : t("common.collapse"),
+                  className: "dwf-input-dock-btn",
+                  onClick: () => setCollapsed((prev) => !prev),
+                  title: collapsed ? t("common.expand") : t("common.collapse"),
+                  type: "button",
+                  children: collapsed ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ChevronUp, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ChevronDown, { size: 14 })
+                }
+              ),
+              !isLive ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+                "button",
+                {
+                  "aria-label": t("common.close"),
+                  className: "dwf-input-dock-btn",
+                  onClick: () => setDismissedKey(terminalKey),
+                  title: t("common.close"),
+                  type: "button",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(X, { size: 13 })
+                }
+              ) : null
+            ] })
+          ] }),
+          !collapsed ? /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "dwf-input-dock-list", children: [
+            runs.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "dwf-input-dock-tabs", children: runs.map((run) => {
+              const view = buildTurnCardView(run, t);
+              const runTone = dockStatusTone(view.status);
+              const active = view.runId === primaryView.runId;
+              return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
+                "button",
+                {
+                  className: `dwf-input-dock-tab ${active ? "is-active" : ""}`.trim(),
+                  onClick: () => setSelectedRunId(view.runId),
+                  type: "button",
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WorkflowStatusDot, { size: 12, tone: runTone }),
+                    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "dwf-input-dock-tab-name", children: view.title })
+                  ]
+                },
+                view.runId
+              );
+            }) }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+              DockRunTimeline,
+              {
+                ctx,
+                cursor: value?.cursor ?? 0,
+                run: primary,
+                sessionId,
+                t
+              }
+            )
+          ] }) : null
+        ] })
+      }
+    ) : null
+  ] });
 }
 function WorkflowRunTab(props) {
   const { tab } = props.useTabInfo();
@@ -55652,6 +55661,7 @@ var css2 = `
 @media(max-width:520px){.dwf-head{flex-wrap:wrap;gap:8px;align-items:flex-end}.dwf-brand{flex:1 1 100%}.dwf-spacer{display:none}.dwf-session{max-width:none;min-width:0;flex:1 1 calc(100% - 42px)}.dwf-session .dwf-select{width:100%}.dwf-tabs{overflow-x:auto}.dwf-titleline{flex-wrap:wrap}.dwf-kv,.dwf-row-meta,.dwf-terminal,.dwf-message{overflow-wrap:anywhere}.dwf-actions{flex-wrap:wrap}.dwf-artifact-version{flex-wrap:wrap}.dwf-artifact-version .dwf-select{min-width:100%}}
 @media(max-width:520px){.dwf-titleline h2{font-size:15px}.dwf-detail{padding:12px}.dwf-approval-model,.dwf-approval-concurrency{flex-wrap:wrap}.dwf-approval-save-path{flex-direction:column;gap:2px}.dwf-chat-run-head{flex-wrap:wrap}.dwf-chat-card{margin:6px 8px}.dwf-station{font-size:11px}}
 .dwf-turncard-list{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.dwf-input-dock-stack{display:flex;flex-direction:column;gap:8px;width:100%}
 .dwf-settings{position:relative;width:100%;display:flex;flex-direction:column;color:var(--dsw-alias-label-primary)}
 .dwf-settings-host{height:auto;overflow:visible;background:transparent;padding-bottom:64px}
 .dwf-settings-status{margin:0 0 8px;font-size:12px;line-height:18px;color:var(--dsw-alias-label-tertiary)}
