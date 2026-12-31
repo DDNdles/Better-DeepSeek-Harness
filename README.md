@@ -7,9 +7,11 @@
 <p>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="src/driver/dsh.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="src/host/service.ts"><img alt="SQLite WAL" src="https://img.shields.io/badge/sqlite-WAL-3A7BE0?style=flat-square&labelColor=24292F&logo=sqlite&logoColor=white" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-workflow"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-workflow?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-workflow/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-workflow?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -61,13 +63,22 @@
 
 | 依赖 | 要求 | 说明 |
 | --- | --- | --- |
-| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | 同时兼容 CLI、Web 与 Desktop 客户端 |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | 同时兼容 CLI、Web 与 Desktop 客户端；DSH 0.4+ 原生支持右侧栏子智能体对话 |
 | Node.js | `>= 24.0.0` | 使用内置 `node:sqlite` 与 ESM 运行时 |
-| [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat)（推荐可选） | `>= 0.1.1` | 安装后点击任意子智能体即可在右侧栏以原生对话页并排查看完整执行记录 |
 
 ### 安装插件
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-workflow/releases) 下载最新 `dsh-workflow-0.1.6.tgz`，或从源码自行构建打包：
+已发布至 npm（[`@ddnoodles/dsh-workflow`](https://www.npmjs.com/package/@ddnoodles/dsh-workflow)），默认安装即为 DSH 0.3 正式版。DSH 0.2.x 用户请安装对应旧版 Release。
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-workflow
+
+# Desktop 客户端（退出 Desktop 后执行）
+dsh plugin --profile desktop add @ddnoodles/dsh-workflow
+```
+
+可直接从 [Releases](https://github.com/DDNdles/dsh-workflow/releases) 下载最新 `ddnoodles-dsh-workflow-0.1.10.tgz`，或从源码自行构建打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-workflow.git
@@ -80,7 +91,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-workflow-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-workflow-0.1.10.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +100,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-workflow-0.1.6.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-workflow-0.1.10.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -114,10 +125,8 @@ node scripts/verify-profile.mjs --profile desktop
 
 ## 生态联动
 
-`dsh-workflow` 与 [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) 采用**零硬依赖松耦合联动**：
-
-- **已安装 `dsh-sidebar-chat` 时**：在聊天阶段卡片、停靠栏或右侧运行详情中点击任意子智能体，会通过 `globalThis.__DSH_SIDEBAR_CHAT__.openSession({ sessionId, parentSessionId, title, mode: 'unknown' })` 在右侧栏打开**原生侧边栏对话页**（与主对话一致渲染思考过程、工具调用与 Markdown，不含输入框）。
-- **未安装 `dsh-sidebar-chat` 时**：子智能体条目保持只展示不可点击状态，不影响 `dsh-workflow` 任何核心编排与产物功能。
+- **DSH 0.4+ 原生右侧栏对话**：在聊天阶段卡片、停靠栏或右侧运行详情中点击任意子智能体，会直接通过官方 `dsh-resource://subagentchat/session/...` 在右侧栏打开原生子智能体对话页，无需安装额外插件。
+- **DSH 0.3 兼容**：若运行在无原生 `subagentchat` 的旧版 DSH 0.3，仍会自动兼容旧版 `dsh-sidebar-chat` 桥接；未提供右侧栏对话能力时，子智能体条目保持只展示状态，不影响任何核心编排与产物功能。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />
 

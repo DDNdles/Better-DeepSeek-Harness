@@ -178,7 +178,7 @@ describe('Host entry activation', () => {
 });
 
 describe('workflow command', () => {
-  it('submits the workflow request as a user-sourced message', async () => {
+  it('submits clean user text in the user bubble and injects expanded instructions as hidden pre-step context', async () => {
     const harness = await activate();
     expect(harness.registerCommand).toHaveBeenCalledOnce();
     const definition = harness.registerCommand.mock.calls[0][0];
@@ -187,11 +187,30 @@ describe('workflow command', () => {
     const result = await definition.handler({ agent: { followup }, rawInput: 'review the diff' });
     expect(result).toEqual({ kind: 'success' });
     expect(followup).toHaveBeenCalledOnce();
-    const message = vi.mocked(createUserMessage).mock.calls[0][0] as any;
-    expect(message.source).toEqual({ kind: 'user' });
-    expect(message.content[0].text).toContain('Required skills: dynamic-workflows');
-    expect(message.content[0].text).toContain('review the diff');
-    expect(message.content[0].text).toContain('Do not substitute the Agent tool');
+    const userMessage = followup.mock.calls[0][0] as any;
+    expect(userMessage.source).toEqual({ kind: 'user' });
+    expect(userMessage.content[0].text).toBe('/workflow review the diff');
+    expect(userMessage.content[0].text).not.toContain('Run custom command /workflow');
+    expect(userMessage.content[0].text).not.toContain('Required skills: dynamic-workflows');
+
+    const decision = await (harness.ctx as any).waterfall('agent/pre-step', {
+      messages: [userMessage],
+      signal: new AbortController().signal,
+    }, () => Promise.resolve({ kind: 'enter', messages: [userMessage] }));
+    expect(decision.kind).toBe('enter');
+    expect(decision.messages).toHaveLength(2);
+    const contextMessage = decision.messages[1];
+    expect(contextMessage.source).toEqual({ kind: 'dsh-workflow', form: 'notice', summary: '/workflow' });
+    expect(contextMessage.content[0].text).toContain('Required skills: dynamic-workflows');
+    expect(contextMessage.content[0].text).toContain('review the diff');
+    expect(contextMessage.content[0].text).toContain('Do not substitute the Agent tool');
+
+    // Instruction is consumed once and not re-injected on subsequent steps.
+    const nextDecision = await (harness.ctx as any).waterfall('agent/pre-step', {
+      messages: [userMessage],
+      signal: new AbortController().signal,
+    }, () => Promise.resolve({ kind: 'enter', messages: [userMessage] }));
+    expect(nextDecision.messages).toHaveLength(1);
   });
 
   it('returns usage text without calling followup for empty input', async () => {

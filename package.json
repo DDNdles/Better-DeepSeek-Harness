@@ -1,8 +1,16 @@
 {
-  "name": "dsh-workflow",
-  "version": "0.1.6",
-  "private": true,
+  "name": "@ddnoodles/dsh-workflow",
+  "version": "0.1.10",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Typed, durable multi-agent dynamic workflows for DeepSeek Harness",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent"
+  ],
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",
@@ -35,7 +43,7 @@
   ],
   "engines": {
     "node": ">=24.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": ">=0.3.0-rc.1 <0.5.0"
   },
   "workspaces": [
     "vendor/zcode/dynamic-workflow",
@@ -53,16 +61,14 @@
     "verify": "npm run build && npm run typecheck && npm run typecheck:tests && npm test && npm run check:parity"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-subagent": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.3.0",
-    "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0"
+    "@deepseek-ai/cordis": ">=4.2.0 <5.0.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-subagent": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.5.0",
+    "@deepseek-ai/schemastery": ">=3.20.0 <4.0.0"
   },
   "dependencies": {
-    "@zcode/dynamic-workflow": "file:vendor/zcode/dynamic-workflow",
-    "@zcode/dynamic-workflow-runtime": "file:vendor/zcode/dynamic-workflow-runtime",
     "fast-glob": "3.3.3",
     "lucide-react": "0.468.0",
     "typescript": "5.9.3",
@@ -70,17 +76,19 @@
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-api-gateway": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-typert-registry": "0.2.2-rc.1",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-api-gateway": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-typert-registry": "0.3.0-rc.1",
     "@types/node": "24.10.1",
-    "@types/react": "18.3.27",
-    "@types/react-dom": "18.3.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@zcode/dynamic-workflow": "file:vendor/zcode/dynamic-workflow",
+    "@zcode/dynamic-workflow-runtime": "file:vendor/zcode/dynamic-workflow-runtime",
     "esbuild": "0.27.0",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "vitest": "4.0.18"
   },
   "dsh": {

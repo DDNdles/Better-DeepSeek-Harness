@@ -17,7 +17,7 @@ import { WorkflowSettingsSection, WorkflowSettingsView } from '../src/client/set
 import { HoleList } from '../src/client/holes.js';
 import { QuestionList } from '../src/client/questions.js';
 import { ActorTranscript } from '../src/client/transcript.js';
-import { WorkflowModelSelect, filterModelGroups, matchesModelQuery, normalizeModelGroups } from '../src/client/model-select.js';
+import { WorkflowModelSelect, filterModelGroups, loadModelCatalog, matchesModelQuery, normalizeModelGroups } from '../src/client/model-select.js';
 import { activateTabKey, tabListTarget } from '../src/client/a11y.js';
 
 const contexts: Context[] = [];
@@ -922,6 +922,18 @@ describe('tab title, model select, and dock UX fixes', () => {
     expect(namedHtml).not.toContain('edb6a8');
   });
 
+  it('falls back to remote.models and discards cancelled results', async () => {
+    const groups = [{ id: 'provider', models: [{ id: 'model' }] }];
+    const unavailable = async () => { throw new Error('unavailable'); };
+    const controller = new AbortController();
+    const get = (name: string) => name === 'remote.models'
+      ? { catalog: async () => ({ ok: true, value: { groups } }) }
+      : undefined;
+    expect(await loadModelCatalog(unavailable, { get })).toEqual(normalizeModelGroups(groups));
+    controller.abort();
+    expect(await loadModelCatalog(unavailable, { get }, controller.signal)).toEqual([]);
+  });
+
   it('renders WorkflowModelSelect with provider groups and reasoning effort selector', () => {
     const groups = normalizeModelGroups([
       {
@@ -1027,12 +1039,26 @@ describe('tab title, model select, and dock UX fixes', () => {
     expect(terminalPicked.map((r: any) => r.runId)).toEqual(['newer-done']);
   });
 
-  it('opens actor conversations only when dsh-sidebar-chat bridge (or legacy alias) is present, otherwise stays inert', () => {
+  it('prefers native DSH 0.4 subagentchat right-sidebar tabs, falls back to legacy bridge on DSH 0.3, and stays inert otherwise', () => {
     const bridgeCalls: any[] = [];
     const resourceCalls: any[] = [];
-    const mockCtx = {
+    const nativeCtx = {
       sidebarRight: {
         openResource: (address: string, options: any) => resourceCalls.push({ address, options }),
+      },
+      sidebarRightTabs: {
+        get: (kind: string) => (kind === 'subagentchat' ? { kind: 'subagentchat' } : undefined),
+      },
+      uiWorkspace: {
+        openSession: (id: string) => resourceCalls.push({ workspaceSession: id }),
+      },
+    };
+    const legacyCtx = {
+      sidebarRight: {
+        openResource: (address: string, options: any) => resourceCalls.push({ address, options }),
+      },
+      sidebarRightTabs: {
+        get: () => undefined,
       },
       uiWorkspace: {
         openSession: (id: string) => resourceCalls.push({ workspaceSession: id }),
@@ -1041,12 +1067,32 @@ describe('tab title, model select, and dock UX fixes', () => {
     const prevSidebar = (globalThis as any).__DSH_SIDEBAR_CHAT__;
     const prevReadonly = (globalThis as any).__DSH_READONLY_CHAT__;
     try {
+      delete (globalThis as any).__DSH_SIDEBAR_CHAT__;
       delete (globalThis as any).__DSH_READONLY_CHAT__;
+
+      // 1. DSH 0.4+ native subagentchat tab
+      expect(client.hasNativeSubagentSidebarChat(nativeCtx)).toBe(true);
+      expect(client.hasSidebarChatBridge(nativeCtx)).toBe(true);
+      expect(client.openActorConversationTab(nativeCtx, 'parent-1', 'dwfa-1', '搜索员·校史沿革')).toBe(true);
+      expect(resourceCalls).toEqual([{
+        address: 'dsh-resource://subagentchat/session/dwfa-1?parent=parent-1&mode=unknown',
+        options: { kind: 'subagentchat', preferNewPane: false },
+      }]);
+      expect(client.openActorConversationTab(nativeCtx, undefined, 'dwfa-root')).toBe(true);
+      expect(resourceCalls[1]).toEqual({
+        address: 'dsh-resource://subagentchat/session/dwfa-root',
+        options: { kind: 'subagentchat', preferNewPane: false },
+      });
+      expect(bridgeCalls).toHaveLength(0);
+
+      // 2. DSH 0.3 fallback via legacy bridge when native subagentchat is absent
+      resourceCalls.length = 0;
       (globalThis as any).__DSH_SIDEBAR_CHAT__ = {
         openSession: (opts: any) => bridgeCalls.push(opts),
       };
-      expect(client.hasSidebarChatBridge()).toBe(true);
-      expect(client.openActorConversationTab(mockCtx, 'parent-1', 'dwfa-1', '搜索员·校史沿革')).toBe(true);
+      expect(client.hasNativeSubagentSidebarChat(legacyCtx)).toBe(false);
+      expect(client.hasSidebarChatBridge(legacyCtx)).toBe(true);
+      expect(client.openActorConversationTab(legacyCtx, 'parent-1', 'dwfa-1', '搜索员·校史沿革')).toBe(true);
       expect(bridgeCalls).toEqual([{
         sessionId: 'dwfa-1',
         parentSessionId: 'parent-1',
@@ -1060,14 +1106,15 @@ describe('tab title, model select, and dock UX fixes', () => {
       (globalThis as any).__DSH_READONLY_CHAT__ = {
         openSession: (opts: any) => bridgeCalls.push(opts),
       };
-      expect(client.hasSidebarChatBridge()).toBe(true);
-      expect(client.openActorConversationTab(mockCtx, 'parent-1', 'dwfa-2', '审计员')).toBe(true);
+      expect(client.hasSidebarChatBridge(legacyCtx)).toBe(true);
+      expect(client.openActorConversationTab(legacyCtx, 'parent-1', 'dwfa-2', '审计员')).toBe(true);
       expect(bridgeCalls).toHaveLength(2);
       expect(bridgeCalls[1].sessionId).toBe('dwfa-2');
 
+      // 3. Inert when neither native subagentchat nor legacy bridge is present
       delete (globalThis as any).__DSH_READONLY_CHAT__;
-      expect(client.hasSidebarChatBridge()).toBe(false);
-      expect(client.openActorConversationTab(mockCtx, 'parent-1', 'dwfa-1', '搜索员·校史沿革')).toBe(false);
+      expect(client.hasSidebarChatBridge(legacyCtx)).toBe(false);
+      expect(client.openActorConversationTab(legacyCtx, 'parent-1', 'dwfa-1', '搜索员·校史沿革')).toBe(false);
       expect(resourceCalls).toHaveLength(0);
     } finally {
       if (prevSidebar === undefined) delete (globalThis as any).__DSH_SIDEBAR_CHAT__;

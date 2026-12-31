@@ -7,9 +7,11 @@
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
-  <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../package.json"><img alt="DSH 0.3.x" src="https://img.shields.io/badge/dsh-0.3.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/driver/dsh.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
   <a href="../../src/host/service.ts"><img alt="SQLite WAL" src="https://img.shields.io/badge/sqlite-WAL-3A7BE0?style=flat-square&labelColor=24292F&logo=sqlite&logoColor=white" /></a>
+  <a href="https://www.npmjs.com/package/@ddnoodles/dsh-workflow"><img alt="npm" src="https://img.shields.io/npm/v/@ddnoodles/dsh-workflow?style=flat-square&labelColor=24292F&color=3A7BE0&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/DDNdles/dsh-workflow/releases"><img alt="Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-workflow?style=flat-square&labelColor=24292F&color=3A7BE0&label=release" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -61,13 +63,22 @@
 
 | Dependency | Requirement | Notes |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Works on CLI, Web, and Desktop clients |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.3.0-rc.1 < 0.5.0` | Works on CLI, Web, and Desktop clients; DSH 0.4+ opens subagent tabs natively |
 | Node.js | `>= 24.0.0` | Uses built-in `node:sqlite` and native ESM |
-| [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) (recommended) | `>= 0.1.0` | Opens any clicked workflow subagent in a native read-only right-sidebar chat tab |
 
 ### Install the plugin
 
-Download the latest `dsh-workflow-0.1.6.tgz` from [Releases](https://github.com/DDNdles/dsh-workflow/releases), or build and pack from source:
+Published on npm as [`@ddnoodles/dsh-workflow`](https://www.npmjs.com/package/@ddnoodles/dsh-workflow) (DSH 0.3 stable). DSH 0.2.x users should install the matching older release from GitHub Releases.
+
+```bash
+# CLI / Web profile
+dsh plugin --profile web add @ddnoodles/dsh-workflow
+
+# Desktop profile (after closing Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-workflow
+```
+
+Download the latest `ddnoodles-dsh-workflow-0.1.10.tgz` from [Releases](https://github.com/DDNdles/dsh-workflow/releases), or build and pack from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-workflow.git
@@ -80,7 +91,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-workflow-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-workflow-0.1.10.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +100,7 @@ node scripts/verify-profile.mjs --profile web
 Install the `.tgz` from **Settings → Plugins → Install from file**, or run the Desktop-bundled CLI and restart DeepSeek Harness:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-workflow-0.1.6.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\ddnoodles-dsh-workflow-0.1.10.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -114,10 +125,8 @@ After restarting:
 
 ## Ecosystem Integration
 
-`dsh-workflow` integrates loosely with [`dsh-sidebar-chat`](https://github.com/DDNdles/dsh-sidebar-chat) with **zero hard boot dependency**:
-
-- **When `dsh-sidebar-chat` is installed**: Clicking any subagent calls `globalThis.__DSH_SIDEBAR_CHAT__.openSession({ sessionId, parentSessionId, title, mode: 'unknown' })`, opening its full native conversation history in a read-only right-sidebar tab without a composer.
-- **When `dsh-sidebar-chat` is not installed**: Subagent items stay display-only (non-clickable) while all core workflow features continue working normally.
+- **Native DSH 0.4+ right-sidebar chat**: Clicking any subagent in the inline phase card, composer dock, or run detail tab opens its full conversation directly via DSH's built-in `dsh-resource://subagentchat/session/...` tab with zero companion plugin required.
+- **DSH 0.3 fallback**: On older DSH 0.3 hosts without native `subagentchat`, `dsh-workflow` still falls back to a legacy `dsh-sidebar-chat` bridge if installed; otherwise subagent pills remain display-only while all core workflow features keep working.
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
 

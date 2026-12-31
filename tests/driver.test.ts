@@ -344,6 +344,7 @@ describe('DSH workflow actor identity', () => {
   it('keeps the actor seed material available for an activation retry', async () => {
     const events = [{ type: 'turn/end' }];
     const backend = new NativeActorBackend({ sessionQuery: { observeSession: async () => ({ events, [Symbol.dispose]() {} }) } });
+    expect(backend.continuable).toBe(true);
     backend.seeds.set('child', { sourceSessionId: 'source', messageCount: 1 } as any);
     const request = { sessionId: 'child', signal: new AbortController().signal };
     await expect(backend.prepareContinuable(request)).resolves.toEqual({ seed: events });
