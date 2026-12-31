@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Task Notifications",
-    "description": "Lightweight desktop notification plugin for DeepSeek Harness: sends a native OS alert (Windows / macOS / Linux) whenever a top-level task completes",
+    "description": "Lightweight desktop notification plugin for DeepSeek Harness: notifies in the background only when your choice is needed or all tasks complete, staying silent on mid-way interruptions",
     "detail": "docs/DETAIL.md"
   }
 }
