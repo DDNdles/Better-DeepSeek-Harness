@@ -238,6 +238,8 @@ export class WorkflowService implements WorkflowServiceApi, WorkflowApprovalBrid
   readonly quotaAutoResume: WorkflowQuotaAutoResume;
   private change: PromiseWithResolvers<void> = Promise.withResolvers<void>();
   private closed = false;
+  private activeUiWaiters = 0;
+  private readonly recentUiSeenAt = new Map<string, number>();
   /** 每个 owner 只收敛一次（同一插件实例可能服务多个会话）。 */
   private readonly reconciledOwners = new Set<string>();
   private readonly activatedSessions = new Set<string>();
@@ -410,12 +412,17 @@ export class WorkflowService implements WorkflowServiceApi, WorkflowApprovalBrid
   async wait(cursor: number, signal: AbortSignal) {
     const before = this.sequence();
     if (this.closed || before !== cursor) return before;
-    await Promise.race([this.change.promise, new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(resolve, 25000);
-      const abort = () => { clearTimeout(timer); reject(signal.reason); };
-      signal.addEventListener('abort', abort, { once: true });
-      this.change.promise.finally(() => { clearTimeout(timer); signal.removeEventListener('abort', abort); });
-    })]);
+    this.activeUiWaiters += 1;
+    try {
+      await Promise.race([this.change.promise, new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(resolve, 25000);
+        const abort = () => { clearTimeout(timer); reject(signal.reason); };
+        signal.addEventListener('abort', abort, { once: true });
+        this.change.promise.finally(() => { clearTimeout(timer); signal.removeEventListener('abort', abort); });
+      })]);
+    } finally {
+      this.activeUiWaiters = Math.max(0, this.activeUiWaiters - 1);
+    }
     return this.sequence();
   }
 
@@ -1068,10 +1075,11 @@ export class WorkflowService implements WorkflowServiceApi, WorkflowApprovalBrid
     });
     const origin = options.opts?.origin ?? 'tool';
     // DSH's danger-full-access preset sets approval/policy='never', which makes ApprovalService.decide()
-    // immediately return 'rejected' before dispatching approval/request. When an interactive panel/turn card
-    // is subscribed, keep ZCode's confirmation card active via the in-memory approvals bridge instead.
+    // immediately return 'rejected' before dispatching approval/request. When an interactive GUI client
+    // (composer dock / run tab / panel subscriber) is connected, keep ZCode's confirmation card active
+    // via the in-memory approvals bridge instead; headless sessions with no UI still fail closed.
     const usePanelBypassForNeverPolicy =
-      this.hasPanelSubscribers() && isSessionApprovalPolicyNever(this.ctx, agent);
+      this.hasInteractiveApprovalUi(owner) && isSessionApprovalPolicyNever(this.ctx, agent);
     if (origin === 'tool' && this.approvalPort?.available() === true && !usePanelBypassForNeverPolicy) {
       const toolName = options.opts?.toolName ?? operation;
       const key = hostPendingKey(owner, toolName, options.opts?.toolCallId);
@@ -1228,6 +1236,17 @@ export class WorkflowService implements WorkflowServiceApi, WorkflowApprovalBrid
   /** WorkflowCenter 是否有人在看：有订阅者时面板就是审批应答者。 */
   hasPanelSubscribers(): boolean {
     return this.panels.size > 0;
+  }
+
+  /** 当前是否有交互式 UI 客户端在监听工作流状态（用于 full-access / policy=never 时回退到插件内审批卡）。 */
+  hasInteractiveApprovalUi(owner?: string): boolean {
+    if (this.hasPanelSubscribers()) return true;
+    if (this.activeUiWaiters > 0) return true;
+    if (owner) {
+      const seenAt = this.recentUiSeenAt.get(owner);
+      if (seenAt !== undefined && Date.now() - seenAt < 45_000) return true;
+    }
+    return false;
   }
 
   private previewEntry(owner: string, id: string): HostPending | undefined {
@@ -2278,6 +2297,15 @@ export class WorkflowService implements WorkflowServiceApi, WorkflowApprovalBrid
       };
     });
     if (projection === 'tool') return { runs, ...(truncated ? { truncated: true } : {}) };
+    if (owner) {
+      this.recentUiSeenAt.set(owner, Date.now());
+      if (this.recentUiSeenAt.size > 128) {
+        const cutoff = Date.now() - 60_000;
+        for (const [k, ts] of this.recentUiSeenAt) {
+          if (ts < cutoff) this.recentUiSeenAt.delete(k);
+        }
+      }
+    }
     const uiRows = runs.map((run, idx) => {
       const record = page[idx]!;
       const events = this.journal.listEvents(run.runId, { types: 'all', reportItems: { limit: 0 }, limit: 4000 });
@@ -2553,6 +2581,8 @@ export class WorkflowService implements WorkflowServiceApi, WorkflowApprovalBrid
     this.approvals.clear();
     this.hostPending.clear();
     this.approvalPreviews.clear();
+    this.recentUiSeenAt.clear();
+    this.activeUiWaiters = 0;
     this.rejectedFills.clear();
     for (const disposer of this.sessionRestrictionDisposers.values()) {
       try { disposer(); } catch { /* ignore */ }
