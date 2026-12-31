@@ -28,7 +28,6 @@ await childMain({
 });
 await Promise.all(pending);
 if(transportError) throw transportError;
-return null;
 `;
 }
 
