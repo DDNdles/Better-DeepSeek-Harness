@@ -1,4 +1,4 @@
-import type { CompletedTaskInfo, NotificationPayload } from './types.js';
+import type { ChoiceRequestInfo, CompletedTaskInfo, NotificationPayload } from './types.js';
 
 export const MAX_TITLE_CHARS = 80;
 export const MAX_BODY_CHARS = 180;
@@ -82,7 +82,7 @@ export function buildCompletionNotification(
 ): NotificationPayload {
   const zh = isChineseLocale(info.locale);
   const project = extractProjectName(info.cwd);
-  const baseTitle = zh ? '任务已完成' : 'Task Completed';
+  const baseTitle = zh ? '任务已全部完成' : 'All Tasks Completed';
   const title = sanitizeText(project ? `${baseTitle} · ${project}` : baseTitle, MAX_TITLE_CHARS);
 
   const duration = formatDuration(info.elapsedMs, zh);
@@ -90,11 +90,92 @@ export function buildCompletionNotification(
   const body = snippet
     ? sanitizeText(`${snippet} · ${duration}`, MAX_BODY_CHARS)
     : sanitizeText(
-        zh ? `DeepSeek Harness 会话已完成（${duration}）` : `DeepSeek Harness session finished (${duration})`,
+        zh
+          ? `DeepSeek Harness 会话已全部完成（${duration}）`
+          : `DeepSeek Harness session completed (${duration})`,
         MAX_BODY_CHARS,
       );
 
   return { title, body, sound };
+}
+
+export function buildChoiceNotification(
+  info: ChoiceRequestInfo,
+  sound: boolean,
+): NotificationPayload {
+  const zh = isChineseLocale(info.locale);
+  const project = extractProjectName(info.cwd);
+  const baseTitle = zh ? '需要您的选择' : 'Action Needed';
+  const title = sanitizeText(project ? `${baseTitle} · ${project}` : baseTitle, MAX_TITLE_CHARS);
+
+  const toolName = sanitizeText(info.toolName, 48);
+  const summary = sanitizeText(info.summary, MAX_BODY_CHARS);
+  const count =
+    typeof info.questionCount === 'number' && info.questionCount > 1
+      ? Math.floor(info.questionCount)
+      : 0;
+
+  let rawBody: string;
+  switch (info.kind) {
+    case 'approval':
+      if (toolName && summary) {
+        rawBody = zh
+          ? `请确认操作：${toolName}（${summary}）`
+          : `Confirm action: ${toolName} (${summary})`;
+      } else if (toolName) {
+        rawBody = zh ? `请确认工具操作：${toolName}` : `Confirm tool action: ${toolName}`;
+      } else if (summary) {
+        rawBody = zh ? `请确认操作：${summary}` : `Confirm action: ${summary}`;
+      } else {
+        rawBody = zh ? '有一个操作正等待您的确认。' : 'An action is waiting for your approval.';
+      }
+      break;
+    case 'plan-review':
+      rawBody = summary
+        ? zh
+          ? `计划方案等待您确认：${summary}`
+          : `Plan awaiting your confirmation: ${summary}`
+        : zh
+          ? '计划方案正等待您的确认。'
+          : 'A plan is waiting for your confirmation.';
+      break;
+    case 'question':
+      if (summary && count > 1) {
+        rawBody = zh ? `${summary}（共 ${count} 项）` : `${summary} (${count} questions)`;
+      } else if (summary) {
+        rawBody = summary;
+      } else if (count > 1) {
+        rawBody = zh
+          ? `有 ${count} 个问题正等待您选择。`
+          : `${count} questions are waiting for your choice.`;
+      } else {
+        rawBody = zh ? '模型正在等待您的选择。' : 'DeepSeek Harness is waiting for your choice.';
+      }
+      break;
+    case 'run-request':
+      rawBody = summary
+        ? zh
+          ? `插件运行确认：${summary}`
+          : `Confirm plugin run: ${summary}`
+        : zh
+          ? '有一个动态插件正等待您确认运行。'
+          : 'A dynamic plugin is waiting for your confirmation.';
+      break;
+    case 'pause':
+    default:
+      rawBody = summary
+        ? summary
+        : zh
+          ? '当前会话正在等待您的选择或确认。'
+          : 'Current session is waiting for your decision.';
+      break;
+  }
+
+  return {
+    title,
+    body: sanitizeText(rawBody, MAX_BODY_CHARS),
+    sound,
+  };
 }
 
 export function buildTestNotification(sound: boolean, locale?: string): NotificationPayload {
@@ -102,8 +183,8 @@ export function buildTestNotification(sound: boolean, locale?: string): Notifica
   return {
     title: zh ? 'DeepSeek Harness · 通知已就绪' : 'DeepSeek Harness · Notifications Ready',
     body: zh
-      ? '任务完成后将通过系统桌面通知提醒您。'
-      : 'You will receive a desktop alert whenever a task completes.',
+      ? '应用在后台时，需要您选择或任务全部完成将发送系统桌面通知。'
+      : 'You will receive a desktop alert in the background when a choice is needed or all tasks complete.',
     sound,
   };
 }

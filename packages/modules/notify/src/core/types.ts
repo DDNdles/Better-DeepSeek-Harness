@@ -25,8 +25,11 @@ export type NotifyChannel =
 export interface NotifyResult {
   ok: boolean;
   channel: NotifyChannel;
+  skipped?: 'foreground';
   error?: string;
 }
+
+export type BackgroundState = 'background' | 'foreground' | 'unknown';
 
 export interface CompletedTaskInfo {
   sessionId: string;
@@ -34,5 +37,22 @@ export interface CompletedTaskInfo {
   cwd?: string;
   assistantText?: string;
   elapsedMs: number;
+  locale?: string;
+}
+
+export type ChoiceKind =
+  | 'approval'
+  | 'question'
+  | 'plan-review'
+  | 'run-request'
+  | 'pause';
+
+export interface ChoiceRequestInfo {
+  sessionId: string;
+  kind: ChoiceKind;
+  cwd?: string;
+  toolName?: string;
+  summary?: string;
+  questionCount?: number;
   locale?: string;
 }

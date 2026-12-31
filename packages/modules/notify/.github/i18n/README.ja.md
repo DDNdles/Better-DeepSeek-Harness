@@ -53,10 +53,10 @@ cd dsh-notify
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-notify-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-notify-0.1.7.tgz
 ```
 
-Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** で `ddnoodles-dsh-notify-0.1.6.tgz` を選択するか、CLI で `--profile desktop` に追加して再起動してください。
+Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** で `ddnoodles-dsh-notify-0.1.7.tgz` を選択するか、CLI で `--profile desktop` に追加して再起動してください。
 
 ## 主な特徴
 
