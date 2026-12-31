@@ -708,12 +708,10 @@ export function WorkflowTurnCard(props: any) {
     : (typeof props.session?.id === 'string' ? props.session.id : '');
   const { value, error, refresh } = useWorkflowList(ctx, sessionId);
   const [actionError, setActionError] = useState('');
-  const canApprove = useAccess(props, sessionId, 'approve');
   const canStop = useAccess(props, sessionId, 'stop');
   const canResume = useAccess(props, sessionId, 'resume');
-  const approvals: any[] = (value?.approvals ?? []).filter((approval: any) => approval?.native !== true);
   const runs = selectActiveRuns(value?.runs ?? []).filter((run: any) => run.ownedByThisSession !== false).slice(0, 3);
-  if (!runs.length && !approvals.length) return null;
+  if (!runs.length) return null;
   const act = async (runId: string, endpoint: string) => {
     setActionError('');
     try {
@@ -728,19 +726,6 @@ export function WorkflowTurnCard(props: any) {
       {(error || actionError) ? (
         <div className="dwf-error-banner">{actionError || error}</div>
       ) : null}
-      {approvals.map((approval: any) => (
-        <ApprovalCard
-          key={approval.id}
-          approval={approval}
-          ctx={ctx}
-          t={t}
-          rpc={(endpoint, payload, signal) => rpc(ctx, sessionId, endpoint, payload, signal)}
-          onChanged={refresh}
-          onError={setActionError}
-          disabled={!canApprove}
-          defaultPermission={value?.settings?.defaultSubagentPermission}
-        />
-      ))}
       {runs.map((run: any) => (
         <WorkflowTurnRunCard
           canResume={canResume}
@@ -870,19 +855,21 @@ export function WorkflowInputDock(props: any) {
   const [selectedRunId, setSelectedRunId] = useState('');
   const [dismissedKey, setDismissedKey] = useState('');
   const [busyRunId, setBusyRunId] = useState('');
+  const [approvalError, setApprovalError] = useState('');
+  const canApprove = useAccess(props, sessionId, 'approve');
   const canStop = useAccess(props, sessionId, 'stop');
   const canResume = useAccess(props, sessionId, 'resume');
 
+  const approvals: any[] = (value?.approvals ?? []).filter((approval: any) => approval?.native !== true);
   const runs = useMemo(() => selectDockRuns(value?.runs ?? []), [value?.runs]);
   const primary = runs.find((item: any) => item.runId === selectedRunId) ?? runs[0];
-  if (!sessionId || !primary) return null;
+  const isLive = primary ? (primary.status === 'running' || primary.status === 'pending') : false;
+  const terminalKey = primary ? `${primary.runId}:${primary.status}:${primary.updatedAt ?? 0}` : '';
+  const showRun = Boolean(primary && (isLive || dismissedKey !== terminalKey));
+  if (!sessionId || (!showRun && approvals.length === 0)) return null;
 
-  const isLive = primary.status === 'running' || primary.status === 'pending';
-  const terminalKey = `${primary.runId}:${primary.status}:${primary.updatedAt ?? 0}`;
-  if (!isLive && dismissedKey === terminalKey) return null;
-
-  const primaryView = buildTurnCardView(primary, t);
-  const tone = dockStatusTone(primaryView.status);
+  const primaryView = showRun && primary ? buildTurnCardView(primary, t) : undefined;
+  const tone = primaryView ? dockStatusTone(primaryView.status) : 'is-pending';
 
   const act = async (runId: string, endpoint: 'stop' | 'resume') => {
     setBusyRunId(runId);
@@ -897,6 +884,29 @@ export function WorkflowInputDock(props: any) {
   };
 
   return (
+    <div className="dwf-input-dock-stack" data-testid="workflow-input-dock-stack">
+      {approvals.length > 0 ? (
+        <div className="dwf-turncard-list" data-testid="workflow-input-dock-approvals">
+          {approvalError ? <div className="dwf-error-banner">{approvalError}</div> : null}
+          {approvals.map((approval: any) => (
+            <ApprovalCard
+              key={approval.id}
+              approval={approval}
+              ctx={ctx}
+              t={t}
+              rpc={(endpoint, payload, signal) => rpc(ctx, sessionId, endpoint, payload, signal)}
+              onChanged={() => {
+                setApprovalError('');
+                void refresh();
+              }}
+              onError={setApprovalError}
+              disabled={!canApprove}
+              defaultPermission={value?.settings?.defaultSubagentPermission}
+            />
+          ))}
+        </div>
+      ) : null}
+      {showRun && primary && primaryView ? (
     <section
       aria-label={t('run.title')}
       className="dwf-input-dock"
@@ -1020,6 +1030,8 @@ export function WorkflowInputDock(props: any) {
         ) : null}
       </div>
     </section>
+      ) : null}
+    </div>
   );
 }
 
@@ -1125,6 +1137,7 @@ const css = `
 @media(max-width:520px){.dwf-head{flex-wrap:wrap;gap:8px;align-items:flex-end}.dwf-brand{flex:1 1 100%}.dwf-spacer{display:none}.dwf-session{max-width:none;min-width:0;flex:1 1 calc(100% - 42px)}.dwf-session .dwf-select{width:100%}.dwf-tabs{overflow-x:auto}.dwf-titleline{flex-wrap:wrap}.dwf-kv,.dwf-row-meta,.dwf-terminal,.dwf-message{overflow-wrap:anywhere}.dwf-actions{flex-wrap:wrap}.dwf-artifact-version{flex-wrap:wrap}.dwf-artifact-version .dwf-select{min-width:100%}}
 @media(max-width:520px){.dwf-titleline h2{font-size:15px}.dwf-detail{padding:12px}.dwf-approval-model,.dwf-approval-concurrency{flex-wrap:wrap}.dwf-approval-save-path{flex-direction:column;gap:2px}.dwf-chat-run-head{flex-wrap:wrap}.dwf-chat-card{margin:6px 8px}.dwf-station{font-size:11px}}
 .dwf-turncard-list{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.dwf-input-dock-stack{display:flex;flex-direction:column;gap:8px;width:100%}
 .dwf-settings{position:relative;width:100%;display:flex;flex-direction:column;color:var(--dsw-alias-label-primary)}
 .dwf-settings-host{height:auto;overflow:visible;background:transparent;padding-bottom:64px}
 .dwf-settings-status{margin:0 0 8px;font-size:12px;line-height:18px;color:var(--dsw-alias-label-tertiary)}

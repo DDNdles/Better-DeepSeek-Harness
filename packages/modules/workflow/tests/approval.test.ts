@@ -663,6 +663,39 @@ describe('host approval bridge', () => {
     expect(resolved.meta.subagentModel).toBe('provider-a/model-b');
   });
 
+  it('keeps ZCode confirmation active in danger-full-access preset when composer dock UI polls list/wait without subscribePanel', async () => {
+    const service = newService();
+    const neverParent = {
+      id: 'parent-dock',
+      options: { provider: 'provider-a', model: 'model-a' },
+      session: {
+        header: { cwd },
+        events: [
+          { type: 'permission/preset', data: { preset: 'danger-full-access' } },
+          { type: 'approval/policy', data: { policy: 'never' } },
+          { type: 'sandbox/mode', data: { mode: 'danger-full-access' } },
+        ],
+      },
+    };
+    const rejectingPort = { available: () => true, request: vi.fn(async () => 'rejected' as const) };
+    service.setApprovalPort(rejectingPort);
+
+    // Simulate WorkflowInputDock polling UI list (no subscribePanel call).
+    expect(service.hasPanelSubscribers()).toBe(false);
+    await service.list(neverParent, { projection: 'ui' });
+    expect(service.hasInteractiveApprovalUi('parent-dock')).toBe(true);
+
+    const pending = service.authorize(neverParent, { operation: 'create' }, preparedFixture(), new AbortController().signal, {
+      opts: { origin: 'tool', toolName: 'CreateWorkflow', toolCallId: 'call-dock-full-access' },
+    });
+    await vi.waitFor(() => expect(service.pendingApprovals('parent-dock')).toHaveLength(1));
+    expect(rejectingPort.request).not.toHaveBeenCalled();
+
+    const approval = service.pendingApprovals('parent-dock')[0]!;
+    await service.approve('parent-dock', approval.id, 'allow');
+    await expect(pending).resolves.toBeDefined();
+  });
+
   it('enforces triggerMode onDemand and disabled tool gates with /workflow session activation', async () => {
     const service = newService();
     const denySpy = vi.fn();

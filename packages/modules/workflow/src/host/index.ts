@@ -8,7 +8,7 @@ import { WorkflowService } from './service.js';
 import { WorkflowRpcService } from './rpc.js';
 import { parseSkill } from './skill.js';
 import { transformSkillBody } from './skill-body.js';
-import { WORKFLOW_COMMAND_BODY, WORKFLOW_COMMAND_USAGE } from './command.js';
+import { WORKFLOW_COMMAND_BODY, WORKFLOW_COMMAND_DISPLAY, WORKFLOW_COMMAND_USAGE } from './command.js';
 import { dispatch, type WorkflowHostService } from './dispatch.js';
 import { isAutoSubagentModel } from './settings.js';
 import type { ApprovalPort, HostApprovalOutcome, ServiceCallOptions } from './service-api.js';
@@ -343,6 +343,60 @@ export async function apply(ctx: any, config: { dataDir?: string } = {}) {
     });
   }
 
+  const pendingCommandById = new Map<string, string>();
+  const pendingCommandByRef = new WeakMap<object, string>();
+  ctx.effect(() => () => pendingCommandById.clear());
+
+  const rememberCommandInstruction = (message: any, instruction: string) => {
+    if (typeof message?.id === 'string' && message.id) {
+      pendingCommandById.set(message.id, instruction);
+      while (pendingCommandById.size > 64) {
+        const oldest = pendingCommandById.keys().next().value;
+        if (oldest === undefined) break;
+        pendingCommandById.delete(oldest);
+      }
+    }
+    if (message && typeof message === 'object') {
+      pendingCommandByRef.set(message, instruction);
+    }
+  };
+
+  const takeCommandInstruction = (message: any): string | undefined => {
+    let instruction: string | undefined;
+    if (typeof message?.id === 'string' && pendingCommandById.has(message.id)) {
+      instruction = pendingCommandById.get(message.id);
+      pendingCommandById.delete(message.id);
+    }
+    if (message && typeof message === 'object' && pendingCommandByRef.has(message)) {
+      instruction ??= pendingCommandByRef.get(message);
+      pendingCommandByRef.delete(message);
+    }
+    return instruction;
+  };
+
+  if (typeof ctx?.on === 'function') {
+    ctx.on('agent/pre-step', async (payload: any, next: () => Promise<any>) => {
+      const decision = await next();
+      if (!decision || decision.kind === 'reject' || payload?.signal?.aborted || !Array.isArray(decision.messages)) {
+        return decision;
+      }
+      const injections: unknown[] = [];
+      for (const message of decision.messages) {
+        const instruction = takeCommandInstruction(message);
+        if (!instruction) continue;
+        injections.push(createUserMessage({
+          content: [{ type: 'text', text: instruction }],
+          source: { kind: 'dsh-workflow', form: 'notice', summary: '/workflow' },
+        }));
+      }
+      if (injections.length === 0) return decision;
+      return {
+        ...decision,
+        messages: [...decision.messages, ...injections],
+      };
+    });
+  }
+
   const existing = ctx.commands.find?.(undefined, 'workflow');
   if (existing) {
     ctx.logger.warn('dsh-workflow: a /workflow command is already registered in this profile; skipping the workflow command to avoid replacing it');
@@ -368,10 +422,13 @@ export async function apply(ctx: any, config: { dataDir?: string } = {}) {
         const autoGuidance = isAutoSubagentModel(service.getSettings().defaultSubagentModel)
           ? (await service.buildAutoModelGuidance?.().catch(() => '')) ?? ''
           : '';
-        await agent.followup(createUserMessage({
-          content: [{ type: 'text', text: autoGuidance ? `${baseBody}\n${autoGuidance}\n` : baseBody }],
+        const instructionText = autoGuidance ? `${baseBody}\n${autoGuidance}\n` : baseBody;
+        const userMessage = createUserMessage({
+          content: [{ type: 'text', text: WORKFLOW_COMMAND_DISPLAY(String(rawInput)) }],
           source: { kind: 'user' },
-        }));
+        });
+        rememberCommandInstruction(userMessage, instructionText);
+        await agent.followup(userMessage);
         return { kind: 'success' };
       },
     }));

@@ -4,6 +4,13 @@ export const WORKFLOW_COMMAND_NAME = 'workflow';
 export const WORKFLOW_COMMAND_USAGE =
   'Usage: /workflow <what the workflow should do>. Example: /workflow review the uncommitted changes and report only confirmed defects.';
 
+/** 用户聊天气泡中展示的干净斜杠命令原文（不含内部提示词模板）。 */
+export function WORKFLOW_COMMAND_DISPLAY(rawInput: string): string {
+  const argumentsText = rawInput.trim();
+  if (!argumentsText) return WORKFLOW_COMMAND_USAGE;
+  return `/${WORKFLOW_COMMAND_NAME} ${argumentsText}`;
+}
+
 /**
  * `/workflow` 展开后交给主代理的用户消息正文。与上游内置命令同形：required-skill 前言在
  * 最前，随后是用户的原始输入、拓扑决策、CreateWorkflow，以及「不要用 Agent 代替」。
